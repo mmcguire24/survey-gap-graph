@@ -1,0 +1,8 @@
+# Instructions for agents working in this repo
+
+Before any work, read `HANDOFF.md` (two-agent rules: claiming papers, who writes which files, sync routine) and `PROCESS.md` (the ingestion procedure).
+
+- Always `git pull --rebase` first, then rebuild: `python kg/build.py && python kg/gapcards.py`.
+- Claim papers in `data/queue.json` and push the claim before reading.
+- Write only your own files (see the table in `HANDOFF.md`). Never commit generated files.
+- All research must be provable mathematically, computationally or theoretically. No new surveys.
