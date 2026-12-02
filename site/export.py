@@ -1,5 +1,5 @@
 """Export repository data for the static research-atlas UI."""
-import csv, json, os, glob, re
+import csv, json, os, glob, re, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'site', 'data'); os.makedirs(OUT, exist_ok=True)
 def load(path):
@@ -30,6 +30,11 @@ for p in papers:
 for e in encoded.values():
     if e['paper_id'] in graph_ids and e['paper_id'] not in matched:
         papers.append({'list':'Encoded literature', 'journal':e['journal'], 'volume':'', 'issue':'', 'date':e['date'], 'section_or_type':'', 'authors':e['authors'], 'pages':'', 'doi':e['doi'], 'title':e['title'], 'include':'Yes', 'pdf_status':'Reading record available', 'pdf_url':'', 'tags':'', 'paper_id':e['paper_id'], 'encoded':True, 'reading_record':e['reading_record']})
-for name, data in [('graph.json', graph), ('gapcards.json', cards), ('papers.json', papers), ('encoded_papers.json', list(encoded.values()))]:
+uncovered_path = os.path.join(ROOT, 'kg', 'gapcards_uncovered.json')
+uncovered = load(uncovered_path) if os.path.exists(uncovered_path) else []
+meta = {'generated': datetime.date.today().isoformat(), 'papers_encoded': graph['stats']['papers'],
+        'leads_total': len(graph.get('ranked', [])), 'leads_uncovered': len(uncovered),
+        'shortlisted': sum(1 for c in cards if c.get('shortlisted')), 'catalogue_rows': len(papers)}
+for name, data in [('graph.json', graph), ('gapcards.json', cards), ('papers.json', papers), ('encoded_papers.json', list(encoded.values())), ('meta.json', meta)]:
     with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f: json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
 print(f"Exported {len(graph['nodes'])} nodes, {len(graph['edges'])} edges, {len(cards)} gap cards, {len(papers)} catalogue rows; {len(encoded)} reading records")

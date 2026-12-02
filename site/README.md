@@ -16,7 +16,7 @@ python -m http.server 8000
 
 Open <http://localhost:8000>.
 
-The page must be served over HTTP; browsers generally block `fetch()` when `index.html` is opened directly from disk. The graph view uses Cytoscape.js from its public CDN, so an internet connection is needed to load that library.
+The page must be served over HTTP; browsers generally block `fetch()` when `index.html` is opened directly from disk. Cytoscape.js 3.30.4 (MIT) is vendored in `site/vendor/`, so the graph works without a CDN.
 
 ## Deploy with GitHub Pages
 
@@ -36,6 +36,12 @@ Run the three commands above in order. The existing Python graph and gap-card sc
 - **Gap cards:** ranked cards with tier, shortlist flag, anchors, proposed result, setup, proof route, verification plan, novelty assessment, and closability checks.
 - **Papers:** searchable CSV catalogue, with a separate marker for records encoded in the graph.
 - **Concept index:** searchable vocabulary terms ordered by distinct-paper reach.
+
+## Links and sharing
+
+Every view has its own URL: `#gaps/GC17` opens a card, `#graph/paper:<paper_id>` (or any node id) focuses a node, and the browser back button works between them. Reading records and DOIs link out to GitHub and doi.org.
+
+`site/data/meta.json` carries the snapshot date and lead coverage, so the overview figures are no longer hard-coded.
 
 ## Data note
 
