@@ -1,0 +1,192 @@
+{
+ "paper_id": "sp-2025-0005",
+ "short": "Workplace survey program",
+ "reading_record": "claude/reading_records/sp-2025-0005.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Three-stage mixed-methods redesign of a workplace survey (interviews, cognitive tests, field pretest with reminder experiment)",
+   "error_source": [
+    "MEAS.instrument.evaluation",
+    "REP.nonresponse"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability",
+    "R.process"
+   ],
+   "methods": [
+    "EVAL.cognitive",
+    "EVAL.qualitative",
+    "EVAL.experiment",
+    "DETECT.paradata"
+   ],
+   "estimands": [
+    "E.response_rate",
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.truthful_reports",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "Single-employer workplace surveys 2020-2021 (proprietary)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "A reminder raised response from 42% to 53%",
+   "properties": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Behavioral items outperform subjective items",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The field test sample was representative",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Reminder effect reported without test, arm sizes or interval",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Strategic responding to influence policy cannot be removed",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Item retention decided on n = 143",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "48% response; nonresponse analysis not reported",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Test, interval and power for the 42% vs 53% reminder effect with about 150 per arm",
+   "structure": [
+    "S.experiment"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "When survey results set workplace policy, when is truthful reporting incentive-compatible? A mechanism-design model of strategic responding",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.game"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Selection bias from retaining items that look best in a small pretest (winner's curse on reliability and variance)",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Under a measurement-error model, when do behavioral items give lower MSE for the target construct than subjective items?",
+   "structure": [
+    "S.latent",
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": []
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "paper_id": "jssam-smag029",
+ "doi": "10.1093/jssam/smag029",
+ "short": "Translator background and MT",
+ "reading_record": "claude/reading_records/jssam-smag029.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Experiment comparing survey statistics from translations by professional translators and social scientists, from scratch and via machine-translation post-editing",
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.experiment",
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.translation",
+    "EVAL.experiment",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.invariance",
+    "A.random_assignment"
+   ],
+   "datasets": [
+    "GESIS translation experiment data (doi 10.7802/3000; registration, to confirm)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Translator background systematically shifts survey statistics",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Machine-translation post-editing narrows background differences",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Single shared benchmark sample treated as error-free",
+   "concerns": [
+    "A.external_known",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No inferential tests or multiplicity control",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Items not randomized to translation conditions",
+   "concerns": [
+    "A.random_assignment",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Paired effect size with independent samples; table counts unclear",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Expected standardized distance from a shared benchmark under no translation effect, including the benchmark's sampling error and the correlation it induces across versions; a valid test for version effects",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "uses": [
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.external_known"
+   ],
+   "targets": [
+    "E.effect"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Empirical-Bayes shrinkage of 32 version x 40 item effects: how many 'large deviations' survive",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "uses": [
+    "EST.model.multilevel",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "relaxes": []
+  },
+  {
+   "id": "Q3",
+   "text": "Balanced incomplete block design assigning items to translators and conditions so that background and condition effects are identified separately from item effects",
+   "structure": [
+    "S.experiment"
+   ],
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "relaxes": []
+  }
+ ]
+}

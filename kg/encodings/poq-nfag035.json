@@ -1,0 +1,176 @@
+{
+ "paper_id": "poq-nfag035",
+ "doi": "10.1093/poq/nfag035",
+ "short": "Trust in elections, Canada",
+ "reading_record": "claude/reading_records/poq-nfag035.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Trends and correlates of trust in election administration by ideology and party, CES 2008-2021 plus a 2021 opt-in panel",
+   "error_source": [
+    "MEAS.instrument",
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.descriptive",
+    "S.identification"
+   ],
+   "regime": [
+    "R.probability",
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.decomposition",
+    "EST.weight.calibration"
+   ],
+   "estimands": [
+    "E.association",
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.cardinal_scale",
+    "A.ignorable",
+    "A.invariance"
+   ],
+   "datasets": [
+    "Canadian Election Study 2008-2021 (public)",
+    "Canadian Election Misinformation Project 2021 (Harvard Dataverse doi 10.7910/DVN/OGCPBW; to confirm)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Partisan gap in election trust grew after 2019",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Affective polarization drives a winner-loser trust gap (intensification, not only composition)",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Social and right-wing media use lower trust",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Trust items changed across years",
+   "concerns": [
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Correlational; causal direction unknown",
+   "concerns": [
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Opt-in panel; single election",
+   "concerns": [
+    "A.ignorable",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Self-reported media use overreported; domain-level measures",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Show that the composition vs intensification split of the trust decline depends on the reference period and bound each part over all reference choices, using public CES",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.decomposition"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "relaxes": []
+  },
+  {
+   "id": "Q2",
+   "text": "For each ideology group, check whether the sign of the 2015-2021 trust gap holds under every monotone rescaling of the 1-4 items (ordered-scale robustness), from public CES distributions",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Worst-case (Manski) bounds on the right-left trust gap when don't-know responses are not ignorable, by year",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse.item"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ]
+  }
+ ]
+}

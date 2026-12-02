@@ -1,0 +1,153 @@
+{
+ "paper_id": "jssam-smag039",
+ "doi": "10.1093/jssam/smag039",
+ "short": "Real-time spatially balanced sampling",
+ "reading_record": "claude/reading_records/jssam-smag039.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Real-time spatially correlated Poisson sampling with online neighborhood and population-size estimation",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "SAMP.balanced",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.stationary"
+   ],
+   "datasets": [
+    "Simulated spatial populations (authors')"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "RTSCPS greatly improves spatial balance over Poisson sampling",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Sample-size variance component of the ratio estimator is asymptotically negligible",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Realized inclusion probabilities match targets",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "simulation",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No proof of exact inclusion probabilities with online N estimation",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No design-variance derivation; variance estimator properties unproven",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Depends on a model for future unit locations and arrivals",
+   "concerns": [
+    "A.stationary"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Prove or refute that RTSCPS first-order inclusion probabilities equal their targets when the population size is estimated online, and give the resulting bias of the ratio estimator",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "SAMP.balanced"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Consistency of the nearest-neighbor variance estimator under RTSCPS, and the conditions under which Horvitz-Thompson variance overestimates",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "SAMP.balanced"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Closed form for sample-size variance as a function of lambda under the binomial neighborhood model, and the lambda that minimizes total MSE",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ]
+  }
+ ]
+}

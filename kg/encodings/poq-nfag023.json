@@ -1,0 +1,163 @@
+{
+ "paper_id": "poq-nfag023",
+ "doi": "10.1093/poq/nfag023",
+ "short": "Mobile CATI in LMICs",
+ "reading_record": "claude/reading_records/poq-nfag023.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "TSE scoping review of mobile CATI surveys in low- and middle-income countries",
+   "error_source": [
+    "REP.selection.frame",
+    "REP.nonresponse",
+    "MEAS.mode"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability",
+    "R.aggregate"
+   ],
+   "methods": [
+    "EVAL.qualitative",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.response_rate",
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.ignorable"
+   ],
+   "datasets": [
+    "38 included articles (appendix, public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Face-to-face follow-up frames are more representative than RDD",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Weighting helps but cannot fully correct bias",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Coverage error will persist in sub-Saharan Africa",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Single reviewer screening and extraction",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Response rates computed inconsistently across studies",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "No quantitative synthesis of bias",
+   "concerns": [
+    "P.validity"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Worst-case coverage bias bounds for phone-owner-only estimates from published ownership rates (Malawi 66 percent to Lesotho 87 percent)",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Meta-analytic estimate of RDD vs FTF-follow-up differences on benchmarked outcomes from reported tables",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "When can weighting on ownership-correlated covariates remove coverage bias? Condition in terms of R-squared of the outcome on weighting variables",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.weight.calibration"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": []
+  }
+ ]
+}

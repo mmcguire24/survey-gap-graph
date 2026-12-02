@@ -1,0 +1,226 @@
+{
+ "paper_id": "sp-2025-0008",
+ "short": "Personality and nonresponse",
+ "reading_record": "claude/reading_records/sp-2025-0008.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Associations between 20 psychological scales and panel participation rates, with and without demographic controls",
+   "error_source": [
+    "REP.nonresponse",
+    "REP.nonresponse.attrition"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability",
+    "R.process"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.proxy_valid",
+    "A.stationary",
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "AmeriSpeak psychological survey 2022 (restricted)",
+    "Harvard Dataverse replication package, Dutwin et al. 2023 (public; link to these data unconfirmed)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Psychological traits are a significant driver of nonresponse",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Demographic weighting variables explain some but not all trait effects",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Narcissism and authoritarianism are the strongest predictors",
+   "properties": [
+    "P.validity",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Only completers of the trait survey analyzed; earlier dropouts excluded",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Cross-sectional; causal direction unknown",
+   "concerns": [
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Two scales with alpha below .6",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "20 scales tested without multiplicity correction; no SEs or exact p-values",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Past participation rate used as proxy for response propensity",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Residual bias of demographically weighted estimates when propensity depends on traits: bound from the reported partial associations",
+   "structure": [
+    "S.robustness",
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [],
+   "resolves": []
+  },
+  {
+   "id": "Q2",
+   "text": "Selection on the outcome: the participation outcome is observed only for trait-survey completers; derive the bias and bounds for the OLS coefficients",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Errors-in-variables: do reported reliabilities change the ranking of predictors after disattenuation?",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Which trait effects survive FDR control across 20 scales (using the public replication data if it matches)",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Does adding trait measures to calibration reduce nonresponse bias enough to offset variance inflation? Simulation calibrated to reported effects",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.weight.calibration",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": []
+  }
+ ]
+}

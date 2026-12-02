@@ -1,0 +1,153 @@
+{
+ "paper_id": "poq-nfaf071",
+ "doi": "10.1093/poq/nfaf071",
+ "short": "Propensity weighting a Twitter sample",
+ "reading_record": "claude/reading_records/poq-nfaf071.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Propensity-score weighting of a social-media nonprobability sample to a probability panel, judged by post-weighting significance tests",
+   "error_source": [
+    "REP.selection.nonprob",
+    "REP.integration"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.prop",
+    "EST.variance",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "AmeriSpeak and Twitter-recruited surveys 2022 (not shareable)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Propensity weighting reconciles 25 of 27 attitude differences",
+   "properties": [
+    "P.validity",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Design effect rises as covariates are added",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Agreement inferred from non-significance with design effect about 9",
+   "concerns": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Result depends on including same-survey self-reported ideology",
+   "concerns": [
+    "A.ignorable",
+    "P.stability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Design-effect statement contradicted by table",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Minimum detectable post-weighting bias per item given the reported design effect and sample sizes, and which of the 25 'reconciled' items would pass an equivalence test at a stated margin",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "When does including an outcome-proximate covariate measured in the same survey (self-reported ideology) in the selection model remove versus mask selection bias; a condition in terms of the covariate's dependence on selection and outcome",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "EST.prop"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Covariate set that minimizes the MSE of weighted estimates trading residual bias against variance inflation from extreme weights",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ]
+  }
+ ]
+}

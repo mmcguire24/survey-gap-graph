@@ -1,0 +1,505 @@
+{
+ "date": "2026-12-01",
+ "note": "Batch 2 ingestion (most recent first). 'skipped' = no legal full text found in one search; recheck later.",
+ "skipped": [
+  {
+   "doi": "10.1093/poq/nfag026",
+   "reason": "OUP abstract only; subscriber access"
+  },
+  {
+   "doi": "10.1093/poq/nfag042",
+   "reason": "OUP abstract only; subscriber access"
+  },
+  {
+   "doi": "10.1093/poq/nfag020",
+   "reason": "OUP page not found; related arXiv 2604.12314 (Zheng) not confirmed as same paper"
+  },
+  {
+   "doi": "10.1093/jssam/smag024",
+   "reason": "OUP abstract only; subscriber access"
+  },
+  {
+   "doi": "10.1093/jssam/smag016",
+   "reason": "OUP abstract URL; no arXiv copy found"
+  },
+  {
+   "doi": "10.1093/jssam/smag037",
+   "reason": "page not surfaced by search"
+  },
+  {
+   "doi": "10.1093/jssam/smag009",
+   "reason": "listed as Get access on advance articles page"
+  },
+  {
+   "doi": "10.1093/jrsssa/qnaf197",
+   "reason": "no copy found"
+  },
+  {
+   "doi": "10.1093/jrsssa/qnaf210",
+   "reason": "no copy found"
+  },
+  {
+   "doi": "10.1093/jrsssa/qnaf199",
+   "reason": "no copy found"
+  },
+  {
+   "doi": "10.1093/jssam/smag008",
+   "reason": "only DIW abstract pages found"
+  },
+  {
+   "doi": "10.1093/jssam/smag001",
+   "reason": "SocArXiv preprint exists (osf.io/br9ng) but no fetchable URL surfaced; recheck"
+  },
+  {
+   "doi": "10.1093/jssam/smaf032",
+   "reason": "no copy found"
+  },
+  {
+   "doi": "10.1093/jssam/smaf040",
+   "reason": "no copy found"
+  },
+  {
+   "doi": "10.1093/poq/nfag016",
+   "reason": "OUP abstract only; 24-hour access"
+  },
+  {
+   "doi": "10.1093/poq/nfag002",
+   "reason": "OUP abstract only; Get access"
+  }
+ ],
+ "not_yet_checked_same_window": [
+  "jssam smag025, smaf047, smaf063, smag011, smaf062, smaf050, smag004, smag006, smag013, smag005 (titles not captured in database)",
+  "jssam smag007, smaf065, smag017, smag035, smag026 (abstract/Get access pages)",
+  "jrsssa qnaf192-qnaf208 except those ingested"
+ ],
+ "date_notes": "Database lists several 2026 JSSAM papers with year-only dates; publisher pages give Sep-Oct 2026, so smag029, smag031, smag039, smag003 were taken in date order.",
+ "ingested": [
+  "poq-nfag036",
+  "poq-nfag035",
+  "poq-nfag032",
+  "poq-nfag031",
+  "poq-nfag019",
+  "poq-nfag033",
+  "jssam-smag030",
+  "jssam-smag002",
+  "jssam-smag015",
+  "jssam-smag029",
+  "jssam-smag031",
+  "jssam-smag039",
+  "jssam-smag003",
+  "jrsssa-qnaf209",
+  "jrsssa-qnag040",
+  "jssam-smaf043",
+  "jssam-smaf036",
+  "jssam-smaf042",
+  "jssam-smaf051",
+  "poq-nfag013",
+  "poq-nfag015",
+  "poq-nfag010",
+  "poq-nfag001",
+  "poq-nfaf071",
+  "poq-nfaf065"
+ ],
+ "order_notes": "Most-recent-first by database date (seasons mapped Spring=03, Summer=06, Fall=09, Winter=12). Unchecked before stopping: POQ Fall 2026 nfag012, nfag014, nfag017; POQ Summer 2026 nfag003, nfag004, nfaf070, nfag006, nfag007, nfag008, nfag005; JSSAM smaf061, smaf049. nfaf065 (Spring 2026, known open access) taken as the 25th.",
+ "sources_used": {
+  "publisher_html_oup": 17,
+  "arxiv": 6,
+  "working_paper": 1,
+  "note": "OUP pages served full text for open-access and some 'all rights reserved' articles; 'article-abstract' URLs were paywalled"
+ },
+ "batch3": {
+  "date": "2026-12-01",
+  "ingested": [
+   "jssam-smag004",
+   "jssam-smaf062",
+   "jssam-smaf050",
+   "poq-nfag025",
+   "poq-nfag048",
+   "poq-nfag023",
+   "poq-nfag041",
+   "poq-nfag028",
+   "poq-nfag030",
+   "poq-nfag027",
+   "jrsssa-qnaf192",
+   "jrsssa-qnaf136",
+   "jrsssa-qnaf067",
+   "jrsssa-qnaf129",
+   "jrsssa-qnaf063",
+   "jrsssa-qnaf066",
+   "jrsssa-qnaf164",
+   "jrsssa-qnaf198",
+   "jrsssa-qnaf145",
+   "jrsssa-qnaf131",
+   "jrsssa-qnaf128",
+   "jssam-smaf007",
+   "jssam-smaf011",
+   "jssam-smaf024",
+   "jssam-smaf005"
+  ],
+  "order_note": "Most recent first by publisher date; papers with no legal full text skipped. JRSS A papers on survey statistics or causal/statistical methods included because they are in the database and gave provable questions.",
+  "sources": "OUP open pages (JSSAM, POQ), arXiv preprints matched on title and authors (11), author or repository copies (qnaf192 author site, qnaf063 NSF PAR, smaf024 Bologna repository, nfag027 Kent repository)",
+  "skipped": [
+   {
+    "doi": "10.1093/jssam/smag025",
+    "reason": "paywalled, no open copy found"
+   },
+   {
+    "doi": "10.1093/jssam/smaf047",
+    "reason": "paywalled"
+   },
+   {
+    "doi": "10.1093/jssam/smaf063",
+    "reason": "paywalled"
+   },
+   {
+    "doi": "10.1093/jssam/smag011",
+    "reason": "paywalled"
+   },
+   {
+    "doi": "10.1093/jssam/smag006",
+    "reason": "paywalled; no preprint found"
+   },
+   {
+    "doi": "10.1093/jssam/smag007",
+    "reason": "paywalled"
+   },
+   {
+    "doi": "10.1093/jssam/smag013",
+    "reason": "paywalled"
+   },
+   {
+    "doi": "10.1093/jssam/smaf061",
+    "reason": "no open copy found"
+   },
+   {
+    "doi": "10.1093/jssam/smaf049",
+    "reason": "no open copy found"
+   },
+   {
+    "doi": "10.1093/jssam/smag023",
+    "reason": "no open copy found"
+   },
+   {
+    "doi": "10.1093/jssam/smag005",
+    "reason": "publisher PDF returned no usable text"
+   },
+   {
+    "doi": "10.1093/poq/nfag022",
+    "reason": "paywalled"
+   },
+   {
+    "doi": "10.1093/poq/nfag049",
+    "reason": "PDF fetch failed"
+   },
+   {
+    "doi": "10.1093/poq/nfag029",
+    "reason": "abstract only found"
+   },
+   {
+    "doi": "10.1093/jrsssa/qnaf206",
+    "reason": "no open copy found"
+   },
+   {
+    "doi": "10.1093/jrsssa/qnaf143",
+    "reason": "working-paper PDF fetch failed"
+   },
+   {
+    "doi": "10.1093/jrsssa/qnaf141",
+    "reason": "repository PDF fetch failed"
+   },
+   {
+    "doi": "10.1093/jssam/smaf016",
+    "reason": "summary only"
+   },
+   {
+    "doi": "10.1093/jssam/smaf028",
+    "reason": "slides only"
+   },
+   {
+    "doi": "10.1093/jssam/smaf041",
+    "reason": "abstracts only"
+   }
+  ]
+ },
+ "batch4": {
+  "date": "2026-12-01",
+  "note": "Batch 4 ingestion (25 papers, most recent first among accessible copies).",
+  "ingested": [
+   {
+    "paper_id": "jrsssa-qnaf181",
+    "doi": "10.1093/jrsssa/qnaf181",
+    "source_url": "https://eprints.soton.ac.uk/506829/2/qnaf181.pdf",
+    "source_version": "published version, institutional repository, CC BY"
+   },
+   {
+    "paper_id": "jrsssa-qnaf187",
+    "doi": "10.1093/jrsssa/qnaf187",
+    "source_url": "https://www.arxiv.org/pdf/2501.13777",
+    "source_version": "arXiv preprint v1 (2025); published version may differ"
+   },
+   {
+    "paper_id": "jrsssa-qnaf171",
+    "doi": "10.1093/jrsssa/qnaf171",
+    "source_url": "https://arxiv.org/pdf/2501.08945",
+    "source_version": "arXiv preprint (latest version)"
+   },
+   {
+    "paper_id": "jrsssa-qnaf114",
+    "doi": "10.1093/jrsssa/qnaf114",
+    "source_url": "https://arxiv.org/pdf/2201.07072v3",
+    "source_version": "arXiv working paper v3 (2022); published version may differ"
+   },
+   {
+    "paper_id": "jrsssa-qnaf132",
+    "doi": "10.1093/jrsssa/qnaf132",
+    "source_url": "https://arxiv.org/pdf/2311.07524",
+    "source_version": "arXiv preprint v1 (2023); published version may differ"
+   },
+   {
+    "paper_id": "jrsssa-qnaf205",
+    "doi": "10.1093/jrsssa/qnaf205",
+    "source_url": "https://discovery.ucl.ac.uk/10220013/1/Dellaportas_qnaf205.pdf",
+    "source_version": "published version, institutional repository"
+   },
+   {
+    "paper_id": "poq-nfag014",
+    "doi": "10.1093/poq/nfag014",
+    "source_url": "https://academic.oup.com/poq/advance-article/doi/10.1093/poq/nfag014/8586455",
+    "source_version": "publisher HTML, CC BY"
+   },
+   {
+    "paper_id": "poq-nfag003",
+    "doi": "10.1093/poq/nfag003",
+    "source_url": "https://academic.oup.com/poq/article/90/2/275/8528974",
+    "source_version": "publisher HTML"
+   },
+   {
+    "paper_id": "poq-nfag006",
+    "doi": "10.1093/poq/nfag006",
+    "source_url": "https://academic.oup.com/poq/article/90/2/399/8537095",
+    "source_version": "publisher HTML"
+   },
+   {
+    "paper_id": "jrsssa-qnaf122",
+    "doi": "10.1093/jrsssa/qnaf122",
+    "source_url": "https://imai.fas.harvard.edu/research/files/BayesSafe.pdf",
+    "source_version": "author copy of published article"
+   },
+   {
+    "paper_id": "jrsssa-qnaf169",
+    "doi": "10.1093/jrsssa/qnaf169",
+    "source_url": "https://eprints.whiterose.ac.uk/id/eprint/232209/8/qnaf169.pdf",
+    "source_version": "published version, institutional repository"
+   },
+   {
+    "paper_id": "jrsssa-qnaf062",
+    "doi": "10.1093/jrsssa/qnaf062",
+    "source_url": "https://arxiv.org/html/2401.08247v3",
+    "source_version": "arXiv preprint v3"
+   },
+   {
+    "paper_id": "jssam-smaf006",
+    "doi": "10.1093/jssam/smaf006",
+    "source_url": "https://academic.oup.com/jssam/advance-article/doi/10.1093/jssam/smaf006/8165633",
+    "source_version": "publisher HTML, open access"
+   },
+   {
+    "paper_id": "jrsssa-qnaf190",
+    "doi": "10.1093/jrsssa/qnaf190",
+    "source_url": "https://academic.oup.com/jrsssa/advance-article/doi/10.1093/jrsssa/qnaf190/8343334",
+    "source_version": "publisher HTML, CC BY"
+   },
+   {
+    "paper_id": "jrsssa-qnaf065",
+    "doi": "10.1093/jrsssa/qnaf065",
+    "source_url": "https://academic.oup.com/jrsssa/advance-article/doi/10.1093/jrsssa/qnaf065/8172167",
+    "source_version": "publisher HTML"
+   },
+   {
+    "paper_id": "jrsssa-qnaf207",
+    "doi": "10.1093/jrsssa/qnaf207",
+    "source_url": "https://academic.oup.com/jrsssa/advance-article/doi/10.1093/jrsssa/qnaf207/8407249",
+    "source_version": "publisher HTML, open access"
+   },
+   {
+    "paper_id": "jrsssa-qnaf195",
+    "doi": "10.1093/jrsssa/qnaf195",
+    "source_url": "https://academic.oup.com/jrsssa/advance-article/doi/10.1093/jrsssa/qnaf195/8490488",
+    "source_version": "publisher HTML, open access"
+   },
+   {
+    "paper_id": "poq-nfag008",
+    "doi": "10.1093/poq/nfag008",
+    "source_url": "https://academic.oup.com/poq/article/90/2/518/8524077",
+    "source_version": "publisher HTML, CC BY-NC-ND"
+   },
+   {
+    "paper_id": "jrsssa-qnaf139",
+    "doi": "10.1093/jrsssa/qnaf139",
+    "source_url": "https://academic.oup.com/jrsssa/advance-article/doi/10.1093/jrsssa/qnaf139/8253917",
+    "source_version": "publisher HTML, CC BY"
+   },
+   {
+    "paper_id": "jrsssa-qnaf177",
+    "doi": "10.1093/jrsssa/qnaf177",
+    "source_url": "https://academic.oup.com/jrsssa/advance-article/doi/10.1093/jrsssa/qnaf177/8315139",
+    "source_version": "publisher HTML, CC BY"
+   },
+   {
+    "paper_id": "jrsssa-qnaf130",
+    "doi": "10.1093/jrsssa/qnaf130",
+    "source_url": "https://academic.oup.com/jrsssa/advance-article/doi/10.1093/jrsssa/qnaf130/8241212",
+    "source_version": "publisher HTML (all rights reserved; text served)"
+   },
+   {
+    "paper_id": "jrsssa-qnaf120",
+    "doi": "10.1093/jrsssa/qnaf120",
+    "source_url": "https://academic.oup.com/jrsssa/advance-article/doi/10.1093/jrsssa/qnaf120/8216735",
+    "source_version": "publisher HTML (all rights reserved; text served)"
+   },
+   {
+    "paper_id": "jrsssa-qnaf056",
+    "doi": "10.1093/jrsssa/qnaf056",
+    "source_url": "https://academic.oup.com/jrsssa/advance-article/doi/10.1093/jrsssa/qnaf056/8140071",
+    "source_version": "publisher HTML (all rights reserved; text served)"
+   },
+   {
+    "paper_id": "jssam-smaf021",
+    "doi": "10.1093/jssam/smaf021",
+    "source_url": "https://academic.oup.com/jssam/article/14/2/321/8328231",
+    "source_version": "publisher HTML, CC BY"
+   },
+   {
+    "paper_id": "jrsssa-qnaf185",
+    "doi": "10.1093/jrsssa/qnaf185",
+    "source_url": "https://arxiv.org/pdf/2502.16313",
+    "source_version": "arXiv preprint (2025); published version may differ"
+   }
+  ],
+  "skipped": [
+   {
+    "doi": "10.1093/jssam/smaf045",
+    "reason": "PDF fetch failed"
+   },
+   {
+    "doi": "10.1093/jssam/smaf039",
+    "reason": "paywalled or not found"
+   },
+   {
+    "doi": "10.1093/jssam/smaf038",
+    "reason": "paywalled or not found"
+   },
+   {
+    "doi": "10.1093/jssam/smaf056",
+    "reason": "paywalled or not found"
+   },
+   {
+    "doi": "10.1093/jssam/smaf034",
+    "reason": "paywalled or not found"
+   },
+   {
+    "doi": "10.1093/jssam/smaf029",
+    "reason": "paywalled or not found"
+   },
+   {
+    "doi": "10.1093/jssam/smaf058",
+    "reason": "paywalled or not found"
+   },
+   {
+    "doi": "10.1093/jssam/smaf046",
+    "reason": "paywalled or not found"
+   },
+   {
+    "doi": "10.1093/poq/nfag012",
+    "reason": "OUP abstract only or paywalled"
+   },
+   {
+    "doi": "10.1093/poq/nfag017",
+    "reason": "OUP abstract only or paywalled"
+   },
+   {
+    "doi": "10.1093/poq/nfag018",
+    "reason": "OUP abstract only or paywalled"
+   },
+   {
+    "doi": "10.1093/poq/nfag021",
+    "reason": "OUP abstract only or paywalled"
+   },
+   {
+    "doi": "10.1093/poq/nfag007",
+    "reason": "OUP abstract only or paywalled"
+   },
+   {
+    "doi": "10.1093/poq/nfag004",
+    "reason": "OUP abstract only or paywalled"
+   },
+   {
+    "doi": "10.1093/poq/nfag005",
+    "reason": "OUP abstract only or paywalled"
+   },
+   {
+    "doi": "10.1093/poq/nfaf070",
+    "reason": "OUP abstract only or paywalled"
+   },
+   {
+    "doi": "10.1093/jrsssa/qnaf193",
+    "reason": "paywall; working paper not fetchable"
+   },
+   {
+    "doi": "10.1093/jrsssa/qnaf061",
+    "reason": "paywalled"
+   },
+   {
+    "doi": "10.1093/jrsssa/qnaf134",
+    "reason": "paywalled"
+   }
+  ],
+  "not_checked": [
+   {
+    "doi": "10.1093/jrsssa/qnaf196",
+    "reason": "off-topic"
+   },
+   {
+    "doi": "10.1093/jrsssa/qnaf200",
+    "reason": "off-topic"
+   },
+   {
+    "doi": "10.1093/jrsssa/qnaf202",
+    "reason": "off-topic"
+   },
+   {
+    "doi": "10.1093/jrsssa/qnaf208",
+    "reason": "off-topic"
+   },
+   {
+    "doi": "10.1093/jrsssa/qnaf123",
+    "reason": "not checked this batch"
+   },
+   {
+    "doi": "10.1093/jrsssa/qnaf125",
+    "reason": "not checked this batch"
+   },
+   {
+    "doi": "10.1093/jrsssa/qnaf133",
+    "reason": "not checked this batch"
+   },
+   {
+    "doi": "10.1093/jrsssa/qnaf140",
+    "reason": "not checked this batch"
+   },
+   {
+    "doi": "10.1093/jrsssa/qnaf144",
+    "reason": "not checked this batch"
+   },
+   {
+    "doi": "10.1093/jrsssa/qnaf170",
+    "reason": "not checked this batch"
+   },
+   {
+    "doi": "10.1093/jrsssa/qnag033",
+    "reason": "not checked this batch"
+   }
+  ],
+  "order_notes": "jssam-smaf021 (2026-04) taken out of date order because it was accessible. Partial reads recorded in gaps_in_reading for qnaf139, qnaf177, qnaf130, qnaf120, qnaf056. Preprint versions used for qnaf187, qnaf171, qnaf114, qnaf132, qnaf062, qnaf185."
+ }
+}

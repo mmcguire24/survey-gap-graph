@@ -1,0 +1,115 @@
+{
+ "paper_id": "jssam-smaf036",
+ "doi": "10.1093/jssam/smaf036",
+ "short": "Smoothed pseudo-population bootstrap",
+ "reading_record": "claude/reading_records/jssam-smaf036.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Kernel-smoothed pseudo-population bootstrap for variance and intervals of finite-population quantiles",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Simulated populations (authors')"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Smoothing improves the convergence rate of bootstrap variance for quantiles under survey designs",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Smoothed bootstrap is more efficient than the unsmoothed pseudo-population bootstrap",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No consistency or rate proof under survey designs",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Bandwidth tuned for MSE; coverage gains modest; bias can grow",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Prove consistency and the relative-error rate of the smoothed pseudo-population bootstrap variance of a sample quantile under SRSWOR and Poisson sampling",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.variance"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Coverage-optimal bandwidth: the bandwidth minimizing coverage error of smoothed bootstrap intervals for quantiles, and its order in n",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ]
+  }
+ ]
+}

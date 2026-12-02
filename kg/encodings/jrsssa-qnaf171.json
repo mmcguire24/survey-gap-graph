@@ -1,0 +1,142 @@
+{
+ "paper_id": "jrsssa-qnaf171",
+ "doi": "10.1093/jrsssa/qnaf171",
+ "short": "Covariate adjustment with variable selection in RCTs",
+ "reading_record": "claude/reading_records/jrsssa-qnaf171.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Post-selection covariate-adjusted ATE estimators with asymptotic guarantees",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.process"
+   ],
+   "methods": [
+    "EST.dr",
+    "EST.model.glm",
+    "EST.variance"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "BestAIR trial (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Adjusted estimators with selected covariates are at least as efficient as unadjusted",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Sandwich intervals achieve nominal coverage",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Coverage falls below nominal when p/n is large",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Inconsistent sample size reporting",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Degrees-of-freedom correction for the sandwich variance after selection, with bias of order p/n",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Counterexample where post-selection ANCOVA is less efficient than the unadjusted estimator under unequal allocation and effect heterogeneity",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.dr"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q3",
+   "text": "Conservative randomization-based (Neyman) variance bound for the selected-covariate ANHECOVA estimator",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": []
+  }
+ ]
+}

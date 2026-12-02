@@ -1,0 +1,125 @@
+{
+ "paper_id": "jssam-smaf042",
+ "doi": "10.1093/jssam/smaf042",
+ "short": "Admissibility in graph sampling",
+ "reading_record": "claude/reading_records/jssam-smaf042.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Admissibility results for estimators of totals in bipartite incidence graph sampling under graph or ancestry knowledge",
+   "error_source": [
+    "REP.selection.frame"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "SAMP.balanced",
+    "EST.weight"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.overlap"
+   ],
+   "datasets": [
+    "None (theory)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "ZRB of any unbiased incidence weighting estimator is admissible in D*",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Constant-weight IWEs are admissible in D** under ancestry knowledge",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Analyticity is a mild restriction",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Admissibility of HT-type estimators with non-constant weights under ancestry knowledge unknown",
+   "concerns": [
+    "P.efficiency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Relies on zero-invariance and analyticity",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Settle admissibility in D** of HT-type incidence weighting estimators with non-constant weights under ancestry knowledge, for SRS initial samples",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.selection.frame"
+   ],
+   "uses": [
+    "EST.weight"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Closed-form variance of ZRB-improved estimators vs multiplicity estimators for indirect sampling of drop-point households or network samples, and when the gain is material",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.selection.frame"
+   ],
+   "uses": [
+    "EST.weight"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ]
+  }
+ ]
+}

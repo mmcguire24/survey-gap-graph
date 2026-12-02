@@ -1,0 +1,191 @@
+{
+ "paper_id": "jssam-smag004",
+ "doi": "10.1093/jssam/smag004",
+ "short": "Crosswise random answering",
+ "reading_record": "claude/reading_records/jssam-smag004.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Control-item correction for random answering and one-saying in the extended crosswise model",
+   "error_source": [
+    "MEAS.sensitive",
+    "MEAS.validity"
+   ],
+   "structure": [
+    "S.identification",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.rr",
+    "EVAL.simulation",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.truthful_reports",
+    "A.homogeneous",
+    "A.srs",
+    "A.no_classification_error"
+   ],
+   "datasets": [
+    "WADA doping surveys A-D (not public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Random answering biases the ECWM toward 50 percent and is not detected by the fit test",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The corrected estimator is unbiased",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Corrected doping prevalence is substantially lower",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Assumes all respondents know the control answer; ignorance confounds gamma",
+   "concerns": [
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Random answering assumed equal on control and sensitive items",
+   "concerns": [
+    "A.homogeneous"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Reduction range in text disagrees with Table 2",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Combined model unidentified without external gamma",
+   "concerns": [
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Sharp bounds on pi when control-item and sensitive-item random-answering rates differ by at most a factor k",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.homogeneous"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Identification of (pi, gamma, theta) with two control items of known prevalence 0 and 1: rank condition and estimator",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.rr"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Bias of gamma_hat = 2e_c when a share phi does not know the control answer, and bounds using the in/out comparison",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Variance cost of the correction: sample size multiplier needed for equal precision as a function of gamma",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": []
+  }
+ ]
+}

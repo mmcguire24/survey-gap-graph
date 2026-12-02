@@ -1,0 +1,153 @@
+{
+ "paper_id": "sp-2025-0017",
+ "short": "Human Values Scale revision",
+ "reading_record": "claude/reading_records/sp-2025-0017.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Revision, gender-neutral rewording and translation of the ESS Human Values Scale for self-completion",
+   "error_source": [
+    "MEAS.instrument.crosscultural",
+    "MEAS.mode"
+   ],
+   "structure": [
+    "S.latent"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EVAL.translation",
+    "EVAL.cognitive"
+   ],
+   "estimands": [],
+   "assumptions": [
+    "A.invariance",
+    "A.stationary"
+   ],
+   "datasets": [
+    "SOEP cognitive pretest, n = 21 (not public)",
+    "ESS Round 12 and SOEP 2025 (future release)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Relative value importance will stay comparable over time and countries",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The revised scale suits self-completion better",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No psychometric evidence yet",
+   "concerns": [
+    "P.unidimensionality",
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Time series break; 'now' added",
+   "concerns": [
+    "A.stationary"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Grammatical gender kept in some translations",
+   "concerns": [
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "What links old and new HVS scores across the series break? Identification conditions for linking scales with no common items",
+   "structure": [
+    "S.latent",
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.stationary"
+   ],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Cross-country and cross-mode measurement invariance of the revised HVS in public ESS Round 12 data",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Languages with and without a neutral pronoun as a natural experiment for the effect of gendered wording on value scores",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.multilevel"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

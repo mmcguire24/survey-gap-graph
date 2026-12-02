@@ -1,0 +1,144 @@
+{
+ "paper_id": "jrsssa-qnaf190",
+ "doi": "10.1093/jrsssa/qnaf190",
+ "short": "Bayesian spatial disaggregation of region counts to neighbourhood relative risks",
+ "reading_record": "claude/reading_records/jrsssa-qnaf190.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Cross-scale spatial disaggregation model for relative risks",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.latent"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.spatial",
+    "EST.sae",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.identifying_constraint",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "North East England health counts (public aggregates)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Model recovers neighbourhood counts with near-nominal coverage",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Crime is associated with drug-related risk",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Within-region variation identified by prior",
+   "concerns": [
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Covariate effects change across specifications",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Rank deficiency of the disaggregation likelihood: which neighbourhood contrasts are identified by region totals",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.spatial"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Worst-case bounds on neighbourhood relative risks given region risks and expected-count weights",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Spatial-confounding formula for the shift in a covariate coefficient when a CAR effect is added",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.spatial"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "paper_id": "sp-2025-0001",
+ "short": "Language switching (LNS)",
+ "reading_record": "claude/reading_records/sp-2025-0001.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Profiles of respondents who switched interview language in the Latino National Survey 2006",
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "TEST.classical",
+    "EST.model.glm",
+    "EST.model.latent",
+    "TEST.reliability"
+   ],
+   "estimands": [
+    "E.association",
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.no_classification_error",
+    "A.independent_units",
+    "A.invariance"
+   ],
+   "datasets": [
+    "Latino National Survey 2006 (ICPSR 20862; access terms to verify)",
+    "LNS-New England (ICPSR 24502)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Language switching signals identity, not only proficiency",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Spanish-start switchers have higher Latinx identity than Spanish-only respondents",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Language of response affects survey measurement",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Unweighted analysis; samples pooled without stating it",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Switching recorded by one end-of-interview interviewer item",
+   "concerns": [
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Proficiency asked of a subset only because of branching; identity and proficiency not separable",
+   "concerns": [
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Interviewer background unknown",
+   "concerns": [
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Attitude scales assumed equivalent across interview languages",
+   "concerns": [
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Reanalysis of the public LNS files with survey weights and multiplicity control: do the group differences hold?",
+   "structure": [
+    "S.estimation",
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "EST.weight.calibration"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "In a model where language choice depends on both proficiency and identity, what is identified about the identity component when proficiency is missing by design for some groups?",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Multi-group measurement invariance of the attitude scales by interview language, using the public data",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Bias in switcher-group comparisons from misclassification of the single end-of-interview switching item",
+   "structure": [
+    "S.identification",
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}

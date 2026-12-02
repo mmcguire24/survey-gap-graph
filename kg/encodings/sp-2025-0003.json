@@ -1,0 +1,154 @@
+{
+ "paper_id": "sp-2025-0003",
+ "short": "English proficiency item",
+ "reading_record": "claude/reading_records/sp-2025-0003.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Cognitive interviews on how English, Spanish and ASL users interpret an ACS-style English proficiency question",
+   "error_source": [
+    "MEAS.instrument.crosscultural",
+    "MEAS.instrument.evaluation"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.cognitive"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.invariance",
+    "A.no_classification_error"
+   ],
+   "datasets": [
+    "Census Bureau cognitive interviews 2022, n = 66 (not public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "ASL users interpret 'speak English' differently from English and Spanish speakers",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The study replicates Leeman (2015) screener false negatives",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Small convenience samples with different recruitment",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Screener produces false negatives; item mixes speaking and reading interpretations",
+   "concerns": [
+    "A.no_classification_error",
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Spanish and English response scales not parallel",
+   "concerns": [
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Bias in published limited-English-proficiency counts from screener false negatives and mixed interpretations: sensitivity bounds on public ACS tables",
+   "structure": [
+    "S.identification",
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "With two interpretations (speaking vs reading) behind one item, the interpretation classes are not identified; how many items are needed to identify them?",
+   "structure": [
+    "S.latent",
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L2",
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Probability that a cognitive-interview sample of 19-24 per language detects an interpretation problem of prevalence p; sample size for a target detection probability",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  }
+ ]
+}

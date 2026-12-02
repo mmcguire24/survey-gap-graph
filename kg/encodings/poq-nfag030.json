@@ -1,0 +1,170 @@
+{
+ "paper_id": "poq-nfag030",
+ "doi": "10.1093/poq/nfag030",
+ "short": "Gender gap information",
+ "reading_record": "claude/reading_records/poq-nfag030.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Preregistered information experiments on gender and income inequality in Japan and Korea",
+   "error_source": [
+    "MEAS.instrument.order"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.proxy_valid",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "Japan and Korea vignette experiments 2024 (replication data)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Gender information increases policy support in Korea",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Gender information has no effect in Japan",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Effects concentrate among underestimators",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No multiplicity correction across hypotheses and subgroups",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Null in Japan not tested for equivalence",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Underestimation proxy measured with error",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Opt-in unweighted samples",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Equivalence bounds for the Japan gender effect from reported estimates and SEs",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Attenuation of treatment-by-underestimation interactions when the moderator is misclassified at rate e; corrected interaction",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Holm/BH across the six preregistered hypotheses and subgroup tests",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "paper_id": "jrsssa-qnaf056",
+ "doi": "10.1093/jrsssa/qnaf056",
+ "short": "Zero-inflated beta-binomial spatially varying coefficient model",
+ "reading_record": "claude/reading_records/jrsssa-qnaf056.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "ZIBB model with MCAR spatially varying coefficients",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.latent"
+   ],
+   "regime": [
+    "R.process"
+   ],
+   "methods": [
+    "EST.model.spatial",
+    "EST.model.mixture",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.identifying_constraint",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "South Carolina linked birth records (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Zero inflation and overdispersion are present",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Disparities vary across counties and time",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Zero class identified by functional form",
+   "concerns": [
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Repeat pregnancies treated as independent",
+   "concerns": [
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Conditions for identifiability of the zero-inflated beta-binomial with m = 5 and shared covariates",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.mixture"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Variance understatement from ignoring repeat pregnancies as a design effect",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Confounding between intrinsic MCAR effects and fixed race-by-time effects under the sum-to-zero constraint",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.spatial"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": []
+  }
+ ]
+}

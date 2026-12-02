@@ -1,0 +1,165 @@
+{
+ "paper_id": "poq-nfag019",
+ "doi": "10.1093/poq/nfag019",
+ "short": "Collectivism and negativity bias",
+ "reading_record": "claude/reading_records/poq-nfag019.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Spline-slope asymmetry of trust on performance perceptions moderated by country and individual collectivism, WVS and ABS",
+   "error_source": [
+    "NA",
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.identification",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.multilevel",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.invariance",
+    "A.cardinal_scale",
+    "A.stationary"
+   ],
+   "datasets": [
+    "World Values Survey 1994-2020 (public)",
+    "Asian Barometer 2010-2021 (public with registration)",
+    "Replication Harvard Dataverse doi 10.7910/DVN/EPDZGL"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Collectivism reduces negativity bias in political trust",
+   "properties": [
+    "P.causal",
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Negativity bias is minimal at high collectivism",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Arbitrary spline knots; asymmetry used as proxy for bias",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Few clusters for clustered or multilevel inference",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Cross-country invariance and response styles untested",
+   "concerns": [
+    "A.invariance",
+    "A.cardinal_scale"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Sample sizes inconsistent between text and table",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Show that a smooth concave response with no asymmetric weighting yields a positive slope difference at any interior knot, and give the bias as a function of curvature and knot; implications for spline tests of negativity bias",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Coverage of cluster-robust intervals with 14 clusters for the ABS interactions; reanalysis with wild-cluster or randomization inference on public data",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "TEST.permutation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "targets": [
+    "E.association"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Can country-specific response thresholds alone produce the collectivism x asymmetry interaction? Ordered-scale robustness check on public WVS",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "uses": [
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.association"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "paper_id": "jssam-smaf043",
+ "doi": "10.1093/jssam/smaf043",
+ "short": "Two-phase nonprobability payment survey",
+ "reading_record": "claude/reading_records/jssam-smaf043.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Doubly estimated selection probabilities and two-phase calibration for a non-probability two-phase survey with a reference probability sample",
+   "error_source": [
+    "REP.selection.nonprob",
+    "REP.integration"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.prop",
+    "EST.weight.calibration",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.overlap",
+    "A.correct_spec",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Bank of Canada Cash Alternative Survey 2020 (restricted, on request)",
+    "Canadian Payment Survey reference sample (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Two-phase calibrated estimator is consistent with the stated linearized variance",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Pseudo-population bootstrap is consistent for the proposed estimators",
+   "properties": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Intervals achieve nominal coverage",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Asymptotic normality not proven",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Bootstrap theory only for uncalibrated totals",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Relies on ignorability and correct selection models",
+   "concerns": [
+    "A.ignorable",
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Prove asymptotic normality of the two-phase calibrated estimator under the stated conditions",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "EST.weight.calibration"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Consistency of the pseudo-population bootstrap for calibrated totals and for medians in two-phase non-probability designs",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "EST.weight.calibration"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Extend the Hartman-Huang sensitivity decomposition to two-phase weights: how strong must an omitted confounder be at each phase to change the cash-share estimate",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ]
+  }
+ ]
+}

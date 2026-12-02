@@ -1,0 +1,154 @@
+{
+ "paper_id": "jrsssa-qnaf131",
+ "doi": "10.1093/jrsssa/qnaf131",
+ "short": "Peer influence and homophily",
+ "reading_record": "claude/reading_records/jrsssa-qnaf131.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Latent-space adjustment for homophily in Bayesian estimation of peer influence from survey network data",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "EST.model.trees",
+    "COMP.mcmc",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.overlap",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Auburn Park teacher network surveys (access via authors)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Peer influence identified when latent positions capture homophily",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Latent adjustment reduces bias and improves coverage",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Latent positions estimated with error used as confounder proxy",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Ten simulation replications",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Positivity fails under strong homophily",
+   "concerns": [
+    "A.overlap"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Residual confounding bias from using estimated latent positions as proxies, as a function of latent-position estimation error",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Monte Carlo standard error of reported coverage with 10 replications; replications needed to distinguish 0.90 from 0.95",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Overlap condition linking homophily strength to the support of peer exposure; trimmed estimand",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.overlap"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

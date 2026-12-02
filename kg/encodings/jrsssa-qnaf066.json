@@ -1,0 +1,152 @@
+{
+ "paper_id": "jrsssa-qnaf066",
+ "doi": "10.1093/jrsssa/qnaf066",
+ "short": "Case subtypes and sensitivity",
+ "reading_record": "claude/reading_records/jrsssa-qnaf066.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Combining subtype-specific sensitivity analyses for the attributable fraction among the exposed",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.robustness",
+    "S.decision"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "TEST.sensitivity",
+    "TEST.multiplicity",
+    "TEST.permutation"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "WHI Observational Study (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Design sensitivity of the combined test equals the largest subtype design sensitivity",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Subtype information reduces sensitivity to hidden bias in the WHI data",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Asymptotic proof sketch only",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Theta must be specified by the analyst",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Truncation level differs between simulation and application",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Full proof of Proposition 5 with the rate at which finite-sample power approaches the design-sensitivity limit",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Joint sensitivity region in (Gamma, Theta) for the published WHI result: the frontier where the conclusion flips",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Size of the truncated-Fisher procedure when the truncation level is chosen after seeing the data",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

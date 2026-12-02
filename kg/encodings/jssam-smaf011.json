@@ -1,0 +1,166 @@
+{
+ "paper_id": "jssam-smaf011",
+ "doi": "10.1093/jssam/smaf011",
+ "short": "SAE with linkage error",
+ "reading_record": "claude/reading_records/jssam-smaf011.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "EBLUP and M-quantile small area predictors adjusted for record-linkage mismatch",
+   "error_source": [
+    "REP.integration"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.identification"
+   ],
+   "regime": [
+    "R.multisource",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.sae",
+    "EST.linkage",
+    "EST.model.mixture",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.no_classification_error",
+    "A.ignorable",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "SHIW Bank of Italy (public)",
+    "ESSnet synthetic population"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Adjusted predictors reduce bias and MSE under linkage error",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Predictors are asymptotically unbiased as the number of areas grows",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "MSE estimators perform well",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Mismatch assumed independent of outcomes",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "EBLUP-type MSE ignores variance-component uncertainty and is biased downward",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Asymptotic unbiasedness argued, not proven",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Bounds on area means when mismatch probability may depend on the outcome with bounded odds ratio",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Prasad-Rao-type second-order MSE including mismatch-parameter uncertainty",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Formal proof of consistency of the adjusted EBLUP as D grows, with the rate in mismatch rate",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

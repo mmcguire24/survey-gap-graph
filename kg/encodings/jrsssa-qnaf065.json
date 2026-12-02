@@ -1,0 +1,128 @@
+{
+ "paper_id": "jrsssa-qnaf065",
+ "doi": "10.1093/jrsssa/qnaf065",
+ "short": "IV estimates of momentum effects from randomized chess pairings",
+ "reading_record": "claude/reading_records/jrsssa-qnaf065.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Momentum effect identified from random pairing numbers",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.process"
+   ],
+   "methods": [
+    "EST.iv",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.exclusion",
+    "A.random_assignment"
+   ],
+   "datasets": [
+    "Public chess tournament databases"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Previous success does not affect current success",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Null result without equivalence bounds",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Instrument strength may vary across specifications",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Equivalence (TOST) margins ruled out by the reported estimates and standard errors",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Anderson-Rubin weak-instrument-robust intervals for the momentum effect",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.iv"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Finite-sample streak-selection bias of naive comparisons in fixed-length round robins and proof that the IV design avoids it",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.iv"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": []
+  }
+ ]
+}

@@ -1,0 +1,437 @@
+{
+ "note": "Test structure, 2026-12-01. Medium = 2-7 narrow cards sharing an assumption or technique, at most 3 open steps, verifiable without new surveys. Wide = direction built from medium gaps and graph-level evidence; must decompose into provable pieces.",
+ "medium": [
+  {
+   "id": "M1",
+   "title": "Misclassification transport",
+   "result": "One theorem family: with sensitivity/specificity (or PPV/NPV) known only in intervals, the bias of means, prevalences, regression coefficients and interactions has a common PPV+NPV-1 form with sharp bounds, delivered as one correction calculator.",
+   "cards": [
+    "GC01",
+    "GC02",
+    "GC17",
+    "GC26",
+    "GC61",
+    "GC15"
+   ],
+   "open_steps": 1,
+   "open_steps_text": "Sharp bounds when misclassification is differential across groups",
+   "papers": 50,
+   "best_value": 11,
+   "mean_value": 9.3,
+   "tiers": "AABBBB",
+   "kinds": [
+    "bounds",
+    "closed_form"
+   ]
+  },
+  {
+   "id": "M2",
+   "title": "Selection bounds for published estimates",
+   "result": "A single bounded-odds selection parameter gives sharp intervals for coverage, verification and audit selection, plus the MSE break-even for choosing between biased designs, all computable from published tables.",
+   "cards": [
+    "GC36",
+    "GC35",
+    "GC52",
+    "GC22",
+    "GC16",
+    "GC09"
+   ],
+   "open_steps": 1,
+   "open_steps_text": "Sharpness after calibration weighting",
+   "papers": 66,
+   "best_value": 11,
+   "mean_value": 8.7,
+   "tiers": "ABBBBB",
+   "kinds": [
+    "bounds",
+    "closed_form",
+    "decision_rule"
+   ]
+  },
+  {
+   "id": "M3",
+   "title": "Operating characteristics of data-quality flags",
+   "result": "Specificity and false-flag rates of common quality flags (straightlining, interviewer-clustered item flags, rater and match rubrics, FDR flagging) derived without ground truth from response models.",
+   "cards": [
+    "GC03",
+    "GC04",
+    "GC19",
+    "GC33",
+    "GC46"
+   ],
+   "open_steps": 2,
+   "open_steps_text": "PRDS for cross-fitted z-scores; a common latent model across flag types",
+   "papers": 75,
+   "best_value": 10,
+   "mean_value": 7.6,
+   "tiers": "BBBBB",
+   "kinds": [
+    "bounds",
+    "closed_form",
+    "decision_rule",
+    "refutation"
+   ]
+  },
+  {
+   "id": "M4",
+   "title": "Inference audit of the survey-methods literature",
+   "result": "One replication audit of recent POQ/JSSAM/JRSS A papers: multiplicity, few-cluster inference, equivalence of nulls, Monte Carlo error and ordinal-scale robustness, from published tables.",
+   "cards": [
+    "GC18",
+    "GC24",
+    "GC25",
+    "GC32",
+    "GC44"
+   ],
+   "open_steps": 0,
+   "open_steps_text": "None formal; the work is coding and recomputation",
+   "papers": 78,
+   "best_value": 10,
+   "mean_value": 8.8,
+   "tiers": "ABBBB",
+   "kinds": [
+    "audit"
+   ]
+  },
+  {
+   "id": "M5",
+   "title": "Prior- and form-driven identification",
+   "result": "A diagnostic for which reported quantities are identified only by priors or functional form (MNAR GLMs, FNCH, death-only epidemics, spatial disaggregation, cure and policy models), paired with intervals that stay valid there.",
+   "cards": [
+    "GC30",
+    "GC05",
+    "GC50",
+    "GC54",
+    "GC49",
+    "GC64",
+    "GC06"
+   ],
+   "open_steps": 3,
+   "open_steps_text": "Uniform coverage under weak identification; multivariate FNCH monotonicity; a general prior-sensitivity measure",
+   "papers": 87,
+   "best_value": 10,
+   "mean_value": 7.6,
+   "tiers": "BBBBBBB",
+   "kinds": [
+    "bounds",
+    "closed_form",
+    "impossibility"
+   ]
+  },
+  {
+   "id": "M6",
+   "title": "Bounded reporting distortion",
+   "result": "Sharp intervals for prevalence, latent means and change when answers are distorted by a bounded amount (random answering, DIF, order effects, regression to the mean, aging, PNR), one partial-identification template.",
+   "cards": [
+    "GC20",
+    "GC21",
+    "GC14",
+    "GC60",
+    "GC37"
+   ],
+   "open_steps": 1,
+   "open_steps_text": "Joint bounds when two distortions act at once",
+   "papers": 36,
+   "best_value": 10,
+   "mean_value": 9.6,
+   "tiers": "BBBBB",
+   "kinds": [
+    "bounds",
+    "closed_form",
+    "decision_rule"
+   ]
+  },
+  {
+   "id": "M7",
+   "title": "Breakdown values for causal designs",
+   "result": "Breakdown values (how much an assumption must fail to overturn a result) for before-after tests, MSM weighting, exclusion at cutoffs, common shocks and omitted confounders, reported from published estimates.",
+   "cards": [
+    "GC28",
+    "GC29",
+    "GC56",
+    "GC59",
+    "GC08",
+    "GC62"
+   ],
+   "open_steps": 2,
+   "open_steps_text": "MSM closed form beyond Gaussian; correlation-set optimisation",
+   "papers": 81,
+   "best_value": 9,
+   "mean_value": 7.8,
+   "tiers": "BBBBBB",
+   "kinds": [
+    "audit",
+    "bounds",
+    "closed_form"
+   ]
+  },
+  {
+   "id": "M8",
+   "title": "When model-based variance and utility claims fail",
+   "result": "Counterexamples and corrected formulas for variance, coverage and utility claims of model-based survey estimators (BART double robustness, Rubin's variance, bootstrap MSE, QRI linearisation, CIC, MC rates).",
+   "cards": [
+    "GC07",
+    "GC38",
+    "GC41",
+    "GC31",
+    "GC51",
+    "GC48"
+   ],
+   "open_steps": 2,
+   "open_steps_text": "Non-vanishing BART bias; tree-imputer variance term",
+   "papers": 63,
+   "best_value": 9,
+   "mean_value": 7.3,
+   "tiers": "ABBBBB",
+   "kinds": [
+    "closed_form",
+    "refutation"
+   ]
+  },
+  {
+   "id": "M9",
+   "title": "Cost and design rules for fieldwork and pretesting",
+   "result": "Explicit cost-error rules for mail tracking, invitation volume, pretest stopping and item retention, calibrated to reported costs and counts.",
+   "cards": [
+    "GC10",
+    "GC11",
+    "GC13",
+    "GC12"
+   ],
+   "open_steps": 0,
+   "open_steps_text": "None formal",
+   "papers": 55,
+   "best_value": 9,
+   "mean_value": 8.0,
+   "tiers": "AABB",
+   "kinds": [
+    "closed_form",
+    "decision_rule",
+    "design_rule"
+   ]
+  }
+ ],
+ "wide": [
+  {
+   "id": "W1",
+   "title": "An error theory for survey data-quality decisions",
+   "why": "Flags, detectors and classifications are used everywhere but their error rates and downstream bias are rarely derived. This is the area GCX5 ('a theory of survey quality flags') pointed at and was rejected as too broad.",
+   "medium": [
+    "M1",
+    "M3"
+   ],
+   "cards": [
+    "GC01",
+    "GC02",
+    "GC03",
+    "GC04",
+    "GC15",
+    "GC17",
+    "GC19",
+    "GC26",
+    "GC33",
+    "GC46",
+    "GC61"
+   ],
+   "papers": 77,
+   "evidence": [
+    {
+     "subject": "Classification error of flags, matches and detectors",
+     "papers": 12
+    },
+    {
+     "subject": "Bayes decision theory (PPV, error rates)",
+     "papers": 14
+    },
+    {
+     "subject": "Combining surveys with external data x Testing and decisions under error constraints",
+     "papers": 53
+    }
+   ]
+  },
+  {
+   "id": "W2",
+   "title": "Partial identification as a reporting standard",
+   "why": "Most papers report point estimates under assumptions they cannot check. A direction: every headline estimate comes with the interval implied by a stated, bounded failure of its key assumption.",
+   "medium": [
+    "M2",
+    "M5",
+    "M6"
+   ],
+   "cards": [
+    "GC05",
+    "GC06",
+    "GC09",
+    "GC14",
+    "GC16",
+    "GC20",
+    "GC21",
+    "GC22",
+    "GC30",
+    "GC35",
+    "GC36",
+    "GC37",
+    "GC49",
+    "GC50",
+    "GC52",
+    "GC54",
+    "GC60",
+    "GC64"
+   ],
+   "papers": 95,
+   "evidence": [
+    {
+     "subject": "Partial identification / bounds",
+     "papers": 48
+    },
+    {
+     "subject": "Identifiability",
+     "papers": 36
+    },
+    {
+     "subject": "Sensitivity analysis",
+     "papers": 23
+    }
+   ]
+  },
+  {
+   "id": "W3",
+   "title": "Inferential reliability of the survey-methods literature",
+   "why": "Meta-science for this field: how many published effects, coverage claims and nulls hold up under correct inference.",
+   "medium": [
+    "M4",
+    "M8"
+   ],
+   "cards": [
+    "GC07",
+    "GC18",
+    "GC24",
+    "GC25",
+    "GC31",
+    "GC32",
+    "GC38",
+    "GC41",
+    "GC44",
+    "GC48",
+    "GC51"
+   ],
+   "papers": 85,
+   "evidence": [
+    {
+     "subject": "Valid hypothesis tests and multiplicity control",
+     "papers": 33
+    },
+    {
+     "subject": "Nominal interval coverage",
+     "papers": 28
+    },
+    {
+     "subject": "Multiple-testing correction (FWER, FDR)",
+     "papers": 22
+    },
+    {
+     "subject": "Adequate statistical power",
+     "papers": 20
+    }
+   ]
+  },
+  {
+   "id": "W4",
+   "title": "Causal claims from survey and policy data under weak assumptions",
+   "why": "Survey-linked causal designs (cutoffs, before-after, diffusion, weighting) with sensitivity built in rather than added later.",
+   "medium": [
+    "M7"
+   ],
+   "cards": [
+    "GC08",
+    "GC28",
+    "GC29",
+    "GC56",
+    "GC59",
+    "GC62"
+   ],
+   "papers": 81,
+   "evidence": [
+    {
+     "subject": "Sensitivity analysis",
+     "papers": 23
+    },
+    {
+     "subject": "Causal interpretation",
+     "papers": 3
+    }
+   ]
+  },
+  {
+   "id": "W5",
+   "title": "Computation for survey error models",
+   "why": "No paper in our set treats computation for mode, instrument, validity, selection or sensitive-question error. Empty cells may mean low interest, so this needs a check before trusting it.",
+   "medium": [
+    "M8"
+   ],
+   "cards": [
+    "GC07",
+    "GC31",
+    "GC38",
+    "GC41",
+    "GC48",
+    "GC51"
+   ],
+   "papers": 63,
+   "evidence": [
+    {
+     "subject": "Question and instrument design x Computation and approximation",
+     "papers": 34
+    },
+    {
+     "subject": "Selection / coverage x Computation and approximation",
+     "papers": 23
+    },
+    {
+     "subject": "Mode and device effects x Computation and approximation",
+     "papers": 17
+    },
+    {
+     "subject": "Respondent validity x Computation and approximation",
+     "papers": 17
+    },
+    {
+     "subject": "Sensitive questions and disclosure x Computation and approximation",
+     "papers": 11
+    }
+   ]
+  },
+  {
+   "id": "W6",
+   "title": "Economics of fieldwork design",
+   "why": "Fieldwork choices are made on rules of thumb; cost-error models are rare.",
+   "medium": [
+    "M9",
+    "M2"
+   ],
+   "cards": [
+    "GC09",
+    "GC10",
+    "GC11",
+    "GC12",
+    "GC13",
+    "GC16",
+    "GC22",
+    "GC35",
+    "GC36",
+    "GC52"
+   ],
+   "papers": 79,
+   "evidence": [
+    {
+     "subject": "Optimal design",
+     "papers": 21
+    },
+    {
+     "subject": "Efficiency (MSE) advantage",
+     "papers": 26
+    }
+   ]
+  }
+ ]
+}

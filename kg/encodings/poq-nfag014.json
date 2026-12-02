@@ -1,0 +1,140 @@
+{
+ "paper_id": "poq-nfag014",
+ "doi": "10.1093/poq/nfag014",
+ "short": "Two-wave panel on polarization and rally effects after October 7",
+ "reading_record": "claude/reading_records/poq-nfag014.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Within-person attitude changes by political camp after an attack",
+   "error_source": [
+    "REP.nonresponse.attrition"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.weight"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.parallel_trends"
+   ],
+   "datasets": [
+    "Two-wave Israeli online panel (access not stated)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Support for war increased in all camps",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Trust in government stayed divided",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "35 percent attrition weighted on demographics only",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No control for secular change",
+   "concerns": [
+    "P.causal"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Lee-type bounds on wave-to-wave change by camp under selective attrition",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Paired test of the difference between changes in war support and trust using panel covariance",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q3",
+   "text": "Sensitivity formula for same-wave mediation estimates under mediator-outcome confounding",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.causal"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": []
+  }
+ ]
+}

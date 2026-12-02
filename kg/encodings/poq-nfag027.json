@@ -1,0 +1,153 @@
+{
+ "paper_id": "poq-nfag027",
+ "doi": "10.1093/poq/nfag027",
+ "short": "Selective exposure to shaming",
+ "reading_record": "claude/reading_records/poq-nfag027.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Preference-elicitation experiment separating effects of foreign criticism among would-be readers and avoiders",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.experiment",
+    "S.identification"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm",
+    "TEST.multiplicity"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.truthful_reports",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "China online survey June 2021 (access not stated)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Shaming backlash occurs only among people who would not choose to read criticism",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Forced-exposure experiments overstate real-world backlash",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Stated preference used as proxy for actual choice",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No free-choice arm, so effects under natural exposure are not identified",
+   "concerns": [
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Control includes a critical headline",
+   "concerns": [
+    "P.validity"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Bounds on the selective-exposure effect for actual choosers when stated and actual choice disagree at rate e",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Identification of the natural-exposure effect from a doubly randomized preference design; optimal allocation to free-choice vs forced arms",
+   "structure": [
+    "S.experiment"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Power of the chooser-by-treatment interaction with n = 1,163 and a 34 percent chooser share",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  }
+ ]
+}

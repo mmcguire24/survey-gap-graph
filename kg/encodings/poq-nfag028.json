@@ -1,0 +1,158 @@
+{
+ "paper_id": "poq-nfag028",
+ "doi": "10.1093/poq/nfag028",
+ "short": "Global immigration attitudes",
+ "reading_record": "claude/reading_records/poq-nfag028.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Tests generalizability of Western predictors of immigration attitudes in WVS wave 7",
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.invariance",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "World Values Survey wave 7 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Most Western predictors generalize globally",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Education and left-right effects are weaker outside the West",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Similarity judged without equivalence tests",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Weighting description inconsistent with tables; N claims mismatch",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Cluster-robust SEs with nine Western clusters",
+   "concerns": [
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Item equivalence across 66 countries untested",
+   "concerns": [
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Equivalence (TOST) tests of Western vs non-Western coefficients with a stated margin, using public WVS data",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Size of country-clustered t-tests with 9 vs 57 clusters; wild-bootstrap correction",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.permutation"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Bias in cross-country coefficient comparisons from differential reliability of attitude items (attenuation algebra)",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

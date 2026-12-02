@@ -1,0 +1,150 @@
+{
+ "paper_id": "jssam-smag031",
+ "doi": "10.1093/jssam/smag031",
+ "short": "Education bias in web panel recruitment",
+ "reading_record": "claude/reading_records/jssam-smag031.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Stage-by-stage education bias in a probability web panel using a complete administrative frame",
+   "error_source": [
+    "REP.nonresponse",
+    "REP.nonresponse.attrition"
+   ],
+   "structure": [
+    "S.descriptive",
+    "S.identification"
+   ],
+   "regime": [
+    "R.probability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.composition",
+    "E.response_rate"
+   ],
+   "assumptions": [
+    "A.ignorable"
+   ],
+   "datasets": [
+    "IAB-OPAL panel with Integrated Employment Biographies (restricted, IAB)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Education bias grows across recruitment stages",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Portal registration requirement drives the intensification",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Cumulative stage models confound stages",
+   "concerns": [
+    "P.causal",
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Text and table inconsistencies",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Single country and education system",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Exact multiplicative decomposition of a group's cumulative relative bias into stage-wise conditional selection ratios, attributing bias growth to each stage",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "EST.decomposition"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "targets": [
+    "E.composition"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Bound on nonresponse bias of any outcome correlated with education, from stage response propensities estimated on the full frame (R-indicator bound)",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Optimal oversampling of lower-educated strata given stage-wise response rates to minimize variance of calibrated estimates per completed panelist",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ]
+  }
+ ]
+}

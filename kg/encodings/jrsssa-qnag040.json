@@ -1,0 +1,161 @@
+{
+ "paper_id": "jrsssa-qnag040",
+ "doi": "10.1093/jrsssa/qnag040",
+ "short": "Finite Selection Model designs",
+ "reading_record": "claude/reading_records/jrsssa-qnag040.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Finite Selection Model with D-optimal selection for balanced multi-group randomized assignment",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.experiment",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.probability"
+   ],
+   "methods": [
+    "THEORY.design",
+    "TEST.permutation",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "RAND Health Insurance Experiment (public, to confirm)",
+    "Ten published randomized studies"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Difference-in-means is unbiased under the FSM",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "FSM is more efficient and robust than complete randomization and rerandomization",
+   "properties": [
+    "P.efficiency",
+    "P.stability"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "FSM recovers randomized block and matched-pair designs",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No variance or efficiency theorem",
+   "concerns": [
+    "P.efficiency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Unbiasedness shown only for equal group sizes",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Weak when covariates are many relative to group size",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Prove or refute unbiasedness of difference-in-means under the FSM with unequal group sizes, via exchangeability of the selection order",
+   "structure": [
+    "S.experiment"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "targets": [
+    "E.effect"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Variance of difference-in-means under the FSM relative to complete randomization when outcomes are linear in covariates, and a worst-case bound for nonlinear outcomes",
+   "structure": [
+    "S.experiment"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.effect"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Power gain of FSM assignment over simple randomization for split-ballot experiments in panels with rich prior-wave covariates",
+   "structure": [
+    "S.experiment"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "targets": [
+    "E.effect"
+   ]
+  }
+ ]
+}

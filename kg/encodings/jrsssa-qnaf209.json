@@ -1,0 +1,169 @@
+{
+ "paper_id": "jrsssa-qnaf209",
+ "doi": "10.1093/jrsssa/qnaf209",
+ "short": "Partial identification in ILSA",
+ "reading_record": "claude/reading_records/jrsssa-qnaf209.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Bounds on mean achievement under school and student nonparticipation in a two-stage stratified assessment design",
+   "error_source": [
+    "REP.nonresponse.unit_mnar"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.partialid",
+    "EST.weight"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "ICILS 2018 international database (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Quantile-trimming bounds are sharp under the design",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Bounds give more credible conclusions than imputation-based adjustment",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No sampling inference for the bounds",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Plausible values averaged; measurement error ignored",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Sharpness not fully proven",
+   "concerns": [
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Coverage of Imbens-Manski intervals built from jackknife replicate weights for set estimates under two-stage stratified PPS designs",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.nonresponse.unit_mnar"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "relaxes": []
+  },
+  {
+   "id": "Q2",
+   "text": "Which cross-country differences in mean achievement are signed over the joint identified set (robust rankings), and the minimax midpoint for each difference, from the public ICILS data",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse.unit_mnar"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "relaxes": []
+  },
+  {
+   "id": "Q3",
+   "text": "Correct combination of partial identification with plausible values: show that bounds from averaged plausible values differ from bounds on the latent mean, and give a combining rule",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.impute",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Prove sharpness of stratified quantile-trimming bounds under the two-stage design",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse.unit_mnar"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "relaxes": []
+  }
+ ]
+}

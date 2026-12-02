@@ -1,0 +1,162 @@
+{
+ "paper_id": "jssam-smaf007",
+ "doi": "10.1093/jssam/smaf007",
+ "short": "Temporal M-quantile SAE",
+ "reading_record": "claude/reading_records/jssam-smaf007.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Time-weighted M-quantile models with robust bias-corrected small area predictors",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.sae",
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Spanish Living Conditions Survey 2013-2022 (official microdata, registration)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Optimal robustness parameter exists and is unique",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "BTMQ outperforms EBLUP in bias and MSE",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Area-time c_phi detects outliers",
+   "properties": [
+    "P.classification_error"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Superiority claim contradicted in an outlier scenario",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Outlier flags from c_phi have no error-rate control",
+   "concerns": [
+    "P.classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "First-order MSE only",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Sampling distribution of the selected c_phi under the null of no outliers and a calibrated outlier test",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.classification_error"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Condition on area-outlier magnitude under which BTMQ has lower MSE than EBLUP",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Second-order bias of the analytical MSE estimator and a bootstrap correction",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

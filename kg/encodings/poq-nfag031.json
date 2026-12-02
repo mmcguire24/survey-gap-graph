@@ -1,0 +1,174 @@
+{
+ "paper_id": "poq-nfag031",
+ "doi": "10.1093/poq/nfag031",
+ "short": "Political interest identity scales",
+ "reading_record": "claude/reading_records/poq-nfag031.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Two IRT-calibrated identity scales for political interest and disinterest, validated against six outcomes",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.latent"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "TEST.reliability",
+    "EST.model.glm",
+    "TEST.multiplicity"
+   ],
+   "estimands": [
+    "E.association",
+    "E.item_rank"
+   ],
+   "assumptions": [
+    "A.unidimensional",
+    "A.invariance",
+    "A.no_classification_error"
+   ],
+   "datasets": [
+    "Flycatcher Dutch panel Dec 2023 (Harvard Dataverse doi 10.7910/DVN/K6QRGX; public, to confirm)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "PPIS and NPIS are valid unidimensional scales",
+   "properties": [
+    "P.unidimensionality",
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Identity predicts political outcomes beyond the standard interest item",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Positive and negative identities are distinct constructs",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Separate calibrations; no common metric or DIF test",
+   "concerns": [
+    "A.invariance",
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Items outside preregistered discrimination bounds retained",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Confirmatory tests reuse exploratory data",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Group assignment by one 4-point item",
+   "concerns": [
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "What do four separately calibrated GRMs identify about between-group differences? Linking conditions, and a DIF test on the public replication data",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [
+    "E.association"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Bias in scale-validity estimates when the group-assignment item misclassifies respondents at known rates",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.association"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Power of a standardized three-way interaction beta = 0.10 at n = 779 with realistic predictor correlations; is the stated power attainable",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "relaxes": []
+  }
+ ]
+}

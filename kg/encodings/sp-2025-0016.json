@@ -1,0 +1,203 @@
+{
+ "paper_id": "sp-2025-0016",
+ "short": "Detecting AI agents",
+ "reading_record": "claude/reading_records/sp-2025-0016.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Audit of survey fraud-detection methods against an agentic AI respondent",
+   "error_source": [
+    "MEAS.validity.fraud_ai"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.process",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EVAL.agent_sim",
+    "DETECT.rules",
+    "DETECT.paradata",
+    "DETECT.knowledge",
+    "DETECT.consistency"
+   ],
+   "estimands": [
+    "E.detector_rates"
+   ],
+   "assumptions": [
+    "A.agent_representative"
+   ],
+   "datasets": [
+    "Morning Consult Operator runs (proprietary)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Operator defeats most detection methods",
+   "properties": [
+    "P.classification_error"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Shibboleths, paste detection and paradata are reliable detectors",
+   "properties": [
+    "P.classification_error",
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Random-response bot detection will miss future bots",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No human group: specificity and false positives unknown",
+   "concerns": [
+    "P.classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "One agent, one platform",
+   "concerns": [
+    "A.agent_representative",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Detectors evaluated one at a time",
+   "concerns": [
+    "A.detector_indep"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "PPV of combined detectors vs prevalence",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.classification_error"
+   ],
+   "relaxes": [
+    "A.detector_indep"
+   ],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1",
+    "L3"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Equilibrium power of detectors in an adversarial game",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.game"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q3",
+   "text": "Bias from AI contamination vs random bots",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.model.mixture"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [],
+   "resolves": []
+  },
+  {
+   "id": "Q4",
+   "text": "Optimal reverse-shibboleth item design",
+   "structure": [
+    "S.latent",
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent",
+    "THEORY.design"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": []
+  },
+  {
+   "id": "Q5",
+   "text": "Specificity/ROC on public human-vs-AI benchmarks",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [],
+   "proves": [
+    "P.classification_error"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  }
+ ]
+}

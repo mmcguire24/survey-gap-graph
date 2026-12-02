@@ -1,0 +1,133 @@
+{
+ "paper_id": "jrsssa-qnaf205",
+ "doi": "10.1093/jrsssa/qnaf205",
+ "short": "Network anomaly detection of VAT fraud evaluated on audit labels",
+ "reading_record": "claude/reading_records/jrsssa-qnaf205.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Risk-corrected network embeddings for tax-fraud detection",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.decision"
+   ],
+   "regime": [
+    "R.process"
+   ],
+   "methods": [
+    "DETECT.ranking",
+    "THEORY.decision"
+   ],
+   "estimands": [
+    "E.detector_rates"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.no_classification_error"
+   ],
+   "datasets": [
+    "Bulgarian VAT network (confidential)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The method detects about half of fraud cases",
+   "properties": [
+    "P.classification_error"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Labels come from risk-selected audits",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Audit outcomes may be wrong",
+   "concerns": [
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Sharp bounds on population recall and precision when labels exist only for audits selected by a known risk rule",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Correction of precision and recall for imperfect audit sensitivity and specificity",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.decision"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Spectral perturbation bound showing when the rank-one risk term dominates the embedding",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": []
+  }
+ ]
+}

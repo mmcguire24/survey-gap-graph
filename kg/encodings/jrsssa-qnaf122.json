@@ -1,0 +1,144 @@
+{
+ "paper_id": "jrsssa-qnaf122",
+ "doi": "10.1093/jrsssa/qnaf122",
+ "short": "Chance-constrained Bayesian policy learning against a baseline",
+ "reading_record": "claude/reading_records/jrsssa-qnaf122.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Policy learning with a posterior chance constraint on subgroup harm",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.process"
+   ],
+   "methods": [
+    "EST.hte",
+    "THEORY.decision",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.overlap"
+   ],
+   "datasets": [
+    "Security assessment allocation data"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The learned policy is safe relative to baseline with high posterior probability",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Monte Carlo error from finite posterior draws is O(1/M)",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Safety holds only under the posterior, with no frequentist guarantee",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Weak overlap handled through prior extrapolation",
+   "concerns": [
+    "A.overlap"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Frequentist risk of constraint violation under posterior consistency and a counterexample under weak overlap with a misspecified prior",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.hte"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.overlap"
+   ],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1",
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Hoeffding bound on constraint violation from M posterior draws, refuting the O(1/M) claim",
+   "structure": [
+    "S.computation"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q3",
+   "text": "Closed form showing that with one unit per covariate profile the chance constraint reduces to a per-unit posterior probability of harm, and its frequentist error rate under a normal-normal model",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  }
+ ]
+}

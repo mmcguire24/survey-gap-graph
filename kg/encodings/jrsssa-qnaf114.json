@@ -1,0 +1,144 @@
+{
+ "paper_id": "jrsssa-qnaf114",
+ "doi": "10.1093/jrsssa/qnaf114",
+ "short": "Heterogeneous Medicaid effects on ED use via instrumental forests",
+ "reading_record": "claude/reading_records/jrsssa-qnaf114.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Individualized LATE estimates and targeting rules from the Oregon lottery",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.decision"
+   ],
+   "regime": [
+    "R.process"
+   ],
+   "methods": [
+    "EST.hte",
+    "EST.iv",
+    "THEORY.decision"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.exclusion"
+   ],
+   "datasets": [
+    "Oregon HIE public-use data"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "A meaningful share of individuals have significantly positive effects",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Learned policies improve on uniform rules",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Individual tests not corrected for multiplicity",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Policy value evaluated on training data",
+   "concerns": [
+    "P.validity"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Expected share of falsely significant individualized effects under homogeneity with dependent forest estimates, and an FDR-controlled count",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Calibration (best linear projection) test of heterogeneity on the public OHIE files",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.hte"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q3",
+   "text": "Optimism bound for in-sample policy value and a cross-fitted correction",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}

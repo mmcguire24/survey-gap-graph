@@ -1,0 +1,121 @@
+{
+ "paper_id": "jssam-smag003",
+ "doi": "10.1093/jssam/smag003",
+ "short": "Web paradata review",
+ "reading_record": "claude/reading_records/jssam-smag003.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Systematic review and typology of web-survey paradata use across quality, respondent and estimate domains",
+   "error_source": [
+    "MEAS.validity",
+    "MEAS.mode"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.process"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "DETECT.paradata"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "173 coded publications (online appendix S1; public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Paradata use is concentrated on response-time quality indicators",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Paradata publication levels are stable",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Keyword-only search; time window inconsistently stated",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Paradata quality flags rarely validated or linked to estimates",
+   "concerns": [
+    "A.proxy_valid",
+    "P.classification_error"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "For response-time speeding flags, derive sensitivity and specificity under a two-class lognormal mixture of response times, and the optimal threshold for a given prevalence of inattentive respondents",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "uses": [
+    "EST.model.mixture",
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.classification_error"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.detector_rates"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "When does conditioning estimates on a paradata flag (dropping speeders) reduce MSE of a mean, given flag error rates and the outcome gap",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "uses": [
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ]
+  }
+ ]
+}

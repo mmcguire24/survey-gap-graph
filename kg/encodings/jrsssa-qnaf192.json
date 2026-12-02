@@ -1,0 +1,151 @@
+{
+ "paper_id": "jrsssa-qnaf192",
+ "doi": "10.1093/jrsssa/qnaf192",
+ "short": "Before-after randomization inference",
+ "reading_record": "claude/reading_records/jrsssa-qnaf192.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Randomization inference framework for before-and-after studies with multiple units",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification",
+    "S.decision"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "TEST.permutation",
+    "EST.did"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.parallel_trends",
+    "A.random_assignment"
+   ],
+   "datasets": [
+    "Montevideo daily police reports 2017 (access not stated)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Randomization p-values are finite-sample valid under the stated assignment mechanisms",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The reform raised police reports by about 8 percent in the first week",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Validity relies on no local time trend",
+   "concerns": [
+    "A.parallel_trends"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Window selected using placebo tests",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Outcome may reflect reporting rather than crime",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Sensitivity bound: largest linear pre-trend slope compatible with rejection at W7, as a closed form in tau and the statistic",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.parallel_trends"
+   ],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Size distortion from choosing the window by placebo p-values; a selection-adjusted procedure",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Power of the treatment-reversal test against a constant effect as a function of tau and n = 62 units",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.permutation"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  }
+ ]
+}

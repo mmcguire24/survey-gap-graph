@@ -1,0 +1,151 @@
+{
+ "paper_id": "jrsssa-qnaf185",
+ "doi": "10.1093/jrsssa/qnaf185",
+ "short": "Gamma multilevel model for snap timing variability",
+ "reading_record": "claude/reading_records/jrsssa-qnaf185.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Heterogeneous-variance multilevel Gamma model with QB shape effects",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.process"
+   ],
+   "methods": [
+    "EST.model.multilevel",
+    "COMP.mcmc",
+    "EST.model.mixture"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "NFL Big Data Bowl 2025 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Higher QB shape effect means more snap-timing variability",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Variability is associated with defensive havoc",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "QB rankings by variability",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Two-stage uncertainty from clustering and start heuristic ignored",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No ranking uncertainty",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Proof that under log alpha = psi + u, larger u means smaller variance at fixed mean, with corrected interpretation of the leaderboard",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.multilevel"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q2",
+   "text": "Posterior rank intervals and probability of top-k membership for QB effects",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Variance inflation from propagating motion-cluster uncertainty into the Gamma model",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  }
+ ]
+}

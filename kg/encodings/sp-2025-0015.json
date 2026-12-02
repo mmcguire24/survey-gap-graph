@@ -1,0 +1,190 @@
+{
+ "paper_id": "sp-2025-0015",
+ "short": "Social media tracing",
+ "reading_record": "claude/reading_records/sp-2025-0015.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Search protocol and match rubric for locating longitudinal sample members on social media",
+   "error_source": [
+    "REP.nonresponse.attrition"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.probability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.linkage",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.response_rate"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "NYU-WTC study sample, n = 450 (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "70% of sample members can be found on social media",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Women are harder to find because of name changes",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The match rubric identifies the right person",
+   "properties": [
+    "P.classification_error"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "The protocol transfers to other samples",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No ground truth or reliability for matches",
+   "concerns": [
+    "P.classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Findability varies with occupation and gender",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Rubric logic and counting of possible matches unclear",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Estimating false-match and missed-match rates without ground truth (latent class / Fellegi-Sunter models for the rubric outcomes)",
+   "structure": [
+    "S.decision",
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent",
+    "EST.linkage"
+   ],
+   "proves": [
+    "P.classification_error"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Bias in follow-up estimates when tracing success depends on outcomes or covariates; bounds as a function of findability differences",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Recompute find rates by inferred gender from the published shares and test the direction of the gender difference",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.classical"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q4",
+   "text": "Optimal order of search sources to minimize expected search time given source-specific hit rates and verification costs",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": []
+  }
+ ]
+}

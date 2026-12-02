@@ -1,0 +1,226 @@
+{
+ "paper_id": "sp-2024-0034",
+ "short": "Text boxes across countries",
+ "reading_record": "claude/reading_records/sp-2024-0034.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Randomized 1 vs 5 text boxes for web probes across American English, Indian English and Hindi respondents",
+   "error_source": [
+    "MEAS.instrument.order",
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm",
+    "TEST.classical",
+    "TEST.reliability"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.invariance",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "MTurk US/India web survey 2022-2023 (not public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "More boxes increase the number of themes",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Visual design effects are not moderated by culture or language",
+   "properties": [
+    "P.generalizability",
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Box effects on themes are large",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Country, language and culture confounded; probe position confounded with topic",
+   "concerns": [
+    "A.invariance",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Reported effect sizes inconsistent with F statistics; sample sizes inconsistent",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Unadjusted pairwise tests across several hypotheses",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Percent agreement not chance-corrected; translation and coder bilingualism undescribed",
+   "concerns": [
+    "A.no_classification_error",
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Themes outcome capped by the number of boxes; analyzed with linear ANCOVA",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Recompute effect sizes and table percentages from the reported F, df and counts; is the 'large effect' claim supported?",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.classical"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Which country, language and culture contrasts are identified when only Indian respondents answer in Hindi or Indian English, and what design separates them?",
+   "structure": [
+    "S.identification",
+    "S.experiment"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Chance-corrected agreement bounds implied by 97-98% percent agreement under rare codes (kappa paradox), and their effect on outcome misclassification",
+   "structure": [
+    "S.latent",
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.reliability"
+   ],
+   "proves": [
+    "P.classification_error"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "How much of the box effect on themes is mechanical (ceiling of 1 vs 5 boxes)? Count-model decomposition vs linear ANCOVA",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.glm"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Which reported effects survive multiplicity correction across hypotheses, probes and outcomes?",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

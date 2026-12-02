@@ -1,0 +1,145 @@
+{
+ "paper_id": "jrsssa-qnaf132",
+ "doi": "10.1093/jrsssa/qnaf132",
+ "short": "Bayesian correction for misreported citizenship in a survey regression",
+ "reading_record": "claude/reading_records/jrsssa-qnaf132.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Unit-level Bayesian regression with a misclassified binary covariate under informative sampling",
+   "error_source": [
+    "MEAS.validity",
+    "MEAS.sensitive"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.latent"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "EST.weight",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.truthful_reports",
+    "A.identifying_constraint"
+   ],
+   "datasets": [
+    "SIPP public-use file"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Correcting for misreport changes the citizenship-coverage association",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Model recovers true parameters",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Misclassification identified through priors only",
+   "concerns": [
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Non-differential misreporting assumed",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Conditions under which misclassification rates and the regression coefficient are identified without validation data",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Sharp bounds on the citizenship coefficient when specificity lies in a known interval",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q3",
+   "text": "Closed-form bias of the non-differential correction when misreporting depends on coverage status",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}

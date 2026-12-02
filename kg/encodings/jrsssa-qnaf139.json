@@ -1,0 +1,151 @@
+{
+ "paper_id": "jrsssa-qnaf139",
+ "doi": "10.1093/jrsssa/qnaf139",
+ "short": "Bayesian multi-state quantile model with cure and latent classes",
+ "reading_record": "claude/reading_records/jrsssa-qnaf139.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Latent class multi-state quantile regression with transition-specific cure",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.latent"
+   ],
+   "regime": [
+    "R.process"
+   ],
+   "methods": [
+    "EST.model.mixture",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.identifying_constraint"
+   ],
+   "datasets": [
+    "US jail records 2020-2023 (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Parameters and classes are recovered",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Posterior intervals for quantile effects are valid",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Batched updates leave the posterior unchanged",
+   "properties": [
+    "P.scalability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Cure identification limited by follow-up",
+   "concerns": [
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "ALD working likelihood intervals",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Identified set for cure fraction and latency quantiles under administrative censoring",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Coverage of adjusted ALD posterior intervals in the multi-state cure setting at reported simulation settings",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Whether the batched MCMC kernel leaves the posterior invariant, or the size of its bias",
+   "structure": [
+    "S.computation"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": []
+  }
+ ]
+}

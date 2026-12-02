@@ -1,0 +1,3134 @@
+{
+ "version": "0.5",
+ "last_review": {
+  "date": "2026-12-01",
+  "papers_at_review": 97,
+  "note": "promoted 9"
+ },
+ "growth_policy": {
+  "who": "Claude adds and merges terms without asking, including facet values and error-source terms.",
+  "admission_audit": [
+   "Search existing labels, aliases and definitions; if a term already fits, use it (add an alias if the wording differs).",
+   "Name the 1-3 nearest existing terms and write a one-line test that separates the new term from each.",
+   "Facet and error-source additions additionally require: a paper that existing values tag badly, and why; and a check that the new value is not just a combination of existing values.",
+   "New terms start as provisional; they become active when a second paper uses them or at the next 25-paper review."
+  ],
+  "review_every_n_papers": 25
+ },
+ "vocabularies": {
+  "error_source": [
+   {
+    "id": "REP",
+    "label": "Representation error",
+    "definition": "Error from who ends up in the data: the realized sample differs from the target population.",
+    "introduced_by": "seed",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": null
+   },
+   {
+    "id": "REP.selection",
+    "label": "Selection / coverage",
+    "definition": "Units can or cannot enter the sample for reasons related to the target (coverage, self-selection).",
+    "introduced_by": "sp-2025-0016",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "REP"
+   },
+   {
+    "id": "REP.selection.nonprob",
+    "label": "Nonprobability sample selection bias",
+    "definition": "Inclusion is not by known probability design (opt-in panels, convenience samples).",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "REP.selection"
+   },
+   {
+    "id": "REP.nonresponse",
+    "label": "Nonresponse",
+    "definition": "Selected units fail to provide data.",
+    "introduced_by": "seed",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "REP"
+   },
+   {
+    "id": "REP.nonresponse.unit_mnar",
+    "label": "Nonignorable unit nonresponse",
+    "definition": "Whole-unit nonresponse whose probability depends on the outcome itself, even given covariates.",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "REP.nonresponse"
+   },
+   {
+    "id": "REP.nonresponse.item",
+    "label": "Item nonresponse",
+    "definition": "A responding unit leaves specific items unanswered.",
+    "introduced_by": "seed",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "REP.nonresponse"
+   },
+   {
+    "id": "REP.nonresponse.item.pnr",
+    "label": "Prefer-not-to-respond options",
+    "definition": "Item nonresponse through an explicit prefer-not-to-respond option.",
+    "introduced_by": "sp-2025-0011",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "REP.nonresponse.item"
+   },
+   {
+    "id": "REP.integration",
+    "label": "Combining surveys with external data",
+    "definition": "Error that arises or is corrected when a survey is combined with external totals, registers or other samples.",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "REP"
+   },
+   {
+    "id": "MEAS",
+    "label": "Measurement error",
+    "definition": "Error in the recorded value for a unit that is in the data.",
+    "introduced_by": "seed",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": null
+   },
+   {
+    "id": "MEAS.validity",
+    "label": "Respondent validity",
+    "definition": "The respondent is not a genuine, eligible, attentive person answering for themselves.",
+    "introduced_by": "seed",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "MEAS"
+   },
+   {
+    "id": "MEAS.validity.fraud_ai",
+    "label": "Fraudulent / AI-agent respondents",
+    "definition": "Responses produced by bots, AI agents or fraudulent participants.",
+    "introduced_by": "sp-2025-0016",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "MEAS.validity"
+   },
+   {
+    "id": "MEAS.instrument",
+    "label": "Question and instrument design",
+    "definition": "Error caused by the question or instrument itself.",
+    "introduced_by": "seed",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "MEAS"
+   },
+   {
+    "id": "MEAS.instrument.evaluation",
+    "label": "Question evaluation and pretesting",
+    "definition": "Methods for finding questions that perform poorly before or during fielding.",
+    "introduced_by": "sp-2024-0021",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "MEAS.instrument"
+   },
+   {
+    "id": "MEAS.instrument.crosscultural",
+    "label": "Cross-language comparability",
+    "definition": "Whether a question measures the same thing across languages or cultural groups.",
+    "introduced_by": "sp-2024-0021",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "MEAS.instrument"
+   },
+   {
+    "id": "MEAS.sensitive",
+    "label": "Sensitive questions and disclosure",
+    "definition": "Questions where disclosure concerns change whether or how people answer.",
+    "introduced_by": "sp-2025-0011",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "MEAS"
+   },
+   {
+    "id": "NA",
+    "label": "No survey error source (not applicable)",
+    "definition": "The contribution does not concern a survey error source.",
+    "introduced_by": "seed",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": null
+   },
+   {
+    "id": "MEAS.instrument.order",
+    "label": "Layout, order and context effects",
+    "definition": "Answers change because of the visual layout, order, placement or surrounding context of questions or response options.",
+    "introduced_by": "jssam-smae042",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [
+     "Response-order and context effects",
+     "Visual design effects"
+    ],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "MEAS.instrument.evaluation",
+      "MEAS.instrument.crosscultural"
+     ],
+     "distinctness_test": "Evaluation finds bad questions; cross-cultural compares groups; this is the causal effect of a layout or order choice within one population.",
+     "bad_fit": "jssam-smae042: a randomized test of category order is not question evaluation or cross-language comparability",
+     "not_combination": "No existing leaf covers design-feature effects on answers; parent MEAS.instrument alone loses the order/context distinction that recurs across many experiments",
+     "revisions": [
+      {
+       "date": "2026-11-30",
+       "change": "widened to include visual layout",
+       "reason": "sp-2024-0034 (number of text boxes) is a layout effect of the same kind; a separate 'visual design' leaf would fail the distinctness test against order/context"
+      }
+     ]
+    },
+    "parent": "MEAS.instrument"
+   },
+   {
+    "id": "MEAS.mode",
+    "label": "Mode and device effects",
+    "definition": "Answers or data quality differ by the channel or device used to respond (web, phone, paper, smartphone, desktop).",
+    "introduced_by": "sp-2024-0031",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "MEAS.instrument",
+      "MEAS.validity"
+     ],
+     "distinctness_test": "Instrument is what is asked; validity is who answers; mode is the channel through which the same question is answered.",
+     "bad_fit": "sp-2024-0031: device-type data quality is neither question design nor respondent validity",
+     "not_combination": "Mode effects mix measurement and selection but are a standard, separate TSE component"
+    },
+    "parent": "MEAS"
+   },
+   {
+    "id": "REP.selection.frame",
+    "label": "Frame coverage and unit identification",
+    "definition": "The sampling frame omits, duplicates or cannot address some units (e.g., drop points in address frames).",
+    "introduced_by": "sp-2025-0014",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "REP.selection.nonprob"
+     ],
+     "distinctness_test": "A probability design whose frame is imperfect, versus samples with no known selection probabilities.",
+     "bad_fit": "sp-2025-0014: drop points are a frame problem in probability ABS designs, not nonprobability selection",
+     "not_combination": "Parent REP.selection would merge frame defects with self-selection, which have different estimators and assumptions"
+    },
+    "parent": "REP.selection"
+   },
+   {
+    "id": "REP.nonresponse.attrition",
+    "label": "Panel attrition and loss to follow-up",
+    "definition": "Previously recruited sample members cannot be located or decline in later waves.",
+    "introduced_by": "sp-2025-0015",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "REP.nonresponse.unit_mnar",
+      "REP.nonresponse.item"
+     ],
+     "distinctness_test": "About retaining or relocating known units across waves; unit_mnar is about why first contact fails; item is about skipped questions.",
+     "bad_fit": "sp-2025-0015: locating respondents on social media for follow-up is neither first-contact nonresponse nor item nonresponse",
+     "not_combination": "Parent REP.nonresponse would merge cross-sectional refusal with longitudinal locating, which have different auxiliary data (prior-wave answers) and methods"
+    },
+    "parent": "REP.nonresponse"
+   }
+  ],
+  "structure": [
+   {
+    "id": "S.identification",
+    "label": "Identification",
+    "definition": "Would infinite data from this design pin the quantity down? If not, it is identification.",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "S.estimation",
+    "label": "Efficient estimation with auxiliary information",
+    "definition": "Identified, but the question is how well an estimator uses the data (bias, MSE, double robustness).",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "S.uncertainty",
+    "label": "Variance and uncertainty quantification",
+    "definition": "About whether reported intervals or standard errors are valid (coverage, variance estimation).",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "S.decision",
+    "label": "Testing and decisions under error constraints",
+    "definition": "A yes/no or flag decision whose false-positive and false-negative rates matter.",
+    "introduced_by": "sp-2025-0011",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "S.latent",
+    "label": "Latent measurement models",
+    "definition": "The target is unobserved and measured through indicators (IRT, latent class, invariance).",
+    "introduced_by": "sp-2025-0011",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "S.computation",
+    "label": "Computation and approximation",
+    "definition": "The model is clear; the obstacle is computing it (likelihood cost, MCMC, approximations).",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "S.robustness",
+    "label": "Robustness and sensitivity",
+    "definition": "How conclusions change as assumptions, priors or tuning change.",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "S.descriptive",
+    "label": "Descriptive, no inferential structure",
+    "definition": "Reports prevalences or associations with no estimator or identification argument.",
+    "introduced_by": "sp-2025-0011",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "S.experiment",
+    "label": "Randomized design experiments",
+    "definition": "The quantity is a contrast between randomly assigned survey design arms; identification comes from randomization, and the questions are effect size, power, multiplicity and heterogeneity.",
+    "introduced_by": "jssam-smae042",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "S.estimation",
+      "S.decision",
+      "S.identification"
+     ],
+     "distinctness_test": "Ask: is the target a contrast between randomly assigned design arms? Estimation uses auxiliary data for population quantities; decision is about flagging units; identification asks what data can reveal without randomization.",
+     "bad_fit": "jssam-smae042 and sp-2025-0009: split-ballot and mailing experiments were forced into 'decision' or 'estimation', losing their shared design-based structure (power, allocation, multiplicity, subgroup effects)",
+     "not_combination": "Estimation + decision would also tag observational comparisons; randomization is what defines this class and what its theory rests on"
+    }
+   }
+  ],
+  "regime": [
+   {
+    "id": "R.probability",
+    "label": "Probability sample survey",
+    "definition": "Data from a sample drawn with known selection probabilities.",
+    "introduced_by": "sp-2025-0011",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "R.nonprobability",
+    "label": "Nonprobability / opt-in sample",
+    "definition": "Data from a sample without known selection probabilities.",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "R.multisource",
+    "label": "Several sources combined (survey + external totals or frames)",
+    "definition": "A survey combined with external totals, frames, registers or other samples.",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "R.aggregate",
+    "label": "Aggregate or administrative tables only",
+    "definition": "Only published tables or administrative aggregates are available.",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "R.process",
+    "label": "Paradata, audio or device metadata",
+    "definition": "Process data about how responses were produced: paradata, audio, device or session metadata.",
+    "introduced_by": "sp-2025-0016",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "R.synthetic",
+    "label": "Simulated or synthetic data",
+    "definition": "Simulated or synthetic data generated by the authors.",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   }
+  ],
+  "method": [
+   {
+    "id": "EST",
+    "label": "Estimation",
+    "definition": "",
+    "introduced_by": "seed",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": null
+   },
+   {
+    "id": "EST.weight",
+    "label": "Weighting",
+    "definition": "",
+    "introduced_by": "seed",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "EST.weight.poststrat",
+    "label": "Poststratification",
+    "definition": "",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "merged",
+    "merged_into": "EST.weight.calibration",
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "EST.weight"
+   },
+   {
+    "id": "EST.weight.raking",
+    "label": "Raking",
+    "definition": "",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "merged",
+    "merged_into": "EST.weight.calibration",
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "EST.weight"
+   },
+   {
+    "id": "EST.model",
+    "label": "Model-based prediction",
+    "definition": "",
+    "introduced_by": "seed",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "EST.model.rp",
+    "label": "Regression poststratification / MRP",
+    "definition": "",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "EST.model"
+   },
+   {
+    "id": "EST.model.trees",
+    "label": "Bayesian tree ensembles (BART, SBART)",
+    "definition": "",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "EST.model"
+   },
+   {
+    "id": "EST.model.multilevel",
+    "label": "Hierarchical / multilevel models",
+    "definition": "",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "EST.model"
+   },
+   {
+    "id": "EST.model.fnch",
+    "label": "Noncentral hypergeometric models",
+    "definition": "",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "EST.model"
+   },
+   {
+    "id": "EST.model.mixture",
+    "label": "Mixture / contamination models",
+    "definition": "",
+    "introduced_by": "sp-2025-0016",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "EST.model"
+   },
+   {
+    "id": "EST.model.latent",
+    "label": "Latent variable models (IRT, latent class)",
+    "definition": "",
+    "introduced_by": "sp-2025-0011",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "EST.model"
+   },
+   {
+    "id": "EST.prop",
+    "label": "Propensity score methods",
+    "definition": "",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "EST.dr",
+    "label": "Doubly robust / debiased estimators",
+    "definition": "",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "EST.impute",
+    "label": "Multiple imputation",
+    "definition": "",
+    "introduced_by": "sp-2025-0011",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "EST.partialid",
+    "label": "Partial identification / bounds",
+    "definition": "",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "COMP",
+    "label": "Computation",
+    "definition": "",
+    "introduced_by": "seed",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": null
+   },
+   {
+    "id": "COMP.mcmc",
+    "label": "MCMC",
+    "definition": "",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "COMP"
+   },
+   {
+    "id": "COMP.abc",
+    "label": "Approximate Bayesian computation",
+    "definition": "",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "COMP"
+   },
+   {
+    "id": "COMP.asymptotic",
+    "label": "Asymptotic / saddlepoint approximation",
+    "definition": "",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "COMP"
+   },
+   {
+    "id": "TEST",
+    "label": "Testing and assessment",
+    "definition": "",
+    "introduced_by": "seed",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": null
+   },
+   {
+    "id": "TEST.classical",
+    "label": "Classical tests (t, chi-square, correlation)",
+    "definition": "",
+    "introduced_by": "sp-2025-0011",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "TEST"
+   },
+   {
+    "id": "TEST.equivalence",
+    "label": "Equivalence testing (TOST)",
+    "definition": "",
+    "introduced_by": "sp-2025-0011",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "TEST"
+   },
+   {
+    "id": "TEST.permutation",
+    "label": "Permutation / exact tests",
+    "definition": "",
+    "introduced_by": "sp-2024-0021",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "TEST"
+   },
+   {
+    "id": "TEST.ppc",
+    "label": "Posterior predictive checks",
+    "definition": "",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "TEST"
+   },
+   {
+    "id": "TEST.sensitivity",
+    "label": "Sensitivity analysis",
+    "definition": "",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "TEST"
+   },
+   {
+    "id": "DETECT",
+    "label": "Detection and classification",
+    "definition": "",
+    "introduced_by": "seed",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": null
+   },
+   {
+    "id": "DETECT.rules",
+    "label": "Rule-based checks (attention, honeypot, CAPTCHA)",
+    "definition": "",
+    "introduced_by": "sp-2025-0016",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "DETECT"
+   },
+   {
+    "id": "DETECT.paradata",
+    "label": "Paradata and device metadata",
+    "definition": "",
+    "introduced_by": "sp-2025-0016",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "DETECT"
+   },
+   {
+    "id": "DETECT.knowledge",
+    "label": "Knowledge-gap items (reverse shibboleths)",
+    "definition": "",
+    "introduced_by": "sp-2025-0016",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "DETECT"
+   },
+   {
+    "id": "DETECT.consistency",
+    "label": "Consistency checks",
+    "definition": "",
+    "introduced_by": "sp-2025-0016",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "DETECT"
+   },
+   {
+    "id": "DETECT.audio_ml",
+    "label": "Audio / speech ML pipelines",
+    "definition": "",
+    "introduced_by": "sp-2024-0021",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "DETECT"
+   },
+   {
+    "id": "DETECT.ranking",
+    "label": "Ranking and top-k flagging",
+    "definition": "",
+    "introduced_by": "sp-2024-0021",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "DETECT"
+   },
+   {
+    "id": "DETECT.rank_aggregation",
+    "label": "Rank aggregation",
+    "definition": "",
+    "introduced_by": "sp-2024-0021",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "DETECT"
+   },
+   {
+    "id": "THEORY",
+    "label": "Theoretical analysis",
+    "definition": "",
+    "introduced_by": "seed",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": null
+   },
+   {
+    "id": "THEORY.decision",
+    "label": "Bayes decision theory (PPV, error rates)",
+    "definition": "",
+    "introduced_by": "sp-2025-0016",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "THEORY"
+   },
+   {
+    "id": "THEORY.game",
+    "label": "Game theory / adversarial models",
+    "definition": "",
+    "introduced_by": "sp-2025-0016",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "THEORY"
+   },
+   {
+    "id": "THEORY.design",
+    "label": "Optimal design",
+    "definition": "",
+    "introduced_by": "sp-2025-0016",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "THEORY"
+   },
+   {
+    "id": "EVAL",
+    "label": "Evaluation designs",
+    "definition": "",
+    "introduced_by": "seed",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": null
+   },
+   {
+    "id": "EVAL.simulation",
+    "label": "Monte Carlo simulation study",
+    "definition": "",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "EVAL"
+   },
+   {
+    "id": "EVAL.agent_sim",
+    "label": "Agent-based simulation (AI completes survey)",
+    "definition": "",
+    "introduced_by": "sp-2025-0016",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "EVAL"
+   },
+   {
+    "id": "EVAL.descriptive",
+    "label": "Descriptive / correlational analysis",
+    "definition": "",
+    "introduced_by": "sp-2025-0011",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "EVAL"
+   },
+   {
+    "id": "EVAL.qualitative",
+    "label": "Qualitative thematic analysis",
+    "definition": "",
+    "introduced_by": "sp-2025-0011",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "parent": "EVAL"
+   },
+   {
+    "id": "EVAL.experiment",
+    "label": "Randomized survey experiment (split-ballot, mailing arms)",
+    "definition": "Respondents or sample cases are randomly assigned to design variants.",
+    "introduced_by": "jssam-smae042",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EVAL.simulation",
+      "EVAL.descriptive"
+     ],
+     "distinctness_test": "Real respondents randomized to arms, unlike simulation (synthetic) or descriptive (no assignment).",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EVAL"
+   },
+   {
+    "id": "EST.model.glm",
+    "label": "Regression models (linear, logistic, multinomial)",
+    "definition": "Generalized linear models for an outcome given covariates.",
+    "introduced_by": "jssam-smae042",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.model.multilevel",
+      "EST.model.rp"
+     ],
+     "distinctness_test": "Single-level regression used for association or adjustment, not poststratification and without random effects.",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST.model"
+   },
+   {
+    "id": "EST.weight.calibration",
+    "label": "Calibration weighting to benchmarks",
+    "definition": "Weights adjusted so weighted totals match external benchmarks (GREG, raking or other calibration).",
+    "introduced_by": "jssam-smae042",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [
+     "Raking",
+     "Poststratification"
+    ],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.weight.raking",
+      "EST.weight.poststrat"
+     ],
+     "distinctness_test": "General calibration family; raking and poststratification are special cases kept separately when a paper names them.",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST.weight"
+   },
+   {
+    "id": "TEST.multiplicity",
+    "label": "Multiple-testing correction (FWER, FDR)",
+    "definition": "Adjusting significance across many tests (Bonferroni, Holm, Benjamini-Hochberg).",
+    "introduced_by": "jssam-smae042",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "TEST.classical",
+      "TEST.equivalence"
+     ],
+     "distinctness_test": "Controls error across a family of tests rather than performing one test.",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "TEST"
+   },
+   {
+    "id": "DETECT.quality_indicators",
+    "label": "Response-quality indicators (straightlining, speeding, nonsubstantive answers)",
+    "definition": "Indices computed from answers to flag low-effort responding.",
+    "introduced_by": "sp-2024-0031",
+    "date": "2026-11-30",
+    "status": "provisional",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "DETECT.consistency",
+      "DETECT.paradata"
+     ],
+     "distinctness_test": "Computed from answer patterns, not from contradictions between answers (consistency) or from process data (paradata).",
+     "bad_fit": null,
+     "not_combination": null,
+     "review_notes": [
+      {
+       "date": "2026-11-30",
+       "decision": "keep provisional",
+       "why": "one paper so far; distinct from consistency checks and paradata; straightlining recurs in the literature"
+      }
+     ]
+    },
+    "parent": "DETECT"
+   },
+   {
+    "id": "EVAL.cognitive",
+    "label": "Cognitive interviewing and qualitative pretesting",
+    "definition": "Think-aloud and probing interviews to learn how respondents interpret and answer questions.",
+    "introduced_by": "sp-2025-0003",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EVAL.qualitative",
+      "EVAL.descriptive"
+     ],
+     "distinctness_test": "Probes the response process for specific questions; thematic analysis codes open text without probing the question-answer process.",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EVAL"
+   },
+   {
+    "id": "TEST.reliability",
+    "label": "Reliability estimation (alpha, omega, intercoder agreement)",
+    "definition": "Estimating consistency of a scale or of coders.",
+    "introduced_by": "sp-2025-0002",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "TEST.classical",
+      "EST.model.latent"
+     ],
+     "distinctness_test": "Estimates a reliability coefficient rather than testing a group difference or fitting a full latent model.",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "TEST"
+   },
+   {
+    "id": "EST.frame",
+    "label": "Frame construction, unit imputation and substitution",
+    "definition": "Building or repairing a sampling frame: imputing unit identifiers, substituting units, deduplicating.",
+    "introduced_by": "sp-2025-0014",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.impute",
+      "EST.weight"
+     ],
+     "distinctness_test": "Acts on the frame before data collection, not on missing survey values (imputation) or on weights after collection.",
+     "bad_fit": null,
+     "not_combination": null,
+     "review_notes": [
+      {
+       "date": "2026-11-30",
+       "decision": "keep provisional",
+       "why": "one paper; frame repair is a distinct estimation stage"
+      }
+     ]
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "EST.capture_recapture",
+    "label": "Capture-recapture and unseen-species estimation",
+    "definition": "Estimating the number of unobserved units or problems from overlap or frequency patterns among observed ones.",
+    "introduced_by": "sp-2025-0013",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.model.fnch",
+      "THEORY.decision"
+     ],
+     "distinctness_test": "Estimates an unknown total from detection patterns; FNCH models biased sampling of known groups; decision theory sets thresholds.",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "EST.linkage",
+    "label": "Record linkage and entity matching",
+    "definition": "Deciding whether records or accounts refer to the same person, and estimating match error.",
+    "introduced_by": "sp-2025-0015",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.frame",
+      "DETECT.consistency"
+     ],
+     "distinctness_test": "Matches entities across sources; frame work builds the sampling list; consistency checks compare answers within one record.",
+     "bad_fit": null,
+     "not_combination": null,
+     "review_notes": [
+      {
+       "date": "2026-11-30",
+       "decision": "keep provisional",
+       "why": "one paper; record linkage has its own error theory (Fellegi-Sunter)"
+      }
+     ]
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "EST.dualframe",
+    "label": "Multiple-frame estimation (dual-frame compositing)",
+    "definition": "Combining samples from overlapping frames with selection probabilities and overlap adjustment (Hartley, single-frame, compositing estimators).",
+    "introduced_by": "sp-2025-0018",
+    "date": "2026-11-30",
+    "status": "provisional",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.weight.calibration",
+      "EST.frame"
+     ],
+     "distinctness_test": "Weights account for membership in several frames; calibration aligns to benchmarks; frame work repairs one list.",
+     "bad_fit": null,
+     "not_combination": null,
+     "review_notes": [
+      {
+       "date": "2026-11-30",
+       "decision": "keep provisional",
+       "why": "one paper; multiple-frame estimators are a distinct family"
+      }
+     ]
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "EVAL.translation",
+    "label": "Translation and cross-cultural adaptation (TRAPD)",
+    "definition": "Team translation, review, adjudication, pretest and documentation of source questionnaires.",
+    "introduced_by": "sp-2025-0017",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EVAL.cognitive"
+     ],
+     "distinctness_test": "Produces equivalent target-language instruments; cognitive interviewing tests how they are understood.",
+     "bad_fit": null,
+     "not_combination": null,
+     "review_notes": [
+      {
+       "date": "2026-11-30",
+       "decision": "keep provisional",
+       "why": "one paper; TRAPD is a standard named procedure"
+      }
+     ]
+    },
+    "parent": "EVAL"
+   },
+   {
+    "id": "EST.decomposition",
+    "label": "Decomposition of change or gaps (Oaxaca-Blinder, composition vs coefficient)",
+    "definition": "Splits a change in a mean or a group gap into parts due to changing composition and changing coefficients or effects",
+    "introduced_by": "poq-nfag035",
+    "date": "2026-12-01",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.model.glm",
+      "TEST.sensitivity"
+     ],
+     "distinctness_test": "GLM fits one model; decomposition compares fitted models across periods or groups and apportions the difference",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "SAMP.balanced",
+    "label": "Balanced and spatially balanced sampling designs",
+    "definition": "Probability sampling algorithms that control inclusion probabilities while spreading the sample over auxiliary or geographic space (cube, SCPS, local pivotal, stream versions)",
+    "introduced_by": "jssam-smag039",
+    "date": "2026-12-01",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "THEORY.design",
+      "EST.frame"
+     ],
+     "distinctness_test": "optimal design chooses allocations or arms; frame work repairs the list; this is the selection algorithm and its inclusion-probability properties",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": null
+   },
+   {
+    "id": "EST.variance",
+    "label": "Design-based variance estimation and resampling (bootstrap, jackknife, linearization)",
+    "definition": "Estimating the sampling variance of survey estimators by linearization or replication methods that reflect the design",
+    "introduced_by": "jssam-smaf036",
+    "date": "2026-12-01",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "SAMP.balanced",
+      "TEST.classical"
+     ],
+     "distinctness_test": "concerns uncertainty of a given estimator under the design, not the selection algorithm or a hypothesis test",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "EST.sae",
+    "label": "Small area estimation (area-level Fay-Herriot, unit-level, M-quantile)",
+    "definition": "Predicting domain quantities by borrowing strength across areas through area- or unit-level models fitted to direct survey estimates",
+    "introduced_by": "jssam-smaf050",
+    "date": "2026-12-01",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.model.multilevel",
+      "EST.model.rp"
+     ],
+     "distinctness_test": "multilevel is a general model class; rp poststratifies to population cells; SAE targets area-level predictors with design-based direct estimates and their sampling variances",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "EST.did",
+    "label": "Difference-in-differences, event-study and before-after designs",
+    "definition": "Effects of an intervention estimated by comparing changes over time between treated and comparison units, including staggered adoption and before-after randomization designs",
+    "introduced_by": "jrsssa-qnaf198",
+    "date": "2026-12-01",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.decomposition",
+      "TEST.permutation"
+     ],
+     "distinctness_test": "decomposition splits a gap into parts; permutation is a testing technique; DiD is an identification design using time and group contrasts",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "EST.rr",
+    "label": "Randomized response and indirect questioning estimators",
+    "definition": "Crosswise, randomized response and similar designs that mask individual answers to sensitive questions, with prevalence estimators that undo the masking",
+    "introduced_by": "jssam-smag004",
+    "date": "2026-12-01",
+    "status": "provisional",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.model.mixture",
+      "EST.partialid"
+     ],
+     "distinctness_test": "mixture models are generic; partial id gives bounds; rr estimators invert a known randomization device",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "EST.model.spatial",
+    "label": "Spatial and spatio-temporal random-effects or smoothing models",
+    "definition": "Models whose random effects or smooth terms encode dependence across areas or time (CAR/ICAR, Gaussian processes, spatial smoothing, disaggregation)",
+    "introduced_by": "jrsssa-qnaf190",
+    "date": "2026-12-01",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.model.multilevel",
+      "EST.sae"
+     ],
+     "distinctness_test": "Multilevel models nest units without a neighbourhood structure; SAE is the inferential goal, not the dependence model",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST.model"
+   },
+   {
+    "id": "EST.text",
+    "label": "Text-as-data models",
+    "definition": "Topic models and weakly supervised or embedding-based classification of free text",
+    "introduced_by": "jrsssa-qnaf187",
+    "date": "2026-12-01",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.model.mixture",
+      "DETECT.audio_ml"
+     ],
+     "distinctness_test": "Mixture covers generic latent clusters; text methods have document-term likelihoods or seed-word supervision",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "EST.hte",
+    "label": "Heterogeneous effect and policy learning",
+    "definition": "Estimation of conditional average treatment effects and data-driven treatment or allocation rules (causal forests, BART CATE, policy trees, chance-constrained policies)",
+    "introduced_by": "jrsssa-qnaf114",
+    "date": "2026-12-01",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.dr",
+      "THEORY.decision"
+     ],
+     "distinctness_test": "DR covers average-effect estimators; decision theory covers loss-based rules without effect heterogeneity estimation",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "EST.iv",
+    "label": "Instrumental variables and natural experiments",
+    "definition": "Identification from an instrument or as-if random assignment that shifts exposure (lottery, random pairing numbers, eligibility cutoffs)",
+    "introduced_by": "jrsssa-qnaf065",
+    "date": "2026-12-01",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.did",
+      "EST.partialid"
+     ],
+     "distinctness_test": "DiD uses parallel trends; IV uses an excluded instrument",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "EST.synthesis",
+    "label": "Evidence synthesis across individual and aggregate sources",
+    "definition": "Joint models combining individual-level data with aggregate summaries or several public sources (multilevel network meta-regression, Bayesian evidence synthesis)",
+    "introduced_by": "jrsssa-qnaf169",
+    "date": "2026-12-01",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.dualframe",
+      "EST.linkage"
+     ],
+     "distinctness_test": "Dual-frame and linkage combine unit-level records; synthesis integrates aggregate likelihoods",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST"
+   }
+  ],
+  "assumption": [
+   {
+    "id": "A.ignorable",
+    "label": "Ignorable selection / MAR given covariates",
+    "definition": "",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "A.overlap",
+    "label": "Overlap / positivity",
+    "definition": "",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "A.mnar_outcome_only",
+    "label": "Response depends only on the outcome class",
+    "definition": "",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "A.srs",
+    "label": "Simple random sampling design",
+    "definition": "",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "A.homogeneous",
+    "label": "Homogeneous response within groups",
+    "definition": "",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "A.stationary",
+    "label": "Selection mechanism stable over time",
+    "definition": "",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "A.no_meas_error",
+    "label": "No measurement error / truthful reports",
+    "definition": "",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-11-30",
+    "status": "split",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review.",
+     "review_notes": [
+      {
+       "date": "2026-11-30",
+       "decision": "split candidate for next review",
+       "why": "9 papers; covers truthful reporting, incomplete logging, coder error and misclassification of indicators, which produce weak method transfers (e.g., capture-recapture to 7 papers)"
+      }
+     ]
+    },
+    "split_into": [
+     "A.truthful_reports",
+     "A.no_classification_error"
+    ]
+   },
+   {
+    "id": "A.external_known",
+    "label": "External population totals known exactly",
+    "definition": "",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "A.gaussian",
+    "label": "Gaussian i.i.d. errors",
+    "definition": "",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "A.independent_units",
+    "label": "Independent observations (no interviewer/cluster effects)",
+    "definition": "",
+    "introduced_by": "sp-2024-0021",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "A.unidimensional",
+    "label": "Item sum measures one construct",
+    "definition": "",
+    "introduced_by": "sp-2025-0011",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "A.invariance",
+    "label": "Measures comparable across languages/groups",
+    "definition": "",
+    "introduced_by": "sp-2024-0021",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "A.detector_indep",
+    "label": "Detectors' errors independent",
+    "definition": "",
+    "introduced_by": "sp-2025-0016",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "A.agent_representative",
+    "label": "Tested agent represents future agents",
+    "definition": "",
+    "introduced_by": "sp-2025-0016",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "A.random_assignment",
+    "label": "Valid random assignment (comparable arms)",
+    "definition": "Arms differ only by the design variant; assignment was random and implemented as planned.",
+    "introduced_by": "jssam-smae042",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.ignorable"
+     ],
+     "distinctness_test": "Holds by design in experiments; ignorability is an untestable assumption about observational selection.",
+     "bad_fit": null,
+     "not_combination": null
+    }
+   },
+   {
+    "id": "A.correct_spec",
+    "label": "Correctly specified regression model",
+    "definition": "The mean function (link, functional form, included covariates) is correct.",
+    "introduced_by": "sp-2025-0009",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.gaussian"
+     ],
+     "distinctness_test": "About the form of the mean function; Gaussian is about the error distribution.",
+     "bad_fit": null,
+     "not_combination": null
+    }
+   },
+   {
+    "id": "A.proxy_valid",
+    "label": "Indicator is a valid proxy for the target construct",
+    "definition": "A single observed indicator (e.g., straightlining, past participation rate) measures the latent construct it stands for.",
+    "introduced_by": "sp-2024-0031",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.unidimensional",
+      "A.no_meas_error"
+     ],
+     "distinctness_test": "About one indicator standing in for a construct; unidimensional is about summing items; no_meas_error is about truthful reporting.",
+     "bad_fit": null,
+     "not_combination": null
+    }
+   },
+   {
+    "id": "A.no_carryover",
+    "label": "No carryover or learning between repeated measurements",
+    "definition": "In within-person or repeated designs, earlier exposure does not change later responses.",
+    "introduced_by": "sp-2025-0013",
+    "date": "2026-11-30",
+    "status": "provisional",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.independent_units",
+      "A.stationary"
+     ],
+     "distinctness_test": "About the same person measured twice; independent_units is about clustering across people; stationary is about the population process over time.",
+     "bad_fit": null,
+     "not_combination": null,
+     "review_notes": [
+      {
+       "date": "2026-11-30",
+       "decision": "keep provisional",
+       "why": "one paper; within-person designs recur in usability and panel testing"
+      }
+     ]
+    }
+   },
+   {
+    "id": "A.overlap_known",
+    "label": "Frame membership known for overlap adjustment",
+    "definition": "Each respondent's membership in every sampling frame is known without error.",
+    "introduced_by": "sp-2025-0018",
+    "date": "2026-11-30",
+    "status": "provisional",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.external_known",
+      "A.no_meas_error"
+     ],
+     "distinctness_test": "About frame membership indicators used in weighting, not population totals or survey answers.",
+     "bad_fit": null,
+     "not_combination": null,
+     "review_notes": [
+      {
+       "date": "2026-11-30",
+       "decision": "keep provisional",
+       "why": "one paper; needed by any dual-frame design"
+      }
+     ]
+    }
+   },
+   {
+    "id": "A.cardinal_scale",
+    "label": "Ordinal responses treated as an interval scale",
+    "definition": "Group means of ordinal or Likert responses are compared as if category codes were equally spaced cardinal values",
+    "introduced_by": "poq-nfag035",
+    "date": "2026-12-01",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.correct_spec",
+      "A.invariance"
+     ],
+     "distinctness_test": "correct_spec concerns the regression model; invariance concerns comparability across groups; this concerns the scale's spacing within one group",
+     "bad_fit": null,
+     "not_combination": null
+    }
+   },
+   {
+    "id": "A.truthful_reports",
+    "label": "Respondents report accurately (no misreporting or response error in answers)",
+    "definition": "Self-reported answers equal the true value up to negligible error: no over/underreporting, strategic answering, social desirability or unreliable continuous measures",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-12-01",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.no_meas_error",
+      "A.proxy_valid"
+     ],
+     "distinctness_test": "concerns error in what a respondent reports on a continuous or self-report scale, not misclassification of units by codes, flags, coders or judges",
+     "bad_fit": null,
+     "not_combination": null
+    }
+   },
+   {
+    "id": "A.no_classification_error",
+    "label": "Categorical codes, flags or judgments classify units correctly",
+    "definition": "A binary or categorical indicator assigned to a unit (screener, single-item group, coder or LLM judgment, logged event, match) equals the true class",
+    "introduced_by": "sp-2025-0001",
+    "date": "2026-12-01",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.no_meas_error",
+      "A.detector_indep"
+     ],
+     "distinctness_test": "concerns misclassification of a categorical label (sensitivity/specificity), not continuous response error; detector_indep concerns dependence between several detectors",
+     "bad_fit": null,
+     "not_combination": null
+    }
+   },
+   {
+    "id": "A.parallel_trends",
+    "label": "Parallel trends / no local time trend",
+    "definition": "Absent treatment, treated and comparison units would follow the same trend, or outcomes would not trend within a short window",
+    "introduced_by": "jrsssa-qnaf198",
+    "date": "2026-12-01",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.stationary",
+      "A.ignorable"
+     ],
+     "distinctness_test": "stationary concerns the selection mechanism over time; ignorable concerns selection on covariates; this concerns untreated outcome trends",
+     "bad_fit": null,
+     "not_combination": null
+    }
+   },
+   {
+    "id": "A.known_sampling_variance",
+    "label": "Sampling variances of direct estimates treated as known",
+    "definition": "Area-level models plug in estimated sampling variances of direct estimates as if known",
+    "introduced_by": "jssam-smaf050",
+    "date": "2026-12-01",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.external_known",
+      "A.gaussian"
+     ],
+     "distinctness_test": "external_known concerns population totals; gaussian concerns error shape; this concerns the variance of each direct estimate",
+     "bad_fit": null,
+     "not_combination": null
+    }
+   },
+   {
+    "id": "A.exclusion",
+    "label": "Instrument exclusion and monotonicity",
+    "definition": "The instrument affects outcomes only through exposure and shifts exposure in one direction",
+    "introduced_by": "jrsssa-qnaf114",
+    "date": "2026-12-01",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.random_assignment",
+      "A.ignorable"
+     ],
+     "distinctness_test": "Random assignment of the instrument does not imply exclusion",
+     "bad_fit": null,
+     "not_combination": null
+    }
+   },
+   {
+    "id": "A.identifying_constraint",
+    "label": "Arbitrary identifying constraint or normalisation",
+    "definition": "Estimates depend on a normalisation chosen to resolve non-identification (APC drift constraint, factor rotation, sum-to-zero on intrinsic CAR effects, truncated misclassification priors)",
+    "introduced_by": "jrsssa-qnaf207",
+    "date": "2026-12-01",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.correct_spec",
+      "A.external_known"
+     ],
+     "distinctness_test": "A correctly specified model can still be unidentified; the constraint is a choice, not a data fact",
+     "bad_fit": null,
+     "not_combination": null
+    }
+   }
+  ],
+  "estimand": [
+   {
+    "id": "E.fp_mean",
+    "label": "Finite-population mean / subgroup mean",
+    "definition": "",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "E.composition",
+    "label": "Population composition / proportions",
+    "definition": "",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "E.odds_ratio",
+    "label": "Response odds ratio",
+    "definition": "",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "E.association",
+    "label": "Association between variables",
+    "definition": "",
+    "introduced_by": "sp-2025-0011",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "E.item_rank",
+    "label": "Item difficulty ranking",
+    "definition": "",
+    "introduced_by": "sp-2024-0021",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "E.detector_rates",
+    "label": "Detector sensitivity / specificity / PPV",
+    "definition": "",
+    "introduced_by": "sp-2025-0016",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "E.effect",
+    "label": "Effect of a design choice (contrast between arms)",
+    "definition": "Difference in an outcome between survey design variants.",
+    "introduced_by": "jssam-smae042",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "E.association",
+      "E.composition"
+     ],
+     "distinctness_test": "A causal contrast between design arms, not an association in observational data or a population share.",
+     "bad_fit": null,
+     "not_combination": null
+    }
+   },
+   {
+    "id": "E.response_rate",
+    "label": "Response rate or yield",
+    "definition": "Share of sampled or invited cases that respond, overall or by group.",
+    "introduced_by": "sp-2025-0009",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "E.composition"
+     ],
+     "distinctness_test": "A property of the data collection, not of the target population.",
+     "bad_fit": null,
+     "not_combination": null
+    }
+   },
+   {
+    "id": "E.inequality",
+    "label": "Inequality index (Gini, Theil, Atkinson, quantile ratio)",
+    "definition": "Scalar summary of the dispersion of an income-type distribution in a finite population or domain",
+    "introduced_by": "jssam-smaf024",
+    "date": "2026-12-01",
+    "status": "provisional",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "E.fp_mean",
+      "E.composition"
+     ],
+     "distinctness_test": "a nonlinear functional of the whole distribution, not a mean or a share",
+     "bad_fit": null,
+     "not_combination": null
+    }
+   },
+   {
+    "id": "E.treatment_effect",
+    "label": "Causal effect of an exposure or policy (ATT, ATE, attributable fraction)",
+    "definition": "Effect of a non-survey intervention or exposure estimated from observational or quasi-experimental data",
+    "introduced_by": "jrsssa-qnaf198",
+    "date": "2026-12-01",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "E.effect",
+      "E.association"
+     ],
+     "distinctness_test": "E.effect is a contrast between randomized survey design arms; association has no causal claim",
+     "bad_fit": null,
+     "not_combination": null
+    }
+   },
+   {
+    "id": "E.prediction",
+    "label": "Prediction of unobserved values or future periods",
+    "definition": "Out-of-sample prediction, nowcast or forecast of unit, area or period values (households at unsampled addresses, mortality gaps, latent infections)",
+    "introduced_by": "jrsssa-qnaf181",
+    "date": "2026-12-01",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "E.fp_mean",
+      "E.composition"
+     ],
+     "distinctness_test": "Targets individual or future values, not a finite-population mean or share",
+     "bad_fit": null,
+     "not_combination": null
+    }
+   }
+  ],
+  "property": [
+   {
+    "id": "P.consistency",
+    "label": "Consistency / posterior concentration",
+    "definition": "",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "provable": true
+   },
+   {
+    "id": "P.coverage",
+    "label": "Nominal interval coverage",
+    "definition": "",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "provable": true
+   },
+   {
+    "id": "P.double_robust",
+    "label": "Double robustness",
+    "definition": "",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "provable": true
+   },
+   {
+    "id": "P.efficiency",
+    "label": "Efficiency (MSE) advantage",
+    "definition": "",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "provable": true
+   },
+   {
+    "id": "P.identifiability",
+    "label": "Identifiability",
+    "definition": "",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "provable": true
+   },
+   {
+    "id": "P.scalability",
+    "label": "Computational scalability",
+    "definition": "",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "provable": true
+   },
+   {
+    "id": "P.stability",
+    "label": "Stability / robustness to tuning and priors",
+    "definition": "",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "provable": true
+   },
+   {
+    "id": "P.error_control",
+    "label": "False-positive / error-rate control",
+    "definition": "",
+    "introduced_by": "jssam-smae041",
+    "date": "2026-11-30",
+    "status": "split",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "provable": true,
+    "split_into": [
+     "P.test_validity",
+     "P.classification_error"
+    ]
+   },
+   {
+    "id": "P.validity",
+    "label": "Validity against ground truth",
+    "definition": "A measure, tool or design captures what it claims to (construct, criterion or practical validity). Consistency of reported numbers is P.reporting.",
+    "introduced_by": "sp-2025-0011",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review.",
+     "revisions": [
+      {
+       "date": "2026-11-30",
+       "change": "narrowed",
+       "reason": "7 limitations about text/table disagreement moved to P.reporting"
+      }
+     ]
+    },
+    "provable": false
+   },
+   {
+    "id": "P.unidimensionality",
+    "label": "Unidimensionality of a score",
+    "definition": "",
+    "introduced_by": "sp-2025-0011",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "provable": true
+   },
+   {
+    "id": "P.causal",
+    "label": "Causal interpretation",
+    "definition": "",
+    "introduced_by": "sp-2025-0011",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "provable": false
+   },
+   {
+    "id": "P.generalizability",
+    "label": "Generalizability beyond the tested setting",
+    "definition": "",
+    "introduced_by": "jssam-smab049",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "seed",
+     "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    },
+    "provable": false
+   },
+   {
+    "id": "P.power",
+    "label": "Adequate statistical power",
+    "definition": "The design can detect effects of the stated size; nulls are informative only with adequate power or equivalence tests.",
+    "introduced_by": "sp-2025-0009",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "P.error_control"
+     ],
+     "distinctness_test": "Controls false negatives (type II), while error_control concerns false positives.",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "provable": true
+   },
+   {
+    "id": "P.test_validity",
+    "label": "Valid hypothesis tests and multiplicity control",
+    "definition": "Reported significance is backed by a correct, stated test, and error is controlled across the family of tests (FWER or FDR).",
+    "introduced_by": "jssam-smae042",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "P.error_control",
+      "P.power"
+     ],
+     "distinctness_test": "Concerns inference about parameters across many tests; classification_error concerns how often individual units are flagged wrongly; power concerns false negatives.",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "provable": true
+   },
+   {
+    "id": "P.classification_error",
+    "label": "Classification error of flags, matches and detectors",
+    "definition": "Sensitivity, specificity, PPV or misclassification rates of a rule that labels individual units (respondents, items, records, mail pieces).",
+    "introduced_by": "sp-2025-0016",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "P.error_control",
+      "P.validity"
+     ],
+     "distinctness_test": "About errors in labelling units, not errors in testing hypotheses about parameters; validity is about whether a measure captures its construct.",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "provable": true
+   },
+   {
+    "id": "P.reporting",
+    "label": "Internal consistency and reproducibility of reported results",
+    "definition": "Reported counts, statistics and text agree with each other and can be recomputed from what is published.",
+    "introduced_by": "sp-2024-0034",
+    "date": "2026-11-30",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "P.validity",
+      "P.test_validity"
+     ],
+     "distinctness_test": "A checkable property of the paper's numbers, not of the measure (validity) or the test procedure (test_validity).",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "provable": true
+   }
+  ]
+ },
+ "log": [
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "error_source",
+   "id": "MEAS.instrument.order",
+   "by": "jssam-smae042"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "error_source",
+   "id": "MEAS.mode",
+   "by": "sp-2024-0031"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "structure",
+   "id": "S.experiment",
+   "by": "jssam-smae042"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "method",
+   "id": "EVAL.experiment",
+   "by": "jssam-smae042"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.model.glm",
+   "by": "jssam-smae042"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.weight.calibration",
+   "by": "jssam-smae042"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "method",
+   "id": "TEST.multiplicity",
+   "by": "jssam-smae042"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "method",
+   "id": "DETECT.quality_indicators",
+   "by": "sp-2024-0031"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "estimand",
+   "id": "E.effect",
+   "by": "jssam-smae042"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "estimand",
+   "id": "E.response_rate",
+   "by": "sp-2025-0009"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "property",
+   "id": "P.power",
+   "by": "sp-2025-0009"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.random_assignment",
+   "by": "jssam-smae042"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.correct_spec",
+   "by": "sp-2025-0009"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.proxy_valid",
+   "by": "sp-2024-0031"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "method",
+   "id": "EVAL.cognitive",
+   "by": "sp-2025-0003"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "method",
+   "id": "TEST.reliability",
+   "by": "sp-2025-0002"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "relabel",
+   "vocab": "error_source",
+   "id": "MEAS.instrument.order",
+   "reason": "widen to visual layout (sp-2024-0034)"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "error_source",
+   "id": "REP.selection.frame",
+   "by": "sp-2025-0014"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.frame",
+   "by": "sp-2025-0014"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.capture_recapture",
+   "by": "sp-2025-0013"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.no_carryover",
+   "by": "sp-2025-0013"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "error_source",
+   "id": "REP.nonresponse.attrition",
+   "by": "sp-2025-0015"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.linkage",
+   "by": "sp-2025-0015"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.dualframe",
+   "by": "sp-2025-0018"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "method",
+   "id": "EVAL.translation",
+   "by": "sp-2025-0017"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.overlap_known",
+   "by": "sp-2025-0018"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "property",
+   "id": "P.test_validity",
+   "by": "jssam-smae042"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "property",
+   "id": "P.classification_error",
+   "by": "sp-2025-0016"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "add",
+   "vocab": "property",
+   "id": "P.reporting",
+   "by": "sp-2024-0034"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "split",
+   "vocab": "property",
+   "id": "P.error_control",
+   "into": [
+    "P.test_validity",
+    "P.classification_error"
+   ],
+   "reason": "15-paper term mixed testing errors (9 papers) and unit-classification errors (8 papers), which rest on different theory"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "merge",
+   "vocab": "method",
+   "id": "EST.weight.raking",
+   "into": "EST.weight.calibration",
+   "reason": "single-paper term; raking is a calibration method; keeping it separate cut BART off from three calibration papers"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "merge",
+   "vocab": "method",
+   "id": "EST.weight.poststrat",
+   "into": "EST.weight.calibration",
+   "reason": "single-paper term; poststratification is calibration to cell counts"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "narrow",
+   "vocab": "property",
+   "id": "P.validity",
+   "into": "P.reporting (7 tags moved)"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "review",
+   "papers": 22,
+   "promoted": [
+    "error_source:MEAS.instrument.order",
+    "error_source:MEAS.mode",
+    "error_source:REP.selection.frame",
+    "error_source:REP.nonresponse.attrition",
+    "structure:S.experiment",
+    "method:EVAL.experiment",
+    "method:EST.model.glm",
+    "method:EST.weight.calibration",
+    "method:TEST.multiplicity",
+    "method:EVAL.cognitive",
+    "method:TEST.reliability",
+    "method:EST.capture_recapture",
+    "assumption:A.random_assignment",
+    "assumption:A.correct_spec",
+    "assumption:A.proxy_valid",
+    "estimand:E.effect",
+    "estimand:E.response_rate",
+    "property:P.power",
+    "property:P.test_validity",
+    "property:P.classification_error",
+    "property:P.reporting"
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "action": "review-notes",
+   "note": "Re-audited all provisional terms: none failed distinctness; single-use provisional terms kept with reasons"
+  },
+  {
+   "date": "2026-11-30",
+   "action": "note",
+   "id": "A.no_meas_error",
+   "note": "flagged as split candidate"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.decomposition",
+   "by": "poq-nfag035"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.cardinal_scale",
+   "by": "poq-nfag035"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "method",
+   "id": "SAMP.balanced",
+   "by": "jssam-smag039"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.variance",
+   "by": "jssam-smaf036"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "review",
+   "papers": 47,
+   "promoted": [
+    "method:EVAL.translation",
+    "method:EST.decomposition",
+    "method:SAMP.balanced",
+    "method:EST.variance",
+    "assumption:A.cardinal_scale"
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.truthful_reports",
+   "by": "jssam-smae041"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.no_classification_error",
+   "by": "sp-2025-0001"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "split",
+   "vocab": "assumption",
+   "id": "A.no_meas_error",
+   "into": [
+    "A.truthful_reports",
+    "A.no_classification_error"
+   ],
+   "reason": "47-paper review: 11 papers mixed continuous response error (errors-in-variables theory) with misclassification of categorical labels (sensitivity/specificity theory)"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.sae",
+   "by": "jssam-smaf050"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.did",
+   "by": "jrsssa-qnaf198"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.rr",
+   "by": "jssam-smag004"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "estimand",
+   "id": "E.inequality",
+   "by": "jssam-smaf024"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "estimand",
+   "id": "E.treatment_effect",
+   "by": "jrsssa-qnaf198"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.parallel_trends",
+   "by": "jrsssa-qnaf198"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.known_sampling_variance",
+   "by": "jssam-smaf050"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "review",
+   "papers": 72,
+   "promoted": [
+    "method:EST.linkage",
+    "method:EST.sae",
+    "method:EST.did",
+    "assumption:A.truthful_reports",
+    "assumption:A.no_classification_error",
+    "assumption:A.parallel_trends",
+    "assumption:A.known_sampling_variance",
+    "estimand:E.treatment_effect"
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.model.spatial",
+   "by": "jrsssa-qnaf190"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.text",
+   "by": "jrsssa-qnaf187"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.hte",
+   "by": "jrsssa-qnaf114"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.iv",
+   "by": "jrsssa-qnaf065"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.synthesis",
+   "by": "jrsssa-qnaf169"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "estimand",
+   "id": "E.prediction",
+   "by": "jrsssa-qnaf181"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.exclusion",
+   "by": "jrsssa-qnaf114"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.identifying_constraint",
+   "by": "jrsssa-qnaf207"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "review",
+   "papers": 97,
+   "promoted": [
+    "method:EST.frame",
+    "method:EST.model.spatial",
+    "method:EST.text",
+    "method:EST.hte",
+    "method:EST.iv",
+    "method:EST.synthesis",
+    "assumption:A.exclusion",
+    "assumption:A.identifying_constraint",
+    "estimand:E.prediction"
+   ]
+  }
+ ],
+ "encoding_conventions": [
+  "List a question's primary (fixing) method first in 'uses'; the method-transfer rule credits only the first specific method.",
+  "Tag every limitation and question with at least one vocabulary term.",
+  "Report consistency problems with P.reporting, not P.validity."
+ ]
+}

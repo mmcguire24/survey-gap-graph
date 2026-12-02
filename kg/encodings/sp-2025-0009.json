@@ -1,0 +1,223 @@
+{
+ "paper_id": "sp-2025-0009",
+ "short": "Veterans tailored mailing",
+ "reading_record": "claude/reading_records/sp-2025-0009.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Randomized test of tailored, generic and no recruitment inserts on Veteran survey yield by demographic group",
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "TEST.classical",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.effect",
+    "E.response_rate"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "ASCEND Wave 1 Veterans survey 2022 (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Tailored inserts do not raise Veteran response overall",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Tailored inserts reduced response among Black Veterans",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Tailored inserts may help AANHPI, Hispanic and recently separated Veterans",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Findings can inform recruitment of other populations",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Small AANHPI and recently separated groups; nulls uninformative",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "About ten group-by-condition tests without multiplicity adjustment",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Age entered linearly; few frame covariates",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Non-experimental comparison group not randomized; table/text inconsistencies",
+   "concerns": [
+    "A.random_assignment",
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Does the Black-Veteran effect survive Holm or BH correction across the group-by-condition tests (from published coefficients and SEs)?",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Equivalence bounds: what overall effects can be ruled out from the published yields and intervals?",
+   "structure": [
+    "S.experiment",
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q3",
+   "text": "Partial pooling of subgroup effects (empirical Bayes) from published estimates: does apparent heterogeneity survive shrinkage?",
+   "structure": [
+    "S.estimation",
+    "S.experiment"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.multilevel"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Optimal allocation across arms and subgroups to maximize power for subgroup-specific effects given base yields",
+   "structure": [
+    "S.experiment"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "When does a treatment that changes subgroup yields reduce nonresponse bias in estimates, not just raise response rates?",
+   "structure": [
+    "S.robustness",
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [],
+   "resolves": []
+  }
+ ]
+}

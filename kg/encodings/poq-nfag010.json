@@ -1,0 +1,134 @@
+{
+ "paper_id": "poq-nfag010",
+ "doi": "10.1093/poq/nfag010",
+ "short": "Partisan bias in justifying violence",
+ "reading_record": "claude/reading_records/poq-nfag010.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Vignette experiment on partisan double standards in judging political violence",
+   "error_source": [
+    "NA",
+    "MEAS.sensitive"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.cardinal_scale",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "YouGov political violence vignettes 2024 (Harvard Dataverse doi 10.7910/DVN/C2I1FK; public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Partisan bias in justifying violence is symmetric across parties",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Strong partisans are nearly three times as likely to justify violence against the opposition",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Control arm not neutral; symmetry depends on baseline",
+   "concerns": [
+    "A.random_assignment",
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Justifiability item used as proxy for support or behavior",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Interaction nulls with limited power; no multiplicity control",
+   "concerns": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Bounds on in-party and out-party bias relative to an unobserved neutral baseline when the no-party control is shifted by an unknown amount within a stated range; is symmetry identified",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.random_assignment"
+   ],
+   "targets": [
+    "E.effect"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Do the out-party vs in-party differences keep their sign under all monotone rescalings of the 7-point item (ordered-scale robustness) in the public data",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.sensitive"
+   ],
+   "uses": [
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.effect"
+   ]
+  }
+ ]
+}

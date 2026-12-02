@@ -1,0 +1,155 @@
+{
+ "paper_id": "jrsssa-qnaf198",
+ "doi": "10.1093/jrsssa/qnaf198",
+ "short": "Staggered DiD prescribing",
+ "reading_record": "claude/reading_records/jrsssa-qnaf198.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Staggered difference-in-differences evaluation of online consultation adoption",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.did",
+    "EST.dr",
+    "TEST.sensitivity"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.parallel_trends",
+    "A.overlap",
+    "A.no_classification_error"
+   ],
+   "datasets": [
+    "NHS English prescribing data (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Adoption increased antibiotic prescribing by about 4 percent",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Effects grow with time since adoption",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Control practices may use other online consultation systems",
+   "concerns": [
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Significance lost under linear trend violations",
+   "concerns": [
+    "A.parallel_trends"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "No test of effect growth",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Attenuation of staggered DiD ATT when a share c of never-treated controls are treated by a similar system; corrected bounds",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Test of a monotone dynamic effect from the published event-study estimates and covariance",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Minimum detectable ATT under Rambachan-Roth relative-magnitude restrictions with 176 adopters",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [
+    "A.parallel_trends"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}

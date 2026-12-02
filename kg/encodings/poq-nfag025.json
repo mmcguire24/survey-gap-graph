@@ -1,0 +1,190 @@
+{
+ "paper_id": "poq-nfag025",
+ "doi": "10.1093/poq/nfag025",
+ "short": "Directional DIF in democratic mood",
+ "reading_record": "claude/reading_records/poq-nfag025.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Shows hierarchical IRT cannot correct directional DIF in cross-national latent means",
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.latent",
+    "S.identification"
+   ],
+   "regime": [
+    "R.probability",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "EST.model.multilevel",
+    "EVAL.simulation",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.invariance",
+    "A.gaussian"
+   ],
+   "datasets": [
+    "Latinobarometro 2013 (public)",
+    "Warncke 2026 replication files, Dataverse (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "No common latent variable framework is immune to directional DIF bias",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Claassen's model reduces Type I but not Type II errors",
+   "properties": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Directional DIF is more common than random noninvariance",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Mean and threshold shifts not separately identified",
+   "concerns": [
+    "P.identifiability",
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Stylised simulation, four items, one region",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Bootstrap evidence assumes equal latent means",
+   "concerns": [
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Sharp identified set for a cross-national latent mean difference when average threshold deviations are bounded by delta",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Minimum number of anchor (invariant) items needed to point-identify group means in a hierarchical probit IRT model",
+   "structure": [
+    "S.identification",
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q3",
+   "text": "Closed-form Type I error of a latent-mean comparison as a function of directional DIF delta, item count and n",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Reanalysis of the public replication data: country ranking stability across the identified set",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

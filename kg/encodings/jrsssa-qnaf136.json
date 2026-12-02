@@ -1,0 +1,150 @@
+{
+ "paper_id": "jrsssa-qnaf136",
+ "doi": "10.1093/jrsssa/qnaf136",
+ "short": "Two-phase MI-BART",
+ "reading_record": "claude/reading_records/jrsssa-qnaf136.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Tree-based multiple imputation for two-phase survey designs",
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.impute",
+    "EST.model.trees",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.overlap"
+   ],
+   "datasets": [
+    "UPHIA 2020 (PHIA portal, registration)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Tree-based MI outperforms weighted estimators",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Rubin's variance gives valid inference",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No theory for Rubin's rules validity with BART imputation under complex design",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Bias when phase-2 covariate range is narrower",
+   "concerns": [
+    "A.overlap"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Ignores uncertainty from estimated phase-2 propensities",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Conditions (congeniality) under which Rubin's variance is conservative for a design-weighted mean after BART imputation; counterexample when violated",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.impute"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Bias bound for MI under partial overlap of phase-2 covariate support, in terms of the extrapolated mass",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.overlap"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Efficiency comparison: MI vs calibrated two-phase weighting as a function of outcome R-squared",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "paper_id": "poq-nfag033",
+ "doi": "10.1093/poq/nfag033",
+ "short": "Causal beliefs about AI",
+ "reading_record": "claude/reading_records/poq-nfag033.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Latent class typology of causal beliefs about AI and its association with policy picks and vote recall, US and Canada",
+   "error_source": [
+    "MEAS.instrument",
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.latent"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.composition",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.invariance",
+    "A.ignorable",
+    "A.unidimensional"
+   ],
+   "datasets": [
+    "YouGov US-Canada AI beliefs survey Nov 2023 (Harvard Dataverse doi 10.7910/DVN/EMPHO0; public, to confirm)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Public causal beliefs about AI form four types",
+   "properties": [
+    "P.validity",
+    "P.identifiability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Belief types are polarizing voters",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Separate country LCAs; no measurement invariance test",
+   "concerns": [
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Top-3-of-10 policy picks conflate salience and support",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Unweighted opt-in sample described as random",
+   "concerns": [
+    "A.ignorable",
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Local independence untested",
+   "concerns": [
+    "P.validity"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Multi-group LCA on the public replication data: are the four classes invariant across the US and Canada, and how do shares change under partial invariance",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [
+    "E.composition"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Under a random-utility model, what do top-k-of-m selections identify about support versus salience, and when do group differences in selection probability have the same sign as differences in support",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.association"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Bias of class shares and class-outcome associations when local independence fails for item pairs with shared wording; bivariate-residual check on public data",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "targets": [
+    "E.composition"
+   ]
+  }
+ ]
+}

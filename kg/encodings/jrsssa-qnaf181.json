@@ -1,0 +1,149 @@
+{
+ "paper_id": "jrsssa-qnaf181",
+ "doi": "10.1093/jrsssa/qnaf181",
+ "short": "Network classification of register persons into households, trained on sampled addresses",
+ "reading_record": "claude/reading_records/jrsssa-qnaf181.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Supervised network prediction of households at unsampled addresses from register graphs",
+   "error_source": [
+    "REP.integration",
+    "REP.selection.frame"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.multisource",
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.trees",
+    "EST.frame"
+   ],
+   "estimands": [
+    "E.composition",
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.no_classification_error"
+   ],
+   "datasets": [
+    "Norwegian Population Register (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Classifier predicts household membership better than register rules",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Aggregated predictions give approximately unbiased household totals",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Register address errors are treated as truth",
+   "concerns": [
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No variance estimator for totals built from predictions",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Design-unbiased difference estimator of household-type totals combining predictions with sampled truth, with its Horvitz-Thompson variance; bias of the pure plug-in sum",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EST.frame"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Bounds on household-type totals when register address assignment has misclassification rate within a known interval",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Finite-population-corrected variance of held-out classification accuracy under SRS of addresses",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  }
+ ]
+}

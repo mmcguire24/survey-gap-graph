@@ -1,0 +1,128 @@
+{
+ "paper_id": "poq-nfaf065",
+ "doi": "10.1093/poq/nfaf065",
+ "short": "Measuring party identification",
+ "reading_record": "claude/reading_records/poq-nfaf065.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Comparison of party-ID item formats across surveys and modes, with a web experiment on the 'neither' option",
+   "error_source": [
+    "MEAS.instrument",
+    "MEAS.mode"
+   ],
+   "structure": [
+    "S.experiment",
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability",
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.composition",
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.proxy_valid",
+    "A.random_assignment"
+   ],
+   "datasets": [
+    "ANES 2012/2016, GSS, CES (public)",
+    "YouGov PID experiment 2019 (doi 10.7910/DVN/3QNSES; public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "An explicit 'neither' option measures pure independents more accurately",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Format differences are due to wording rather than mode",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Validity judged by R-squared across different samples",
+   "concerns": [
+    "A.proxy_valid",
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Mode, sample and year confounded",
+   "concerns": [
+    "A.ignorable",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Bounds on the true share of pure independents from the three experimental forms under a model where each form misclassifies leaners and pure independents at unknown rates, using the public replication data",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.composition"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Show that R-squared of PID on ideology changes with the variance of PID and sample composition even with identical measurement quality, so cross-sample R-squared comparisons cannot rank item formats; give an invariant alternative",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "targets": [
+    "E.association"
+   ]
+  }
+ ]
+}

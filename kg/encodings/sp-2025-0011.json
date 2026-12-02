@@ -1,0 +1,206 @@
+{
+ "paper_id": "sp-2025-0011",
+ "short": "Prefer not to respond",
+ "reading_record": "claude/reading_records/sp-2025-0011.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Prevalence and correlates of prefer-not-to-respond selections in a large student survey",
+   "error_source": [
+    "REP.nonresponse.item.pnr",
+    "MEAS.sensitive"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "TEST.classical",
+    "EVAL.qualitative"
+   ],
+   "estimands": [
+    "E.association",
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.unidimensional",
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "NSSE 2023 (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "PNR is not a response style",
+   "properties": [
+    "P.unidimensionality"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "High-PNR students are less engaged and disenchanted",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "PNR options improve data quality",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "26% response rate; generalization assumes ignorable nonresponse",
+   "concerns": [
+    "A.ignorable",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Cross-sectional, no causal identification",
+   "concerns": [
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "PNR count not validated as one construct",
+   "concerns": [
+    "A.unidimensional",
+    "P.unidimensionality"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Self-reports only",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Bias of subgroup estimates under MCAR/MAR/MNAR PNR coding",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "EST.impute"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": []
+  },
+  {
+   "id": "Q2",
+   "text": "Rasch sufficiency / unidimensionality of the PNR count",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.unidimensionality"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Equivalence bounds from published effect sizes",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q4",
+   "text": "Latent class test of response style",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q5",
+   "text": "Total-error comparison of PNR vs forced response vs skip",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": []
+  }
+ ]
+}

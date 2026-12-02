@@ -1,0 +1,204 @@
+{
+ "paper_id": "poq-nfag036",
+ "doi": "10.1093/poq/nfag036",
+ "short": "Cross-national convenience samples",
+ "reading_record": "claude/reading_records/poq-nfag036.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Six-country comparison of two opt-in platforms on composition, attention, vote shares and a survey-experiment ATE",
+   "error_source": [
+    "REP.selection.nonprob",
+    "MEAS.validity",
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.experiment",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.weight.calibration",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.effect",
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.ignorable",
+    "A.invariance"
+   ],
+   "datasets": [
+    "Morning Consult and Lucid six-country surveys 2025 (Harvard Dataverse doi 10.7910/DVN/IRIEZZ; public, to confirm)",
+    "Weitz-Shapiro and Winters Brazil probability sample (published)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Convenience samples give reliable causal estimates across diverse countries",
+   "properties": [
+    "P.generalizability",
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Weighting removes nearly all cross-platform ATE differences",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Attention-check pass rates are high and similar across countries",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Only Brazil has a probability benchmark",
+   "concerns": [
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Two platforms and one treatment",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Education unweighted though it moderates the effect",
+   "concerns": [
+    "A.ignorable",
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Fielding dates and definitions inconsistent between text and tables",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Many cross-platform tests without multiplicity control",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Bound the gap between a sample ATE and the population ATE as composition imbalance times effect heterogeneity on unweighted moderators; compute it for education from the published HTEs and composition",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.weight.calibration"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.effect"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Equivalence tests (TOST) for cross-platform ATE differences per country from the replication data: which differences can be ruled out above 0.25 points",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "targets": [
+    "E.effect"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Which cross-platform differences survive FDR control across countries, outcomes and weighting choices",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "targets": [
+    "E.effect"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Does agreement of two opt-in platforms imply agreement with the population ATE? Construct the condition under shared selection on effect moderators",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.effect"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "paper_id": "poq-nfag032",
+ "doi": "10.1093/poq/nfag032",
+ "short": "Web tracking incentives",
+ "reading_record": "claude/reading_records/poq-nfag032.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Factorial experiment on unconditional and conditional incentive amounts across consent, installation and tracked-day stages of web tracking",
+   "error_source": [
+    "REP.nonresponse",
+    "REP.nonresponse.attrition"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.probability",
+    "R.nonprobability",
+    "R.process"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.effect",
+    "E.response_rate"
+   ],
+   "assumptions": [
+    "A.random_assignment"
+   ],
+   "datasets": [
+    "GESIS Panel.dbd web tracking experiment 2023 (Harvard Dataverse doi 10.7910/DVN/FLKFF1; public, to confirm)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Unconditional incentives raise consent; conditional raise installation and retention",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Incentives work similarly for probability and Meta recruitment",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "EUR 10 conditional gives the highest return per euro",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Tracked days analyzed only among installers, a post-treatment selection",
+   "concerns": [
+    "A.ignorable",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Recruitment source confounded with wave",
+   "concerns": [
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Overdispersion claim inconsistent with the reported ratio",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Equivalence across sources inferred from null interactions",
+   "concerns": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Sharp (Lee-type) bounds on the effect of conditional incentives on tracked days among always-installers, from the replication data",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse.attrition"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.effect"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Optimal incentive schedule (unconditional amount, conditional amount, payout threshold) maximizing expected tracked person-days per euro given stage-wise response curves",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "targets": [
+    "E.response_rate"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "With a payout threshold at 30 days, separate threshold bunching from a shift in engagement in the tracked-days distribution",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse.attrition"
+   ],
+   "uses": [
+    "EST.model.mixture"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "targets": [
+    "E.effect"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "TOST: which incentive-by-source differences can be ruled out from the published estimates",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "targets": [
+    "E.effect"
+   ]
+  }
+ ]
+}

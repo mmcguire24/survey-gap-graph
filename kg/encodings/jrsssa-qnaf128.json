@@ -1,0 +1,151 @@
+{
+ "paper_id": "jrsssa-qnaf128",
+ "doi": "10.1093/jrsssa/qnaf128",
+ "short": "GeoRDD null-street test",
+ "reading_record": "claude/reading_records/jrsssa-qnaf128.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Resampling-calibrated tests for geographic regression discontinuity with point-process outcomes",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.decision",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "TEST.permutation",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.homogeneous",
+    "A.parallel_trends"
+   ],
+   "datasets": [
+    "NYC Open Data arrests and complaints 2010-2018 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The null-street resampling test controls type I error under matched violations",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Precincts have little effect on arrest rates",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Validity derived approximately, not proven",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Depends on null streets matching boundary violations",
+   "concerns": [
+    "A.homogeneous"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Global null not rejected may reflect conservativeness",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Finite-sample size bound for the null-street test as a function of covariate-matching discrepancy and number of null streets B",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Power loss of the max-statistic global test vs an FDR procedure across 144 borders",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Reanalysis on public NYC data: sensitivity of conclusions to the null-street matching rule",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.homogeneous"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}

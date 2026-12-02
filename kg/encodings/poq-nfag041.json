@@ -1,0 +1,156 @@
+{
+ "paper_id": "poq-nfag041",
+ "doi": "10.1093/poq/nfag041",
+ "short": "Generational ideology alignment",
+ "reading_record": "claude/reading_records/poq-nfag041.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "APC and network analysis of left-right alignment across CEE cohorts",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive",
+    "S.identification"
+   ],
+   "regime": [
+    "R.probability",
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.multilevel",
+    "TEST.permutation",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.stationary",
+    "A.invariance",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "ESS 2004-2023 (public)",
+    "2024 CAWI surveys CZ/HU/LT (access not stated)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Generational differences in alignment are modest and fade",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Post-EU cohort networks differ structurally",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Cohort effects identified only by assuming no aging effect",
+   "concerns": [
+    "P.identifiability",
+    "A.stationary"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Several network comparisons without multiplicity control",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Nonprobability original surveys",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Identified set for cohort slopes when the aging effect on alignment is bounded by |b| <= c (Fosse-Winship bounding)",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.stationary"
+   ],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Do the network structure differences survive FWER control across countries and cohort pairs?",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Mechanical dependence of the absolute-distance alignment measure on item variance: bias when cohorts differ in dispersion",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  }
+ ]
+}

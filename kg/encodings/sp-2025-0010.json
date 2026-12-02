@@ -1,0 +1,133 @@
+{
+ "paper_id": "sp-2025-0010",
+ "short": "Question template for SMEs",
+ "reading_record": "claude/reading_records/sp-2025-0010.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Question template used to coordinate subject-matter experts and a methodologist in the CPS ASEC web redesign",
+   "error_source": [
+    "MEAS.instrument.evaluation",
+    "MEAS.mode"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.cognitive"
+   ],
+   "estimands": [],
+   "assumptions": [
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "None (process description)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The template is easy for non-methodologists and improves communication",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The template suits redesigns of any size",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "One case, no comparison or metrics",
+   "concerns": [
+    "P.validity",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Testing time allocated informally (low-priority items greyed out)",
+   "concerns": [
+    "P.efficiency"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Optimal allocation of limited cognitive-interview time across questions with different prior problem risks (knapsack / optimal design)",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "A Bayesian stopping rule for cognitive testing of a question: when has enough testing ruled out problems above a given prevalence?",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.classification_error"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": []
+  },
+  {
+   "id": "Q3",
+   "text": "When CAPI moves to web, which part of measurement change is identified as removal of interviewer variance vs a mode effect?",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.mode"
+   ],
+   "uses": [
+    "EST.model.multilevel"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": []
+  }
+ ]
+}

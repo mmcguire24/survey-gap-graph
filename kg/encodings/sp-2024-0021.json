@@ -1,0 +1,207 @@
+{
+ "paper_id": "sp-2024-0021",
+ "short": "ML multilingual items",
+ "reading_record": "claude/reading_records/sp-2024-0021.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "CARI audio ML pipeline that flags poorly performing items in English and Spanish",
+   "error_source": [
+    "MEAS.instrument.evaluation",
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.process",
+    "R.probability"
+   ],
+   "methods": [
+    "DETECT.audio_ml",
+    "DETECT.ranking",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.item_rank"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.invariance"
+   ],
+   "datasets": [
+    "CARI recordings, U.S. household survey (restricted)",
+    "Establishment-survey expert ratings (not public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Pipeline is an ideal tool for multilingual testing",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Structurally difficult items get flagged",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Cross-language flags agree",
+   "properties": [
+    "P.classification_error"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Item means only; clustering by interviewer ignored",
+   "concerns": [
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Arbitrary top-5 rule, no error control",
+   "concerns": [
+    "P.classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Spanish flags not validated",
+   "concerns": [
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Duration measures assume cross-language comparability",
+   "concerns": [
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Is cross-language flag agreement above chance?",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.permutation"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q2",
+   "text": "Mis-flagging under interviewer clustering; multilevel ranking",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.multilevel",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.classification_error"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1",
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Normalization for cross-language invariance",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [],
+   "proves": [],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Best rank-aggregation rule for 7 measures",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "DETECT.rank_aggregation"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": []
+  },
+  {
+   "id": "Q5",
+   "text": "Sample size to validate precision/recall",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

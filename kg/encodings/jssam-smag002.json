@@ -1,0 +1,159 @@
+{
+ "paper_id": "jssam-smag002",
+ "doi": "10.1093/jssam/smag002",
+ "short": "Last-minute reminders, business survey",
+ "reading_record": "claude/reading_records/jssam-smag002.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Randomized last-minute email reminder in a firm panel: effects on response, data quality and later participation",
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "TEST.classical",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.effect",
+    "E.response_rate"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "Bundesbank Online Panel - Firms wave 6 (restricted; RDSC doi 10.12757/75721.5)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Last-minute reminder raises response by about 9 points among late firms",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Reminder does not change nonresponse bias or data quality",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Reminder has a small long-term participation effect",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Bias claims from early vs late responders, not the randomized contrast",
+   "concerns": [
+    "A.ignorable",
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Wave-level response gain inconsistent with counts",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Timing and extra contact confounded",
+   "concerns": [
+    "P.causal"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Change in nonresponse bias of a mean when a reminder raises response propensity for a subgroup: closed form in the covariance of propensity and outcome, and bounds from the published composition",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Optimal number and timing of reminders under a response-hazard model with per-contact cost and a deadline",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "targets": [
+    "E.response_rate"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Recompute the wave-level response gain from the reported counts and denominators",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "targets": [
+    "E.response_rate"
+   ]
+  }
+ ]
+}

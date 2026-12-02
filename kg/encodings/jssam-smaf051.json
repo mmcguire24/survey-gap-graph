@@ -1,0 +1,164 @@
+{
+ "paper_id": "jssam-smaf051",
+ "doi": "10.1093/jssam/smaf051",
+ "short": "NYC street vendor count",
+ "reading_record": "claude/reading_records/jssam-smaf051.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Ratio estimation of an unlicensed population using legally capped license counts and a nonprobability relief survey, with point-process justification",
+   "error_source": [
+    "REP.selection.nonprob",
+    "REP.selection.frame"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.identification"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.weight.calibration",
+    "EST.variance"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.external_known",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Street Vendor Project relief survey 2021 (availability not stated)",
+    "ACS PUMS and OATH citations (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Ratio estimator is the MLE under an inhomogeneous Poisson model",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "About 23,000 vendors operate in New York City",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "ACS misses the majority of street vendors",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Equal response of licensed and unlicensed vendors assumed",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Overdispersion bound depends on an unobserved quantity",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Totals reported inconsistently",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Sharp bounds on the unlicensed vendor count when the ratio of licensed to unlicensed response probabilities lies in a known interval, and the minimax point within them",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.composition"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Log-linear multiple-list estimation combining the relief survey, license caps and OATH citations: what is identified about unlicensed vendors under list dependence",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.selection.frame"
+   ],
+   "uses": [
+    "EST.capture_recapture"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.composition"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Standard errors of the ratio estimator under negative-binomial overdispersion estimated from spatial clustering of respondents, replacing the unverified bound",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "targets": [
+    "E.composition"
+   ]
+  }
+ ]
+}

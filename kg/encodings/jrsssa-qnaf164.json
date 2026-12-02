@@ -1,0 +1,146 @@
+{
+ "paper_id": "jrsssa-qnaf164",
+ "doi": "10.1093/jrsssa/qnaf164",
+ "short": "Partially verified mortality labels",
+ "reading_record": "claude/reading_records/jrsssa-qnaf164.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Hierarchical latent class model for cause fractions with partially verified labels",
+   "error_source": [
+    "REP.nonresponse.item",
+    "MEAS.validity"
+   ],
+   "structure": [
+    "S.latent",
+    "S.identification"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "EST.model.multilevel",
+    "COMP.mcmc",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.invariance"
+   ],
+   "datasets": [
+    "Brazil SIVEP flu-syndrome deaths 2021 (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Model gives valid CSMFs when verification is ignorable",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Structured priors improve small-stratum estimates",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Verification likely depends on the true cause",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Symptom profiles assumed shared across strata",
+   "concerns": [
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Bounds on the CSMF when verification odds depend on the true cause by at most a factor kappa",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Identifiability of stratum-varying class weights with shared symptom profiles: Kruskal-rank conditions for p = 14 binary symptoms",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Bias of the unstratified model when stratum CSMFs vary and verification rates differ by stratum (Simpson-type decomposition)",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.decomposition"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": []
+  }
+ ]
+}

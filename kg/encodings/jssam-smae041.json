@@ -1,0 +1,257 @@
+{
+ "paper_id": "jssam-smae041",
+ "short": "FNCH nonignorable nonresponse",
+ "reading_record": "claude/reading_records/jssam-smae041.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Bayesian Fisher noncentral hypergeometric model for population composition under MNAR, borrowing external totals",
+   "error_source": [
+    "REP.nonresponse.unit_mnar",
+    "REP.integration"
+   ],
+   "structure": [
+    "S.identification",
+    "S.computation"
+   ],
+   "regime": [
+    "R.multisource",
+    "R.aggregate",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.fnch",
+    "EST.model.multilevel",
+    "COMP.mcmc",
+    "COMP.abc",
+    "TEST.sensitivity",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.composition",
+    "E.odds_ratio"
+   ],
+   "assumptions": [
+    "A.mnar_outcome_only",
+    "A.srs",
+    "A.homogeneous",
+    "A.stationary",
+    "A.truthful_reports",
+    "A.external_known"
+   ],
+   "datasets": [
+    "Almalaurea 2012 (aggregate)",
+    "ISTAT census-linked sample (aggregate)",
+    "Students' National Register (aggregate)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "External totals identify the model",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Ignoring MNAR overestimates employment rates in general",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "ABC-Gibbs is more efficient; MCMC captures tails better",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Multivariate FNCH extension works in general",
+   "properties": [
+    "P.scalability"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Identification relies on exact external total and SRS",
+   "concerns": [
+    "A.external_known",
+    "A.srs",
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Homogeneous capture probabilities",
+   "concerns": [
+    "A.homogeneous"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Response bias constant 2012-2020",
+   "concerns": [
+    "A.stationary"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "No misreporting",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Costly normalizing sum for large N",
+   "concerns": [
+    "P.scalability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L6",
+   "text": "Unstable under prior-data conflict",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L7",
+   "text": "No formal test of ignorability (w = 1)",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Necessary and sufficient identification conditions",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Asymptotic FNCH likelihood with error bound",
+   "structure": [
+    "S.computation"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.scalability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Identification region under partially known w",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.external_known"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Pooling log w across programs",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.multilevel",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.homogeneous"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Joint identification with misreporting",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

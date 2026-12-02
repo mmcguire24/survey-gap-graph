@@ -1,0 +1,159 @@
+{
+ "paper_id": "sp-2025-0013",
+ "short": "Longitudinal usability study",
+ "reading_record": "claude/reading_records/sp-2025-0013.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Two-round within-person usability study of the CPS web instrument, with recruitment and retention outcomes",
+   "error_source": [
+    "MEAS.instrument.evaluation",
+    "MEAS.mode"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.cognitive",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.response_rate"
+   ],
+   "assumptions": [
+    "A.no_carryover"
+   ],
+   "datasets": [
+    "Census Bureau usability sessions 2024, n = 80 and 47 (not public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Higher incentives and short gaps limited attrition",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Round 2 had fewer usability issues because of the new design",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Saturation was reached",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Instrument version confounded with participant familiarity",
+   "concerns": [
+    "A.no_carryover",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No saturation criterion",
+   "concerns": [
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Retention planning rested on an assumed 50% return rate",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Bayesian retention planning: Round 1 size needed for at least 40 Round 2 sessions with 90% probability, given 47 of 80 returned",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "What does a within-person design identify when version and familiarity change together, and which mixed design (adding fresh participants) separates them?",
+   "structure": [
+    "S.identification",
+    "S.experiment"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.no_carryover"
+   ],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Estimating the number of undiscovered usability issues from issue-detection frequencies (unseen-species estimators) as a formal saturation rule",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.capture_recapture"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}

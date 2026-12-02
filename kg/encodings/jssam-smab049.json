@@ -1,0 +1,221 @@
+{
+ "paper_id": "jssam-smab049",
+ "short": "BART nonrandom samples",
+ "reading_record": "claude/reading_records/jssam-smab049.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "SBART/BART regression-poststratification estimator for nonprobability samples, optionally with estimated propensity as covariate",
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.multisource",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.trees",
+    "EST.model.rp",
+    "EST.prop",
+    "COMP.mcmc",
+    "EVAL.simulation",
+    "TEST.ppc",
+    "EST.weight.calibration"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.overlap",
+    "A.gaussian"
+   ],
+   "datasets": [
+    "OHARNG survey (restricted)",
+    "NYC COVID-19 QTc cohort (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "BART-P/SBART-P are doubly robust",
+   "properties": [
+    "P.double_robust"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "SBART gives near-nominal coverage in high dimensions",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Regularized prediction is more efficient than MRP/weighting in high dimensions",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "SBART is preferable across settings",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Fails when covariate regions are sparse or empty",
+   "concerns": [
+    "A.overlap",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Ignorability argued, no sensitivity analysis",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "4 designs, fixed M=50 and default priors",
+   "concerns": [
+    "P.stability",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Gaussian errors only",
+   "concerns": [
+    "A.gaussian"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Posterior concentration and coverage theorem for SBART-RP",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [],
+   "proves": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q2",
+   "text": "Prove or refute double robustness of BART-P",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [],
+   "proves": [
+    "P.double_robust"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q3",
+   "text": "Sharp bounds on the mean without covariate support",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.overlap"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Benchmark SBART-RP vs cross-fitted DR estimators",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.dr",
+    "EVAL.simulation"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q5",
+   "text": "Sensitivity of conclusions to M and priors",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

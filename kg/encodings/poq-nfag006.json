@@ -1,0 +1,150 @@
+{
+ "paper_id": "poq-nfag006",
+ "doi": "10.1093/poq/nfag006",
+ "short": "Experiments on training people to judge poll quality",
+ "reading_record": "claude/reading_records/poq-nfag006.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Brief methods training effects on discernment of poll quality",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Online experiment data (replication not stated)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Training increases discernment",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "experiment",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Control shows no discernment while treated arms do",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "experiment",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Effects are moderated by literacy and numeracy",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "experiment",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Arm comparisons by significance rather than direct contrasts",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Moderator scales have modest reliability",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Direct tests of between-arm differences in discernment from reported estimates (difference in significance is not significance)",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Holm and BH correction across moderator tests from reported p-values",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q3",
+   "text": "Attenuation of interaction effects by moderator unreliability and the disattenuated estimate",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.reliability"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}

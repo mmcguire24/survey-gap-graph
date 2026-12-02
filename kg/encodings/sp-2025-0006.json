@@ -1,0 +1,171 @@
+{
+ "paper_id": "sp-2025-0006",
+ "short": "Invitation diary",
+ "reading_record": "claude/reading_records/sp-2025-0006.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Pilot web diary of survey invitations and perceived survey experience (n = 30)",
+   "error_source": [
+    "REP.nonresponse",
+    "MEAS.validity"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.response_rate",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.no_classification_error",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "WERA-1010 diary pilot, n = 30 (not public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The diary method is effective for studying invitation frequency and burden",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "More invitations go with lower completion",
+   "properties": [
+    "P.power",
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "n = 30 professionals; nonprobability",
+   "concerns": [
+    "P.generalizability",
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Invitations nested in persons; unit of analysis unstated",
+   "concerns": [
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Self-logging may miss invitations",
+   "concerns": [
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Power of a person-level rank correlation with n = 30, and the sample size needed to detect tau = -0.3",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Design effect and correct inference for invitation-level completion nested within persons (multilevel model)",
+   "structure": [
+    "S.uncertainty",
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.multilevel"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "The survey commons as a common-pool resource: when does each organization's optimal invitation rate exceed the social optimum for response rates?",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.game"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [
+    "E.response_rate"
+   ],
+   "tests": [],
+   "resolves": []
+  },
+  {
+   "id": "Q4",
+   "text": "Bounds on the true invitation rate when diary logging is incomplete, using reminders as a second capture",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.capture_recapture",
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

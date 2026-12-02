@@ -1,0 +1,186 @@
+{
+ "paper_id": "sp-2025-0018",
+ "short": "Prepaid cell supplement",
+ "reading_record": "claude/reading_records/sp-2025-0018.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Comparison of prepaid-cell and address-based respondents in four dual-frame health surveys",
+   "error_source": [
+    "REP.selection.frame"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.probability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.dualframe",
+    "EST.model.glm",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.composition",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.overlap_known",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Four SSRS dual-frame surveys 2021-2023 (proprietary)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Adding a prepaid-cell sample reduces the risk of bias",
+   "properties": [
+    "P.efficiency",
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Frame differences persist after demographic controls",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "PPD respondents are more likely to be uninsured in most studies",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Respondents only: frame coverage and nonresponse confounded",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No selection probabilities, overlap rate or compositing method",
+   "concerns": [
+    "A.overlap_known",
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Text and tables disagree; many outcome tests",
+   "concerns": [
+    "P.test_validity",
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Dual-frame estimator when overlap membership comes from self-reported prepaid use: bias from misreporting and multiple phones",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.dualframe"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.overlap_known"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Optimal ABS/PPD allocation under cost (non-working rates 44-58%) and a bias-variance objective",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q3",
+   "text": "What respondent-only comparisons can and cannot identify about frame coverage bias vs nonresponse bias; bounds",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Which frame effects survive multiplicity correction across outcomes and studies, recomputed from the published odds ratios?",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

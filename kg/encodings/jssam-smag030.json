@@ -1,0 +1,163 @@
+{
+ "paper_id": "jssam-smag030",
+ "doi": "10.1093/jssam/smag030",
+ "short": "Voice vs text open-ends",
+ "reading_record": "claude/reading_records/jssam-smag030.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Randomized comparison of voice and typed answers to nine open-ended questions on length and Shannon entropy",
+   "error_source": [
+    "MEAS.mode",
+    "REP.nonresponse.item"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.process"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "TEST.classical",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.ignorable",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Prolific smartphone survey 2022-2023 (availability not stated)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Voice answers carry more information than text answers",
+   "properties": [
+    "P.validity",
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Entropy differences are not just length differences",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Comparison conditional on answering; voice nonresponse 53 percent",
+   "concerns": [
+    "A.ignorable",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Entropy as information measure not validated; no length adjustment",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Effect sizes inconsistent between results and conclusion",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Many per-item tests without correction",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Sharp (Lee-type) bounds on the format effect on length and entropy among respondents who would answer in either format",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse.item"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.effect"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Expected plug-in Shannon entropy of a response as a function of its length under multinomial or Zipf word sampling; how much of a voice-text entropy gap length alone predicts",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.mode"
+   ],
+   "uses": [
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.effect"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Which per-item differences survive FDR control across 9 items and 2 outcomes",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.mode"
+   ],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "targets": [
+    "E.effect"
+   ]
+  }
+ ]
+}

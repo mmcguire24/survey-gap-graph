@@ -1,0 +1,133 @@
+{
+ "paper_id": "poq-nfag015",
+ "doi": "10.1093/poq/nfag015",
+ "short": "Ideological labels as shortcuts",
+ "reading_record": "claude/reading_records/poq-nfag015.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Paired conjoint test of maximal vs minimal use of left-right labels as policy shortcuts in Canada",
+   "error_source": [
+    "NA",
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.truthful_reports",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Canadian conjoint 2023 (Harvard Dataverse doi 10.7910/DVN/UL2NXI; public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Voters use ideological labels only minimally as policy shortcuts",
+   "properties": [
+    "P.validity",
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Proximity does not moderate candidate choice",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Null interaction read as negligible without equivalence test",
+   "concerns": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Single-item self-placement and equal-weight policy index",
+   "concerns": [
+    "A.truthful_reports",
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "No multiplicity correction",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Attenuation of a proximity x condition interaction when self-placement is measured with classical error: closed form, and the reliability at which the observed null is consistent with a meaningful true interaction",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.effect"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Equivalence test of the H1 interaction from the public replication data, accounting for clustering of tasks within respondents",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "relaxes": []
+  }
+ ]
+}

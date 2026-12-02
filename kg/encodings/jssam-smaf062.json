@@ -1,0 +1,197 @@
+{
+ "paper_id": "jssam-smaf062",
+ "doi": "10.1093/jssam/smaf062",
+ "short": "Web mode and total selection bias",
+ "reading_record": "claude/reading_records/jssam-smaf062.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Coverage, nonresponse and total selection bias decomposition with a randomized web-to-telephone experiment",
+   "error_source": [
+    "REP.selection.frame",
+    "REP.nonresponse",
+    "MEAS.mode"
+   ],
+   "structure": [
+    "S.descriptive",
+    "S.experiment"
+   ],
+   "regime": [
+    "R.probability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.decomposition",
+    "EST.model.multilevel",
+    "EVAL.experiment",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.composition",
+    "E.response_rate"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.external_known"
+   ],
+   "datasets": [
+    "LPP employee survey linked to IAB records (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Web-to-telephone increases total selection bias on average",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Coverage and nonresponse biases partly offset",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Web-to-telephone halves cost per interview",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No variance estimates or tests for bias differences between designs",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Average absolute bias across categories is not additive across components",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Compares bias only, not MSE including sampling variance",
+   "concerns": [
+    "P.efficiency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Unweighted analysis",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Variance of the average absolute bias statistic and a test of the telephone vs web-to-telephone difference using the linked frame data",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Condition on coverage bias, nonresponse bias and respondent counts under which the higher-response design has lower MSE despite higher bias",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Expected share of categories with offsetting biases when coverage and nonresponse propensities share a common driver; is offsetting predictable?",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.decomposition"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Cost-error frontier: optimal web/telephone allocation minimising MSE per euro with the reported cost parameters",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": []
+  }
+ ]
+}

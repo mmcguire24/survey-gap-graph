@@ -1,0 +1,145 @@
+{
+ "paper_id": "jrsssa-qnaf063",
+ "doi": "10.1093/jrsssa/qnaf063",
+ "short": "Spatial spike-and-slab SAE",
+ "reading_record": "claude/reading_records/jrsssa-qnaf063.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Fay-Herriot model with spatially dependent random effects and spatially dependent selection",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.probability",
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.sae",
+    "COMP.mcmc",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.known_sampling_variance",
+    "A.gaussian"
+   ],
+   "datasets": [
+    "ACS 2015-2019 county estimates (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "SSD lowers MSE and attains near-nominal coverage",
+   "properties": [
+    "P.efficiency",
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "FH, DM and BYM are special cases",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Sampling variances plugged in as known",
+   "concerns": [
+    "A.known_sampling_variance"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Computational cost scales poorly",
+   "concerns": [
+    "P.scalability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Coverage loss of FH-type intervals from plug-in sampling variances with small effective sample sizes; correction factor",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.known_sampling_variance"
+   ],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Sparse-precision approximation of the ICAR selection model with an error bound enabling O(n) updates",
+   "structure": [
+    "S.computation"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.scalability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Posterior selection probabilities as a diagnostic: when does spike-and-slab shrinkage set an area effect to zero though its true effect exceeds the sampling SD?",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.classification_error"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  }
+ ]
+}

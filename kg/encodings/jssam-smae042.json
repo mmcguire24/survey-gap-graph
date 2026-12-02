@@ -1,0 +1,226 @@
+{
+ "paper_id": "jssam-smae042",
+ "short": "SOGI response order",
+ "reading_record": "claude/reading_records/jssam-smae042.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Split-ballot test of sexual orientation category order in a probability panel",
+   "error_source": [
+    "MEAS.instrument.order",
+    "MEAS.sensitive"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "TEST.classical",
+    "EST.model.glm",
+    "EST.weight.calibration"
+   ],
+   "estimands": [
+    "E.effect",
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "AmeriSpeak Omnibus Oct-Nov 2022 (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Listing straight first improves data quality by reducing don't-know answers",
+   "properties": [
+    "P.validity",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Don't-know answers reflect sexual fluidity or uncertainty",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Order effects are larger for younger adults",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Order does not change sexual orientation estimates",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "n = 2,099 and 2.9% response rate; small minority cells",
+   "concerns": [
+    "P.power",
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Per-category tests without multiplicity adjustment; DK effect significant only unadjusted",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Abstract, text and table disagree on direction and significance",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "English only, one omnibus, no open-text option",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Does the don't-know effect survive multiplicity correction and design effects, recomputed from the published table?",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Minimum detectable order effect on rare categories under weighting design effects; sample size formula for split-ballot SOGI experiments",
+   "structure": [
+    "S.experiment"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Bounds on minority prevalence when order shifts answers between categories and don't know (latent response model)",
+   "structure": [
+    "S.identification",
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "EST.model.latent"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": []
+  },
+  {
+   "id": "Q4",
+   "text": "Is per-respondent randomization of category order unbiased under position effects, and what variance does it cost?",
+   "structure": [
+    "S.estimation",
+    "S.experiment"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": []
+  },
+  {
+   "id": "Q5",
+   "text": "Sensitivity of weighted prevalence to panel nonresponse that depends on orientation (2.9% response rate)",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "TEST.sensitivity"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  }
+ ]
+}

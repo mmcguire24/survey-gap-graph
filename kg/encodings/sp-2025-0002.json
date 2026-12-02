@@ -1,0 +1,211 @@
+{
+ "paper_id": "sp-2025-0002",
+ "short": "Multicultural Insights Test",
+ "reading_record": "claude/reading_records/sp-2025-0002.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Development and first administration of a knowledge test about U.S. Black, Latino and Asian populations",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.latent"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "TEST.reliability",
+    "EST.model.glm",
+    "TEST.classical",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.proxy_valid",
+    "A.unidimensional"
+   ],
+   "datasets": [
+    "MIT online administration, N = 227 (not public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The test is highly reliable (omega 0.92)",
+   "properties": [
+    "P.unidimensionality",
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Beliefs/perceptions knowledge best predicts decision accuracy",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The test identifies talent beyond resumes and ethnicity",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Segments (Strugglers, Safe Bets, Achievers) classify respondents meaningfully",
+   "properties": [
+    "P.classification_error"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No factor analysis; whole-test omega only",
+   "concerns": [
+    "P.unidimensionality"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No criterion validity against job outcomes",
+   "concerns": [
+    "P.validity",
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Decision outcome and beliefs subscale may share content",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Arbitrary segment cutoffs",
+   "concerns": [
+    "P.classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Small nonprobability sample",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Sampling distribution of omega for a 66-item multidimensional test at n = 227; omega-total vs omega-hierarchical",
+   "structure": [
+    "S.latent",
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.reliability",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.unidimensionality"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "How much does shared item content between predictor and outcome scales inflate R2? Analytic bound",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Classification consistency of the 33/66 cutoffs given the reported mean, SD and reliability",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.classification_error"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "When do item-weighted and domain-weighted totals rank people differently?",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": []
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "paper_id": "sp-2025-0014",
+ "short": "Drop points in ABS",
+ "reading_record": "claude/reading_records/sp-2025-0014.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Review of drop-point handling in address-based samples and NORC unit-label imputation, with results from three surveys",
+   "error_source": [
+    "REP.selection.frame"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.frame",
+    "EST.model.glm",
+    "TEST.classical",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.response_rate",
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.homogeneous"
+   ],
+   "datasets": [
+    "USPS CDSF frame counts (licensed)",
+    "EHRIP 2023-2024, Pew RLS 2023 (not public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Imputing drop-point unit labels improves coverage and representation",
+   "properties": [
+    "P.efficiency",
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Imputation is preferable to substitution",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The drop-point response gap is entirely mediated by housing type",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No inclusion probabilities, weights or variance for any approach",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Substitution assumes substitutes resemble drop-point occupants",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Methods not compared; small cells; inconsistent totals",
+   "concerns": [
+    "P.power",
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Inclusion probabilities and Horvitz-Thompson weights under mail-all, mail-one, substitution and imputation, including misdelivery",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.frame"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Bias of substitution as a function of drop-point share (1.3% nationally, about a third in some areas) and occupant differences; sensitivity bounds",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "How unit-label imputation error propagates to misdelivery, induced nonresponse, coverage and variance",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.frame",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.homogeneous"
+   ],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q4",
+   "text": "What is needed to identify the claimed mediation of the response gap by housing type from observational dispositions?",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": []
+  }
+ ]
+}

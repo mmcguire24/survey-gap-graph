@@ -1,0 +1,158 @@
+{
+ "paper_id": "jssam-smaf021",
+ "doi": "10.1093/jssam/smaf021",
+ "short": "Geofence-triggered versus recall surveys in an opt-in panel",
+ "reading_record": "claude/reading_records/jssam-smaf021.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Comparison of in-the-moment and recall surveys on quality and substantive estimates",
+   "error_source": [
+    "MEAS.mode",
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "EST.model.glm",
+    "TEST.multiplicity"
+   ],
+   "estimands": [
+    "E.effect",
+    "E.detector_rates"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Netquest geolocated panel (proprietary)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "In-the-moment surveys reduce recall error for challenging questions",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Geofence detection misses about 48 percent of visits",
+   "properties": [
+    "P.classification_error"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Participation and evaluations are similar",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Non-randomized groups",
+   "concerns": [
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "False-negative rate assumes recall prevalence is true",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Bounds on geofence sensitivity when both survey prevalence and detection are imperfect",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Sensitivity bounds for the adjusted mode differences under unobserved selection into geolocation sharing",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.causal"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Equivalence tests for the participation and evaluation nulls from reported estimates",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": []
+  }
+ ]
+}
