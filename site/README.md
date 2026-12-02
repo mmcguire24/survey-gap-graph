@@ -37,6 +37,11 @@ Run the three commands above in order. The existing Python graph and gap-card sc
 - **Papers:** searchable CSV catalogue, with a separate marker for records encoded in the graph.
 - **Concept index:** searchable vocabulary terms ordered by distinct-paper reach.
 
+## Graph and paper pages
+
+- The graph opens on a **map** (papers plus the concepts they share). Its positions are precomputed by `site/export.py` into `site/data/graph_map.json`, so it paints immediately. Selecting a node and choosing *Open neighbourhood* builds a small ring layout around it (`#graph/<node id>`); search covers all 1,323 nodes.
+- Each paper has a detail page (`#paper/<paper_id>`) built from `site/data/papers/<paper_id>.json`: the reading-record sections, the structured encoding with links into the graph, and anchored gap cards. Catalogue papers that have not been ingested show their metadata only.
+
 ## Links and sharing
 
 Every view has its own URL: `#gaps/GC17` opens a card, `#graph/paper:<paper_id>` (or any node id) focuses a node, and the browser back button works between them. Reading records and DOIs link out to GitHub and doi.org.
