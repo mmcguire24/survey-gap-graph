@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="An interactive atlas of the Survey Gap Graph: survey-methodology papers, concepts, claims, and research gaps.">
+  <title>Survey Gap Graph — Research Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/cytoscape@3.30.4/dist/cytoscape.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#overview"><span class="brand-mark">SG</span><span>Survey Gap Graph<small>RESEARCH ATLAS</small></span></a>
+    <nav id="main-nav"><button class="nav-btn active" data-view="overview">Overview</button><button class="nav-btn" data-view="graph">Graph explorer</button><button class="nav-btn" data-view="gaps">Gap cards</button><button class="nav-btn" data-view="papers">Papers</button><button class="nav-btn" data-view="concepts">Concepts</button></nav>
+    <div class="top-meta"><span class="live-dot"></span><span>Repository snapshot · 02 Dec 2026</span></div>
+  </header>
+  <main>
+    <section id="overview" class="view active">
+      <div class="hero"><div class="eyebrow">A MAP OF THE RESEARCH LANDSCAPE</div><h1>From survey literature<br><em>to testable research gaps.</em></h1><p class="hero-copy">Explore the connections between methods, assumptions, estimands, claims and limitations across a curated survey-methodology literature base. Every gap is traceable to its paper anchors.</p><div class="hero-actions"><button class="primary-btn" data-go="graph">Explore the graph <span>↗</span></button><button class="text-btn" data-go="gaps">Browse research gaps <span>→</span></button></div><div class="hero-note"><span class="live-dot"></span> Live visualization of the repository's generated data · no illustrative sample records</div></div>
+      <div class="stat-grid" id="stat-grid"></div>
+      <div class="section-head"><div><div class="eyebrow">THE RESEARCH MAP</div><h2>What the graph contains</h2></div><p>Each node represents a paper or an element encoded from it. Edges capture the relationships recorded in the repository.</p></div>
+      <div class="overview-grid"><button class="overview-tile" data-go="graph"><span class="tile-no">01 / NETWORK</span><strong>Graph explorer</strong><p>Move through papers, claims, limitations and shared concepts. Select a node to inspect its connections.</p><span class="tile-arrow">↗</span></button><button class="overview-tile" data-go="gaps"><span class="tile-no">02 / OPPORTUNITY</span><strong>Gap cards</strong><p>Read candidate results, proof routes, verification plans, novelty notes and closability checks.</p><span class="tile-arrow">↗</span></button><button class="overview-tile" data-go="papers"><span class="tile-no">03 / LITERATURE</span><strong>Paper catalogue</strong><p>Search the source catalogue and jump from an encoded paper into its graph neighborhood.</p><span class="tile-arrow">↗</span></button><button class="overview-tile" data-go="concepts"><span class="tile-no">04 / VOCABULARY</span><strong>Concept index</strong><p>Find high-connectivity methods, assumptions, structures, properties and estimands.</p><span class="tile-arrow">↗</span></button></div>
+      <div class="method-note"><div class="method-icon">i</div><div><strong>How to read the gap list</strong><p>Graph-generated leads are heuristic discovery signals, not established findings. Gap cards add specific paper anchors, a proposed result, a verification route and explicit checks. Tier and shortlist status reflect the repository's own scoring and validation rules.</p></div></div>
+    </section>
+
+    <section id="graph" class="view">
+      <div class="page-heading"><div><div class="eyebrow">01 / NETWORK EXPLORER</div><h1>Explore the graph</h1><p>Filter the network, select a node, and follow its relationships into the literature.</p></div><div class="heading-stat"><strong id="graph-count">1,323</strong><span>nodes in source graph</span></div></div>
+      <div class="explorer-layout"><aside class="control-panel"><label class="field-label" for="graph-search">Find a node</label><input id="graph-search" class="field" placeholder="Search papers, methods, claims…"><label class="field-label" for="type-filter">Node type</label><select id="type-filter" class="field"><option value="all">All node types</option></select><label class="field-label" for="relation-filter">Relationship</label><select id="relation-filter" class="field"><option value="all">All relationships</option></select><div class="panel-divider"></div><div class="legend-title">NODE TYPES</div><div id="legend" class="legend"></div><div class="panel-hint">Select any node to highlight its immediate connections. Use the search box to focus the network.</div><button id="reset-graph" class="quiet-btn">Reset view ↺</button></aside><div class="graph-stage"><div class="graph-toolbar"><span><i class="live-dot"></i> INTERACTIVE NETWORK</span><span id="graph-visible-count">Loading…</span></div><div id="cy"></div><div class="graph-help">Scroll to zoom · drag to pan · select a node to inspect</div></div><aside class="detail-panel" id="node-detail"><div class="empty-detail"><div class="empty-glyph">◉</div><strong>Select a node</strong><p>Node details and connected records will appear here.</p></div></aside></div>
+    </section>
+
+    <section id="gaps" class="view">
+      <div class="page-heading"><div><div class="eyebrow">02 / RESEARCH OPPORTUNITIES</div><h1>Gap cards</h1><p>Specific, anchored research propositions generated and assessed in the repository.</p></div><div class="heading-stat"><strong id="gap-count">59</strong><span>cards in current build</span></div></div>
+      <div class="gap-summary" id="gap-summary"></div>
+      <div class="list-toolbar"><input id="gap-search" class="field search-wide" placeholder="Search cards, results, methods or papers…"><select id="tier-filter" class="field"><option value="all">All tiers</option><option value="A">Tier A</option><option value="B">Tier B</option><option value="pending">Pending</option><option value="reject">Rejected</option></select><select id="kind-filter" class="field"><option value="all">All contribution types</option></select><label class="check-label"><input id="shortlist-only" type="checkbox"> Shortlist only</label></div>
+      <div class="gap-layout"><div id="gap-list" class="gap-list"></div><article id="gap-detail" class="gap-detail"><div class="empty-detail"><div class="empty-glyph">✳</div><strong>Choose a gap card</strong><p>Open a card to inspect its proposed result, anchors, proof route and checks.</p></div></article></div>
+    </section>
+
+    <section id="papers" class="view">
+      <div class="page-heading"><div><div class="eyebrow">03 / LITERATURE CATALOGUE</div><h1>Browse the papers</h1><p>Search the catalogue and distinguish papers represented in the current encoded graph.</p></div><div class="heading-stat"><strong id="catalogue-count">349</strong><span>catalogue entries</span></div></div>
+      <div class="list-toolbar"><input id="paper-search" class="field search-wide" placeholder="Search title, author, journal, DOI or tag…"><select id="journal-filter" class="field"><option value="all">All journals</option></select><label class="check-label"><input id="encoded-only" type="checkbox"> Encoded in graph only</label></div>
+      <div class="table-wrap"><table class="paper-table"><thead><tr><th>Paper</th><th>Journal / date</th><th>Authors</th><th>Graph</th><th></th></tr></thead><tbody id="paper-rows"></tbody></table></div><div id="paper-empty" class="empty-state" hidden>No catalogue entries match those filters.</div>
+    </section>
+
+    <section id="concepts" class="view">
+      <div class="page-heading"><div><div class="eyebrow">04 / CONTROLLED VOCABULARY</div><h1>Concept index</h1><p>Explore the active vocabulary and the concepts most widely connected to the literature.</p></div><div class="heading-stat"><strong id="concept-count">149</strong><span>active / provisional terms</span></div></div>
+      <div class="concept-intro"><div><span class="eyebrow">HOW TERMS ARE USED</span><p>Vocabulary terms are the shared language used to encode paper contributions and questions. A concept's paper reach counts distinct papers connected to it in the graph; it is a measure of coverage, not importance or quality.</p></div><div class="concept-key"><span><i class="key-dot active-dot"></i> Active</span><span><i class="key-dot provisional-dot"></i> Provisional</span></div></div>
+      <div class="list-toolbar"><input id="concept-search" class="field search-wide" placeholder="Search concepts…"><select id="concept-type" class="field"><option value="all">All concept types</option></select><select id="concept-sort" class="field"><option value="reach">Most connected</option><option value="alpha">Alphabetical</option></select></div>
+      <div id="concept-grid" class="concept-grid"></div>
+    </section>
+    <footer><span>Survey Gap Graph · Research Atlas</span><span>Built from the repository's generated graph and gap-card pipeline.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body></html>
