@@ -4305,6 +4305,438 @@
     "corrective": 0
    },
    "batch": 4
+  },
+  {
+   "id": "GC65",
+   "title": "Exact-balance weights exist iff the target profile lies in the practice's convex hull",
+   "result": "Non-negative weights summing to one that match a practice's case mix to target profile x* within tolerance d in every standardized covariate exist if and only if x* lies within sup-norm distance d of the convex hull of that practice's covariates; otherwise the LP dual names the covariate direction requiring extrapolation.",
+   "contribution": "new_result",
+   "anchors": [
+    {
+     "paper": "jrsssa-qnaf027",
+     "ref": "CL3"
+    },
+    {
+     "paper": "jrsssa-qnaf027",
+     "ref": "Q4"
+    }
+   ],
+   "leads": [
+    "G1|SBW feasibility reveals practices where adjustment requires extrapolation beyond the data",
+    "G4|Calibration weighting to benchmarks for Overlap / positivity"
+   ],
+   "setup": {
+    "estimand": "E.fp_mean",
+    "assumptions": [
+     "A.overlap"
+    ],
+    "relaxes": [],
+    "transfers": []
+   },
+   "proof_route": [
+    {
+     "technique": "LP feasibility and duality (Farkas lemma)",
+     "ref": "standard"
+    },
+    {
+     "technique": "Stable balancing weights",
+     "ref": "Zubizarreta (2015)"
+    }
+   ],
+   "verification": {
+    "mode": "proof",
+    "also": "simulation at the case-study practice sizes; checked numerically on 200 random designs",
+    "needs_new_data": false
+   },
+   "size": {
+    "open_lemmas": 0,
+    "scope": "research note"
+   },
+   "novelty": {
+    "status": "partly_done",
+    "refs": [
+     "Zubizarreta 2015 stable balancing weights",
+     "Keele et al. 2023 hospital risk standardization via approximate balancing weights"
+    ],
+    "gap": "Convex-hull geometry is textbook; the dual certificate as a per-practice extrapolation diagnostic for targeted quality measurement is new"
+   },
+   "kinds": [
+    "decision_rule"
+   ],
+   "value": {
+    "consequence": 1,
+    "formal_core": 2,
+    "demonstrable": 1,
+    "usable_output": 2,
+    "corrective": 0
+   },
+   "batch": 5
+  },
+  {
+   "id": "GC66",
+   "title": "Heat excess-mortality rates load baseline mortality onto effect modifiers",
+   "result": "Since ERH equals the attributable fraction times the crude mortality rate, a modifier's coefficient in a log-scale second-stage model for ERH is exactly its coefficient for log AFH plus its coefficient for log crude mortality, so baseline-mortality modifiers such as the share aged over 85 appear as heat-vulnerability modifiers even when relative risks are constant.",
+   "contribution": "correction",
+   "anchors": [
+    {
+     "paper": "jrsssa-qnaf208",
+     "ref": "Q3"
+    },
+    {
+     "paper": "jrsssa-qnaf208",
+     "ref": "L3"
+    },
+    {
+     "paper": "jrsssa-qnaf208",
+     "ref": "CL2"
+    }
+   ],
+   "leads": [
+    "G4|Hierarchical / multilevel models for Indicator is a valid proxy for the target construct",
+    "G4|Decomposition of change or gaps (Oaxaca-Blinder, composition vs coefficient) for Indicator is a valid proxy for the target construct"
+   ],
+   "setup": {
+    "estimand": "E.association",
+    "assumptions": [
+     "A.proxy_valid"
+    ],
+    "relaxes": [
+     "A.proxy_valid"
+    ],
+    "transfers": []
+   },
+   "proof_route": [
+    {
+     "technique": "Definitional identity ERH = AFH x Y/P",
+     "ref": "paper's Section 3.3"
+    },
+    {
+     "technique": "Linearity of least squares in the outcome",
+     "ref": "standard"
+    }
+   ],
+   "verification": {
+    "mode": "simulation",
+    "also": "decompose the paper's age-over-85 coefficient using municipality death counts and populations; identity checked numerically",
+    "needs_new_data": false
+   },
+   "size": {
+    "open_lemmas": 0,
+    "scope": "comment / short note"
+   },
+   "novelty": {
+    "status": "partly_done",
+    "refs": [
+     "Gasparrini & Leone 2014 attributable risk from DLNMs"
+    ],
+    "gap": "Identity is elementary; its consequence for second-stage effect-modifier regressions on ERH is not stated in the heat-mortality literature found"
+   },
+   "kinds": [
+    "refutation"
+   ],
+   "value": {
+    "consequence": 2,
+    "formal_core": 1,
+    "demonstrable": 1,
+    "usable_output": 2,
+    "corrective": 1,
+    "corrective_note": "Qualifies the claim that age over 85 drives spatial heat vulnerability"
+   },
+   "batch": 5
+  },
+  {
+   "id": "GC67",
+   "title": "Extremity as distance from an arbitrary origin mixes direction with extremity",
+   "result": "If an outcome is linear in ideology with slope b and ideology is symmetric about its mean mu, the slope of the outcome on extremity |theta - c| has the sign of b(mu - c), so extremity measured from a scale midpoint and from mean-centred IRT scores can show opposite signs with no true extremity effect.",
+   "contribution": "correction",
+   "anchors": [
+    {
+     "paper": "poq-nfag049",
+     "ref": "Q4"
+    },
+    {
+     "paper": "poq-nfag049",
+     "ref": "L5"
+    },
+    {
+     "paper": "poq-nfag049",
+     "ref": "CL4"
+    }
+   ],
+   "leads": [
+    "G5|Arbitrary identifying constraint or normalisation"
+   ],
+   "setup": {
+    "estimand": "E.association",
+    "assumptions": [
+     "A.identifying_constraint",
+     "A.correct_spec"
+    ],
+    "relaxes": [],
+    "transfers": []
+   },
+   "proof_route": [
+    {
+     "technique": "Covariance of theta with a folded variable",
+     "ref": "direct"
+    },
+    {
+     "technique": "IRT location indeterminacy",
+     "ref": "standard (Lord 1980)"
+    }
+   ],
+   "verification": {
+    "mode": "reanalysis_public",
+    "access": "public",
+    "also": "refit with ideology direction controlled on the replication data; sign behaviour checked by simulation",
+    "needs_new_data": false
+   },
+   "size": {
+    "open_lemmas": 0,
+    "scope": "comment / short note"
+   },
+   "novelty": {
+    "status": "partly_done",
+    "refs": [
+     "Folded-scale extremity measures in public opinion research"
+    ],
+    "gap": "General point about folding is known informally; the sign rule and its application to common vs country-specific measures are not found"
+   },
+   "kinds": [
+    "refutation"
+   ],
+   "value": {
+    "consequence": 1,
+    "formal_core": 2,
+    "demonstrable": 2,
+    "usable_output": 1,
+    "corrective": 1,
+    "corrective_note": "The reported sign reversal of the extremity association can be an artifact of the reference point"
+   },
+   "batch": 5
+  },
+  {
+   "id": "GC68",
+   "title": "Ordinal treatment effects are scale-free only under first-order stochastic dominance",
+   "result": "The sign of a difference in mean ordinal responses between two experimental arms is the same under every increasing relabelling of the categories if and only if one arm's response distribution first-order stochastically dominates the other's; otherwise a monotone rescaling reverses it, so effects on ordinal items reported as linear scores need a dominance check.",
+   "contribution": "correction",
+   "anchors": [
+    {
+     "paper": "poq-nfag012",
+     "ref": "Q5"
+    },
+    {
+     "paper": "poq-nfag012",
+     "ref": "L4"
+    },
+    {
+     "paper": "poq-nfaf045",
+     "ref": "L1"
+    },
+    {
+     "paper": "poq-nfaf044",
+     "ref": "L1"
+    }
+   ],
+   "leads": [
+    "G5|Ordinal responses treated as an interval scale",
+    "G4|Sensitivity analysis for Ordinal responses treated as an interval scale",
+    "G4|Mixture / contamination models for Ordinal responses treated as an interval scale"
+   ],
+   "setup": {
+    "estimand": "E.effect",
+    "assumptions": [
+     "A.cardinal_scale",
+     "A.random_assignment"
+    ],
+    "relaxes": [
+     "A.cardinal_scale"
+    ],
+    "transfers": []
+   },
+   "proof_route": [
+    {
+     "technique": "Abel summation of mean differences over category thresholds",
+     "ref": "Bond & Lang (2019)"
+    },
+    {
+     "technique": "Stochastic dominance tests",
+     "ref": "Davidson & Duclos (2000)"
+    }
+   ],
+   "verification": {
+    "mode": "reanalysis_public",
+    "access": "public",
+    "also": "apply the dominance test to the published arm distributions; reversal checked numerically",
+    "needs_new_data": false
+   },
+   "size": {
+    "open_lemmas": 0,
+    "scope": "audit note"
+   },
+   "novelty": {
+    "status": "partly_done",
+    "refs": [
+     "Bond & Lang 2019 The sad truth about happiness scales",
+     "Liddell & Kruschke 2018"
+    ],
+    "gap": "General result is known; an audit of ordinal survey-experiment effects in POQ is not found"
+   },
+   "kinds": [
+    "audit"
+   ],
+   "value": {
+    "consequence": 2,
+    "formal_core": 2,
+    "demonstrable": 2,
+    "usable_output": 2,
+    "corrective": 0
+   },
+   "batch": 5
+  },
+  {
+   "id": "GC69",
+   "title": "With independently randomized tasks, carryover changes the AMCE estimand, not its unbiasedness",
+   "result": "With attributes randomized independently across tasks, the pooled difference in means is unbiased for the AMCE averaged over randomized earlier profiles and differs from the first-task AMCE only by the average current-by-earlier interaction, so comparing first-task and pooled estimates is a direct carryover diagnostic.",
+   "contribution": "new_result",
+   "anchors": [
+    {
+     "paper": "poq-nfaf064",
+     "ref": "Q4"
+    },
+    {
+     "paper": "poq-nfaf064",
+     "ref": "L4"
+    },
+    {
+     "paper": "poq-nfag004",
+     "ref": "L6"
+    }
+   ],
+   "leads": [
+    "G3|No carryover or learning between repeated measurements",
+    "G5|No carryover or learning between repeated measurements",
+    "G4|Optimal design for No carryover or learning between repeated measurements"
+   ],
+   "setup": {
+    "estimand": "E.effect",
+    "assumptions": [
+     "A.no_carryover",
+     "A.random_assignment"
+    ],
+    "relaxes": [
+     "A.no_carryover"
+    ],
+    "transfers": []
+   },
+   "proof_route": [
+    {
+     "technique": "Independence of current attributes from randomized history",
+     "ref": "Hainmueller, Hopkins & Yamamoto (2014)"
+    },
+    {
+     "technique": "Law of total expectation over histories",
+     "ref": "direct"
+    }
+   ],
+   "verification": {
+    "mode": "simulation",
+    "also": "first-task versus pooled estimates on published replication data where task order is recorded; checked numerically",
+    "needs_new_data": false
+   },
+   "size": {
+    "open_lemmas": 0,
+    "scope": "research note"
+   },
+   "novelty": {
+    "status": "partly_done",
+    "refs": [
+     "Hainmueller, Hopkins & Yamamoto 2014",
+     "Bansak et al. 2018 number of conjoint tasks"
+    ],
+    "gap": "No-carryover is usually assumed or tested; the estimand characterisation under randomized history with an explicit diagnostic is not found"
+   },
+   "kinds": [
+    "closed_form",
+    "decision_rule"
+   ],
+   "value": {
+    "consequence": 2,
+    "formal_core": 2,
+    "demonstrable": 1,
+    "usable_output": 1,
+    "corrective": 0
+   },
+   "batch": 5
+  },
+  {
+   "id": "GC70",
+   "title": "Word error rates against an error-prone reference are bounded by the reference's own error",
+   "result": "Because edit distance is a metric, a system's word errors against a fallible reference differ from its errors against the true transcript by at most the reference's own errors, so measured WER lies within the reference error rate e of true WER (up to length normalisation) and rankings are identified only for gaps above 2e.",
+   "contribution": "new_result",
+   "anchors": [
+    {
+     "paper": "poq-nfaf056",
+     "ref": "Q2"
+    },
+    {
+     "paper": "poq-nfaf056",
+     "ref": "CL1"
+    }
+   ],
+   "leads": [
+    "G4|Mixture / contamination models for Validity against ground truth",
+    "G4|Partial identification / bounds for Validity against ground truth"
+   ],
+   "setup": {
+    "estimand": "E.detector_rates",
+    "assumptions": [
+     "A.no_classification_error"
+    ],
+    "relaxes": [
+     "A.no_classification_error"
+    ],
+    "transfers": []
+   },
+   "proof_route": [
+    {
+     "technique": "Triangle inequality for Levenshtein distance",
+     "ref": "standard"
+    },
+    {
+     "technique": "Sharpness by construction",
+     "ref": "direct"
+    }
+   ],
+   "verification": {
+    "mode": "reanalysis_tables",
+    "also": "needs the word-level disagreement between the two human transcribers; bound checked numerically on 300 random documents",
+    "needs_new_data": false
+   },
+   "size": {
+    "open_lemmas": 0,
+    "scope": "comment / short note"
+   },
+   "novelty": {
+    "status": "partly_done",
+    "refs": [
+     "Faria et al. 2022 Toward zero oracle WER on Switchboard (reference errors)"
+    ],
+    "gap": "Reference errors in ASR benchmarks are known; the explicit ranking-identification rule for survey voice data is not found"
+   },
+   "kinds": [
+    "bounds",
+    "decision_rule"
+   ],
+   "value": {
+    "consequence": 1,
+    "formal_core": 2,
+    "demonstrable": 1,
+    "usable_output": 2,
+    "corrective": 1,
+    "corrective_note": "Qualifies the ranking of systems whose WER differ by less than twice the reference error"
+   },
+   "batch": 5
   }
  ],
  "rejected_leads": [
@@ -4547,6 +4979,103 @@
     "G8|Respondent validity x Computation and approximation",
     "G8|Selection / coverage x Computation and approximation",
     "G8|Sensitive questions and disclosure x Computation and approximation"
+   ]
+  },
+  {
+   "reason": "not provable",
+   "note": "Reporting inconsistencies (counts, sample sizes, figures) are single-paper audits recorded as P.reporting reader notes, not results",
+   "leads": [
+    "G6|Internal consistency and reproducibility of reported results",
+    "G4|Evidence synthesis across individual and aggregate sources for Internal consistency and reproducibility of reported results",
+    "G1|The counts of included studies are reported consistently (97 total, 2016 US election studies)",
+    "G1|Reported counts and percentages in the text and tables agree with each other",
+    "G1|Sample sizes, years and item counts are consistent across text, appendix and Table 2"
+   ]
+  },
+  {
+   "reason": "empirical",
+   "note": "Computational speed and scalability claims; checking them is benchmarking, not a provable result",
+   "leads": [
+    "G1|TenSeg is computationally fast and adaptable to online detection",
+    "G1|Scaled BYM2 with PC priors scales to 2,145 areas with manageable run time via INLA"
+   ]
+  },
+  {
+   "reason": "textbook",
+   "note": "Nesting guarantees only in-sample fit; out-of-sample comparison is what the paper's own LOO does",
+   "leads": [
+    "G1|Proposed models contain conventional recurrent-event models as special cases and thus outperform them"
+   ]
+  },
+  {
+   "reason": "textbook",
+   "note": "Normal-error assumptions in three unrelated models (state-space mortality, tensor change points, copula joint model); robustness to non-normal errors is standard in each",
+   "leads": [
+    "G3|Gaussian i.i.d. errors",
+    "G5|Gaussian i.i.d. errors",
+    "G4|Sensitivity analysis for Gaussian i.i.d. errors",
+    "G4|Asymptotic / saddlepoint approximation for Gaussian i.i.d. errors"
+   ]
+  },
+  {
+   "reason": "textbook",
+   "note": "Unidimensionality and correlated-uniqueness identification follow standard CFA counting and identification rules (Bollen 1989; Kenny 1979)",
+   "leads": [
+    "G3|Item sum measures one construct",
+    "G5|Item sum measures one construct"
+   ]
+  },
+  {
+   "reason": "solved",
+   "note": "Sensitivity of DiD to parallel-trend violations: honest DiD bounds (Rambachan & Roth 2023)",
+   "leads": [
+    "G5|Parallel trends / no local time trend",
+    "G4|Sensitivity analysis for Parallel trends / no local time trend"
+   ]
+  },
+  {
+   "reason": "method cluster only",
+   "note": "Q-learning and policy-learning questions share a method but no common narrow gap; the BJ-Q consistency question is paper-specific",
+   "leads": [
+    "G6|Heterogeneous effect and policy learning"
+   ]
+  },
+  {
+   "reason": "method-transfer artifact",
+   "note": "Method and property co-occur across new papers but no anchor states a provable gap for the target papers",
+   "leads": [
+    "G4|MCMC for Correctly specified regression model",
+    "G4|MCMC for Nominal interval coverage",
+    "G4|Decomposition of change or gaps (Oaxaca-Blinder, composition vs coefficient) for Validity against ground truth",
+    "G4|Sensitivity analysis for Identifiability",
+    "G4|Multiple-testing correction (FWER, FDR) for Nominal interval coverage",
+    "G4|Calibration weighting to benchmarks for Generalizability beyond the tested setting",
+    "G4|Optimal design for Consistency / posterior concentration",
+    "G4|Mixture / contamination models for Consistency / posterior concentration",
+    "G4|Posterior predictive checks for Independent observations (no interviewer/cluster effects)",
+    "G4|Posterior predictive checks for Correctly specified regression model",
+    "G4|Spatial and spatio-temporal random-effects or smoothing models for Arbitrary identifying constraint or normalisation",
+    "G4|Spatial and spatio-temporal random-effects or smoothing models for Nominal interval coverage",
+    "G4|Mixture / contamination models for Ignorable selection / MAR given covariates",
+    "G4|Posterior predictive checks for Validity against ground truth",
+    "G4|Heterogeneous effect and policy learning for Stability / robustness to tuning and priors",
+    "G4|Heterogeneous effect and policy learning for Correctly specified regression model",
+    "G4|Design-based variance estimation and resampling (bootstrap, jackknife, linearization) for Selection mechanism stable over time",
+    "G4|MCMC for Consistency / posterior concentration",
+    "G4|Permutation / exact tests for Causal interpretation",
+    "G4|MCMC for Identifiability",
+    "G4|Permutation / exact tests for Selection mechanism stable over time",
+    "G4|Permutation / exact tests for Generalizability beyond the tested setting",
+    "G4|Spatial and spatio-temporal random-effects or smoothing models for Efficiency (MSE) advantage",
+    "G4|Hierarchical / multilevel models for Nominal interval coverage",
+    "G4|Sensitivity analysis for Selection mechanism stable over time",
+    "G4|Sensitivity analysis for Correctly specified regression model",
+    "G4|Asymptotic / saddlepoint approximation for Correctly specified regression model",
+    "G4|Reliability estimation (alpha, omega, intercoder agreement) for Validity against ground truth",
+    "G4|Partial identification / bounds for Generalizability beyond the tested setting",
+    "G4|Difference-in-differences, event-study and before-after designs for Causal interpretation",
+    "G4|Sensitivity analysis for Generalizability beyond the tested setting",
+    "G4|Partial identification / bounds for Valid hypothesis tests and multiplicity control"
    ]
   }
  ],
