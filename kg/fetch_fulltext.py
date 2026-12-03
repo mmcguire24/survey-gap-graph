@@ -15,7 +15,8 @@ Usage:
   python kg/fetch_fulltext.py --status skipped                # re-check skips
 Outputs: fulltext/<paper_id>.txt and fulltext/index.json (one entry per paper).
 """
-import argparse, io, json, os, re, sys, time, urllib.parse
+import argparse, io, json, os, re, sys, threading, time, urllib.parse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import requests
 from bs4 import BeautifulSoup
@@ -33,10 +34,12 @@ VERSION_RANK = {"publishedVersion": 0, "acceptedVersion": 1, "submittedVersion":
 def get(url, **kw):
     for i in range(3):
         try:
-            r = requests.get(url, headers=UA, timeout=40, allow_redirects=True, **kw)
+            r = requests.get(url, headers=UA, timeout=(10, 25), allow_redirects=True, **kw)
             if r.status_code in (429, 500, 502, 503):
                 time.sleep(2 * (i + 1)); continue
             return r
+        except requests.Timeout:
+            return None                      # slow hosts: give up rather than wait 3x
         except requests.RequestException:
             time.sleep(2 * (i + 1))
     return None
@@ -182,6 +185,7 @@ def main():
     ap.add_argument("--journal", help="substring of the queue journal name, e.g. JSSAM")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--refetch", action="store_true", help="redo papers already in the index")
+    ap.add_argument("--workers", type=int, default=6, help="papers fetched in parallel")
     a = ap.parse_args()
 
     papers = json.load(open(os.path.join(ROOT, "data", "queue.json")))["papers"]
@@ -196,16 +200,22 @@ def main():
     if a.limit:
         sel = sel[: a.limit]
 
-    counts = {}
-    for i, p in enumerate(sel, 1):
-        rec = fetch_one(p)
-        index[p["paper_id"]] = rec
-        counts[rec["status"]] = counts.get(rec["status"], 0) + 1
-        extra = f"{rec.get('approx_tokens')} tok, {rec.get('version')}, {rec.get('source_url')}" if rec["status"] == "ok" else ""
-        print(f"[{i}/{len(sel)}] {p['paper_id']}: {rec['status']} {extra}", flush=True)
-        os.makedirs(OUT, exist_ok=True)
-        json.dump(index, open(INDEX, "w"), indent=1)
-        time.sleep(0.3)
+    counts, lock = {}, threading.Lock()
+    os.makedirs(OUT, exist_ok=True)
+    with ThreadPoolExecutor(max_workers=a.workers) as pool:   # papers in parallel; one writer for the index
+        futs = {pool.submit(fetch_one, p): p for p in sel}
+        for i, f in enumerate(as_completed(futs), 1):
+            p = futs[f]
+            try:
+                rec = f.result()
+            except Exception as e:
+                rec = {"paper_id": p["paper_id"], "doi": p["doi"], "status": f"error: {type(e).__name__}"}
+            with lock:
+                index[p["paper_id"]] = rec
+                counts[rec["status"]] = counts.get(rec["status"], 0) + 1
+                json.dump(index, open(INDEX, "w"), indent=1)
+            extra = f"{rec.get('approx_tokens')} tok, {rec.get('version')}, {rec.get('source_url')}" if rec["status"] == "ok" else ""
+            print(f"[{i}/{len(sel)}] {p['paper_id']}: {rec['status']} {extra}", flush=True)
     print("summary:", counts)
 
 
