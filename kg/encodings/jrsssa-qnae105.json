@@ -1,0 +1,320 @@
+{
+ "paper_id": "jrsssa-qnae105",
+ "doi": "10.1093/jrsssa/qnae105",
+ "short": "Concentrated-likelihood and variational-Bayes methods for faster trend and occupancy inference from butterfly citizen-science data",
+ "reading_record": "claude/reading_records/jrsssa-qnae105.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Extended generalised abundance index: one-stage Poisson model with site and year effects, site effects concentrated out, variance from the inverse Hessian instead of bootstrap",
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.computation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.independent_units",
+    "A.stationary"
+   ],
+   "datasets": [
+    "UK Butterfly Monitoring Scheme (restricted; example code public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Phenology-adjusted abundance index for snapshot mass-participation counts, pooling to 1km squares and rescaling by a UKBMS flight curve",
+   "error_source": [
+    "REP.selection.nonprob",
+    "REP.integration"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.weight"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.stationary",
+    "A.homogeneous",
+    "A.external_known"
+   ],
+   "datasets": [
+    "Big Butterfly Count (partner access)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Variational Bayes for occupancy models using the observed-data likelihood with a full-covariance Gaussian family",
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.computation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.mcmc",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.correct_spec",
+    "A.no_classification_error"
+   ],
+   "datasets": [
+    "Butterflies for the New Millennium, Ringlet 1970-2014 (restricted; example code public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Extended GAI indices match the two-stage GAI while giving valid variance without bootstrap",
+   "properties": [
+    "P.coverage",
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Extended GAI is much faster than bootstrapped two-stage GAI",
+   "properties": [
+    "P.scalability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Phenology adjustment removes bias from inter-annual shifts in flight period relative to a snapshot sampling window",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Variational Bayes on the observed-data likelihood gives nominal 95% credible interval coverage",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "Using the observed-data likelihood removes the posterior variance underestimation of mean-field variational inference",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Poisson variance with ad hoc scaling for overdispersion; no coverage study of extended GAI intervals",
+   "concerns": [
+    "P.coverage",
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Flight curve treated as known and common across sites; its uncertainty not propagated to the snapshot index",
+   "concerns": [
+    "A.external_known",
+    "A.homogeneous"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Coverage simulation uses independent sites and a correct model; the real fit ignores spatial dependence and non-random recording",
+   "concerns": [
+    "A.independent_units",
+    "P.generalizability"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "Speed comparisons use different data, machines and bootstrap sizes, and Figure 2C comparison is visual only",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Show that the inverse Hessian of the concentrated likelihood equals the profile (Schur complement) information for (beta, theta), and derive a sandwich variance under Poisson misspecification with overdispersion; compare coverage with the quasi-Poisson scaled interval in a simulation with negative binomial counts",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Delta-method variance for the snapshot index when the flight curve a_v is estimated, and a bound on the bias of the index when the true site-level flight peak shifts by a known number of days relative to the common curve",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.homogeneous",
+    "A.external_known"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of variational occupancy credible-interval coverage under spatially clustered sites and detection depending on list length, compared with MCMC and a cluster-robust variance correction, reporting Monte Carlo error of coverage",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL4",
+    "CL5"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Identifiability of occupancy and detection coefficients in the logistic model with a single visit per unit when covariate sets overlap, and the conditions on covariates (exclusion or nonlinearity) under which the observed-data likelihood has a unique maximiser",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Recompute the Table 1 cell standard errors and an exact binomial test of nominal coverage for each cell, and a Monte Carlo study of the number of replications needed to distinguish coverage 0.95 from 0.93",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

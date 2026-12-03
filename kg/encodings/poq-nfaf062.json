@@ -1,0 +1,294 @@
+{
+ "paper_id": "poq-nfaf062",
+ "doi": "10.1093/poq/nfaf062",
+ "short": "Survey item refusal on pregnancy status rose after Dobbs in BRFSS 2022, shown with DiD, placebo and subgroup splits",
+ "reading_record": "claude/reading_records/poq-nfaf062.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Evidence that the Dobbs decision raised refusal of the BRFSS pregnancy question, using pre/post 2022 contrasts and a difference-in-differences against earlier years",
+   "error_source": [
+    "MEAS.sensitive",
+    "REP.nonresponse.item"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.did",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.treatment_effect",
+    "E.response_rate"
+   ],
+   "assumptions": [
+    "A.parallel_trends",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "BRFSS 2017-2022 (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Subgroup analysis by age, race, SES and state abortion-policy environment showing concentration among younger women in states where abortion rights were assured",
+   "error_source": [
+    "MEAS.sensitive"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.response_rate"
+   ],
+   "assumptions": [
+    "A.parallel_trends"
+   ],
+   "datasets": [
+    "BRFSS 2022 (public)",
+    "ANES 2022 Pilot Study (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Refusal of the pregnancy question rose after June 24, 2022 relative to before and relative to earlier years (interaction 0.349, SE 0.108)",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The increase is specific to the pregnancy item since a general health placebo shows no effect (0.006, SE 0.029)",
+   "properties": [
+    "P.validity",
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The effect is concentrated among younger women, and among younger women in Assured states, with the Assured and Contested/Restricted effects differing at p = 0.025",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The mechanism is policy change threat and dissatisfaction producing a chilling effect on disclosure",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Identification relies on a calendar split and four baseline years with no pre-trend, in-time placebo or other-cutoff test; coinciding fieldwork or operations changes are not excluded",
+   "concerns": [
+    "A.parallel_trends",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Subgroup splits are numerous, with no multiplicity control and with significance contrasts used to claim heterogeneity; power is acknowledged to be low",
+   "concerns": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Linear probability model on a rare outcome and unspecified clustering of errors at the state level for state-policy comparisons",
+   "concerns": [
+    "A.correct_spec",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Reporting inconsistencies: different Ns across columns using the same women, subgroup Ns not summing to 79,201, and an undocumented 150,000 extrapolation",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Refusal is read as fear of disclosure with no direct measure of motive, and bias in pregnancy prevalence from the extra missing data is not quantified",
+   "concerns": [
+    "A.proxy_valid",
+    "P.validity"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Randomization-inference placebo: re-estimate the post-cutoff x year interaction at every calendar cutoff date in public BRFSS 2017-2022 and report where the June 24, 2022 estimate falls in that distribution",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.sensitive"
+   ],
+   "uses": [
+    "TEST.permutation",
+    "EST.did"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.parallel_trends"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Holm and Benjamini-Hochberg adjusted tests of the full family of subgroup effects, plus a formal interaction test of Assured versus Contested/Restricted within young women, using published coefficients or BRFSS microdata",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.response_rate"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of power and size of the survey-weighted linear probability DiD versus logistic and state-clustered alternatives for an outcome near 0.3 to 0.7 percent with state-level exposure, calibrated to the published predicted values",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.power"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2",
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Sharp worst-case and monotone bounds on the post-Dobbs pregnancy prevalence among women under 50 given the observed increase in refusals, and the extra bias in a complete-case estimate",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse.item"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Reanalysis of public BRFSS: test whether Don't Know falls as refusal rises and whether refusal also rises on other sensitive items (income, sexual orientation modules) after the cutoff, to separate item-specific privacy effects from fieldwork changes",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.sensitive"
+   ],
+   "uses": [
+    "EST.did",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.causal"
+   ],
+   "relaxes": [
+    "A.parallel_trends"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2",
+    "CL4"
+   ],
+   "resolves": [
+    "L1",
+    "L5"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,303 @@
+{
+ "paper_id": "jrsssa-qnae144",
+ "doi": "10.1093/jrsssa/qnae144",
+ "short": "Multiple-imputation random lasso with fixed effects (aMIRL) for variable selection in an incomplete high-dimensional panel, applied to microfinance success factors",
+ "reading_record": "claude/reading_records/jrsssa-qnae144.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "aMIRL: panel-aware multiple imputation (RE-EM trees), within-transformed random lasso and stability selection for incomplete, collinear, high-dimensional panels with fixed effects",
+   "error_source": [
+    "REP.nonresponse.item"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.computation"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.impute",
+    "EST.model.multilevel",
+    "EST.model.trees"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.correct_spec",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "MIX Market microfinance panel, 213 MFIs 2009-2014 (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Data-driven identification of financial and social success factors of MFIs, including the role of staff structure, from the balanced MIX Market panel",
+   "error_source": [
+    "REP.selection.nonprob",
+    "REP.nonresponse.item"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.impute",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "MIX Market microfinance panel, 213 MFIs 2009-2014 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "aMIRL gives robust variable selection under missingness, collinearity and unobserved heterogeneity, superior to lasso-OLS and MIRL",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "aMIRL models have much higher explanatory power than earlier MIX Market studies (overall R2 0.88 against 0.34 for OSS)",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Effects of selected variables are significant at the 1% level by BCa bootstrap intervals",
+   "properties": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Imputed data sets preserve the linear and nonlinear dependence structure of the observed data",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Staff structure and profitability are the main drivers of social and financial success; breadth and sustainability can rise together while depth shows mission drift",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No simulation study: selection accuracy and bias of aMIRL are not assessed against a known truth",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Inference (BCa intervals, 1% significance) is computed after data-driven selection and tuning, with no multiplicity control and no combination across imputations",
+   "concerns": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Missing at random is assumed for voluntarily self-reported data; sensitivity to nonignorable missingness is not examined",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Balanced panel keeps only 213 of 1026 MFIs (six-year survivors); results do not extend to new or non-reporting MFIs and no selection correction is made",
+   "concerns": [
+    "A.ignorable",
+    "P.generalizability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "R2 comparison with earlier studies mixes overall R2 under fixed effects with different model classes, and the text and tables disagree in places (selection probabilities, significance statements)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Monte Carlo study of aMIRL against MIRL and mean-imputed lasso-OLS on a fixed-effects panel with N = 213, T = 6, p = 136, collinear regressors and MAR nonmonotone missingness at 13.7% of cells: false-positive and false-negative rates of the selected set and bias of estimates",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "REP.nonresponse.item"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.impute"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Coverage of BCa intervals and nominal 1% significance of aMIRL estimates after selection, with and without re-running imputation and selection inside each bootstrap, versus Rubin-combined and selective-inference intervals",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.nonresponse.item"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Tipping-point sensitivity of the stable variable set and signs to a delta shift in imputed values when missingness depends on the unobserved value (pattern-mixture), on the public MIX Market data",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.nonresponse.item"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.impute"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Recompute and compare like-for-like fit: reconcile overall and within R2 in Tables 8-10 with the quoted R2 of earlier studies, and show analytically that overall R2 with N fixed effects inflates relative to within R2 for given within fit",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Bounds on the sign and size of the staff-structure effects when the six-year balanced-panel restriction (213 of 1026 MFIs) is allowed to depend on outcomes, using the public unbalanced panel and worst-case attrition",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

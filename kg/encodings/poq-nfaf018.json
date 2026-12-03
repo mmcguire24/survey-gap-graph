@@ -1,0 +1,210 @@
+{
+ "paper_id": "poq-nfaf018",
+ "doi": "10.1093/poq/nfaf018",
+ "short": "Field comparison of 23 Meta advertisements (neutral, thematic, incentive, mixed) on cost, sample composition and response quality",
+ "reading_record": "claude/reading_records/poq-nfaf018.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Controlled comparison of advertisement content strategies for social media recruitment: cost, composition versus benchmarks, response quality",
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.effect",
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "Meta advertisement campaigns Turkey and Spain 2021-2022 (public replication data)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Thematic advertisements are the cheapest but produce samples skewed to men, older, graduates and the politically interested",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Incentive-based advertisements yield samples closest to national benchmarks",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Incentive-based advertisements give higher response quality",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Chance of winning does not matter at equal expected gain; brand mention does",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Users not randomly assigned to advertisements; platform delivery algorithm and concurrent advertisements confound content effects",
+   "concerns": [
+    "A.random_assignment"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No tests or standard errors for cost and composition differences; one advertisement per cell in several comparisons",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Multiple response-quality tests without multiplicity control; reporting inconsistencies in incentive amounts and dates",
+   "concerns": [
+    "P.test_validity",
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Randomization-inference test and permutation confidence intervals for differences in group shares (female, graduate, very interested) between advertisement categories from published table 4 counts, treating advertisements as clusters",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.permutation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1",
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Holm and Benjamini-Hochberg adjustment of the reported response-quality p values and power of 250 per advertisement against the stated 15 percent gap, with minimum detectable effects",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of advertisement delivery as an optimizing selection of users with content-dependent click propensities, showing the bias in naive content contrasts and how far calibration to benchmarks removes it",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.weight.calibration"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.random_assignment"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Bounds on the effect of brand mention and chance of winning on cost per recruit when only one advertisement per cell is observed and advertisement-level noise has a known variance range",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}

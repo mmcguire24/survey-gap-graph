@@ -1,9 +1,9 @@
 {
  "version": "0.5",
  "last_review": {
-  "date": "2026-12-01",
-  "papers_at_review": 97,
-  "note": "promoted 9"
+  "date": "2026-12-03",
+  "papers_at_review": 172,
+  "note": "promoted 0"
  },
  "growth_policy": {
   "who": "Claude adds and merges terms without asking, including facet values and error-source terms.",
@@ -576,7 +576,7 @@
    {
     "id": "EST",
     "label": "Estimation",
-    "definition": "",
+    "definition": "Any estimator of a population quantity; use a child term when one fits.",
     "introduced_by": "seed",
     "date": "2026-11-30",
     "status": "active",
@@ -591,7 +591,7 @@
    {
     "id": "EST.weight",
     "label": "Weighting",
-    "definition": "",
+    "definition": "Survey weights to correct selection: design, nonresponse or adjustment weights; use a child for a specific weighting method.",
     "introduced_by": "seed",
     "date": "2026-11-30",
     "status": "active",
@@ -636,7 +636,7 @@
    {
     "id": "EST.model",
     "label": "Model-based prediction",
-    "definition": "",
+    "definition": "Model-based prediction of population quantities from a fitted outcome model; use a child for the model class.",
     "introduced_by": "seed",
     "date": "2026-11-30",
     "status": "active",
@@ -651,7 +651,7 @@
    {
     "id": "EST.model.rp",
     "label": "Regression poststratification / MRP",
-    "definition": "",
+    "definition": "Regression and poststratification (MRP and variants): model cell means, then weight cells to population counts.",
     "introduced_by": "jssam-smab049",
     "date": "2026-11-30",
     "status": "active",
@@ -666,7 +666,7 @@
    {
     "id": "EST.model.trees",
     "label": "Bayesian tree ensembles (BART, SBART)",
-    "definition": "",
+    "definition": "Bayesian tree ensembles (BART, soft BART) used as outcome or propensity models.",
     "introduced_by": "jssam-smab049",
     "date": "2026-11-30",
     "status": "active",
@@ -681,7 +681,7 @@
    {
     "id": "EST.model.multilevel",
     "label": "Hierarchical / multilevel models",
-    "definition": "",
+    "definition": "Hierarchical or multilevel models with random effects across groups (areas, interviewers, countries, respondents).",
     "introduced_by": "jssam-smae041",
     "date": "2026-11-30",
     "status": "active",
@@ -696,7 +696,7 @@
    {
     "id": "EST.model.fnch",
     "label": "Noncentral hypergeometric models",
-    "definition": "",
+    "definition": "Fisher or Wallenius noncentral hypergeometric models for biased sampling without replacement.",
     "introduced_by": "jssam-smae041",
     "date": "2026-11-30",
     "status": "active",
@@ -711,7 +711,7 @@
    {
     "id": "EST.model.mixture",
     "label": "Mixture / contamination models",
-    "definition": "",
+    "definition": "Finite mixture, zero-inflated, cure or contamination models: the population is a mix of latent classes.",
     "introduced_by": "sp-2025-0016",
     "date": "2026-11-30",
     "status": "active",
@@ -726,7 +726,7 @@
    {
     "id": "EST.model.latent",
     "label": "Latent variable models (IRT, latent class)",
-    "definition": "",
+    "definition": "Latent variable models: IRT, factor analysis (CFA), latent class, structural equation models.",
     "introduced_by": "sp-2025-0011",
     "date": "2026-11-30",
     "status": "active",
@@ -741,7 +741,7 @@
    {
     "id": "EST.prop",
     "label": "Propensity score methods",
-    "definition": "",
+    "definition": "Propensity score methods: inverse propensity weighting, matching or stratification on an estimated propensity.",
     "introduced_by": "jssam-smab049",
     "date": "2026-11-30",
     "status": "active",
@@ -756,7 +756,7 @@
    {
     "id": "EST.dr",
     "label": "Doubly robust / debiased estimators",
-    "definition": "",
+    "definition": "Doubly robust or debiased (AIPW, TMLE, double machine learning) estimators combining outcome and propensity models.",
     "introduced_by": "jssam-smab049",
     "date": "2026-11-30",
     "status": "active",
@@ -771,7 +771,7 @@
    {
     "id": "EST.impute",
     "label": "Multiple imputation",
-    "definition": "",
+    "definition": "Imputation of missing or censored values (multiple imputation, hot deck, predictive mean matching, Buckley-James).",
     "introduced_by": "sp-2025-0011",
     "date": "2026-11-30",
     "status": "active",
@@ -786,7 +786,7 @@
    {
     "id": "EST.partialid",
     "label": "Partial identification / bounds",
-    "definition": "",
+    "definition": "Partial identification: bounds on a quantity that the data cannot pin down (Manski, Lee, sensitivity-parameter bounds).",
     "introduced_by": "jssam-smab049",
     "date": "2026-11-30",
     "status": "active",
@@ -801,7 +801,7 @@
    {
     "id": "COMP",
     "label": "Computation",
-    "definition": "",
+    "definition": "Computational methods; use a child term when one fits.",
     "introduced_by": "seed",
     "date": "2026-11-30",
     "status": "active",
@@ -816,7 +816,7 @@
    {
     "id": "COMP.mcmc",
     "label": "MCMC",
-    "definition": "",
+    "definition": "Markov chain Monte Carlo or related posterior sampling (Gibbs, HMC, INLA counts here too).",
     "introduced_by": "jssam-smab049",
     "date": "2026-11-30",
     "status": "active",
@@ -831,7 +831,7 @@
    {
     "id": "COMP.abc",
     "label": "Approximate Bayesian computation",
-    "definition": "",
+    "definition": "Approximate Bayesian computation: simulation-based inference without a tractable likelihood.",
     "introduced_by": "jssam-smae041",
     "date": "2026-11-30",
     "status": "active",
@@ -846,7 +846,7 @@
    {
     "id": "COMP.asymptotic",
     "label": "Asymptotic / saddlepoint approximation",
-    "definition": "",
+    "definition": "Asymptotic theory and approximation: consistency, convergence rates, limiting distributions, Fisher information, saddlepoint or Laplace approximations.",
     "introduced_by": "jssam-smae041",
     "date": "2026-11-30",
     "status": "active",
@@ -861,7 +861,7 @@
    {
     "id": "TEST",
     "label": "Testing and assessment",
-    "definition": "",
+    "definition": "Hypothesis testing and model assessment; use a child term when one fits.",
     "introduced_by": "seed",
     "date": "2026-11-30",
     "status": "active",
@@ -876,7 +876,7 @@
    {
     "id": "TEST.classical",
     "label": "Classical tests (t, chi-square, correlation)",
-    "definition": "",
+    "definition": "Standard tests (t, chi-square, F, Wald, likelihood ratio, correlation tests) used as is.",
     "introduced_by": "sp-2025-0011",
     "date": "2026-11-30",
     "status": "active",
@@ -891,7 +891,7 @@
    {
     "id": "TEST.equivalence",
     "label": "Equivalence testing (TOST)",
-    "definition": "",
+    "definition": "Equivalence or non-inferiority testing (TOST) and minimum detectable effects to support a null finding.",
     "introduced_by": "sp-2025-0011",
     "date": "2026-11-30",
     "status": "active",
@@ -906,7 +906,7 @@
    {
     "id": "TEST.permutation",
     "label": "Permutation / exact tests",
-    "definition": "",
+    "definition": "Permutation, randomization-inference or exact tests whose null distribution comes from reshuffling.",
     "introduced_by": "sp-2024-0021",
     "date": "2026-11-30",
     "status": "active",
@@ -921,7 +921,7 @@
    {
     "id": "TEST.ppc",
     "label": "Posterior predictive checks",
-    "definition": "",
+    "definition": "Posterior predictive checks and other model-fit checks comparing replicated to observed data.",
     "introduced_by": "jssam-smab049",
     "date": "2026-11-30",
     "status": "active",
@@ -936,7 +936,7 @@
    {
     "id": "TEST.sensitivity",
     "label": "Sensitivity analysis",
-    "definition": "",
+    "definition": "Sensitivity analysis: how conclusions move as an untestable assumption, prior or tuning parameter varies.",
     "introduced_by": "jssam-smae041",
     "date": "2026-11-30",
     "status": "active",
@@ -951,7 +951,7 @@
    {
     "id": "DETECT",
     "label": "Detection and classification",
-    "definition": "",
+    "definition": "Detection and flagging of problem respondents or records; use a child term when one fits.",
     "introduced_by": "seed",
     "date": "2026-11-30",
     "status": "active",
@@ -966,7 +966,7 @@
    {
     "id": "DETECT.rules",
     "label": "Rule-based checks (attention, honeypot, CAPTCHA)",
-    "definition": "",
+    "definition": "Rule-based quality checks: attention checks, honeypots, CAPTCHAs, fixed thresholds.",
     "introduced_by": "sp-2025-0016",
     "date": "2026-11-30",
     "status": "active",
@@ -981,7 +981,7 @@
    {
     "id": "DETECT.paradata",
     "label": "Paradata and device metadata",
-    "definition": "",
+    "definition": "Detection from paradata and device metadata (timings, IP, device, keystrokes).",
     "introduced_by": "sp-2025-0016",
     "date": "2026-11-30",
     "status": "active",
@@ -996,7 +996,7 @@
    {
     "id": "DETECT.knowledge",
     "label": "Knowledge-gap items (reverse shibboleths)",
-    "definition": "",
+    "definition": "Knowledge-gap items (reverse shibboleths) that genuine members of a group can answer and impostors cannot.",
     "introduced_by": "sp-2025-0016",
     "date": "2026-11-30",
     "status": "active",
@@ -1011,7 +1011,7 @@
    {
     "id": "DETECT.consistency",
     "label": "Consistency checks",
-    "definition": "",
+    "definition": "Consistency checks across items or waves to flag contradictory answers.",
     "introduced_by": "sp-2025-0016",
     "date": "2026-11-30",
     "status": "active",
@@ -1026,7 +1026,7 @@
    {
     "id": "DETECT.audio_ml",
     "label": "Audio / speech ML pipelines",
-    "definition": "",
+    "definition": "Audio and speech machine-learning pipelines (speech-to-text, voice features).",
     "introduced_by": "sp-2024-0021",
     "date": "2026-11-30",
     "status": "active",
@@ -1041,7 +1041,7 @@
    {
     "id": "DETECT.ranking",
     "label": "Ranking and top-k flagging",
-    "definition": "",
+    "definition": "Ranking units by a risk score and flagging the top k.",
     "introduced_by": "sp-2024-0021",
     "date": "2026-11-30",
     "status": "active",
@@ -1056,7 +1056,7 @@
    {
     "id": "DETECT.rank_aggregation",
     "label": "Rank aggregation",
-    "definition": "",
+    "definition": "Aggregating several rankings or pairwise comparisons into one ranking (Borda, Bradley-Terry).",
     "introduced_by": "sp-2024-0021",
     "date": "2026-11-30",
     "status": "active",
@@ -1071,7 +1071,7 @@
    {
     "id": "THEORY",
     "label": "Theoretical analysis",
-    "definition": "",
+    "definition": "Theoretical analysis without a more specific method; use a child term when one fits.",
     "introduced_by": "seed",
     "date": "2026-11-30",
     "status": "active",
@@ -1086,7 +1086,7 @@
    {
     "id": "THEORY.decision",
     "label": "Bayes decision theory (PPV, error rates)",
-    "definition": "",
+    "definition": "Bayes decision theory: error rates, PPV, loss-based decisions and thresholds.",
     "introduced_by": "sp-2025-0016",
     "date": "2026-11-30",
     "status": "active",
@@ -1101,7 +1101,7 @@
    {
     "id": "THEORY.game",
     "label": "Game theory / adversarial models",
-    "definition": "",
+    "definition": "Game theory or adversarial models of strategic respondents or fraudsters.",
     "introduced_by": "sp-2025-0016",
     "date": "2026-11-30",
     "status": "active",
@@ -1116,7 +1116,7 @@
    {
     "id": "THEORY.design",
     "label": "Optimal design",
-    "definition": "",
+    "definition": "Optimal design of a survey or experiment: allocation, sample size, assignment or schedule chosen to optimise a criterion. Not for asymptotic theory (use COMP.asymptotic).",
     "introduced_by": "sp-2025-0016",
     "date": "2026-11-30",
     "status": "active",
@@ -1131,7 +1131,7 @@
    {
     "id": "EVAL",
     "label": "Evaluation designs",
-    "definition": "",
+    "definition": "Evaluation designs; use a child term when one fits.",
     "introduced_by": "seed",
     "date": "2026-11-30",
     "status": "active",
@@ -1146,7 +1146,7 @@
    {
     "id": "EVAL.simulation",
     "label": "Monte Carlo simulation study",
-    "definition": "",
+    "definition": "Monte Carlo simulation study of an estimator or procedure under a known data-generating process.",
     "introduced_by": "jssam-smab049",
     "date": "2026-11-30",
     "status": "active",
@@ -1161,7 +1161,7 @@
    {
     "id": "EVAL.agent_sim",
     "label": "Agent-based simulation (AI completes survey)",
-    "definition": "",
+    "definition": "Simulation in which AI agents or bots complete a survey.",
     "introduced_by": "sp-2025-0016",
     "date": "2026-11-30",
     "status": "active",
@@ -1176,7 +1176,7 @@
    {
     "id": "EVAL.descriptive",
     "label": "Descriptive / correlational analysis",
-    "definition": "",
+    "definition": "Descriptive or correlational analysis, including recomputing published figures, with no estimator or identification argument.",
     "introduced_by": "sp-2025-0011",
     "date": "2026-11-30",
     "status": "active",
@@ -1191,7 +1191,7 @@
    {
     "id": "EVAL.qualitative",
     "label": "Qualitative thematic analysis",
-    "definition": "",
+    "definition": "Qualitative or thematic analysis of text, interviews or open answers.",
     "introduced_by": "sp-2025-0011",
     "date": "2026-11-30",
     "status": "active",
@@ -1728,7 +1728,7 @@
    {
     "id": "A.ignorable",
     "label": "Ignorable selection / MAR given covariates",
-    "definition": "",
+    "definition": "Ignorability: selection, missingness or treatment is independent of the outcome given covariates (MAR, unconfoundedness).",
     "introduced_by": "jssam-smab049",
     "date": "2026-11-30",
     "status": "active",
@@ -1742,7 +1742,7 @@
    {
     "id": "A.overlap",
     "label": "Overlap / positivity",
-    "definition": "",
+    "definition": "Overlap or positivity: every covariate profile has a positive chance of each selection or treatment state.",
     "introduced_by": "jssam-smab049",
     "date": "2026-11-30",
     "status": "active",
@@ -1756,7 +1756,7 @@
    {
     "id": "A.mnar_outcome_only",
     "label": "Response depends only on the outcome class",
-    "definition": "",
+    "definition": "Nonresponse depends only on the outcome class, not on covariates (outcome-dependent MNAR).",
     "introduced_by": "jssam-smae041",
     "date": "2026-11-30",
     "status": "active",
@@ -1770,7 +1770,7 @@
    {
     "id": "A.srs",
     "label": "Simple random sampling design",
-    "definition": "",
+    "definition": "The sample is a simple random sample (no clustering, stratification or unequal weights).",
     "introduced_by": "jssam-smae041",
     "date": "2026-11-30",
     "status": "active",
@@ -1784,7 +1784,7 @@
    {
     "id": "A.homogeneous",
     "label": "Homogeneous response within groups",
-    "definition": "",
+    "definition": "Response or behaviour is homogeneous within groups or cells.",
     "introduced_by": "jssam-smae041",
     "date": "2026-11-30",
     "status": "active",
@@ -1798,7 +1798,7 @@
    {
     "id": "A.stationary",
     "label": "Selection mechanism stable over time",
-    "definition": "",
+    "definition": "The selection or data-generating mechanism is stable over time or waves.",
     "introduced_by": "jssam-smae041",
     "date": "2026-11-30",
     "status": "active",
@@ -1837,7 +1837,7 @@
    {
     "id": "A.external_known",
     "label": "External population totals known exactly",
-    "definition": "",
+    "definition": "External population totals or benchmarks are known exactly (no sampling or measurement error).",
     "introduced_by": "jssam-smae041",
     "date": "2026-11-30",
     "status": "active",
@@ -1851,7 +1851,7 @@
    {
     "id": "A.gaussian",
     "label": "Gaussian i.i.d. errors",
-    "definition": "",
+    "definition": "Errors are independent and identically normally distributed.",
     "introduced_by": "jssam-smab049",
     "date": "2026-11-30",
     "status": "active",
@@ -1865,7 +1865,7 @@
    {
     "id": "A.independent_units",
     "label": "Independent observations (no interviewer/cluster effects)",
-    "definition": "",
+    "definition": "Observations are independent: no clustering, interviewer, household, network or repeated-measures dependence.",
     "introduced_by": "sp-2024-0021",
     "date": "2026-11-30",
     "status": "active",
@@ -1879,7 +1879,7 @@
    {
     "id": "A.unidimensional",
     "label": "Item sum measures one construct",
-    "definition": "",
+    "definition": "An item sum or scale measures a single construct.",
     "introduced_by": "sp-2025-0011",
     "date": "2026-11-30",
     "status": "active",
@@ -1893,7 +1893,7 @@
    {
     "id": "A.invariance",
     "label": "Measures comparable across languages/groups",
-    "definition": "",
+    "definition": "Measurement invariance: items mean the same across languages, countries, groups or modes.",
     "introduced_by": "sp-2024-0021",
     "date": "2026-11-30",
     "status": "active",
@@ -1907,7 +1907,7 @@
    {
     "id": "A.detector_indep",
     "label": "Detectors' errors independent",
-    "definition": "",
+    "definition": "Errors of different detectors or flags are independent given the true status.",
     "introduced_by": "sp-2025-0016",
     "date": "2026-11-30",
     "status": "active",
@@ -1921,7 +1921,7 @@
    {
     "id": "A.agent_representative",
     "label": "Tested agent represents future agents",
-    "definition": "",
+    "definition": "The AI agent tested represents the agents that will be encountered later.",
     "introduced_by": "sp-2025-0016",
     "date": "2026-11-30",
     "status": "active",
@@ -1996,7 +1996,7 @@
     "definition": "In within-person or repeated designs, earlier exposure does not change later responses.",
     "introduced_by": "sp-2025-0013",
     "date": "2026-11-30",
-    "status": "provisional",
+    "status": "active",
     "merged_into": null,
     "aliases": [],
     "audit": {
@@ -2189,7 +2189,7 @@
    {
     "id": "E.fp_mean",
     "label": "Finite-population mean / subgroup mean",
-    "definition": "",
+    "definition": "A finite-population mean, total or subgroup mean.",
     "introduced_by": "jssam-smab049",
     "date": "2026-11-30",
     "status": "active",
@@ -2203,7 +2203,7 @@
    {
     "id": "E.composition",
     "label": "Population composition / proportions",
-    "definition": "",
+    "definition": "Population composition: shares, proportions or counts by category.",
     "introduced_by": "jssam-smae041",
     "date": "2026-11-30",
     "status": "active",
@@ -2217,7 +2217,7 @@
    {
     "id": "E.odds_ratio",
     "label": "Response odds ratio",
-    "definition": "",
+    "definition": "An odds ratio of response or of an outcome between groups.",
     "introduced_by": "jssam-smae041",
     "date": "2026-11-30",
     "status": "active",
@@ -2231,7 +2231,7 @@
    {
     "id": "E.association",
     "label": "Association between variables",
-    "definition": "",
+    "definition": "An association between variables (regression coefficient, correlation) without causal claims.",
     "introduced_by": "sp-2025-0011",
     "date": "2026-11-30",
     "status": "active",
@@ -2245,7 +2245,7 @@
    {
     "id": "E.item_rank",
     "label": "Item difficulty ranking",
-    "definition": "",
+    "definition": "Ranking of items by difficulty or prevalence.",
     "introduced_by": "sp-2024-0021",
     "date": "2026-11-30",
     "status": "active",
@@ -2259,7 +2259,7 @@
    {
     "id": "E.detector_rates",
     "label": "Detector sensitivity / specificity / PPV",
-    "definition": "",
+    "definition": "Error rates of a detector or classifier: sensitivity, specificity, PPV, word error rate.",
     "introduced_by": "sp-2025-0016",
     "date": "2026-11-30",
     "status": "active",
@@ -2374,7 +2374,7 @@
    {
     "id": "P.consistency",
     "label": "Consistency / posterior concentration",
-    "definition": "",
+    "definition": "Consistency of an estimator or posterior concentration around the truth as data grow.",
     "introduced_by": "jssam-smab049",
     "date": "2026-11-30",
     "status": "active",
@@ -2389,7 +2389,7 @@
    {
     "id": "P.coverage",
     "label": "Nominal interval coverage",
-    "definition": "",
+    "definition": "Intervals achieve their nominal coverage; standard errors are valid.",
     "introduced_by": "jssam-smab049",
     "date": "2026-11-30",
     "status": "active",
@@ -2404,7 +2404,7 @@
    {
     "id": "P.double_robust",
     "label": "Double robustness",
-    "definition": "",
+    "definition": "The estimator is consistent if either of two models is correct.",
     "introduced_by": "jssam-smab049",
     "date": "2026-11-30",
     "status": "active",
@@ -2419,7 +2419,7 @@
    {
     "id": "P.efficiency",
     "label": "Efficiency (MSE) advantage",
-    "definition": "",
+    "definition": "Lower variance or MSE than a competing estimator.",
     "introduced_by": "jssam-smab049",
     "date": "2026-11-30",
     "status": "active",
@@ -2434,7 +2434,7 @@
    {
     "id": "P.identifiability",
     "label": "Identifiability",
-    "definition": "",
+    "definition": "The target is identified (unique) from the population distribution of the observed data, including existence of the estimator.",
     "introduced_by": "jssam-smae041",
     "date": "2026-11-30",
     "status": "active",
@@ -2449,7 +2449,7 @@
    {
     "id": "P.scalability",
     "label": "Computational scalability",
-    "definition": "",
+    "definition": "Computation scales to large data or many units in acceptable time.",
     "introduced_by": "jssam-smae041",
     "date": "2026-11-30",
     "status": "active",
@@ -2464,7 +2464,7 @@
    {
     "id": "P.stability",
     "label": "Stability / robustness to tuning and priors",
-    "definition": "",
+    "definition": "Results are stable under changes of priors, tuning, specification or reference points.",
     "introduced_by": "jssam-smab049",
     "date": "2026-11-30",
     "status": "active",
@@ -2520,7 +2520,7 @@
    {
     "id": "P.unidimensionality",
     "label": "Unidimensionality of a score",
-    "definition": "",
+    "definition": "A score measures one dimension.",
     "introduced_by": "sp-2025-0011",
     "date": "2026-11-30",
     "status": "active",
@@ -2535,7 +2535,7 @@
    {
     "id": "P.causal",
     "label": "Causal interpretation",
-    "definition": "",
+    "definition": "An estimate has a causal interpretation.",
     "introduced_by": "sp-2025-0011",
     "date": "2026-11-30",
     "status": "active",
@@ -2550,7 +2550,7 @@
    {
     "id": "P.generalizability",
     "label": "Generalizability beyond the tested setting",
-    "definition": "",
+    "definition": "Results carry over beyond the tested sample, setting or design.",
     "introduced_by": "jssam-smab049",
     "date": "2026-11-30",
     "status": "active",
@@ -3124,6 +3124,38 @@
     "assumption:A.identifying_constraint",
     "estimand:E.prediction"
    ]
+  },
+  {
+   "date": "2026-12-03",
+   "action": "define",
+   "count": 69,
+   "note": "Filled blank definitions so the compact vocabulary brief used by the paper-reader subagent carries usage guidance; THEORY.design now excludes asymptotic theory (four batch-A5 questions re-tagged)."
+  },
+  {
+   "date": "2026-12-03",
+   "action": "review",
+   "papers": 122,
+   "promoted": [
+    "assumption:A.no_carryover"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "action": "review_note",
+   "papers": 122,
+   "note": "Not adopted: reader proposal 'concealed or unobserved ties' as an error source (jrsssa-qnaf029, one paper; stays on nearest REP.selection). Watch: S.identification tagged on 22 of 25 batch-A5 papers, often for estimation questions; reconsider a split at the next review if the share stays this high. 9 of 25 batch-A5 papers have no survey error source (non-survey JRSS A papers)."
+  },
+  {
+   "date": "2026-12-03",
+   "action": "review",
+   "papers": 172,
+   "promoted": []
+  },
+  {
+   "date": "2026-12-03",
+   "action": "review_note",
+   "papers": 172,
+   "note": "Batch A6 (50 papers): no reader vocab proposals; no merges or splits. S.identification fell to 36 of 50 papers (22 of 25 in A5), so no split; but every S.* term except S.experiment is tagged on 14-44 of 50 papers because each question carries its own structure tags, so structure discriminates little between papers. EVAL.simulation is the first-listed method on questions in 46 of 50 papers, although the convention asks for the fixing method first; this inflates G4 method-transfer leads. 28 of 50 papers have error source NA (non-survey JRSS A, in scope by user decision). check_draft now rejects non-S.* structure tags."
   }
  ],
  "encoding_conventions": [

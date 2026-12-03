@@ -1,0 +1,209 @@
+{
+ "paper_id": "poq-nfaf013",
+ "doi": "10.1093/poq/nfaf013",
+ "short": "Decomposes affective polarization into in-party love and out-party hate using thermometers in 143 elections across 12 democracies; finds growing weight of out-party hate",
+ "reading_record": "claude/reading_records/poq-nfaf013.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Longitudinal comparative description of in-party affect, out-party affect, in-party love, out-party hate and their polarity difference across 12 democracies and 143 elections",
+   "error_source": [
+    "MEAS.instrument.crosscultural",
+    "MEAS.instrument.order"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association",
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.cardinal_scale",
+    "A.invariance",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "National election studies harmonized by West European Voter project plus US and Canada studies, 143 elections, 1961-2022 (public replication data)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "In-party and out-party thermometer evaluations decline over time in most countries",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Out-party hate has grown in weight relative to in-party love, and exceeds it in several recent elections",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Leader thermometers substitute for party thermometers in Italy and Spain",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "The scale midpoint is assumed neutral and comparable across instruments, so the love versus hate split and the zero polarity point depend on an untested value",
+   "concerns": [
+    "A.cardinal_scale",
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Trend significance is by country-level linear regressions with no stated treatment of autocorrelation or multiplicity, and no direct test that out-party decline exceeds in-party decline",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Unweighted data, listwise deletion and changing survey modes, response rates and wording across elections are not accounted for",
+   "concerns": [
+    "A.ignorable",
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Footnote text and worked example are inconsistent: twelve 'European' democracies include non-European countries, and out-party weights in the example do not sum to one",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Prove that polarity (in-party love minus out-party hate) equals in-party plus out-party mean minus twice the assumed neutral point, so its sign is determined by the neutral value, and compute how the set of country-elections with negative polarity changes as the neutral point varies from 4 to 6 using the replication data",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "THEORY"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Test directly whether the out-party slope is more negative than the in-party slope in each country, using a joint regression with autocorrelation-robust standard errors and Holm correction across twelve countries",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of how selecting the maximum-rated party as in-party, with respondent-level scale-use heterogeneity and a shift toward compressed scale use, produces spurious trends in in-party love and out-party hate when true affect is constant",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Recompute out-party scores with normalized versus unnormalized vote-share weights and with equal weights in the replication data, and bound how much each choice moves the out-party mean and polarity trends",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

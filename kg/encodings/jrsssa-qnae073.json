@@ -1,0 +1,291 @@
+{
+ "paper_id": "jrsssa-qnae073",
+ "doi": "10.1093/jrsssa/qnae073",
+ "short": "Post-stratified instrumental variable estimators for complier effects in randomized experiments with low compliance, with variance, bias and strata-dropping analysis",
+ "reading_record": "claude/reading_records/jrsssa-qnae073.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Post-stratified IV estimators (IV-within, IV-across) with finite-population asymptotic variance, equivalences to weighted 2SLS, and bias and variance analysis for one- and two-sided noncompliance",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.iv",
+    "COMP.asymptotic",
+    "EST.variance"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.exclusion",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "New Haven 1998 GOTV experiment (public replication data)",
+    "Green et al. 2003 canvassing experiment (public replication data)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Strata-dropping and precision-weighting variants (DSS, DSF, DSS0, PWIV) that exploit complier-predictive covariates at the cost of bias, evaluated by simulation and two re-analyses",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.iv",
+    "EVAL.simulation",
+    "EST.weight"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.exclusion"
+   ],
+   "datasets": [
+    "New Haven 1998 GOTV experiment (public replication data)",
+    "Green et al. 2003 canvassing experiment (public replication data)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Stratifying on covariates predictive only of compliance gives IV-across and 2SLS essentially no precision gain; gains need dropping or down-weighting low-complier strata",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "IV-within has lower RMSE than IV-across (13% average, more than 30% in some scenarios) because it drops strata with zero estimated compliers",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Post-stratification reduces the bias of the IV ratio estimator by reducing the variance of the compliance estimate",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Bloom standard errors are reasonably calibrated under one-sided noncompliance while delta-method standard errors are too large, and both are poor under two-sided noncompliance",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "In two canvassing experiments post-stratification lowers the SE by about 14% and about 4% relative to the unstratified IV",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Dropping or down-weighting strata by estimated compliance shifts the estimand and can bias the CACE; no bound is given under effect heterogeneity",
+   "concerns": [
+    "P.consistency",
+    "A.homogeneous"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Standard errors are unstable with weak instruments, especially two-sided noncompliance; no interval coverage is reported and strata selection is ignored by the intervals",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Stratifying covariates must be fixed before seeing the data; effects of data-driven selection or sample splitting are not studied",
+   "concerns": [
+    "P.test_validity",
+    "P.stability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Post-stratification can amplify bias when the exclusion restriction fails; attenuation claim is only illustrated",
+   "concerns": [
+    "A.exclusion"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Simulation results depend on winsorizing at 10 standard deviations and discarding undefined trials; table percentages do not exactly match printed SEs",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Derive the exact finite-sample bias of IV-within when strata are dropped for estimated compliance at most zero, under one-sided noncompliance and heterogeneous stratum CACEs, and a bound on it in terms of the dropped complier share and the spread of stratum CACEs",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.iv",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Show that the delta-method SE of the stratified IV has no finite second moment when the estimated stratum compliance can be arbitrarily near zero, and construct Anderson-Rubin/Fieller intervals for the post-stratified CACE with simulated coverage under two-sided noncompliance",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulate coverage and bias when stratifying covariates are chosen from the estimation data versus a held-out half (sample splitting), including a cross-fitted version, for IV-within and DSF",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.iv"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Sensitivity bounds on the bias of post-stratified IV when assignment has a direct effect on noncompliers in each stratum, showing when dropping low-complier strata attenuates versus amplifies the bias",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.iv"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.exclusion"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Recompute Tables 1 and 2 from the public replication data, check the percent-of-SE columns and the shift in point estimate from 0.082 to 0.055 in the second experiment, and decompose it into stratum reweighting versus dropped strata",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive",
+    "EST.decomposition"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

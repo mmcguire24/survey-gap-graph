@@ -1,0 +1,220 @@
+{
+ "paper_id": "poq-nfaf003",
+ "doi": "10.1093/poq/nfaf003",
+ "short": "Survey experiment: vote share forecasts improve and probability forecasts worsen accuracy of vote share expectations in the 2022 French election",
+ "reading_record": "claude/reading_records/poq-nfaf003.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Preregistered randomized experiment with a real forecast and a real multiparty election, separating effects of vote share, probability and qualitative forecast formats on accuracy and precision of expectations",
+   "error_source": [
+    "MEAS.instrument.order"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "YouGov France survey experiment, April 2022, N=2,934 (public replication data on OSF)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Vote share forecast format raises accuracy and sometimes precision of vote share expectations",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Probability forecast format lowers accuracy and precision of vote share expectations relative to no forecast",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Combining vote share and probability formats cancels effects on vote share expectations but improves identification of the runoff pair",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Qualitative forecast format has negligible effects",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Using a real forecast and election makes effects more likely to generalize beyond the experiment",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Many unadjusted tests across conditions, candidates and outcomes with several p-values near 0.05",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Null effects (qualitative format, cancellation) are read as absence of effect without power or equivalence analysis",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Nonprobability panel analysed unweighted, one election and one forecast; moderators such as numeracy not examined",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Absolute error accuracy measure depends on respondents overestimating; abstract overstates precision gains",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Apply Holm and Benjamini-Hochberg adjustment to the family of p-values reported in the text for accuracy, precision and second-round outcomes, and report which headline findings survive",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1",
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Minimum detectable effects and TOST bounds for the qualitative-format and vote-share-plus-probability contrasts given N=2,934 split over eight arms, using the reported design",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Prove that the effect of a mean shift on mean absolute error equals minus the shift only when no respondent crosses the target, and give the bias of the absolute-error effect as a function of the share of under-estimators",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation of the overlapping-dummy treatment specification under a vote-share by probability interaction and random exposure counts, showing what its coefficients estimate versus the eight-condition contrasts",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.glm"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": []
+  }
+ ]
+}

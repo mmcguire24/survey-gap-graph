@@ -1,0 +1,331 @@
+{
+ "paper_id": "jrsssa-qnaf146",
+ "doi": "10.1093/jrsssa/qnaf146",
+ "short": "Simulation and Bayesian SI fits of KT and SI diffusion on random graphs, Ethereum and European power grids, relating motifs and centrality to speed",
+ "reading_record": "claude/reading_records/jrsssa-qnaf146.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Simulation comparison of KT diffusion speed across ER, geometric and Delaunay graphs with percentile intervals over runs",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.stationary"
+   ],
+   "datasets": [
+    "Simulated ER, GRG, DT networks (generated)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Correlation of 4-node motif concentration (WL-hash edge-disjoint counting) with diffusion speed in SBM networks",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EVAL.simulation",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Simulated SBM networks (generated)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Bayesian SI network model with centrality-based transmissibility fitted by MCMC to Ethereum and three power grids",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.computation"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "COMP.mcmc",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.identifying_constraint"
+   ],
+   "datasets": [
+    "Ethereum transactions blocks 10,000,000-10,001,000 (public)",
+    "European power grids Italy, France, Germany (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Delaunay networks diffuse fastest and geometric random graphs slowest at matched edge count",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Higher concentrations of star and line 4-node motifs accelerate diffusion (correlations 0.9447 and 0.8345)",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Degree, betweenness and clustering significantly determine transmissibility, clustering most strongly",
+   "properties": [
+    "P.identifiability",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL4",
+   "text": "Reported intervals and p-values (percentile bands over runs, Anderson-Darling p<0.001) quantify diffusion uncertainty and group differences",
+   "properties": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "evidence": "simulation",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Results and text are mutually consistent (KT algorithm, motif conclusions, prior supports versus posteriors)",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "KT pseudocode condition r_v >= delta with small delta would infect nearly all nodes; algorithm and simulations may disagree",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Motif-speed correlations are confounded with edge density and compositional; causal reading untested",
+   "concerns": [
+    "P.causal"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Anderson-Darling tests on autocorrelated infection curves; percentile bands are not bootstrap intervals and ignore network uncertainty",
+   "concerns": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Priors bounded at zero make credible-interval significance rule vacuous; alpha prior U(1,2) is inconsistent with reported posterior; collinear centralities and no convergence statistics beyond trace plots",
+   "concerns": [
+    "P.identifiability",
+    "P.reporting"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L5",
+   "text": "Static undirected single-snapshot networks; no null-model comparison",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C3"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Analyse the KT update as printed (add if neighbor fraction >= tau or r >= delta): prove the expected infected fraction after one step exceeds 1 - delta for non-blocked nodes regardless of topology, and simulate ER, GRG and DT to show topology differences vanish versus the corrected r < delta rule",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1",
+    "CL5"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation with degree-preserving rewiring and fixed edge count to separate motif concentration from density in SBM: estimate partial correlation of 4-node motif concentration with KT speed controlling for edge count and bridge edges, with compositional (log-ratio) correction",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.permutation"
+   ],
+   "proves": [
+    "P.causal"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Monte Carlo study of the coverage of percentile bands over runs as intervals for the mean infection curve and the type I error of the k-sample Anderson-Darling test on autocorrelated curves under identical-network null; replace by a permutation test on curve summaries",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "TEST.permutation",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Prior-sensitivity and identifiability analysis of the SI model on a simulated sparse graph with 627 nodes and 666 edges: show posteriors of transmissibility coefficients on collinear degree, betweenness and clustering regressors track the U(0,10) prior and report posterior correlations and effective sample sizes",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "COMP.mcmc",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Compare KT cascades on the observed Ethereum and power-grid networks against configuration-model and equal-size ER null graphs, with matched degree sequence, to test whether hub-driven vulnerability exceeds that expected from degree alone",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.permutation"
+   ],
+   "proves": [
+    "P.generalizability"
+   ],
+   "relaxes": [
+    "A.stationary"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

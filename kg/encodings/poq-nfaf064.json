@@ -1,0 +1,232 @@
+{
+ "paper_id": "poq-nfaf064",
+ "doi": "10.1093/poq/nfaf064",
+ "short": "Preregistered conjoint on Biden Supreme Court nominees finds both parties penalize LGBTQ identity after randomizing ideology",
+ "reading_record": "claude/reading_records/poq-nfaf064.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Conjoint experiment that randomizes nominee ideology alongside gender and sexual identity to separate LGBTQ identity from its ideological cue and estimate partisan penalties",
+   "error_source": [
+    "MEAS.sensitive",
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.no_carryover",
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "CloudResearch Connect conjoint sample, 1,249 respondents, 2023-2024 (access not described)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Transgender and gay/lesbian nominees receive lower support from both Democrats and Republicans after controlling for ideology",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The transgender penalty does not differ between Democrats and Republicans",
+   "properties": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Residual penalty reflects prejudice, so left-leaning support for LGBTQ judges is instrumental rather than genuine",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Intersectional penalties: gay-and-transgender nominees and women LGBTQ nominees face larger penalties",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Stated ideology label may not absorb the ideological signal of LGBTQ identity; perceived ideology is not measured",
+   "concerns": [
+    "P.validity",
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Nonsignificant party difference is read as no difference; no power or equivalence analysis",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Many subgroup contrasts reported without multiplicity control",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Two evaluations per respondent; carryover not assessed. Opt-in unweighted sample limits population claims",
+   "concerns": [
+    "A.no_carryover",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Abstract and text differ on whether effects are second only to partisanship, since the law school effect is comparable",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Equivalence test and minimum detectable difference for the Republican vs Democratic transgender penalty (15.4 vs 12.3) given n = 1,249 with two clustered ratings per respondent, via a TOST with a stated margin",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Sharp bounds on the ideology-free LGBTQ penalty when LGBTQ identity shifts perceived ideology by up to a stated amount beyond the randomized label, as a sensitivity parameter",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Familywise error and false discovery rate of the reported family of AMCE and subgroup contrasts; Holm and Benjamini-Hochberg adjusted versions of p = 0.027, p = 0.037 and p = 0.011 from the printed estimates",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation of bias and cluster-robust SE coverage of the AMCE when the second rating by a respondent is affected by the first profile (contrast or anchoring carryover)",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.causal"
+   ],
+   "relaxes": [
+    "A.no_carryover"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

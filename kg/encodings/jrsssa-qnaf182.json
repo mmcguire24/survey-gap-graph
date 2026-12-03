@@ -1,0 +1,318 @@
+{
+ "paper_id": "jrsssa-qnaf182",
+ "doi": "10.1093/jrsssa/qnaf182",
+ "short": "Network autocorrelation (NACF, PNACF) and Corbit/Wagner plots for choosing GNAR order, with a COVID-19 ventilation-bed application",
+ "reading_record": "claude/reading_records/jrsssa-qnaf182.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Network autocorrelation and partial network autocorrelation functions with Corbit and Wagner plots for GNAR order selection and nonstationarity diagnosis",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.spatial",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.stationary",
+    "A.gaussian",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "UK Coronavirus Dashboard COVID-19 mechanical ventilation admissions, 140 NHS Trusts (public)",
+    "fiveNet simulated network (synthetic)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Interpretation of GNAR as a generalised graphical model (inverse-spectrum hierarchy) and as a constrained, shrunk sparse VAR",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "THEORY",
+    "EST.model.spatial"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.stationary",
+    "A.correct_spec"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C3",
+   "text": "Application to COVID-19 ventilation-bed admissions: one-lag, one-stage GNAR forecasts versus VAR-type rivals, plus node-relevance indices",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.spatial",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.homogeneous",
+    "A.stationary",
+    "A.gaussian"
+   ],
+   "datasets": [
+    "UK Coronavirus Dashboard COVID-19 mechanical ventilation admissions, 140 NHS Trusts (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Corbit plots of NACF and PNACF identify GNAR order faster and more directly than AIC or BIC",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The NACF is bounded between minus one and one for every lag and stage pair because of the autocovariance bound lambda",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "proof",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Nodes at network distance at least 2r*+1 are conditionally uncorrelated at all lags, with a spectral hierarchy matching r-stage depth",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "GNAR(1,[1]) with 2 parameters has lower one-step mean squared prediction error than VAR, sparse VAR, restricted VAR and AR(1) on the COVID series",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "Influential trusts form two geographic clusters outside major urban centres, and spread is mainly through direct neighbours",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No sampling distribution, null bands or error control for NACF and PNACF; reading Corbit plots to choose order is visual",
+   "concerns": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Order-selection advantage over AIC/BIC shown on only two single simulated series and one data set, with no replicated recovery rates",
+   "concerns": [
+    "P.generalizability",
+    "P.classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Predictive comparison uses ten overlapping one-step errors at the end of the sample, no test of differences, and no naive benchmark; main-text and supplementary tables disagree",
+   "concerns": [
+    "P.reporting",
+    "P.test_validity"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "Model assumes IID Gaussian errors with equal variance, shared coefficients across nodes and stationarity, on log counts with a zero absorption period; fitted coefficients nearly at the stationarity boundary",
+   "concerns": [
+    "A.gaussian",
+    "A.stationary",
+    "A.homogeneous"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L5",
+   "text": "Network built by distance radius tuned on the same series; influence and isolation conclusions have no uncertainty quantification or causal basis",
+   "concerns": [
+    "P.causal",
+    "P.stability"
+   ],
+   "contribution": "C3"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Derive the null distribution of nacf(h,r) under IID white noise on a fixed graph (mean and variance as functions of W, S_r and lambda) and check by Monte Carlo the coverage of Bartlett-type bands for the Corbit plot",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Monte Carlo study of the rate of recovering the true GNAR(p,[s]) order from PNACF cut-offs (with an automatic threshold) versus AIC and BIC over many replications, network sizes and series lengths including a near-unit-root setting",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.classification_error",
+    "P.generalizability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Prove or give a counterexample to |nacf(h,r)| <= 1 under the stated lambda for non-symmetric row-normalised W, and show for one node that nacf reduces to the ACF only when lambda = 0",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q4",
+   "text": "Reanalyse the published per-day one-step squared prediction errors (supplementary Tables 6-14 and the first rows of Table 15) with paired Diebold-Mariano tests with HAC variance for GNAR(1,[1]) against sparse VAR(1) and restricted VAR(1), and tabulate the reconciled values of Table 2 versus supplementary Table 4",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.classical",
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.reporting",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Bound the bias of PNACF computed with OLS-plugged-in parameters when the true coefficients sum close to the Theorem 1 boundary, and simulate the false-order rate when errors are heteroskedastic across nodes (variance proportional to level) as for log(1+count) data",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.gaussian",
+    "A.stationary"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

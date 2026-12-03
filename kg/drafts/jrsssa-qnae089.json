@@ -1,0 +1,206 @@
+{
+ "meta": {
+  "paper_id": "jrsssa-qnae089",
+  "doi": "10.1093/jrsssa/qnae089",
+  "title": "Doubly robust machine learning-based estimation methods for instrumental variables with an application to surgical care for cholecystitis",
+  "authors": ["Kenta Takatsu", "Alexander W. Levis", "Edward Kennedy", "Rachel Kelz", "Luke Keele"],
+  "journal": "JRSS A",
+  "date": "2025-10",
+  "source_url": "https://arxiv.org/pdf/2307.06269",
+  "source_version": "arXiv preprint v1 (submitted version, CC BY); published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "figures 1-9 are axis labels only; numeric values read from text",
+   "supplementary material (proof of Lemma 3.2, identification of profiling densities, simulation scenarios 2 and 3) not in the text",
+   "displayed equations partly garbled by extraction"
+  ],
+  "read_date": "2026-12-03"
+ },
+ "sections": {
+  "Research question": "Can flexible machine-learning nuisance estimation be combined with influence-function based doubly robust estimation to give valid inference for the local average treatment effect (LATE) and conditional LATE in an instrumental variable design, and what does it say about surgery versus non-operative care for emergency cholecystitis?",
+  "Setup and estimand": "Observed data O=(Y,A,Z,X): binary adverse-event outcome, binary treatment (operative care), binary instrument (surgeon tendency to operate, TTO, above sample median), covariates. Targets: LATE chi0 = Gamma0/Delta0 (ratio of the instrument effect on outcome to the instrument effect on treatment), the conditional LATE chi0(v) for an effect-modifier subset V, covariate densities among compliers, always-takers and never-takers, and the LATE under a monotonicity violation parameterised by defier share delta1 and complier-defier effect gap delta2.",
+  "Data": "Merged AMA Physician Masterfile and all-payer hospital discharge claims from New York, Florida and Pennsylvania, 2012-2013, emergency and urgent inpatient admissions; patient demographics, frailty indicators, 31 Elixhauser comorbidities, surgeon identifier; surgeons with fewer than five operations per year for one of 51 EGS conditions excluded. Sample size is not stated in the text (histogram counts only). Proprietary / purchased, restricted access. Simulation data are synthetic.",
+  "Methods": "One-step estimator of chi0 as ratio of sample means of estimated uncentered efficient influence functions for Gamma and Delta, with nuisance functions (outcome mu, treatment lambda, instrument propensity pi) fitted by ML on one split and evaluated on another (cross-fitting); Wald interval from the efficient influence function of the ratio. DR-Learner for CLATE: regress the two pseudo-outcomes on V, take the ratio, bootstrap resampling of the second split only for intervals. Profiling by DR-weighted indicator or kernel density estimators. Sensitivity map (delta1, delta2) -> chi_hat + delta1*delta2 / Delta_hat from the Angrist-Imbens monotonicity-violation identity. Nuisance ensemble: GLM, GAM, random forest (application); rpart, rpartPrune, glm via SuperLearner (simulation).",
+  "Assumptions (as stated or clearly required)": "- SUTVA (consistency, no interference)\n- Relevance, as-if random assignment of the instrument given X, exclusion restriction, monotonicity (no defiers)\n- Positivity of the instrument propensity bounded away from 0 and 1\n- Product-rate condition: instrument propensity error times max of outcome and treatment errors is o_P(n^-1/2), plus consistency of all nuisances, bounded outcome\n- Surgeon TTO computed on a separate 20% split of each surgeon's patients and used as instrument for the other 80%; patients assigned to surgeons as-if randomly within hospital (hospital fixed effects)\n- For CLATE intervals: nuisance estimation error negligible relative to bootstrap error (stated as an assumption, not proved)\n- Independent and identically distributed observations (patients are clustered within surgeons and hospitals)",
+  "Evaluation design": "Simulation with X1 uniform, X2 Bernoulli(0.3), unobserved U uniform, binary Z and A, normal outcome; three scenarios of increasing nonlinearity (only scenario 1 reported, others in supplement); compare TSLS, DRML with linear nuisances, DRML with ensemble nuisances on bias and RMSE across sample sizes. Empirical application contrasts unadjusted, TSLS and DRML estimates; profiling, CLATE heatmaps and sensitivity frontier.",
+  "Key results (with numbers)": "- Simulation scenario 1: nonparametric DRML has minor bias that falls with n; TSLS bias is almost three times that of nonparametric DRML; parametric DRML sits in between. At sample size 500 the RMSE gap is small, from 1000 nonparametric DRML dominates.\n- TTO: average surgeon operates 67% of the time; patients of below-median TTO surgeons are operated on 45% of the time, above-median 95%.\n- Unadjusted risk of adverse event is nearly 8% lower with surgery; adjusted IV estimates (TSLS and DRML) are about 4% lower among compliers, nearly 50% smaller than unadjusted, with intervals excluding zero; DRML and TSLS do not differ significantly.\n- Profiling: always-takers less often septic, less often disabled or on Medicare than compliers; never-taker estimates imprecise.\n- CLATE: number of comorbidities alone does not explain heterogeneity; by sepsis, age and comorbidities, effects are minimal to protective for non-septic patients with benefit rising with age; authors call these exploratory.\n- Sensitivity: with 25% defiers the sign of the LATE is unchanged if the complier-defier effect gap is below 10%; with defiers below 5% the sign holds for a gap of 50% or below; up to 10% defiers allowed if gap up to 20%.",
+  "Stated limitations": "- Bootstrap for CLATE does not refit first-stage nuisances; formal justification left open\n- CLATE properties depend on the second-stage regression and are not established\n- Profiling densities for continuous covariates lack valid inference because of smoothing bias\n- Heterogeneity findings are exploratory and need a second data source\n- Simulation covers limited settings; best learner ensemble unclear\n- Methods require monotonicity; extension beyond it left to future work",
+  "Stated future work": "- Broader simulations and guidance on learner ensembles\n- Formal properties of the DR-Learner for CLATE under different second-stage regressions\n- Minimax rates for the CLATE\n- IV methods without monotonicity, bounds on conditional effects",
+  "Claims and support": "DRML IV estimator is root-n normal with efficient variance under product-rate conditions | proof | Lemma 3.2 (proof in supplement), Lemma 3.1 cited\nNonparametric DRML reduces bias and RMSE relative to TSLS under nonlinear DGP | simulation | Section 5, Figure 1 (scenario 1 only in text)\nDR-Learner bootstrap intervals for CLATE are valid | none | assumed that first-stage error is negligible\nSensitivity map inherits double robustness | argument | consistency of chi_hat via Section 4.2\nSurgery lowers adverse events among compliers | application | Section 6.1, Figure 3\nSign of LATE robust to reasonable monotonicity violations | application | Section 6.4, Figure 9\nEffect varies with sepsis, age and comorbidities | application | Section 6.3, Figure 8, exploratory\nPatients over age 70 more susceptible to adverse events after surgery | none | stated in Conclusion only; Section 6.3 describes benefit rising with age for non-septic patients",
+  "Reader notes": "[reader note] The Conclusion says patients over 70 seemed more susceptible to adverse events after surgery, while Section 6.3 reports benefit increasing with age for non-septic patients and only septic patients showing harm; the two statements need reconciling.\n[reader note] The simulation text says the RMSE gap is small at sample size 500, but Figure 1 axes start at 1000; the 500 result is not shown in the main text.\n[reader note] Sensitivity text gives 'up to 10% of defiers if surgical effect up to 20% worse' while earlier text gives thresholds at 25% and 5% defiers; the figure frontier is not tabulated, so these cannot be rechecked.\n[reader note] Monotonicity-violation identity: tau_c = chi + delta1*delta2/Delta0 where Delta0 = pi_c - pi_d is the net first stage, not the complier share. The sensitivity map plugs in the estimated Delta; with first stage near 0.5 (45% vs 95% operated), the scale of delta1 is moderate. Authors report a point-wise sign frontier only, no confidence band on it; the sensitivity bound ignores sampling uncertainty.\n[reader note] Observations are treated as i.i.d. but patients cluster within surgeons and hospitals, and TTO is a surgeon-level instrument estimated from a held-out 20%; cluster-robust inference or surgeon-level cross-fitting is needed for the Wald interval and bootstrap (patient-level resampling understates variance).\n[reader note] Dichotomising TTO at the median discards information and changes the complier definition; a continuous-instrument treatment (Kennedy et al. 2019 local IV curve) would be more efficient and the LATE then depends on the cutoff.\n[reader note] The CLATE is a ratio of two regressions, so near-zero Delta(v) in subgroups (e.g., old patients where operation is decisive versus young where TTO matters little) makes the ratio unstable; the bootstrap percentile interval is not guaranteed to cover. Also no multiplicity control over the many subgroup cells in the heatmaps.\n[reader note] Ratio estimator with cross-fitting and the Wald-style interval are standard (Chernozhukov et al. 2018; Hahn 1998 for the influence function); novelty is mainly packaging plus the profiling and sensitivity pieces. Weak-instrument behaviour of the ratio is not studied in simulation.\n[reader note] Outcome definition (death or length of stay above the 75th percentile, hospital and operation specific) mixes surgical and non-surgical patients differently, so the 'adverse event' threshold itself may depend on treatment."
+ },
+ "enc": {
+  "short": "Doubly robust ML estimation of LATE, conditional LATE, complier profiles and a monotonicity sensitivity analysis for a surgeon-preference instrument",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Doubly robust ML estimator of the LATE with cross-fitting and efficient-influence-function Wald intervals for binary instrument and treatment",
+    "error_source": ["NA"],
+    "structure": ["S.estimation", "S.uncertainty"],
+    "regime": ["R.synthetic"],
+    "methods": ["EST.dr", "EST.iv"],
+    "estimands": ["E.treatment_effect"],
+    "assumptions": ["A.exclusion", "A.overlap", "A.independent_units"],
+    "datasets": ["AMA Physician Masterfile linked to NY, FL, PA discharge claims 2012-2013 (proprietary)"]
+   },
+   {
+    "id": "C2",
+    "text": "DR-Learner for conditional LATE with bootstrap intervals, and DR profiling of complier, always-taker and never-taker covariate distributions",
+    "error_source": ["NA"],
+    "structure": ["S.estimation"],
+    "regime": ["R.synthetic"],
+    "methods": ["EST.hte", "EST.dr"],
+    "estimands": ["E.treatment_effect"],
+    "assumptions": ["A.exclusion", "A.overlap"],
+    "datasets": ["AMA Physician Masterfile linked to NY, FL, PA discharge claims 2012-2013 (proprietary)"]
+   },
+   {
+    "id": "C3",
+    "text": "Sensitivity analysis for the monotonicity assumption through defier share and complier-defier effect gap",
+    "error_source": ["NA"],
+    "structure": ["S.robustness"],
+    "regime": ["R.synthetic"],
+    "methods": ["TEST.sensitivity", "EST.dr"],
+    "estimands": ["E.treatment_effect"],
+    "assumptions": ["A.exclusion"],
+    "datasets": ["AMA Physician Masterfile linked to NY, FL, PA discharge claims 2012-2013 (proprietary)"]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "The DRML IV estimator is asymptotically normal at the root-n rate with efficient variance when nuisance product error is o(n^-1/2)",
+    "properties": ["P.consistency", "P.coverage", "P.double_robust"],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "Nonparametric DRML has lower bias and RMSE than TSLS in a nonlinear data-generating process",
+    "properties": ["P.efficiency"],
+    "evidence": "simulation",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL3",
+    "text": "Bootstrap intervals from the DR-Learner for the CLATE are valid even without refitting first-stage nuisances",
+    "properties": ["P.coverage"],
+    "evidence": "none",
+    "status": "asserted",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "Sign of the surgery effect is robust to reasonable violations of monotonicity",
+    "properties": ["P.stability", "P.causal"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C3"
+   },
+   {
+    "id": "CL5",
+    "text": "Patients over age 70 are more susceptible to adverse events after surgery, which is not what the heatmap discussion describes for non-septic patients",
+    "properties": ["P.reporting"],
+    "evidence": "none",
+    "status": "asserted",
+    "contribution": "C2"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "CLATE bootstrap intervals assume first-stage nuisance error is negligible and have no coverage theory; ratio of regressions unstable where first stage is weak",
+    "concerns": ["P.coverage"],
+    "contribution": "C2"
+   },
+   {
+    "id": "L2",
+    "text": "Patients are treated as i.i.d. though clustered within surgeons and hospitals, with TTO a surgeon-level instrument",
+    "concerns": ["A.independent_units", "P.coverage"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "Identification relies on monotonicity and exclusion, untestable and questionable for preference instruments; sensitivity frontier ignores sampling error",
+    "concerns": ["A.exclusion"],
+    "contribution": "C3"
+   },
+   {
+    "id": "L4",
+    "text": "Subgroup heterogeneity results are exploratory with no multiplicity control, and continuous-covariate profile densities lack valid inference",
+    "concerns": ["P.test_validity"],
+    "contribution": "C2"
+   },
+   {
+    "id": "L5",
+    "text": "Simulation reports one scenario in the main text and does not study weak instruments or clustering; sample size of application not stated",
+    "concerns": ["P.generalizability"],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Simulate surgeon-clustered data with a surgeon-level TTO instrument and compare coverage of the patient-level Wald interval with a cluster-robust or surgeon-level cross-fitted interval for the DRML LATE",
+    "structure": ["S.uncertainty"],
+    "error_source": [],
+    "uses": ["EVAL.simulation", "EST.variance"],
+    "proves": ["P.coverage"],
+    "relaxes": ["A.independent_units"],
+    "targets": ["E.treatment_effect"],
+    "tests": ["CL1"],
+    "resolves": ["L2"]
+   },
+   {
+    "id": "Q2",
+    "text": "Simulate coverage of the percentile bootstrap that resamples only the second split for the CLATE, against a full cross-fit bootstrap, as first-stage strength and nuisance rates vary",
+    "structure": ["S.uncertainty"],
+    "error_source": [],
+    "uses": ["EVAL.simulation", "EST.hte"],
+    "proves": ["P.coverage"],
+    "relaxes": [],
+    "targets": ["E.treatment_effect"],
+    "tests": ["CL3"],
+    "resolves": ["L1"]
+   },
+   {
+    "id": "Q3",
+    "text": "Derive sharp bounds on the complier effect over the region of (delta1, delta2) with delta1 bounded, including the sampling uncertainty of the first stage, and show when the sign frontier of the plug-in map is conservative",
+    "structure": ["S.robustness"],
+    "error_source": [],
+    "uses": ["EST.partialid", "TEST.sensitivity"],
+    "proves": ["P.stability"],
+    "relaxes": ["A.exclusion"],
+    "targets": ["E.treatment_effect"],
+    "tests": ["CL4"],
+    "resolves": ["L3"]
+   },
+   {
+    "id": "Q4",
+    "text": "Recompute the identity linking the IV ratio to the complier LATE under defiers and show that the paper's reported thresholds (25% defiers with gap below 10%; 5% defiers with gap up to 50%) are mutually consistent with a first stage of 0.95 minus 0.45 and an IV estimate of about minus 0.04",
+    "structure": ["S.robustness"],
+    "error_source": [],
+    "uses": ["THEORY"],
+    "proves": ["P.reporting"],
+    "relaxes": [],
+    "targets": ["E.treatment_effect"],
+    "tests": ["CL4"],
+    "resolves": []
+   },
+   {
+    "id": "Q5",
+    "text": "Monte Carlo of the ratio-form DR-Learner CLATE with Benjamini-Hochberg correction across subgroup cells, to measure false discovery of spurious effect modifiers when the true CLATE is constant",
+    "structure": ["S.decision"],
+    "error_source": [],
+    "uses": ["EVAL.simulation", "TEST.multiplicity"],
+    "proves": ["P.test_validity"],
+    "relaxes": [],
+    "targets": ["E.treatment_effect"],
+    "tests": [],
+    "resolves": ["L4"]
+   }
+  ]
+ }
+}

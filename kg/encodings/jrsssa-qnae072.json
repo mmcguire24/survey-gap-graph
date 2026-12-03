@@ -1,0 +1,264 @@
+{
+ "paper_id": "jrsssa-qnae072",
+ "doi": "10.1093/jrsssa/qnae072",
+ "short": "WL and SW ROC curves and c-statistics for Bradley-Terry paired comparison models, with convergence proof and sports league application",
+ "reading_record": "claude/reading_records/jrsssa-qnae072.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Two ROC constructions (winner-loser and strong-weak) for paired comparison models that remove the reference-team ambiguity, with convergence in an ROC metric",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.aggregate"
+   ],
+   "methods": [
+    "DETECT.rank_aggregation",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.detector_rates"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "MLB 2017, NHL 2017-18, NFL 2017, NBA 2017-18 regular-season results (public, shrpsports.com)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Relations between the two c-statistics (linear identity, ordering of limits) and standard errors of the true c-statistics",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "THEORY",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.detector_rates"
+   ],
+   "assumptions": [
+    "A.independent_units"
+   ],
+   "datasets": [
+    "simulated 10-team round robin"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Use of standardized AUCs to compare parity across four professional leagues",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "MLB 2017, NHL 2017-18, NFL 2017, NBA 2017-18 regular-season results (public, shrpsports.com)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Estimated WL and SW ROC curves converge in probability to the true and limiting curves",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Limiting WL c-statistic is at least the limiting SW c-statistic, with equality only for equal strengths",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Standard errors of the WL and SW c-statistics shrink at rate n^(-1/2)",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Standardized AUWLC reproduces the RSD parity ranking and shows the NBA with the least parity",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "ROC and AUC computed in-sample on the data used to fit strengths, with no out-of-sample or cross-validated assessment",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No standard error or interval for estimated c-statistics or league AUCs; only true-statistic formulas and simulation",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Standardization by 1/sqrt(G) is ad hoc and the standardized AUSWC ranking disagrees with RSD without explanation",
+   "concerns": [
+    "P.validity"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "Proof of convergence needs distinct true probabilities and fixed design; proof of the c-statistic inequality at m=3 rests on a plot; text and appendix statements are inconsistent in places",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulate the in-sample optimism of the WL and SW c-statistics for Bradley-Terry fits as a function of teams m and games per pair, including schedules like NFL (most pairs unplayed), and compare with leave-one-game-out or split-sample AUC",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Derive the asymptotic variance of the estimated SW and WL c-statistics including estimation of mu via the delta method through the Bradley-Terry MLE, and check coverage of resulting intervals by simulation",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Give a general algebraic proof for all m that the limiting WL c-statistic is at least the limiting SW c-statistic under equal n_ij, for example via a Chebyshev-type rearrangement argument, and characterize the gap",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Null distribution of the WL and SW AUCs when all teams have equal strength, by Monte Carlo with each league's real schedule size, to test whether (AUC minus 0.5) times sqrt(G) is a calibrated parity measure and whether the four-league ranking differences are beyond noise",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.permutation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

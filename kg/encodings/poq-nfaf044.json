@@ -1,0 +1,310 @@
+{
+ "paper_id": "poq-nfaf044",
+ "doi": "10.1093/poq/nfaf044",
+ "short": "Randomized survey experiments show guessing-encouraging item features and unconfident-correct scoring inflate the partisan political knowledge gap",
+ "reading_record": "claude/reading_records/poq-nfaf044.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Randomized estimate of how removing guessing-encouraging features (no DK, social proof, neutral information, permissive preamble) changes the partisan knowledge gap in an MTurk sample",
+   "error_source": [
+    "MEAS.instrument",
+    "MEAS.instrument.order"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "MTurk 1 (July 2017, 1,253 assigned, public supplementary data)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Experiments on randomized partisan cues in the question stem (YouGov, Texas Lyceum) showing the gap depends on cue direction",
+   "error_source": [
+    "MEAS.instrument.order"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.probability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment"
+   ],
+   "datasets": [
+    "YouGov July 2012 (2,000 interviewed)",
+    "Texas Lyceum telephone survey September 2012 (1,003 interviewed)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "A confidence coding design that scores only fully confident correct answers as knowledge, with reliability and criterion validity comparisons across designs",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.experiment",
+    "S.latent"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "TEST.reliability",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.effect",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.proxy_valid",
+    "A.cardinal_scale",
+    "A.random_assignment"
+   ],
+   "datasets": [
+    "MTurk 1 (July 2017)",
+    "MTurk 2 (March 2017, 1,059 assigned)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Removing guessing-encouraging features lowers the estimated partisan gap by about 14 percentage points (about 40 percent)",
+   "properties": [
+    "P.validity",
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Scales without inflationary features, and the confidence scale, have higher reliability and criterion validity",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL3",
+   "text": "Confidence scoring shrinks the partisan gap by a further large share (nearly 11 points in MTurk 1; nearly disappears in MTurk 2)",
+   "properties": [
+    "P.validity",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL4",
+   "text": "Partisan cues in the stem change the estimated gap (Democratic cue raises it by about 16 points in the pooled estimate)",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "The inflation is mainly partisan guessing by the ignorant rather than cheerleading by the knowledgeable",
+   "properties": [
+    "P.causal",
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Reported numbers are inconsistent between text and tables (gap values, criterion correlations, duplicated p-values and R2, respondent counts vs fielded samples)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Treatment bundles (DK, preamble, neutral information) and DK scored as incorrect prevent separating guessing from cheerleading and from hidden knowledge",
+   "concerns": [
+    "P.identifiability",
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Additive gap compared across scoring schemes with very different base rates, and pooled MTurk 2 interaction not significant, so shrinkage may be a floor effect",
+   "concerns": [
+    "A.cardinal_scale",
+    "P.test_validity"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "No multiplicity control across nine items, arms and robustness variants; nulls are not tested for equivalence; samples are unweighted opt-in",
+   "concerns": [
+    "P.test_validity",
+    "P.power",
+    "P.generalizability"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L5",
+   "text": "Confident-correct scoring assumes the rating is a valid proxy of knowledge, not affected by expressive responding or differential scale use",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C3"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Partial-identification bounds on the knowledge gap when DK is scored incorrect and guessing probabilities may differ by congeniality: derive sharp bounds from observed correct, wrong and DK shares by arm, and show which arm contrasts identify guessing versus cheerleading",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.partialid",
+    "EST.model.mixture"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation of a mixture model of knowers, guessers and cheerleaders showing how much the additive gap shrinks mechanically when the scoring rule lowers the base rate, and whether the ratio gap is invariant, to calibrate against the reported MTurk 2 estimates",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.mixture"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "From the published Table 6 coefficients and standard errors, compute minimum detectable effects and TOST equivalence bounds for the Congenial x CCD interactions, and Holm or Benjamini-Hochberg adjusted significance for the nine item-level gaps",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Recompute the gap by arm and the inverse-variance pooled Study 2 estimate from the published tables, with a heterogeneity test, and list which text values (0.21, 0.38, 0.011, 0.35, 16 points) are reproducible",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.synthesis",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1",
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  }
+ ]
+}

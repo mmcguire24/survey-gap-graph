@@ -1,0 +1,293 @@
+{
+ "paper_id": "poq-nfaf068",
+ "doi": "10.1093/poq/nfaf068",
+ "short": "Validating web-tracking exposure measures of increasing content granularity against event knowledge about the Ukraine invasion in five countries",
+ "reading_record": "claude/reading_records/poq-nfaf068.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Comparative predictive-validity assessment of observed exposure measures (news domain, political article, Ukraine article; visits and minutes) for event knowledge in a five-country panel",
+   "error_source": [
+    "MEAS.instrument",
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.latent",
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.process"
+   ],
+   "methods": [
+    "EST.model.multilevel",
+    "COMP.mcmc",
+    "EST.model.latent"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.proxy_valid",
+    "A.unidimensional",
+    "A.invariance"
+   ],
+   "datasets": [
+    "YouGov Pulse web-tracking and two-wave survey, five countries, 2022 (restricted)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Pipeline for article-level exposure: supervised Naive Bayes political classifier plus keyword dictionary to identify Ukraine-war articles in browsing logs",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.process"
+   ],
+   "methods": [
+    "EST.text",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.no_classification_error",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "YouGov Pulse web-tracking data (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Only visits and minutes on Ukraine-related articles significantly predict event knowledge after controls",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Finer content granularity of exogenous exposure measures improves predictive validity relative to domain-level measures",
+   "properties": [
+    "P.validity",
+    "P.test_validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Findings are consistent between weighted and unweighted models",
+   "properties": [
+    "P.reporting",
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Exposure measures show convergent and divergent construct validity",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Classifier and dictionary labels (accuracy 0.79 to 0.88 for political; unmeasured for Ukraine) treated as error-free in the exposure regressors",
+   "concerns": [
+    "A.no_classification_error",
+    "P.classification_error"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "No direct test of the difference between coefficients of granular and coarse measures; six models without multiplicity control",
+   "concerns": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "No causal identification; exposure may follow prior interest or knowledge, and reciprocal effects are possible",
+   "concerns": [
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Nonprobability panel with tracking available for a subset; generalization from one event and five countries",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Text and tables disagree in places (confidence limits, weighted-model robustness, percentages, sample shares)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of nested exposure measures (Ukraine articles inside political inside news) with a common true slope on true Ukraine exposure, adding classifier error at accuracy 0.79 to 0.88 and a dictionary false-positive rate: how often does the coarse measure appear non-significant and the fine measure significant at N = 1,287 even though both carry the same underlying signal, and how large is the attenuation bias?",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.validity",
+    "P.classification_error"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Power and false-positive simulation of the six-model design: ordinal logit with five-country random intercepts and slopes, N per country from Table 1, true slope 0.13 versus 0; probability that the 95% interval excludes zero, behavior of the Normal(0, 10) prior, and family-wise error across six models with Holm or Bonferroni adjustment",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.multiplicity",
+    "EST.model.multilevel"
+   ],
+   "proves": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Posterior or normal-approximation interval for the difference between the Ukraine-visit and news-visit coefficients using the published means and intervals in Tables S9.1 and S9.3, over the full range of correlation between the two estimates (same sample), showing whether the granularity contrast is identified in both unweighted and weighted fits",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2",
+    "CL3"
+   ],
+   "resolves": [
+    "L2",
+    "L5"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Sensitivity of the Ukraine-visit coefficient to omitted confounding by prior interest, using observed covariates (political knowledge 2.19, political interest 0.72) as benchmarks and a robustness-value analysis for the ordinal logit, reporting the confounder strength that would nullify the 95% interval",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.causal"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Bias and efficiency of regressing a three-item additive event-knowledge score on exposure, relative to a joint 2PL IRT-outcome model, when item discrimination differs across countries and don't-know is coded as wrong",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "uses": [
+    "EST.model.latent",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.invariance",
+    "A.unidimensional"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": []
+  }
+ ]
+}

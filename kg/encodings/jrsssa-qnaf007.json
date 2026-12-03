@@ -1,0 +1,264 @@
+{
+ "paper_id": "jrsssa-qnaf007",
+ "doi": "10.1093/jrsssa/qnaf007",
+ "short": "Semi-parametric GLMM with discrete random effects where support points merge when their (1-alpha) confidence regions overlap, applied to PISA 2018 innumeracy",
+ "reading_record": "claude/reading_records/jrsssa-qnaf007.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Alpha-criterion: merge discrete random-effect support points inside an EM algorithm when their asymptotic confidence regions overlap, replacing a tuned distance threshold",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.latent",
+    "S.decision"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.mixture",
+    "EST.model.multilevel",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.correct_spec",
+    "A.homogeneous"
+   ],
+   "datasets": [
+    "OECD PISA 2018 student and school files (public)",
+    "Authors' Monte Carlo DGPs, N = 10 groups, 500 runs"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Extension of discrete-random-effect mixed models to Poisson and Bernoulli responses with an EM likelihood-monotonicity proof for fixed M",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.computation"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.model.mixture",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "OECD PISA 2018 student and school files (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The alpha-criterion identifies the true number of clusters more often than the t-criterion in most simulated settings",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Clusters identified are statistically different at the chosen confidence level",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "SPGLMM predicts as well as a parametric GLMM while also clustering groups",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The EM updates increase the likelihood for fixed number of support points",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Confidence-interval overlap and sequential closest-pair merging is not a level-alpha test and has no multiplicity control",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Standard errors from the inverse Fisher information ignore membership uncertainty; coverage is never checked",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "No consistency result for the estimated number of clusters; asymptotics are in J while clusters depend on N groups",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "PISA application ignores survey weights and sampling design, uses one plausible value, models a rounded percentage as Poisson, and evaluates fit in sample",
+   "concerns": [
+    "A.correct_spec",
+    "A.independent_units"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Reported tables contain a transcription error (c18 at alpha = 0.05) and the text overstates the alpha versus t comparison",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Derive the exact size of the confidence-interval overlap merge rule as a function of alpha for two Wald estimates with equal or unequal standard errors, and the familywise false-merge or false-split probability of the sequential closest-pair procedure over N groups; compare with a Holm-adjusted pairwise z test",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "TEST.multiplicity",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation of empirical coverage of the Fisher-information intervals for support points at the final EM iteration versus Louis observed information and a parametric bootstrap, with N = 10, 50 and 200 groups",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Prove or disprove consistency of the estimated number of support points as n_i grows with fixed alpha, and give the rate of alpha tending to zero needed for P(M-hat = M0) to tend to 1",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Reanalyse published Table 2 estimates and standard errors: recompute which adjacent support points have overlapping intervals at alpha = 0.01, 0.05, 0.10, compare with the reported merges and with a z test on the difference, and flag inconsistent entries such as c18 at alpha = 0.05",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EVAL.descriptive",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

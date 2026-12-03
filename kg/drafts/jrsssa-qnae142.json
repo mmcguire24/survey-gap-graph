@@ -1,0 +1,117 @@
+{
+ "meta": {
+  "paper_id": "jrsssa-qnae142",
+  "doi": "10.1093/jrsssa/qnae142",
+  "title": "Hierarchical Bayesian models to mitigate systematic disparities in prediction with proxy outcomes",
+  "authors": ["Jonas M. Mikhaeil", "Andrew Gelman", "Philip Greengard"],
+  "journal": "JRSS A",
+  "date": "2026-01",
+  "source_url": "https://arxiv.org/pdf/2403.00639",
+  "source_version": "arXiv preprint (v2, submitted version, CC BY); published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": ["Appendices A (proofs), B (diabetes thresholds, Table 1) and C (which parameters need strong priors) are not in the text file", "Figures 1-7 are only available as axis labels and captions; plotted values not seen", "Section 3 simulation settings (sample size, replications) not given in the main text"],
+  "read_date": "2026-12-03"
+ },
+ "sections": {
+  "Research question": "When the outcome is only observed through a proxy label whose error depends on covariates, can Bayesian hierarchical measurement models give more accurate and less disparate predictions of the true outcome than regression on the proxy?",
+  "Setup and estimand": "True outcome u is latent, proxy y observed, covariates X. Target is prediction of u (for example E(u1 | y0, X)) and the correlation of prediction error with a covariate such as neighborhood policing or insurance status. Label bias means the error u minus y is correlated with X or u.",
+  "Data": "(1) Simulated linear structural equation model of criminal behavior and arrests at two time points, taken from Zanger-Tishler et al. (2024); synthetic, code public. (2) National Health and Nutrition Examination Survey, ready-to-analyze version of Coots et al. (2023), with self-reported diagnosed diabetes and blood-sugar-measured undiagnosed diabetes; public. Sample sizes are not stated in the main text.",
+  "Methods": "Proposition 1 gives the population least-squares solution on a proxy as (1 + gamma) beta + alpha, where alpha and gamma come from regressing the error on X and u. Proposition 2 gives the covariance between X and prediction error. Proposition 3 gives a lower bound on the MSE of proxy regression in terms of the MSE of regression on the true outcome. Leakage model: two-period Gaussian hierarchical model with latent u1, u2, proxies depending on X and u, with strong priors on beta, gamma and sigma_u and weak priors elsewhere. Threshold model: logistic latent severity u1, diagnosis occurs when a second latent variable crosses an insurance-dependent threshold, no false positives assumed. Fitted in Stan.",
+  "Assumptions (as stated or clearly required)": "- Model structure of the measurement process is known\n- Non-identified parameters (beta, gamma, thresholds) are given informative priors from outside knowledge\n- No false positive diagnoses (u3 at least y)\n- Gaussian errors in the leakage model; sigma_u known\n- Covariates treated as random, population-level expectations exist",
+  "Evaluation design": "Section 3: comparison of simple regression, complex regression (with neighborhood), Bayesian error model and an oracle trained on true outcomes, over a grid of beta, by RMSE and correlation of prediction error with neighborhood; then multiplicative misspecification of beta and gamma at three prior scales. Section 4: calibration plots of predicted vs observed diabetes risk by insurance status against logistic regression on true outcomes; classification metrics in Table 1 (appendix).",
+  "Key results (with numbers)": "- Error model RMSE is lower than both regressions for all beta and close to the oracle (Figure 4, values not printed)\n- Prediction error of the error model is uncorrelated with neighborhood when the model includes it and priors are right; dropping neighborhood reintroduces correlation\n- Misspecifying gamma or beta degrades RMSE; correct beta is paramount for removing disparity (gamma_true 0.4, beta_true 0.2 in Figure 6)\n- In the diabetes example, 29% of uninsured diabetics are undiagnosed against 16% of insured (Fang et al., 2022), used to set thresholds; the threshold model is better calibrated than simple or complex logistic regression for insured and uninsured\n- Proxy regression underpredicts risk, more so for the uninsured",
+  "Stated limitations": "- Needs substantial domain knowledge for the structure and non-identified parameters\n- Complexity of the measurement process may make tight priors unrealistic\n- Using protected-class information may violate no-disparate-treatment doctrine; not resolved\n- Examples are illustrations, not case studies",
+  "Stated future work": "- Extensions where proxies influence later outcomes (for example arrests deterring crime)\n- More complex settings with many correlated covariates affecting measurement error",
+  "Claims and support": "Proxy regression solution equals (1 + gamma) beta + alpha | proof | Proposition 1, Appendix A\nProxy-label prediction error is correlated with covariates when the error is | proof | Proposition 2\nProxy MSE is bounded below by true-label MSE plus a quadratic term | proof | Proposition 3\nError model beats simple and complex regression, near oracle | simulation | Section 3.1, Figure 4\nError model removes disparity in prediction by neighborhood | simulation | Figure 5\nBeta misspecification matters most for disparity | simulation | Figure 6\nThreshold model beats regression for diabetes risk | application | Section 4, Figure 7, Table 1\nMeasurement models allow sensitivity analysis that classical methods lack | argument | Sections 3.1, 3.3",
+  "Reader notes": "[reader note] Section 3.1 draws the strong priors on beta and gamma centered at the true values with sd 0.1, and the model matches the data-generating process. The reported advantage is therefore close to a best case; Figure 6 shows how fast it erodes.\n[reader note] Proposition 3 is stated as an inequality; since the least-squares projection is orthogonal, the gap may be an equality under the stated expectations. Appendix A was not available to check.\n[reader note] No Monte Carlo error, number of replications, or posterior interval coverage is reported in the main text, so differences in RMSE cannot be judged against simulation noise.\n[reader note] The threshold model with one-sided errors and no false positives conflates misdiagnosis with self-report error. NHANES self-reported diagnosis is subject to reporting error, so u3 at least y may fail.\n[reader note] Thresholds are set from published undiagnosed shares by insurance, which are themselves estimated from NHANES; the evaluation therefore reuses the information that tunes the model, a form of leakage in the validation.\n[reader note] NHANES is a complex probability survey; the text does not mention the survey weights or design variance, so predicted risk and calibration are not design-consistent as presented.\n[reader note] Partial identification (Manski bounds; Gustafson 2015) would give the range of predictions without priors; the paper uses priors plus a sensitivity grid instead, and no formal link between the two is provided."
+ },
+ "enc": {
+  "short": "Bayesian latent-outcome measurement models (leakage and threshold) to correct covariate-dependent label bias in prediction from proxy outcomes",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Closed-form characterization of how regression on a proxy outcome biases coefficients and correlates prediction error with covariates (Propositions 1 to 3)",
+    "error_source": ["MEAS.instrument"],
+    "structure": ["S.identification"],
+    "regime": ["R.synthetic"],
+    "methods": ["THEORY", "EST.model.glm"],
+    "estimands": ["E.prediction", "E.association"],
+    "assumptions": ["A.proxy_valid", "A.correct_spec"],
+    "datasets": []
+   },
+   {
+    "id": "C2",
+    "text": "Bayesian hierarchical leakage and threshold measurement models with informative priors on non-identified parameters, and sensitivity analysis over those parameters",
+    "error_source": ["MEAS.instrument"],
+    "structure": ["S.latent", "S.robustness"],
+    "regime": ["R.synthetic", "R.probability"],
+    "methods": ["EST.model.latent", "EST.model.multilevel", "COMP.mcmc", "TEST.sensitivity"],
+    "estimands": ["E.prediction"],
+    "assumptions": ["A.gaussian", "A.truthful_reports", "A.no_classification_error"],
+    "datasets": ["Zanger-Tishler et al. (2024) simulated crime and arrests model (synthetic)", "NHANES diabetes data, Coots et al. (2023) version (public)"]
+   }
+  ],
+  "claims": [
+   {"id": "CL1", "text": "Proxy regression yields prediction error correlated with covariates whenever the measurement error is", "properties": ["P.validity"], "evidence": "proof", "status": "proven", "contribution": "C1"},
+   {"id": "CL2", "text": "The Bayesian error model gives lower RMSE than simple or complex proxy regression and is close to the oracle, with prediction errors uncorrelated with neighborhood", "properties": ["P.efficiency", "P.validity"], "evidence": "simulation", "status": "simulated", "contribution": "C2"},
+   {"id": "CL3", "text": "Misspecified non-identified parameters degrade accuracy, with beta decisive for disparity", "properties": ["P.stability"], "evidence": "simulation", "status": "simulated", "contribution": "C2"},
+   {"id": "CL4", "text": "The threshold model predicts diabetes risk better and is better calibrated than regression on diagnosis labels for insured and uninsured", "properties": ["P.validity"], "evidence": "application", "status": "empirical", "contribution": "C2"}
+  ],
+  "limitations": [
+   {"id": "L1", "text": "Non-identified parameters rely on strong priors centered on the truth in the simulation and on external estimates in the application", "concerns": ["A.identifying_constraint", "P.identifiability"], "contribution": "C2"},
+   {"id": "L2", "text": "No false positives assumed in the threshold model, and self-reported diagnosis taken as truthful", "concerns": ["A.truthful_reports", "A.no_classification_error"], "contribution": "C2"},
+   {"id": "L3", "text": "No Monte Carlo error, interval coverage or survey-design treatment reported for the comparisons", "concerns": ["P.coverage", "P.reporting"], "contribution": "C2"},
+   {"id": "L4", "text": "Proposition 3 is only a lower bound, so the size of the loss from proxy regression is not characterized exactly", "concerns": ["P.efficiency"], "contribution": "C1"}
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Show whether Proposition 3 holds with equality for population least squares (Pythagorean decomposition) and give the exact excess MSE as a function of the covariance of the error with X and u",
+    "structure": ["S.identification"],
+    "error_source": ["MEAS.instrument"],
+    "uses": ["THEORY", "EST.model.glm"],
+    "proves": ["P.validity"],
+    "relaxes": [],
+    "targets": ["E.prediction"],
+    "tests": ["CL1"],
+    "resolves": ["L4"]
+   },
+   {
+    "id": "Q2",
+    "text": "Derive sharp bounds on the predictions of the leakage model when beta and gamma lie in an interval, with no prior, and compare the bound width with the Figure 6 sensitivity grid",
+    "structure": ["S.identification", "S.robustness"],
+    "error_source": ["MEAS.instrument"],
+    "uses": ["EST.partialid", "TEST.sensitivity"],
+    "proves": ["P.identifiability"],
+    "relaxes": ["A.identifying_constraint"],
+    "targets": ["E.prediction"],
+    "tests": ["CL3"],
+    "resolves": ["L1"]
+   },
+   {
+    "id": "Q3",
+    "text": "Simulation of posterior interval coverage and RMSE with Monte Carlo standard errors for the leakage model when prior centers are drawn from a distribution around the truth rather than at the truth",
+    "structure": ["S.uncertainty"],
+    "error_source": ["MEAS.instrument"],
+    "uses": ["EVAL.simulation", "COMP.mcmc"],
+    "proves": ["P.coverage"],
+    "relaxes": ["A.identifying_constraint"],
+    "targets": ["E.prediction"],
+    "tests": ["CL2"],
+    "resolves": ["L3", "L1"]
+   },
+   {
+    "id": "Q4",
+    "text": "Reanalysis of public NHANES data with survey weights, varying the assumed undiagnosed shares by insurance status over a range around 29% and 16%, and allowing a false-positive fraction, to measure how calibration of the threshold model changes",
+    "structure": ["S.robustness"],
+    "error_source": ["MEAS.instrument"],
+    "uses": ["TEST.sensitivity", "EST.model.latent"],
+    "proves": ["P.stability"],
+    "relaxes": ["A.no_classification_error", "A.truthful_reports"],
+    "targets": ["E.prediction"],
+    "tests": ["CL4"],
+    "resolves": ["L2", "L3"]
+   }
+  ]
+ }
+}

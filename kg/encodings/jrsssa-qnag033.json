@@ -1,0 +1,322 @@
+{
+ "paper_id": "jrsssa-qnag033",
+ "doi": "10.1093/jrsssa/qnag033",
+ "short": "Copula-augmented joint model with time-varying Kendall tau between event time and longitudinal value, given random effects",
+ "reading_record": "claude/reading_records/jrsssa-qnag033.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Joint model for longitudinal and survival data with random effects plus a time-varying bivariate copula (Gaussian, t, Clayton, Frank) for residual local association, nesting the regular joint model",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.multilevel",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.association",
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.gaussian",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "Simulated joint-model data (synthetic)",
+    "PBC Mayo Clinic trial data (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Subject-adaptive quadrature likelihood and first-order dynamic prediction formulas, with AUC and prediction-error evaluation",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.computation",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.multilevel",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Simulated joint-model data (synthetic)",
+    "PBC Mayo Clinic trial data (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Estimators of longitudinal, random-effect and survival parameters are robust to misspecification of the copula family",
+   "properties": [
+    "P.stability",
+    "P.consistency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Longitudinal and random-effect parameters under a misspecified copula converge in probability to those under the correct copula as visits per subject grow",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Copula joint models predict survival probabilities better than the regular joint model, especially when residual correlation is strong",
+   "properties": [
+    "P.efficiency",
+    "P.validity"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "On PBC data the copula models fit significantly better and predict significantly better between years 7 and 11",
+   "properties": [
+    "P.test_validity",
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "The regular joint model overestimates the association parameter when residual copula dependence is constant and strong",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Consistency argument for the misspecified copula is heuristic and holds only for visits per subject going to infinity with n fixed, covering only longitudinal and random-effect parameters",
+   "concerns": [
+    "P.consistency",
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No formal test or interval for the claimed improvement on PBC; AIC-selected tau(t) and leave-one-out AUC/PE at ten horizons without multiplicity control",
+   "concerns": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Tables are mislabelled and some counts and symbols are inconsistent (table numbers, PBC outcome totals, tau formula, maximum event time)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Gaussian random effects, correct mean structure, conditional independence between visits and uninformative visit times are assumed; interplay of random-effect misspecification with copula tau(t) is not examined",
+   "concerns": [
+    "A.correct_spec",
+    "A.gaussian",
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Tau-hat depends on copula family at equal true Kendall tau, so tau(t) is not comparable across families; time-varying case designed with cancelling signs",
+   "concerns": [
+    "P.identifiability",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Derive the pseudo-true parameter limit (White KL projection) of the regular joint model fitted to data from a constant-tau Gaussian-copula joint model with a fixed number of visits, giving closed-form or numerical bias of gamma and variance components as a function of tau and ni; check against the printed estimates",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2",
+    "CL5"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation grid over n and ni (with n to infinity for fixed ni and ni to infinity for fixed n) to show which of beta_2, gamma, D and tau-hat are consistent under a wrong copula family, with bias, coverage and Monte Carlo error",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1",
+    "CL2"
+   ],
+   "resolves": [
+    "L1",
+    "L5"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Paired bootstrap or cross-validation standard errors for the difference in leave-one-out AUC and PE between regular and copula joint models on public PBC data at each horizon, with Holm correction across horizons and refitting of AIC-chosen basis numbers inside each fold",
+   "structure": [
+    "S.uncertainty",
+    "S.decision"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.variance",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL4",
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation in which random effects are non-Gaussian or the random slope is omitted but no copula dependence exists: does the fitted tau(t) spuriously differ from zero, and does it then improve dynamic prediction? Tests whether the copula absorbs random-effect misspecification",
+   "structure": [
+    "S.identification",
+    "S.robustness"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.gaussian",
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4",
+    "L5"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Size and power of a likelihood-ratio test of tau(t) = 0 (nested regular joint model) under correct models, via Monte Carlo with parametric bootstrap calibration, for various spline dimensions and visit schedules",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "TEST.classical",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}

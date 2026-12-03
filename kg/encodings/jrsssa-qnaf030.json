@@ -1,0 +1,326 @@
+{
+ "paper_id": "jrsssa-qnaf030",
+ "doi": "10.1093/jrsssa/qnaf030",
+ "short": "Bayesian age-region transmission model synthesising deaths, admissions, serology, vaccination and survey-based prevalence (ONS CIS via MRP) for England 2020-2023",
+ "reading_record": "claude/reading_records/jrsssa-qnaf030.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Bayesian melding likelihood that feeds MRP-corrected household survey prevalence estimates (with posterior SDs, every 14 days) into a transmission model alongside surveillance data",
+   "error_source": [
+    "REP.integration",
+    "REP.selection"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.computation"
+   ],
+   "regime": [
+    "R.multisource",
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.synthesis",
+    "EST.model.rp",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.prediction",
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.known_sampling_variance",
+    "A.no_classification_error"
+   ],
+   "datasets": [
+    "ONS COVID-19 Infection Survey MRP prevalence estimates (aggregate only)",
+    "NHSBT serology (restricted)",
+    "NHS SitRep and SUS admissions (restricted)",
+    "NIMS vaccination records (restricted)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Reconstruction of epidemic history, time-varying severity, reinfection share and immunity profile, with decomposition of the reproduction number and counterfactual vaccine impact",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.synthesis",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.treatment_effect",
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.stationary",
+    "A.identifying_constraint"
+   ],
+   "datasets": [
+    "UKHSA deaths line list (restricted)",
+    "NIMS vaccination records (restricted)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Sensitivity of nowcasts and peak estimates to inclusion and timeliness of the prevalence survey stream",
+   "error_source": [
+    "REP.integration"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "TEST.sensitivity"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.stationary"
+   ],
+   "datasets": [
+    "ONS COVID-19 Infection Survey MRP prevalence estimates (aggregate only)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Inclusion of survey prevalence data is necessary for stable estimation of infection peaks and the timing of the Omicron BA2 admissions peak",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL2",
+   "text": "Omicron-era increase in incidence reflects loss of immunity rather than higher transmissibility, based on the drop in RW and RB",
+   "properties": [
+    "P.causal",
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "The model fits admissions, prevalence and serology well",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Vaccination prevented 25.5M (25.3M–25.7M) infections by 1st October, 2021",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "MRP prevalence estimates are treated as independent normal data every 14 days; their dependence and misspecification are not propagated or tested",
+   "concerns": [
+    "A.known_sampling_variance",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Waning duration after infection and the immunity transfer at Omicron are fixed from external studies or set ad hoc, so reinfection and R decomposition are assumption-driven",
+   "concerns": [
+    "A.identifying_constraint",
+    "P.identifiability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Blood donor serology and test-dependent hospital testing may be selected; assay error is handled only by Beta priors",
+   "concerns": [
+    "A.no_classification_error",
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Sensitivity study has one run per cell and compares with a gold standard from the same model, with data composition changing across years",
+   "concerns": [
+    "P.stability",
+    "P.test_validity"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L5",
+   "text": "Text and tables contain unfinished cross-references and an empty admissions figure, and fit is judged graphically",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulate epidemics from the model with known truth, generate MRP-like prevalence estimates with autocorrelated error and check coverage of credible intervals for infection peak size and timing when the melding likelihood treats them as independent normals every 14 days versus with the correct covariance",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.integration"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.synthesis"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.known_sampling_variance"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Replicated version of the full/minus8/none design: many simulated epidemics and analysis dates, reporting bias and RMSE of peak size and peak timing by prevalence data level, with Monte Carlo error",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.integration"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.stability",
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Structural identifiability of mean waning duration and transmissibility from prevalence and admissions in an SEIR model with waning and reinfection: show when RW is identified and how the Omicron immune-escape conclusion changes as the transfer rate varies",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Bounds on population infection fraction from blood donor serology using the published Beta sensitivity and specificity priors and a selection parameter for donor representativeness, with Rogan-Gladen correction",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.partialid",
+    "EST.model.glm"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.no_classification_error",
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Posterior predictive checks and a recomputation of the Table 2 and Table 3 summaries from published values to reconcile attack rate, cumulative infections and reinfection shares",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive",
+    "TEST.ppc"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

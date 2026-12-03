@@ -1,0 +1,285 @@
+{
+ "paper_id": "poq-nfaf066",
+ "doi": "10.1093/poq/nfaf066",
+ "short": "Narrative PRISMA review of 97 survey studies using sexism scales as predictors of vote and political attitudes, mostly US 2016",
+ "reading_record": "claude/reading_records/poq-nfaf066.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Systematic mapping of 97 quantitative studies on sexism as a predictor of political attitudes and voting, with counts by country, data source and sexism concept, and a narrative synthesis of findings",
+   "error_source": [
+    "MEAS.instrument",
+    "REP.selection"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "EVAL.qualitative"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.proxy_valid",
+    "A.invariance",
+    "A.no_classification_error"
+   ],
+   "datasets": [
+    "Scopus and Web of Science records (public); ANES and CCES as source surveys in reviewed studies"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Documentation of the variety of sexism operationalizations and recommendations on item reporting and naming; identification of research gaps",
+   "error_source": [
+    "MEAS.instrument",
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.latent"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EVAL.qualitative"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.unidimensional",
+    "A.invariance"
+   ],
+   "datasets": [
+    "Supplementary table of studies and items (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Hostile and modern sexism predict support for Trump in 2016 and lower support for female candidates and gender equality policies",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "citation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Benevolent sexism has unique predictive value distinct from hostile and modern sexism",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Results for most other questions are not established with similar certainty because of narrow geographic coverage and varied measures",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The counts of included studies are reported consistently (97 total, 2016 US election studies)",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Narrative vote counting of significance with no effect sizes, heterogeneity or publication-bias assessment",
+   "concerns": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Sexism scales, items and response formats differ across studies, and comparability across countries is assumed rather than tested",
+   "concerns": [
+    "A.invariance",
+    "A.cardinal_scale"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Almost half of the studies include only one type of sexism, so effects of hostile and benevolent sexism are confounded in those studies",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Screening by one reviewer without reported agreement; abstract and body disagree on the number of 2016 election studies (42 versus 39)",
+   "concerns": [
+    "P.reporting",
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Many included studies reuse the same ANES and CCES waves, so studies are not independent evidence",
+   "concerns": [
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Derive and simulate the power and sign-error rate of vote counting of significant results versus inverse-variance random-effects pooling for 97 studies with heterogeneous true effects and small samples, to show when 'most studies find' misleads",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Closed-form bias of the hostile sexism coefficient in a logit or linear vote model that omits benevolent sexism, as a function of their correlation and the benevolent coefficient; check against published ANES correlation tables",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.glm",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of the effect of differential item functioning and different numbers of response categories on cross-country comparisons of sexism-vote slopes, and bounds on the slope under monotone recoding of ordinal items",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.invariance",
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Selection model for publication bias: bound the true share of significant sexism effects given the published count and an assumed probability of publishing nulls, and show how the bound changes with that probability",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.generalizability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Variance inflation of a pooled estimate when studies share the same ANES or CCES wave: design effect formula for overlapping samples, applied to the reported counts of 26 ANES and 10 CCES studies",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EST.synthesis"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

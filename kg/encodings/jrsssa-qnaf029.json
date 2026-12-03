@@ -1,0 +1,287 @@
+{
+ "paper_id": "jrsssa-qnaf029",
+ "doi": "10.1093/jrsssa/qnaf029",
+ "short": "Bayesian zero-inflated Poisson stochastic block model with Gnedin prior to infer redundancy, efficiency and concealment of ties in weighted criminal networks",
+ "reading_record": "claude/reading_records/jrsssa-qnaf029.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "ZIP-SBM with supervised Gnedin process prior separating block-level efficiency (Poisson rate) and security (zero-inflation) in weighted covert networks (vocab proposal: concealed or unobserved ties as an observation error source, nearest REP.selection)",
+   "error_source": [
+    "REP.selection"
+   ],
+   "structure": [
+    "S.latent",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.mixture",
+    "EST.model.latent"
+   ],
+   "estimands": [
+    "E.association",
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.correct_spec",
+    "A.homogeneous"
+   ],
+   "datasets": [
+    "Infinito 'Ndrangheta summit co-attendance network, 84 nodes (public)",
+    "Simulated networks, three scenarios"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Data-augmentation collapsed Gibbs sampler and VI-based posterior summary of the partition",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.computation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Simulated networks, three scenarios"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "ZIP-SBM recovers the true partition more accurately than ESBM and P-SBM when blocks are sparse or weights carry information",
+   "properties": [
+    "P.validity",
+    "P.consistency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Pi and Lambda are identifiable and accurately estimated, including in blocks with no zero inflation",
+   "properties": [
+    "P.identifiability",
+    "P.efficiency"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Posterior probabilities that observed zeros hide non-zero interactions correctly prioritise ties for investigation",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Results are robust to gamma, Beta and Gamma hyperparameters and to initialization",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Plug-in inference on block parameters given the estimated partition has negligible uncertainty understatement",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Weak information on pi in sparse blocks; informative Beta prior may drive security estimates",
+   "concerns": [
+    "P.identifiability",
+    "P.stability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Conditional independence of ties given groups is assumed although the one-mode projection of a two-mode network induces dependence; excess zeros are tied to a Poisson benchmark with no misspecification check",
+   "concerns": [
+    "A.independent_units",
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Block parameters are conditioned on the point-estimated partition; no coverage evaluation",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Competitor comparison uses one simulated network per scenario, data are generated from the proposed model, and the ESBM proxy for Pi is not the same estimand",
+   "concerns": [
+    "P.reporting",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Derive the Fisher information and posterior concentration rate of (pi, lambda) in a single ZIP block as a function of the number of pairs and lambda, and show that the posterior of pi reverts to the Beta prior as lambda tends to 0",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.model.mixture",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulate counts with no zero inflation but with overdispersion (negative binomial) or clique dependence from projecting a two-mode summit network, fit the ZIP-SBM and report how often it declares nonzero security probabilities and the false concealment rate of eq. 7",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.ppc"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.independent_units",
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Closed-form sensitivity of the posterior mean of pi_hk to Beta(a,b) given block sufficient statistics (x_hk, n_hk) under the conjugate representation, with a bound on prior influence as a function of block size and lambda",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.model.mixture"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation of coverage of 95% credible intervals for (Pi, Lambda) conditioning on the VI point estimate versus integrating over the posterior of z, across the three scenarios and with label contamination levels varied",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Replicate the three-scenario comparison with all three models (ZIP-SBM, ESBM, P-SBM) over 100 networks, add scenarios generated from a Poisson SBM and from a hurdle model, and report medians with 10-90 quantile spreads of VI",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

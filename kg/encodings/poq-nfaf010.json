@@ -1,0 +1,268 @@
+{
+ "paper_id": "poq-nfaf010",
+ "doi": "10.1093/poq/nfaf010",
+ "short": "UESD within a rolling cross-section: effect of an attack on a politician on support for political violence, moderated by partisanship and Schadenfreude",
+ "reading_record": "claude/reading_records/poq-nfaf010.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Before-after estimates of the effect of a real attack on support for political violence in an RCS survey, overall and by moderators",
+   "error_source": [
+    "REP.nonresponse",
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.did",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.parallel_trends",
+    "A.cardinal_scale"
+   ],
+   "datasets": [
+    "DEMoS wave 1 (public via OSF)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The attack normalized political violence and did not reduce support for it",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Support for violence rose after the attack among out-partisans high in Schadenfreude",
+   "properties": [
+    "P.causal",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The RCS design makes the before-after contrast unbiased",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Sample size gives power above 80 percent for small effects even in the narrowest bandwidth",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Text interprets coefficients as multiples ('two to three times as likely') that the regression results do not show",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Covariate imbalance in left-right and education across attack groups suggests completion timing is not ignorable",
+   "concerns": [
+    "A.random_assignment"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Moderators (Schadenfreude, FvD preference) measured after the attack and possibly affected by it",
+   "concerns": [
+    "A.parallel_trends"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Many outcomes, bandwidths and moderators with no multiplicity control; borderline p-values called significant",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Null results for H1 and H2 not supported by equivalence bounds or valid power; few FvD supporters",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Index has alpha of 0.59 and ordinal items are averaged as interval",
+   "concerns": [
+    "A.cardinal_scale",
+    "A.unidimensional"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulate an RCS where invitation date is randomized but response lag and nonresponse depend on covariates correlated with the outcome; show bias of the before-after contrast on completion date and give the intention-to-treat estimator on invitation date with its variance",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.iv"
+   ],
+   "proves": [
+    "P.causal",
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.random_assignment"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Apply Holm and Benjamini-Hochberg corrections to the published family of coefficients (six outcomes by three bandwidths by moderators) and compute the share that remain significant, plus the dependence of nested-bandwidth p-values",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Derive minimum detectable effects and TOST equivalence bounds from the published sample sizes and standard deviations for H1 and H2 at each bandwidth",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Bounds on the interaction effect when the moderator is affected by treatment, using partial identification (Lee-type trimming) under monotonicity of the Schadenfreude response",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.parallel_trends"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Show with a latent-trait model how averaging items with alpha near 0.59 attenuates and mixes the treatment effect, and compare to single-item estimates under a simulated factor structure",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.unidimensionality"
+   ],
+   "relaxes": [
+    "A.unidimensional"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,337 @@
+{
+ "paper_id": "jrsssa-qnaf032",
+ "doi": "10.1093/jrsssa/qnaf032",
+ "short": "Before/after quasi-DiD on Serbian birth registers and IPWRA on school records: in utero NATO bombing exposure and child outcomes",
+ "reading_record": "claude/reading_records/jrsssa-qnaf032.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Estimate the in utero effect of the 1999 bombing on birth weight and stillbirth with a conditional before/after design plus matching on national birth records",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.did",
+    "EST.prop"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.parallel_trends",
+    "A.ignorable",
+    "A.overlap"
+   ],
+   "datasets": [
+    "Serbian national birth registry 1996-2002 (restricted)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Dose-response and spatial analyses of bombing intensity at settlement level using a hand-coded bombing dataset",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.did",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.parallel_trends",
+    "A.random_assignment"
+   ],
+   "datasets": [
+    "Hand-coded NATO bombing data, 4,721 settlements (access not stated)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Long-term effects on teacher marks and secondary track via IPWRA, mediation through birth weight, and Oster sensitivity bounds",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.dr",
+    "TEST.sensitivity",
+    "EST.prop"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.overlap",
+    "A.stationary"
+   ],
+   "datasets": [
+    "Serbian Ministry of Education primary-school completion data, cohort 2014 (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "In utero exposure raised the probability of birth weight below 3500g by 2.1pp and lowered the probability of 4000g or more by 1.0pp",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "No effect on low birth weight or stillbirth",
+   "properties": [
+    "P.causal",
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Within bombed settlements the below-average birth weight effect grows with days of bombing (1.5pp to 3.8pp)",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Absence of a bombed versus non-bombed difference is due to a common war effect and spillovers, so the before/after design is valid",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Bombing lowered mathematics (about -0.9%) and Serbian (about -0.6%) marks and reduced 4-year track preference and enrolment by about 1pp",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL6",
+   "text": "Educational effects are robust to unobservables and are mostly not mediated by birth weight",
+   "properties": [
+    "P.stability",
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Design has one treated year and no unexposed spatial control; parallel trends between June-October and January-March windows is untestable and clustered inference with a single shock is fragile",
+   "concerns": [
+    "A.parallel_trends",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Possible selection from fertility postponement and fetal loss (stillbirths recorded only after week 27, miscarriages unobserved) changes the composition of the treated cohort",
+   "concerns": [
+    "A.ignorable",
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Many outcomes, thresholds, subgroups and intensity cutoffs with no multiplicity control; outcome cutoffs chosen after inspecting the distribution",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Education analysis uses one exposed cohort, near-deterministic treatment by birth date, few covariates, and teacher marks; mediation done on daily aggregates",
+   "concerns": [
+    "A.ignorable",
+    "A.overlap",
+    "P.causal"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L5",
+   "text": "Reporting inconsistencies between abstract, introduction and prose (direction of track preference, percent increases, dose-response versus null continuous interaction)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of the single-shock before/after DiD with one treated year, a common year-level shock and municipality clustering: compare rejection rates of municipality-clustered, day-clustered and permutation-over-placebo-years inference for the 2.1pp effect, using the paper's reported sample sizes and outcome rates",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.permutation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Lee-type trimming bounds on the below-average birth weight effect allowing the stillbirth and fertility-postponement selection implied by the drop from 143 to 108 stillbirths and a bounded rate of unobserved miscarriages",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Rambachan-Roth style sensitivity bounds: largest violation of parallel trends between the January-March and June-October windows, calibrated to the 1996-1998 pre-period placebo coefficients, that keeps the 2.1pp and 1.0pp effects significant",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.did"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.parallel_trends"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1",
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Joint family-wise error control (Holm and Benjamini-Hochberg) across the four outcomes, the 1-to-10-day intensity thresholds and the five heterogeneity splits, and a proof that restricting to settlements bombed at least k days induces a selected sample whose estimate is not a dose-response curve",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "THEORY"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3",
+    "L5"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Show that IPWRA with propensity depending only on birth month and municipality when treatment is a deterministic function of birth date violates overlap, and derive the bias and variance of the daily-aggregate mediation regression relative to individual-level mediation under a simple linear data-generating process",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.overlap"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL6"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}
