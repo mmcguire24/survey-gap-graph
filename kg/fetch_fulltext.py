@@ -164,6 +164,8 @@ def fetch_one(paper):
         if not title_match(title, text):
             rec["tried"].append([url, "title mismatch"]); continue
         body = strip_refs(text.replace("\x00", ""))
+        names = "; ".join(a["author"]["display_name"] for a in work.get("authorships") or [])
+        body = f"[OpenAlex record] Title: {work.get('title')}\n[OpenAlex record] Authors: {names}\n\n" + body
         os.makedirs(OUT, exist_ok=True)
         open(os.path.join(OUT, pid + ".txt"), "w").write(body)
         rec.update(status="ok", source_url=final, version=meta["version"], license=meta["license"],
