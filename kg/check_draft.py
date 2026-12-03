@@ -31,6 +31,7 @@ def numbers(s):
 
 
 def norm_text(t):
+    t = re.sub(r"(?<=\d)\s+,\s*(?=\d{3}\b)", "", t)   # PDF splits thousands: "2\n,\n610" -> "2610"
     t = t.replace("−", "-").replace("–", "-").replace(",", "")
     t = re.sub(r"\s+", " ", t)
     return re.sub(r"(\d) ?\. ?(\d)", r"\1.\2", t)   # PDF extraction splits decimals: "0 .35", "2. 37"

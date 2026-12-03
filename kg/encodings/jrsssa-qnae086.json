@@ -1,0 +1,296 @@
+{
+ "paper_id": "jrsssa-qnae086",
+ "doi": "10.1093/jrsssa/qnae086",
+ "short": "Person-specific net benefit optimisation of CVD risk reassessment intervals using extended two-stage landmarking on CPRD",
+ "reading_record": "claude/reading_records/jrsssa-qnae086.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Extension of two-stage landmarking with future BLUPs of risk factors to predict the time a person's 5-year CVD risk crosses 5%",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.model.multilevel",
+    "EST.model"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.gaussian",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "Clinical Practice Research Datalink linked to HES and ONS (restricted)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Person- and age-specific net benefit function giving the optimal risk-assessment interval from 1 to 10 years",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "THEORY.design",
+    "EST.model"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "Clinical Practice Research Datalink linked to HES and ONS (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Low-risk people can be recommended an assessment interval of 5 years or more, and for most the 10-year schedule is optimal",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Time-varying risk factors are needed to discriminate between more frequent schedules for high-risk people",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Optimal schedules are robust to the net benefit parameters",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The extended landmarking model predicts the 5% crossing time well enough for scheduling",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Uncertainty of the predicted crossing time and of the model coefficients is not propagated to the recommended schedule",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Deaths are censored, no competing risk, which biases event-free life years",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Linear trends and multivariate normality for longitudinal risk factors, including binary smoking",
+   "concerns": [
+    "A.gaussian",
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Full statin compliance and a single hazard ratio of 0.8 for everyone",
+   "concerns": [
+    "A.truthful_reports",
+    "P.generalizability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Sample counts of practices (406 stated, 398 in the split) inconsistent; validation only in supplement",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L6",
+   "text": "EHR measurement timing is informative and missing values are assumed ignorable",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Closed-form characterisation of the optimal visit interval under constant hazard: show when the net benefit as a function of interval is monotone, and give the threshold in lambda, c_v and hazard ratio at which the optimum switches between 10 years and shorter intervals",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "THEORY.design",
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation of how estimation error in the crossing time (BLUP and Cox coefficient error, bootstrap over practices) propagates to the probability that the recommended interval is the true optimum, with coverage of a set of near-optimal intervals",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Bound on the bias of event-free life years when death is censored instead of treated as a competing risk, as a function of age-specific death hazard, for a Cox model with proportional hazards",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "THEORY",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation of bias in the predicted 5% crossing time when true risk-factor trajectories are concave or smoking is binary but the mixed model assumes linear trends and normality",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.gaussian",
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Derive the threshold adherence (a modified theta between 1 and 0.8) at which the optimal schedule for a person with given crossing time changes, using the survival formula with statins",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

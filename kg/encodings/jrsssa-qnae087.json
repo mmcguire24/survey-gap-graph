@@ -1,0 +1,258 @@
+{
+ "paper_id": "jrsssa-qnae087",
+ "doi": "10.1093/jrsssa/qnae087",
+ "short": "Latent space IRM plus Neyman-Scott clustering of item positions to compare non-cognitive item structure in Korean innovation vs regular schools",
+ "reading_record": "claude/reading_records/jrsssa-qnae087.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Two-stage method: LSIRM item positions clustered by a Neyman-Scott point process with a distribution over the number of clusters and centers, implemented in lsirm12pl",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.latent",
+    "S.computation"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "COMP.mcmc",
+    "EST.model.mixture"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.identifying_constraint",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Gyeonggi Education Panel Study 2009 (access level unclear)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Application comparing 17 innovation schools with a PSM-matched set of 17 regular schools on 62 non-cognitive items",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.latent"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.prop",
+    "EST.model.latent"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.invariance",
+    "A.cardinal_scale"
+   ],
+   "datasets": [
+    "Gyeonggi Education Panel Study 2009 (access level unclear)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Innovation-school students show a higher sense of citizenship, including when others are unaware",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Regular-school students link appearance confidence to social ability, innovation-school students do not",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "The NS step provides uncertainty quantification of the clustering through the distribution of the number of clusters and centers",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "The number of clusters can be steered by the alpha prior range and is stable enough to use",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No formal test or interval for differences between the two interaction maps or the student cluster shares",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Student responses within schools are treated as independent; only 17 schools per arm",
+   "concerns": [
+    "A.independent_units"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Number of clusters depends on the alpha prior range and manual contour pruning; NS step uses plug-in posterior means so latent-position uncertainty is not propagated",
+   "concerns": [
+    "P.stability",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Causal reading rests on SES matching only; Procrustes alignment and gamma fixed at 1 make cross-system comparison depend on a normalization",
+   "concerns": [
+    "A.ignorable",
+    "A.identifying_constraint"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Text numbers are inconsistent in places (item 23 description, 4.40% vs 1.74%, significance language for Table 2 without a test)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "School-level permutation test of the change in Procrustes-aligned item-cluster center distances between systems (the 0.3 threshold of Table 2): simulate LSIRM data with identical structure in both arms and 17 schools per arm, report the false-positive rate of the 0.3 rule and of the permutation test",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.permutation",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Design effect for the Table 3 student-cluster shares (66 vs 13, 3 vs 31) with 17 schools per arm: derive the variance inflation as a function of the intraclass correlation and show how many of the cluster differences survive a cluster-robust comparison",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of NS clustering of 62 item positions drawn from a known cluster process: compare the mode of the number of clusters across alpha prior ranges and compare plug-in posterior-mean positions with propagation of posterior draws of w_i, reporting recovery of the true count and centers",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.sensitivity",
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3",
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Rosenbaum-type sensitivity bounds on the school-system difference in an item-level positive-response proportion after matching, as a function of an unmeasured-confounder odds parameter, using the published matched sample sizes",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.prop"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}
