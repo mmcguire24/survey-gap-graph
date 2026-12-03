@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "paper_id": "poq-nfaf021",
+  "doi": "10.1093/poq/nfaf021",
+  "title": "Do Personality Traits Predict Voter Attitudes When Politics Is Structured Around Conflict? Lessons from Israel",
+  "authors": ["Naama Rivlin-Angert", "Alon Yakter", "Lior Sheffer"],
+  "journal": "POQ",
+  "date": "2025-Summer",
+  "source_url": "https://europepmc.org/article/PMC/12369942",
+  "source_version": "publisher version (open access via PubMed Central)",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": ["Supplementary Material sections A-F (sampling, instrument, validity checks, robustness, mediation sensitivity) not in the text file", "Figure 1 and Figure 2 not visible (only captions)", "Table 3 and Table 5 flattened by extraction; cell alignment inferred from order"],
+  "read_date": "2026-12-03"
+ },
+ "sections": {
+  "Research question": "Do the Big Five personality traits relate to policy attitudes and left-right orientation the same way when politics is organised around an ethnonational conflict (Israel) rather than social and economic liberal-conservative divisions?",
+  "Setup and estimand": "OLS regressions of four standardised outcomes (social, economic, conflict attitudes, left-right self-placement; higher means more left or dovish) on five Big Five scores rescaled 0 to 1, with and without sociodemographic controls. Estimand: conditional linear association of each trait. A causal mediation analysis (Imai et al.) decomposes the Conscientiousness-conflict association into an indirect part through three mediators and a direct part. A side exploration correlates country-level R2 of personality on political orientation with the share of dominant ethnic groups.",
+  "Data": "Original web survey of Jewish Israeli adults from a multiwave online panel; attitudes and demographics fielded in waves 1 and 2 (January 28-February 17, 2019 and February 27-March 6, 2019), Big Five in wave 11 (June 11-26, 2020); final sample 925 respondents, unweighted; panel is younger, more educated and more secular than the Jewish population. Arab citizens excluded. Replication data public (Harvard Dataverse). Side data: HEXACO and left-right data from Lee et al. (2018), 33 countries, 2014-2016, shared by an author, plus the Ethnic Power Relations dataset (public).",
+  "Methods": "30-item Big Five battery (six items per trait; Cronbach alpha between 0.72 and 0.84); single-item issue questions on a four-point scale and a seven-point left-right scale, all standardised; OLS with listwise deletion; Cramer's V between issue items from 0.07 to 0.3; causal mediation with quasi-Bayesian intervals from 1,000 simulations and sensitivity analyses in the supplement; cross-country correlation of R2 with the dominant-group population share.",
+  "Assumptions (as stated or clearly required)": "- Linear additive conditional mean given traits and controls\n- Personality traits are stable and prior to attitudes, although attitudes were measured earlier than traits\n- Sequential ignorability for the mediation analysis (acknowledged as unverifiable)\n- Single items validly represent each issue domain\n- Unweighted sample with controls is adequate to handle the sample imbalance\n- Measures comparable across the 33 countries in the side analysis",
+  "Evaluation design": "Descriptive regression comparison of coefficients across outcomes (Table 3 and Figure 1), a hypothesis table (Table 5), mediation analysis (Table 4), and an exploratory cross-country correlation. No multiplicity correction; a footnote argues it is unnecessary.",
+  "Key results (with numbers)": "- Social attitudes: R2 rises from 0.017 (traits only) to 0.402 with controls; traits weaken once controls enter (Agreeableness -0.724 to -0.223, Openness 0.791 to 0.380)\n- Economic attitudes: Agreeableness 1.986 (p 0.000) without and 1.475 (p 0.000) with controls; Stability -0.773 and -0.479 (p 0.041)\n- Conflict attitudes: only Conscientiousness is significant, -0.540 (p 0.068) and -0.598 (p 0.031); R2 0.005 and 0.257\n- Left-Right: Conscientiousness -0.783 (p 0.008) and -0.768 (p 0.005); R2 0.012 and 0.263\n- N is 924 without and 816 with controls\n- Mediation (Conscientiousness to conflict): authoritarianism ACME -0.255 (p 0.000), ADE -0.310 (p 0.290), total -0.564 (p 0.040), proportion mediated 43.5%; in-group favoritism ACME 0.001 and out-group resentment ACME 0.000\n- Authoritarianism battery alpha 0.55; correlation with Conscientiousness r = 0.08 (p = 0.01)\n- Cross-country: correlation between personality R2 and dominant-group share r = 0.39, p = 0.02\n- Authors state the design can distinguish effects as small as 0.4 standard deviations",
+  "Stated limitations": "- Observational data; mediation rests on unverifiable sequential ignorability\n- Crude mediator measures\n- Low power for small coefficients, so nulls are not evidence of no effect\n- Single country, Jewish majority only\n- Sample younger, more educated and secular than the population\n- Cross-country evidence is rough",
+  "Stated future work": "- Comparative studies in other conflict settings\n- Facets of Conscientiousness and emotions\n- Minority (Arab) respondents\n- Fuller causal tests of mechanisms",
+  "Claims and support": "- Personality is a weaker predictor of policy attitudes than sociodemographics in Israel | application | Table 3 R2 comparison\n- Conscientiousness is the only trait linked to conflict attitudes | application | Table 3 models 5-6\n- The link operates largely through authoritarian tendencies | application | Table 4, under sequential ignorability\n- Left-Right orientation mirrors conflict attitudes in its personality profile | application | Table 3 models 7-8, Figure 1\n- Personality predicts orientation better where ethnic exclusion is lower | application | Figure 2, correlation across countries\n- Multiplicity correction is unnecessary | citation | footnote 4",
+  "Reader notes": "- [reader note] The conflict coefficient for Conscientiousness without controls has p 0.068, yet the text treats it as the consistent significant result; it clears 0.05 only in the controlled model, and with about twenty coefficient tests per outcome family no correction is applied (footnote 4 appeals to Gelman, Hill and Yajima 2012). A Holm or Benjamini-Hochberg check from the printed p-values is feasible.\n- [reader note] Table 4 reports proportion mediated 43.5%, whereas ACME over total effect from the same table is -0.255 over -0.564, about 45% (derived by reader). The gap may reflect a mean of simulated ratios versus a ratio of means, but it is unexplained. The text says almost half.\n- [reader note] Text gives 925 respondents and Table 3 gives N of 924 and 816; the drop of roughly 108 with controls (derived) means complete-case analysis whose missingness is not examined.\n- [reader note] The mediator (child-rearing battery) has alpha 0.55 and correlation with Conscientiousness of only r = 0.08; classical measurement error in a mediator biases ACME toward zero and ADE toward the total, and a large ACME is surprising given such a weak first-stage correlation. Mediators and outcomes were measured in wave 2 and the trait in wave 11, so temporal ordering is the reverse of the causal story, which strains the first part of sequential ignorability.\n- [reader note] Footnote 6 states a minimum detectable effect of 0.4 standard deviations, so most nulls (Openness, Agreeableness, Extraversion on conflict) are uninformative; the text nevertheless reads them as weaker than the literature. Equivalence tests (TOST) are the right tool.\n- [reader note] The sample is unweighted and opt-in/panel with attrition; with controls for age, education and religion this addresses selection only under ignorability given those covariates, and coefficients are conditional so population-level association may differ if effects vary with them. No interaction or reweighting check is shown in the main text.\n- [reader note] Cross-country R2 depends on each country's sample size and number of predictors (HEXACO has six traits); with 33 countries the r = 0.39 correlation carries wide uncertainty and R2 is not adjusted. Ethnic-exclusion share is also correlated with development level.\n- [reader note] Single four-point items treated as interval (OLS on standardised ordinal outcomes), and the traits are scored 0 to 1 so coefficients are per full range, which is far outside the SD of 0.10 to 0.15; per-SD effects are small."
+ },
+ "enc": {
+  "short": "Big Five traits vs policy attitudes and left-right orientation in Israel; Conscientiousness links to hawkish views, partly via authoritarianism",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "OLS evidence that Big Five traits predict social, economic and conflict attitudes and left-right orientation only weakly in Israel, with Conscientiousness the main trait for conflict and left-right",
+    "error_source": ["REP.selection.nonprob", "REP.nonresponse.attrition"],
+    "structure": ["S.descriptive"],
+    "regime": ["R.nonprobability"],
+    "methods": ["EST.model.glm", "EVAL.descriptive"],
+    "estimands": ["E.association"],
+    "assumptions": ["A.correct_spec", "A.cardinal_scale", "A.ignorable"],
+    "datasets": ["Israeli Jewish multiwave online panel, 2019-2020 (public replication data)"]
+   },
+   {
+    "id": "C2",
+    "text": "Causal mediation analysis attributing the Conscientiousness-conflict link largely to authoritarian tendencies, with crude in-group and out-group mediators",
+    "error_source": ["MEAS.instrument"],
+    "structure": ["S.identification"],
+    "regime": ["R.nonprobability"],
+    "methods": ["EST.model.glm", "TEST.sensitivity"],
+    "estimands": ["E.treatment_effect"],
+    "assumptions": ["A.ignorable", "A.proxy_valid", "A.correct_spec"],
+    "datasets": ["Israeli Jewish multiwave online panel, 2019-2020 (public replication data)"]
+   },
+   {
+    "id": "C3",
+    "text": "Exploratory cross-country correlation between personality R2 for political orientation and the dominant-group population share",
+    "error_source": ["MEAS.instrument.crosscultural", "REP.selection.nonprob"],
+    "structure": ["S.descriptive"],
+    "regime": ["R.multisource"],
+    "methods": ["TEST.classical", "EST.model.glm"],
+    "estimands": ["E.association"],
+    "assumptions": ["A.invariance", "A.independent_units"],
+    "datasets": ["Lee et al. (2018) HEXACO data, 33 countries", "Ethnic Power Relations dataset (public)"]
+   }
+  ],
+  "claims": [
+   {"id": "CL1", "text": "Personality explains less variance in policy attitudes than sociodemographics in Israel", "properties": ["P.generalizability"], "evidence": "application", "status": "empirical", "contribution": "C1"},
+   {"id": "CL2", "text": "Conscientiousness is the only trait consistently associated with conflict attitudes and left-right orientation; other traits show no link", "properties": ["P.test_validity", "P.power"], "evidence": "application", "status": "empirical", "contribution": "C1"},
+   {"id": "CL3", "text": "Authoritarian tendencies mediate almost half of the Conscientiousness effect on conflict attitudes", "properties": ["P.causal"], "evidence": "application", "status": "empirical", "contribution": "C2"},
+   {"id": "CL4", "text": "Personality predicts political orientation better where ethnic exclusion is lower", "properties": ["P.generalizability"], "evidence": "application", "status": "empirical", "contribution": "C3"},
+   {"id": "CL5", "text": "Reported mediation proportion and sample sizes are consistent with the tables", "properties": ["P.reporting"], "evidence": "none", "status": "asserted", "contribution": "C2"}
+  ],
+  "limitations": [
+   {"id": "L1", "text": "No multiplicity control across many coefficient tests; main conflict result has p 0.068 without controls", "concerns": ["P.test_validity"], "contribution": "C1"},
+   {"id": "L2", "text": "Minimum detectable effect of 0.4 standard deviations makes null findings uninformative; no equivalence tests", "concerns": ["P.power"], "contribution": "C1"},
+   {"id": "L3", "text": "Mediation needs sequential ignorability, mediator has low reliability and was measured before the trait", "concerns": ["A.ignorable", "A.proxy_valid", "P.causal"], "contribution": "C2"},
+   {"id": "L4", "text": "Unweighted opt-in panel sample, younger and more educated than the population, with complete-case analysis", "concerns": ["A.ignorable", "P.generalizability"], "contribution": "C1"},
+   {"id": "L5", "text": "Proportion mediated and sample size in text and tables do not obviously agree", "concerns": ["P.reporting"], "contribution": "C2"},
+   {"id": "L6", "text": "Cross-country R2 is not adjusted for sample size or number of predictors and has only 33 units", "concerns": ["A.invariance", "P.generalizability"], "contribution": "C3"}
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Recover standard errors from the printed coefficients and p-values in Table 3 and apply TOST equivalence bounds and minimum detectable effects per trait-outcome pair to show which nulls are informative",
+    "structure": ["S.decision"],
+    "error_source": [],
+    "uses": ["TEST.equivalence", "TEST.classical"],
+    "proves": ["P.power"],
+    "relaxes": [],
+    "targets": ["E.association"],
+    "tests": ["CL2"],
+    "resolves": ["L2"]
+   },
+   {
+    "id": "Q2",
+    "text": "Apply Holm and Benjamini-Hochberg adjustments to the family of printed Table 3 p-values and report which trait-outcome associations survive, including the p 0.068 conflict result",
+    "structure": ["S.decision"],
+    "error_source": [],
+    "uses": ["TEST.multiplicity"],
+    "proves": ["P.test_validity"],
+    "relaxes": [],
+    "targets": ["E.association"],
+    "tests": ["CL2"],
+    "resolves": ["L1"]
+   },
+   {
+    "id": "Q3",
+    "text": "Derive the bias of ACME and the mediated share when the mediator has reliability like the reported alpha 0.55 and when an unobserved confounder correlates with mediator and outcome, and give the confounding strength that nulls the ACME",
+    "structure": ["S.robustness"],
+    "error_source": [],
+    "uses": ["TEST.sensitivity", "EST.partialid"],
+    "proves": ["P.stability"],
+    "relaxes": ["A.ignorable", "A.proxy_valid"],
+    "targets": ["E.treatment_effect"],
+    "tests": ["CL3"],
+    "resolves": ["L3"]
+   },
+   {
+    "id": "Q4",
+    "text": "Simulate the distribution of a quasi-Bayesian mean-of-ratios versus ratio-of-means proportion mediated given the printed ACME, total effect and p-values, to check whether 43.5% is reproducible",
+    "structure": ["S.uncertainty"],
+    "error_source": [],
+    "uses": ["EVAL.simulation", "EST.variance"],
+    "proves": ["P.reporting"],
+    "relaxes": [],
+    "targets": ["E.treatment_effect"],
+    "tests": ["CL5"],
+    "resolves": ["L5"]
+   },
+   {
+    "id": "Q5",
+    "text": "Bound or simulate how the R2 of a regression on six predictors depends on country sample size and how this induces spurious cross-country correlation with ethnic share; compute a permutation p-value and adjusted-R2 version for r = 0.39 with 33 countries",
+    "structure": ["S.uncertainty"],
+    "error_source": [],
+    "uses": ["TEST.permutation", "EVAL.simulation"],
+    "proves": ["P.test_validity"],
+    "relaxes": ["A.invariance"],
+    "targets": ["E.association"],
+    "tests": ["CL4"],
+    "resolves": ["L6"]
+   }
+  ]
+ }
+}

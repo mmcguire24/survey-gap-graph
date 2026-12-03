@@ -1,0 +1,169 @@
+{
+ "meta": {
+  "paper_id": "jrsssa-qnae153",
+  "doi": "10.1093/jrsssa/qnae153",
+  "title": "Policy effect evaluation under counterfactual neighbourhood intervention in the presence of spillover",
+  "authors": ["Youjin Lee", "Gary Hettinger", "Nandita Mitra"],
+  "journal": "JRSS A",
+  "date": "2026-01",
+  "source_url": "https://arxiv.org/pdf/2303.06227",
+  "source_version": "arXiv preprint v1 (submitted version, 10 Mar 2023); published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "supplementary material (proofs in S1, continuous-treatment extension S2, misspecification simulations S3, multi-period simulations S4, model estimates S5) not in text file",
+   "Figure 1 is only available as axis labels",
+   "some displaced equation layout in extracted text (estimator formulas read by reconstruction)"
+  ],
+  "read_date": "2026-12-03"
+ },
+ "sections": {
+  "Research question": "What would the effect of a policy on a treated unit (a city) have been if its neighbouring control units had also been directly treated, when no such treated-neighbour configuration is observed?",
+  "Setup and estimand": "Panel of units with two periods, binary group indicator A, covariates X, and an exposure mapping h that marks controls adjacent to a treated unit and treated units fully surrounded by treated units. Potential outcomes depend on (own treatment, neighbourhood exposure). Target: the average offset treatment effect on the treated (AOTT), the effect on the treated with all neighbours treated, equal to the ATT minus an offsetting effect.",
+  "Data": "Simulated data (n = 500, 1000, 2000; 1000 replications). Application: IRI store-level supermarket unit sales of taxed beverages in 4-week periods, 26 periods ending 2016 to 2017, with 13 stores in Baltimore, 15 in neighbouring counties of Philadelphia, 26 in Philadelphia; zip-code level census covariates. Access: proprietary retail scanner data (IRI); census covariates public.",
+  "Methods": "Difference-in-differences with conditional counterfactual parallel trends, an assumption that the offsetting effect equals minus the conditional spillover effect on neighbouring controls (at the same X), IPW and doubly robust estimators with multinomial propensity scores, efficient influence function, and time-averaged extension to multiple periods.",
+  "Assumptions (as stated or clearly required)": "- Exposure mapping known and fixed (controls adjacent to treated units are known)\n- Potential outcomes depend only on own treatment and the mapped exposure; consistency\n- Positivity of each exposure group given X\n- Conditional counterfactual parallel trends of treated and of neighbouring controls with isolated controls\n- Counterfactual offsetting effect: offset on treated equals minus spillover on neighbouring controls given X\n- i.i.d. units; linear error structure\n- Baltimore serves as the non-neighbouring control",
+  "Evaluation design": "Monte Carlo with two covariates, multinomial treatment-group model, heterogeneous spillover effects; three scenarios (all correct, outcome model wrong, propensity model wrong), bias, influence-function SE and 95% CI coverage. Application to Philadelphia beverage tax for two beverage sizes.",
+  "Key results (with numbers)": "- Simulation truth: ATT -0.708, offsetting effect -0.183, AOTT -0.526\n- Table 3, n = 500: bias 0.029, SE 0.456, coverage 0.941 (all correct); bias 0.055, SE 0.781, coverage 0.942 (outcome wrong); bias 0.007, SE 0.244, coverage 0.940 (propensity wrong)\n- Table 3, n = 2000: bias -0.001, SE 0.235, coverage 0.951; bias 0.027, SE 0.434, coverage 0.944; bias 0.009, SE 0.121, coverage 0.938\n- Toy example: marginalized offsetting effect -0.275 versus ATN 0.372\n- Individual-size beverages: ATT -5291 [-6003, -4579], ATN 4693 [2697, 6688], offsetting 2334, AOTT -2957 [-3888, -2026]\n- Family-size beverages: ATT -28416 [-31024, -25807], ATN 10886 [8945, 12832], AOTT -20898 [-23830, -17966]\n- Authors conclude the tax effect remains significant even if neighbours were also taxed",
+  "Stated limitations": "- Units assumed i.i.d.; spatial dependence not modelled\n- Outcome model linear in errors; nonlinear DiD may violate parallel trends\n- Offsetting-effect assumption may not hold if spillover depends on post-intervention covariates\n- Store distance to border unknown (de-identified), zip-code approximations\n- Only supermarkets analysed; substitution to other retailers ignored",
+  "Stated future work": "- Generalizability and transportability of policy effects to populations with different covariate compositions and neighbourhood treatment patterns\n- Synthetic control when several non-neighbouring controls exist\n- Pooling interventions across years, tax rates and demographics",
+  "Claims and support": "- Doubly robust estimator consistent if either nuisance model is correct | proof | Theorem 3.2 (proof in supplement)\n- Estimator attains the semiparametric efficiency bound when both models correct | proof | Theorems 3.3, 3.4\n- Bias near zero and near-nominal coverage under misspecification of either model | simulation | Table 3\n- Roughly half of spillover would return to Philadelphia for individual-size beverages | application | Table 5\n- Tax effect remains significant under treated neighbours | application | Table 5\n- Offsetting effect identified from neighbouring-control spillover given X | argument | Assumption 2.5 and toy examples",
+  "Reader notes": "[reader note] Assumption 2.5 is untestable: no unit is observed with neighbourhood exposure (1,1), so the key identification rests on a covariate-comparability argument. No sensitivity analysis is offered, and the application defends it only with advertising anecdotes.\n[reader note] Table 5 prints the offsetting-effect intervals with endpoints reversed (for example [-1900, -2768]), and the text gives AOTT -2959 for individual size while the table gives -2957. Reporting inconsistency.\n[reader note] The sign convention of the offsetting effect is inconsistent: Equation 4 defines it as E(Y(1,0)-Y(1,1)), so it is negative in Table 5 and AOTT = ATT minus offset; the estimators later use delta = -offset and AOTT = ATT + delta.\n[reader note] The data-generating text defines Y(0,0) for groups (0,0), (0,1), (1,1) with a group effect list for (1,0), apparently a typo for (1,0).\n[reader note] In Table 3 the SE in scenario (c) is about half the SE in scenario (a) at each n, although (a) has both models correct and the paper claims local efficiency there. This suggests (a) is not efficient in finite samples or the models differ in dimension; unexplained. Scenario (b) bias does not clearly shrink with n (0.055, 0.030, 0.027).\n[reader note] The influence-function SE treats units as i.i.d. but the application has 26 treated stores in one city, 15 neighbouring and 13 Baltimore stores with a single treated cluster; spatial and common-shock dependence make the reported intervals likely too narrow (cf. Bertrand, Duflo, Mullainathan 2004; Conley and Taber 2011 for few treated clusters). Baltimore as the single comparison city also drives parallel trends.\n[reader note] Derived check (mine): the toy-example 0.275 and 0.372 reproduce from Table 1 as the X-weighted averages under the treated and the neighbouring-control distributions respectively.\n[reader note] No multiplicity control across two outcomes and four estimands; positivity is argued only qualitatively (Philadelphia has no covariate-matched Baltimore stores shown). Estimators for the multi-period case rely on T pre and T post periods with a parallel-trend assumption across all pairs, which Sant'Anna and Zhao (2020) style tests could probe."
+ },
+ "enc": {
+  "short": "Doubly robust DiD for the effect on a treated city if its neighbours were also treated, applied to the Philadelphia beverage tax",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Define the average offset treatment effect on the treated under counterfactual neighbourhood treatment and give identification conditions via conditional parallel trends plus an offsetting-effect assumption",
+    "error_source": ["NA"],
+    "structure": ["S.identification"],
+    "regime": ["R.aggregate"],
+    "methods": ["EST.did"],
+    "estimands": ["E.treatment_effect"],
+    "assumptions": ["A.parallel_trends", "A.overlap", "A.independent_units"],
+    "datasets": ["IRI beverage sales, Philadelphia, neighbouring counties and Baltimore (proprietary)"]
+   },
+   {
+    "id": "C2",
+    "text": "Doubly robust and efficient-influence-function estimator for the AOTT with multi-period extension, evaluated by simulation and applied to the Philadelphia beverage tax",
+    "error_source": ["NA"],
+    "structure": ["S.estimation"],
+    "regime": ["R.synthetic", "R.aggregate"],
+    "methods": ["EST.dr", "EVAL.simulation"],
+    "estimands": ["E.treatment_effect"],
+    "assumptions": ["A.parallel_trends", "A.independent_units", "A.correct_spec"],
+    "datasets": ["IRI beverage sales, Philadelphia, neighbouring counties and Baltimore (proprietary)"]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "The doubly robust AOTT estimator is consistent if either the propensity or the outcome models are correct",
+    "properties": ["P.double_robust", "P.consistency"],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL2",
+    "text": "The estimator attains the semiparametric efficiency bound when both nuisance models are correct",
+    "properties": ["P.efficiency"],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL3",
+    "text": "Influence-function intervals have near-nominal coverage under either misspecification in simulation",
+    "properties": ["P.coverage"],
+    "evidence": "simulation",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "The AOTT is identified under the counterfactual offsetting-effect assumption, and the Philadelphia tax effect stays significantly negative if neighbours were also taxed",
+    "properties": ["P.identifiability", "P.causal"],
+    "evidence": "argument",
+    "status": "asserted",
+    "contribution": "C1"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Units treated as i.i.d. although stores are spatially dependent and there is a single treated city",
+    "concerns": ["A.independent_units", "P.coverage"],
+    "contribution": "C2"
+   },
+   {
+    "id": "L2",
+    "text": "The offsetting-effect assumption cannot be tested and no sensitivity analysis is provided",
+    "concerns": ["A.parallel_trends", "P.identifiability"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "Reported estimates and conventions are internally inconsistent (AOTT value in text versus table, reversed interval endpoints, offset sign convention)",
+    "concerns": ["P.reporting"],
+    "contribution": "C2"
+   },
+   {
+    "id": "L4",
+    "text": "Simulated standard errors are smaller under a misspecified propensity model than when both models are correct, which is unexplained and weakens the efficiency illustration",
+    "concerns": ["P.efficiency"],
+    "contribution": "C2"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Simulation of coverage of the influence-function interval when store outcomes share spatial and city-level common shocks with a single treated city, comparing it with a cluster or wild-bootstrap interval",
+    "structure": ["S.uncertainty"],
+    "error_source": [],
+    "uses": ["EVAL.simulation", "EST.variance"],
+    "proves": ["P.coverage"],
+    "relaxes": ["A.independent_units"],
+    "targets": ["E.treatment_effect"],
+    "tests": ["CL3"],
+    "resolves": ["L1"]
+   },
+   {
+    "id": "Q2",
+    "text": "Bound on the bias of the AOTT estimator as a function of the deviation of the offsetting effect from minus the conditional spillover effect, giving a sensitivity parameter and breakdown value for the sign of the Philadelphia AOTT using Table 5",
+    "structure": ["S.robustness"],
+    "error_source": [],
+    "uses": ["TEST.sensitivity", "EST.partialid"],
+    "proves": ["P.stability"],
+    "relaxes": ["A.parallel_trends"],
+    "targets": ["E.treatment_effect"],
+    "tests": ["CL4"],
+    "resolves": ["L2"]
+   },
+   {
+    "id": "Q3",
+    "text": "Exact decomposition of ATN plus offsetting effect as a covariance term between covariate density ratio and conditional spillover, verified on Table 1 and with a bound when spillover is monotone in X",
+    "structure": ["S.identification"],
+    "error_source": [],
+    "uses": ["THEORY", "EST.did"],
+    "proves": ["P.identifiability"],
+    "relaxes": ["A.overlap"],
+    "targets": ["E.treatment_effect"],
+    "tests": ["CL4"],
+    "resolves": []
+   },
+   {
+    "id": "Q4",
+    "text": "Finite-sample variance comparison of the doubly robust estimator under all-correct versus misspecified-propensity models, showing whether the scenario (c) SE below scenario (a) reflects the covariate set used or a violation of the efficiency calculation",
+    "structure": ["S.estimation"],
+    "error_source": [],
+    "uses": ["EVAL.simulation", "COMP.asymptotic"],
+    "proves": ["P.efficiency"],
+    "relaxes": [],
+    "targets": ["E.treatment_effect"],
+    "tests": ["CL2"],
+    "resolves": ["L4"]
+   }
+  ]
+ }
+}

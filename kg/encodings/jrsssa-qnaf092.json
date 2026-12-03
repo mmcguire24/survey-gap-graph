@@ -1,0 +1,406 @@
+{
+ "paper_id": "jrsssa-qnaf092",
+ "doi": "10.1093/jrsssa/qnaf092",
+ "short": "Critical review of UK Covid statistics with new analyses: life-table excess deaths, case data versus survey prevalence, heterogeneity in SEIR models and death-deconvolution of incidence before lockdowns",
+ "reading_record": "claude/reading_records/jrsssa-qnaf092.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Excess deaths from an iterated age-structured life table that accounts for population ageing, showing standard 5-year-average methods overstate excess",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.decomposition",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.stationary"
+   ],
+   "datasets": [
+    "ONS UK weekly deaths, population by age and life tables (public aggregate)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Comparison of official case counts with ONS random-sample prevalence and incidence showing drifting calibration despite high correlation",
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.aggregate",
+    "R.probability"
+   ],
+   "methods": [
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.stationary"
+   ],
+   "datasets": [
+    "England and Scotland case data and ONS infection survey prevalence (public aggregate)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Reconstruction of fatal infection incidence and R by penalised-spline deconvolution of daily deaths in 10 countries, and replication of Flaxman and Knock models with flexible R, to test whether infections turned before lockdown",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "COMP.asymptotic",
+    "TEST.ppc"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.stationary"
+   ],
+   "datasets": [
+    "Daily Covid deaths by exact day for 10 countries (public aggregate)"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Derivation that variation in susceptibility or contact rates reduces final epidemic size through an immunity coefficient lambda, reducing the SEIR system to three ODEs",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "THEORY"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.homogeneous"
+   ],
+   "datasets": [
+    "none (analytical derivation)"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Critique of long Covid prevalence evidence for lack of controls, nonrepresentative samples, differential participation and dropout",
+   "error_source": [
+    "REP.nonresponse.unit_mnar",
+    "REP.nonresponse.attrition",
+    "MEAS.sensitive"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "Published long Covid studies (ONS, Hastie, Ballering, REACT) as reported tables"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Conventional excess-death methods overstate excess because they ignore population ageing; the iterated life table gives around 95 thousand versus 167,356 (ONS)",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Case counts are not proportional to prevalence or incidence; the relationship drifts despite r2 of 0.89 in England",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Infection incidence and R were already declining before full lockdown in most countries studied, so lockdown was not necessary to reverse waves",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL4",
+   "text": "Peak-before-lockdown results are not a smoothing artefact of the deconvolution",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "Realistic person-to-person variability can easily halve predicted epidemic size relative to homogeneous SEIR models",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C4"
+  },
+  {
+   "id": "CL6",
+   "text": "Long Covid prevalence estimates were inflated by participation bias and dropout, and effects after mild illness other than anosmia are not clearly distinguishable from zero",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C5"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No uncertainty interval or sensitivity analysis for excess deaths, and baseline ignores mortality improvement and start-date choice",
+   "concerns": [
+    "P.coverage",
+    "A.stationary"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Causal claim about lockdown necessity rests on timing of reconstructed incidence from deaths with an assumed fixed infection-to-death kernel, without a formal test or identification argument",
+   "concerns": [
+    "P.causal",
+    "A.correct_spec"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L3",
+   "text": "Differential participation in long Covid studies is argued qualitatively with no bound on its possible size",
+   "concerns": [
+    "A.ignorable",
+    "P.identifiability"
+   ],
+   "contribution": "C5"
+  },
+  {
+   "id": "L4",
+   "text": "Agreement between cases and prevalence is judged with r2 and by eye, with no calibration measure or interval for drift",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Heterogeneity parameter lambda is not separately identified from R0 using aggregate incidence alone, and the proportionality approximation is untested",
+   "concerns": [
+    "P.identifiability",
+    "A.homogeneous"
+   ],
+   "contribution": "C4"
+  },
+  {
+   "id": "L6",
+   "text": "Peak-time intervals and tests across 10 countries and several waves have no multiplicity control",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C3"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Prove and compute partial-identification bounds on the Covid-attributable long-symptom prevalence difference when cases respond at 20% and controls at 15% and nonrespondent symptom status is unrestricted or restricted by a monotone-selection assumption; report the width as a function of the response gap using published counts",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse.unit_mnar"
+   ],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL6"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Decompose the ONS-versus-life-table excess death gap into a population-age composition term and a death-rate term using public ONS tables, and bound the total under a range of annual mortality improvement rates and start dates, with a parametric bootstrap interval for the GAM seasonal multiplier",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.decomposition",
+    "EST.variance",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.stationary"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of penalised-spline REML deconvolution of deaths when true incidence is exponential growth then collapse at lockdown, across doubling times and count levels, measuring bias and coverage of peak-time intervals, and with a misspecified age-shifted infection-to-death kernel",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.ppc"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4",
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Prove monotonicity and uniqueness of the final-size solution x in lambda for fixed R0, and show by moment-matching that the aggregate incidence curve from a gamma-heterogeneity SEIR with (lambda, R0) pairs on a ridge is nearly indistinguishable, quantifying the lambda-R0 identifiability ridge",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "THEORY",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.homogeneous"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Derive the number of individuals and pooled tests needed for a random-sample prevalence survey to estimate daily prevalence with a stated relative standard error under pool size and test sensitivity, and compare with the reported capacity of 6000 tests per day, using standard group-testing and design-effect formulas",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.selection.frame"
+   ],
+   "uses": [
+    "THEORY.design",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.srs"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": []
+  }
+ ]
+}
