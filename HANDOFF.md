@@ -11,12 +11,12 @@ The full procedure is in `PROCESS.md`. Read it first. This file adds the rules f
 
 ## State at handoff (2026-12-03)
 
-- 122 papers ingested (reading records in `reading_records/`, encodings in `kg/encodings/`). The last 25 (batch A5) were read in full with the new pipeline below; the first 97 were read through WebFetch summaries.
-- Graph: 1,790 nodes, 6,490 edges; 293 leads, all covered by a card or a recorded rejection.
-- 65 gap cards (GC01-GC70, GCX1-GCX7); 58 pass the closability checks (7 tier A, 51 tier B); 28 shortlisted.
+- 172 papers ingested (reading records in `reading_records/`, encodings in `kg/encodings/`). The last 75 (batches A5 and A6) were read in full with the new pipeline below; the first 97 were read through WebFetch summaries.
+- Graph: 2,741 nodes, 10,869 edges; 392 leads, all covered by a card or a recorded rejection.
+- 67 gap cards (GC01-GC72, GCX1-GCX7); 60 pass the closability checks (7 tier A, 53 tier B); 31 shortlisted.
 - Shortlist rule: every tier A or B card with value 9 or more, no size or per-kind cap, merged cards excluded (`shortlist_policy` in `cards.json`).
-- Vocabulary review last run at 122 papers (all active terms now have definitions). Next review at 147.
-- Queue (`data/queue.json`): 122 done, 35 skipped (no legal full text), 78 excluded (non-research), 775 open. No topic filter: every open paper is in scope, including non-survey JRSS A papers.
+- Vocabulary review last run at 172 papers. Next review at 197.
+- Queue (`data/queue.json`): 172 done, 35 skipped (no legal full text), 78 excluded (non-research), 725 open. No topic filter: every open paper is in scope, including non-survey JRSS A papers.
 - Experimental, not yet kept: medium and wide gap lists (`kg/hierarchy_test.py`, `kg/gapcards/hierarchy_test.json`). Agent B can ignore them.
 
 ## Ingestion pipeline (since batch A5)
@@ -72,6 +72,13 @@ git add -A && git commit -m "B: ingest jssam-smaf039, jssam-smaf038" && git push
 3. **Review and ingest.** `python kg/check_draft.py` then review the questions, limitations and reader notes; grep the full text before accepting a reader note that says the paper is wrong; `python kg/ingest.py kg/drafts/<id>.json`. 3-5 questions per paper, each verifiable without new surveys.
 4. **Rebuild** `python kg/build.py` (must report no build errors); check the stats line and `kg/vocab_report.md`.
 5. **Gap cards.** Cover every new lead in `gapcards_uncovered.json` with a card or a recorded rejection, in a `kg/cards_<agent>_<batch>.py` script modelled on `kg/cards_a5.py` (Agent B writes to `cards_B.json`). Run a quick novelty search per card, check any formula numerically, run `python kg/gapcards.py` until `Leads covered` is complete.
+
+## Lessons from batch A6 (50 papers, five waves of 10)
+
+- Readers ran as foreground waves of 10 parallel subagents, so each wave cost one main-session turn. Sonnet use was about 58k tokens per paper (36-110k); review, ingest and push took one or two turns per wave.
+- `check_draft.py` now also rejects non-S.* structure tags (build.py failed on one draft) and joins thousands that PDF extraction splits across lines.
+- The 50 papers produced 104 leads but only 2 cards (GC71, GC72, both tier B). 74 of the leads were G4 method-transfer artifacts, inflated because readers list EVAL.simulation first on questions (46 of 50 papers) instead of the fixing method. POQ questions were again mostly template audits (multiplicity, TOST, minimum detectable effects).
+- Reader notes flagged text-versus-table errors in many papers; all ten spot-checked against the full text were confirmed.
 
 ## Lessons from batch A5 (first full-text batch)
 
