@@ -82,3 +82,17 @@ a.chip:hover{background:#e2eeeb}.chip .legend-dot{width:6px;height:6px}
 .provenance{font-size:11px!important;color:#8a989d!important;margin-top:22px}
 .paper-pager{display:flex;justify-content:space-between;gap:16px;margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:12px}.paper-pager a{text-decoration:none;max-width:48%}
 @media(max-width:900px){.paper-layout{grid-template-columns:1fr}.toc{display:none}.glance{grid-template-columns:1fr}}
+
+/* --- FAQ --- */
+.faq-wrap{max-width:800px}
+.faq-flow{display:flex;align-items:center;gap:8px;margin:0 0 26px;flex-wrap:wrap}
+.faq-flow div{flex:1;min-width:110px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:12px 14px}
+.faq-flow b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font:600 11px 'DM Mono';margin-right:8px}
+.faq-flow span{font:600 12px Manrope}.faq-flow i{color:#9aa6aa;font-style:normal}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:7px;margin:8px 0}
+.faq-item summary{cursor:pointer;padding:16px 20px;font:700 14px Manrope;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';color:var(--teal);font:400 20px/1 'DM Mono'}
+.faq-item[open] summary::after{content:'–'}.faq-item[open] summary{border-bottom:1px solid var(--line)}
+.faq-item>div{padding:6px 20px 16px}.faq-item p,.faq-item li{font-size:13px;line-height:1.7;color:#4f636c}.faq-item ul{padding-left:20px}
+@media(max-width:700px){.faq-flow i{display:none}.faq-flow div{min-width:45%}}

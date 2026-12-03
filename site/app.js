@@ -4,7 +4,7 @@ const REPO = 'https://github.com/mmcguire24/survey-gap-graph/blob/main/';
 const colors = {paper:'#254e60',contribution:'#c28b4c',claim:'#7e9eaa',limitation:'#c4776d',question:'#4e9389',dataset:'#a6a18b',method:'#477b9a',assumption:'#b18c50',problem:'#bd716b',property:'#7e8bba',estimand:'#6c9d83',structure:'#8c78a9',regime:'#9b8c7c'};
 const labels = {paper:'Paper',contribution:'Contribution',claim:'Claim',limitation:'Limitation',question:'Question',dataset:'Dataset',method:'Method',assumption:'Assumption',problem:'Error source',property:'Property',estimand:'Estimand',structure:'Structure',regime:'Regime'};
 const CONCEPT_TYPES = ['method','assumption','problem','property','estimand','structure','regime'];
-const VIEWS = ['overview','graph','gaps','papers','paper','concepts'];
+const VIEWS = ['overview','graph','gaps','papers','paper','concepts','faq'];
 
 let graph, cards, papers, meta = {}, cy = null, cyFailed = false, selectedCard = null;
 let nodeById, adjacency, paperById, mapData = null, mode = 'map', hiddenTypes = new Set();
@@ -34,7 +34,7 @@ async function init() {
     (adjacency.get(e.target) || adjacency.set(e.target, []).get(e.target)).push(e);
   });
   paperById = new Map(papers.filter(p => p.paper_id).map(p => [p.paper_id, p]));
-  renderStats(); setupNav(); setupGaps(); setupPapers(); setupConcepts();
+  fillFaq(); renderStats(); setupNav(); setupGaps(); setupPapers(); setupConcepts();
   route();
   window.addEventListener('hashchange', route);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && location.hash.startsWith('#graph/') && document.activeElement?.id !== 'graph-search') location.hash = '#graph'; });
@@ -54,6 +54,11 @@ function renderStats() {
   const count = t => cards.filter(c => c.tier === t).length;
   $('#gap-summary').innerHTML = [[count('A'), 'Tier A · highest closability'], [count('B'), 'Tier B · passing cards'], [cards.filter(c => c.shortlisted).length, 'Current shortlist'], [`${leadsCovered} / ${leadsTotal}`, 'Graph leads covered']]
     .map(x => `<div class="mini-stat"><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('');
+}
+
+function fillFaq() {
+  const v = {papers: meta.papers_encoded ?? graph.stats.papers, nodes: graph.stats.nodes.toLocaleString(), cards: cards.length, leads: meta.leads_total ?? (graph.ranked || []).length};
+  $$('[data-stat]').forEach(e => { if (v[e.dataset.stat] != null) e.textContent = v[e.dataset.stat]; });
 }
 
 /* ---------- routing ---------- */
