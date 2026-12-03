@@ -88,7 +88,7 @@ def europepmc(pmcid):
     r = get(f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML")
     if r is None or not r.ok or b"<body" not in r.content:
         return None
-    soup = BeautifulSoup(r.content, "html.parser")
+    soup = BeautifulSoup(r.content, "xml")
     for t in soup.find_all(["ref-list", "back"]):
         t.decompose()
     parts = [soup.find("article-title"), soup.find("abstract"), soup.find("body")]
@@ -121,6 +121,9 @@ def candidates(work):
             m = re.search(r"arxiv\.org/abs/([\w.\-/]+)", u)
             if m:
                 u = "https://arxiv.org/pdf/" + m.group(1)
+            m = re.search(r"osf\.io/([a-z0-9]{5})(?:_v\d+)?/?$", u)   # OSF pages are a JS app; use the file download
+            if m:
+                u = f"https://osf.io/{m.group(1)}/download"
             yield key, u, meta
 
 
@@ -131,7 +134,8 @@ def fetch_one(paper):
     if not work:
         rec["status"] = "not_in_openalex"; return rec
     rec["oa_status"] = (work.get("open_access") or {}).get("oa_status")
-    title = title or work.get("title", "")
+    if not title or title.startswith("("):      # queue placeholder such as "(title to capture)"
+        title = work.get("title") or ""
     seen, publisher_only = set(), False
     for kind, url, meta in candidates(work):
         if url in seen:
@@ -148,8 +152,8 @@ def fetch_one(paper):
                 r = get(url)
                 if r is None or not r.ok:
                     rec["tried"].append([url, r.status_code if r is not None else "error"]); continue
-                final = r.url
-                if blocked(final):
+                final = url if "X-Amz-" in r.url else r.url   # keep stable link, not a signed redirect
+                if blocked(r.url):
                     publisher_only = True; continue
                 is_pdf = "pdf" in r.headers.get("content-type", "") or r.content[:5] == b"%PDF-"
                 text = pdf_text(r.content) if is_pdf else html_text(r.content)
