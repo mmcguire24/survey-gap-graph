@@ -1,0 +1,215 @@
+{
+ "paper_id": "jrsssa-qnaf123",
+ "doi": "10.1093/jrsssa/qnaf123",
+ "short": "Backward-recursive Q-learning on Buckley-James imputed survival times to learn dynamic treatment regimes from right-censored trial data",
+ "reading_record": "claude/reading_records/jrsssa-qnaf123.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Counterfactual Buckley-James Q-learning: stage-wise AFT imputation of censored times inside backward Q-learning to learn regimes maximising expected cumulative survival time",
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.probability",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.hte",
+    "EST.impute",
+    "EST.model.glm",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.treatment_effect",
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.ignorable",
+    "A.random_assignment"
+   ],
+   "datasets": [
+    "ACTG175 trial, speff2trial R package (public)",
+    "Simulated two-covariate linear survival data (synthetic)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "BJ-Q gives higher treatment decision accuracy than Cox-Q at every sample size and stage (for example cumulative two-stage mean 0.850 to 0.900 versus 0.503 to 0.506)",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Estimated policy converges in probability to the true optimal decision rule if BJ imputed times are consistent",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "In ACTG175 BJ imputation shows combination therapy dominating ddI monotherapy and tighter confidence bands",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No proof of consistency of BJ-imputed times or of the learned policy across stages; recursion with maximisation and nonregularity not analysed",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Kaplan-Meier residual step assumes non-informative censoring; no sensitivity analysis",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "No standard errors, intervals or value estimates; imputed outcomes and PMM imputation uncertainty treated as observed data",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Simulation data follow the linear AFT working model with additive independent stages, favouring BJ-Q and not exercising the recursion; real-data application is single-stage with 75 percent censoring",
+   "concerns": [
+    "A.correct_spec",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of BJ-Q versus Cox-Q and IPCW or parametric AFT Q-learning when survival times are generated from a proportional hazards model, a log-normal AFT with heteroscedastic errors and non-linear interaction, measuring regime value and not only oracle-match accuracy",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.hte"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Prove consistency and asymptotic normality of the final-stage BJ-Q coefficients and of the two-stage backward-recursion estimator with maximised pseudo-outcomes, giving the nonregularity condition (positive probability of zero treatment effect) under which the usual root-n limit fails",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.glm",
+    "EST.hte"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Bound the bias of Kaplan-Meier-based BJ imputation, and of the resulting treatment rule, when censoring depends on the unobserved survival time through a sensitivity parameter (Cox-type dependence), and give the break-even parameter at which the optimal treatment flips",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Nonparametric bootstrap (resampling patients, re-running BJ iteration and PMM) intervals for the Q-value difference and estimated regime value: simulate coverage at n = 100, 500, 1000 and show the naive variance from treating imputed times as observed is too small",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EST.impute"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

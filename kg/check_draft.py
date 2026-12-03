@@ -32,7 +32,8 @@ def numbers(s):
 
 def norm_text(t):
     t = t.replace("−", "-").replace("–", "-").replace(",", "")
-    return re.sub(r"\s+", " ", t)
+    t = re.sub(r"\s+", " ", t)
+    return re.sub(r"(\d) ?\. ?(\d)", r"\1.\2", t)   # PDF extraction splits decimals: "0 .35", "2. 37"
 
 
 def check_one(path, ids):

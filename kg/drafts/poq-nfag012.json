@@ -1,0 +1,213 @@
+{
+ "meta": {
+  "paper_id": "poq-nfag012",
+  "doi": "10.1093/poq/nfag012",
+  "title": "Perceived Economic Contributions Increase Positivity Toward Undocumented Immigrants",
+  "authors": ["Marco M. Avina"],
+  "journal": "POQ",
+  "date": "2026-Fall",
+  "source_url": "https://osf.io/ud9k4/download",
+  "source_version": "OSF preprint, submitted version dated 2026-02-27, CC BY; published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "Figures 1 to 3 and Figure 5 (plots of estimates) not in text; only captions read",
+   "Supplementary Material (regression tables, heterogeneity, order-effect checks, coefficient equality tests, Independents) not in the text file",
+   "Table 3 and Tables 1-2 extracted with run-together words; numbers read as printed",
+   "Replication data not opened"
+  ],
+  "read_date": "2026-12-03"
+ },
+ "sections": {
+  "Research question": "Does information about the economic contributions of undocumented immigrants, given either as corrective facts or as individual narratives, raise positive views of them and support for reform, and does this survive explicit illegal status and control for cultural assimilation?",
+  "Setup and estimand": "Three pre-registered survey experiments. Study 1: three-arm randomized design (control, facts, narratives) with three 0-1 outcomes (perceived impact on society, path to citizenship, legal immigration levels); estimand is the average treatment effect of each arm vs control, overall and by party. Study 2: forced-choice conjoint on hypothetical immigrants, estimand is the average marginal component effect on being chosen as most beneficial to the US. Study 3: 2x2x2 vignette with a between-respondent individual vs group narrative factor and within-respondent economic and cultural factors; outcome is whether the immigrants should be allowed to remain.",
+  "Data": "Studies 1-2: Prolific online sample, 29-30 August 2022, 1,999 respondents after exclusions, quota targets plus post-stratification weights; nonprobability. Study 3: HarrisX omnibus survey, 18-20 April 2023, 2,008 respondents, weighted to national post-strata; panel-based nonprobability. Also a 2023 HarrisX open-ended question to 2,000 Americans, hand-coded. Replication data stated to be public on Harvard Dataverse (public).",
+  "Methods": "Randomized assignment; OLS-type regressions of 0-1 outcomes on arm indicators with HC2 robust standard errors (Study 1); conjoint AMCEs with respondent-clustered CR2 standard errors (Studies 2-3); coefficient equality tests between arms and between parties; an additive index of the three outcomes; subgroup analyses by party, ideology, education, income, race; predicted probabilities for stylised profiles.",
+  "Assumptions (as stated or clearly required)": "- Random assignment implemented as planned\n- Weights and quotas make the opt-in samples comparable to the national population (not tested)\n- Survey answers on sensitive topic are sincere, no demand effects (argued via citation and conjoint)\n- No carryover from Study 1 into Study 2 (checked by subgroup analysis in the SM)\n- Within-respondent vignettes in Study 3 do not interact across tasks\n- Ordinal and binary outcomes treated as 0-1 scores with linear effects",
+  "Evaluation design": "Pre-registered (AsPredicted) between-subject experiments, conjoint with five attributes and 20,000 profiles from 2,000 respondents, and a within-respondent factorial vignette giving 8,000 respondent-vignette observations. Descriptive checks of fact knowledge and narrative reception.",
+  "Key results (with numbers)": "- Study 1 overall: facts raise positive evaluations by 6.5 p.p., path-to-citizenship support by 6 p.p., legal immigration preference by 0.04 units; narratives 13 p.p., 10.4 p.p., 0.06 units.\n- Narratives exceed facts on perceived contributions (t = 2.236, p = 0.025), path to citizenship (t = 1.543, p = 0.123), legal immigration (t = 0.732, p = 0.464).\n- Summed index: narratives 0.098 vs facts 0.056, equality test t = 1.929, p = 0.054.\n- Control group: 85% of Democrats and 24% of Republicans see contribution; 90% and 42% back a path to citizenship.\n- Facts: Table 1 average of 3.04 correct out of 5 (Democrats 3.21, Republicans 2.74); approximately 10% all correct, 3% none.\n- Narratives rated positively by 85% overall, 95% Democrats, 72% Republicans (Table 2).\n- Study 2: illegal alien penalty vs naturalized citizen is 19 p.p. (29 p.p. Republicans, 11 p.p. Democrats); working 40 hours vs unemployed 20 p.p.; 60 hours 26 p.p.; $7,500 vs $500 taxes 19 p.p.; $25,000 taxes 39 p.p. (36 p.p. for Republicans).\n- Table 3: Iraqi illegal alien with high contributions chosen with probability 0.74 (0.83 Democrats, 0.64 Republicans); low contributions 0.00; Irish naturalized citizen 0.19 to 0.99.\n- Study 3: economic contributions 12 p.p. and cultural assimilation 14 p.p.; Republicans respond more to economic treatment (t = 2.130, p = 0.033) but not cultural (t = 0.481, p = 0.630); individual narrative null overall, positive among Republicans (t = 2.245, p = 0.025).\n- Republicans reach 60% support for staying only when high economic, high cultural and individual narrative combine; floor 25%.",
+  "Stated limitations": "- Study 1 treatments are bundles (facts or narrative with economic, cultural and person-positivity elements)\n- Mechanisms (empathy, emotion) not tested\n- Cross-sectional, no effect duration\n- Information effects do not spill to the conjoint task",
+  "Stated future work": "- Test psychological mechanisms directly\n- Longitudinal designs and repeated exposure\n- Learn which interventions lead to updating or resistance and among whom",
+  "Claims and support": "Facts and narratives raise positivity toward undocumented immigrants overall | simulation / application: randomized experiment, regression estimates | Study 1\nNarratives more effective than facts | application, borderline tests (p = 0.025, 0.123, 0.464, index p = 0.054) | Study 1\nEconomic premiums outweigh the illegal status penalty | application: conjoint AMCEs | Study 2\nEconomic and cultural narratives work net of each other; individual narratives help only Republicans | application | Study 3\nFindings are not compatible with motivated reasoning accounts | argument | Discussion\nSocial desirability and demand effects are not a concern | citation and conjoint argument | Study 2 text\nInformation effects do not spill into later tasks | application, in SM | Study 2",
+  "Reader notes": "[reader note] Appendix A reports 28 non-consenting of 2,507 invited and calls it a 0.1% refusal rate; 28 of 2,507 is about 1.1% (derived by the reader). Also the text says narrative positive shares ranged between 81 and 90% while Table 2 lists 82% to 91% overall.\n[reader note] Table 1 per-statement shares for the full sample sum to 2.98 expected correct, against 3.04 reported; Democrats' sum is 3.17 vs 3.21 (derived). Probably weighting, but the text does not say so.\n[reader note] Study 1 has three outcomes, three party subsets, two treatments, plus an index and equality tests, with no multiplicity control (Holm, Benjamini-Hochberg). The key facts-vs-narratives claim rests on one p = 0.025 and an index p = 0.054 read as 'fairly statistically precise'; the other two outcomes are not significant.\n[reader note] 'Facts have null effects among Democrats' interpreted as a ceiling effect, and 'no conditioning by education, income, race' are inferences from non-significance; no equivalence tests or power calculations (cf. TOST, Lakens 2017). Differences between subgroups need interaction tests, which are given in places only.\n[reader note] Respondents who quit (64) and those removed as bots or cheaters (129) are dropped after consent; if exits are post-treatment and differ by arm, effects are selected. Lee (2009) bounds would address this.\n[reader note] The 'legal immigration levels' outcome is a five-point ordinal item rescaled to 0-1; mean differences presuppose interval scaling (Bond and Lang 2019; Schroder and Yitzhaki 2017 on sign reversals).\n[reader note] Predicted probabilities of 0.00 and 1.00 in Table 3 and the claim that 'no respondent' sees such a profile beneficial suggest linear-probability extrapolation outside [0,1]; a logit-based AMCE or observed cell shares would be needed for that wording.\n[reader note] Prolific and HarrisX are opt-in samples; post-stratification weights fix only observed margins and treatment effects are SATE-like for the panel, and partisan heterogeneity is not necessarily transportable (Egami and Hartman 2023). No design-based sampling variance is available.\n[reader note] Study 3 shows each respondent four vignettes in a fixed task; carryover and anchoring across vignettes are not tested in the text, and the vignette outcome is a single binary item.\n[reader note] The conclusion that results are 'not compatible' with motivated reasoning goes beyond immediate attitude shifts measured seconds after treatment; durable change is not observed and the author concedes this."
+ },
+ "enc": {
+  "short": "Three pre-registered online experiments: economic facts and narratives raise positivity toward undocumented immigrants, more so for Republicans and for narratives",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Randomized comparison of corrective facts vs individual narratives on three attitude outcomes, overall and by party",
+    "error_source": ["REP.selection.nonprob", "MEAS.sensitive"],
+    "structure": ["S.experiment"],
+    "regime": ["R.nonprobability"],
+    "methods": ["EVAL.experiment", "EST.model.glm"],
+    "estimands": ["E.effect"],
+    "assumptions": ["A.random_assignment", "A.cardinal_scale", "A.truthful_reports"],
+    "datasets": ["Prolific online sample, August 2022, n=1,999 (public replication data)"]
+   },
+   {
+    "id": "C2",
+    "text": "Forced-choice conjoint comparing the illegal status penalty with premiums for education, employment and taxes paid",
+    "error_source": ["MEAS.instrument.order", "MEAS.sensitive"],
+    "structure": ["S.experiment"],
+    "regime": ["R.nonprobability"],
+    "methods": ["EVAL.experiment", "EST.model.glm"],
+    "estimands": ["E.effect"],
+    "assumptions": ["A.random_assignment", "A.no_carryover", "A.correct_spec"],
+    "datasets": ["Prolific online sample, August 2022, n=1,999 (public replication data)"]
+   },
+   {
+    "id": "C3",
+    "text": "Factorial vignette separating economic contributions, cultural assimilation and individual vs group narrative on support for remaining in the US",
+    "error_source": ["REP.selection.nonprob", "MEAS.instrument.order"],
+    "structure": ["S.experiment"],
+    "regime": ["R.nonprobability"],
+    "methods": ["EVAL.experiment", "TEST.classical"],
+    "estimands": ["E.effect"],
+    "assumptions": ["A.random_assignment", "A.no_carryover"],
+    "datasets": ["HarrisX omnibus survey, April 2023, n=2,008 (public replication data)"]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "Both facts and narratives raise positive evaluations and support for reform overall",
+    "properties": ["P.causal"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "Narratives are more effective than facts, shown by one significant outcome and a borderline index test",
+    "properties": ["P.test_validity"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL3",
+    "text": "Economic premiums outweigh the illegal status penalty, including among Republicans",
+    "properties": ["P.causal", "P.generalizability"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "Individual narratives with economic and cultural content are most persuasive among Republicans",
+    "properties": ["P.test_validity"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C3"
+   },
+   {
+    "id": "CL5",
+    "text": "Reported counts and percentages in the text and tables agree with each other",
+    "properties": ["P.reporting"],
+    "evidence": "none",
+    "status": "asserted",
+    "contribution": "C1"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "No multiplicity control across outcomes, subgroups and treatment arms",
+    "concerns": ["P.test_validity"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "Opt-in panels with weights; effects not shown to transport to the national population",
+    "concerns": ["P.generalizability", "A.ignorable"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "Null subgroup results (Democrats and facts, education, income, race) interpreted without power or equivalence tests",
+    "concerns": ["P.power"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L4",
+    "text": "Ordinal and binary outcomes analysed as linear 0-1 scores; predicted probabilities reach 0.00 and 1.00",
+    "concerns": ["A.cardinal_scale", "A.correct_spec"],
+    "contribution": "C2"
+   },
+   {
+    "id": "L5",
+    "text": "Post-consent exclusions and quits removed from analysis; possible differential post-treatment attrition",
+    "concerns": ["A.ignorable", "A.random_assignment"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L6",
+    "text": "Small numeric inconsistencies in the text (refusal rate, range of narrative shares, Table 1 average)",
+    "concerns": ["P.reporting"],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Holm and Benjamini-Hochberg adjusted p-values for the full family of Study 1 treatment-effect and equality tests (3 outcomes, index, party subsets), reanalysing the public replication data; does the narrative-vs-facts result survive?",
+    "structure": ["S.decision"],
+    "error_source": [],
+    "uses": ["TEST.multiplicity", "TEST.classical"],
+    "proves": ["P.test_validity"],
+    "relaxes": [],
+    "targets": ["E.effect"],
+    "tests": ["CL2", "CL4"],
+    "resolves": ["L1"]
+   },
+   {
+    "id": "Q2",
+    "text": "Lee trimming bounds for Study 1 treatment effects when the 64 quitters and 129 flagged respondents may drop out differentially by arm",
+    "structure": ["S.identification"],
+    "error_source": [],
+    "uses": ["EST.partialid"],
+    "proves": ["P.identifiability"],
+    "relaxes": ["A.random_assignment"],
+    "targets": ["E.effect"],
+    "tests": ["CL1"],
+    "resolves": ["L5"]
+   },
+   {
+    "id": "Q3",
+    "text": "Equivalence tests (TOST) and minimum detectable effect for the null facts effect among Democrats and for null education, income and race moderation, given the arm sizes",
+    "structure": ["S.decision"],
+    "error_source": [],
+    "uses": ["TEST.equivalence"],
+    "proves": ["P.power"],
+    "relaxes": [],
+    "targets": ["E.effect"],
+    "tests": [],
+    "resolves": ["L3"]
+   },
+   {
+    "id": "Q4",
+    "text": "Simulation comparing linear-probability AMCEs with logit-based marginal effects for forced-choice conjoints with large effects, showing how often predicted probabilities fall outside [0,1] and how Table 3 values change",
+    "structure": ["S.robustness"],
+    "error_source": [],
+    "uses": ["EVAL.simulation", "EST.model.glm"],
+    "proves": ["P.validity"],
+    "relaxes": ["A.correct_spec"],
+    "targets": ["E.effect"],
+    "tests": ["CL3"],
+    "resolves": ["L4"]
+   },
+   {
+    "id": "Q5",
+    "text": "Sensitivity of the ordinal legal-immigration effect to monotone rescaling: test of first-order stochastic dominance between arms and the range of sign-preserving scalings",
+    "structure": ["S.robustness"],
+    "error_source": [],
+    "uses": ["TEST.sensitivity", "TEST.permutation"],
+    "proves": ["P.stability"],
+    "relaxes": ["A.cardinal_scale"],
+    "targets": ["E.effect"],
+    "tests": ["CL1"],
+    "resolves": ["L4"]
+   }
+  ]
+ }
+}

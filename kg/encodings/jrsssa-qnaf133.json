@@ -1,0 +1,249 @@
+{
+ "paper_id": "jrsssa-qnaf133",
+ "doi": "10.1093/jrsssa/qnaf133",
+ "short": "Exact-likelihood STERGM for many small dynamic networks, applied to 20 online public goods games",
+ "reading_record": "claude/reading_records/jrsssa-qnaf133.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Extension of STERGMs to multiple independent small dynamic networks with exact likelihood by enumeration and BFGS, replacing MCMC",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.computation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.correct_spec",
+    "A.stationary"
+   ],
+   "datasets": [
+    "Networked public goods experiment, 20 games, 120 Prolific participants (author data, partly public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Empirical findings on tie formation and persistence in networked public goods games: cooperation homophily, wealth similarity, negative triangle effect in formation",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Networked public goods experiment, 20 games, 120 Prolific participants (author data, partly public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Direct numerical likelihood gives more reliable estimates, standard errors and likelihood ratios than MCMC",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "MLE and Wald/deviance inference are valid with G=20 games of small networks",
+   "properties": [
+    "P.coverage",
+    "P.consistency"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Triangle term significantly improves fit, showing negative transitivity in tie formation",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Parameters are homogeneous over time",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Finite-sample behaviour of Wald and deviance inference with G=20 is not checked by simulation",
+   "concerns": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Dependence of ties through persons and repeated rounds, and endogenous covariates (cooperation, wealth), not modelled; homogeneity assumed",
+   "concerns": [
+    "A.independent_units",
+    "A.correct_spec",
+    "A.stationary"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "No multiplicity control across many coefficients and period-specific fits; infinite MLE at time 6 (separation)",
+   "concerns": [
+    "P.test_validity",
+    "P.identifiability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Reporting inconsistencies: n=7 versus 6 players, Section 5 reference, deviance rounding",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Monte Carlo study with exact simulation from the fitted STERGM (G=20, 6 nodes, 7 time points) of coverage of Wald intervals and size of the deviance test against its chi-square reference, plus parametric-bootstrap p values for the triangle test",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2",
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Derive when the exact-enumeration MLE exists (separation conditions for homophily statistics when a behaviour class is empty in a period) and compare a penalised likelihood fix via simulation",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.design",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Reanalysis of the published Table 1 estimates and standard errors: Wald z values and Holm and Benjamini-Hochberg adjusted significance across the ten coefficients, and the effect on the stated findings",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation of the bias and coverage of the homogeneous STERGM MLE when data are generated with person-level random effects in tie propensity, with a person-clustered sandwich variance as the fix",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units",
+    "A.stationary"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}

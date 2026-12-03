@@ -1,0 +1,273 @@
+{
+ "paper_id": "jrsssa-qnaf208",
+ "doi": "10.1093/jrsssa/qnaf208",
+ "short": "Bayesian BYM2 spatially varying spline model of heat-mortality in Swiss municipalities, with derived MMT/ERH metrics and a second-stage effect-modifier regression",
+ "reading_record": "claude/reading_records/jrsssa-qnaf208.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Nationwide Bayesian model with spatially varying natural-spline temperature effects (BYM2, PC priors, INLA) and posterior-derived MMT, ERH and AFH with propagated uncertainty",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.spatial",
+    "EST.model.glm",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.prediction",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Swiss municipal summer mortality over 65, 2011-2022 (restricted, FSO contract)",
+    "MeteoSwiss 1km gridded daily temperature (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Second-stage spatial regression of ERH on area effect modifiers with and without propagation of ERH uncertainty",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.multilevel",
+    "EST.model.spatial"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Swiss municipal covariates: NDVI, NO2, SEP index, urbanicity (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The model estimates spatially varying non-linear heat effects with fully propagated uncertainty for derived metrics",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Spatial disparities in heat-related excess mortality are driven mainly by age over 85, green space and average temperature",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "The approach is more stable and has narrower intervals than SB-DLNM and is robust to weights, seasonality prior and spatiotemporal interactions",
+   "properties": [
+    "P.stability",
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "National estimates (MMT 15.24 °C, AFH 2.78%) agree with previous studies",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "citation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Scaled BYM2 with PC priors scales to 2,145 areas with manageable run time via INLA",
+   "properties": [
+    "P.scalability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Heat-mortality curve assumed constant over 2011-2022 although adaptation is documented",
+   "concerns": [
+    "A.stationary"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Averaging temperature over lags 0-3 ignores non-linear lag structure",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Effect modifiers partly reflect baseline mortality rather than heat susceptibility; ERH used as derived outcome in the second stage",
+   "concerns": [
+    "A.proxy_valid",
+    "P.validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "No simulation evidence of interval coverage for MMT, ERH or curves under BYM2 shrinkage",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Text inconsistencies: reference centring at 12 C versus MMT rescaling, language attribution of cantons, ambiguous N(0,1000) prior",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation with known municipality-specific spline curves and Poisson counts at the Swiss population sizes: coverage and bias of posterior intervals for MMT, ERH and AFH under BYM2 shrinkage versus independent fits, as a function of municipality older-population size",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.spatial"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL1",
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation and errors-in-variables analysis of the second-stage regression: bias and coverage of effect-modifier coefficients when regressing shrunken, noisy ERH on covariates, comparing posterior-median, independent-sample and joint-posterior propagation",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.multilevel"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Derive the identity linking ERH to baseline mortality rate times AFH and decompose spatial variance in ERH into baseline-rate and relative-risk components, showing how much of the age-over-85 coefficient is mechanical",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.decomposition"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Bound the bias in ERH and MMT from fitting a time-constant curve when the true curve drifts linearly over years, and from replacing distributed lags 0-3 by their mean, using a simulated truth with calibrated adaptation rate",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.stationary",
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1",
+    "L2"
+   ]
+  }
+ ]
+}
