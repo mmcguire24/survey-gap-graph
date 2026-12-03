@@ -1,0 +1,285 @@
+{
+ "paper_id": "poq-nfag037",
+ "doi": "10.1093/poq/nfag037",
+ "short": "Belief-network measures of three polarization facets for 78 societies in EVS/WVS, correlated and regressed on HDI",
+ "reading_record": "claude/reading_records/poq-nfag037.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Network-based society-level measures of disagreement and two kinds of ideological alignment, computed from the same 34 items in each society",
+   "error_source": [
+    "MEAS.instrument.crosscultural",
+    "REP.nonresponse.item"
+   ],
+   "structure": [
+    "S.latent",
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.invariance",
+    "A.proxy_valid",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "EVS/WVS joint 2017-2022 v5-0-0 (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Cross-national evidence that disagreement correlates negatively with alignment and that HDI predicts lower disagreement but higher alignment",
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.invariance"
+   ],
+   "datasets": [
+    "EVS/WVS joint 2017-2022 v5-0-0 (public)",
+    "UNDP HDI, WGI, press freedom (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Disagreement is negatively correlated with symbolic-operational (rho = -0.387) and within-operational alignment (rho = -0.335), while the alignments correlate at 0.571",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "The negative correlation of disagreement and alignment vanishes after controlling for HDI, so modernization explains it",
+   "properties": [
+    "P.causal",
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "The network measures are comparable across contexts without context-specific assumptions",
+   "properties": [
+    "P.validity",
+    "P.generalizability"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Sample sizes, years and item counts are consistent across text, appendix and Table 2",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "none",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No test of cross-national invariance of items or of network-based scores; scale-use differences may drive scores",
+   "concerns": [
+    "A.invariance",
+    "MEAS.instrument.crosscultural"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Listwise deletion cuts the sample to 74,886 of 156,658 with no nonresponse adjustment; unweighted main results",
+   "concerns": [
+    "A.ignorable",
+    "REP.nonresponse.item"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Estimation uncertainty of network scores is not carried into the society-level regressions; scores may depend on n and LASSO tuning",
+   "concerns": [
+    "S.uncertainty",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Explanation by modernization rests on non-significance with N = 67, collinear predictors, quadratic terms and no multiplicity control",
+   "concerns": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Reported society counts and years differ across abstract, data section and Table 2 (92, 78 and 67 societies; 2017-2022 and 2017-2023)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulate networks with fixed true partial-correlation structure and varying n (1,000 to 1,500 and larger) under LASSO mgm; quantify bias of the edge-weight sum and in-degree centrality as functions of n, and how much of the cross-society rank correlation is induced by n differences",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Compare disagreement-alignment correlations with a measurement-error correction: bootstrap each society network, propagate score variance into the 78-society Spearman and OLS estimates (SIMEX or errors-in-variables) and report attenuation",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Partial-identification bounds for society disagreement and edge-weight scores when listwise-deleted respondents (about half) are missing not at random, using the published counts of retained and total respondents",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Equivalence test and power calculation for the Table 2 claim that alignment coefficients are zero given HDI at N = 67, using the reported standard errors, plus a joint test with variance inflation under collinearity",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Test of metric invariance of the 34 items across societies via multigroup factor model or alignment optimization on the public EVS/WVS data, and test whether the network scores change when response-style (extremity, acquiescence) is partialled out",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  }
+ ]
+}

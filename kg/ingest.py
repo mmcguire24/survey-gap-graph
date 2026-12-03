@@ -56,7 +56,10 @@ def main(paths):
         fm = ["---"] + [f"{k}: {json.dumps(v) if isinstance(v, list) else v}" for k, v in m.items()] + ["record_version: 1", "---", ""]
         body = []
         for t in SECTIONS:
-            body += [f"## {t}", s["sections"].get(t, "Not reported."), ""]
+            v = s["sections"].get(t, "Not reported.")
+            if isinstance(v, list):  # same rendering as specgen.spec
+                v = "\n".join("- " + x for x in v)
+            body += [f"## {t}", v, ""]
         open(os.path.join(RR, f"{pid}.md"), "w").write("\n".join(fm + body))
         e = {"paper_id": pid, "doi": m["doi"], "short": enc["short"], "reading_record": f"claude/reading_records/{pid}.md",
              "encoded_with_vocab": json.load(open(os.path.join(HERE, "vocab.json")))["version"]}
