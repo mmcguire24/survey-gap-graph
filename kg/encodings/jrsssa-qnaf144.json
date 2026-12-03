@@ -1,0 +1,274 @@
+{
+ "paper_id": "jrsssa-qnaf144",
+ "doi": "10.1093/jrsssa/qnaf144",
+ "short": "Dual-factor model with population-specific back-loadings and common front-loadings for forecasting high-dimensional functional time series",
+ "reading_record": "claude/reading_records/jrsssa-qnaf144.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Dual-factor decomposition of high-dimensional functional time series into common front-loadings, a matrix-valued time series and population-specific back-loadings, with a three-stage estimator and VAR forecasts",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.computation"
+   ],
+   "regime": [
+    "R.aggregate",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "EST.model.multilevel"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.stationary",
+    "A.identifying_constraint"
+   ],
+   "datasets": [
+    "Japan Mortality Database, 47 prefectures, 1975-2021 (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Forecast evaluation on Japanese subnational mortality and annuity pricing, with point-wise bootstrap prediction intervals",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty",
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EVAL.simulation",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.stationary"
+   ],
+   "datasets": [
+    "Japan Mortality Database, 47 prefectures, 1975-2021 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The dual-factor model nests several existing functional and matrix factor models as special cases",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "proof",
+   "status": "proved",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The model gives the smallest average RMSFE among competitors for Japanese prefecture mortality",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "The model gives more accurate interval forecasts than competitors",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The estimator handles the high-dimensional case with N greater than T and recovers the number of factors",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No identification or normalisation of the front, factor and back-loading components, which are only defined up to invertible transformations",
+   "concerns": [
+    "A.identifying_constraint",
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No asymptotic theory for the three-stage estimator as N and T grow",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Interval forecasts evaluated only by interval score in a figure, with no coverage rates; bootstrap ignores parameter estimation error",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Forecast comparison has no significance test or multiplicity control, uses ten overlapping origins, and the best-method claim fails at some horizons",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Reported numbers are inconsistent with the text: data period, grid points, annuity saving of 26 million versus 2.5 million",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Prove the identifiability class of the dual-factor decomposition (phi, F_t, Lambda) under orthonormality constraints and state the normalisation that makes the forecasts invariant",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Derive convergence rates of the estimated back-loadings, factor curves and front-loadings as N and T both grow, including N greater than T, and a consistency result for the factor numbers",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.design",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of empirical coverage and interval score of the point-wise residual bootstrap interval under the paper DGP, compared with a bootstrap that resamples loadings and VAR parameters",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Rerun the Japan prefecture expanding-window comparison on the public database and apply Diebold-Mariano and model-confidence-set tests with Holm correction across horizons and sexes, to check whether FDFM is significantly best",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Recompute the annuity present values from the stated formula and the database to resolve the 26 million versus 2.5 million discrepancy and the grid-point and period mismatches",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

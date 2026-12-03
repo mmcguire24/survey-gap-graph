@@ -1,0 +1,270 @@
+{
+ "paper_id": "jrsssa-qnaf027",
+ "doi": "10.1093/jrsssa/qnaf027",
+ "short": "Profile-targeted case-mix adjustment of provider quality by layered balancing weights and regression, with extrapolation diagnostics",
+ "reading_record": "claude/reading_records/jrsssa-qnaf027.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Causal framework with target covariate profiles for provider quality, and layered stable balancing weights plus weighted regression that borrow across practices only for null-case covariates",
+   "error_source": [
+    "REP.integration"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.weight.calibration",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.fp_mean",
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.overlap",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "SEER-Medicare linked registry and claims (restricted)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Simulation comparison of modelling, weighting and layered estimators for point estimates and provider rankings with P = 100 and 200 practices",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.overlap"
+   ],
+   "datasets": [
+    "Simulated practice data (synthetic)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Layered weighting plus modelling is more accurate than one-step approaches when practices are many relative to sample size",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "SBW feasibility reveals practices where adjustment requires extrapolation beyond the data",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Estimated practice rankings change materially with the target profile",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "The approach performs well in estimating rankings",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No multiplicity control for simultaneous contrasts and rankings; intervals are pointwise with robust variances and weight estimation is ignored",
+   "concerns": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Unconfoundedness given nine observed variables is untested and no sensitivity analysis is provided",
+   "concerns": [
+    "A.ignorable",
+    "TEST.sensitivity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Simulation fixes the null-case covariates by design and has n much larger per practice than much of the case study; Tables are not reproduced in the text so the results cannot be rechecked",
+   "concerns": [
+    "P.reporting",
+    "P.generalizability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Binary survival modelled by linear probability and positivity violated structurally for some practices",
+   "concerns": [
+    "A.correct_spec",
+    "A.overlap"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of simultaneous coverage of all P practice contrasts and ranks for {SBW, WR} with robust variances versus Bonferroni, Holm and Benjamini-Hochberg adjusted intervals under the paper's design (P = 100, 200, n = 10000)",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Rosenbaum-type or marginal sensitivity bounds on mu_p(x*) and on rank displacement for an unmeasured confounder of strength Gamma, applied to balancing-weight estimates",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Noise-only null benchmark: derive or simulate the expected share of practices that change rank by 10 percent or more between two profiles when true mu_p are identical across profiles but estimates have sampling error of the case-study size (600 practices, median 112 patients)",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q4",
+   "text": "Rerun the simulation with null-case covariates determined by data in each practice (sparse binary covariates with practice-specific support) and sizes matching the case study, comparing {SBW, WR} with FE and PR in bias and RMSE of estimates and rank error",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.weight.calibration"
+   ],
+   "proves": [
+    "P.efficiency",
+    "P.generalizability"
+   ],
+   "relaxes": [
+    "A.overlap"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1",
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Bound on the bias of the layered estimator when the outcome is binary and the true mean is logistic, versus the linear probability model, as a function of the share of weight mass on null-case covariates",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.design",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

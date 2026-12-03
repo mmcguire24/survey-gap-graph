@@ -74,7 +74,7 @@ def check_one(path, ids):
         warn.append("no fulltext file; grounding not checked")
     else:
         text = norm_text(open(ft).read())
-        quoted = " ".join(v for k, v in sec.items() if k != "Reader notes")
+        quoted = " ".join(v if isinstance(v, str) else " ".join(v) for k, v in sec.items() if k != "Reader notes")
         quoted += " " + " ".join(c["text"] for c in enc["claims"])
         missing = sorted(n for n in numbers(norm_text(quoted)) if n not in text)
         if missing:

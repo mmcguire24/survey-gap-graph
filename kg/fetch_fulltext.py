@@ -163,7 +163,7 @@ def fetch_one(paper):
             rec["tried"].append([url, f"too short ({len(text or '')} chars)"]); continue
         if not title_match(title, text):
             rec["tried"].append([url, "title mismatch"]); continue
-        body = strip_refs(text)
+        body = strip_refs(text.replace("\x00", ""))
         os.makedirs(OUT, exist_ok=True)
         open(os.path.join(OUT, pid + ".txt"), "w").write(body)
         rec.update(status="ok", source_url=final, version=meta["version"], license=meta["license"],
