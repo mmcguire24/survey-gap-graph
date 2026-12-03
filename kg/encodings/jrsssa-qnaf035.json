@@ -1,0 +1,302 @@
+{
+ "paper_id": "jrsssa-qnaf035",
+ "doi": "10.1093/jrsssa/qnaf035",
+ "short": "Promotion-time cure model with time-varying covariates and P-spline additive terms in quantum and timing, Laplace-based penalty selection, applied to earnings and first birth in German pension registers",
+ "reading_record": "claude/reading_records/jrsssa-qnaf035.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "TVcure model: promotion-time cure model with frequently changing exogenous covariates and additive P-spline terms jointly in long- and short-term submodels",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.mixture",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.independent_units",
+    "A.identifying_constraint"
+   ],
+   "datasets": [
+    "simulated datasets (synthetic)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Fast Laplace-approximation fixed-point algorithm for selecting P-spline penalty parameters (Algorithms 1-3)",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.computation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "EST.model.multilevel"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "simulated datasets (synthetic)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Application to West German women's earnings and first birth by cohort, separating quantum from timing",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.mixture",
+    "TEST.sensitivity"
+   ],
+   "estimands": [
+    "E.association",
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "German Pension registers SUFVSKT 2017 and 2019 (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Additive terms and regression parameters are well estimated and 95% credible intervals have coverage close to nominal",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "The penalty-selection algorithm converges fast and the estimator behaves well with large right-censoring",
+   "properties": [
+    "P.scalability",
+    "P.consistency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Model allows an unlimited number of changes in time-varying covariates in both submodels while keeping cure and timing effects interpretable",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Earnings are significantly associated with quantum and timing of first birth, and the association changed across cohorts (flipping around the 1960-64 cohort)",
+   "properties": [
+    "P.test_validity",
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Simulation uses covariates that do not change over time, so TVC performance is untested",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Credible intervals undercover in small samples (about 80 percent at n = 500), plausibly from plug-in penalty parameters",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Exogeneity of earnings and employment is assumed although births plausibly affect earnings; cure-fraction meaning under changing covariates is not defined or proved identifiable",
+   "concerns": [
+    "A.ignorable",
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Effects are judged significant from AIC differences without a test or multiplicity control; censored women's childless status is uncertain",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L5",
+   "text": "Reporting inconsistencies: Table 1 value 0.010 out of line, table captions, data-year labels, and text claims of near-nominal coverage conflict with tables",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Monte Carlo study with genuinely time-varying covariate paths (monthly Markov earnings with many changes) comparing coverage, bias and RMISE of TVcure additive terms against the constant-covariate design",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Replace plug-in penalties by a smoothing-parameter-uncertainty correction (Hessian or importance-sampling over lambda) and show by simulation whether the roughly 80 percent coverage at n = 500 reaches nominal",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.mcmc",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Define the long-run non-event probability when covariate paths vary in time, state conditions on the covariate process and follow-up under which the quantum effect is identified, and show non-identification otherwise",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation with feedback from birth to subsequent earnings (internal covariate) to measure the bias of the estimated earnings effects on quantum and timing and a sensitivity parameter to bound it",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EVAL.simulation"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Bounds on the childless-by-45 share per cohort from published Table 3 counts by treating right-censored women as either mothers or childless, and size of AIC false-positive rate for an absent effect in a penalized-spline cure model under simulation",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

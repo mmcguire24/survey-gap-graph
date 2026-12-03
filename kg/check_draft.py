@@ -63,6 +63,10 @@ def check_one(path, ids):
         bad_c = [k for k in l.get("concerns", []) if not k.startswith(("P.", "A."))]
         if bad_c:
             err.append(f"{l['id']}: concerns must be P.* or A.* terms, not {', '.join(bad_c)}")
+    for x in enc["contributions"] + enc["questions"]:
+        bad_s = [k for k in x.get("structure", []) if not k.startswith("S.")]
+        if bad_s:
+            err.append(f"{x['id']}: structure must be S.* terms, not {', '.join(bad_s)}")
     cids = {c["id"] for c in enc["contributions"]}
     lids = {l["id"] for l in enc["limitations"]}
     clids = {c["id"] for c in enc["claims"]}

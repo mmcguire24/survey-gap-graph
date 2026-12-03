@@ -1,0 +1,331 @@
+{
+ "paper_id": "jrsssa-qnaf196",
+ "doi": "10.1093/jrsssa/qnaf196",
+ "short": "Quasi-Poisson trend forecasts and stationary and non-stationary peaks-over-threshold models for monthly asylum applications in seven hosts",
+ "reading_record": "claude/reading_records/jrsssa-qnaf196.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Quasi-Poisson trend forecasts of monthly asylum applications to 2027 for seven host countries",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.stationary",
+    "A.independent_units",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Eurostat monthly first-time asylum applications (public)",
+    "US CBP south-border apprehensions (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Stationary generalized Pareto models, ML and Bayesian, for the largest monthly applications, with sign of the shape read as presence of an upper bound",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "COMP.mcmc",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.stationary"
+   ],
+   "datasets": [
+    "Eurostat monthly first-time asylum applications (public)",
+    "US CBP south-border apprehensions (public)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Non-stationary GPD with time-varying threshold and crisis-dependent shape",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.robustness",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "TEST.sensitivity"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Eurostat monthly first-time asylum applications (public)",
+    "US CBP south-border apprehensions (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Quasi-Poisson trend forecasts with 95% prediction intervals are reliable and beat Gamma GLM and Holt",
+   "properties": [
+    "P.validity",
+    "P.coverage"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The sign of the estimated GPD shape shows that the USA, Germany and Austria have no upper bound on monthly applications while the other countries do",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Bayesian GPD predictions have heavier tails than ML predictions",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Non-stationary GPD results agree with stationary ones for Germany, Austria and Spain and are more reliable for the USA",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "Reported text numbers and tabulated quantiles for the extreme-value forecasts are mutually consistent and reproducible",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Autocorrelated counts and clustered exceedances are treated as independent in the Poisson and GPD likelihoods",
+   "concerns": [
+    "A.independent_units",
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Threshold chosen by repeated goodness-of-fit tests with no multiplicity control; USA fit rejected yet used",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Tabulated 'maximum' quartiles come from 36 simulated draws and do not match quantiles of the fitted GPD; text and table values differ",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "US apprehensions are used as a proxy for first-time asylum applications",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Bayesian predictions use posterior means rather than the posterior predictive, and the upper bound for negative shape is unstable",
+   "concerns": [
+    "P.coverage",
+    "P.stability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L6",
+   "text": "AIC compared across non-stationary models with different thresholds and exceedance sets",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C3"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of POT coverage for return levels and upper endpoints when monthly counts follow an integer AR or INGARCH process with the paper's sample sizes: how much too narrow are ML intervals without declustering, and how much does an extremal-index correction recover",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Rolling-origin simulation and reanalysis of the public series: empirical coverage of 95% quasi-Poisson trend prediction intervals at a 3-year horizon, against intervals with autoregressive or HAC-adjusted errors",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.stationary"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q3",
+   "text": "Monte Carlo size of the Anderson-Darling test with estimated GPD parameters and sequential threshold search over a grid, and the resulting bias of shape and endpoint estimates after selecting the first non-rejected threshold; compare ForwardStop control",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Recompute Table 4 and Table 7 quantiles analytically from the printed GPD parameters and thresholds, and derive the exact distribution of the maximum of 36 GPD draws to show which quantity the tables report",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive",
+    "THEORY"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Compare the posterior predictive distribution with the plug-in posterior-mean GPD for the upper endpoint when the shape is negative, using the printed posterior summaries and a simulation, and show how often the endpoint posterior has infinite mean or very long tails (Spain)",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.mcmc",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.stability",
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

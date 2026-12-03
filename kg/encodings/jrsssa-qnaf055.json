@@ -1,0 +1,269 @@
+{
+ "paper_id": "jrsssa-qnaf055",
+ "doi": "10.1093/jrsssa/qnaf055",
+ "short": "Bayesian hidden Markov model that jointly learns body (chain ladder) and tail (exponential decay) link ratios in insurance loss triangles",
+ "reading_record": "claude/reading_records/jrsssa-qnaf055.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Hidden Markov development model with latent body and tail states, fit by forward-algorithm marginalisation in Stan, replacing manual choice of switch-over lag and tail training window",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.latent",
+    "S.estimation",
+    "S.computation"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.mixture",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.independent_units",
+    "A.identifying_constraint"
+   ],
+   "datasets": [
+    "Meyers (2015) industry loss triangles (public)",
+    "Five literature loss triangles (published tables)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Empirical comparison of HMM variants against a latent change-point model and a two-step chain ladder plus tail model on 197 industry triangles and five literature triangles, with ELPD, RMSE and calibration, plus simulation-based calibration of the implementation",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.aggregate",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EVAL.simulation",
+    "TEST.ppc"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Meyers (2015) industry loss triangles (public)",
+    "Simulated prior-predictive triangles"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The base HMM implementation is unbiased and calibrated according to simulation-based calibration",
+   "properties": [
+    "P.validity",
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "HMM variants predict held-out losses comparably to and often better than the two-step and change-point models",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Differences in ELPD and RMSE between models are credible when the interval of 2 standard errors excludes zero",
+   "properties": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The regularising prior on body link ratios resolves non-identifiability when the process is in the tail",
+   "properties": [
+    "P.identifiability",
+    "P.stability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Body link ratios are weakly identified at late lags and results depend on the shrinkage prior; HMM-lag with HMM-nu risks unidentifiability",
+   "concerns": [
+    "P.identifiability",
+    "A.identifying_constraint"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Standard errors of ELPD and RMSE differences are averaged across triangles and ignore dependence of cells; coverage of the 2 SE intervals is unverified",
+   "concerns": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Pointwise log densities below a threshold are dropped and predictions are capped; ranking sensitivity to these choices is deferred to supplementary material",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Predictions are too uncertain in all models; cause (variance function, state model, percentile construction) is not isolated",
+   "concerns": [
+    "P.coverage",
+    "A.correct_spec"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Notation inconsistency for the tail-staying probability nu and the reported SBC prior scales (negative scale) hamper reproducibility",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Characterise when the two-state chain ladder plus Bondy-decay emission model with absorbing tail is identified: give conditions on the link ratios alpha_j and (omega, beta) under which the likelihood separates body and tail, and quantify posterior sensitivity to the 1/j prior scale on log alpha by simulation",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation of the coverage of the +/- 2 SE interval for mean ELPD difference across triangles, comparing the mean-of-SEs rule used with sqrt(sum se^2)/T and a cell-dependence-aware (blocked by accident period) standard error, under data generated by an HMM",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Reanalysis of the public Meyers triangles and repository log densities: re-rank HMM, change-point and two-step models over a grid of log-density truncation levels and prediction caps, and with a heavy-tailed score such as median absolute error",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation of percentile (PIT) histograms when data come from an HMM with the stated variance function versus a variance function with extra-lognormal variation, to show whether inverted-U calibration patterns arise from variance misspecification rather than the state model, plus a corrected percentile computation on the ultimate loss as in Meyers",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.ppc",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

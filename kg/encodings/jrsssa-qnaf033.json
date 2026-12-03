@@ -1,0 +1,212 @@
+{
+ "paper_id": "jrsssa-qnaf033",
+ "doi": "10.1093/jrsssa/qnaf033",
+ "short": "Multidimensional latent class IRT with template matching to estimate racial and ethnic disparities in schizophrenia care quality in Medicaid claims",
+ "reading_record": "claude/reading_records/jrsssa-qnaf033.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Framework for disparities in latent healthcare quality using exploratory IRT and latent class IRT models combined with optimization-based template matching for health status balance",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.latent",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "EST.model.mixture",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association",
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.unidimensional",
+    "A.ignorable",
+    "A.independent_units",
+    "A.identifying_constraint"
+   ],
+   "datasets": [
+    "Medicaid claims, adults with schizophrenia in five U.S. states, 2010-2013 (restricted, CMS)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Healthcare quality metrics are multidimensional; a unidimensional latent class model is rejected",
+   "properties": [
+    "P.unidimensionality"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Black beneficiaries are less likely than White beneficiaries to be in the highest quality class, with no Latinx-White difference",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Latent classes are valid quality measures, supported by the held-out psychosocial services item",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Support points for the ambulatory care dimension are not ordered, so classes lack a clear quality ranking in two dimensions",
+   "concerns": [
+    "P.identifiability",
+    "A.identifying_constraint"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Unmeasured confounding of health status is not addressed and no sensitivity analysis exists for matched IRT with structural regression",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Standard errors ignore matching and template sampling variability; coverage not assessed",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Table 2 psychiatric disorders entry for White (37) is inconsistent with the overall figure (25)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of a 2-dimensional latent class IRT model with 8 binary items (5 and 3 per trait) with truly ordered support points, to measure how often fitted support points on the sparse dimension come out unordered and how that biases class-membership log odds",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Rosenbaum-type sensitivity bounds on the class-membership log odds coefficient for a matched sample, as a function of an unmeasured confounder strength parameter",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Monte Carlo coverage of Wald intervals for the multinomial logit disparity coefficients after cardinality matching on means, versus a bootstrap that repeats template sampling and matching",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Closed-form bias of the standardized average-score disparity under a 2PL model with unequal discriminations and differing item base rates, relative to the latent disparity, with a numerical check using Table 1 style marginals",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  }
+ ]
+}
