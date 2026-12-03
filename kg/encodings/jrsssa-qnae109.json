@@ -1,0 +1,307 @@
+{
+ "paper_id": "jrsssa-qnae109",
+ "doi": "10.1093/jrsssa/qnae109",
+ "short": "Bayesian spatio-temporal matrix completion for quasi-experiments with rare count outcomes, applied to reformulated gasoline and childhood cancer",
+ "reading_record": "claude/reading_records/jrsssa-qnae109.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Bayesian negative binomial matrix completion with spatial ICAR, temporal AR(1)/ICAR, Laplace and adaptive-K shrinkage priors on latent factors for rare-outcome panel quasi-experiments",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.spatial",
+    "COMP.mcmc",
+    "EST.did"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.parallel_trends",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "SEER and California Cancer Registry county incidence 1988-2003 (restricted, by request)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Simulation comparison showing standard matrix completion and synthetic control methods have larger bias with rare outcomes",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.parallel_trends"
+   ],
+   "datasets": [
+    "Simulated New Mexico county panel (public census populations)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Application estimating the effect of the reformulated gasoline program on childhood and young adult lymphoma and leukemia incidence",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.spatial",
+    "EST.did"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.parallel_trends",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "SEER and California Cancer Registry county incidence 1988-2003 (restricted, by request)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Existing MC and synthetic control methods have bias 2-3 times larger with rare than non-rare outcomes",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Bayesian spatio-temporal MC models (notably Space and Space-Time AR) have lower counterfactual bias than existing methods in rare settings",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The Bayesian approach gives valid uncertainty quantification through the posterior predictive distribution",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "The shrinkage prior removes the need to specify the number of factors K with comparable performance",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "The reformulated gasoline program reduced childhood and young adult lymphoma incidence but had no effect on leukemia",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Credible interval coverage is not evaluated in simulation; only average absolute percent bias with 100 replications is reported",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Treated units are in only two states; interference, spillover and anticipation are not modelled, and pre-treatment trend in lymphoma suggests imperfect fit",
+   "concerns": [
+    "A.parallel_trends",
+    "P.causal"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L3",
+   "text": "Cross-county migration is unobserved so exposure is misclassified by county of diagnosis",
+   "concerns": [
+    "A.no_classification_error"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "Simulation data are generated from the same CAR factor structure as the proposed priors and competitors are fitted to rates without offset, favouring the proposed models",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Reporting inconsistencies: lymphoma county counts (5 + 8 + 155) do not sum to 184, control states differ from the SEER registries listed, and Table S9 is cited for two different analyses",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C3"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulate frequentist coverage and interval width of the 95% posterior intervals for the ATT under the paper's rare (alpha = -7) design, with misspecified and correct priors, and compare with conformal/permutation panel inference",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Rerun the simulation with all competitors fitted as count models with offset and with data generated from non-CAR factor structures, reporting RMSE and Monte Carlo standard errors of bias to test whether the ranking in Table 2 holds",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.generalizability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Sensitivity analysis bounding the lymphoma ATT under a violation of no anticipation and of differential post-treatment confounder trends, with the sensitivity parameter indexed to the observed 1993 pre-trend",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.parallel_trends"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Derive bias bounds on the ATT from diagnosis-county misclassification of exposure under a known migration rate interval, and show attenuation toward zero of the county-level contrast",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Recompute and reconcile the lymphoma county counts and Table 3 intervals from the published supplementary county list and public SEER registry coverage, and report the effective number of treated clusters for cluster-robust inference",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,287 @@
+{
+ "paper_id": "jrsssa-qnaf004",
+ "doi": "10.1093/jrsssa/qnaf004",
+ "short": "Simulation comparison of seven regression, entropy-balancing and GPS-matching estimators of a continuous-exposure response curve, applied to PM2.5 and Medicare mortality",
+ "reading_record": "claude/reading_records/jrsssa-qnaf004.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Factorial simulation comparing seven estimators of the exposure-response curve under varied exposure models, effect heterogeneity and sample sizes",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EVAL.simulation",
+    "EST.weight.calibration",
+    "EST.prop"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.overlap",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Simulated data, 72 scenarios (public code)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Application of the estimators to Medicare PM2.5 and all-cause mortality data to estimate the curve and relative mortality below the current standard",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.weight.calibration",
+    "EST.model.glm",
+    "EST.variance"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.overlap"
+   ],
+   "datasets": [
+    "Medicare cohort 2000-2016 (restricted)",
+    "Ensemble PM2.5 predictions (Di et al. 2019)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Regression methods outside a causal framework are unsuitable when exposure effects are heterogeneous",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Second-moment entropy balancing removes bias when exposure is nonlinear in confounders",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Bias of GAM entropy in the sublinear setting is caused by knot placement",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "The Medicare ERC is sublinear at low PM2.5 and a threshold model is unlikely",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Bootstrap Wald bands give valid 95% intervals for the ERC",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Unconfoundedness is untestable and unmeasured confounding is only addressed through region and year indicators and an E-value from earlier work",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Simulation covers a narrow set of data-generating processes (Gaussian homoskedastic outcome, mild heterogeneity); no Monte Carlo error reported",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "No evaluation of interval coverage for the M-out-of-N block bootstrap bands",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Change-point models failed to converge in the application so the threshold hypothesis is not tested; text and figure references inconsistent (five versus seven approaches, Figure 2 cited for balance)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Derive the probability limit of additive OLS and of an additive spline fit for the marginal ERC E[Y(e)] when the outcome contains exposure-confounder interactions and the exposure is a nonlinear function of confounders, and give the exact condition under which it is unbiased",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Prove which functionals of the exposure-confounder relationship are balanced by k-th moment entropy balancing, and give the residual bias bound of the weighted ERC when exposure depends on the confounders through a quadratic term",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.weight.calibration",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q3",
+   "text": "Simulate coverage and width of pointwise Wald bands from the M-out-of-N block bootstrap with M=N/log(N) versus full-size block bootstrap and subsampling in the paper's data-generating processes with ZIP-like clustering",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation varying GAM knot number and placement (including knots concentrated at low exposure) for the sublinear ERC with and without entropy weights, reporting bias and RMSE with Monte Carlo standard errors",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Bound on the bias of the whole ERC from unmeasured confounding, extending the E-value to the curve with a sensitivity parameter, to check how much of the steep low-exposure slope survives for the reported 1.32 risk ratio",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  }
+ ]
+}

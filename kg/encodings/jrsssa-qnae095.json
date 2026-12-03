@@ -1,0 +1,301 @@
+{
+ "paper_id": "jrsssa-qnae095",
+ "doi": "10.1093/jrsssa/qnae095",
+ "short": "Regularized balancing weights (KOB-equivalent, non-negative) for adjusted Black-white gaps in EGS outcomes within hospitals, with decompositions by surgery decision",
+ "reading_record": "claude/reading_records/jrsssa-qnae095.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Regularized linear weighting estimators (ridge KOB with hospital-specific coefficients, and an equivalent quadratic program with non-negativity) for adjusted group means, with a bias-variance MSE characterization and a residualized variance estimator",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.weight.calibration",
+    "EST.decomposition",
+    "EST.model.multilevel",
+    "EST.variance"
+   ],
+   "estimands": [
+    "E.fp_mean",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.overlap",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "NY, FL, PA all-payer hospital discharge claims 2012-2013 (restricted)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Application finding that hospital adjustment largely removes the estimated racial gap in EGS adverse events and that the decision to operate adds little, using two decompositions",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.decomposition",
+    "EST.weight.calibration",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association",
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.overlap",
+    "A.ignorable",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "NY, FL, PA all-payer hospital discharge claims 2012-2013 (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Within-hospital adjustment nearly eliminates the estimated disparity in adverse events (risk difference 0.004 versus 0.011 fully adjusted)",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "The decision to operate does not exacerbate disparities (disparity reduction -0.0014; selection and prevalence terms small)",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Restricted weights balance covariates within hospitals better than optimal matching (60.2% versus 19.7% imbalance reduction) in far less time",
+   "properties": [
+    "P.efficiency",
+    "P.scalability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Residualized variance estimator gives valid, conservative confidence intervals for weighted estimates (supplement simulation shows undercoverage with poor overlap and large lambda)",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Design-conditional MSE of KOB splits into an estimation error with a design effect and a non-vanishing approximation error",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Estimates are statistical and depend on the adjustment set; hospital adjustment ignores sorting of patients into hospitals, and hospital sits on the pathway from race",
+   "concerns": [
+    "A.ignorable",
+    "P.causal"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Variance estimator conditions on data-chosen weights, lambda and random-forest basis; supplement simulation has no hospital structure and shows undercoverage under poor overlap",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Null-like findings (surgery decision, within-hospital gap) are supported by non-significance without power or equivalence assessment, and no multiplicity control across many adjustment sets",
+   "concerns": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Reported counts and tables are not fully consistent (432 versus 406 hospitals; risk ratio 0.93 versus 0.99 for the surgery subset; Table 4 sample restriction)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Claims-coded outcomes, race and diagnoses assumed correct; differential coding across hospitals could affect within-hospital gaps",
+   "concerns": [
+    "A.no_classification_error"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L6",
+   "text": "Supplement tables contain implausible or inconsistent entries (e.g. complication estimate 0.492; CI excluding its point estimate)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation and bound for coverage of the residualized variance estimator when weights, lambda and the random-forest basis are estimated and residual imbalance bias is nonzero: coverage as a function of bias-to-standard-error ratio under restricted weights",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Equivalence test or minimum detectable effect for the surgery-decision terms (disparity reduction, selection) given the reported standard errors, and Holm adjustment across the outcomes and adjustment sets in Tables 1 to 4, computed from the printed intervals",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Rosenbaum-type or omitted-variable sensitivity bounds for the within-hospital adjusted difference when unmeasured severity differs between Black and white patients admitted to the same hospital, expressed as the sensitivity parameter needed to move the 0.004 risk difference to a given value",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Prove a bound on the mass of negative weights in the unrestricted (ridge KOB) weights as a function of the number of Black patients per hospital and covariate dimension, and the extra bias of restricted weights, with a simulation reproducing the pattern that extrapolation grows in small hospitals",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q5",
+   "text": "Minimax or cross-validated choice of lambda for binary outcomes versus the residual-variance heuristic: show the MSE-optimal lambda scales with the ratio of residual variance to the bound on the outcome-model norm, and quantify MSE loss in simulation",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "THEORY"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}
