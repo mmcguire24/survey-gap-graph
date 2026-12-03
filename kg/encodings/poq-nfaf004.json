@@ -1,0 +1,271 @@
+{
+ "paper_id": "poq-nfaf004",
+ "doi": "10.1093/poq/nfaf004",
+ "short": "Three-wave opt-in online panel of Asian Americans in 2020: stable general discrimination beliefs, moderation of vote choice by preexisting beliefs",
+ "reading_record": "claude/reading_records/poq-nfaf004.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Panel evidence on stability of Asian American discrimination perceptions over 2020 and their dependence on preexisting beliefs, using a general and a COVID-specific item",
+   "error_source": [
+    "REP.selection.nonprob",
+    "REP.nonresponse.attrition",
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.cardinal_scale",
+    "A.stationary"
+   ],
+   "datasets": [
+    "Leung-Masuoka 2020 three-wave Asian American panel (Bovitz; public replication data)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Within-person and interaction models linking perceived discrimination to turnout and Biden vote choice, moderated by Wave 1 belief",
+   "error_source": [
+    "REP.nonresponse.attrition",
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.weight.calibration"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.ignorable",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Leung-Masuoka 2020 three-wave Asian American panel (Bovitz; public replication data)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "General discrimination perceptions were stable across the three waves of 2020",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Preexisting beliefs in Wave 1 predict later COVID-specific discrimination assessments",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Within-person changes in COVID discrimination perception did not affect election preferences; cross-sectional association drives results",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Preexisting beliefs moderate the relationship between COVID discrimination and Biden choice but not turnout",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Attrition of about a third per wave handled by complete-case restriction and census poststratification; nonresponse tied to beliefs is not examined",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Opt-in, English-language online panel not representative of Asian Americans; weights use only a few census margins",
+   "concerns": [
+    "A.ignorable",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Single ordinal items treated as interval scales with unquantified reliability; stability and change not separated from response error",
+   "concerns": [
+    "A.cardinal_scale"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Reported tables contain inconsistencies (odds-ratio labelling, fit statistics, repeated group rows, varying N); no multiplicity control and non-clustered standard errors on repeated rows",
+   "concerns": [
+    "P.reporting",
+    "P.test_validity",
+    "A.independent_units"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Two-wave within estimator has little within-person variation, so the null for change is uninformative about power",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Worst-case and trimming bounds on the Wave 1 to Wave 3 mean change in General Discrimination given 664 completers of 1,606 initial respondents, as a function of the unobserved attrition mechanism",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse.attrition"
+   ],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Minimum detectable within-person effect of COVID Discrimination on Biden choice and turnout for the two-wave fixed-effects estimator given the observed share of switchers, and an equivalence test for the stability claim",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3",
+    "CL1"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Show by derivation and simulation that the sign and significance of a logit interaction coefficient (COVID by Wave 1 belief) can change under monotone rescaling of the five-point items, and give a cluster-robust variance for the two-rows-per-person design",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.cardinal_scale",
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Attenuation and regression-to-the-mean bound for the Wave 1 coefficient on later COVID Discrimination when the single item has reliability below one, using a quasi-simplex model across the three waves of General Discrimination",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.model.latent",
+    "TEST.reliability"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2",
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

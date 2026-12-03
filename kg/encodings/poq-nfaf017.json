@@ -1,0 +1,280 @@
+{
+ "paper_id": "poq-nfaf017",
+ "doi": "10.1093/poq/nfaf017",
+ "short": "Two-wave opt-in panel in Finland: government voters moved toward welfare reforms their government enacted, relative to opposition voters, estimated by first-difference DiD",
+ "reading_record": "claude/reading_records/poq-nfaf017.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Natural quasi-experimental estimate of partisan cue effects on support for a retrenchment and an expansion reform, using a two-wave online panel and first-difference models",
+   "error_source": [
+    "REP.nonresponse.attrition",
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.identification",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.did",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.parallel_trends",
+    "A.cardinal_scale",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "Taloustutkimus two-wave Finnish panel survey 2020-2021 (individual data not described as public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Subgroup analyses by left-right placement and by personal stake, read as showing homogeneous responses",
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.did",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.parallel_trends",
+    "A.homogeneous"
+   ],
+   "datasets": [
+    "Taloustutkimus two-wave Finnish panel survey 2020-2021 (individual data not described as public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Government voters increased support for both reforms more than opposition voters (interaction 0.281 for retrenchment, 0.259 for expansion)",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The design is a reliable quasi-experiment giving a causal estimate of partisan cues",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The response does not differ by ideology or stake, and the null cannot be attributed to lack of power",
+   "properties": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Reported effect sizes (13.3 percent, 4.3 percent, 8.7 percent) and response rates agree with Table 2 and the sample counts",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Only two waves, so parallel trends cannot be tested; the interaction mixes the cue effect with any differential trend",
+   "concerns": [
+    "A.parallel_trends"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Attrition, listwise deletion and exclusion of party switchers are not handled by weights or bounds; the sample is an opt-in panel with 18.3 percent initial response",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Four-point ordinal outcome analysed as interval, and question wording changed between waves",
+   "concerns": [
+    "A.cardinal_scale"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Null heterogeneity is inferred from non-significant interactions with no equivalence test or minimum detectable effect",
+   "concerns": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Percent effect figures in the text and response rate do not map cleanly to Table 2 and the stated counts",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Using the printed Table 2 coefficients and standard errors, compute the minimum detectable subgroup interaction at 80 percent power for subgroup shares of the sample, and the equivalence (TOST) margin that the reported null heterogeneity can support",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Derive the breakdown value: how large a differential pre-trend between government and opposition voters (as a multiple of the observed effect) would reduce the interaction of 0.281 to zero, with sensitivity bounds for two-period DiD under relative-magnitude restrictions, and show what any extra pre-wave would identify",
+   "structure": [
+    "S.robustness",
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.parallel_trends"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Bounds on the government-versus-opposition difference in change when the roughly one-fifth of wave 1 respondents who did not return and the dropped party switchers are allowed to have arbitrary preference change (Lee or Manski bounds, and an inverse-attrition-weighted DiD in a simulation calibrated to the reported counts)",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "EST.weight"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation showing that the sign and size of a two-period DiD on a four-category ordinal outcome change under monotone rescaling and under ceiling effects when baseline support differs by group, versus an ordered-logit or latent-scale DiD",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.did"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Reconcile the reported figures: show which definition of percent change turns Table 2 coefficients into 13.3 percent, 4.3 percent and 8.7 percent, and which base yields the 80.1 percent return rate from 2,106 and 1,701",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}
