@@ -1,81 +1,81 @@
 ---
 name: survey-paper-ingestion
-description: Ingest survey-methodology papers into the Academic Research concept graph - find a legal full text, write a reading record, encode against the controlled vocabulary, rebuild the graph and run gap cards. Use when adding, re-reading or re-encoding papers from the AAPOR paper database.
+description: Ingest survey-methodology papers into the concept graph - fetch a legal full text by script, have the paper-reader subagent draft the record and encoding, review, ingest, rebuild and run gap cards. Use when adding, re-reading or re-encoding papers from the queue.
 ---
 
 # Survey paper ingestion
 
-Turns one paper into graph data in five steps: get a legal copy, write a reading record, encode it, rebuild the graph, then draft and check gap cards. The reading record is written once; everything after it can be redone from the record without rereading the paper.
+Turns one paper into graph data in five steps: get a legal copy, draft the reading record and encoding, review and ingest, rebuild the graph, then draft and check gap cards. The reading record is written once; everything after it can be redone from the record without rereading the paper.
 
 Hard constraint on everything downstream: research questions must be provable mathematically, computationally or theoretically. No new surveys.
 
-## Files (Academic Research project, under `claude/`)
+**Cost rule.** Claude usage is the bottleneck. Fetching and checking are scripts (no LLM). Reading is done by the `paper-reader` subagent (Sonnet), one paper per call, about 50k tokens per paper. The main session (Opus) only reviews drafts and writes gap cards. Start each batch in a fresh session: a long main context is re-sent on every turn.
+
+## Files
 
 | Path | What |
 | --- | --- |
-| `reading_records/TEMPLATE.md` | Reading-record template |
-| `reading_records/<paper_id>.md` | One record per paper |
-| `kg/vocab.json` | Controlled vocabularies, growth policy, encoding conventions, audit log |
-| `kg/vocab_tool.py` | `add`, `merge`, `split`, `review` for vocabulary terms |
-| `kg/encodings/<paper_id>.json` | One encoding per paper |
+| `kg/fetch_fulltext.py` | Fetches legal open-access full text via OpenAlex into `fulltext/<id>.txt` (gitignored), index in `fulltext/index.json` |
+| `.claude/agents/paper-reader.md` | Sonnet subagent: reads one full text, writes `kg/drafts/<id>.json` |
+| `kg/vocab_brief.py` | Compact vocabulary list with definitions (what the subagent reads instead of `vocab.json`) |
+| `kg/check_draft.py` | No-LLM check of a draft: structure, vocabulary, build.py tag rules, cross-references, numbers grounded in the full text |
+| `kg/drafts/<id>.json` | Draft specs (committed; the source of the record and encoding). `EXAMPLE.json` shows the format |
+| `kg/ingest.py` | Writes `reading_records/<id>.md` and `kg/encodings/<id>.json` from a draft |
+| `reading_records/TEMPLATE.md` | Reading-record template (sections and front matter) |
+| `kg/vocab.json`, `kg/vocab_tool.py` | Controlled vocabularies and the `add`, `merge`, `split`, `review` tool |
 | `kg/build.py` | Builds `kg/graph.json` and `kg/vocab_report.md` (gap rules G1-G8) |
 | `kg/gapcards/cards.json`, `kg/gapcards.py` | Gap cards and the closability + value checker |
 
-At the start of a session, pull these from the project into a local working folder (`/home/claude/kg`, `/home/claude/reading_records`) with `project_read`. After any change, write the changed files back with `project_write` (same paths).
+Paper IDs: `jssam-<doi suffix>`, `poq-<doi suffix>`, `jrsssa-<doi suffix>`, `sp-<year>-<number>`.
 
-Paper IDs: `jssam-<doi suffix>` (e.g. `jssam-smae041`), `poq-<doi suffix>`, `sp-<year>-<number>` (e.g. `sp-2025-0016`).
+## Step 1 - Get a legal full text (script)
 
-## Step 1 - Get a legal full text
+```bash
+python kg/fetch_fulltext.py --status open --journal POQ --limit 50   # or list paper ids
+```
 
-Skip abstract-only papers for now.
+- Tries, in order: PMC via the Europe PMC API, then repository, arXiv and OSF copies listed by OpenAlex. Accepts a copy only if it is long enough to be the full paper and the title matches; strips the reference list; prepends the OpenAlex title and authors.
+- Statuses in `fulltext/index.json`: `ok`; `publisher_only` (the only free copy is on academic.oup.com, which blocks scripts); `closed`; `no_usable_copy`; `not_in_openalex`.
+- `publisher_only` papers: fall back to the manual route (WebFetch of the OUP page in a session, record `read_method` honestly as a fetched summary). Never use mirrors or caches to get around a block.
+- `closed` papers: OpenAlex missed only about 1 in 20 readable papers in a check against the first 97, so do not search further by hand unless there is a specific reason.
+- Fetching costs no Claude usage; run it well ahead of a batch so every claimed paper already has text on disk.
 
-- **Survey Practice:** open the publisher PDF URL (tracking parameters removed) with WebFetch and match title, authors, DOI and date.
-- **JSSAM / POQ:** WebSearch for arXiv, PMC, institutional repository or author copies. WebFetch only opens URLs that appeared in the conversation or in search results, so search first, then fetch the result URL. Confirm title and DOI match; note publisher version vs preprint and the license.
-- "Verified" means the full text was opened and matched, not a landing page.
-- PMC returns a download interstitial and some repositories (e.g. ecommons viewcontent) error: mark these for a manual check rather than working around them. Do not use curl, mirrors or caches to get around a declined site.
-- User-supplied PDFs: extract text with `pypdf`, and render pages with `pdftoppm` to check equations and tables the text extraction garbles.
+## Step 2 - Draft the record and encoding (paper-reader subagent)
 
-## Step 2 - Write the reading record
+Claim the papers first (see `HANDOFF.md`). Then run one `paper-reader` subagent per paper, several in parallel, each given only the `paper_id`. It reads the whole text, the vocabulary brief and `EXAMPLE.json`, writes `kg/drafts/<id>.json`, runs `check_draft.py` and fixes errors before replying in a few lines.
 
-Copy `TEMPLATE.md` to `reading_records/<paper_id>.md` and fill every section. Read as an expert in survey research and econometrics.
+What the draft contains (same as the old reading record and encoding):
+- Front matter: doi, title, authors, journal, date, `source_url`, `source_version` (say plainly if it is a preprint), `read_method`, `gaps_in_reading` (figures, supplements, garbled tables).
+- Sections: Research question; Setup and estimand; Data (with access level); Methods; Assumptions; Evaluation design; Key results with numbers exactly as printed; Stated limitations; Stated future work; Claims and support; Reader notes (`[reader note]`).
+- Encoding: contributions, claims, limitations, and 3-5 questions, each verifiable without new surveys, primary (fixing) method first in `uses`, linked by `resolves` / `tests`.
 
-- Front matter: paper_id, doi, title, authors, journal, date, source_url actually read, source_version, read_method (say plainly if the fetch returned a summary rather than the full text), read_date, record_version, gaps_in_reading.
-- Sections: Research question; Setup and estimand; Data (name, size, period, **access level**: public / aggregate only / restricted / proprietary); Methods (enough to reconstruct); Assumptions; Evaluation design; Key results with numbers; Stated limitations; Stated future work; Claims and support (one line each: claim | proof / simulation / application / citation / argument / none | where); Reader notes.
-- Paraphrase only, no copied passages. Mark anything that is your judgment as `[reader note]` (inconsistencies between text and tables, untested claims, missing multiplicity control).
+Conventions (also in `vocab.json` > `encoding_conventions`): tag every limitation and question; limitation `concerns` are P.* or A.* terms; claim status is proven / simulated / empirical / asserted; report reporting problems with `P.reporting`, not `P.validity`. If no term fits, the subagent uses the nearest one and writes `(vocab proposal: ...)` into the item's text.
 
-## Step 3 - Encode
+## Step 3 - Review and ingest (main session)
 
-Write `kg/encodings/<paper_id>.json` from the reading record:
+```bash
+python kg/check_draft.py kg/drafts/<id>.json ...
+python kg/ingest.py kg/drafts/<id>.json ...
+```
 
-- `contributions`: id, text, error_source, structure, regime, methods, estimands, assumptions, datasets.
-- `claims`: id, text, properties, evidence, status (`proven` / `simulated` / `empirical` / `asserted`), contribution.
-- `limitations`: id, text, concerns (vocab terms).
-- `questions` (3-5, each verifiable without new surveys): id, text, structure, error_source, uses, proves, relaxes, targets, tests, resolves.
+Review each draft from a compact view (questions, limitations, reader notes), not the whole file. Check:
+- Questions are specific and provable, and at least two link to a limitation or claim. Generic audits (multiplicity correction, TOST, Lee bounds) are fine only when nothing paper-specific is provable.
+- Any `[reader note]` that says the paper contains an error: verify it against `fulltext/<id>.txt` with grep before accepting.
+- Authors present (fill from OpenAlex if empty), tags plausible (watch for terms used outside their definition).
 
-Conventions (also in `vocab.json` > `encoding_conventions`):
-- List a question's primary (fixing) method first in `uses`; the method-transfer rule credits only the first specific method.
-- Tag every limitation and question with at least one vocabulary term.
-- Report reporting/consistency problems with `P.reporting`, not `P.validity`.
-
-### New vocabulary terms
-
-Reuse an existing term whenever one fits (add an alias if wording differs). Otherwise add through `vocab_tool.py add`, which refuses duplicates and requires:
-- the 1-3 nearest existing terms and a one-line distinctness test (`--nearest`, `--distinct`);
-- for facets (structure, regime) and error sources, also `--bad-fit` (which paper existing values tag badly, and why) and `--not-combination`.
-
-New terms start provisional. Claude adds and merges terms without asking the user, but every addition is audited as above.
+Fix small problems in the draft JSON yourself and re-ingest; send a paper back to a new subagent only if the draft is unusable. Then mark the paper `done` in the queue.
 
 ## Step 4 - Rebuild the graph
 
-Run `python kg/build.py`. Check the stats line and the gap counts by rule; read `vocab_report.md` for unused, provisional or queued (split) terms.
+Run `python kg/build.py`. It must report no build errors. Check the stats line and the gap counts by rule; read `vocab_report.md` for unused, provisional or queued (split) terms.
 
-Every 25 papers: run `python kg/vocab_tool.py review --papers N`, merge or split terms that overlap or are too broad, re-tag the split queue, rebuild, and log the review in `vocab.json`.
+Every 25 papers: run `python kg/vocab_tool.py review --papers N`, merge or split terms that overlap or are too broad, check how the readers used the vocabulary (terms tagged on most new papers, terms used outside their definition, proposals in item text), re-tag, rebuild, and log the review in `vocab.json`. Keep every active term's definition filled: the subagent sees only `vocab_brief.py`.
 
 ## Step 5 - Gap cards
 
-The graph's ranked gaps are leads, not research topics. Turn each new lead into one or more cards in `kg/gapcards/cards.json`, or record why it produced none in `rejected_leads`.
+The graph's ranked gaps are leads, not research topics. Turn each new lead into one or more cards, or record why it produced none in `rejected_leads`, in a `kg/cards_<agent>_<batch>.py` script modelled on `kg/cards_a5.py` (Agent B writes to `cards_B.json`).
 
-A card states ONE result in one sentence, anchored to specific claim / assumption / limitation / question IDs in named papers, with: setup (estimand, assumptions, at most one relaxed assumption, at most one transferred method), proof route (known techniques with references), verification (proof, simulation, public-data reanalysis, or published tables), open lemmas, novelty (quick WebSearch: open / partly_done / solved, with references), contribution kinds, and value scores.
+A card states ONE result in one sentence (at most 60 words, no ". " inside), anchored to specific claim / assumption / limitation / question IDs in named papers, with: setup (estimand, assumptions, at most one relaxed assumption, at most one transferred method), proof route (known techniques with references), verification (`proof`, `simulation`, `reanalysis_public` with `access`, or `reanalysis_tables`), open lemmas, novelty (quick search, e.g. the OpenAlex API: open / partly_done / solved, with references), contribution kinds, and value scores.
 
 Run `python kg/gapcards.py`. It enforces the seven closability checks (anchored, single result, fixed setup, proof route, verifiable, at most one open lemma, not solved), computes reach, and ranks by tier (A: all pass, no open lemma, novelty open; B: all pass otherwise), then value score:
 
@@ -88,12 +88,12 @@ Run `python kg/gapcards.py`. It enforces the seven closability checks (anchored,
 | Usable output | Drop-in estimator, rule, diagnostic, correction | Guidance | None |
 | Corrective (bonus) | - | Overturns or qualifies a published claim | - |
 
-Contribution kinds: bounds, decision_rule, impossibility, refutation, closed_form, design_rule, audit. The shortlist (12) caps each primary kind at 3 so it stays varied. Check all leads are covered (the report prints `Leads covered`).
+Contribution kinds: bounds, decision_rule, impossibility, refutation, closed_form, design_rule, audit. Shortlist rule: `shortlist_policy` in `cards.json`. Check all leads are covered (the report prints `Leads covered`). Most G4 (method-for-property) leads are co-occurrence artifacts: reject them as `method-transfer artifact` unless an anchor states a provable gap.
 
-Where a card carries a formula, check it numerically before reporting it.
+Check every formula on a card numerically before committing it.
 
 ## Then
 
-- Write changed files back to the project.
-- Update the shortlist doc ("Narrow Gap Shortlist") if the shortlist changed.
+- Write `data/verification/<agent>-<batch>.json` (ids, source URLs, versions).
+- Commit and push (see `HANDOFF.md`); never commit generated files or `fulltext/`.
 - Tell the user what changed in two or three lines: papers added, new terms, new or moved shortlist cards.

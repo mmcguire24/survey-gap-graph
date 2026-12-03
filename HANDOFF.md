@@ -9,15 +9,25 @@ The full procedure is in `PROCESS.md`. Read it first. This file adds the rules f
 
 **Hard constraint on all research:** every result must be provable mathematically, computationally or theoretically. No new surveys.
 
-## State at handoff (2026-12-02)
+## State at handoff (2026-12-03)
 
-- 97 papers ingested (reading records in `reading_records/`, encodings in `kg/encodings/`).
-- Graph: 1,323 nodes, 4,343 edges; 234 leads, all covered by a card or a recorded rejection.
-- 59 gap cards (GC01-GC64, GCX1-GCX7); 52 pass the closability checks (7 tier A, 45 tier B).
+- 122 papers ingested (reading records in `reading_records/`, encodings in `kg/encodings/`). The last 25 (batch A5) were read in full with the new pipeline below; the first 97 were read through WebFetch summaries.
+- Graph: 1,790 nodes, 6,490 edges; 293 leads, all covered by a card or a recorded rejection.
+- 65 gap cards (GC01-GC70, GCX1-GCX7); 58 pass the closability checks (7 tier A, 51 tier B); 28 shortlisted.
 - Shortlist rule: every tier A or B card with value 9 or more, no size or per-kind cap, merged cards excluded (`shortlist_policy` in `cards.json`).
-- Vocabulary review last run at 97 papers. Next review at 122.
-- Queue (`data/queue.json`): 97 done, 39 skipped (no legal full text), 78 excluded (non-research), 796 open.
+- Vocabulary review last run at 122 papers (all active terms now have definitions). Next review at 147.
+- Queue (`data/queue.json`): 122 done, 35 skipped (no legal full text), 78 excluded (non-research), 775 open. No topic filter: every open paper is in scope, including non-survey JRSS A papers.
 - Experimental, not yet kept: medium and wide gap lists (`kg/hierarchy_test.py`, `kg/gapcards/hierarchy_test.json`). Agent B can ignore them.
+
+## Ingestion pipeline (since batch A5)
+
+Reading used to be the main cost. It now runs as script, then cheap model, then review:
+
+1. `python kg/fetch_fulltext.py ...` fetches legal open-access text via OpenAlex into `fulltext/` (gitignored, no Claude usage). OUP pages block scripts; those papers are `publisher_only` and use the old WebFetch route.
+2. One `paper-reader` subagent (Sonnet, `.claude/agents/paper-reader.md`) per paper reads the whole text and writes `kg/drafts/<id>.json`. About 50k tokens per paper (35-71k in batch A5).
+3. The main session runs `kg/check_draft.py`, reviews a compact view of each draft, fixes small problems, then `kg/ingest.py`.
+
+Details in `PROCESS.md`. Start each batch in a fresh session; the main session's context is the hidden cost.
 
 ## Sync routine
 
@@ -46,7 +56,8 @@ git add -A && git commit -m "B: ingest jssam-smaf039, jssam-smaf038" && git push
 
 | Files | Rule |
 |---|---|
-| `reading_records/<id>.md`, `kg/encodings/<id>.json` | Written only by the agent that claimed the paper. One file per paper, so no conflicts. |
+| `reading_records/<id>.md`, `kg/encodings/<id>.json`, `kg/drafts/<id>.json` | Written only by the agent that claimed the paper. One file per paper, so no conflicts. |
+| `fulltext/` | Local cache, gitignored. Never commit (licences vary). |
 | `kg/vocab.json` | **Agent A only.** Agent B proposes terms in `kg/vocab_proposals_B.json` (same fields `vocab_tool.py add` requires: nearest terms, distinctness test, and for facets/error sources bad fit and not-combination). Until merged, tag with the nearest existing term and note the proposal id in the limitation or question text. Agent A merges proposals at each 25-paper review. |
 | `kg/gapcards/cards.json` | **Agent A only.** IDs GC65 onward. |
 | `kg/gapcards/cards_B.json` | **Agent B only.** Same schema; IDs `GCB01`, `GCB02`, ... `gapcards.py` merges it automatically and fails on duplicate IDs. |
@@ -56,11 +67,18 @@ git add -A && git commit -m "B: ingest jssam-smaf039, jssam-smaf038" && git push
 
 ## Per-paper workflow (summary of PROCESS.md)
 
-1. **Legal full text.** OUP publisher HTML pages often serve full text when the PDF link fails. Otherwise search for arXiv, PMC, repository or author copies. WebFetch only opens URLs that appeared in search results, so search first. Match title, authors, DOI; note preprint vs publisher version. Never use mirrors or caches to get around a block. Abstract-only papers are skipped.
-2. **Reading record** from `reading_records/TEMPLATE.md`: read as an expert in survey research and econometrics; paraphrase only; mark your judgments `[reader note]`; record partial reads in `gaps_in_reading`.
-3. **Encode** with `kg/specgen.py` helpers in a `kg/specs_<agent>_<batch>.py` script, then `python kg/ingest.py kg/specs/<id>.json`. 3-5 questions per paper, each verifiable without new surveys. Primary (fixing) method first in `uses`. Report reporting/consistency problems with `P.reporting`, not `P.validity`.
-4. **Rebuild** `python kg/build.py`; check the stats line and `kg/vocab_report.md`.
-5. **Gap cards.** Cover every new lead in `gapcards_uncovered.json` with a card or a recorded rejection, in a `kg/cards_<agent>_<batch>.py` script modelled on `kg/cards_b4.py` (Agent B writes to `cards_B.json`). Run a quick novelty search per card, check any formula numerically, run `python kg/gapcards.py` until `Leads covered` is complete.
+1. **Legal full text.** `python kg/fetch_fulltext.py` (OpenAlex open-access locations; no LLM). For `publisher_only` papers, fall back to WebFetch of the OUP page (search first; WebFetch only opens URLs from search results) and say in `read_method` that it was a fetched summary. Never use mirrors or caches to get around a block. Papers with no legal full text are skipped with a note.
+2. **Draft** with the `paper-reader` subagent, one paper per call: it reads `fulltext/<id>.txt` in full and writes `kg/drafts/<id>.json` (reading record sections plus encoding), then runs `kg/check_draft.py`.
+3. **Review and ingest.** `python kg/check_draft.py` then review the questions, limitations and reader notes; grep the full text before accepting a reader note that says the paper is wrong; `python kg/ingest.py kg/drafts/<id>.json`. 3-5 questions per paper, each verifiable without new surveys.
+4. **Rebuild** `python kg/build.py` (must report no build errors); check the stats line and `kg/vocab_report.md`.
+5. **Gap cards.** Cover every new lead in `gapcards_uncovered.json` with a card or a recorded rejection, in a `kg/cards_<agent>_<batch>.py` script modelled on `kg/cards_a5.py` (Agent B writes to `cards_B.json`). Run a quick novelty search per card, check any formula numerically, run `python kg/gapcards.py` until `Leads covered` is complete.
+
+## Lessons from batch A5 (first full-text batch)
+
+- Full-text reading surfaced about 15 concrete reporting errors (counts, sample sizes, a figure printed as 26 million where the paper's own formula gives 2.5 million) that summaries had hidden. Spot-check such reader notes against the text before accepting them.
+- Readers misuse vocabulary terms whose definition is blank or vague (THEORY.design was used for asymptotic theory). Keep every definition filled.
+- POQ survey experiments tend to produce template questions (multiplicity, TOST, Lee bounds) that end as textbook rejections; JRSS A papers produce more distinctive questions.
+- Papers without a survey error source yield cards at the same rate as survey papers (54% vs 57% anchor a card; 8 of 28 shortlisted cards). Do not filter them out.
 
 ## Lessons from batches 1-4
 
