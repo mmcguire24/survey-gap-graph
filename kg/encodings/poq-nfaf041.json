@@ -1,0 +1,294 @@
+{
+ "paper_id": "poq-nfaf041",
+ "doi": "10.1093/poq/nfaf041",
+ "short": "Lab comparison of five survey and physiological measures of issue salience, tested with correlations, CFA and mixed models in 116 volunteers",
+ "reading_record": "claude/reading_records/poq-nfaf041.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Convergent validity assessment of survey salience measures (importance, selection, response time) against pupil dilation and skin conductance responses to issue words",
+   "error_source": [
+    "MEAS.instrument.evaluation",
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.latent"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.process"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "TEST.reliability",
+    "EST.model.multilevel",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.unidimensional",
+    "A.proxy_valid",
+    "A.cardinal_scale"
+   ],
+   "datasets": [
+    "Own lab study, 116 Quebec volunteers, 2022 (not stated to be public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Stimulus-word design controlling length, frequency and valence-arousal-dominance against neutral words for physiological testing of issue words",
+   "error_source": [
+    "MEAS.instrument.order"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.process"
+   ],
+   "methods": [
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Lexique 3, NRC VAD Lexicon, Lexicoder Topic Dictionary (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "All survey and physiological salience measures are strongly correlated, supporting convergent validity of survey measures",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The measures load on one factor (loadings at least 0.7, eigenvalue 3.88, alpha 0.92), so they measure one salience construct",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The selection question is the best survey predictor of physiological salience when measures are modelled jointly",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Word stimuli do not differ from neutral words on length, frequency and affect scores",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Analysis uses only each person's least and most salient issue, chosen partly by the measures being compared, so agreement may be built in and range-restricted",
+   "concerns": [
+    "A.proxy_valid",
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Volunteer sample from one institutional list; generalization to other people and to moderate salience untested",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "One-factor CFA with correlated uniquenesses is not specified in detail (freed terms, fit indices) and may not be identified; alpha and eigenvalue do not establish unidimensionality",
+   "concerns": [
+    "A.unidimensional",
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Reporting problems in Table 2 and text: slope above 1 on standardized scores, p = 0.000, collinear joint model with sign reversals, inference ignoring two observations per person where models are pooled",
+   "concerns": [
+    "P.reporting",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Non-significant t-tests with nine words per group are used as evidence of balance; no equivalence test or power",
+   "concerns": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Monte Carlo null: simulate five measures per person and issue as independent noise with equal marginals, apply the paper's min-max scaling, majority-vote selection of most and least salient issue and pairwise correlation on those extremes; report the spurious correlation, alpha and first eigenvalue relative to the reported 0.92 and 3.88",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.reliability"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1",
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Count degrees of freedom and prove which patterns of correlated uniquenesses in a one-factor model with five indicators are identified, and show the rank condition fails when uniquenesses are freed for all method-sharing pairs",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.unidimensional"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Derive the minimum detectable standardized difference of a two-sample t-test with nine words per group at 80 percent power and the TOST margin needed for equivalence given the p-values in Table 1, to show what the balance claim can support",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Bound the attenuation and range-restriction effect on the correlation between a survey and a physiological score when only each person's extreme-ranked issues are kept: derive the correlation among truncated bivariate normals as a function of the retained fraction and compare with the reported pattern of scores near 0 and 1",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "uses": [
+    "EST.partialid",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.validity",
+    "P.generalizability"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1",
+    "L2"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Show by simulation that in a joint regression of a physiological score on three collinear indicators of one latent factor, individual coefficients can reverse sign while each alone is positive, and compute the variance inflation implied by the reported model 7 coefficients, to check whether the selection-measure ranking is a collinearity artefact",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.multilevel"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

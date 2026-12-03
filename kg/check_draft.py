@@ -53,6 +53,16 @@ def check_one(path, ids):
     if not 3 <= nq <= 5:
         err.append(f"{nq} questions (need 3-5)")
     err += check(enc, ids)
+    # rules enforced later by build.py
+    for c in enc["claims"]:
+        if c.get("status") not in ("proven", "simulated", "empirical", "asserted"):
+            err.append(f"{c['id']}: status must be proven / simulated / empirical / asserted")
+        if not c.get("properties") or any(not k.startswith("P.") for k in c["properties"]):
+            err.append(f"{c['id']}: properties must be non-empty P.* terms")
+    for l in enc["limitations"]:
+        bad_c = [k for k in l.get("concerns", []) if not k.startswith(("P.", "A."))]
+        if bad_c:
+            err.append(f"{l['id']}: concerns must be P.* or A.* terms, not {', '.join(bad_c)}")
     cids = {c["id"] for c in enc["contributions"]}
     lids = {l["id"] for l in enc["limitations"]}
     clids = {c["id"] for c in enc["claims"]}

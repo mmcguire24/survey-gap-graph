@@ -3,17 +3,22 @@
   "paper_id": "poq-nfag049",
   "doi": "10.1093/poq/nfag049",
   "title": "Lingua Franca of Ideology? Common and Country-Specific Measures of Symbolic and Operational Ideology in Asian and Western Countries",
-  "authors": ["Ikuma Ogura", "Hirofumi Miwa", "Tetsuro Kobayashi", "Yuko Kasuya"],
+  "authors": [
+   "Ikuma Ogura",
+   "Hirofumi Miwa",
+   "Tetsuro Kobayashi",
+   "Yuko Kasuya"
+  ],
   "journal": "POQ",
   "date": "2026",
   "source_url": "https://europepmc.org/article/PMC/13553003",
   "source_version": "publisher version (open access via PMC)",
   "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
   "gaps_in_reading": [
-    "Figure 1 and Figure 2 (images; only captions and text description read, so no numeric values for accuracy, F1, pseudo R2 or extremity coefficients)",
-    "Supplementary Material (questionnaires, quota details, formulas, regression table S.11, robustness analyses)",
-    "Tables 3, 4, 5 were flattened by the extraction; column assignment (e.g. UK/US cells) was reconstructed from the text",
-    "Replication data on Dataverse not opened"
+   "Figure 1 and Figure 2 (images; only captions and text description read, so no numeric values for accuracy, F1, pseudo R2 or extremity coefficients)",
+   "Supplementary Material (questionnaires, quota details, formulas, regression table S.11, robustness analyses)",
+   "Tables 3, 4, 5 were flattened by the extraction; column assignment (e.g. UK/US cells) was reconstructed from the text",
+   "Replication data on Dataverse not opened"
   ],
   "read_date": "2026-12-03"
  },
@@ -36,31 +41,69 @@
    {
     "id": "C1",
     "text": "Expert-survey-based country-specific symbolic labels and issue batteries for ideology, fielded alongside CSES-style common items in seven countries",
-    "error_source": ["MEAS.instrument.crosscultural", "MEAS.instrument"],
-    "structure": ["S.latent"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EST.model.latent", "EVAL.descriptive"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.invariance", "A.unidimensional", "A.cardinal_scale"],
-    "datasets": ["2024 two-wave opt-in surveys in seven countries (Dataverse, public)"]
+    "error_source": [
+     "MEAS.instrument.crosscultural",
+     "MEAS.instrument"
+    ],
+    "structure": [
+     "S.latent"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EST.model.latent",
+     "EVAL.descriptive"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.invariance",
+     "A.unidimensional",
+     "A.cardinal_scale"
+    ],
+    "datasets": [
+     "2024 two-wave opt-in surveys in seven countries (Dataverse, public)"
+    ]
    },
    {
     "id": "C2",
     "text": "Empirical comparison of common vs country-specific measures on test-retest stability, symbolic-operational association, DK and midpoint shares, vote-choice prediction and extremity effects",
-    "error_source": ["MEAS.instrument.crosscultural"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.nonprobability"],
-    "methods": ["TEST.classical", "EST.model.glm", "EVAL.descriptive"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.proxy_valid", "A.correct_spec", "A.ignorable"],
-    "datasets": ["2024 two-wave opt-in surveys in seven countries (Dataverse, public)"]
+    "error_source": [
+     "MEAS.instrument.crosscultural"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "TEST.classical",
+     "EST.model.glm",
+     "EVAL.descriptive"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.proxy_valid",
+     "A.correct_spec",
+     "A.ignorable"
+    ],
+    "datasets": [
+     "2024 two-wave opt-in surveys in seven countries (Dataverse, public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Country-specific ideology measures have higher pre-post test-retest correlation than common measures in most countries",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -68,7 +111,9 @@
    {
     "id": "CL2",
     "text": "Respondents understand country-specific labels better than left-right, as shown by fewer DK and midpoint answers",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -76,7 +121,9 @@
    {
     "id": "CL3",
     "text": "Country-specific measures predict vote choice better than common measures",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -84,7 +131,10 @@
    {
     "id": "CL4",
     "text": "The sign of the association between ideological extremity and support for democratic procedures depends on whether common or country-specific measures are used",
-    "properties": ["P.validity", "P.test_validity"],
+    "properties": [
+     "P.validity",
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -92,7 +142,9 @@
    {
     "id": "CL5",
     "text": "Sample unrepresentativeness is less consequential because measures are compared under identical conditions",
-    "properties": ["P.generalizability"],
+    "properties": [
+     "P.generalizability"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C2"
@@ -102,31 +154,44 @@
    {
     "id": "L1",
     "text": "Opt-in nonprobability samples with relaxed quotas and English-only India survey; no weights",
-    "concerns": ["A.ignorable", "REP.selection.nonprob"],
+    "concerns": [
+     "A.ignorable"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L2",
     "text": "Comparability of country-specific scales across countries is asserted, not tested; no invariance model",
-    "concerns": ["A.invariance", "A.identifying_constraint"],
+    "concerns": [
+     "A.invariance",
+     "A.identifying_constraint"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Many comparisons across countries and waves without multiplicity control or tests for dependent correlations; vote-prediction spread reflects resampling not inference",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L4",
     "text": "Common and specific batteries differ in item count, scale and content, so differences in stability and prediction confound instrument design with validity; DK and midpoint are proxies for comprehension",
-    "concerns": ["A.proxy_valid", "A.cardinal_scale"],
+    "concerns": [
+     "A.proxy_valid",
+     "A.cardinal_scale"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L5",
     "text": "Extremity measured as absolute GRM score or distance from midpoint depends on arbitrary origin and scale; text describing sign patterns is hard to reconcile across symbolic and operational measures",
-    "concerns": ["A.identifying_constraint", "P.reporting"],
+    "concerns": [
+     "A.identifying_constraint",
+     "P.reporting"
+    ],
     "contribution": "C2"
    }
   ],
@@ -134,62 +199,141 @@
    {
     "id": "Q1",
     "text": "Show by simulation that, with a unidimensional GRM, an eight-item common battery and a five-item specific battery with equal true-score variance yield different test-retest correlations by item number and discrimination alone, and derive the reliability gap expected from the Spearman-Brown formula, to separate reliability from validity in Table 3",
-    "structure": ["S.latent"],
-    "error_source": ["MEAS.instrument"],
-    "uses": ["EVAL.simulation", "EST.model.latent"],
-    "proves": ["P.validity"],
-    "relaxes": ["A.proxy_valid"],
-    "targets": ["E.association"],
-    "tests": ["CL1"],
-    "resolves": ["L4"]
+    "structure": [
+     "S.latent"
+    ],
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "uses": [
+     "EVAL.simulation",
+     "EST.model.latent"
+    ],
+    "proves": [
+     "P.validity"
+    ],
+    "relaxes": [
+     "A.proxy_valid"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q2",
     "text": "Dependent-correlation tests (Steiger and paired bootstrap) with Holm and Benjamini-Hochberg correction for the common vs specific stability and symbolic-operational correlation differences; compute the family-wise error rate if the roughly 26 comparisons are tested separately at 0.05 using the published correlations and sample sizes",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity", "TEST.classical"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.multiplicity",
+     "TEST.classical"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL1"],
-    "resolves": ["L3"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q3",
     "text": "Bounds on the difference in test-retest or vote-prediction performance between common and specific measures when opt-in selection depends on ideology and on panel attrition, using worst-case bounds with the published post-election N relative to pre-election N",
-    "structure": ["S.identification"],
-    "error_source": ["REP.nonresponse.attrition"],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.association"],
-    "tests": ["CL5"],
-    "resolves": ["L1"]
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "REP.nonresponse.attrition"
+    ],
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL5"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q4",
     "text": "Prove or simulate that the absolute value of a mean-centered GRM score and the distance from the scale midpoint are not invariant to the arbitrary origin and sign; show how a reversal of the extremity-outcome slope can arise when extremity mixes ideological extremity with response style or political sophistication",
-    "structure": ["S.latent"],
-    "error_source": ["MEAS.instrument.crosscultural"],
-    "uses": ["EVAL.simulation", "EST.model.glm"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.identifying_constraint"],
-    "targets": ["E.association"],
-    "tests": ["CL4"],
-    "resolves": ["L5"]
+    "structure": [
+     "S.latent"
+    ],
+    "error_source": [
+     "MEAS.instrument.crosscultural"
+    ],
+    "uses": [
+     "EVAL.simulation",
+     "EST.model.glm"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.identifying_constraint"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L5"
+    ]
    },
    {
     "id": "Q5",
     "text": "Multigroup graded response model with alignment or partial invariance: derive the conditions under which standardizing country-specific scores yields cross-country comparable scores, and quantify the bias in cross-country mean comparisons when the specific scales have different item sets",
-    "structure": ["S.latent"],
-    "error_source": ["MEAS.instrument.crosscultural"],
-    "uses": ["EST.model.latent", "EVAL.simulation"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.invariance"],
-    "targets": ["E.association"],
+    "structure": [
+     "S.latent"
+    ],
+    "error_source": [
+     "MEAS.instrument.crosscultural"
+    ],
+    "uses": [
+     "EST.model.latent",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.invariance"
+    ],
+    "targets": [
+     "E.association"
+    ],
     "tests": [],
-    "resolves": ["L2"]
+    "resolves": [
+     "L2"
+    ]
    }
   ]
  }

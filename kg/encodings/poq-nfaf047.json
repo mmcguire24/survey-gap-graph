@@ -1,0 +1,271 @@
+{
+ "paper_id": "poq-nfaf047",
+ "doi": "10.1093/poq/nfaf047",
+ "short": "Concept and semi-systematic review of 53 studies on inferences between political and apolitical traits",
+ "reading_record": "claude/reading_records/poq-nfaf047.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Definition of Politicultural Linking and a conceptual framework unifying A to P and P to A inferences via stereotyping and projection",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EVAL.qualitative"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Published literature on political and apolitical trait inferences (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Semi-systematic classification of 53 studies from 2009 to March 2024 and identification of gaps (US dominance, survey experiments, no lifestyle or projection focus)",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.no_classification_error",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "Table 1 of 53 coded studies (public, published table)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Most reviewed studies (81.1 percent) find evidence of PCL, so PCL exists in social reality",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "A to P and P to A inferences are two manifestations of the same underlying associations",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Reported category shares in Table 1 and Table 2 describe the literature",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Vote count of significant results with possible publication bias and no power or multiplicity assessment",
+   "concerns": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Single-coder classification with no reliability reported; Table 2 shares do not reconcile with text shares",
+   "concerns": [
+    "P.reporting",
+    "A.no_classification_error"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "No study observes both inference directions in the same respondents, so the shared-association claim is not testable from the reviewed evidence",
+   "concerns": [
+    "P.identifiability",
+    "A.unidimensional"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "No uncertainty quantification for shares from a nonprobability, English-only literature search",
+   "concerns": [
+    "P.coverage",
+    "A.ignorable"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Recompute every share in the text and Table 2 from the 53 rows of Table 1 and determine which denominator and multi-coding rule reproduces the printed percentages, in particular the 84.9 versus 49.0 plus 38.0 stereotyping figures",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Sharp bounds on the population share of studies finding evidence of PCL when the 53 observed studies are a selected subset and the unobserved studies may be nulls, as a function of an assumed selection ratio for null versus significant results",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1",
+    "L4"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of a conjoint with 28 attribute levels: expected number of significant levels, and power to detect a 2-3 percentage point effect, with and without Holm or Benjamini-Hochberg correction, at typical sample sizes, to interpret four of 28 significant levels as evidence for or against PCL",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Identification result for a latent shared-association model of A to P and P to A: show that with separate samples per direction only the marginal association is identified, and derive what paired within-respondent data add, including a simulation of the power of a test of equal association strength",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.model.latent",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.unidimensional"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Exact binomial and Wilson intervals for the headline shares with 53 studies, and the design effect from clustering of studies within shared datasets or authors, to show how much of the reported US, survey-experiment and evidence-found shares can be distinguished from alternatives",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}
