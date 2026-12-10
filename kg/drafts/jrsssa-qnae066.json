@@ -1,0 +1,177 @@
+{
+ "meta": {
+  "paper_id": "jrsssa-qnae066",
+  "doi": "10.1093/jrsssa/qnae066",
+  "title": "Bias and excess variance in election polling: a not-so-hidden Markov model",
+  "authors": ["Graham Tierney", "Alexander Volfovsky"],
+  "journal": "JRSS A",
+  "date": "2025-04",
+  "source_url": "https://arxiv.org/pdf/2206.14570",
+  "source_version": "arXiv preprint v2 (submitted version, 18 Feb 2023); published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": ["Figures 1-6 (images not in text; only captions and surrounding prose seen)", "Prior and Stan code details only in the GitHub repository, not read", "Possible differences between the preprint and the published JRSS A version"],
+  "read_date": "2026-12-10"
+ },
+ "sections": {
+  "Research question": "How can directional error (bias) and excess variance of pre-election polls be estimated without the answer depending on how many days of polling before the election are included, and without mistaking real shifts in voter preferences for polling error?",
+  "Setup and estimand": "Poll i in election r, taken t_i days before the election, reports the Republican share of the two-party intended vote y_i with n_i two-party respondents. The election result v_r is treated as known. Estimands are the election-day bias alpha_r (expected overstatement of Republican support by a poll on election day) and the excess variance tau_r (additive, beyond binomial). Preferences theta follow a reverse random walk from the election result.",
+  "Data": "Presidential state-level polls: the 100-day sample of Shirani-Mehr et al. (2018) for 2004 to 2012, extended with 2016 and 2020 polls for the 100 days before each election collected by the Economist. US Senate polls from Chen, Garnett and Montgomery (2022), elections 1992 to 2020. Units: individual polls (share, n). Public; the authors say data and code are on GitHub.",
+  "Methods": "Three models share y_i ~ N(p_i, p_i(1-p_i)/n_i + tau_r^2). M1 static: p_i = v_r + alpha_r. M2 linear (Shirani-Mehr et al.): logit(p_i) = logit(v_r) + alpha_r + beta_r t_i. M3 random walk (proposed): p_i = theta_{r,t_i} + alpha_r, theta_{r,t+1} ~ N(theta_{r,t}, gamma_r^2), theta_{r,0} = v_r, clipped to [0,1]. Hierarchical normal and half-normal priors on alpha, tau, gamma across elections; fitted in Stan by Hamiltonian Monte Carlo with a reparameterization. Analytic result: with large n_i, the posterior mean of alpha under M3 is a weighted average of y_i - v_r with weights from Sigma = tau^2 I + gamma^2 T, T_ij = min(t_i, t_j); static model gives equal weights; linear model has no such form.",
+  "Assumptions (as stated or clearly required)": "- Poll error is normal with variance binomial plus additive tau^2\n- Preferences follow a Gaussian random walk with election-specific step size gamma_r\n- Bias alpha_r is constant over time within an election\n- The election result equals the latent preference at t = 0, so any gap between poll population and actual electorate (turnout) goes into alpha\n- Polls are conditionally independent given the latent path (no house effects)\n- Third-party and undecided voters are dropped by using the two-party share\n- Exchangeability of elections through hierarchical priors",
+  "Evaluation design": "Each model is refit for 60 cutoffs T in {1,...,50, 55,...,100} days. Estimates are compared for two example elections (Pennsylvania 2008, Florida 2016), across all contests at T = 21, and through regressions of linear-model error on random-walk error for cutoffs 14 to 28 days, with state, year and cutoff fixed effects. Range of estimates across cutoffs 14 to 28 is compared between models.",
+  "Key results (with numbers)": "- Abstract: previously reported bias estimates in Presidential elections were too extreme by 10%, in Senatorial elections by 25%, and excess variability was also overstated.\n- Polls overstated Democratic support by approximately 2 percentage points in 2016 and 2020 Presidential elections; no systematic over- or understatement across state-level contests.\n- Approximately 19% and 43% of polls conducted in the final 100 days fall in the final 7 and 21 days respectively.\n- Linear model implies margin of error for large polls about 2 to 3 times larger than the random walk model in Presidential elections.\n- Table 1 (Presidential, 3,186 observations): coefficient on random-walk error 1.108 (0.004), 1.108 (0.004), 1.122 (0.003), 1.129 (0.003); constants 0.568, 0.459, 0.399, 0.283; R2 0.983, 0.983, 0.982, 0.977.\n- Table 2 (Senatorial, 2,592 observations): coefficient 1.248 (0.005), 1.248 (0.005), 1.256 (0.005), 1.260 (0.005); constants 0.508, 0.405, 0.497, 0.433; R2 0.977, 0.975, 0.973, 0.965.\n- All coefficients differ from 1 with p < 0.001.\n- 75% of Presidential and 82% of Senatorial elections have wider ranges of error estimates across cutoffs under the linear model than under the random walk model.",
+  "Stated limitations": "- Does not attribute error to poll features (house effects, sample frame) or state features; this would need more data sharing across elections\n- Logit transform omitted; clipping used only to protect early MCMC draws\n- Simple models can be valid when preferences are constant or linear",
+  "Stated future work": "- Decompose alpha into poll-specific indicators or state-level covariates X_r beta_r\n- Use the model for forecasting by placing a prior on v_r\n- Debias current polls with the estimated error",
+  "Claims and support": "Random walk model estimates are much less sensitive to the cutoff window than static or linear models | application | Figures 4 and 6, Section 5\nLinear model overstates election-day error by about 10% (Presidential) and 25% (Senate) | application | Tables 1 and 2\nLinear and static models conflate preference shifts with bias and excess variance | argument | Section 4.2 and Figure 4 examples\nPosterior mean of alpha is a time-weighted average of poll errors | proof | Equations 5 to 8 (large n_i, flat prior, single poll or Gaussian multiple polls)\nBias parameter is interpretable and invariant to the election result | argument | Section 4.1\nPolls overstated Democrats by about 2 percentage points in 2016 and 2020 | application | Section 5, Figure 5\nExcess variance is much smaller than traditional estimates | application | Figure 5",
+  "Reader notes": "[reader note] The Tables 1 and 2 standard errors treat each (state, year, cutoff) row as independent, yet the 15 cutoffs of one election share almost all their polls and both estimates are posterior means from the same data. Clustering by election would inflate standard errors; the p < 0.001 against 1 is therefore overstated. Also, regressing one noisy estimate on another is subject to attenuation, so the slope is not a clean measure of relative extremeness.\n[reader note] The linear model's alpha is on the logit scale and is mapped to percentage points with v_r, whereas the random-walk alpha is additive. Part of the ratio of 1.1 to 1.26 may come from this scale mapping and not from preference misspecification. A simulation with data generated from a logit-linear truth would show which.\n[reader note] Identification: alpha is separated from preference drift only because theta_0 = v_r is anchored and bias is constant in time. If the poll-versus-electorate gap itself changes in the last weeks (turnout shifts, late deciders), alpha is not separable, and the random-walk variance is the only absorber. The paper does not test this, nor the Gaussian random-walk form (no mean reversion, no jumps).\n[reader note] The paper claims low sensitivity to T but shows this on two example elections and by range summaries, with no truth benchmark. Insensitivity is not unbiasedness; a model that heavily down-weights all but the last few polls will be stable by construction.\n[reader note] Notation is inconsistent: tau_r^2 gets a half-normal on the variance and the text writes N+(0, sigma_tau) for gamma, and Equation 6 uses variance t_i gamma_r^2 while Equation 3 indexes the walk with t+1 forward from the election. The counts 3,186 and 2,592 are not multiples of 15 cutoffs, so some elections lack some cutoffs; this is not explained.\n[reader note] No house effects: Jackman (2005) shows house effects matter when aggregating polls, and omitted house effects would inflate tau. Compared with the linear model, the random walk can absorb house variation into gamma too.\n[reader note] Percentage statements (10%, 25%, 2 to 3 times) are summaries read off regression slopes and figures; no interval is given for the 2 percentage point national bias."
+ },
+ "enc": {
+  "short": "Hidden random-walk model for poll error anchored at the election result, giving bias and excess variance estimates stable across polling windows",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Bayesian hidden Markov (random walk) model that treats the election result as the end point of latent preferences to estimate additive poll bias and excess variance across elections",
+    "error_source": ["REP.selection.nonprob", "REP.nonresponse"],
+    "structure": ["S.estimation", "S.robustness"],
+    "regime": ["R.nonprobability"],
+    "methods": ["EST.model.multilevel", "COMP.mcmc"],
+    "estimands": ["E.composition"],
+    "assumptions": ["A.gaussian", "A.independent_units", "A.correct_spec"],
+    "datasets": ["US state-level Presidential polls 2004-2020 (public)", "US Senate polls 1992-2020 from Chen, Garnett and Montgomery (public)"]
+   },
+   {
+    "id": "C2",
+    "text": "Comparison with static and linear (logit) models over 60 cutoff windows, showing the linear model gives more extreme bias and larger excess variance",
+    "error_source": ["REP.selection.nonprob"],
+    "structure": ["S.robustness"],
+    "regime": ["R.nonprobability"],
+    "methods": ["EVAL.descriptive", "EST.model.glm"],
+    "estimands": ["E.composition"],
+    "assumptions": ["A.correct_spec"],
+    "datasets": ["US state-level Presidential polls 2004-2020 (public)", "US Senate polls 1992-2020 from Chen, Garnett and Montgomery (public)"]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "Random walk bias and excess variance estimates are much less sensitive to the poll inclusion window than static or linear model estimates",
+    "properties": ["P.stability"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "Linear model election-day errors are about 10% (Presidential) and 25% (Senate) more extreme than random walk errors",
+    "properties": ["P.validity"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL3",
+    "text": "Posterior mean of the bias is a weighted average of poll errors with weights decreasing in time to election and in preference volatility",
+    "properties": ["P.efficiency"],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL4",
+    "text": "Simpler models mistake nonlinear preference change for polling bias and excess variance, exaggerating polling failure",
+    "properties": ["P.validity"],
+    "evidence": "argument",
+    "status": "asserted",
+    "contribution": "C1"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "No ground truth for bias separate from preference change: insensitivity to window is shown, not accuracy; bias is assumed constant in time and election result equals latent preference at t = 0",
+    "concerns": ["A.stationary", "A.correct_spec"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "Gaussian random walk form and additive normal poll error are not checked (no mean reversion, jumps, house effects or posterior predictive checks)",
+    "concerns": ["A.gaussian", "A.independent_units"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "Regression comparisons in Tables 1 and 2 use overlapping cutoff windows within an election as independent rows, so reported p-values and standard errors are likely too small; scale mapping of the logit model is not separated from misspecification",
+    "concerns": ["P.test_validity", "P.reporting"],
+    "contribution": "C2"
+   },
+   {
+    "id": "L4",
+    "text": "Bias is not decomposed into poll features or state covariates, and no uncertainty is given for the national bias summaries",
+    "concerns": ["P.coverage"],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Derive the Fisher information 1' Sigma^-1 1 for alpha under Sigma = tau^2 I + gamma^2 min(t_i, t_j) and prove it is bounded as the window T grows when gamma > 0 (so early polls add vanishing information), versus growing linearly under the static model; give the limiting posterior variance of alpha",
+    "structure": ["S.estimation"],
+    "error_source": [],
+    "uses": ["COMP.asymptotic", "THEORY"],
+    "proves": ["P.stability", "P.efficiency"],
+    "relaxes": [],
+    "targets": ["E.composition"],
+    "tests": ["CL1", "CL3"],
+    "resolves": []
+   },
+   {
+    "id": "Q2",
+    "text": "Simulation with truth known: generate polls from logit-linear, mean-reverting, late-jump and constant-bias-plus-drifting-turnout preference paths, fit static, linear and random walk models over cutoffs 1 to 100 days, and report bias, RMSE and 95% interval coverage of alpha and tau",
+    "structure": ["S.robustness"],
+    "error_source": [],
+    "uses": ["EVAL.simulation", "COMP.mcmc"],
+    "proves": ["P.validity", "P.coverage"],
+    "relaxes": ["A.correct_spec", "A.stationary"],
+    "targets": ["E.composition"],
+    "tests": ["CL4"],
+    "resolves": ["L1", "L2"]
+   },
+   {
+    "id": "Q3",
+    "text": "Reanalyse the public poll data with election-clustered standard errors (or an election-level bootstrap) for the Table 1 and 2 slopes, and with the linear-model error mapped by the delta method to percentage points, to test whether slopes of 1.108 to 1.260 differ from 1 after accounting for overlapping cutoffs and scale mapping",
+    "structure": ["S.uncertainty"],
+    "error_source": [],
+    "uses": ["EST.variance", "EST.model.glm"],
+    "proves": ["P.test_validity", "P.reporting"],
+    "relaxes": [],
+    "targets": ["E.composition"],
+    "tests": ["CL2"],
+    "resolves": ["L3"]
+   },
+   {
+    "id": "Q4",
+    "text": "Show that alpha is not point-identified from y_i and v_r when poll-minus-electorate bias drifts in the final weeks (time-varying alpha_t confounded with the random-walk path), and derive sharp bounds on election-day alpha as a function of a bound on the drift rate",
+    "structure": ["S.identification"],
+    "error_source": [],
+    "uses": ["EST.partialid", "THEORY"],
+    "proves": ["P.identifiability"],
+    "relaxes": ["A.stationary"],
+    "targets": ["E.composition"],
+    "tests": [],
+    "resolves": ["L1"]
+   },
+   {
+    "id": "Q5",
+    "text": "Posterior predictive check on the public data: compare replicated and observed poll-minus-result errors by days-to-election and test whether random-walk residuals show house-effect clustering or heavier tails, and report how tau changes when pollster effects are added",
+    "structure": ["S.robustness"],
+    "error_source": [],
+    "uses": ["TEST.ppc", "EST.model.multilevel"],
+    "proves": [],
+    "relaxes": ["A.independent_units", "A.gaussian"],
+    "targets": ["E.composition"],
+    "tests": [],
+    "resolves": ["L2", "L4"]
+   }
+  ]
+ }
+}

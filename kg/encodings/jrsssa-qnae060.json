@@ -1,0 +1,282 @@
+{
+ "paper_id": "jrsssa-qnae060",
+ "doi": "10.1093/jrsssa/qnae060",
+ "short": "Audit of the ONS England Health Index (58 indicators, 149 areas): correlations, FA vs PCA vs optimized weights, and variance-based sensitivity of area rankings",
+ "reading_record": "claude/reading_records/jrsssa-qnae060.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Audit of the ONS Health Index construction with correlation analysis and recommendations on transformation, weights and aggregation",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive",
+    "S.latent"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.unidimensional",
+    "A.gaussian",
+    "A.identifying_constraint"
+   ],
+   "datasets": [
+    "ONS Health Index beta data 2015-2018, 149 UTLAs (aggregate)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Variance-based sensitivity and uncertainty analysis of UTLA rankings over construction choices, plus optimized domain weights",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "TEST.sensitivity",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.cardinal_scale",
+    "A.identifying_constraint"
+   ],
+   "datasets": [
+    "ONS Health Index beta data 2015-2018, 149 UTLAs (aggregate)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Negative correlation of Healthy Places with the other domains signals a trade-off, so arithmetic aggregation with equal weights is inappropriate",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "PCA and FA derived weights are very similar and stable over time",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Weights and normalization drive ranking variability; middle-ranked UTLAs are the most uncertain while the tails are stable",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Optimized weights (0.45, 0.16, 0.73) reflect domain importance rather than trade-off ratios",
+   "properties": [
+    "P.validity",
+    "P.reporting"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Indicators are survey or administrative estimates with sampling error that is not propagated into the index or rankings; no uncertainty intervals for ranks or weights",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Imputation by carry-over and averaging adjacent years is not assessed for its effect on weights and rankings",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Sensitivity indices depend on the listed alternatives treated as equally likely; discrete choices and rank outputs make variance decomposition ad hoc",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Optimized weights do not sum to one as printed and the circularity of the importance measure is not discussed; text and table labels are inconsistent",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Pearson correlations over 149 areas with threshold rules and no standard errors; London outliers drive the negative domain correlations",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Monte Carlo propagation of indicator sampling variance (using published standard errors or binomial approximations) through the index pipeline to give simultaneous rank intervals for the 149 UTLAs, and the coverage of those intervals",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Closed-form for the first-order sensitivity index and its correlated/uncorrelated split of a linear composite with Gaussian domains, showing that the optimized-weight problem depends only on the covariance matrix and has a normalisation-dependent solution (resolving whether weights must sum to one)",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.reporting"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation comparing mean rank shift of the final ranking under carry-forward/averaging imputation versus multiple imputation with temporal and spatial structure, on synthetic data mimicking the 58 x 149 x 4 tensor with known truth",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.impute",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Bootstrap over UTLAs of Pearson correlations, FA and PCA weights with leave-out-London influence diagnostics, giving intervals for the claim that PCA and FA weights agree and that the Places-People correlation is negative",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.unidimensional"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2",
+    "CL1"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Rank-correlation bound between rankings from two linear aggregations differing only in weights, as a function of inter-indicator correlation, to show which UTLAs (middle ranks) are most exposed and why the tails are stable",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,283 @@
+{
+ "paper_id": "jrsssa-qnae049",
+ "doi": "10.1093/jrsssa/qnae049",
+ "short": "Multivariate Bayesian causal forests with shared trees for two outcomes; simulation and TIMSS 2019 Ireland application",
+ "reading_record": "claude/reading_records/jrsssa-qnae049.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Multivariate extension of Bayesian causal forests sharing tree structure across outcomes, with outcome-specific treatment indicators",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.trees",
+    "EST.hte",
+    "COMP.mcmc",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.overlap"
+   ],
+   "datasets": [
+    "Simulated modified Friedman data"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Causal estimates of study desk, hunger and absence effects on mathematics and science achievement in Irish TIMSS 2019 eighth grade data",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.trees",
+    "EST.hte",
+    "EST.impute"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.overlap",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "TIMSS 2019 Ireland grade 8 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Multivariate BCF gives lower error for mu and tau than univariate BCF and BART in simulation",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Multivariate BCF credible intervals are narrower and well calibrated",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Study desk raises mathematics achievement; hunger and absence lower achievement",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "School resources, home resources and parent education moderate treatment effects",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Shared tree structure may lose accuracy for weakly correlated outcomes; simulation uses identical mu for both outcomes",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No sensitivity analysis for unmeasured confounding; causal reading rests on ignorability",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Cluster sample design handled only by weighting point estimates; interval validity under clustering and plausible-value pooling untested",
+   "concerns": [
+    "P.coverage",
+    "A.independent_units"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Calibration claimed but empirical coverage and Monte Carlo errors not reported",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Six intervals interpreted without multiplicity control; self-reported treatments may be misclassified",
+   "concerns": [
+    "P.test_validity",
+    "A.no_classification_error"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation varying the correlation between outcomes (0 to 0.85) and the similarity of the mu and tau functions across outcomes: when does shared-tree multivariate BCF lose to univariate BCF in PEHE and coverage, and what is the break-even correlation",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.trees"
+   ],
+   "proves": [
+    "P.efficiency",
+    "P.generalizability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Reproduce the simulation and report empirical 95% coverage of tau and ATE intervals with Monte Carlo standard errors for multivariate BCF, BCF and BART",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulate a stratified two-stage cluster population with school-level random effects and plausible values; compare coverage of the weighted-ATE posterior interval with pooled chains against a design-based jackknife combined with Rubin's rules",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EST.impute",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "From the published Table 2 intervals, derive the strength of an unmeasured confounder (E-value or omitted-variable bias bound in standardised units, using SD 73 and 83) needed to move each ATE interval to include zero",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Approximate the six published posterior intervals as normal, apply Bonferroni and Holm adjustment across treatment-outcome pairs, and bound the joint rejection region using the reported correlation between outcomes",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+{
+ "paper_id": "poq-nfaf032",
+ "doi": "10.1093/poq/nfaf032",
+ "short": "Conceptual and vignette-based argument that trust, accountability and reflexivity produce better data from hard-to-reach groups",
+ "reading_record": "claude/reading_records/poq-nfaf032.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Framework linking relationships, trust and accountability, and critical reflexivity to data quality with marginalized communities",
+   "error_source": [
+    "MEAS.sensitive",
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.qualitative"
+   ],
+   "estimands": [],
+   "assumptions": [
+    "A.truthful_reports",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Authors' own interview projects on homelessness and sex work (restricted)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Practical vignettes on recruiting through community partners, snowballing with triangulation, and revising questions with peer workers",
+   "error_source": [
+    "MEAS.instrument.evaluation",
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.cognitive",
+    "EVAL.qualitative"
+   ],
+   "estimands": [],
+   "assumptions": [
+    "A.ignorable"
+   ],
+   "datasets": [
+    "Authors' own interview projects (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Relationships of trust and accountability lead marginalized participants to disclose more accurate, nuanced data",
+   "properties": [
+    "P.validity",
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Critical reflexivity and peer consultation improve interview questions and data richness",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Fraud-screening practices reinforce stigma and are unnecessary where relationships exist",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Snowball sampling bias can be mitigated by varied seeds and independent identification of participants",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Data quality is never measured, so benefits of trust and reflexivity are not tested against any benchmark or comparison arm",
+   "concerns": [
+    "A.truthful_reports",
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Selection into the sample through trusted intermediaries, gatekeepers and snowballing is not quantified, and generalizability is not assessed",
+   "concerns": [
+    "A.ignorable",
+    "P.generalizability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Dismissal of fraud screening ignores the error-rate trade-off between excluding impostors and excluding genuine members",
+   "concerns": [
+    "P.classification_error"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulate snowball and respondent-driven recruitment on homophilous networks with trust-dependent referral probabilities and derive the bias and variance of the sample mean relative to the population mean, with and without multiple independent seeds",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.generalizability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Bayes decision calculation of PPV, false-exclusion rate of genuine members, and total data error for fraud screening as a function of fraud prevalence, screener sensitivity and specificity, comparing screening with no screening",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.validity.fraud_ai"
+   ],
+   "uses": [
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.classification_error"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Partial-identification bounds on a population proportion when disclosure of a sensitive characteristic occurs with unknown probability that is bounded as a function of trust, using worst-case misreporting rates",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.sensitive"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Reanalysis of published interview-based measurement studies, or a simulation, of how interview length and rapport affect response-quality indicators, with intercoder reliability for rich-data coding",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "uses": [
+    "TEST.reliability",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  }
+ ]
+}

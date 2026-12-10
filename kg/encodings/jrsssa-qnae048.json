@@ -1,0 +1,276 @@
+{
+ "paper_id": "jrsssa-qnae048",
+ "doi": "10.1093/jrsssa/qnae048",
+ "short": "Hierarchical multinomial processing tree model, in effect an exact-binomial bivariate GLMM that also estimates prevalence, compared by simulation with the approximate normal bivariate meta-analysis model",
+ "reading_record": "claude/reading_records/jrsssa-qnae048.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Hierarchical (random-effects) multinomial tree model for diagnostic accuracy meta-analysis with logit, probit or cloglog links and separable prevalence parameters",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.latent"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.multilevel",
+    "EST.model.latent",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.detector_rates"
+   ],
+   "assumptions": [
+    "A.no_classification_error",
+    "A.gaussian",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Shi et al. 2013 confusion assessment method delirium meta-analysis, 20 studies (public tables)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Monte Carlo comparison of the hierarchical MTM with the approximate normal bivariate model across links, prevalence, correlation, n and accuracy",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.detector_rates"
+   ],
+   "assumptions": [
+    "A.gaussian"
+   ],
+   "datasets": [
+    "Simulated meta-analyses, 1,000 replicates per scenario"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Accuracy likelihood of the hierarchical MTM equals that of the bivariate model with exact binomial within-study distribution, plus a closed-form prevalence estimate",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "MTM gives almost unbiased estimates of mean accuracy, variance components and correlation, while the approximate normal likelihood is biased",
+   "properties": [
+    "P.consistency",
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "MTM Wald intervals for eta-bar and xi-bar have coverage closer to the nominal 95% than the approximate likelihood, improving with n",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "On the delirium data MTM and the approximate model give close summary sensitivity and specificity",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Simulation omits the exact binomial-normal GLMM as comparator, so the benefit of the tree structure is confounded with dropping the normal approximation",
+   "concerns": [
+    "P.efficiency"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Reference standard assumed perfect; classification error of the reference is ignored",
+   "concerns": [
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Failed fits are excluded and failure rates are not reported numerically; Wald intervals and sandwich variances with 10 studies are not validated against alternatives",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Printed standard error formula for prevalence and likelihood notation are inconsistent; zero-cell handling for the comparator unstated",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Prevalence is a free fixed parameter independent of accuracy, so spectrum effects are not modelled",
+   "concerns": [
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Show analytically that the MTM accuracy likelihood is the conditional binomial likelihood given P_i and N_i, so the profile in the prevalence parameters gives pi_i-hat = P_i/n_i with variance pi(1-pi)/n_i; correct the printed standard error and prove that accuracy inference is unchanged by the prevalence part",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation study adding the exact binomial-normal GLMM and a continuity-corrected normal model as comparators, reporting failure rates, Monte Carlo standard errors and results with failures retained, to isolate what drives the bias",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.efficiency",
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL2",
+    "CL3"
+   ],
+   "resolves": [
+    "L1",
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of coverage of Wald, sandwich, profile-likelihood and parametric bootstrap intervals for eta-bar and xi-bar with n = 10 and n = 25 studies",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Reanalysis of the 20-study delirium table with logit, probit and cloglog links, different zero-cell corrections, and the exact GLMM, reporting parameter and summary SE/SP sensitivity",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.synthesis"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Bounds on summary sensitivity and specificity when the reference standard has known sensitivity and specificity ranges, using the tree structure with a second misclassification stage",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}

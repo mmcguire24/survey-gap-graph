@@ -1,0 +1,260 @@
+{
+ "paper_id": "poq-nfaf028",
+ "doi": "10.1093/poq/nfaf028",
+ "short": "Thematic analysis of 36 interviews with Brazilian political journalists on publishing content harmful to public opinion",
+ "reading_record": "claude/reading_records/poq-nfaf028.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Qualitative evidence on how journalists define problematic content and weigh publishing against harm to public opinion, from 36 interviews at three media groups",
+   "error_source": [
+    "REP.selection.nonprob",
+    "REP.nonresponse.unit_mnar",
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.qualitative"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "36 semistructured interviews with Brazilian political journalists, 2021-2022 (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Journalists agree on what counts as problematic content: misinformation, antidemocratic statements and hate speech",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Concerns against publication are significantly higher among reporters than among editors and managers",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Snowball recruitment and the achieved sample do not threaten external validity; respondents do not differ from non-respondents",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Follow-up probing and active reflexivity overcome post-hoc rationalisation and interviewer bias",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Only 36 of 81 targeted journalists took part; non-participants may differ on the views studied and the profile comparison has low power",
+   "concerns": [
+    "A.ignorable",
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Snowball and purposive recruitment with unknown selection probabilities; the sample cannot support prevalence claims",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Single author interviews, translates and codes; no intercoder reliability or classification error assessment of codes",
+   "concerns": [
+    "A.no_classification_error",
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Position differences are asserted ('significantly higher', 'most') without counts or tests, and only 3 managers were interviewed",
+   "concerns": [
+    "P.test_validity",
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Self-reports of past decisions rely on memory and may be rationalised or socially desirable",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Worst-case (Manski) bounds on the share of the 81 targeted journalists who hold a given theme, given that 36 responded and 45 did not, plus a sensitivity curve indexed by the difference in prevalence between non-respondents and respondents",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse.unit_mnar"
+   ],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Power and equivalence analysis of the respondent versus non-respondent profile comparison with 36 versus 45 cases: smallest profile difference detectable at 80 percent power and a TOST margin needed to support 'no variation'",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "REP.nonresponse.unit_mnar"
+   ],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Exact finite-population (hypergeometric, N = 81) confidence intervals for theme prevalence and for the reporter versus editor/manager difference with cell sizes 21, 12 and 3, with Holm correction across the four themes",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.permutation",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation of how a single coder's misclassification (given Cohen kappa or Krippendorff alpha values) biases theme prevalence and position contrasts, and the correction for known sensitivity and specificity of codes",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.reliability"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Simulation of chain-referral recruitment from a byline-based frame, in which referral probability depends on position and cooperativeness, to quantify bias in the position mix and theme prevalence versus the full list",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}

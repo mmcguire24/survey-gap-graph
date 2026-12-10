@@ -1,0 +1,322 @@
+{
+ "paper_id": "jrsssa-qnae043",
+ "doi": "10.1093/jrsssa/qnae043",
+ "short": "Exact finite-sample bias, variance and risk of IPSW trial generalization with categorical covariates, and effect of extra covariates on variance",
+ "reading_record": "claude/reading_records/jrsssa-qnae043.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Finite-sample and asymptotic bias, variance and risk bounds for oracle, semi-oracle and estimated IPSW as functions of trial size n and target sample size m, with regimes by m/n",
+   "error_source": [
+    "REP.selection",
+    "REP.integration"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.weight",
+    "COMP.asymptotic",
+    "EST.prop"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.overlap"
+   ],
+   "datasets": [
+    "CRASH-3 trial covariates (public summary)",
+    "Traumabase cohort (restricted)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Estimating the treatment probability per stratum lowers limiting variance of IPSW, extending the estimated versus oracle propensity result",
+   "error_source": [
+    "REP.selection"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.weight",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.overlap"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C3",
+   "text": "Variance consequences of covariate selection: adding independent shifted non-modifiers inflates variance by an explicit factor, adding non-shifted modifiers reduces it",
+   "error_source": [
+    "REP.selection"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.multisource",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.weight",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.overlap"
+   ],
+   "datasets": [
+    "CRASH-3 trial covariates (public summary)",
+    "Traumabase cohort (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Completely oracle IPSW is unbiased with variance V_o/n; semi-oracle and estimated IPSW have bias decaying exponentially in n",
+   "properties": [
+    "P.consistency",
+    "P.efficiency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The limiting variance of the estimated IPSW depends on the ratio m/n and equals the semi-oracle variance only when m/n tends to infinity",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Estimating pi per stratum gives smaller limiting variance than using the oracle pi",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Adding shifted covariates that are not effect modifiers inflates variance while adding non-shifted effect modifiers reduces it",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "A re-weighted trial need not have larger variance than the unweighted trial estimate when outcome noise is heteroscedastic",
+   "properties": [
+    "P.efficiency",
+    "P.generalizability"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Categorical covariates only; binning continuous covariates creates residual confounding or sparse cells, with no quantified trade-off",
+   "concerns": [
+    "A.overlap",
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No variance estimator or interval coverage analysis for IPSW; only risk bounds that are loose by a factor 2",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Covariate-set results require the added set V to be independent of X and assume known shift and effect-modifier status",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "Typographical inconsistencies in statements (squared weight missing in Corollary 5, wrong definition cross-reference in Corollary 4)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L5",
+   "text": "Target sample treated as iid with no survey design; semi-synthetic target is restricted to cells present in the trial and uses a generated time-to-treatment",
+   "concerns": [
+    "A.overlap",
+    "A.srs"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Plug-in variance estimator for the estimated-pi IPSW based on the limiting formula min(1,lambda)(Var[tau(X)]/lambda + V_so-tilde); prove consistency and study coverage of Wald intervals by simulation, including with empty cells",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Closed-form change in limiting variance when added covariates V depend on X (general joint p_T(x,v), p_R(x,v)), giving a decomposition into a shift term and an effect-modification term and a rule for when adding V reduces variance",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Exact finite-sample bias and risk of IPSW with d binary covariates as a function of n/2^d, comparing the paper's bound with the exact empty-cell expectation, and the effect of collapsing sparse strata",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.weight"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.overlap"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Optimal split of a fixed budget between trial size n and target sample size m, minimising the limiting variance of Corollary 2 under linear costs, with closed-form optimum in terms of Var[tau(X)] and V_so",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q5",
+   "text": "Characterise exactly when the re-weighted estimate has smaller limiting variance than the unweighted trial estimator in terms of the covariance between weights squared and conditional noise, and bound the ratio under homoscedastic noise",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "THEORY"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": []
+  }
+ ]
+}
