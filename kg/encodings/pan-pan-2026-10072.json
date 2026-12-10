@@ -1,0 +1,279 @@
+{
+ "paper_id": "pan-pan-2026-10072",
+ "doi": "10.1017/pan.2026.10072",
+ "short": "Shows the upward finite-sample bias of the empirical earth mover's distance, warns that bootstrap does not fix it, and proposes a permutation null calibration with a p-value",
+ "reading_record": "claude/reading_records/pan-pan-2026-10072.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Argument and simulation that empirical EMD is biased upward under the null, increasingly with dimension and support sparsity, and that bootstrap and bootstrap bias correction do not remove it",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Simulated point clouds and conjoint supports (public code)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Permutation-based null calibration for EMD two-sample comparison: exact-size p-value and a descriptive excess EMD",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "TEST.permutation",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Simulated point clouds and conjoint supports (public code)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Expected empirical EMD is positive under P=Q and grows with dimension and sparsity",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Standard bootstrap intervals and bootstrap bias correction do not correct the upward bias",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The permutation p-value controls type I error at the nominal level",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The test retains power against location, dispersion, polarization and conjoint preference shifts",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Permutation calibration is more robust than Sinkhorn divergence or centered plug-in estimators",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Simulation treats conjoint profiles as i.i.d. although tasks are clustered within respondents",
+   "concerns": [
+    "A.independent_units"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Number of Monte Carlo replications behind Table 1 is not reported, so rejection rates have unstated error",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "No comparison simulation against Sinkhorn divergence or centered plug-in estimators",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Excess EMD is not an unbiased estimator of the population EMD and has no valid confidence interval",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "No analytic rate for the null EMD in discrete sparse supports; the bias is shown by simulation only",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Upper bound on the expected two-sample null EMD for multinomial samples of sizes n and m on K cells with a bounded ground metric, via the total-variation bound W1 <= diameter times TV, giving a rate in K, n, m; check against the Simulation 3 grid",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulate size of the permutation EMD test for clustered conjoint data, comparing profile-level permutation with respondent-level permutation under a respondent random effect",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.permutation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Head-to-head simulation of mean squared error and sign of error of the excess EMD, the Sinkhorn divergence and the centered plug-in estimator for the population W1 across dimension, support size and shift size",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L3",
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Probability that the first-order bootstrap bias-corrected EMD is negative under the null, as a function of n and D, by simulation with Monte Carlo standard errors",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q5",
+   "text": "Re-run Table 1 with a stated number of replications and Clopper-Pearson intervals for the rejection rates, and quantify the effect of B_perm = 500 on the size",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.permutation"
+   ],
+   "proves": [
+    "P.reporting",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}

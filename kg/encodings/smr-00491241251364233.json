@@ -1,0 +1,247 @@
+{
+ "paper_id": "smr-00491241251364233",
+ "doi": "10.1177/00491241251364233",
+ "short": "Estimating the degree ratio of hidden groups in network scale-up surveys from the ARD alone and using it to correct size estimates",
+ "reading_record": "claude/reading_records/smr-00491241251364233.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Regression-based estimator of group degree ratios from ARD only, giving a degree-ratio-adjusted scale-up estimator for hidden population size",
+   "error_source": [
+    "MEAS.sensitive",
+    "REP.selection.frame"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.probability",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.fp_mean",
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.srs",
+    "A.truthful_reports",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "McCarty et al. 2001 ARD (public)",
+    "Rwanda 2011 meal ARD (public)",
+    "Simulated binomial and SBM ARD"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Bias formulas for the basic scale-up estimator when degrees are estimated from known subpopulations, and under a degree-dependent binomial likelihood",
+   "error_source": [
+    "REP.selection.frame"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "THEORY"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.srs",
+    "A.truthful_reports"
+   ],
+   "datasets": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Under the modified binomial model, N_k / N_hat_k is approximately linear in the first-stage slope with coefficients common across groups",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "The adjusted estimator is approximately unbiased for hidden group size",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The adjustment reduces mean absolute percent error by 97% and 84% in the two simulations",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "The adjustment improves size estimates for known groups in McCarty and Rwanda data (36% to 47% reductions in error), with weak results for name groups in Rwanda",
+   "properties": [
+    "P.validity",
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No standard error or interval for the adjusted estimate; the second-stage regression error and estimated degrees are not propagated",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Barrier, transmission and recall errors are ignored, and a hidden group's slope is assumed to follow the line fitted on known groups",
+   "concerns": [
+    "A.truthful_reports",
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Evaluation only by leave-one-out on known groups, with few groups and no uncertainty; text on Rwanda percentages is internally inconsistent (64% vs 47%)",
+   "concerns": [
+    "P.reporting",
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Proposition 3 is approximate with no error bound and ignores error in estimated degrees used as regressors",
+   "concerns": [
+    "P.consistency",
+    "A.correct_spec"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Bootstrap over respondents of the whole two-stage procedure (degree estimation, first-stage slopes, second-stage regression, prediction) with a prediction interval for N_adj; check coverage by simulation on the paper's two designs and on the McCarty and Rwanda known groups",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Derive the asymptotic bias of gamma_1 and of N_adj when the second-stage regressors (first-stage slopes) are computed from estimated degrees, as a function of the number of known groups and respondents (errors-in-variables)",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation where ARD follow a model different from the assumed one (SBM with estimated, not true, degrees, plus barrier and transmission error of varying size) to measure when the adjustment makes size estimates worse than the basic scale-up estimator",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.sensitivity"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Recompute the Rwanda and McCarty leave-one-out results with the code and public data, reporting the error reduction for each group set with bootstrap intervals and with alternative metrics (median absolute percent error, log ratio), and reconcile the 64% and 47% statements",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

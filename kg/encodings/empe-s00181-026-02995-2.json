@@ -1,0 +1,353 @@
+{
+ "paper_id": "empe-s00181-026-02995-2",
+ "doi": "10.1007/s00181-026-02995-2",
+ "short": "Linked administrative and credit-agency panel for Japanese firms; system GMM and DID-IV find no significant effect of disability employment on productivity",
+ "reading_record": "claude/reading_records/empe-s00181-026-02995-2.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Novel firm-level panel linking mandatory disability-employment reports with TSR financial files by name and address, 2013-2019",
+   "error_source": [
+    "REP.integration"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.linkage",
+    "EST.weight"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.no_classification_error",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "MHLW disability employment reports (restricted, by disclosure request)",
+    "TSR CIF and FIF (proprietary)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Dynamic panel (system GMM, with IPW and extensive-margin variants) estimates of the elasticity of firm performance with respect to disability employment",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.weight"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.unconfounded",
+    "A.ignorable",
+    "A.stationary"
+   ],
+   "datasets": [
+    "MHLW disability employment reports (restricted, by disclosure request)",
+    "TSR CIF and FIF (proprietary)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Event-study DID and DID-IV using the 2018 rise in the statutory quota (2.0 to 2.2 percent) as instrument",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.did",
+    "EST.iv"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.parallel_trends",
+    "A.exclusion"
+   ],
+   "datasets": [
+    "MHLW disability employment reports (restricted, by disclosure request)",
+    "TSR CIF and FIF (proprietary)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Increases in the number of employees with disabilities have no statistically significant effect on firm productivity or profits (system GMM, medium and large firms)",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Negative OLS correlations reflect unobserved firm heterogeneity, since fixed-effects coefficients are near zero",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "No significant effect at the extensive margin (first hire) for firms with 200-250 employees",
+   "properties": [
+    "P.causal",
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "No systematic heterogeneity by industry or regional vacancy filling rate; the single 10 percent result is not robust to capital controls",
+   "properties": [
+    "P.test_validity",
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Using the 2018 quota increase as instrument also gives no significant effect",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL6",
+   "text": "Inverse probability weighting for linkage selection leaves the estimates largely unchanged",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL7",
+   "text": "The null pattern is consistent with imperfect competition, frictions and within-firm adjustment",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "System GMM and DID-IV standard errors are so large that economically meaningful effects cannot be excluded; no equivalence test or minimum detectable effect is reported",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Only specifications passing AR(2) and Hansen thresholds are reported, and large-firm results have small difference-in-Hansen p values; no multiplicity control across many specifications",
+   "concerns": [
+    "P.test_validity",
+    "A.unconfounded"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Only 74 percent (CIF) and 49 percent (FIF) of administrative firms link; matching by name and address may be erroneous; IPW assumes ignorable selection on 2013 covariates",
+   "concerns": [
+    "A.ignorable",
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "DID-IV first stage is weak for FIF outcomes (KP F about 5.5) and the post period includes anticipation years, threatening relevance and exclusion",
+   "concerns": [
+    "A.exclusion",
+    "A.parallel_trends"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L5",
+   "text": "Reporting inconsistencies: identical N for CIF and FIF outcomes in Table 5, treatment dated 2015 in text but 2017 in tables, unstarred large standardized differences in Table 3, handling of zero disabled employees in logs unstated",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L6",
+   "text": "No data on disability type or severity and no special subsidiaries; results apply to a quota near 2 percent",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "From the published coefficients and standard errors in Tables 5, 6 and 10, compute the minimum detectable elasticity at 80 percent power and TOST equivalence bounds (for example plus or minus 0.1 log points) to determine for which effect sizes the 'no effect' conclusion is informative",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1",
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulate system GMM (T=7, about 7,000 firms, collapsed instruments under 30) and quantify the bias, size distortion and coverage of reporting only estimates that pass Hansen p at least 0.1 and AR(2) p at least 0.1, under a null with a persistent shock correlated with disability hiring",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.unconfounded"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Apply Holm and Benjamini-Hochberg corrections to the p values implied by the coefficients and standard errors in Tables 4, 5, 6, 7, 8 and 10 and bound the family-wise chance of at least one 10 percent rejection under the global null",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Derive worst-case bounds (Manski, Lee-type trimming) on the disability-employment effect when linkage success (74 percent CIF, 49 percent FIF) depends on unobserved firm health, and show how wide they are relative to the IPW estimates",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL6"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "With first-stage F about 5.5, compute weak-instrument-robust (Anderson-Rubin) confidence sets and the size distortion of the nominal 2SLS test for the DID-IV design via simulation calibrated to Table 10, including a direct anticipation effect of the 2016-2017 quota announcement on outcomes",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.iv",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.exclusion"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

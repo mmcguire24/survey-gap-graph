@@ -1,0 +1,285 @@
+{
+ "paper_id": "empe-s00181-026-03004-2",
+ "doi": "10.1007/s00181-026-03004-2",
+ "short": "Event-study and LPDID estimates of income, employment and benefit use after passing taxi licence exams, immigrants versus natives in Sweden",
+ "reading_record": "claude/reading_records/empe-s00181-026-03004-2.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "First estimates of labour-market trajectories around passing professional taxi-licence exams, with large income and employment gains and lower benefit use for non-Western immigrants and smaller gains for natives",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.did",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.parallel_trends",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "Swedish Transport Agency taxi exam records linked to LISA and RAMS registers (restricted)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Robustness to staggered timing using local-projections DiD with matched never-treated and not-yet-treated controls, and a mean-reversion benchmark from income-shock events",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.did",
+    "TEST.sensitivity"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.parallel_trends",
+    "A.overlap"
+   ],
+   "datasets": [
+    "Swedish Transport Agency taxi exam records linked to LISA and RAMS registers (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Passing the written exams raises immigrants' monthly income by about 50 percent and employment by 18.1 percentage points on average, more than natives",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Pre-treatment divergence implies downward bias of the estimates, and mean reversion does not explain immigrant gains",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Welfare and unemployment-insurance reliance fall after passage, especially for immigrants",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Results are robust to staggered-treatment bias using LPDID with never-treated controls, though native results depend on the comparison group",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Gains are larger for recent arrivals and higher-educated immigrants, consistent with weak outside options",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Parallel trends are visibly violated in the 12 months before passage and timing is self-selected; no formal sensitivity bounds",
+   "concerns": [
+    "A.parallel_trends"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Standard errors on individual-month panels are not stated to be clustered, so inference may be overconfident",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Treatment is passing the written exam only; licence ownership, driving test and hours worked are unobserved, so effect of driving is not isolated",
+   "concerns": [
+    "A.no_classification_error",
+    "A.exclusion"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Sample sizes and observation counts differ across tables without explanation",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Baseline event study has no never-treated units and no individual fixed effects, leaving heterogeneity bias and trend identification open",
+   "concerns": [
+    "A.identifying_constraint"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of coverage of unclustered versus individual-clustered standard errors in a 73-month balanced panel with AR(1) outcomes and a post-passage level shift, calibrated to the published sizes (10,201 immigrants, 16,101 natives)",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Bound on the post-passage income effect for immigrants when the post-period trend deviation is at most a multiple of the observed pre-period trend deviation (relative-magnitude restriction), using the published event-study coefficients",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.did"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.parallel_trends"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Partial-identification bounds on the effect of driving a taxi per entrant, using the published first stage (share ever employed at a taxi firm of 60 to 70 percent) and allowing a bounded direct effect of exam passage on income",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.exclusion"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation of bias of the two-way event study without never-treated units and individual effects versus LPDID, under self-selected timing, an Ashenfelter dip and dynamic effects",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.did"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Recompute from the published tables the implied percentage effects, balanced-panel observation counts and consistency of reported group sizes",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

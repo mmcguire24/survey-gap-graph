@@ -1,0 +1,313 @@
+{
+ "paper_id": "jbes-07350015-2026-2724957",
+ "doi": "10.1080/07350015.2026.2724957",
+ "short": "Budget-constrained treatment targeting by cost-benefit priority score, estimated via IV-style ratio of conditional covariances",
+ "reading_record": "claude/reading_records/jbes-07350015-2026-2724957.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Optimal budget-constrained allocation is a threshold on the ratio of conditional expected benefit to cost, identified in trials as a ratio of conditional covariances equal to a conditional LATE",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification",
+    "S.decision"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "THEORY.decision",
+    "EST.iv"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.unconfounded",
+    "A.overlap"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C2",
+   "text": "Estimators of the priority score (orthogonal linear 2SLS with cross-fitting, instrumental forest) with asymptotic normality and regret bounds",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.hte",
+    "EST.dr",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.unconfounded",
+    "A.overlap",
+    "A.correct_spec"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C3",
+   "text": "Qini curve and lift estimators with asymptotically linear representation for evaluating priority rules under uncertain costs; application to the Oregon Health Insurance Experiment",
+   "error_source": [
+    "REP.nonresponse.attrition"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.probability",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.hte",
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.unconfounded",
+    "A.independent_units",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "Oregon Health Insurance Experiment (access level not stated in text)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The optimal policy under a budget is a threshold rule on rho(x), the ratio of conditional expected incremental benefit to cost",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The linear-score cross-fitted estimator is sqrt(n)-asymptotically normal even with nonparametric nuisance components",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Qini value and lift estimators are asymptotically normal and half-sample bootstrap intervals are valid",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL4",
+   "text": "Priority-based methods outperform cost-ignoring targeting when costs are predictable; instrumental forest and direct ratio give significant lift in the Oregon data",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Oregon analysis uses only endline survey respondents (23,777 of 58,405) and relies on cited balanced attrition; no adjustment or bounds",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L2",
+   "text": "Theorem 6 assumes iid data and a known propensity, but the application uses estimated propensities, a doubly robust variant and household clustering",
+   "concerns": [
+    "A.independent_units",
+    "P.coverage"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L3",
+   "text": "Pointwise inference only for the Qini curve and no limit theory for the Qini coefficient",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "Score is unstable when the conditional cost effect is near zero; regularisation is ad hoc and unanalysed",
+   "concerns": [
+    "P.stability",
+    "A.overlap"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Multiple methods and cost definitions compared with no multiplicity control or test of differences between methods",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C3"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Bounds on the lift at budget 1 in the Oregon data when endline nonresponse (23,777 of 58,405 responded) may depend on outcome and arm, via Lee-type trimming bounds and a sensitivity parameter, recomputed from the published replication data",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse.attrition"
+   ],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Influence function and variance of the lift estimator when the propensity is estimated and units are clustered in households, with a simulation comparing half-sample and cluster bootstrap coverage",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of the estimation error and regret of the linear-score and instrumental-forest estimators as the conditional cost effect approaches zero, and a regularised denominator with a bias-variance bound",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.overlap"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Central limit theorem for the Qini coefficient and a uniform confidence band over budgets, via a functional delta method on the asymptotically linear representation",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Paired bootstrap test of the difference in lift between instrumental forest and direct ratio with Holm correction across the method-by-cost cells of the published Table 1",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

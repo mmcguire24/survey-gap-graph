@@ -1,0 +1,314 @@
+{
+ "paper_id": "smr-00491241251372503",
+ "doi": "10.1177/00491241251372503",
+ "short": "Randomized six-wave conditioning experiment in a probability and a non-probability panel; invariance and simplex models separate reporting reliability from latent change",
+ "reading_record": "claude/reading_records/smr-00491241251372503.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Experimental evidence that repeated identical attitude questions reduce don't know answers and increase reliability of reported abortion attitudes in two German panels",
+   "error_source": [
+    "MEAS.instrument.order"
+   ],
+   "structure": [
+    "S.experiment",
+    "S.latent"
+   ],
+   "regime": [
+    "R.probability",
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.latent"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.invariance",
+    "A.no_carryover"
+   ],
+   "datasets": [
+    "GESIS Panel waves 41 to 46 (public use)",
+    "Non-probability online access panel experiment, Germany 2020-2021 (access not stated)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Separation of measurement change from latent attitude change via multiple-group and longitudinal factor models and a simplex model, with tests of cognitive stimulus vs better respondents mechanisms",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.latent"
+   ],
+   "regime": [
+    "R.probability",
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "TEST.classical",
+    "TEST.reliability"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.invariance",
+    "A.proxy_valid",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "GESIS Panel waves 41 to 46 (public use)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Fully conditioned respondents give fewer don't know answers than unconditioned respondents",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Repeated questioning increases reliability of reported attitudes (smaller residual variances)",
+   "properties": [
+    "P.validity",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Latent abortion attitudes become more stable after the second interview",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Repetition does not raise attitude certainty or knowledgeability, based on non-rejection of equal means",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "General survey experience further increases reliability (non-probability vs probability panel)",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Reliability inferred from standardized residual variances after an omnibus strict-invariance test, with no direct test or interval for group contrasts",
+   "concerns": [
+    "P.test_validity",
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Null findings (equal means, equal slopes, cohort equality) interpreted as no difference without equivalence tests or power",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Survey experience operationalized by non-randomized panel type and cohort, confounded with mode, incentives and selection",
+   "concerns": [
+    "P.causal",
+    "A.unconfounded"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Attrition and don't know exclusion differ by arm; FIML assumes MAR",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Simplex stability model fits worse than the measurement model; stability result tentative",
+   "concerns": [
+    "P.stability",
+    "A.correct_spec"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L6",
+   "text": "Many tests without multiplicity control; wording 'fits better' at p = .06 and 'significant on most items' overstates results",
+   "concerns": [
+    "P.test_validity",
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Equivalence test (TOST) and minimum detectable effect for the equal certainty and knowledgeability means across the six groups, using the reported sample sizes and chi-square difference statistics, to show what effect size H3 nulls can exclude",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.instrument.order"
+   ],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation of the six-group MG-CFA with the reported group sizes: size and power of the strict-invariance chi-square difference test and of a direct Wald test for the average residual variance contrast, and bias of standardized residual variances when latent variances differ",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Partial identification bounds on the residual-variance contrast between conditioned and unconditioned arms when attrition and don't know exclusion differ by arm (Lee-type trimming bounds using the reported dropout rates)",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse.attrition"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Holm and Benjamini-Hochberg adjusted p-values for the twelve don't know tests in Table 1 and the invariance and hypothesis test families, recomputed from the published chi-square statistics",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L6"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Bound on bias in simplex autoregression coefficients from within-wave measurement error and non-invariant intercepts under the wave 1 item 4 partial invariance, with a simulation comparing simplex and latent-state estimates",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

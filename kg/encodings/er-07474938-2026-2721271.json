@@ -1,0 +1,283 @@
+{
+ "paper_id": "er-07474938-2026-2721271",
+ "doi": "10.1080/07474938.2026.2721271",
+ "short": "Principal-component decomposition of ICM goodness-of-fit tests for conditional distributions, with learning-then-testing component selection",
+ "reading_record": "claude/reading_records/er-07474938-2026-2721271.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Explicit conditional PCD of the residual marked process into asymptotically independent component processes, with component CvM/KS tests and smooth tests",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "TEST",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Simulated DGP0 to DGP8 (synthetic)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Sample-splitting component selection by bootstrap p-values (learning then testing) feeding an equal-weight smooth test",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "TEST",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "UCI Student Performance dropout data, 4,424 observations (public)",
+    "Simulated DGP0 to DGP8 (synthetic)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Rn decomposes into asymptotically independent weighted component processes; estimated-parameter versions converge weakly",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Component tests act as experts for mean, variance, skewness and kurtosis departures",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Learning-then-testing smooth tests have higher power than fixed first-m smooth tests and omnibus tests for high-frequency alternatives, with mild size distortion",
+   "properties": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Component-based tests reject in the dropout data where omnibus tests do not",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Component and smooth tests are not consistent against all alternatives",
+   "concerns": [
+    "P.consistency",
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Weights of selected components are equal; no optimal weighting, and power can fall below omnibus tests (DGP6 to DGP8)",
+   "concerns": [
+    "P.power",
+    "P.efficiency"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "No theory for the learning/testing split size or for stability of selected components",
+   "concerns": [
+    "P.stability",
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Decomposition requires continuous conditional distribution, yet the application uses a binary response; theory does not cover it",
+   "concerns": [
+    "A.correct_spec",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Bootstrap description and Monte Carlo replications are not reported; statistic definition in Algorithm 2 differs from Equation 2.13",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Prove that the learning-then-testing smooth test has asymptotic size alpha under H0 for any data-dependent selection from the learning half, and that the parametric bootstrap critical value is consistent when theta is estimated",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "COMP.asymptotic",
+    "TEST"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3",
+    "L5"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Derive the limiting decomposition for discrete or binary Y (probit/logit), where T(Y,X) is not uniform, e.g. using randomized probability transforms, and state which component tests remain valid",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "THEORY",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Find the weights w maximising local (Pitman) power of the weighted component test, as a function of component noncentralities, and show when equal weights are inefficient relative to the omnibus eigenvalue weights",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "THEORY.decision",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.power",
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation of power and selection accuracy as a function of the learning share of the sample, number of selected components and bagging, with Monte Carlo standard errors and a comparison with Ledwina-type data-driven order selection",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.power",
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3",
+    "L2"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Show consistency of a combined test (omnibus plus component or max-type statistic with Bonferroni or bootstrap calibration) against all alternatives while retaining component power",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "TEST.multiplicity",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,305 @@
+{
+ "paper_id": "jbes-07350015-2026-2776099",
+ "doi": "10.1080/07350015.2026.2776099",
+ "short": "dGCM: a residual-product, partial-sum conditional independence test with uniform asymptotic level for single-realization nonstationary time series",
+ "reading_record": "claude/reading_records/jbes-07350015-2026-2776099.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "dGCM test with uniform asymptotic Type I error control for a single realization of a nonstationary nonlinear time series, using a distribution-uniform strong Gaussian approximation and rate double robustness",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.decision",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.aggregate"
+   ],
+   "methods": [
+    "TEST.permutation",
+    "COMP.asymptotic",
+    "EST.dr"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.stationary",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Simulated tvAR(1) designs (own code)",
+    "Daily log returns S&P 500, FTSE 100, Hang Seng, Nikkei 225, 2022 to 2025 (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Sieve time-varying regression instantiation (Sieve-dGCM) with guaranteed rates, an unconditional independence test, and a no-free-lunch simulation showing when level control fails",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EVAL.simulation",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Simulated designs with regression complexity K from 1 to 4 (own code)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The dGCM test has asymptotic Type I error control uniformly over a large family of null distributions under stated dependence, nonstationarity and regression-rate conditions",
+   "properties": [
+    "P.test_validity",
+    "P.double_robust"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Sieve-dGCM holds the nominal level at small sample sizes while GCM and RPT fail to hold it, and its power grows with correlation and sample size",
+   "properties": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Sieve estimator with logarithmically many Legendre basis functions achieves the regression rates required for level control for locally stationary processes",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Level control is lost when the regression complexity grows quickly with n (no-free-lunch illustration)",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Stock markets: UK incorporates same-day Hong Kong information but not conversely, and US and UK markets are more tightly linked to each other than to Asia-Pacific",
+   "properties": [
+    "P.validity",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL6",
+   "text": "The maximum partial-sum statistic has power against sign-changing expected conditional covariance while the full-sum statistic does not",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Power only against alternatives with non-zero expected conditional covariance at some times; no power result or local power analysis is given",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Level assessed with only 100 realizations per cell, so inflation of moderate size cannot be distinguished from Monte Carlo error; simulations use Gaussian shocks outside the theory",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Theorem requires offsets tau_n and nu_n, regression rates and D_n of order T_n^{1/8} that are not quantified for practical n; implemented algorithm omits the offsets",
+   "concerns": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Real-data application applies BH to dependent tests, interpolates holidays, and has no ground truth for the reading of the results",
+   "concerns": [
+    "P.test_validity",
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "No theory for the cross-validation and lag-window selection used in practice",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L6",
+   "text": "Stationarity of the regression is relaxed but the null is stated for all times; time-varying conditional dependence with breakpoints is untreated (vocab proposal: nonstationarity as assumption, nearest A.stationary)",
+   "concerns": [
+    "A.stationary"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Monte Carlo study with several thousand replications per cell (instead of 100) of the size of Sieve-dGCM, GCM and RPT in the paper's tvAR designs, reporting exact binomial intervals and the growth rate of regression complexity K_n at which size exceeds nominal",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2",
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Derive the limiting power of the max partial-sum and full-sum dGCM statistics under local alternatives with a time-varying expected conditional covariance, including sign-changing profiles, and give a bound showing when the full-sum statistic has power tending to the level",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL6"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Reanalysis of the published table of 24 raw p-values with Benjamini-Yekutieli, Holm and Bonferroni adjustments, listing which of the paper's retained and rejected conclusions change, plus a simulation of BH false discovery rate when the dGCM tests share series",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation of the effect of linear interpolation over holidays on the residual-product long-run covariance estimate and on the size of Sieve-dGCM, comparing with deleting the missing days",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Quantify numerically the offsets tau_n and nu_n and the allowed number of tested tuples D_n needed in Theorem 3.1 for n between 250 and 1000, and check by simulation whether the unmodified Algorithm 1 keeps the size when D_n grows beyond T_n^{1/8}",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

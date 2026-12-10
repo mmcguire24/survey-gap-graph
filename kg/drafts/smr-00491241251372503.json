@@ -1,0 +1,399 @@
+{
+ "meta": {
+  "paper_id": "smr-00491241251372503",
+  "doi": "10.1177/00491241251372503",
+  "title": "Monitoring Attitudes Over Time: Real Change or the Result of Repeated Interviewing?",
+  "authors": [
+   "Fabienne Kraemer",
+   "Peter J. Lugtig",
+   "Bella Struminskaya",
+   "Henning Silber",
+   "Bernd Weiß",
+   "Michael Bošnjak"
+  ],
+  "journal": "Sociological Methods & Research",
+  "date": "2026-11",
+  "source_url": "https://osf.io/jcyd9/download",
+  "source_version": "SocArXiv preprint (submitted version, CC BY); published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "Online Appendix (Tables B to H) not in text file",
+   "Figures 1-3 are diagrams; only their text labels were extracted",
+   "Table 1 Fisher test statistics for two cells shown as dashes in the text",
+   "Table 3 and 4 column headers garbled by extraction (columns recovered by position)"
+  ],
+  "read_date": "2026-12-10"
+ },
+ "sections": {
+  "Research question": "Does repeatedly asking identical attitude questions in a panel change reported attitudes, and is any change explained by topic-specific reflection (cognitive stimulus model) or by general survey experience ('better respondents' model)?",
+  "Setup and estimand": "Randomized design over six waves: fully conditioned group gets the abortion items in all waves, medium conditioned from wave 4, unconditioned only in wave 6. Compared on wave-6 'don't know' shares, measurement parameters (loadings, intercepts, residual variances) and latent means of a two-factor model (elective vs traumatic reasons), plus within-group longitudinal invariance and a first-order autoregressive (simplex) model of latent stability. Four hypotheses: H1 fewer don't know, H2 crystallization (reliability, stability), H3 higher certainty and knowledgeability, H4 more reliable answers with more survey experience.",
+  "Data": [
+   "Non-probability online access panel in Germany, quota sample on gender, age, education, fielded October 2020 to December 2021, six waves, web only; group sizes 647, 651, 648 (fully, medium, unconditioned). Access: not stated in text (appendix online).",
+   "GESIS Panel (probability-based, mixed-mode, web about 75 percent and paper), waves 41 to 46, October 2020 to January 2022; group sizes 2,337, 1,165, 1,158 (50, 25, 25 percent assignment). Access: GESIS data archive (public use files) per general practice, not stated in the text.",
+   "Items: four GSS abortion items on a 1 to 7 agree scale with a don't know option; follow-up certainty and knowledgeability items in waves 1 and 6.",
+   "Analysis samples: complete data on all four items for 4,370 respondents and partial data for 430; within-group probability panel: 1,289 complete over six waves, 1,031 partial."
+  ],
+  "Methods": "Pearson chi-square and Fisher exact tests for don't know shares; multiple-group CFA with configural, metric, scalar and strict invariance steps (lavaan, FIML for missing data); reliability read off standardized residual variances and McDonald's omega; longitudinal CFA with correlated residuals across waves; simplex model with and without equal autoregressive coefficients; SEM with certainty and knowledgeability as covariates, equality constraints on means and slopes; probability vs non-probability and cohort comparisons for survey experience.",
+  "Assumptions (as stated or clearly required)": [
+   "Random assignment to conditioning groups and comparable dropout across groups",
+   "Measurement invariance of loadings and intercepts across groups and waves (scalar level) so latent means and residual variances are comparable",
+   "Smaller residual variance means higher reliability",
+   "Two-factor structure holds in every group",
+   "Missing data (don't know, skip, attrition) ignorable given FIML",
+   "Panel type (probability vs non-probability) and cohort proxy general survey experience",
+   "Self-reported certainty and knowledgeability measure reflection"
+  ],
+  "Evaluation design": "Randomized group comparison at wave 6 (between-group) plus within-group trajectories as sensitivity analysis; fit judged by chi-square difference tests, AIC, RMSEA, CFI.",
+  "Key results (with numbers)": [
+   "Dropout differences across experimental groups at most about 6 percentage points; non-probability panel 42.0% dropped out by the last wave.",
+   "Don't know shares, probability panel, item 1: fully conditioned 6.41, medium 9.13, unconditioned 9.20 (chi2 11.10, p .004); item 2: 6.29, 8.78, 9.03 (chi2 10.23, p .006); items 3 and 4 not significant (p .349, .617).",
+   "Non-probability panel, item 3: fully 0.81, medium 5.45, unconditioned 4.33 (p .007); items 1, 2, 4 p .114, .083, .066.",
+   "Measurement invariance across six groups: configural chi2(6) = 5.98, p = .43; metric delta chi2(10) = 11.80, p = .30; scalar delta chi2(10) = 11.85, p = .30; strict delta chi2(20) = 89.73, p < .001 (AIC 60572 vs 60523 for scalar).",
+   "Average standardized residual variance: probability panel 0.24 (fully), 0.26 (medium), 0.26 (unconditioned); non-probability panel 0.20, 0.28, 0.33.",
+   "No difference in latent factor means across experimental groups (appendix Tables D.1, D.2).",
+   "Longitudinal, probability panel, average residual variance by wave: 0.28, 0.24, 0.24, 0.23, 0.22, 0.23.",
+   "Simplex: equal autoregression coefficients fit worse, delta chi2(8) = 61.89, p < .001; elective factor coefficients 0.83, 0.91, 0.93, 0.93, 0.91; traumatic 0.83, 0.89, 0.88, 0.89, 0.86; the simplex model fit worse than the partial scalar invariance model.",
+   "H3: equal certainty/knowledgeability means across groups not rejected, delta chi2(10) = 15.08, p = .13; equal slopes delta chi2(20) = 30.89, p = .06; H3 not supported.",
+   "H4: equal residual variances across panels rejected, delta chi2(12) = 45.27, p < .001; fully conditioned non-probability respondents have smaller residual variances; cohort comparisons within the probability panel show no differences.",
+   "Median of 74 completed surveys in prior 12 months in the non-probability panel vs at most 6 waves in the probability panel."
+  ],
+  "Stated limitations": [
+   "Even the newest GESIS cohort had up to 16 waves of experience before the study, so experience contrast is weak",
+   "Certainty and knowledgeability are self-reported, not objective measures",
+   "Simplex model fits worse than the measurement model, so stability results are tentative",
+   "Non-probability panel simplex not estimated because of negative residual covariances"
+  ],
+  "Stated future work": [
+   "Objective indicators such as response latency, and measures of peer discussion and media attention",
+   "Experimentally vary topic and task difficulty while manipulating repetition frequency"
+  ],
+  "Claims and support": [
+   "Repeated identical questions reduce don't know answers | application | Table 1, significant for 2 of 4 items (probability) and 1 of 4 (non-probability)",
+   "Repeated questioning increases attitude reliability | application | Tables 2, 3, strict invariance rejected, smaller residual variances in fully conditioned groups",
+   "Latent attitudes become more stable with repetition | application | Table 5 simplex, authors call it tentative",
+   "Repetition does not raise attitude certainty or knowledgeability, so reflection evidence is mixed | application | Section Hypothesis 3, Table F.1",
+   "General survey experience raises reliability | application | non-probability vs probability residual variances; cohort comparison null",
+   "Repeated measurement improves accuracy of attitude answers | argument | Discussion"
+  ],
+  "Reader notes": [
+   "[reader note] Hypothesis 2 rests on a single omnibus strict-invariance test (delta chi2(20) = 89.73) followed by eyeballing standardized residual variances (Table 3); no test or interval is given for the difference in average residual variance, and the probability-panel values (0.24, 0.26, 0.26) are nearly identical. Reliability claims need a direct test of the contrast, for example a Wald test on the free residual variances with bootstrap standard errors.",
+   "[reader note] Standardized residual variances depend on latent variance in each group, which is not shown to be equal; unstandardized estimates (Table C.1) are the right comparison. Standardized differences can arise from different latent variances alone.",
+   "[reader note] Non-significance in the H3 and latent-mean comparisons is read as evidence of no difference. This needs equivalence tests (TOST) or power analysis; delta chi2 p = .13 and p = .06 are not support for equality. The text also says the constrained model 'fits better' when p = .06 and AIC is lower; that is a tradeoff, not a better fit.",
+   "[reader note] The conclusion that the cognitive stimulus model is supported sits uneasily with the null result on H3, and the authors' own stability evidence uses a simplex model that fits worse than the measurement model. In a simplex with within-wave measurement error handled by latent factors, the wave 1 to 2 coefficient is also affected by non-invariant item 4 intercept in wave 1.",
+   "[reader note] Probability vs non-probability panel differs in mode (web vs mixed), incentive, questionnaire length, and selection; it is not randomized, so H4 is confounded. The text calls the differences small yet draws a conclusion; no multiplicity control is applied over the many invariance and hypothesis tests.",
+   "[reader note] Within-group longitudinal trends conflate repeated exposure with age, season and the interval change from two to three months; attrition up to 42.0% in the non-probability panel may be selective, and FIML assumes MAR. Between-group dropout comparison is judged only by a 6 percentage point maximum, without a test.",
+   "[reader note] Don't know analysis excludes the 430 partial cases and treats 'don't know' as missing in the CFA, so the reliability estimates are conditional on substantive response, which itself differs by group (H1); this selection differs by arm and may bias the residual variance comparison.",
+   "[reader note] Table 1 p-values: no adjustment for twelve tests; the 'significant on most items' wording in the Discussion overstates 2 of 4 and 1 of 4 significant items."
+  ]
+ },
+ "enc": {
+  "short": "Randomized six-wave conditioning experiment in a probability and a non-probability panel; invariance and simplex models separate reporting reliability from latent change",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Experimental evidence that repeated identical attitude questions reduce don't know answers and increase reliability of reported abortion attitudes in two German panels",
+    "error_source": [
+     "MEAS.instrument.order"
+    ],
+    "structure": [
+     "S.experiment",
+     "S.latent"
+    ],
+    "regime": [
+     "R.probability",
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EVAL.experiment",
+     "EST.model.latent"
+    ],
+    "estimands": [
+     "E.effect"
+    ],
+    "assumptions": [
+     "A.random_assignment",
+     "A.invariance",
+     "A.no_carryover"
+    ],
+    "datasets": [
+     "GESIS Panel waves 41 to 46 (public use)",
+     "Non-probability online access panel experiment, Germany 2020-2021 (access not stated)"
+    ]
+   },
+   {
+    "id": "C2",
+    "text": "Separation of measurement change from latent attitude change via multiple-group and longitudinal factor models and a simplex model, with tests of cognitive stimulus vs better respondents mechanisms",
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "structure": [
+     "S.latent"
+    ],
+    "regime": [
+     "R.probability",
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EST.model.latent",
+     "TEST.classical",
+     "TEST.reliability"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.invariance",
+     "A.proxy_valid",
+     "A.ignorable"
+    ],
+    "datasets": [
+     "GESIS Panel waves 41 to 46 (public use)"
+    ]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "Fully conditioned respondents give fewer don't know answers than unconditioned respondents",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "Repeated questioning increases reliability of reported attitudes (smaller residual variances)",
+    "properties": [
+     "P.validity",
+     "P.test_validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL3",
+    "text": "Latent abortion attitudes become more stable after the second interview",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "Repetition does not raise attitude certainty or knowledgeability, based on non-rejection of equal means",
+    "properties": [
+     "P.power"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL5",
+    "text": "General survey experience further increases reliability (non-probability vs probability panel)",
+    "properties": [
+     "P.causal"
+    ],
+    "evidence": "application",
+    "status": "asserted",
+    "contribution": "C2"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Reliability inferred from standardized residual variances after an omnibus strict-invariance test, with no direct test or interval for group contrasts",
+    "concerns": [
+     "P.test_validity",
+     "A.invariance"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "Null findings (equal means, equal slopes, cohort equality) interpreted as no difference without equivalence tests or power",
+    "concerns": [
+     "P.power"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L3",
+    "text": "Survey experience operationalized by non-randomized panel type and cohort, confounded with mode, incentives and selection",
+    "concerns": [
+     "P.causal",
+     "A.unconfounded"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L4",
+    "text": "Attrition and don't know exclusion differ by arm; FIML assumes MAR",
+    "concerns": [
+     "A.ignorable"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L5",
+    "text": "Simplex stability model fits worse than the measurement model; stability result tentative",
+    "concerns": [
+     "P.stability",
+     "A.correct_spec"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L6",
+    "text": "Many tests without multiplicity control; wording 'fits better' at p = .06 and 'significant on most items' overstates results",
+    "concerns": [
+     "P.test_validity",
+     "P.reporting"
+    ],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Equivalence test (TOST) and minimum detectable effect for the equal certainty and knowledgeability means across the six groups, using the reported sample sizes and chi-square difference statistics, to show what effect size H3 nulls can exclude",
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [
+     "MEAS.instrument.order"
+    ],
+    "uses": [
+     "TEST.equivalence"
+    ],
+    "proves": [
+     "P.power"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L2"
+    ]
+   },
+   {
+    "id": "Q2",
+    "text": "Simulation of the six-group MG-CFA with the reported group sizes: size and power of the strict-invariance chi-square difference test and of a direct Wald test for the average residual variance contrast, and bias of standardized residual variances when latent variances differ",
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "uses": [
+     "EVAL.simulation",
+     "EST.model.latent"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
+    "relaxes": [
+     "A.invariance"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
+   },
+   {
+    "id": "Q3",
+    "text": "Partial identification bounds on the residual-variance contrast between conditioned and unconditioned arms when attrition and don't know exclusion differ by arm (Lee-type trimming bounds using the reported dropout rates)",
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "REP.nonresponse.attrition"
+    ],
+    "uses": [
+     "EST.partialid"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [],
+    "resolves": [
+     "L4"
+    ]
+   },
+   {
+    "id": "Q4",
+    "text": "Holm and Benjamini-Hochberg adjusted p-values for the twelve don't know tests in Table 1 and the invariance and hypothesis test families, recomputed from the published chi-square statistics",
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [],
+    "uses": [
+     "TEST.multiplicity"
+    ],
+    "proves": [
+     "P.test_validity",
+     "P.reporting"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L6"
+    ]
+   },
+   {
+    "id": "Q5",
+    "text": "Bound on bias in simplex autoregression coefficients from within-wave measurement error and non-invariant intercepts under the wave 1 item 4 partial invariance, with a simulation comparing simplex and latent-state estimates",
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "uses": [
+     "EVAL.simulation",
+     "EST.model.latent"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L5"
+    ]
+   }
+  ]
+ }
+}

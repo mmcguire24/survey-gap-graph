@@ -1,0 +1,316 @@
+{
+ "paper_id": "jbes-07350015-2026-2766435",
+ "doi": "10.1080/07350015.2026.2766435",
+ "short": "Bitcoin option-implied return and variance risk premia, decomposed by return state and by two clusters of risk-neutral densities",
+ "reading_record": "claude/reading_records/jbes-07350015-2026-2766435.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Unconditional Bitcoin return premium and variance risk premium from Deribit options, with the premium decomposed over return states and compared with the S&P 500",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.model",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.stationary",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Deribit Bitcoin option transactions July 2017 to December 2022 (vendor data, access not stated)",
+    "Bitcoin daily index 2014 to 2022"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Functional clustering of centered-log-ratio transformed risk-neutral densities into two volatility regimes, with regime-conditional premia and pricing kernels",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.latent",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.model.mixture",
+    "EST.model.glm",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.stationary",
+    "A.independent_units",
+    "A.homogeneous"
+   ],
+   "datasets": [
+    "Deribit Bitcoin option transactions July 2017 to December 2022 (vendor data, access not stated)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Unconditional Bitcoin premium (0.66) and variance risk premium (0.14) are much larger than for the S&P 500",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Negative returns between -60% and -20% account for only about one third of the Bitcoin premium (28.53%), while returns of 20% to 60% account for 38.66%",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Option-implied densities fall into two distinct volatility regimes",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "In the low-volatility regime 52.30% of BP comes from positive returns and BVRP is higher (0.17 versus 0.12 in HV)",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "BP and BVRP are negatively related across regimes",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL6",
+   "text": "Bitcoin annualized Sharpe ratio (about 0.8) is nearly twice that of the S&P 500",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No standard errors or intervals for BP, BVRP, decomposition shares or risk prices; overlapping 27-day windows make naive inference invalid",
+   "concerns": [
+    "P.coverage",
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Regime-conditional physical density is the unconditional return sample rescaled by a variance ratio, so conditional BP is largely mechanical; ex-post future returns by regime (Table B1) point the other way",
+   "concerns": [
+    "P.identifiability",
+    "A.homogeneous"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Choice of two clusters is judged visually; no cluster-validity or stability measure, and ANOVA/logistic tests after clustering on the same densities are circular",
+   "concerns": [
+    "P.test_validity",
+    "P.stability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Reported counts and estimates are inconsistent across sections (days, transactions, bins, VRP and P-variance values, Sharpe ratio claim)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "P sample (from 2014) and Q sample (from July 2017) cover different periods, and trailing realized variance proxies expected physical variance",
+   "concerns": [
+    "A.stationary",
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L6",
+   "text": "The negative relation between BP and BVRP rests on two cluster means",
+   "concerns": [
+    "P.causal",
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Monte Carlo study of the sampling error of BP, BVRP and the BP(r) shares when the physical density is a polynomial-GEV fit to about 108 independent months (overlapping 27-day returns): compare naive, Newey-West and block bootstrap intervals for coverage under a jump-diffusion data-generating process calibrated to Bitcoin",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1",
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Show analytically and by simulation that estimating the conditional physical density by variance-ratio rescaling of unconditional returns forces conditional BP to be a deterministic function of the regime variance ratio; compare with a regime-specific estimator in a data-generating process where the true conditional premium is regime independent and where it is regime dependent",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.homogeneous"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulate daily risk-neutral densities from a one-factor stochastic volatility model with no regimes and measure how often Ward clustering on CLR-transformed densities returns two clusters; report the type I error of post-clustering ANOVA and logistic-regression tests and the stability (adjusted Rand index) of the split, with and without selective-inference correction",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.permutation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulate a stochastic-volatility model with a known variance risk premium and compute the bias of the regime-conditional variance risk premium when trailing 27-day realized variance replaces the conditional physical variance, as a function of the volatility mean-reversion speed; show that the ordering LV above HV can arise from the proxy alone",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.sensitivity"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.stationary"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4",
+    "CL5"
+   ],
+   "resolves": [
+    "L5",
+    "L6"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Derive a constrained estimator of BP that imposes the Martin lower bound computed from the risk-neutral variance, show its mean squared error against the unconstrained estimate in simulation, and quantify when a regime point estimate (0.69 in HV) below the bound (78.16%) signals P-density misestimation or failure of the bound's condition",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}
