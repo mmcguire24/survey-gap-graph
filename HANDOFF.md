@@ -16,7 +16,7 @@ The full procedure is in `PROCESS.md`. Read it first. This file adds the rules f
 - 67 gap cards (GC01-GC72, GCX1-GCX7); 60 pass the closability checks (7 tier A, 53 tier B); 31 shortlisted.
 - Shortlist rule: every tier A or B card with value 9 or more, no size or per-kind cap, merged cards excluded (`shortlist_policy` in `cards.json`).
 - Vocabulary review last run at 172 papers. Next review at 197.
-- Queue (`data/queue.json`): 172 done, 35 skipped (no legal full text), 78 excluded (non-research), 725 open. No topic filter: every open paper is in scope, including non-survey JRSS A papers.
+- Queue (`data/queue.json`, updated 2026-12-10): 222 done, 35 skipped (no legal full text), 164 excluded (non-research), 4,194 open across 24 journals (2025-2026 added from Crossref and OpenAlex; see `harvest/README.md`). No topic filter: every open paper is in scope, including non-survey JRSS A papers.
 - Experimental, not yet kept: medium and wide gap lists (`kg/hierarchy_test.py`, `kg/gapcards/hierarchy_test.json`). Agent B can ignore them.
 
 ## Ingestion pipeline (since batch A5)
@@ -48,7 +48,7 @@ git add -A && git commit -m "B: ingest jssam-smaf039, jssam-smaf038" && git push
 
 `data/queue.json` lists every paper with `status`: `open`, `claimed`, `done`, `skipped`, `excluded`.
 
-1. Pick open papers. **Default split:** Agent B takes JSSAM, Agent A takes POQ and JRSS A, each most recent first. Change the split only by editing this paragraph.
+1. Pick open papers **from the top of the queue**: claim the first open papers in file order, whole blocks of 5 where you can. The queue is sorted in interleaved blocks of 5 per journal (24 journals), each journal newest first, so working from the top covers every journal evenly. Both agents work from the top; claiming before reading keeps them from colliding. After adding papers, re-sort with `python harvest/queue_sort.py`. Change this rule only by editing this paragraph.
 2. Claim with `python kg/queue_tool.py claim B <ids>` (sets `status: "claimed"`, `agent`, `claimed` date), commit and push before reading.
 3. When finished run `python kg/queue_tool.py done <ids>`; if no legal full text, `python kg/queue_tool.py skip <id> --note "what was tried"`. `release <ids>` gives up a claim.
 4. A claim older than 3 days with no commit may be taken over; say so in the commit message.
