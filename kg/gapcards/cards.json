@@ -4883,6 +4883,154 @@
     "corrective_note": "Qualifies the statement that raking estimates, unlike BISG, do not assume surname and geography independent given race"
    },
    "batch": 6
+  },
+  {
+   "id": "GC73",
+   "title": "A min/max range over K reference years flags excess mortality one time in three when there is none",
+   "result": "If pandemic-period mortality is exchangeable with the K reference years, the rule 'the min/max range of K single-year expected-mortality scenarios excludes zero' declares an excess or a deficit with probability 2/(K+1), which is 1/3 at K = 5, and needs K = 39 for a 5% error rate.",
+   "contribution": "correction",
+   "anchors": [
+    {
+     "paper": "jrsssa-qnae031",
+     "ref": "L1"
+    },
+    {
+     "paper": "jrsssa-qnae031",
+     "ref": "Q1"
+    },
+    {
+     "paper": "jrsssa-qnae031",
+     "ref": "CL1"
+    }
+   ],
+   "leads": [
+    "G4|Theoretical analysis for Nominal interval coverage"
+   ],
+   "setup": {
+    "estimand": "E.treatment_effect",
+    "assumptions": [
+     "A.stationary"
+    ],
+    "relaxes": [],
+    "transfers": []
+   },
+   "proof_route": [
+    {
+     "technique": "Rank of one exchangeable draw among K+1 is uniform, so P(extreme) = 2/(K+1)",
+     "ref": "standard (randomization / rank test argument, e.g. Lehmann & Romano 2005)"
+    }
+   ],
+   "verification": {
+    "mode": "reanalysis_tables",
+    "also": "Monte Carlo check: 0.332 at K = 5, 0.182 at K = 10, 0.050 at K = 39 (200k draws); extra Poisson noise in observed deaths raises the rate (0.37 at K = 5). Published table: 18 of 30 countries flagged vs 10 expected under the null (binomial tail 0.0025), so the rule still separates countries, but each single flag has a one-in-three false rate",
+    "needs_new_data": false
+   },
+   "size": {
+    "open_lemmas": 0,
+    "scope": "comment / short note"
+   },
+   "novelty": {
+    "status": "partly_done",
+    "refs": [
+     "Levitt et al. 2023 multiverse excess deaths",
+     "Msemburi et al. 2023 WHO excess mortality"
+    ],
+    "gap": "The rank argument is textbook; its error rate for 'range excludes zero' rules over reference years, used here and in multiverse-style excess-death summaries, is not stated in the excess-mortality literature found by a quick OpenAlex search"
+   },
+   "kinds": [
+    "refutation",
+    "decision_rule"
+   ],
+   "value": {
+    "consequence": 1,
+    "formal_core": 2,
+    "demonstrable": 2,
+    "usable_output": 2,
+    "corrective": 1,
+    "corrective_note": "Qualifies the paper's reading of a range wholly above or below zero as 'solid evidence' of excess or deficit"
+   },
+   "batch": 7
+  },
+  {
+   "id": "GC74",
+   "title": "Poll averaging cannot pin down election-day bias more precisely than the drift since the last poll",
+   "result": "Under the reverse random-walk poll model Y ~ N((v + alpha)1, tau^2 I + gamma^2 min(t_i, t_j)), the information on the bias alpha equals a/(1 + gamma^2 t_min a), with a the information from the increments, so its standard error never falls below gamma sqrt(t_min) however many polls are added.",
+   "contribution": "theory",
+   "anchors": [
+    {
+     "paper": "jrsssa-qnae066",
+     "ref": "Q1"
+    },
+    {
+     "paper": "jrsssa-qnae066",
+     "ref": "CL3"
+    },
+    {
+     "paper": "jrsssa-qnae066",
+     "ref": "CL1"
+    },
+    {
+     "paper": "poq-nfad046",
+     "ref": "Q3"
+    },
+    {
+     "paper": "poq-nfad046",
+     "ref": "L3"
+    }
+   ],
+   "leads": [
+    "G4|Posterior predictive checks for Gaussian i.i.d. errors",
+    "G4|Hierarchical / multilevel models for Gaussian i.i.d. errors"
+   ],
+   "setup": {
+    "estimand": "E.composition",
+    "assumptions": [
+     "A.gaussian"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "transfers": []
+   },
+   "proof_route": [
+    {
+     "technique": "Independent increments: Sigma = gamma^2 t_min 11' + A with A positive definite",
+     "ref": "Brownian motion / random-walk decomposition"
+    },
+    {
+     "technique": "Sherman-Morrison: 1'(c11' + A)^-1 1 = a/(1 + c a) with a = 1'A^-1 1",
+     "ref": "Sherman & Morrison 1950"
+    }
+   ],
+   "verification": {
+    "mode": "proof",
+    "also": "identity checked numerically on 301-poll designs (t_min = 1, 7, 14 days; tau^2 = 4, gamma^2 = 0.01): exact agreement to 4 decimals, information 7.6, 4.9, 3.9 against 75 under the static model; same algebra gives the equicorrelated-herding limit in poq-nfad046 Q3; can be applied to the published gamma and poll timings",
+    "needs_new_data": false
+   },
+   "size": {
+    "open_lemmas": 0,
+    "scope": "comment / short note"
+   },
+   "novelty": {
+    "status": "partly_done",
+    "refs": [
+     "Shirani-Mehr et al. 2018 Disentangling bias and variance in election polls",
+     "Linzer 2013 dynamic Bayesian forecasting"
+    ],
+    "gap": "The algebra is standard; an explicit floor gamma sqrt(t_min) on how well election-level poll bias can be estimated, and its use to judge reported bias SEs and poll-window choices, was not found in a quick OpenAlex search"
+   },
+   "kinds": [
+    "bounds",
+    "closed_form"
+   ],
+   "value": {
+    "consequence": 1,
+    "formal_core": 2,
+    "demonstrable": 2,
+    "usable_output": 1,
+    "corrective": 0
+   },
+   "batch": 7
   }
  ],
  "rejected_leads": [
@@ -5401,6 +5549,115 @@
     "G4|Sensitivity analysis for Arbitrary identifying constraint or normalisation",
     "G4|Sensitivity analysis for External population totals known exactly",
     "G4|Sensitivity analysis for Homogeneous response within groups"
+   ]
+  },
+  {
+   "reason": "empirical",
+   "note": "Application or robustness claims (construct distinctness by CFA fit, ranking stability across reference periods, robustness to alternative measures or attrition, headline-subset instability); checking them is reanalysis of the paper's data, not a provable result",
+   "leads": [
+    "G1|CN and IS are empirically distinct constructs (four-factor CFA fits far better than two-factor)",
+    "G1|Reference period choice shifts levels but leaves country rankings largely unchanged",
+    "G1|Results are robust to alternative NVP, Issues and trust measures (supplement only)",
+    "G1|Results are robust to attrition, alternative measures, individual fixed effects and model selection",
+    "G1|Selecting a small balanced set of headlines yields unstable asymmetry conclusions"
+   ]
+  },
+  {
+   "reason": "not provable",
+   "note": "Text-versus-results inconsistencies are single-paper reporting audits, recorded as P.reporting reader notes",
+   "leads": [
+    "G1|Reported numbers and units are internally consistent",
+    "G1|Text and Table 1 give different South Korea deficits for the proposed method (9.2% versus 9.1%)"
+   ]
+  },
+  {
+   "reason": "textbook",
+   "note": "Design-consistency of survey-weighted Cox estimators for finite-population hazard ratios under a correct propensity model follows Binder (1992) and Lin (2000)",
+   "leads": [
+    "G1|Estimators are consistent for finite-population HRs and baseline hazard under a correct propensity model"
+   ]
+  },
+  {
+   "reason": "textbook",
+   "note": "Design effects of complex designs relative to simple random sampling are standard (Kish 1965)",
+   "leads": [
+    "G5|Simple random sampling design"
+   ]
+  },
+  {
+   "reason": "solved",
+   "note": "Conditional dependence between comparison fields in Fellegi-Sunter linkage: log-linear latent class models (Thibaudeau 1993; Winkler 1993) and Bayesian dependence models",
+   "leads": [
+    "G3|Detectors' errors independent"
+   ]
+  },
+  {
+   "reason": "method cluster only",
+   "note": "Papers share a method (doubly robust estimation, propensity scores, record linkage, small area estimation) but no common narrow gap",
+   "leads": [
+    "G6|Doubly robust / debiased estimators",
+    "G6|Propensity score methods",
+    "G6|Record linkage and entity matching",
+    "G6|Small area estimation (area-level Fay-Herriot, unit-level, M-quantile)"
+   ]
+  },
+  {
+   "reason": "method-transfer artifact",
+   "note": "Method and property co-occur across new papers but no anchor states a provable gap for the target papers; most batch A7 questions are template audits (multiplicity, TOST, sensitivity bounds) on POQ survey experiments",
+   "leads": [
+    "G4|Posterior predictive checks for Valid hypothesis tests and multiplicity control",
+    "G4|Small area estimation (area-level Fay-Herriot, unit-level, M-quantile) for Nominal interval coverage",
+    "G4|Latent variable models (IRT, latent class) for Nominal interval coverage",
+    "G4|Difference-in-differences, event-study and before-after designs for Valid hypothesis tests and multiplicity control",
+    "G4|Asymptotic / saddlepoint approximation for Internal consistency and reproducibility of reported results",
+    "G4|Doubly robust / debiased estimators for Ignorable selection / MAR given covariates",
+    "G4|Multiple imputation for Ignorable selection / MAR given covariates",
+    "G4|Weighting for Correctly specified regression model",
+    "G4|Bayes decision theory (PPV, error rates) for Independent observations (no interviewer/cluster effects)",
+    "G4|Bayes decision theory (PPV, error rates) for Indicator is a valid proxy for the target construct",
+    "G4|Theoretical analysis for Correctly specified regression model",
+    "G4|Doubly robust / debiased estimators for Identifiability",
+    "G4|Multiple-testing correction (FWER, FDR) for Internal consistency and reproducibility of reported results",
+    "G4|Partial identification / bounds for Internal consistency and reproducibility of reported results",
+    "G4|Theoretical analysis for Causal interpretation",
+    "G4|Bayesian tree ensembles (BART, SBART) for Generalizability beyond the tested setting",
+    "G4|Theoretical analysis for Indicator is a valid proxy for the target construct",
+    "G4|Weighting for Stability / robustness to tuning and priors",
+    "G4|Multiple-testing correction (FWER, FDR) for Independent observations (no interviewer/cluster effects)",
+    "G4|Latent variable models (IRT, latent class) for Stability / robustness to tuning and priors",
+    "G4|Mixture / contamination models for Stability / robustness to tuning and priors",
+    "G4|Hierarchical / multilevel models for Stability / robustness to tuning and priors",
+    "G4|Theoretical analysis for Respondents report accurately (no misreporting or response error in answers)",
+    "G4|Design-based variance estimation and resampling (bootstrap, jackknife, linearization) for Ignorable selection / MAR given covariates",
+    "G4|Permutation / exact tests for Ordinal responses treated as an interval scale",
+    "G4|Theoretical analysis for Ordinal responses treated as an interval scale",
+    "G4|MCMC for Validity against ground truth",
+    "G4|Theoretical analysis for Measures comparable across languages/groups",
+    "G4|Reliability estimation (alpha, omega, intercoder agreement) for Consistency / posterior concentration",
+    "G4|Design-based variance estimation and resampling (bootstrap, jackknife, linearization) for Generalizability beyond the tested setting",
+    "G4|Hierarchical / multilevel models for Respondents report accurately (no misreporting or response error in answers)",
+    "G4|Bayesian tree ensembles (BART, SBART) for Efficiency (MSE) advantage",
+    "G4|Theoretical analysis for Valid random assignment (comparable arms)",
+    "G4|Design-based variance estimation and resampling (bootstrap, jackknife, linearization) for Indicator is a valid proxy for the target construct",
+    "G4|Design-based variance estimation and resampling (bootstrap, jackknife, linearization) for Validity against ground truth",
+    "G4|Propensity score methods for Efficiency (MSE) advantage",
+    "G4|Multiple-testing correction (FWER, FDR) for Measures comparable across languages/groups",
+    "G4|Multiple-testing correction (FWER, FDR) for Ordinal responses treated as an interval scale",
+    "G4|Asymptotic / saddlepoint approximation for Indicator is a valid proxy for the target construct",
+    "G4|Hierarchical / multilevel models for Selection mechanism stable over time",
+    "G4|MCMC for Selection mechanism stable over time",
+    "G4|Partial identification / bounds for Consistency / posterior concentration",
+    "G4|Weighting for Overlap / positivity",
+    "G4|Record linkage and entity matching for Classification error of flags, matches and detectors",
+    "G4|Design-based variance estimation and resampling (bootstrap, jackknife, linearization) for Sampling variances of direct estimates treated as known",
+    "G4|Sensitivity analysis for Valid random assignment (comparable arms)",
+    "G4|Sensitivity analysis for No carryover or learning between repeated measurements",
+    "G4|Small area estimation (area-level Fay-Herriot, unit-level, M-quantile) for Sampling variances of direct estimates treated as known",
+    "G4|Design-based variance estimation and resampling (bootstrap, jackknife, linearization) for Homogeneous response within groups",
+    "G4|Sensitivity analysis for Overlap / positivity",
+    "G4|Design-based variance estimation and resampling (bootstrap, jackknife, linearization) for Item sum measures one construct",
+    "G4|Partial identification / bounds for No carryover or learning between repeated measurements",
+    "G4|Theoretical analysis for No carryover or learning between repeated measurements"
    ]
   }
  ],
