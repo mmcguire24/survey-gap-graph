@@ -50,6 +50,24 @@ def openalex(doi):
     return r.json() if r is not None and r.ok else None
 
 
+def openalex_by_title(title, journal):
+    """OpenAlex work whose normalised title equals the queue title (and, if named, from the same journal)."""
+    if not title or title.startswith("("):
+        return None
+    q = re.sub(r"[^\w\s]", " ", title)
+    r = get("https://api.openalex.org/works?per-page=5&filter=title.search:" + urllib.parse.quote(q))
+    if r is None or not r.ok:
+        return None
+    jw = set(norm(journal.split("(")[0]))
+    for w in r.json().get("results") or []:
+        if norm(w.get("title")) != norm(title):
+            continue
+        src = norm(((w.get("primary_location") or {}).get("source") or {}).get("display_name"))
+        if not jw or jw <= set(src):
+            return w
+    return None
+
+
 def norm(s):
     return re.findall(r"[a-z0-9]+", (s or "").lower())
 
@@ -133,7 +151,13 @@ def candidates(work):
 def fetch_one(paper):
     pid, doi, title = paper["paper_id"], paper["doi"], paper.get("title", "")
     rec = {"paper_id": pid, "doi": doi, "tried": []}
-    work = openalex(doi)
+    if not doi:      # queue rows without a DOI (Survey Research Methods, Survey Methodology): find the work by exact title
+        work = openalex_by_title(title, paper.get("journal") or "")
+        if not work:
+            rec["status"] = "no_doi_not_found"; return rec
+        doi = rec["doi_found"] = (work.get("doi") or "").replace("https://doi.org/", "")
+    else:
+        work = openalex(doi)
     if not work:
         rec["status"] = "not_in_openalex"; return rec
     rec["oa_status"] = (work.get("open_access") or {}).get("oa_status")
