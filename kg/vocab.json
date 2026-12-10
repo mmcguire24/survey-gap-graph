@@ -1,9 +1,9 @@
 {
  "version": "0.5",
  "last_review": {
-  "date": "2026-12-03",
-  "papers_at_review": 172,
-  "note": "promoted 0"
+  "date": "2026-12-10",
+  "papers_at_review": 222,
+  "note": "promoted 2"
  },
  "growth_policy": {
   "who": "Claude adds and merges terms without asking, including facet values and error-source terms.",
@@ -1296,7 +1296,7 @@
     "definition": "Indices computed from answers to flag low-effort responding.",
     "introduced_by": "sp-2024-0031",
     "date": "2026-11-30",
-    "status": "provisional",
+    "status": "active",
     "merged_into": null,
     "aliases": [],
     "audit": {
@@ -1603,7 +1603,7 @@
     "definition": "Crosswise, randomized response and similar designs that mask individual answers to sensitive questions, with prevalence estimators that undo the masking",
     "introduced_by": "jssam-smag004",
     "date": "2026-12-01",
-    "status": "provisional",
+    "status": "active",
     "merged_into": null,
     "aliases": [],
     "audit": {
@@ -3156,6 +3156,21 @@
    "action": "review_note",
    "papers": 172,
    "note": "Batch A6 (50 papers): no reader vocab proposals; no merges or splits. S.identification fell to 36 of 50 papers (22 of 25 in A5), so no split; but every S.* term except S.experiment is tagged on 14-44 of 50 papers because each question carries its own structure tags, so structure discriminates little between papers. EVAL.simulation is the first-listed method on questions in 46 of 50 papers, although the convention asks for the fixing method first; this inflates G4 method-transfer leads. 28 of 50 papers have error source NA (non-survey JRSS A, in scope by user decision). check_draft now rejects non-S.* structure tags."
+  },
+  {
+   "date": "2026-12-10",
+   "action": "review",
+   "papers": 222,
+   "promoted": [
+    "method:DETECT.quality_indicators",
+    "method:EST.rr"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "action": "review_note",
+   "papers": 222,
+   "note": "Batch A7 (50 POQ and JRSS A papers): scripted review promoted DETECT.quality_indicators and EST.rr to active; no merges or splits. Two in-text reader proposals, both kept under the nearest term: 'weak identification of the preferential-sampling parameter' (jrsssa-qnae058 L4) fits P.identifiability, and 'conditional dependence of linkage comparison fields' (jrsssa-qnae107 L3) fits A.detector_indep as defined. EVAL.simulation is again the most common first-listed method on questions (53 of 239 questions, at least one in 41 of 50 papers). POQ questions are mostly template audits (EST.partialid first on 31 questions, TEST.sensitivity 28, TEST.multiplicity 21, TEST.equivalence 16). Only the scripted part of the review was run, without a full manual check of term usage."
   }
  ],
  "encoding_conventions": [
