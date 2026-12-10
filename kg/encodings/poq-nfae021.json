@@ -1,0 +1,318 @@
+{
+ "paper_id": "poq-nfae021",
+ "doi": "10.1093/poq/nfae021",
+ "short": "Multilevel regression across 25 countries linking trust in media sources and press freedom to citizen-versus-expert gaps in perceived electoral integrity",
+ "reading_record": "claude/reading_records/poq-nfae021.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Cross-national opt-in survey in 25 countries combined with expert integrity scores to measure misperception of electoral integrity and relate it to trust in different media sources",
+   "error_source": [
+    "REP.selection.nonprob",
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.model.multilevel",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.invariance",
+    "A.ignorable",
+    "A.cardinal_scale",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Kantar 25-country online survey, Feb 2023 (public replication data on OSF)",
+    "Electoral Integrity Project expert survey (public)",
+    "Reporters Without Borders World Press Freedom Index 2022 (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Cross-level interaction evidence that press freedom moderates the effect of trust in traditional and social media, including a sign reversal for social media at low freedom",
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.multilevel",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.independent_units",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Kantar 25-country online survey, Feb 2023 (public replication data on OSF)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Trust in traditional media (national, local) decreases misperceptions of electoral integrity",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Trust in social media increases misperceptions of electoral integrity",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Both effects are smaller under restricted press freedom and the social media effect reverses at low press freedom",
+   "properties": [
+    "P.generalizability",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Countries with lower media freedom have more unduly positive citizens (r = -0.37, p < 0.10 across 25 countries)",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Findings are generalizable given the robustness of the results",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Correlational design; reverse causation and selective exposure not ruled out, and trust is only a proxy for exposure to misinformation",
+   "concerns": [
+    "A.proxy_valid",
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Opt-in pool with 21.5 percent overall response, representative only on age and gender, unweighted analysis",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Outcome is the absolute citizen-expert gap but hypotheses are directional; signed shifts and absolute gap are conflated",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Only 25 countries for cross-level interactions; inference with few clusters and no small-sample correction; weak p < 0.10 country-level correlation called support",
+   "concerns": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Scale comparability across languages and between citizens and experts is assumed, not tested",
+   "concerns": [
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L6",
+   "text": "Reporting inconsistencies: social media coefficient 0.74 in table versus 0.75 in text, text on sign of the traditional media interaction contradicts table, implausible age SD, unreported robustness",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of Type I error and interval coverage for a cross-level interaction with 25 countries, random slopes and ICC 0.11, comparing Wald, Kenward-Roger and cluster-level (country-bootstrap) inference",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.multilevel",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Closed-form analysis of the folded-normal mean E|D| when D is signed misperception with negative mean: show how a covariate that shifts the mean of D toward zero reduces absolute misperception, and derive when the slope of E|D| changes sign, to show which of the reported reversals can arise from the absolute-value outcome alone",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Sensitivity of the trust coefficients to an unobserved confounder (prior political beliefs) via robustness values and omitted-variable-bias bounds, using the published coefficients and standard errors and the replication data",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1",
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Partial identification bounds on the national-media and social-media trust slopes under selection into the opt-in panel, with response rate 21.5 percent and a sensitivity parameter on outcome-dependent response",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse.unit_mnar"
+   ],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Multi-group confirmatory factor analysis of the 10-item integrity scale across the 25 countries (configural, metric, scalar invariance) using the public replication data, and its effect on the country ranking of citizen-expert gaps",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "uses": [
+    "EST.model.latent",
+    "TEST.reliability"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.invariance",
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

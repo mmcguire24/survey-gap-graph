@@ -1,0 +1,308 @@
+{
+ "paper_id": "poq-nfae020",
+ "doi": "10.1093/poq/nfae020",
+ "short": "Cross-sectional ordinal-logit analysis of populism, ideology and media exposure as correlates of trust in mail voting in two Canadian online quota panels, read as a Trump effect",
+ "reading_record": "claude/reading_records/poq-nfae020.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Evidence from the 2021 CES and DCS that populist attitudes, especially on the right, and media exposure interactions are associated with lower trust in voting by mail",
+   "error_source": [
+    "REP.selection.nonprob",
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.weight",
+    "EST.model.latent"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.cardinal_scale",
+    "A.unidimensional",
+    "A.proxy_valid",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "Canadian Election Study 2021 (public)",
+    "Democracy Checkup Survey 2021 (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Quebec versus rest of Canada comparison used as a natural experiment for the role of US media exposure",
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.invariance",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Canadian Election Study 2021 (public)",
+    "Democracy Checkup Survey 2021 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Populist orientations are associated with lower trust in voting by mail in both surveys",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Association is stronger among right-leaning respondents (CES p 0.002; DCS p 0.078)",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Political media exposure amplifies the association of populism with distrust",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Amplification is significantly weaker in Quebec, attributed to less US media exposure",
+   "properties": [
+    "P.causal",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Findings indicate cross-border diffusion of Trump's claims into Canada",
+   "properties": [
+    "P.causal",
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Cross-sectional data with no pre-2020 baseline, so a Trump-specific effect is not separated from prior partisan and populist differences",
+   "concerns": [
+    "A.ignorable",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Quebec vs rest of Canada difference tested by significant vs nonsignificant subgroup estimates, not by a formal interaction test",
+   "concerns": [
+    "P.test_validity",
+    "A.invariance"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Quota-based online panel with proprietary weights; nominal p-values from weighted ordinal logit, large listwise deletion, and no multiplicity control",
+   "concerns": [
+    "A.ignorable",
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Inconsistencies between text and tables (DCS interaction variable, outcome coding, table A3 references, p-value thresholds)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Interaction in ordinal logit odds ratios is scale dependent and self-reported media exposure and PCA populism index are imperfect measures",
+   "concerns": [
+    "A.cardinal_scale",
+    "A.proxy_valid",
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Fit a pooled ordinal logit on public CES data with a three-way interaction populism x news engagement x Quebec, and test whether the Quebec difference in amplification is nonzero (Wald test, design-weighted), contrasting it with the two separate-subgroup significance verdicts",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.glm",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Sensitivity analysis for unmeasured confounding of the populism-trust association (omitted-variable bias bounds in the ordinal-logit or OLS version, e.g. robustness value), showing how strong a confounder would have to be to nullify the CES Model 1 odds ratio of 0.697",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation and proof that interaction significance in ordinal logit odds-ratio scale can differ in sign and significance from the interaction on the probability or latent-mean scale, calibrated to the reported CES and DCS parameters",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.cardinal_scale",
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation of coverage and Type I error of weighted ordinal-logit Wald tests with design-effect-ignorant standard errors when the sample is a quota panel with unequal weights and nonignorable selection into the panel",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Compare listwise-deletion estimates of the populism and interaction coefficients with multiple-imputation estimates on public CES and DCS files, with a tipping-point check on missingness driven by the ideology and income items",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.nonresponse.item"
+   ],
+   "uses": [
+    "EST.impute",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

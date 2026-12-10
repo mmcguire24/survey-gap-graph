@@ -1,0 +1,354 @@
+{
+ "paper_id": "poq-nfae044",
+ "doi": "10.1093/poq/nfae044",
+ "short": "Linked survey and web-tracking data on three 2018 opt-in panels: older Americans visit more dubious sites, discern false news no worse, and show stronger congeniality bias and higher hyperpartisan credulity",
+ "reading_record": "claude/reading_records/poq-nfae044.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Within-sample replication of the age gap in dubious-news visits (trace data) and the null age gap in false-news discernment (survey task), using the same respondents",
+   "error_source": [
+    "REP.integration",
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.weight.calibration"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.correct_spec",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "YouGov 2018 midterm panels (3 surveys, N=9,944) with RealityMine web-tracking subset (n=4484); replication data on OSF"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Randomized test of whether a Facebook digital-literacy tips intervention works differently by age group",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.no_carryover"
+   ],
+   "datasets": [
+    "YouGov November/December 2018 survey (N=4,907 wave 1)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Evidence that age gradients in affective polarization, congeniality bias and credulity toward hyperpartisan (not false) headlines are consistent with a partisanship account and a stimulus-selection account of the survey-trace discrepancy",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.cardinal_scale",
+    "A.no_classification_error",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "YouGov 2018 headline-rating tasks (24 unique headlines), feeling thermometers"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Respondents 60+ visit more dubious and mainstream news domains than those 18-29, after controls",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Older respondents are no worse at discerning mainstream from false headlines",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The literacy intervention is not more effective among older respondents, so a literacy deficit is unlikely to be the primary driver",
+   "properties": [
+    "P.causal",
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Older respondents show more affective polarization and stronger congeniality bias in headline accuracy ratings",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "Older respondents rate hyperpartisan headlines as more accurate and discern mainstream from hyperpartisan content worse, which helps explain the gap between survey and trace studies",
+   "properties": [
+    "P.validity",
+    "P.test_validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL6",
+   "text": "Calcified partisanship, not digital illiteracy, is a key driver of older Americans' engagement with dubious news",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Only a subset opted into web-tracking (22% to 76% by survey) and no adjustment or bounds for selection into tracking are given; samples are opt-in",
+   "concerns": [
+    "A.ignorable",
+    "A.overlap"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Programming error exposed all respondents in two surveys to the literacy tips, contaminating pooled accuracy and discernment models",
+   "concerns": [
+    "A.random_assignment"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Null age-by-tips interaction is read as absence of heterogeneity without equivalence testing or power analysis",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Many starred coefficients across tables with no multiplicity control, and mixed statements about pre-registration",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L5",
+   "text": "Age, period and cohort effects are confounded within 2018 cross-sections, yet results are interpreted as life-course effects",
+   "concerns": [
+    "A.identifying_constraint"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L6",
+   "text": "Only four hyperpartisan headlines; inference treats headlines as fixed and clusters only by respondent",
+   "concerns": [
+    "A.independent_units",
+    "P.coverage"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L7",
+   "text": "Reported counts and summary labels are not fully consistent (respondent totals, tracking n, Table 1 label versus Table 6 wave 1)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C3"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Manski-type worst-case and Lee-type trimming bounds on the age 60+ coefficient for dubious-site visits, using the published tracking participation rates (76%, 63%, 22%) and the published coefficient and standard error, as a function of how far tracking opt-in may depend on the outcome",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Recompute two-sided p-values from the published coefficients and standard errors in Tables 2-7, apply Holm and Benjamini-Hochberg within families (visits, discernment, congeniality, hyperpartisan), and report which age-group findings survive",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L4",
+    "L7"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Equivalence (TOST) test and minimum detectable effect for the age-by-tips interaction on discernment using the published interaction estimates and standard errors in Table 4, to find which heterogeneity sizes the null excludes",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Monte Carlo study of coverage of respondent-clustered, headline-fixed-effect OLS confidence intervals for the age gap in hyperpartisan accuracy when headline effects are random and only four hyperpartisan headlines are drawn, compared with crossed random-effects and two-way cluster-robust intervals",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L6"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Show that in a single-year cross-section age and birth cohort are collinear, and derive the range of age-gradient estimates compatible with a bounded cohort effect for the affective polarization gap between 60+ and 18-29",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "THEORY"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL6"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

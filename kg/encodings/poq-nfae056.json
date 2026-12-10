@@ -1,0 +1,258 @@
+{
+ "paper_id": "poq-nfae056",
+ "doi": "10.1093/poq/nfae056",
+ "short": "Survey experiment in Germany 2022: four threats randomised, anger-mediated effects on populism and political support",
+ "reading_record": "claude/reading_records/poq-nfae056.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Randomised multi-threat survey experiment with OLS causal mediation estimating anger-mediated effects of four salient threats on populist attitudes and five layers of political support",
+   "error_source": [
+    "REP.selection.nonprob",
+    "MEAS.instrument.order"
+   ],
+   "structure": [
+    "S.experiment",
+    "S.identification"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.effect",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.ignorable",
+    "A.correct_spec",
+    "A.proxy_valid",
+    "A.cardinal_scale"
+   ],
+   "datasets": [
+    "German threat survey experiment 2022, Kantar online (access not stated)",
+    "Six-country repeated cross-section 2020-2022 (access not stated)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Responsibility attribution to the domestic political system is the key condition for threat-induced anger to erode political support",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Noxiousness amplifies the erosion when responsibility is attributed but does not produce it alone",
+   "properties": [
+    "P.causal",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Anger increases populist attitudes in every threat scenario",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "The four threats are correctly classified as high or low noxiousness and responsibility via anger and government-cannot-solve-problems items",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Mediator-outcome link not randomised; sequential ignorability untestable and no sensitivity analysis reported",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Threat characteristics are confounded with threat identity; only four threats and no factorial variation",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Many outcome-by-threat tests without multiplicity control; significance contrasts used instead of tests of differences between threats; preregistration mismatch",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Non-probability online sample and single wave; limited generalisability",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Arm counts and sample size not fully consistent (N=2,414 versus arm sizes) and attrition after assignment not analysed",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Bounds on the anger-mediated effect (natural indirect effect) as a function of the correlation between the mediator and outcome error terms, computed from the paper's three-equation model; find the correlation at which each threat's effect on political support crosses zero",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation of the type I error and family-wise error of the 24 outcome-by-threat mediation tests under a global null, with Holm and Benjamini-Hochberg corrections, plus power of a direct test of equality of mediated effects between a high-responsibility and a low-responsibility threat at N about 480 per arm",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Identification result showing which of the noxiousness and responsibility effects are separately identified when only four threats vary the two binary characteristics, and the extra restrictions (additivity, no threat-specific effect) needed for a factorial contrast",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Partial-identification bounds on arm contrasts when 115 post-assignment non-consenters are allowed to be nonignorable by arm (Lee-type trimming bounds, with arm sizes as printed)",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.random_assignment"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Monte Carlo study of the bias of the OLS product-of-coefficients mediation estimate when anger is a noisy proxy of a latent emotion (measurement error in the mediator) alongside correlated fear",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "paper_id": "poq-nfae019",
+ "doi": "10.1093/poq/nfae019",
+ "short": "Panel of 2,200 tracked Brazilian internet users: legacy news use and trust linked to fewer false electoral beliefs",
+ "reading_record": "claude/reading_records/poq-nfae019.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Combine browser/app tracking data with a four-wave panel survey to relate legacy, digital-born news and platform use to belief in electoral misinformation, with trust in news as moderator and outcome",
+   "error_source": [
+    "MEAS.instrument",
+    "REP.selection.nonprob",
+    "REP.nonresponse.attrition"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.process"
+   ],
+   "methods": [
+    "EST.model.multilevel",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.correct_spec",
+    "A.cardinal_scale",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Netquest Brazil tracking plus four-wave survey, 2,200 panelists, 2022 (restricted; replication data on OSF)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "More legacy news use is associated with fewer false electoral claims believed over time, controlling for covariates",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Digital-born news use and platform use show null or inconsistent associations with belief",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Trust in news moderates the legacy-use association (H4) and belief lowers trust in legacy news (H5)",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Attrition was not disproportionately concentrated in any demographic group, so growth-curve estimates are not distorted",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Observational design with possible omitted variables and reverse causation, yet causal language is used",
+   "concerns": [
+    "A.ignorable",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Outcome count has 0-2 range in wave 1 and 0-4 later, with items added in wave 2, so growth is not comparable across waves",
+   "concerns": [
+    "A.cardinal_scale",
+    "A.unidimensional"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Many wave-specific coefficients and models tested with no multiplicity control; several p-values near 0.05",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Large attrition (2,200 to 1,321), unweighted opt-in panel more educated and richer than the population; only demographic attrition tested",
+   "concerns": [
+    "A.ignorable",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Digital-born outlets are 4 percent of views so null results may reflect low power; no power analysis",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L6",
+   "text": "Click counts are a proxy for exposure and brand classification is coarse; content is not analyzed",
+   "concerns": [
+    "A.proxy_valid",
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Sensitivity analysis giving the minimum strength of an unmeasured confounder (E-value or omitted-variable-bias bound) needed to nullify the legacy-use by wave coefficients of about -0.15 with SE = 0.04, and a reverse-causation bound from wave 1 belief",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.causal",
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation of the growth-curve model on a 0-2 then 0-4 count built from items with differing prevalence, showing the bias of the wave 1 to 2 slope contrast against an item-response model that links items across waves",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.cardinal_scale",
+    "A.unidimensional"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Family-wise and false-discovery adjusted p-values for the reported wave-by-news-use and three-way interaction coefficients, recomputed from the printed estimates and SEs (including Table 4 wave 2, -0.07 with SE = 0.03)",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Bounds on the legacy-use coefficient under dropout from 2,200 to 1,321 panelists with outcome-dependent attrition (pattern-mixture or Manski bounds) and a closed-form check of when mixed-model estimates stay consistent under MAR",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "EST.model.multilevel"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Minimum detectable effect and equivalence test (TOST) for the digital-born news coefficient, given that digital-born outlets are 4 percent of views and SE about 0.10",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}
