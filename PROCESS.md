@@ -18,6 +18,9 @@ Hard constraint on everything downstream: research questions must be provable ma
 | `kg/fetch_fulltext.py` | Fetches legal open-access full text via OpenAlex into `fulltext/<id>.txt` (gitignored), index in `fulltext/index.json` |
 | `.claude/agents/paper-reader.md` | Sonnet subagent: reads one full text, writes `kg/drafts/<id>.json` |
 | `kg/vocab_brief.py` | Compact vocabulary list with definitions (what the subagent reads instead of `vocab.json`) |
+| `kg/queue_tool.py` | Claims papers and marks them done or skipped in `data/queue.json` (`claim`, `done`, `skip`, `release`, `stats`) |
+| `kg/review_drafts.py` | Compact review view of drafts: questions with tags and anchors, reader notes that claim an error in the paper |
+| `site/export.py` | Exports the graph, cards and records to `site/data/` for the GitHub Pages atlas |
 | `kg/check_draft.py` | No-LLM check of a draft: structure, vocabulary, build.py tag rules, cross-references, numbers grounded in the full text |
 | `kg/drafts/<id>.json` | Draft specs (committed; the source of the record and encoding). `EXAMPLE.json` shows the format |
 | `kg/ingest.py` | Writes `reading_records/<id>.md` and `kg/encodings/<id>.json` from a draft |
@@ -31,6 +34,7 @@ Paper IDs: `jssam-<doi suffix>`, `poq-<doi suffix>`, `jrsssa-<doi suffix>`, `sp-
 ## Step 1 - Get a legal full text (script)
 
 ```bash
+pip install -r requirements.txt                                      # once per container
 python kg/fetch_fulltext.py --status open --journal POQ --limit 50   # or list paper ids
 ```
 
@@ -42,7 +46,7 @@ python kg/fetch_fulltext.py --status open --journal POQ --limit 50   # or list p
 
 ## Step 2 - Draft the record and encoding (paper-reader subagent)
 
-Claim the papers first (see `HANDOFF.md`). Then run one `paper-reader` subagent per paper, several in parallel, each given only the `paper_id`. It reads the whole text, the vocabulary brief and `EXAMPLE.json`, writes `kg/drafts/<id>.json`, runs `check_draft.py` and fixes errors before replying in a few lines.
+Claim the papers first (`python kg/queue_tool.py claim A <ids>`, then commit and push the queue; see `HANDOFF.md`). Then run one `paper-reader` subagent per paper, several in parallel, each given only the `paper_id`. It reads the whole text, the vocabulary brief and `EXAMPLE.json`, writes `kg/drafts/<id>.json`, runs `check_draft.py` and fixes errors before replying in a few lines.
 
 What the draft contains (same as the old reading record and encoding):
 - Front matter: doi, title, authors, journal, date, `source_url`, `source_version` (say plainly if it is a preprint), `read_method`, `gaps_in_reading` (figures, supplements, garbled tables).
@@ -58,12 +62,12 @@ python kg/check_draft.py kg/drafts/<id>.json ...
 python kg/ingest.py kg/drafts/<id>.json ...
 ```
 
-Review each draft from a compact view (questions, limitations, reader notes), not the whole file. Check:
+Review each draft from a compact view, not the whole file: `python kg/review_drafts.py <ids>` (add `--full-notes` for every reader note). Check:
 - Questions are specific and provable, and at least two link to a limitation or claim. Generic audits (multiplicity correction, TOST, Lee bounds) are fine only when nothing paper-specific is provable.
 - Any `[reader note]` that says the paper contains an error: verify it against `fulltext/<id>.txt` with grep before accepting.
 - Authors present (fill from OpenAlex if empty), tags plausible (watch for terms used outside their definition).
 
-Fix small problems in the draft JSON yourself and re-ingest; send a paper back to a new subagent only if the draft is unusable. Then mark the paper `done` in the queue.
+Fix small problems in the draft JSON yourself and re-ingest; send a paper back to a new subagent only if the draft is unusable. Then mark the papers done: `python kg/queue_tool.py done <ids>` (or `skip <id> --note "..."` if no legal text).
 
 ## Step 4 - Rebuild the graph
 
@@ -95,5 +99,6 @@ Check every formula on a card numerically before committing it.
 ## Then
 
 - Write `data/verification/<agent>-<batch>.json` (ids, source URLs, versions).
+- Refresh the website: `python site/export.py` (after `build.py` and `gapcards.py`) and commit `site/data/`. It is the one generated output that is committed; pushing it to `main` redeploys the GitHub Pages atlas. Agent A runs it at the end of each batch.
 - Commit and push (see `HANDOFF.md`); never commit generated files or `fulltext/`.
 - Tell the user what changed in two or three lines: papers added, new terms, new or moved shortlist cards.
