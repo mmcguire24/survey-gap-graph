@@ -1,0 +1,218 @@
+{
+ "paper_id": "poq-nfad034",
+ "doi": "10.1093/poq/nfad034",
+ "short": "Vignette experiment on German panel: mouse-tracking in consent lowers willingness to participate; joint consent yields more mouse data than separate opt-in; stated purposes do not help",
+ "reading_record": "claude/reading_records/poq-nfad034.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Randomized vignette evidence on how consent structure and stated purpose affect willingness to participate in a survey with mouse-tracking paradata",
+   "error_source": [
+    "REP.nonresponse",
+    "MEAS.sensitive"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.effect",
+    "E.response_rate"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.truthful_reports",
+    "A.cardinal_scale"
+   ],
+   "datasets": [
+    "Respondi online panel vignette study, n=1498, July 2019 (public on OSF)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Including mouse-tracking in the study description reduces willingness to participate",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Joint consent gives a larger share willing to both participate and give mouse data than a separate opt-in, while separate opt-in maximizes participation",
+   "properties": [
+    "P.causal",
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Stating a purpose for mouse-tracking does not raise and may lower willingness to consent",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Hypothetical vignette; stated willingness may not match real consent or participation",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Dichotomization at the midpoint and interval treatment of 0-10 scale make consent rates threshold dependent",
+   "concerns": [
+    "A.cardinal_scale"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Many purpose contrasts tested without multiplicity control; borderline p-values interpreted as effects",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Null purpose effects are not backed by power or equivalence analysis",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Opt-in panel sample and no assessment of nonresponse bias in substantive survey estimates from differential consent",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Recompute Holm and Benjamini-Hochberg adjusted p-values for the eight purpose contrasts in Tables 2 and 3 (linear and logistic) from the published p-values, and determine which stated purpose effects survive",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "From the published confidence intervals, compute the minimum detectable effect and TOST equivalence bounds for the null purpose contrasts, giving the largest benefit of a stated purpose that the data exclude",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of a latent ordinal willingness model showing how the joint-versus-separate overall consent gap (75% vs 62%) varies with the dichotomization cut-off and the mapping from 0-10 to real consent",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.response_rate"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Trimming (Lee) and Manski-type bounds on a substantive outcome mean when participation differs between joint and separate consent arms, as a function of the observed participation gap of 86% versus 75%",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse.unit_mnar"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

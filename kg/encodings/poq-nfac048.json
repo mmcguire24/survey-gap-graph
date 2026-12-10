@@ -1,0 +1,263 @@
+{
+ "paper_id": "poq-nfac048",
+ "doi": "10.1093/poq/nfac048",
+ "short": "Attention checks validated against voter records: failers misreport more, but dropping them helps only when attention is unrelated to the outcome",
+ "reading_record": "claude/reading_records/poq-nfac048.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Validation of IRI and IMC attention checks against administrative voter file data for turnout and mode of voting",
+   "error_source": [
+    "MEAS.validity",
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "DETECT.rules",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.detector_rates",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.truthful_reports",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Orange County Registrar of Voters file linked to 2018 email survey (restricted)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Empirical comparison of bias, standard error and RMSE when dropping inattentive respondents versus keeping all, by whether attention correlates with the outcome",
+   "error_source": [
+    "MEAS.validity",
+    "REP.selection"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "DETECT.rules"
+   ],
+   "estimands": [
+    "E.composition",
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Orange County Registrar of Voters file linked to 2018 email survey (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Respondents failing IRI or IMC checks misreport turnout and mode of voting more than those passing",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Attention is positively related to validated turnout but unrelated to validated mode of voting",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Dropping inattentive respondents does not reduce turnout bias but reduces bias and RMSE for by-mail share; the best strategy depends on correlation of attention with the outcome",
+   "properties": [
+    "P.validity",
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "IMC screens more aggressively than IRI",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Pass or fail on a check is treated as true attention; classification error of the checks is not modeled",
+   "concerns": [
+    "A.proxy_valid",
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Opt-in style respondents from an email-only frame (6,952 of 531,777 invited) with no weights or nonresponse adjustment; generalization to other surveys asserted",
+   "concerns": [
+    "A.ignorable",
+    "P.generalizability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Many unadjusted comparisons across six elections and two checks; significance statements lack multiplicity control",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Bias-variance tradeoff stated verbally without a formal condition; reference population for bias is not clear in the text",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Derive a closed-form condition under which the passers-only mean has lower MSE than the all-respondent mean, in terms of failer share, difference in true means between groups, group misreport rates and sample size; show the switch point in the correlation of attention with the outcome",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "uses": [
+    "THEORY.decision",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Bounds on the true failer-versus-passer misreport gap and on turnout when the attention check has sensitivity and specificity known only within an interval",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.no_classification_error",
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation calibrated to the published failure rates (15 percent IRI, 45 percent IMC) and misreport and turnout gaps comparing dropping failers, propensity reweighting of passers to the full sample and attention-adjusted regression, on bias and RMSE",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.validity",
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.prop"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Familywise error and false discovery rate of the pass-fail contrasts across six elections and two checks using Holm and Benjamini-Hochberg, with a simulation of dependence induced by repeated measures on the same respondents",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

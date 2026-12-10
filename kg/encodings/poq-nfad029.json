@@ -1,0 +1,252 @@
+{
+ "paper_id": "poq-nfad029",
+ "doi": "10.1093/poq/nfad029",
+ "short": "Region fixed-effects logit of EU trust on social media use, interacted with regional broadband, Eurobarometer 2019",
+ "reading_record": "claude/reading_records/poq-nfad029.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Cross-national, cross-level interaction analysis of social media use, EU-information source and trust in social media with regional broadband access on trust in the EU",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.model.multilevel"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.truthful_reports",
+    "A.independent_units",
+    "A.invariance"
+   ],
+   "datasets": [
+    "Eurobarometer 92.3 (public)",
+    "Eurostat regional broadband TGS00048 (public)",
+    "Ookla open mobile speed data (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Higher social media use is associated with lower EU trust",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The negative associations of social media use, EU information from social media and trust in social media are stronger in regions with higher broadband access",
+   "properties": [
+    "P.generalizability",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Findings are suggestive of harm from negative discourse and disinformation on social media",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Results are robust to using mobile download speed in place of broadband",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Cross-sectional observational data; reverse causality and confounding not addressed",
+   "concerns": [
+    "P.causal",
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Self-reported social media use and binary trust items may be mismeasured and not comparable across countries",
+   "concerns": [
+    "A.truthful_reports",
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Unweighted analysis; standard errors with a region-level moderator not stated as clustered; no multiplicity control over several hypotheses",
+   "concerns": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Text causal wording conflicts with stated non-causal conclusion, and the garbled/summary reporting of the interaction magnitudes (13.8 percent) lacks stated scale",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of a logit with individual-level exposure interacted with a region-level moderator having about 200 regions: compare coverage of robust, region-clustered and wild-cluster-bootstrap standard errors for the interaction term",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Sensitivity bounds (E-value or omitted-variable bias with partial R2 benchmarks) for the main social media coefficient given unobserved Euroscepticism driving both usage and distrust",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1",
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Holm and Benjamini-Hochberg adjustment of the reported interaction p-values across all hypotheses and the mobile-speed replication, with the number of tests counted from the published tables",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2",
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Derive the average marginal effect and its delta-method variance for a logit interaction with a continuous region-level moderator, and recompute the 13.8 percent contrast on the probability scale from replication data",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.reporting",
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Reanalysis with Eurobarometer design weights to show how weighted versus unweighted logit interaction estimates differ under heterogeneous effects across countries",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.weight",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "paper_id": "poq-nfad006",
+ "doi": "10.1093/poq/nfad006",
+ "short": "Preregistered ratings-style conjoint on opt-in panels in the US, UK and Israel: which incident attributes make the public label an attack cyberterrorism",
+ "reading_record": "claude/reading_records/poq-nfad006.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Conjoint estimates of the effect of five incident attributes on public labeling of a cyberattack as cyberterrorism, pooled and by country",
+   "error_source": [
+    "REP.selection.nonprob",
+    "MEAS.instrument.order"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm",
+    "EST.variance"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.no_carryover",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Cyberterrorism conjoint, MTurk/Prolific/Midgam, 2020 (public replication data)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Cross-national comparison of attribute effects using marginal-means differences, concluding the public view is uniform",
+   "error_source": [
+    "MEAS.instrument.crosscultural",
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.experiment",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "TEST.classical",
+    "EVAL.experiment"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.invariance",
+    "A.random_assignment"
+   ],
+   "datasets": [
+    "Cyberterrorism conjoint, MTurk/Prolific/Midgam, 2020 (public replication data)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Unknown actors and hacker collectives or individuals are less likely to be labeled cyberterrorism than a foreign country",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Theft and release of sensitive data raises the cyberterrorism label more than explosions",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Public views are uniform across the US, UK and Israel",
+   "properties": [
+    "P.generalizability",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Reported sample sizes and observation counts are consistent (21,238 scenarios from 3,036 respondents)",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Country confounded with opt-in platform and vendor; no weighting or population benchmark, so national publics are not identified",
+   "concerns": [
+    "A.ignorable",
+    "A.invariance"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Uniformity inferred from non-significant differences with no equivalence test or multiplicity control over about 26 comparisons",
+   "concerns": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Only reCAPTCHA used for bot and attention screening; speeders retained; no sensitivity analysis",
+   "concerns": [
+    "A.proxy_valid",
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Headline comparison of data theft versus explosions lacks a direct contrast test; AMCEs depend on baseline levels",
+   "concerns": [
+    "P.test_validity",
+    "P.stability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Observation counts in text, captions and country totals do not reconcile (3,036 respondents times seven ratings differs from 21,238)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Equivalence test for cross-country AMCE differences using the published estimates and standard errors in Tables B1-B3: compute TOST p values and the smallest margin at which each of the 21 differences is declared equivalent, with Holm correction",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Direct Wald contrast of sensitive-data theft versus major explosion under respondent-clustered covariance, with a simulation of its size and power at the reported cluster count and effect sizes",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Sensitivity bounds on the pooled AMCEs when a share of respondents answer at random (bots or inattentive), showing attenuation of AMCE toward zero as a function of the contamination rate and what it does to cross-country similarity",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.validity.fraud_ai"
+   ],
+   "uses": [
+    "EST.model.mixture",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Partial identification of national-public AMCEs under platform selection: bounds on country-level effects if effects differ between panel members and nonmembers by a stated amount",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Reconcile reported counts: enumerate which combination of per-respondent ratings and exclusions yields 21,238 observations, and propagate the discrepancy to the standard errors by a simulation",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

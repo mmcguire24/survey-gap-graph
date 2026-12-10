@@ -1,0 +1,291 @@
+{
+ "paper_id": "poq-nfad011",
+ "doi": "10.1093/poq/nfad011",
+ "short": "Two Lucid selection experiments: expertise cues widen the woman-man gap in news source selection, but partisan cues swamp it",
+ "reading_record": "claude/reading_records/poq-nfad011.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Paired-headline selection experiments crossing source expertise and gender across six gender-stereotyped issues, showing women gain less from expertise and lose more from lacking it",
+   "error_source": [
+    "MEAS.instrument.order",
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm",
+    "EST.model.multilevel"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.no_carryover",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Lucid Study 1 (525 respondents, 2019; replication data public on OSF)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Adding network-based partisan cues (Fox News or MSNBC) shows partisan congruence dominates gender in article selection",
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.multilevel"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.no_carryover"
+   ],
+   "datasets": [
+    "Lucid Study 2 (804 respondents, 2020; replication data public on OSF)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "High-expertise sources are selected more and low-expertise sources less than control",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Expertise cues widen the gender gap in selection (smaller gain and larger loss for women)",
+   "properties": [
+    "P.causal",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The pattern is consistent across masculine- and feminine-stereotyped issues and respondent gender",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Partisan cues overwhelm gender effects on selection in Study 2",
+   "properties": [
+    "P.causal",
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Lucid census-matched samples give results representative of the US population",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No direct interaction test of gender by expertise; significance of gaps within strata is compared informally",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Tables are internally inconsistent (gap values, p-values, cell sizes, negative standard errors)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Null gender effect in Study 2 asserted without power or equivalence analysis",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Repeated within-subject exposure to six headline sets may produce carryover and demand effects",
+   "concerns": [
+    "A.no_carryover"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Opt-in Lucid sample treated as representative; no weighting or sensitivity to selection",
+   "concerns": [
+    "P.generalizability",
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L6",
+   "text": "Many hypothesis tests across issues and subgroups without multiplicity control",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Derive the variance of the gender-by-expertise interaction contrast (difference of gender gaps between high-expertise and control) from the published cell proportions and n, and test whether the gaps differ across strata",
+   "structure": [
+    "S.experiment"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.classical",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Recompute Table 3 to 8 quantities (gaps, n, cell sums, standard errors) from the printed cells and report which are arithmetically inconsistent",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Equivalence test and minimum detectable gender effect for Study 2 cell contrasts, using printed cell sizes of about 330 to 390 and binomial variance",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Holm and Benjamini-Hochberg adjusted significance for the family of gender-gap tests across control, high, low and issue subgroups from the published gaps and cell sizes",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L6"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Simulation of the variance inflation of repeated-measures paired choice with random respondent effects, to show when observation-level tests overstate significance and how a respondent-cluster bootstrap corrects it",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

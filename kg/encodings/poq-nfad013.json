@@ -1,0 +1,338 @@
+{
+ "paper_id": "poq-nfad013",
+ "doi": "10.1093/poq/nfad013",
+ "short": "Random sampling of 80 news items from a defined population of political news to test ideological asymmetries in truth discernment and bias in a quota sample of US adults",
+ "reading_record": "claude/reading_records/poq-nfad013.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Defines a population of political news and samples stimuli from Google News and fact-check archives rather than hand-selecting balanced items",
+   "error_source": [
+    "REP.selection.frame",
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.weight.calibration"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Google News API collection Oct 2019 to May 2020 (public API, 775,282 items)",
+    "Fact-check archives Snopes, PolitiFact, Truth or Fiction (710 items, public)",
+    "Dynata quota survey June 2020 (n = 1,393, availability unclear)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Reanalysis showing a published truth-discernment asymmetry depends on which headlines are subsampled",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.simulation",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Pennycook and Rand (2019) Study 2 public data"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Simulation of selective exposure by resampling subject-item encounters",
+   "error_source": [
+    "REP.selection"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.simulation",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.homogeneous"
+   ],
+   "datasets": [
+    "Dynata quota survey June 2020 (n = 1,393, availability unclear)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Conservatives are less truth-discerning than liberals in the sampled news supply",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Liberals show greater congruence bias than conservatives",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The 80 randomly sampled items represent the population of political news",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Selecting a small balanced set of headlines yields unstable asymmetry conclusions",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Reported tests give valid inference with two-way clustering on subjects and items",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL6",
+   "text": "Table 1 results and text counts are internally consistent",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Frame is two non-probability collections with unknown inclusion probabilities and omitted misinformation; truth is confounded with source",
+   "concerns": [
+    "A.ignorable",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Item valence from opt-in raters and congruence derived from it are treated as error-free",
+   "concerns": [
+    "A.no_classification_error",
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Only 80 items, so item-level clustered variance rests on few clusters and many tests lack multiplicity control",
+   "concerns": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Reported SE, p-values and observation counts in Table 1 and text do not agree",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Selective exposure simulation assumes identical exposure within group and gives no sampling uncertainty",
+   "concerns": [
+    "A.homogeneous",
+    "P.coverage"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L6",
+   "text": "Belief scale treated as interval; ideology gradient assumed linear",
+   "concerns": [
+    "A.cardinal_scale",
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Item-cluster-robust inference with 80 items: simulate the coverage of two-way clustered sandwich standard errors versus wild cluster bootstrap and a crossed random-effects model for the ideology by truth interaction, as functions of the number of items",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Bound the attenuation of the congruence by ideology interaction when item valence is a mean of about 10-rater noisy ratings with raters' own ideology, via classical measurement error and a simulation-extrapolation correction",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Partial identification of the population-level discernment gap when sampled items are a nonrandom frame subset: Manski-type bounds over unknown item inclusion probabilities, and IPW with sensitivity parameters for fact-checker selection",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Show analytically which p-value and SE combinations in Table 1 are mutually consistent with the stated coefficients and the predicted discernment values 1.13 and 0.6, and recover the plausible SE for ideology*truth",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL6"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Variance decomposition of the selective-exposure simulation: bootstrap over items and respondents to add sampling uncertainty to the 200 resampled estimates and test whether 1.05 versus 1.13 differs from zero",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.homogeneous"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}
