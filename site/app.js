@@ -16,6 +16,8 @@ const paperOf = id => { const m = /^(?:contribution|claim|limitation|question|pa
 const recordUrl = path => path ? REPO + path.replace(/^claude\//, '') : '';
 const doiUrl = doi => doi ? 'https://doi.org/' + encodeURIComponent(doi).replace(/%2F/g, '/') : '';
 const paperTitle = pid => paperById.get(pid)?.title || nodeById.get('paper:' + pid)?.label || pid;
+const ic = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const tierLabel = t => t === 'reject' ? 'Rejected' : t === 'pending' ? 'Pending' : 'Tier ' + esc(String(t).toUpperCase());
 const fmtDate = iso => { const d = new Date(iso + 'T00:00:00'); return isNaN(d) ? iso : d.toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'}); };
 
 async function init() {
@@ -45,15 +47,14 @@ function renderStats() {
   const s = graph.stats, papersEncoded = meta.papers_encoded ?? s.papers;
   const leadsTotal = meta.leads_total ?? (graph.ranked || []).length;
   const leadsCovered = leadsTotal - (meta.leads_uncovered ?? 0);
-  $('#stat-grid').innerHTML = [[papersEncoded, 'Papers encoded in the graph'], [s.nodes.toLocaleString(), 'Graph nodes'], [s.edges.toLocaleString(), 'Relationships'], [cards.length, 'Research gap cards']]
-    .map(x => `<div class="stat-card"><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('');
+  const fig = x => `<div><dt>${x[1]}</dt><dd>${x[0]}</dd></div>`;
+  $('#stat-grid').innerHTML = [[papersEncoded, 'Papers read'], [cards.length, 'Gap cards'], [s.nodes.toLocaleString(), 'Graph nodes'], [s.edges.toLocaleString(), 'Links']].map(fig).join('');
   $('#graph-count').textContent = s.nodes.toLocaleString();
   $('#gap-count').textContent = cards.length;
   $('#catalogue-count').textContent = papers.length;
-  if (meta.generated) $('#snapshot-date').textContent = 'Repository snapshot · ' + fmtDate(meta.generated);
+  if (meta.generated) $('#snapshot-date').textContent = 'Updated ' + fmtDate(meta.generated);
   const count = t => cards.filter(c => c.tier === t).length;
-  $('#gap-summary').innerHTML = [[count('A'), 'Tier A · highest closability'], [count('B'), 'Tier B · passing cards'], [cards.filter(c => c.shortlisted).length, 'Current shortlist'], [`${leadsCovered} / ${leadsTotal}`, 'Graph leads covered']]
-    .map(x => `<div class="mini-stat"><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('');
+  $('#gap-summary').innerHTML = [[count('A'), 'Tier A'], [count('B'), 'Tier B'], [cards.filter(c => c.shortlisted).length, 'Shortlisted'], [`${leadsCovered}/${leadsTotal}`, 'Leads accounted for']].map(fig).join('');
 }
 
 function fillFaq() {
@@ -113,17 +114,17 @@ async function ensureGraph() {
     container: $('#cy'), elements: [], wheelSensitivity: .25, minZoom: .2, maxZoom: 4,
     hideEdgesOnViewport: true, pixelRatio: 1,
     style: [
-      {selector: 'node', style: {'background-color': 'data(color)', 'label': '', 'font-family': 'DM Sans', 'font-size': 10, 'color': '#29414b', 'text-wrap': 'wrap', 'text-max-width': 120, 'width': 'data(size)', 'height': 'data(size)', 'border-width': 1, 'border-color': '#fff', 'text-valign': 'bottom', 'text-margin-y': 4, 'text-background-color': '#fbfcfb', 'text-background-opacity': .8, 'text-background-padding': 1}},
+      {selector: 'node', style: {'background-color': 'data(color)', 'label': '', 'font-family': 'Inter', 'font-size': 10, 'color': '#1f1b16', 'text-wrap': 'wrap', 'text-max-width': 120, 'width': 'data(size)', 'height': 'data(size)', 'border-width': 1, 'border-color': '#fff', 'text-valign': 'bottom', 'text-margin-y': 4, 'text-background-color': '#fdfbf7', 'text-background-opacity': .8, 'text-background-padding': 1}},
       {selector: 'node[type="paper"]', style: {'shape': 'round-rectangle'}},
       {selector: '.lbl', style: {'label': 'data(short)'}},
-      {selector: '.big', style: {'label': 'data(short)', 'min-zoomed-font-size': 5, 'font-size': 11, 'font-weight': 600}},
-      {selector: 'edge', style: {'width': 'data(width)', 'line-color': '#c9d5d7', 'curve-style': 'haystack', 'haystack-radius': 0, 'opacity': .35}},
+      {selector: '.big', style: {'label': 'data(short)', 'min-zoomed-font-size': 5, 'font-size': 11, 'font-weight': 500}},
+      {selector: 'edge', style: {'width': 'data(width)', 'line-color': '#cfc6b8', 'curve-style': 'haystack', 'haystack-radius': 0, 'opacity': .35}},
       {selector: '.faded', style: {'opacity': .07, 'label': ''}},
       {selector: '.neighbor', style: {'label': 'data(short)', 'z-index': 9}},
       {selector: '.hover', style: {'label': 'data(short)', 'z-index': 20}},
-      {selector: '.highlight', style: {'border-width': 3, 'border-color': '#163b4b', 'label': 'data(short)', 'font-weight': 700, 'z-index': 10}},
-      {selector: '.edge-highlight', style: {'line-color': '#397d77', 'opacity': .9}},
-      {selector: '.match', style: {'border-width': 3, 'border-color': '#bd8b43', 'label': 'data(short)'}},
+      {selector: '.highlight', style: {'border-width': 3, 'border-color': '#1f1b16', 'label': 'data(short)', 'font-weight': 600, 'z-index': 10}},
+      {selector: '.edge-highlight', style: {'line-color': '#1d6b66', 'opacity': .9}},
+      {selector: '.match', style: {'border-width': 3, 'border-color': '#b0651a', 'label': 'data(short)'}},
     ],
   });
   cy.on('tap', 'node', ev => {
@@ -170,7 +171,7 @@ function showMap() {
     };
   }
   loadElements(mapEls.nodes, mapEls.edges, () => { cy.layout({name: 'preset', fit: true, padding: 30}).run(); });
-  setCrumb('<i class="live-dot"></i> MAP · papers and shared concepts');
+  setCrumb('Map of papers and shared concepts');
   $('#reset-graph').style.visibility = 'hidden';
   $('#node-detail').innerHTML = emptyNodeDetail(true);
   runSearch();
@@ -233,12 +234,12 @@ function showFocus(id) {
   const n = nodeById.get(id);
   cy.getElementById(id).addClass('highlight');
   cy.edges().addClass('edge-highlight');
-  setCrumb(`<a href="#graph" class="crumb-back">← MAP</a> <span class="crumb-sep">/</span> <i class="legend-dot" style="background:${colors[n.type]}"></i> ${esc(labels[n.type] || n.type).toUpperCase()} · ${esc(short(n.label))}`);
+  setCrumb(`<a href="#graph" class="crumb-back">${ic('left')}Map</a><span class="crumb-sep">/</span><i class="legend-dot" style="background:${colors[n.type]}"></i><span class="crumb-type">${esc(labels[n.type] || n.type)}</span><span class="crumb-label">${esc(short(n.label))}</span>`);
   $('#reset-graph').style.visibility = 'visible';
   renderNodeDetail(id);
 }
 function emptyNodeDetail(isMap) {
-  return `<div class="empty-detail"><div class="empty-glyph">◉</div><strong>Select a node</strong><p>${isMap ? 'Large nodes are shared concepts; small squares are papers. Select one to see its links.' : 'Node details and connected records will appear here.'}</p></div>`;
+  return `<div class="empty-detail"><strong>No node selected</strong><p>${isMap ? 'Circles are shared concepts, sized by how many papers use them. Small squares are papers.' : 'Details and connected records appear here.'}</p></div>`;
 }
 function renderNodeDetail(id) {
   const d = nodeById.get(id) || {};
@@ -248,22 +249,22 @@ function renderNodeDetail(id) {
   const pid = d.type === 'paper' ? id.slice(6) : paperOf(id), paper = pid ? paperById.get(pid) : null;
   const relatedCards = pid ? cards.filter(c => (c.card.anchors || []).some(a => a.paper === pid && (d.type === 'paper' || id.endsWith(':' + a.ref)))) : [];
   const actions = [];
-  if (mode === 'map') actions.push(`<a class="primary-link" href="#graph/${encodeURIComponent(id)}">Open neighbourhood →</a>`);
-  if (pid && paper?.encoded) actions.push(`<a class="primary-link alt" href="#paper/${esc(pid)}">${d.type === 'paper' ? 'Open paper details →' : 'Open its paper →'}</a>`);
-  if (d.reading_record) actions.push(`<a href="${esc(recordUrl(d.reading_record))}" target="_blank" rel="noopener">Reading record ↗</a>`);
-  if (d.type === 'paper' && paper?.doi) actions.push(`<a href="${esc(doiUrl(paper.doi))}" target="_blank" rel="noopener">DOI ${esc(paper.doi)} ↗</a>`);
+  if (mode === 'map') actions.push(`<a class="primary-link" href="#graph/${encodeURIComponent(id)}">Open neighbourhood</a>`);
+  if (pid && paper?.encoded) actions.push(`<a class="primary-link alt" href="#paper/${esc(pid)}">${d.type === 'paper' ? 'Paper summary' : 'Its paper'}</a>`);
+  if (d.reading_record) actions.push(`<a href="${esc(recordUrl(d.reading_record))}" target="_blank" rel="noopener">Reading record${ic('ext')}</a>`);
+  if (d.type === 'paper' && paper?.doi) actions.push(`<a href="${esc(doiUrl(paper.doi))}" target="_blank" rel="noopener">DOI ${esc(paper.doi)}${ic('ext')}</a>`);
   const nav = x => mode === 'map' && !(mapData && mapEls && cy.getElementById(x.id).length) ? `href="#graph/${encodeURIComponent(x.id)}"` : `href="#graph/${encodeURIComponent(x.id)}"`;
   $('#node-detail').innerHTML = `
     <div class="detail-type"><i class="legend-dot" style="background:${colors[d.type] || '#999'}"></i>${esc(labels[d.type] || d.type)}</div>
     <div class="detail-title">${esc(d.label)}</div>
     <div class="detail-copy mono">${esc(id)}</div>
     ${actions.length ? `<div class="detail-section detail-links">${actions.join('')}</div>` : ''}
-    ${pid && d.type !== 'paper' ? `<div class="detail-section"><h4>FROM PAPER</h4><a class="linkish" href="#graph/${encodeURIComponent('paper:' + pid)}">${esc(paperTitle(pid))}</a></div>` : ''}
-    ${d.type === 'paper' && paper ? `<div class="detail-section"><h4>PUBLICATION</h4><p class="detail-copy">${esc(paper.authors || '')}<br>${esc(paper.journal || '')} · ${esc(paper.date || '')}</p></div>` : ''}
-    ${d.status && !d.evidence ? `<div class="detail-section"><h4>VOCABULARY STATUS</h4><p class="detail-copy">${esc(d.status)}</p></div>` : ''}
-    ${d.evidence ? `<div class="detail-section"><h4>EVIDENCE / CLAIM STATUS</h4><p class="detail-copy">${esc(d.evidence)} · ${esc(d.status || '')}</p></div>` : ''}
-    ${relatedCards.length ? `<div class="detail-section"><h4>GAP CARDS ANCHORED HERE · ${relatedCards.length}</h4><div class="link-list">${relatedCards.map(c => `<a class="linkish" href="#gaps/${esc(c.id)}"><b>${esc(c.id)}</b> ${esc(c.title)}</a>`).join('')}</div></div>` : ''}
-    <div class="detail-section"><h4>CONNECTED RECORDS · ${total}</h4><div class="link-list">${Object.entries(groups).sort((a, b) => b[1].length - a[1].length).map(([r, arr]) =>
+    ${pid && d.type !== 'paper' ? `<div class="detail-section"><h4>From paper</h4><a class="linkish" href="#graph/${encodeURIComponent('paper:' + pid)}">${esc(paperTitle(pid))}</a></div>` : ''}
+    ${d.type === 'paper' && paper ? `<div class="detail-section"><h4>Publication</h4><p class="detail-copy">${esc(paper.authors || '')}<br>${esc(paper.journal || '')} · ${esc(paper.date || '')}</p></div>` : ''}
+    ${d.status && !d.evidence ? `<div class="detail-section"><h4>Vocabulary status</h4><p class="detail-copy">${esc(d.status)}</p></div>` : ''}
+    ${d.evidence ? `<div class="detail-section"><h4>Evidence</h4><p class="detail-copy">${esc(d.evidence)} · ${esc(d.status || '')}</p></div>` : ''}
+    ${relatedCards.length ? `<div class="detail-section"><h4>Gap cards anchored here <span class="num">${relatedCards.length}</span></h4><div class="link-list">${relatedCards.map(c => `<a class="linkish" href="#gaps/${esc(c.id)}"><b>${esc(c.id)}</b> ${esc(c.title)}</a>`).join('')}</div></div>` : ''}
+    <div class="detail-section"><h4>Connected records <span class="num">${total}</span></h4><div class="link-list">${Object.entries(groups).sort((a, b) => b[1].length - a[1].length).map(([r, arr]) =>
       `<details class="rel-group" ${arr.length <= 8 ? 'open' : ''}><summary>${esc(r)} <span>${arr.length}</span></summary>${arr.slice(0, 80).map(x => `<a class="linkish" href="#graph/${encodeURIComponent(x.id)}"><i class="legend-dot" style="background:${colors[x.type] || '#999'}"></i>${esc(x.label)}</a>`).join('')}${arr.length > 80 ? `<div class="detail-copy">+${arr.length - 80} more</div>` : ''}</details>`).join('')}</div></div>`;
   $('#node-detail').scrollTop = 0;
 }
@@ -338,13 +339,13 @@ async function showPaper(arg) {
   const fm = det?.front || {}, enc = det?.encoding;
   const secs = det?.sections || [], get = n => secs.find(s => s[0].toLowerCase().startsWith(n))?.[1];
   const links = [];
-  if (row?.doi) links.push(`<a href="${esc(doiUrl(row.doi))}" target="_blank" rel="noopener">DOI ↗</a>`);
-  if (fm.source_url && /^https?:/.test(fm.source_url)) links.push(`<a href="${esc(fm.source_url)}" target="_blank" rel="noopener">Full text read ↗</a>`);
-  if (row?.reading_record) links.push(`<a href="${esc(recordUrl(row.reading_record))}" target="_blank" rel="noopener">Reading record ↗</a>`);
-  if (row?.encoded) links.push(`<a href="#graph/${encodeURIComponent('paper:' + id)}">Open in graph →</a>`);
+  if (row?.doi) links.push(`<a href="${esc(doiUrl(row.doi))}" target="_blank" rel="noopener">DOI${ic('ext')}</a>`);
+  if (fm.source_url && /^https?:/.test(fm.source_url)) links.push(`<a href="${esc(fm.source_url)}" target="_blank" rel="noopener">Full text we read${ic('ext')}</a>`);
+  if (row?.reading_record) links.push(`<a href="${esc(recordUrl(row.reading_record))}" target="_blank" rel="noopener">Reading record${ic('ext')}</a>`);
+  if (row?.encoded) links.push(`<a href="#graph/${encodeURIComponent('paper:' + id)}">Show in graph</a>`);
   const relCards = cards.filter(c => (c.card.anchors || []).some(a => a.paper === id));
   const pidx = papers.filter(p => p.encoded), pos = pidx.findIndex(p => p.paper_id === id);
-  const adj = pos >= 0 ? `<div class="paper-pager">${pos > 0 ? `<a href="#paper/${esc(pidx[pos - 1].paper_id)}">← ${esc(short(pidx[pos - 1].title))}</a>` : '<span></span>'}${pos < pidx.length - 1 ? `<a href="#paper/${esc(pidx[pos + 1].paper_id)}">${esc(short(pidx[pos + 1].title))} →</a>` : ''}</div>` : '';
+  const adj = pos >= 0 ? `<div class="paper-pager">${pos > 0 ? `<a href="#paper/${esc(pidx[pos - 1].paper_id)}">${ic('left')}${esc(short(pidx[pos - 1].title))}</a>` : '<span></span>'}${pos < pidx.length - 1 ? `<a href="#paper/${esc(pidx[pos + 1].paper_id)}">${esc(short(pidx[pos + 1].title))}${ic('right')}</a>` : ''}</div>` : '';
 
   let body = '';
   if (!det) {
@@ -354,12 +355,12 @@ async function showPaper(arg) {
     body += `<div class="glance">${glance.map(([t, x]) => `<div><h3>${t}</h3>${md(x)}</div>`).join('')}</div>`;
     if (enc) {
       body += `<section class="p-sec" id="s-extracted"><h2>What we extracted</h2><p class="sec-note">Structured encoding of this paper against the controlled vocabulary. Tags link into the graph.</p>
-        ${(enc.contributions || []).map(c => `<div class="enc-card"><div class="enc-id">${esc(c.id)} · CONTRIBUTION</div><p class="enc-text">${esc(c.text)}</p>${chipRow('Error source', c.error_source)}${chipRow('Structure', c.structure)}${chipRow('Regime', c.regime)}${chipRow('Methods', c.methods)}${chipRow('Estimands', c.estimands)}${chipRow('Assumptions', c.assumptions)}${(c.datasets || []).length ? `<div class="chip-row"><span class="chip-label">Datasets</span>${c.datasets.map(d => `<span class="chip">${esc(d)}</span>`).join('')}</div>` : ''}</div>`).join('')}
+        ${(enc.contributions || []).map(c => `<div class="enc-card"><div class="enc-id">${esc(c.id)} · Contribution</div><p class="enc-text">${esc(c.text)}</p>${chipRow('Error source', c.error_source)}${chipRow('Structure', c.structure)}${chipRow('Regime', c.regime)}${chipRow('Methods', c.methods)}${chipRow('Estimands', c.estimands)}${chipRow('Assumptions', c.assumptions)}${(c.datasets || []).length ? `<div class="chip-row"><span class="chip-label">Datasets</span>${c.datasets.map(d => `<span class="chip">${esc(d)}</span>`).join('')}</div>` : ''}</div>`).join('')}
         ${(enc.claims || []).length ? `<h3>Claims</h3>${enc.claims.map(c => `<div class="enc-card"><div class="enc-id">${esc(c.id)} · <span class="status st-${esc(c.status)}">${esc(c.status)}</span> · ${esc(c.evidence)}</div><p class="enc-text">${esc(c.text)}</p>${chipRow('Properties', c.properties)}</div>`).join('')}` : ''}
         ${(enc.limitations || []).length ? `<h3>Limitations</h3>${enc.limitations.map(c => `<div class="enc-card"><div class="enc-id">${esc(c.id)}</div><p class="enc-text">${esc(c.text)}</p>${chipRow('Concerns', c.concerns)}</div>`).join('')}` : ''}
-        ${(enc.questions || []).length ? `<h3>Open questions this paper points to</h3><p class="sec-note">Each is checkable without a new survey (proof, simulation or reanalysis).</p>${enc.questions.map(q => `<div class="enc-card q"><div class="enc-id">${esc(q.id)} · QUESTION</div><p class="enc-text">${esc(q.text)}</p>${chipRow('Uses', q.uses)}${chipRow('Proves', q.proves)}${chipRow('Relaxes', q.relaxes)}${chipRow('Targets', q.targets)}${chipRow('Tests', q.tests)}${chipRow('Structure', q.structure)}</div>`).join('')}` : ''}</section>`;
+        ${(enc.questions || []).length ? `<h3>Open questions this paper points to</h3><p class="sec-note">Each is checkable without a new survey (proof, simulation or reanalysis).</p>${enc.questions.map(q => `<div class="enc-card q"><div class="enc-id">${esc(q.id)} · Open question</div><p class="enc-text">${esc(q.text)}</p>${chipRow('Uses', q.uses)}${chipRow('Proves', q.proves)}${chipRow('Relaxes', q.relaxes)}${chipRow('Targets', q.targets)}${chipRow('Tests', q.tests)}${chipRow('Structure', q.structure)}</div>`).join('')}` : ''}</section>`;
     }
-    if (relCards.length) body += `<section class="p-sec" id="s-cards"><h2>Gap cards anchored here <span class="count">${relCards.length}</span></h2><div class="link-list">${relCards.map(c => `<a class="gap-card" href="#gaps/${esc(c.id)}"><div class="gap-card-top"><span class="card-id">${esc(c.id)}</span><span class="tier-pill ${esc(c.tier.toLowerCase())}">${c.tier === 'reject' ? 'REJECT' : 'TIER ' + esc(c.tier.toUpperCase())}</span></div><strong>${esc(c.title)}</strong><p>${esc(c.card.result)}</p></a>`).join('')}</div></section>`;
+    if (relCards.length) body += `<section class="p-sec" id="s-cards"><h2>Gap cards anchored here <span class="count">${relCards.length}</span></h2><div class="link-list">${relCards.map(c => `<a class="gap-card" href="#gaps/${esc(c.id)}"><div class="gap-card-top"><span class="card-id">${esc(c.id)}</span><span class="tier-pill ${esc(c.tier.toLowerCase())}">${tierLabel(c.tier)}</span></div><strong>${esc(c.title)}</strong><p>${esc(c.card.result)}</p></a>`).join('')}</div></section>`;
     const isGlance = s => /^(research question|key results)/i.test(s[0]);
     body += secs.filter(s => !isGlance(s) && s[1]).map(([t, x]) =>
       `<section class="p-sec" id="s-${slug(t)}"><h2>${esc(t.replace(/ \(as stated.*\)/, ''))}</h2>${SECTION_ORDER_NOTE[t] ? `<p class="sec-note">${SECTION_ORDER_NOTE[t]}</p>` : ''}${t.toLowerCase().startsWith('claims and support') ? claimsTable(x) : md(x)}</section>`).join('');
@@ -367,9 +368,9 @@ async function showPaper(arg) {
     body += `<p class="provenance">Source read: ${esc(fm.source_version || '—')} · method: ${esc(fm.read_method || '—')} · read ${esc(fm.read_date || '—')}. Records are paraphrased summaries written for this project, not the paper’s text.</p>`;
   }
   const toc = det ? [['Overview', 'top'], ...(enc ? [['What we extracted', 's-extracted']] : []), ...(relCards.length ? [['Gap cards', 's-cards']] : []), ...secs.filter(s => !/^(research question|key results)/i.test(s[0]) && s[1]).map(s => [s[0].replace(/ \(as stated.*\)/, ''), 's-' + slug(s[0])])] : [];
-  root.innerHTML = `<a class="back-link" href="#papers">← All papers</a>
-    <header class="paper-head" id="top"><div class="eyebrow">${esc(row?.journal || fm.journal || '')} · ${esc(row?.date || fm.date || '')}</div><h1>${esc(row?.title || fm.title)}</h1><p class="byline">${esc(row?.authors || (fm.authors || '').replace(/^\[|\]$/g, ''))}</p>
-    <div class="paper-links">${row?.encoded ? '<span class="status-tag">ENCODED</span>' : '<span class="status-tag no">CATALOGUE</span>'}${links.join('')}</div>${row?.tags ? `<div class="tag-row">${row.tags.split(';').map(t => `<span class="chip">${esc(t.trim())}</span>`).join('')}</div>` : ''}</header>
+  root.innerHTML = `<a class="back-link" href="#papers">${ic('left')}All papers</a>
+    <header class="paper-head" id="top"><div class="paper-meta">${esc(row?.journal || fm.journal || '')} · ${esc(row?.date || fm.date || '')}</div><h1>${esc(row?.title || fm.title)}</h1><p class="byline">${esc(row?.authors || (fm.authors || '').replace(/^\[|\]$/g, ''))}</p>
+    <div class="paper-links">${row?.encoded ? '<span class="status-tag">Read</span>' : '<span class="status-tag no">Not read yet</span>'}${links.join('')}</div>${row?.tags ? `<div class="tag-row">${row.tags.split(';').map(t => `<span class="chip">${esc(t.trim())}</span>`).join('')}</div>` : ''}</header>
     <div class="paper-layout">${toc.length ? `<nav class="toc" aria-label="On this page">${toc.map(([t, a]) => `<a href="#paper/${esc(arg)}" data-anchor="${a}">${esc(t)}</a>`).join('')}</nav>` : '<span></span>'}<div class="paper-body">${body}${adj}</div></div>`;
   $$('#paper-detail .toc a').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.anchor)?.scrollIntoView({behavior: 'smooth', block: 'start'}); });
   window.scrollTo({top: 0});
@@ -392,13 +393,13 @@ function renderGapList() {
   else if (sort === 'id') filtered.sort((a, b) => a.id.localeCompare(b.id, undefined, {numeric: true}));
   $('#gap-results').textContent = `${filtered.length} of ${cards.length} cards`;
   $('#gap-list').innerHTML = filtered.map(c => `<a class="gap-card ${selectedCard === c.id ? 'selected' : ''}" href="#gaps/${esc(c.id)}">
-      <div class="gap-card-top"><span class="card-id">${esc(c.id)}</span><span class="tier-pill ${esc(c.tier.toLowerCase())}">${c.tier === 'reject' ? 'REJECT' : 'TIER ' + esc(c.tier.toUpperCase())}</span>${c.shortlisted ? '<span class="shortlist-mark">★ SHORTLIST</span>' : ''}</div>
+      <div class="gap-card-top"><span class="card-id">${esc(c.id)}</span><span class="tier-pill ${esc(c.tier.toLowerCase())}">${tierLabel(c.tier)}</span>${c.shortlisted ? '<span class="shortlist-mark">Shortlisted</span>' : ''}</div>
       <strong>${esc(c.title)}</strong><p>${esc(c.card.result)}</p>
-      <div class="gap-card-foot"><span>VALUE ${c.value}</span><span>${c.impact} PAPERS</span><span>${esc((c.kinds || []).join(' / '))}</span></div></a>`).join('')
+      <div class="gap-card-foot"><span>Value ${c.value}</span><span>${c.impact} paper${c.impact === 1 ? '' : 's'}</span><span>${esc((c.kinds || []).map(k => k.replaceAll('_', ' ')).join(', '))}</span></div></a>`).join('')
     || '<div class="empty-state">No cards match those filters.</div>';
 }
 function emptyGap() {
-  $('#gap-detail').innerHTML = '<div class="empty-detail"><div class="empty-glyph">✳</div><strong>Choose a gap card</strong><p>Open a card to inspect its proposed result, anchors, proof route and checks.</p></div>';
+  $('#gap-detail').innerHTML = '<div class="empty-detail"><strong>No card selected</strong><p>Pick a card to see its result, anchors, proof route and checks.</p></div>';
 }
 function showGap(id) {
   const c = cards.find(x => x.id === id);
@@ -408,12 +409,12 @@ function showGap(id) {
   const checkNames = {anchored: 'Anchored to papers', single_result: 'Single result', fixed_setup: 'Fixed setup', proof_route: 'Proof route', verifiable: 'Verifiable', small: 'Small scope', novel: 'Novelty'};
   const list = a => esc((a || []).join(', ') || '—');
   $('#gap-detail').innerHTML = `
-    <div class="gap-detail-head"><span class="card-id">${esc(c.id)}</span><span class="tier-pill ${esc(c.tier.toLowerCase())}">${c.tier === 'reject' ? 'REJECT' : 'TIER ' + esc(c.tier.toUpperCase())}</span>${c.shortlisted ? '<span class="shortlist-mark">★ CURRENT SHORTLIST</span>' : ''}<button class="copy-link" title="Copy a link to this card">Copy link</button></div>
+    <div class="gap-detail-head"><span class="card-id">${esc(c.id)}</span><span class="tier-pill ${esc(c.tier.toLowerCase())}">${tierLabel(c.tier)}</span>${c.shortlisted ? '<span class="shortlist-mark">Shortlisted</span>' : ''}<button class="copy-link">${ic('link')}<span>Copy link</span></button></div>
     <h2>${esc(c.title)}</h2>
     <div class="gap-result">${esc(d.result)}</div>
-    <div class="gap-meta"><span>${esc((d.contribution || '').replaceAll('_', ' '))}</span><span>VALUE ${c.value}</span><span>${c.impact} PAPERS REACHED</span>${(c.kinds || []).map(k => `<span>${esc(k.replaceAll('_', ' '))}</span>`).join('')}</div>
+    <div class="gap-meta"><span>${esc((d.contribution || '').replaceAll('_', ' '))}</span><span>Value ${c.value}</span><span>${c.impact} paper${c.impact === 1 ? '' : 's'} reached</span>${(c.kinds || []).map(k => `<span>${esc(k.replaceAll('_', ' '))}</span>`).join('')}</div>
     <h3>Paper anchors</h3>
-    ${(d.anchors || []).map(a => `<div class="anchor-row"><div><b>${esc(paperTitle(a.paper))}</b><span class="mono">${esc(a.paper)} · ${esc(a.ref)}</span></div><a href="#graph/${encodeURIComponent(anchorNode(a))}">Locate in graph ↗</a></div>`).join('') || '<p>No anchors supplied.</p>'}
+    ${(d.anchors || []).map(a => `<div class="anchor-row"><div><b>${esc(paperTitle(a.paper))}</b><span class="mono">${esc(a.paper)} · ${esc(a.ref)}</span></div><a href="#graph/${encodeURIComponent(anchorNode(a))}">Show in graph</a></div>`).join('') || '<p>No anchors supplied.</p>'}
     <h3>Research setup</h3>
     <dl class="setup"><dt>Estimand</dt><dd>${esc(d.setup?.estimand || '—')}</dd><dt>Assumptions</dt><dd>${list(d.setup?.assumptions)}</dd><dt>Relaxes</dt><dd>${list(d.setup?.relaxes)}</dd><dt>Transfers</dt><dd>${list(d.setup?.transfers)}</dd></dl>
     <h3>Proof route</h3>
@@ -428,10 +429,10 @@ function showGap(id) {
     <h3>Progress</h3>
     <p>${esc(d.progress?.status || 'Progress not recorded')} · ${d.size?.open_lemmas ?? '—'} open lemma(s)</p>
     <h3>Closability checks</h3>
-    <div class="check-grid">${Object.entries(c.checks).map(([k, v]) => `<div class="check-item ${v === true ? 'pass' : v === false ? 'fail' : 'pending'}"><b>${v === true ? '✓' : v === false ? '×' : '…'} ${esc(checkNames[k] || k)}</b>${esc(c.notes?.[k] || (v === true ? 'Passed' : v === false ? 'Failed' : 'Pending'))}</div>`).join('')}</div>`;
+    <div class="check-grid">${Object.entries(c.checks).map(([k, v]) => `<div class="check-item ${v === true ? 'pass' : v === false ? 'fail' : 'pending'}"><b>${ic(v === true ? 'check' : v === false ? 'x' : 'dash')}${esc(checkNames[k] || k)}</b>${esc(c.notes?.[k] || (v === true ? 'Passed' : v === false ? 'Failed' : 'Pending'))}</div>`).join('')}</div>`;
   $('#gap-detail .copy-link').onclick = ev => {
     const url = location.href;
-    (navigator.clipboard?.writeText(url) || Promise.reject()).then(() => { ev.target.textContent = 'Copied ✓'; }, () => { ev.target.textContent = 'Copy failed'; });
+    (navigator.clipboard?.writeText(url) || Promise.reject()).then(() => { ev.currentTarget.querySelector('span').textContent = 'Copied'; }, () => { ev.currentTarget.querySelector('span').textContent = 'Copy failed'; });
   };
   if (window.matchMedia('(max-width:900px)').matches) $('#gap-detail').scrollIntoView({behavior: 'smooth', block: 'start'});
 }
@@ -456,13 +457,13 @@ function renderPapers() {
   if (sort === 'new') rows.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   else if (sort === 'old') rows.sort((a, b) => (a.date || '9').localeCompare(b.date || '9'));
   else if (sort === 'title') rows.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
-  $('#paper-results').textContent = `${rows.length} of ${papers.length} papers · ${rows.filter(p => p.encoded).length} encoded`;
+  $('#paper-results').textContent = `${rows.length} of ${papers.length} papers, ${rows.filter(p => p.encoded).length} read`;
   const href = p => p.encoded ? '#paper/' + p.paper_id : (p.doi ? '#paper/doi/' + p.doi : '');
   $('#paper-rows').innerHTML = rows.map(p => `<tr class="clickable" data-href="${esc(href(p))}">
       <td><div class="paper-title"><a href="${esc(href(p))}">${esc(p.title)}</a></div><div class="paper-sub">${esc(p.doi || 'DOI not listed')}</div></td>
-      <td>${esc(p.journal || '—')}<div class="paper-sub">${esc(p.date || '')}</div></td>
-      <td>${esc(p.authors || '—')}</td>
-      <td>${p.encoded ? '<span class="status-tag">ENCODED</span>' : '<span class="status-tag no">CATALOGUE</span>'}</td>
+      <td class="col-journal">${esc(p.journal || '—')}<div class="paper-sub">${esc(p.date || '')}</div></td>
+      <td class="col-authors"><span class="clamp">${esc(p.authors || '—')}</span></td>
+      <td>${p.encoded ? '<span class="status-tag">Read</span>' : '<span class="status-tag no">Not read</span>'}</td>
       <td class="row-actions">${p.encoded ? `<a class="small-action" href="#graph/${encodeURIComponent('paper:' + p.paper_id)}">Graph</a>` : ''}</td></tr>`).join('');
   $$('#paper-rows tr.clickable').forEach(tr => tr.onclick = ev => { if (ev.target.closest('a') || !tr.dataset.href) return; location.hash = tr.dataset.href; });
   $('#paper-empty').hidden = rows.length > 0;
@@ -476,7 +477,6 @@ function setupConcepts() {
     (adjacency.get(n.id) || []).forEach(e => { const p = paperOf(e.source === n.id ? e.target : e.source); if (p) ps.add(p); });
     return {...n, reach: ps.size};
   });
-  const maxReach = Math.max(1, ...ns.map(x => x.reach));
   $('#concept-count').textContent = ns.length;
   const types = [...new Set(ns.map(n => n.type))].sort();
   $('#concept-type').innerHTML = '<option value="all">All concept types</option>' + types.map(t => `<option value="${t}">${labels[t]}</option>`).join('');
@@ -484,11 +484,10 @@ function setupConcepts() {
     const q = $('#concept-search').value.toLowerCase().trim(), t = $('#concept-type').value, sort = $('#concept-sort').value;
     const arr = ns.filter(n => (t === 'all' || n.type === t) && (!q || n.label.toLowerCase().includes(q) || n.id.toLowerCase().includes(q)));
     arr.sort((a, b) => sort === 'alpha' ? a.label.localeCompare(b.label) : b.reach - a.reach || a.label.localeCompare(b.label));
-    $('#concept-results').textContent = `${arr.length} of ${ns.length} concepts`;
+    $('#concept-results').textContent = `${arr.length} of ${ns.length} concepts. The number is how many papers use each one.`;
     $('#concept-grid').innerHTML = arr.map(n => `<a class="concept-card" href="#graph/${encodeURIComponent(n.id)}">
-        <div class="concept-top"><span class="concept-type"><i class="legend-dot" style="background:${colors[n.type]}"></i>${labels[n.type]}</span><span class="concept-status ${n.status === 'provisional' ? 'provisional' : ''}">${esc(n.status || 'active')}</span></div>
-        <strong>${esc(n.label)}</strong><small>${n.reach} connected paper${n.reach === 1 ? '' : 's'} · ${esc(n.id)}</small>
-        <div class="reach-bar"><i style="width:${(n.reach / maxReach * 100).toFixed(1)}%"></i></div></a>`).join('') || '<div class="empty-state">No concepts match.</div>';
+        <strong>${esc(n.label)}</strong><span class="concept-reach num">${n.reach}</span>
+        <span class="concept-type"><i class="legend-dot" style="background:${colors[n.type]}"></i>${labels[n.type]}${n.status === 'provisional' ? ' · provisional' : ''}</span></a>`).join('') || '<div class="empty-state">No concepts match.</div>';
   }
   $('#concept-search').oninput = debounce(render, 120); $('#concept-type').onchange = render; $('#concept-sort').onchange = render;
   render();

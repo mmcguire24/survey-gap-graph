@@ -51,3 +51,7 @@ Every view has its own URL: `#gaps/GC17` opens a card, `#graph/paper:<paper_id>`
 ## Data note
 
 Graph-generated leads are heuristic signals. A lead is not itself a proven research gap. The interface displays the repository's existing scoring and checks without treating them as independent validation of the underlying research claims.
+
+## Design
+
+The visual design follows [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0) and the Operate and craft-floor references of [impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus (Apache-2.0). Fonts: Inter (interface), Newsreader (headlines), IBM Plex Mono (IDs and figures). Icons are inline lucide paths (ISC).
