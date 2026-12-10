@@ -3,7 +3,13 @@
   "paper_id": "jrsssa-qnae091",
   "doi": "10.1093/jrsssa/qnae091",
   "title": "Administrative border effects in COVID-19 related mortality",
-  "authors": ["Paolo Berta", "Massimiliano Bratti", "Carlo V. Fiorio", "Enrico Pisoni", "Stefano Verzillo"],
+  "authors": [
+   "Paolo Berta",
+   "Massimiliano Bratti",
+   "Carlo V. Fiorio",
+   "Enrico Pisoni",
+   "Stefano Verzillo"
+  ],
   "journal": "JRSS Series A",
   "date": "2025-10",
   "source_url": "https://air.unimi.it/bitstream/2434/1099728/2/Berta_et_al_2024_JRSSA.pdf",
@@ -36,31 +42,67 @@
    {
     "id": "C1",
     "text": "DiD-GRDD estimate of Lombardy's administrative-border effect on first-wave excess mortality by age group, using municipality-level administrative mortality data and four neighbouring regions",
-    "error_source": ["NA"],
-    "structure": ["S.identification"],
-    "regime": ["R.aggregate"],
-    "methods": ["EST.did", "EST.model.glm"],
-    "estimands": ["E.treatment_effect"],
-    "assumptions": ["A.parallel_trends", "A.ignorable"],
-    "datasets": ["ISTAT municipal daily deaths by age, 2017-2020 (public, aggregate)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.identification"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "EST.did",
+     "EST.model.glm"
+    ],
+    "estimands": [
+     "E.treatment_effect"
+    ],
+    "assumptions": [
+     "A.parallel_trends",
+     "A.unconfounded"
+    ],
+    "datasets": [
+     "ISTAT municipal daily deaths by age, 2017-2020 (public, aggregate)"
+    ]
    },
    {
     "id": "C2",
     "text": "Falsification and robustness package for the design (event study, fake border, balance on mortality predictor, commuting gravity models, spatial HAC) and an exploratory mediation analysis pointing to nursing homes",
-    "error_source": ["NA"],
-    "structure": ["S.robustness"],
-    "regime": ["R.aggregate"],
-    "methods": ["TEST.sensitivity", "EST.did", "EST.model.glm"],
-    "estimands": ["E.treatment_effect"],
-    "assumptions": ["A.parallel_trends", "A.independent_units"],
-    "datasets": ["ISTAT municipal daily deaths by age, 2017-2020 (public, aggregate)", "GSMA mobility index 2020 (aggregate)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.robustness"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "TEST.sensitivity",
+     "EST.did",
+     "EST.model.glm"
+    ],
+    "estimands": [
+     "E.treatment_effect"
+    ],
+    "assumptions": [
+     "A.parallel_trends",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "ISTAT municipal daily deaths by age, 2017-2020 (public, aggregate)",
+     "GSMA mobility index 2020 (aggregate)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Lombardy had 1 to 1.9 pp higher first-semester 2020 excess mortality for ages 81+ than Piedmont, Veneto and Emilia Romagna at the border, and none for younger groups",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -68,7 +110,9 @@
    {
     "id": "CL2",
     "text": "Event-study and fake-border placebo support the continuity and parallel-trend assumptions except for Trentino Alto Adige",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -76,7 +120,9 @@
    {
     "id": "CL3",
     "text": "Nursing-home management is a possible mediator of the premium relative to Emilia Romagna, while private health share and mobility are not",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -84,7 +130,9 @@
    {
     "id": "CL4",
     "text": "Reported ranges of premia and p-value flags in the text agree with Table D1 and Table D2",
-    "properties": ["P.reporting"],
+    "properties": [
+     "P.reporting"
+    ],
     "evidence": "none",
     "status": "asserted",
     "contribution": "C1"
@@ -94,31 +142,41 @@
    {
     "id": "L1",
     "text": "Treatment varies at the region level, so only one treated cluster per comparison; municipal clustering and Conley HAC do not account for this and inference may be too narrow",
-    "concerns": ["P.coverage"],
+    "concerns": [
+     "P.coverage"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "All-cause excess mortality is used as a proxy for COVID-19 deaths and pre-existing regional health-system differences are bundled with pandemic management",
-    "concerns": ["A.parallel_trends"],
+    "concerns": [
+     "A.parallel_trends"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "No multiplicity control across 4 regions, 4 bandwidths and 4 age groups; no data-driven bandwidth",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Mediation analysis adds interactions with endogenous mediators without an identification argument, with imprecise estimates",
-    "concerns": ["P.causal"],
+    "concerns": [
+     "P.causal"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L5",
     "text": "Numbers in text, Table D1 and Table D2 are inconsistent for the 81+ and 71-80 premia",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    }
   ],
@@ -126,62 +184,135 @@
    {
     "id": "Q1",
     "text": "Simulation of the size and coverage of cluster-robust, Conley and wild-cluster confidence intervals for the DiD-GRDD coefficient when treatment is assigned by region (one treated cluster) with spatially correlated municipal errors, using the paper's municipality counts per bandwidth",
-    "structure": ["S.uncertainty"],
-    "error_source": ["NA"],
-    "uses": ["EVAL.simulation", "EST.variance"],
-    "proves": ["P.coverage"],
-    "relaxes": ["A.independent_units"],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL1"],
-    "resolves": ["L1"]
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "EVAL.simulation",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Rosenbaum-style or Rambachan-Roth style bounds on the 81+ premium when the pre-trend in the border discontinuity may deviate by up to the largest estimated 2017 and 2018 event-study coefficient, applied to the published Table D1 estimates",
-    "structure": ["S.robustness"],
-    "error_source": ["NA"],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
     "proves": [],
-    "relaxes": ["A.parallel_trends"],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL2"],
-    "resolves": ["L2"]
+    "relaxes": [
+     "A.parallel_trends"
+    ],
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Family-wise error and false discovery control for the grid of region pairs, bandwidths and age groups using the Table D1 estimates and standard errors; how many of the 81+ results survive Holm and Benjamini-Hochberg",
-    "structure": ["S.decision"],
-    "error_source": ["NA"],
-    "uses": ["TEST.multiplicity"],
-    "proves": ["P.test_validity"],
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "TEST.multiplicity"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
     "targets": [],
-    "tests": ["CL1"],
-    "resolves": ["L3"]
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Reconcile the text ranges, Table 1, Table D1 and Table D2 by recomputing the printed numbers from published tables, and give the difference between DiD-GRDD coefficients at 25 km in Tables D1 and D2",
-    "structure": ["S.descriptive"],
-    "error_source": ["NA"],
-    "uses": ["EVAL.descriptive"],
-    "proves": ["P.reporting"],
+    "structure": [
+     "S.descriptive"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "EVAL.descriptive"
+    ],
+    "proves": [
+     "P.reporting"
+    ],
     "relaxes": [],
     "targets": [],
-    "tests": ["CL4"],
-    "resolves": ["L5"]
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L5"
+    ]
    },
    {
     "id": "Q5",
     "text": "Bias of a two-regression mediation difference when the mediator (nursing-home presence) is correlated with an unobserved confounder of mortality, and a bound on the mediated share under a sensitivity parameter",
-    "structure": ["S.identification"],
-    "error_source": ["NA"],
-    "uses": ["TEST.sensitivity", "EST.partialid"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL3"],
-    "resolves": ["L4"]
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "TEST.sensitivity",
+     "EST.partialid"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.unconfounded"
+    ],
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L4"
+    ]
    }
   ]
  }

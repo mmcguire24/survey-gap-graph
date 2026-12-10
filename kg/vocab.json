@@ -971,7 +971,10 @@
     "date": "2026-11-30",
     "status": "active",
     "merged_into": null,
-    "aliases": [],
+    "aliases": [
+     "Knowledge-gap items (reverse shibboleths)",
+     "Consistency checks"
+    ],
     "audit": {
      "kind": "seed",
      "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
@@ -999,8 +1002,8 @@
     "definition": "Knowledge-gap items (reverse shibboleths) that genuine members of a group can answer and impostors cannot.",
     "introduced_by": "sp-2025-0016",
     "date": "2026-11-30",
-    "status": "active",
-    "merged_into": null,
+    "status": "merged",
+    "merged_into": "DETECT.rules",
     "aliases": [],
     "audit": {
      "kind": "seed",
@@ -1014,8 +1017,8 @@
     "definition": "Consistency checks across items or waves to flag contradictory answers.",
     "introduced_by": "sp-2025-0016",
     "date": "2026-11-30",
-    "status": "active",
-    "merged_into": null,
+    "status": "merged",
+    "merged_into": "DETECT.rules",
     "aliases": [],
     "audit": {
      "kind": "seed",
@@ -1728,7 +1731,7 @@
    {
     "id": "A.ignorable",
     "label": "Ignorable selection / MAR given covariates",
-    "definition": "Ignorability: selection, missingness or treatment is independent of the outcome given covariates (MAR, unconfoundedness).",
+    "definition": "Ignorability of observation: selection into the sample, nonresponse, missingness, linkage or verification is independent of the outcome given covariates (MAR, ignorable selection). For treatment, exposure or mediator assignment use A.unconfounded.",
     "introduced_by": "jssam-smab049",
     "date": "2026-11-30",
     "status": "active",
@@ -2182,6 +2185,26 @@
      "distinctness_test": "A correctly specified model can still be unidentified; the constraint is a choice, not a data fact",
      "bad_fit": null,
      "not_combination": null
+    }
+   },
+   {
+    "id": "A.unconfounded",
+    "label": "No unmeasured confounding (treatment, exposure or mediator)",
+    "definition": "Unconfoundedness: the treatment, exposure or mediator is independent of potential outcomes given the measured covariates (no unmeasured confounding, sequential ignorability, exogenous regressors). For selection into the sample, missingness or nonresponse use A.ignorable.",
+    "introduced_by": "poq-nfae018",
+    "date": "2026-12-10",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.ignorable",
+      "A.random_assignment"
+     ],
+     "distinctness_test": "A.unconfounded concerns how units come to be exposed or treated; A.ignorable concerns which units are observed (selection, missingness, linkage, verification); A.random_assignment holds by design, A.unconfounded does not",
+     "bad_fit": "A.ignorable at 121 of 222 papers lumped selection with confounding, so G4 and G3 leads joined sensitivity analyses for unmeasured confounders with nonresponse bounds",
+     "not_combination": "not A.ignorable plus A.correct_spec: holds or fails regardless of the outcome model"
     }
    }
   ],
@@ -3171,6 +3194,35 @@
    "action": "review_note",
    "papers": 222,
    "note": "Batch A7 (50 POQ and JRSS A papers): scripted review promoted DETECT.quality_indicators and EST.rr to active; no merges or splits. Two in-text reader proposals, both kept under the nearest term: 'weak identification of the preferential-sampling parameter' (jrsssa-qnae058 L4) fits P.identifiability, and 'conditional dependence of linkage comparison fields' (jrsssa-qnae107 L3) fits A.detector_indep as defined. EVAL.simulation is again the most common first-listed method on questions (53 of 239 questions, at least one in 41 of 50 papers). POQ questions are mostly template audits (EST.partialid first on 31 questions, TEST.sensitivity 28, TEST.multiplicity 21, TEST.equivalence 16). Only the scripted part of the review was run, without a full manual check of term usage."
+  },
+  {
+   "date": "2026-12-10",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.unconfounded",
+   "by": "poq-nfae018"
+  },
+  {
+   "date": "2026-12-10",
+   "action": "merge",
+   "vocab": "method",
+   "id": "DETECT.knowledge",
+   "into": "DETECT.rules",
+   "reason": "single-paper term (sp-2025-0016); knowledge-gap items are a rule-based screen"
+  },
+  {
+   "date": "2026-12-10",
+   "action": "merge",
+   "vocab": "method",
+   "id": "DETECT.consistency",
+   "into": "DETECT.rules",
+   "reason": "single-paper term (sp-2025-0016); cross-item consistency checks are a rule-based screen"
+  },
+  {
+   "date": "2026-12-10",
+   "action": "review_note",
+   "papers": 222,
+   "note": "Full review at 222 papers (replaces the scripted-only note above). (1) A.ignorable was tagged on 121 of 222 papers (36 of 50 in A7) because it covered both ignorable selection/missingness and unconfoundedness of treatment, exposure or mediator; added A.unconfounded (active), narrowed A.ignorable to selection, nonresponse, missingness, linkage and verification, and moved 94 tags (91 confounding uses, 3 items now carry both) in encodings and drafts after reading each item text. Cards GC29 and GC56 moved to A.unconfounded; GC08 stays (Hartman-Huang concerns weights for selection). The new term created 4 leads: G3 and G4 sensitivity attached to GC29, G5 rejected as solved (E-values, Cinelli-Hazlett), G4 calibration rejected as an artifact. (2) THEORY.design (optimal design) was used for power/MDE calculations, design-effect bounds, identification questions and closed-form derivations; re-tagged 10 questions (to TEST.equivalence, TEST.classical, EST.variance or THEORY). (3) Merged single-paper DETECT.knowledge and DETECT.consistency into DETECT.rules. Kept the other single-paper leaves (EST.model.fnch, COMP.abc, EVAL.agent_sim, REP.nonresponse.item.pnr: each distinct, merging would create false links) and the provisional terms used by cards (A.overlap_known, E.inequality, A.agent_representative). (4) Checked: no blank definitions; P.reporting on 42 of 50 papers is within its definition (readers found many text-table mismatches, spot-checks confirmed); MEAS parent used directly by jrsssa-qnae069 (covariate measurement error) because no child fits. (5) The A6 concern that simulation-first questions inflate G4 is moot: build.py already skips EVAL.simulation, EVAL.descriptive, TEST.classical and EST.model.glm when choosing a question's primary method. A7 G4 leads come from template audits (EST.partialid, TEST.sensitivity, TEST.multiplicity, TEST.equivalence first on 31, 28, 21 and 16 questions)."
   }
  ],
  "encoding_conventions": [

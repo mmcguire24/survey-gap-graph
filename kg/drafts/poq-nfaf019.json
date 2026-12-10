@@ -3,7 +3,11 @@
   "paper_id": "poq-nfaf019",
   "doi": "10.1093/poq/nfaf019",
   "title": "Ladies' Choice: Intersectional Linked Fate and Public Opinion Toward Women of Color in Politics",
-  "authors": ["Joyce H. Nguy", "Alexandria Davis", "Nathan Kar Ming Chan"],
+  "authors": [
+   "Joyce H. Nguy",
+   "Alexandria Davis",
+   "Nathan Kar Ming Chan"
+  ],
   "journal": "POQ",
   "date": "2025-Summer",
   "source_url": "https://europepmc.org/article/PMC/12369943",
@@ -35,20 +39,40 @@
    {
     "id": "C1",
     "text": "Distinguishes intersectional (women of color) linked fate from WoC identification and racial linked fate and shows its association with favorability toward real women of color politicians, co-racial and cross-racial",
-    "error_source": ["MEAS.instrument", "REP.selection.nonprob"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EST.model.glm", "EVAL.descriptive"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.correct_spec", "A.cardinal_scale", "A.proxy_valid"],
-    "datasets": ["2020 Collaborative Multiracial Post-Election Survey (public)"]
+    "error_source": [
+     "MEAS.instrument",
+     "REP.selection.nonprob"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EST.model.glm",
+     "EVAL.descriptive"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.cardinal_scale",
+     "A.proxy_valid"
+    ],
+    "datasets": [
+     "2020 Collaborative Multiracial Post-Election Survey (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Intersectional linked fate is positively and significantly associated with favorability toward Pressley, Ocasio-Cortez and Michelle Obama among Black, Latina and Asian women, including cross-racially",
-    "properties": ["P.generalizability"],
+    "properties": [
+     "P.generalizability"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -56,7 +80,9 @@
    {
     "id": "CL2",
     "text": "Intersectional linked fate is more strongly and consistently associated with support than WoC identification or racial linked fate",
-    "properties": ["P.test_validity"],
+    "properties": [
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -64,7 +90,9 @@
    {
     "id": "CL3",
     "text": "Linked fate and WoC identity are conceptually and empirically distinct (correlations well below one)",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -72,7 +100,9 @@
    {
     "id": "CL4",
     "text": "Linked fate does not predict support for a racial and gender out-group figure (Biden placebo), supporting a specific mechanism",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -82,25 +112,36 @@
    {
     "id": "L1",
     "text": "Single-item, differently scaled measures of linked fate and WoC identity with unmodelled measurement error; ordinal and thermometer scores treated as interval",
-    "concerns": ["A.cardinal_scale", "A.proxy_valid"],
+    "concerns": [
+     "A.cardinal_scale",
+     "A.proxy_valid"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "H2 compared by contrasting significant and non-significant coefficients with no formal test of the difference, and no multiplicity control over many tests",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Text contradicts tables (LF Black p = 0.026 called non-significant; Obama effect drawn from model 2) and sample sizes shrink without explanation",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Observational cross-section with possible confounding; no sensitivity analysis, weighting treatment unstated, very low yield of invitations to completes",
-    "concerns": ["A.correct_spec", "A.ignorable"],
+    "concerns": [
+     "A.correct_spec",
+     "A.ignorable",
+     "A.unconfounded"
+    ],
     "contribution": "C1"
    }
   ],
@@ -108,50 +149,109 @@
    {
     "id": "Q1",
     "text": "Test of equality of the standardized linked fate and WoC ID coefficients in a joint model, and a simulation showing how often 'significant versus not significant' declares a difference when the true coefficients are equal, using the published coefficients, p-values and correlations as inputs",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.classical", "EVAL.simulation"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.classical",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL2"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q2",
     "text": "Apply Holm and Benjamini-Hochberg corrections to the family of linked fate and racial linked fate p-values in Tables 1 to 4 and report which conclusions (including H3, H4 and the Biden placebo) survive",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.multiplicity"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL1"],
-    "resolves": ["L2", "L3"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L2",
+     "L3"
+    ]
    },
    {
     "id": "Q3",
     "text": "Simulation of attenuation when a single five-point item and a binary item measure correlated latent constructs with different reliabilities: how often does the less reliable regressor appear weaker, and what reliability ratio reproduces the correlations 0.21, 0.38, 0.36",
-    "structure": ["S.latent"],
+    "structure": [
+     "S.latent"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.model.latent"],
-    "proves": ["P.validity"],
-    "relaxes": ["A.cardinal_scale", "A.proxy_valid"],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
-    "resolves": ["L1"]
+    "uses": [
+     "EVAL.simulation",
+     "EST.model.latent"
+    ],
+    "proves": [
+     "P.validity"
+    ],
+    "relaxes": [
+     "A.cardinal_scale",
+     "A.proxy_valid"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q4",
     "text": "Omitted-variable sensitivity bounds (partial R2 benchmarking against partisanship and ideology) for the linked fate coefficients computed from the published coefficients, R2 and degrees of freedom",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["TEST.sensitivity", "EST.partialid"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.correct_spec", "A.ignorable"],
-    "targets": ["E.association"],
-    "tests": ["CL1", "CL4"],
-    "resolves": ["L4"]
+    "uses": [
+     "TEST.sensitivity",
+     "EST.partialid"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.correct_spec",
+     "A.unconfounded"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL1",
+     "CL4"
+    ],
+    "resolves": [
+     "L4"
+    ]
    }
   ]
  }

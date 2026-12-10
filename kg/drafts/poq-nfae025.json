@@ -3,7 +3,10 @@
   "paper_id": "poq-nfae025",
   "doi": "10.1093/poq/nfae025",
   "title": "Distrusting the Process: Electoral Trust, Operational Ideology, and Nonvoting Political Participation in the 2020 American Electorate",
-  "authors": ["Erin B. Fitz", "Kyle L. Saunders"],
+  "authors": [
+   "Erin B. Fitz",
+   "Kyle L. Saunders"
+  ],
   "journal": "POQ",
   "date": "2024",
   "source_url": "https://www.psyarxiv.org/files/osf/74p82_v1/4/Distrusting%20the%20Process%20V3.pdf",
@@ -35,20 +38,41 @@
    {
     "id": "C1",
     "text": "Association of pre-election electoral trust and issue-based operational ideology with a 12-item non-voting participation count in the 2020 ANES, including an interaction",
-    "error_source": ["MEAS.instrument", "REP.nonresponse"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.probability"],
-    "methods": ["EST.model.glm", "TEST.reliability"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.correct_spec", "A.cardinal_scale", "A.truthful_reports", "A.unidimensional"],
-    "datasets": ["2020 ANES Time Series Study (public)"]
+    "error_source": [
+     "MEAS.instrument",
+     "REP.nonresponse"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "EST.model.glm",
+     "TEST.reliability"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.cardinal_scale",
+     "A.truthful_reports",
+     "A.unidimensional"
+    ],
+    "datasets": [
+     "2020 ANES Time Series Study (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "More liberal issue ideology is associated with more NVP",
-    "properties": ["P.test_validity"],
+    "properties": [
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -56,7 +80,9 @@
    {
     "id": "CL2",
     "text": "Lower electoral trust is associated with more NVP, interpreted as greater trust decreasing NVP",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -64,7 +90,9 @@
    {
     "id": "CL3",
     "text": "Issue ideology moderates the trust-NVP relation, which is strongest among conservatives",
-    "properties": ["P.test_validity"],
+    "properties": [
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -72,7 +100,9 @@
    {
     "id": "CL4",
     "text": "The 12 NVP activities form a unidimensional scale",
-    "properties": ["P.unidimensionality"],
+    "properties": [
+     "P.unidimensionality"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -80,7 +110,10 @@
    {
     "id": "CL5",
     "text": "Results are robust to alternative NVP, Issues and trust measures (supplement only)",
-    "properties": ["P.stability", "P.reporting"],
+    "properties": [
+     "P.stability",
+     "P.reporting"
+    ],
     "evidence": "none",
     "status": "asserted",
     "contribution": "C1"
@@ -90,31 +123,44 @@
    {
     "id": "L1",
     "text": "Cross-sectional observational data with trust measured pre-election and participation post-election; no causal identification",
-    "concerns": ["P.causal"],
+    "concerns": [
+     "P.causal"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Poisson model for an overdispersed, bounded count with no reported robust or design-based standard errors",
-    "concerns": ["P.coverage", "A.correct_spec"],
+    "concerns": [
+     "P.coverage",
+     "A.correct_spec"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Analytic N of 6794 versus 8,280 pre-election interviews; listwise deletion and low cross-sectional response rate not examined",
-    "concerns": ["A.ignorable", "P.reporting"],
+    "concerns": [
+     "A.ignorable",
+     "P.reporting"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Additive scale of binary activities with unequal prevalence and ordinal items treated as interval; alpha used as unidimensionality evidence",
-    "concerns": ["A.unidimensional", "A.cardinal_scale"],
+    "concerns": [
+     "A.unidimensional",
+     "A.cardinal_scale"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L5",
     "text": "Three hypotheses and many robustness models with no multiplicity control; robustness evidence not shown in the paper",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C1"
    }
   ],
@@ -122,62 +168,130 @@
    {
     "id": "Q1",
     "text": "Show by simulation, with a count outcome bounded at 12 and overdispersed relative to Poisson, the coverage of Poisson-model Wald intervals versus sandwich and design-based (linearization) intervals for the interaction coefficient under weights and clustering",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.variance"],
-    "proves": ["P.coverage"],
-    "relaxes": ["A.correct_spec"],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
-    "resolves": ["L2"]
-  },
+    "uses": [
+     "EVAL.simulation",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L2"
+    ]
+   },
    {
     "id": "Q2",
     "text": "Bounds on the trust coefficient and on the interaction when the respondents dropped between the pre-election and analytic samples (and post-election nonrespondents) are missing not at random, with a sensitivity parameter on the NVP mean among missing cases",
-    "structure": ["S.robustness"],
-    "error_source": ["REP.nonresponse.unit_mnar"],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [
+     "REP.nonresponse.unit_mnar"
+    ],
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
     "proves": [],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.association"],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.association"
+    ],
     "tests": [],
-    "resolves": ["L3"]
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q3",
     "text": "Replace the additive NVP count by a two-parameter IRT model on the 12 binary items and test unidimensionality and whether the trust-ideology interaction survives in the latent-trait scale; compare with the Poisson sum-score result by reanalysis of public ANES 2020 microdata",
-    "structure": ["S.latent"],
-    "error_source": ["MEAS.instrument"],
-    "uses": ["EST.model.latent", "EST.model.glm"],
-    "proves": ["P.unidimensionality"],
-    "relaxes": ["A.unidimensional"],
-    "targets": ["E.association"],
-    "tests": ["CL4"],
-    "resolves": ["L4"]
+    "structure": [
+     "S.latent"
+    ],
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "uses": [
+     "EST.model.latent",
+     "EST.model.glm"
+    ],
+    "proves": [
+     "P.unidimensionality"
+    ],
+    "relaxes": [
+     "A.unidimensional"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q4",
     "text": "Derive the omitted-variable bias of the trust coefficient from an unmeasured confounder (for example anticipated winning or party-leader trust) via a sensitivity bound such as an E-value style or Cinelli-Hazlett robustness value adapted to a log-linear model, and report how strong confounding must be to nullify the trust and interaction coefficients",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["TEST.sensitivity"],
+    "uses": [
+     "TEST.sensitivity"
+    ],
     "proves": [],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.association"],
-    "tests": ["CL2"],
-    "resolves": ["L1"]
+    "relaxes": [
+     "A.unconfounded"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q5",
     "text": "Family-wise error control for the three hypotheses plus the supplementary robustness models: compute Holm and Benjamini-Hochberg adjusted p-values from the published Table 2 coefficients and standard errors and show which claims survive",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.multiplicity"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
     "targets": [],
-    "tests": ["CL1", "CL3"],
-    "resolves": ["L5"]
+    "tests": [
+     "CL1",
+     "CL3"
+    ],
+    "resolves": [
+     "L5"
+    ]
    }
   ]
  }

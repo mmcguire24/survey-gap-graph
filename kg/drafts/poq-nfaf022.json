@@ -3,7 +3,13 @@
   "paper_id": "poq-nfaf022",
   "doi": "10.1093/poq/nfaf022",
   "title": "How Different Mixed-Mode Data Collection Approaches Impact Response Rates and Provision of Biomeasure Samples",
-  "authors": ["Tarek Al Baghal", "Jonathan Burton", "Thomas F. Crossley", "Michaela Benzeval", "Meena Kumari"],
+  "authors": [
+   "Tarek Al Baghal",
+   "Jonathan Burton",
+   "Thomas F. Crossley",
+   "Michaela Benzeval",
+   "Meena Kumari"
+  ],
   "journal": "POQ",
   "date": "2025-Summer",
   "source_url": "https://europepmc.org/article/PMC/12369939",
@@ -78,31 +84,69 @@
    {
     "id": "C1",
     "text": "Randomised experiment on the UKHLS Innovation Panel comparing three biosocial designs on survey response and sample return (ITT)",
-    "error_source": ["REP.nonresponse", "MEAS.mode"],
-    "structure": ["S.experiment"],
-    "regime": ["R.probability"],
-    "methods": ["EVAL.experiment", "EST.model.glm"],
-    "estimands": ["E.effect", "E.response_rate"],
-    "assumptions": ["A.random_assignment"],
-    "datasets": ["Understanding Society Innovation Panel wave 12 (public)"]
+    "error_source": [
+     "REP.nonresponse",
+     "MEAS.mode"
+    ],
+    "structure": [
+     "S.experiment"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "EVAL.experiment",
+     "EST.model.glm"
+    ],
+    "estimands": [
+     "E.effect",
+     "E.response_rate"
+    ],
+    "assumptions": [
+     "A.random_assignment"
+    ],
+    "datasets": [
+     "Understanding Society Innovation Panel wave 12 (public)"
+    ]
    },
    {
     "id": "C2",
     "text": "Observational analysis of biomeasure return by realised response mode with logistic models, and relative cost comparison",
-    "error_source": ["REP.nonresponse", "MEAS.mode"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.probability"],
-    "methods": ["EST.model.glm", "EVAL.descriptive"],
-    "estimands": ["E.association", "E.response_rate"],
-    "assumptions": ["A.ignorable", "A.correct_spec"],
-    "datasets": ["Understanding Society Innovation Panel wave 12 (public)"]
+    "error_source": [
+     "REP.nonresponse",
+     "MEAS.mode"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "EST.model.glm",
+     "EVAL.descriptive"
+    ],
+    "estimands": [
+     "E.association",
+     "E.response_rate"
+    ],
+    "assumptions": [
+     "A.unconfounded",
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "Understanding Society Innovation Panel wave 12 (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Web-first design gives higher survey response than interviewer-first and nurse designs",
-    "properties": ["P.causal", "P.test_validity"],
+    "properties": [
+     "P.causal",
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -110,7 +154,9 @@
    {
     "id": "CL2",
     "text": "Nurse design gives the highest and web-first the lowest sample return in the ITT analysis",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -118,7 +164,9 @@
    {
     "id": "CL3",
     "text": "Nonresponse bias is similar across the three designs",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -126,7 +174,9 @@
    {
     "id": "CL4",
     "text": "Mode of response is strongly related to sample return after controlling for covariates",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -134,7 +184,10 @@
    {
     "id": "CL5",
     "text": "Nurse and interviewer-first response rates do not differ (nonsignificant contrast)",
-    "properties": ["P.power", "P.test_validity"],
+    "properties": [
+     "P.power",
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -144,31 +197,46 @@
    {
     "id": "L1",
     "text": "Mode of response is not randomised, so the return-by-mode analysis cannot be read causally and selection into response is uncontrolled",
-    "concerns": ["A.ignorable", "P.causal"],
+    "concerns": [
+     "A.ignorable",
+     "A.unconfounded",
+     "P.causal"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L2",
     "text": "Post-hoc pairwise contrasts and an omnibus p of 0.049 are reported without multiplicity control or a power statement",
-    "concerns": ["P.test_validity", "P.power"],
+    "concerns": [
+     "P.test_validity",
+     "P.power"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Sample sizes and denominators are not reconciled (allocation counts, issued sample, analytic samples) and some reported odds ratios and p-values do not match tables",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Arms differ in several bundled features (clinician, timing of sample taking, bonus incentive), and inability to provide samples is unobserved outside the nurse arm",
-    "concerns": ["A.random_assignment", "A.no_classification_error"],
+    "concerns": [
+     "A.random_assignment",
+     "A.no_classification_error"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L5",
     "text": "Similar nonresponse bias is inferred from separately fitted models on few covariates, with no formal test and no weights",
-    "concerns": ["A.ignorable", "P.validity"],
+    "concerns": [
+     "A.ignorable",
+     "P.validity"
+    ],
     "contribution": "C1"
    }
   ],
@@ -176,50 +244,103 @@
    {
     "id": "Q1",
     "text": "Holm and Bonferroni adjusted p-values for the three pairwise response contrasts and three return contrasts recomputed from the published p-values, and the familywise error of the unadjusted post-hoc strategy under the global null",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity", "TEST.classical"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.multiplicity",
+     "TEST.classical"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.response_rate"],
-    "tests": ["CL1"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.response_rate"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q2",
     "text": "Sharp bounds on the effect of design on sample return among units that would respond under both designs (Lee trimming), using the published response and return rates by arm",
-    "structure": ["S.identification"],
-    "error_source": ["REP.nonresponse"],
-    "uses": ["EST.partialid"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.effect"],
-    "tests": ["CL4"],
-    "resolves": ["L1"]
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "REP.nonresponse"
+    ],
+    "uses": [
+     "EST.partialid"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q3",
     "text": "Simulation of the minimal detectable difference and the TOST equivalence margin for nurse vs interviewer-first response with 60 clusters, F tests on 59 degrees of freedom and an assumed design effect",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "TEST.equivalence", "EST.variance"],
-    "proves": ["P.power"],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.equivalence",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.response_rate"],
-    "tests": ["CL5"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.response_rate"
+    ],
+    "tests": [
+     "CL5"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q4",
     "text": "Reconciliation of published counts, rates, denominators and odds ratios (exponentiated coefficients) across Tables 2 to 5, with the implied RR2 base for each arm",
-    "structure": ["S.descriptive"],
+    "structure": [
+     "S.descriptive"
+    ],
     "error_source": [],
-    "uses": ["EVAL.descriptive"],
-    "proves": ["P.reporting"],
+    "uses": [
+     "EVAL.descriptive"
+    ],
+    "proves": [
+     "P.reporting"
+    ],
     "relaxes": [],
-    "targets": ["E.response_rate"],
+    "targets": [
+     "E.response_rate"
+    ],
     "tests": [],
-    "resolves": ["L3"]
+    "resolves": [
+     "L3"
+    ]
    }
   ]
  }

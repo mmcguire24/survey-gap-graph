@@ -2282,16 +2282,18 @@
    ],
    "leads": [
     "G4|Sensitivity analysis for Adequate statistical power",
-    "G4|Asymptotic / saddlepoint approximation for Adequate statistical power"
+    "G4|Asymptotic / saddlepoint approximation for Adequate statistical power",
+    "G3|No unmeasured confounding (treatment, exposure or mediator)",
+    "G4|Sensitivity analysis for No unmeasured confounding (treatment, exposure or mediator)"
    ],
    "setup": {
     "estimand": "E.treatment_effect",
     "assumptions": [
-     "A.ignorable",
+     "A.unconfounded",
      "A.overlap"
     ],
     "relaxes": [
-     "A.ignorable"
+     "A.unconfounded"
     ],
     "transfers": [
      "COMP.asymptotic"
@@ -3911,11 +3913,11 @@
    "setup": {
     "estimand": "E.treatment_effect",
     "assumptions": [
-     "A.ignorable",
+     "A.unconfounded",
      "A.correct_spec"
     ],
     "relaxes": [
-     "A.ignorable"
+     "A.unconfounded"
     ],
     "transfers": []
    },
@@ -5658,6 +5660,20 @@
     "G4|Design-based variance estimation and resampling (bootstrap, jackknife, linearization) for Item sum measures one construct",
     "G4|Partial identification / bounds for No carryover or learning between repeated measurements",
     "G4|Theoretical analysis for No carryover or learning between repeated measurements"
+   ]
+  },
+  {
+   "reason": "solved",
+   "note": "Generic sensitivity of observational associations to an unmeasured confounder: E-values (VanderWeele & Ding 2017), robustness values and partial R2 bounds (Cinelli & Hazlett 2020), Rosenbaum bounds; the shared limitation is that papers do not apply them, which is an audit of each paper, not a new result",
+   "leads": [
+    "G5|No unmeasured confounding (treatment, exposure or mediator)"
+   ]
+  },
+  {
+   "reason": "method-transfer artifact",
+   "note": "Calibration weighting and confounding co-occur in papers that weight a sample and also make causal claims; no anchor states a provable gap linking them",
+   "leads": [
+    "G4|Calibration weighting to benchmarks for No unmeasured confounding (treatment, exposure or mediator)"
    ]
   }
  ],

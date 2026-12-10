@@ -26,7 +26,7 @@
    ],
    "assumptions": [
     "A.parallel_trends",
-    "A.ignorable",
+    "A.unconfounded",
     "A.overlap"
    ],
    "datasets": [
@@ -82,7 +82,7 @@
     "E.treatment_effect"
    ],
    "assumptions": [
-    "A.ignorable",
+    "A.unconfounded",
     "A.overlap",
     "A.stationary"
    ],
@@ -186,7 +186,7 @@
    "id": "L4",
    "text": "Education analysis uses one exposed cohort, near-deterministic treatment by birth date, few covariates, and teacher marks; mediation done on daily aggregates",
    "concerns": [
-    "A.ignorable",
+    "A.unconfounded",
     "A.overlap",
     "P.causal"
    ],

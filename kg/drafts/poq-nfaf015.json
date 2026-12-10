@@ -3,7 +3,9 @@
   "paper_id": "poq-nfaf015",
   "doi": "10.1093/poq/nfaf015",
   "title": "Catch Questions Can Increase Lookups on Political Knowledge Questions",
-  "authors": ["Matthew H. Graham"],
+  "authors": [
+   "Matthew H. Graham"
+  ],
   "journal": "POQ",
   "date": "2025-Summer",
   "source_url": "https://osf.io/svn3m/download",
@@ -35,31 +37,71 @@
    {
     "id": "C1",
     "text": "Two preregistered survey experiments showing a catch question placed before a knowledge battery increases flagged lookups, with order-effect and pledge-interaction tests",
-    "error_source": ["MEAS.instrument.order", "MEAS.validity"],
-    "structure": ["S.experiment"],
-    "regime": ["R.nonprobability", "R.process"],
-    "methods": ["EVAL.experiment", "EST.model.glm", "DETECT.paradata"],
-    "estimands": ["E.effect"],
-    "assumptions": ["A.random_assignment", "A.no_classification_error", "A.independent_units"],
-    "datasets": ["MTurk survey experiment, N = 4,810 (summary tables only)", "Lucid survey experiment, N = 6,121 (summary tables only)"]
+    "error_source": [
+     "MEAS.instrument.order",
+     "MEAS.validity"
+    ],
+    "structure": [
+     "S.experiment"
+    ],
+    "regime": [
+     "R.nonprobability",
+     "R.process"
+    ],
+    "methods": [
+     "EVAL.experiment",
+     "EST.model.glm",
+     "DETECT.paradata"
+    ],
+    "estimands": [
+     "E.effect"
+    ],
+    "assumptions": [
+     "A.random_assignment",
+     "A.no_classification_error",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "MTurk survey experiment, N = 4,810 (summary tables only)",
+     "Lucid survey experiment, N = 6,121 (summary tables only)"
+    ]
    },
    {
     "id": "C2",
     "text": "Bias-corrected effect of catch placement on lookups using external detection and false-positive rates, and effect on correct answers",
-    "error_source": ["MEAS.validity"],
-    "structure": ["S.robustness"],
-    "regime": ["R.nonprobability", "R.process"],
-    "methods": ["EST.model.glm", "TEST.sensitivity"],
-    "estimands": ["E.effect"],
-    "assumptions": ["A.no_classification_error", "A.proxy_valid"],
-    "datasets": ["MTurk and Lucid experiments (summary tables only)"]
+    "error_source": [
+     "MEAS.validity"
+    ],
+    "structure": [
+     "S.robustness"
+    ],
+    "regime": [
+     "R.nonprobability",
+     "R.process"
+    ],
+    "methods": [
+     "EST.model.glm",
+     "TEST.sensitivity"
+    ],
+    "estimands": [
+     "E.effect"
+    ],
+    "assumptions": [
+     "A.no_classification_error",
+     "A.proxy_valid"
+    ],
+    "datasets": [
+     "MTurk and Lucid experiments (summary tables only)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Placing the catch question first raises the share of responses flagged for window-switching in both studies (2.9 pp and 1.6 pp)",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -67,7 +109,9 @@
    {
     "id": "CL2",
     "text": "The backfire effect shrinks across the battery but does not disappear",
-    "properties": ["P.power"],
+    "properties": [
+     "P.power"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -75,7 +119,10 @@
    {
     "id": "CL3",
     "text": "A pledge not to look up answers reduces lookups and mitigates the catch-question backfire, significantly only in Study 2",
-    "properties": ["P.causal", "P.test_validity"],
+    "properties": [
+     "P.causal",
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -83,7 +130,9 @@
    {
     "id": "CL4",
     "text": "The backfire effect on actual lookups is similar or larger after correcting window-switching error (3.8 pp and 1.9 pp)",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -91,7 +140,9 @@
    {
     "id": "CL5",
     "text": "The effect on correct answers is in the same direction and consistent with the effect on lookups",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -101,31 +152,43 @@
    {
     "id": "L1",
     "text": "Window-switching is an imperfect proxy for lookups, and its error rates may differ by arm; the bias correction uses fixed external rates and gives no standard error",
-    "concerns": ["A.no_classification_error", "P.classification_error"],
+    "concerns": [
+     "A.no_classification_error",
+     "P.classification_error"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L2",
     "text": "Opt-in MTurk and Lucid samples with heavy screening (45.5% failed an attention check in Study 2) limit generalization",
-    "concerns": ["P.generalizability"],
+    "concerns": [
+     "P.generalizability"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Order and pledge-interaction tests are underpowered or inconsistent across studies, with no multiplicity control across eight primary tests",
-    "concerns": ["P.power", "P.test_validity"],
+    "concerns": [
+     "P.power",
+     "P.test_validity"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Mechanism (inferred permission versus catching on) is not tested",
-    "concerns": ["P.causal"],
+    "concerns": [
+     "P.causal"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L5",
     "text": "Text, Table 1 and supplement disagree on several numbers and on the H4 direction in Study 2",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    }
   ],
@@ -133,61 +196,131 @@
    {
     "id": "Q1",
     "text": "Delta-method and bootstrap standard errors for the bias-corrected effect that propagate uncertainty in the false-positive rate and the detection rate (range 0.70 to 0.84), computed from Table SM-6 inputs; coverage in a simulation matched to the two studies",
-    "structure": ["S.uncertainty"],
-    "error_source": ["MEAS.validity"],
-    "uses": ["EST.variance", "EVAL.simulation"],
-    "proves": ["P.coverage"],
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [
+     "MEAS.validity"
+    ],
+    "uses": [
+     "EST.variance",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL4"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Sharp bounds on the effect of catch placement on true lookups when the catch question may change the false-positive rate of window-switching by a known amount, as a function of that shift",
-    "structure": ["S.identification"],
-    "error_source": ["MEAS.validity"],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.no_classification_error"],
-    "targets": ["E.effect"],
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "MEAS.validity"
+    ],
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.no_classification_error"
+    ],
+    "targets": [
+     "E.effect"
+    ],
     "tests": [],
-    "resolves": ["L1"]
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q3",
     "text": "Holm and Benjamini-Hochberg adjusted p-values for the eight primary tests recomputed from Table 1 estimates and standard errors, with one-sided versus two-sided sensitivity, to show which of H1 to H4 survive",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.multiplicity"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL2", "CL3"],
-    "resolves": ["L3"]
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL2",
+     "CL3"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Minimum detectable effect and power of the catch-by-pledge interaction and the catch-by-order interaction at the reported standard errors and sample sizes, and the sample size needed to separate the Study 1 and Study 2 H4 estimates",
-    "structure": ["S.experiment"],
+    "structure": [
+     "S.experiment"
+    ],
     "error_source": [],
-    "uses": ["THEORY.design", "TEST.equivalence"],
-    "proves": ["P.power"],
+    "uses": [
+     "TEST.classical",
+     "TEST.equivalence"
+    ],
+    "proves": [
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL2", "CL3"],
-    "resolves": ["L3"]
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL2",
+     "CL3"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q5",
     "text": "Wald (instrumental variable) estimate of correct answers gained per induced lookup using catch position as instrument, with delta-method interval, and a bound on that ratio under the exclusion restriction versus the reported 0.5 benchmark",
-    "structure": ["S.identification"],
-    "error_source": ["MEAS.validity"],
-    "uses": ["EST.iv", "EST.variance"],
-    "proves": ["P.identifiability"],
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "MEAS.validity"
+    ],
+    "uses": [
+     "EST.iv",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL5"],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL5"
+    ],
     "resolves": []
    }
   ]
