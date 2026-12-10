@@ -1,0 +1,230 @@
+{
+ "paper_id": "poq-nfad039",
+ "doi": "10.1093/poq/nfad039",
+ "short": "Bayesian GAM age-period-cohort analysis of US support for democracy in WVS and AmericasBarometer",
+ "reading_record": "claude/reading_records/poq-nfad039.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Age-period-cohort analysis of US support for democracy separating generational decline from life-cycle effects, using Bayesian GAMs on two survey series",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification",
+    "S.latent"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.model.latent",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.identifying_constraint",
+    "A.cardinal_scale",
+    "A.invariance",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "World Values Survey, US waves 1995-2017 (public)",
+    "AmericasBarometer, US 2006-2019 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Support for democracy in the US has declined generationally, each cohort born after the 1940s less supportive than the previous",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "There is no life-cycle effect of age on support for democracy once cohort and period are controlled",
+   "properties": [
+    "P.identifiability",
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Period effects are small apart from the first wave, so the aggregate decline is cohort replacement",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Cohort and age findings are robust across the two data sources and with or without controls",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Linear age, period and cohort components are not identified; separation relies on parametrisation (spline cohort, dummy age and period)",
+   "concerns": [
+    "A.identifying_constraint"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Null age effects asserted from non-significance with wide SEs, no equivalence test or power",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "IRT scale and ordinal items treated as observed interval or proportional-odds outcomes, scale uncertainty not propagated, comparability across waves and sources assumed",
+   "concerns": [
+    "A.cardinal_scale",
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Table notes and sample sizes inconsistent (table 2 note mentions WVS, Ns differ from pooled counts, unexplained jump in spline variance SE)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Extreme cohorts lack common support and listwise deletion drops respondents without a missingness analysis",
+   "concerns": [
+    "A.overlap",
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of the paper's model (cohort spline, four age groups, survey-year dummies) under data generating processes with a pure life-cycle effect, a pure linear cohort trend and a pure period trend: which are recovered, and how do estimated age effects change with the identifying constraint chosen",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Equivalence tests (TOST) and minimum detectable effects for the age-group coefficients using the published estimates and standard errors in tables 2 and 3, for a stated margin of practical equivalence",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation showing the coverage of cohort-effect intervals when the WVS scale score from the graded response model is treated as known versus when item parameters and scores are estimated jointly",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Reanalysis of public WVS and AmericasBarometer microdata decomposing the change in weighted support between first and last wave into cohort replacement and within-cohort change, and checking whether the two sources agree",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.decomposition",
+    "EST.variance"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL3",
+    "CL4"
+   ],
+   "resolves": []
+  }
+ ]
+}

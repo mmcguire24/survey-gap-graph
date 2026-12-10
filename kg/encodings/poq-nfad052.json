@@ -1,0 +1,266 @@
+{
+ "paper_id": "poq-nfad052",
+ "doi": "10.1093/poq/nfad052",
+ "short": "Country fixed-effects panel regressions linking PRRP vote and seat shares to aggregate anti-immigration attitudes in 24 European countries, finding a negative within-country association",
+ "reading_record": "claude/reading_records/poq-nfad052.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Within-country panel evidence that PRRP electoral success is associated with lower aggregate anti-immigration attitudes, interpreted as a reverse backlash",
+   "error_source": [
+    "REP.integration",
+    "MEAS.sensitive"
+   ],
+   "structure": [
+    "S.descriptive",
+    "S.identification"
+   ],
+   "regime": [
+    "R.aggregate",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.did"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.parallel_trends",
+    "A.invariance",
+    "A.independent_units",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Popu-List and ParlGov (public)",
+    "Caughey-O'Grady-Warshaw immigration conservatism index (public)",
+    "Claassen-McLaren immigration mood index (public)",
+    "Timbro Authoritarian Populism Index (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Within countries, higher PRRP seat or vote share is associated with less anti-immigration sentiment, across operationalizations and specifications",
+   "properties": [
+    "P.generalizability",
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The association reflects a reverse backlash mechanism (stigma, negative partisanship, thermostatic reaction)",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Reverse causality would bias estimates against finding a negative coefficient",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Standard errors reported in Table 1 are valid and the placebo and clustering checks leave results unchanged",
+   "properties": [
+    "P.coverage",
+    "P.reporting"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Unit fixed effects do not remove time-varying confounders or reverse causality; the paper itself calls the findings associational",
+   "concerns": [
+    "A.parallel_trends",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Outcome is an estimated IRT index with its own uncertainty and possible non-comparability across countries and years; uncertainty is not propagated",
+   "concerns": [
+    "A.invariance",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Serial correlation and few clusters (24 countries) are handled only by robust errors and a supplementary clustering check",
+   "concerns": [
+    "A.independent_units",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Reported effect size is described in standard deviations although variables are rescaled to 0-1; quoted values do not match one Table 1 column",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Social desirability in stated attitudes is not separated from genuine attitude change",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of a country-year panel with AR(1) errors and 24 units: coverage of heteroskedasticity-robust, country-clustered and wild-cluster-bootstrap intervals for a country-FE coefficient with persistent regressor and outcome",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Bias bound for the country-FE coefficient when the aggregate attitude index is measured with error from IRT aggregation, as a function of the index reliability and within-country variance share",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Sensitivity analysis of the negative coefficient to a time-varying confounder (omitted-variable bias bounds, Cinelli-Hazlett style) and to a lagged feedback from attitudes to PRRP shares, reanalysing Table 1 summary statistics",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.parallel_trends"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Replication on the public replication data: refit Table 1, report coefficients in genuine standard deviation units, and compare against the 0.16 and 0.2 quoted in the text",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Model of a stated-attitude shift caused only by changing social desirability pressure when PRRPs rise: show what within-country coefficient it generates and whether it is distinguishable from true attitude change using sensitive-item or list-experiment benchmarks in published tables",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.sensitive"
+   ],
+   "uses": [
+    "THEORY",
+    "EST.rr"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

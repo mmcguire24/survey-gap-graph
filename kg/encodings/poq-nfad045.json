@@ -1,0 +1,281 @@
+{
+ "paper_id": "poq-nfad045",
+ "doi": "10.1093/poq/nfad045",
+ "short": "Regression of LGBT feeling thermometers and a rights index on self-reported rural identity in the 2020 ANES",
+ "reading_record": "claude/reading_records/poq-nfad045.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Adjusted association of rural identity, net of subjective residence, with LGBT affect and rights support, with moderation by strength of rural belonging",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.weight"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.correct_spec",
+    "A.cardinal_scale",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "2020 ANES Time Series Study (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Rural identifiers rate gays and lesbians and transgender people lower than nonrural identifiers",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Rural identifiers show lower support for LGBT rights, with the gap being small",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Effects strengthen with stronger sense of rural belonging",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Rural identity is more closely related to LGBT attitudes than subjective residence",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Rural identifiers' net-positive attitudes imply anti-LGBT legislators are out of step with their electorate",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL6",
+   "text": "Reported numbers and units are internally consistent",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Many tests (thermometers, index, items, interactions) without multiplicity control; conclusion of consistent support overstates mixed results",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Listwise deletion of item nonresponse and don't-know answers with no sensitivity analysis",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Ordinal items and thermometers treated as interval, linear additive specification, rural identity measured by one self-report item",
+   "concerns": [
+    "A.cardinal_scale",
+    "A.correct_spec",
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Units and labels of the index gaps are inconsistent with the predicted values; identical baseline predictions unexplained",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Small effect and net-positive claims lack an equivalence margin or formal test; unclear whether design-based standard errors were used",
+   "concerns": [
+    "P.power",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L6",
+   "text": "Associational estimates conditioned on party ID and ideology are read as effects of identity",
+   "concerns": [
+    "P.causal"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Equivalence test (TOST) for the rural-identity gap in the thermometers and rights index against a stated smallest effect of interest, computed from the published predicted values and confidence intervals, to formalize the claim that effects are small",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Holm and Benjamini-Hochberg adjustment of the family of reported tests (two thermometers, index, five item models, interactions) and the resulting adjusted p-value for the p = .010 interaction",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Sensitivity bounds on the rural-identity coefficient when don't-know and missing responses are nonignorable, using Manski-type worst-case bounds and a tipping-point analysis",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.nonresponse.item"
+   ],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Bias of the rural-identity coefficient under classical or differential misclassification of the single-item identity measure, derived analytically in a linear model with a binary regressor, with the attenuation factor as a function of sensitivity and specificity",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "THEORY.decision",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.no_classification_error",
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Simulation of the effect of ignoring strata and clusters (weights only) on standard error and coverage for the rural-identity coefficient, versus linearization or replicate-weight variance estimation, for ANES-like designs",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.srs"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

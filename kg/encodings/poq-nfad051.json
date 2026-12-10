@@ -1,0 +1,278 @@
+{
+ "paper_id": "poq-nfad051",
+ "doi": "10.1093/poq/nfad051",
+ "short": "Survey experiment in Cameroon: invoking a special tribunal does not change partisans' approval of repressing an opposition minister but lowers it among nonpartisans, mainly distrusting ones",
+ "reading_record": "claude/reading_records/poq-nfad051.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Randomized vignette experiment testing whether legal justification of repression changes public approval, by partisanship in an electoral autocracy",
+   "error_source": [
+    "MEAS.sensitive",
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.independent_units",
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "Cameroon 2021 four-region face-to-face survey (n=1,200; experiment n=583; restricted or supplementary)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Post hoc subgroup analysis characterising nonpartisans as ruling-party or opposition leaners by trust in the president",
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.effect",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.no_classification_error",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Cameroon 2021 four-region face-to-face survey (restricted or supplementary)",
+    "Afrobarometer Rounds 5 and 6 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Legal justification has no average effect and no effect among regime or opposition partisans",
+   "properties": [
+    "P.causal",
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Nonpartisans, especially those distrusting the president, reduce approval of repression when the SCT is invoked, and the effect is adequately powered",
+   "properties": [
+    "P.test_validity",
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Treatment and control groups are well balanced",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Nonpartisans in electoral autocracies are partly anti-establishmentarian, not closeted opposition partisans",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Small subgroup samples of roughly 75 to 125 per arm; null results for partisans are not backed by an equivalence test or minimum detectable effect",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Post hoc nonpartisan and trust-split subgroups without multiplicity control or interaction tests",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Only half of respondents opted into the experiment and sampling was purposive and clustered, so effects are for an opt-in nonprobability population and standard errors ignore clustering",
+   "concerns": [
+    "P.generalizability",
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Numerical inconsistencies: nonpartisan counts, opposition approval percentages and age difference in Table 1 do not agree across text and table",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Treatment effect on a sensitive vignette answer may be affected by misreporting to interviewers",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "From the published subgroup proportions and sample sizes, compute minimum detectable effects and equivalence-test (TOST) bounds for the regime-partisan, opposition-partisan and nonpartisan contrasts to show which null findings are informative",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence",
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Reanalyse the subgroup effects with an interaction test (partisanship by treatment) and Holm or Benjamini-Hochberg adjustment across all reported subgroup contrasts, and a simulation of the winner's-curse inflation of a data-driven trust cutoff",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Derive the design effect of area-clustered sampling and household double-sampling on the variance of the difference in means, and cluster-robust coverage by simulation under plausible intraclass correlations",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Bounds on the average effect for the full 1,200 sample when the 50 percent who declined the experiment may differ, under assumptions on the effect among decliners",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Audit of internal consistency: reconcile the 235 plus 179 nonpartisan split, Table 1 group sizes, the two opposition-support percentages and the age difference by recomputing from the published table and text, and report which combinations of cell counts are feasible",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

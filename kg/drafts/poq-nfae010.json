@@ -1,0 +1,183 @@
+{
+ "meta": {
+  "paper_id": "poq-nfae010",
+  "doi": "10.1093/poq/nfae010",
+  "title": "Public Reactions to Communication of Uncertainty: How Long-Term Benefits Can Outweigh Short-Term Costs",
+  "authors": ["Christine Stedtnitz", "Paula Szewach", "Robert Johns"],
+  "journal": "POQ",
+  "date": "2024-Summer",
+  "source_url": "https://researchonline.lse.ac.uk/id/eprint/122850/1/Stedtnitz_POQ-22-0288.R1_text.pdf",
+  "source_version": "author accepted manuscript (submitted/accepted version in institutional repository); published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": ["Tables 1, 2 and 3 not in the text file (only placeholders)", "Figures 1 and 2 not in the text file, so effect sizes and confidence intervals for most estimates were not seen", "Supplementary Material (sample characteristics, full OLS models, comprehension survey, questionnaire) not available"],
+  "read_date": "2026-12-10"
+ },
+ "sections": {
+  "Research question": "Does reporting a confidence interval around a vaccine's safety or effectiveness estimate lower belief in the figures or vaccination intention (cost), and does it soften the reaction when a later update comes in at the pessimistic end of the interval (benefit)?",
+  "Setup and estimand": "Two-stage online survey experiment on a hypothetical COVID-19 vaccine. Stage 1: respondents see manufacturer safety or effectiveness figures (two tracks) and are randomly assigned to point estimate only, point estimate with confidence interval, or interval plus explanation of why uncertainty exists. Stage 2, after a block of demographic items: an update at the negative limit of the earlier range. Estimands: average treatment effects of the two uncertainty arms versus the point-estimate arm on vaccine intention and perceived safety/effectiveness (0-6 scales), at Stage 1 and at Stage 2; plus differences in the share saying the update was worse than expected (mechanism).",
+  "Data": "Online survey fielded 22 December 2020 on Prolific, N=2165 UK residents, nonprobability opt-in sample, unweighted. Outcomes on 0-6 numerical scales; almost no don't-know option. Replication data on OSF (view-only link); sample characteristics in the Supplementary Material. Access: public via OSF.",
+  "Methods": "Randomised assignment to uncertainty condition crossed with safety/effectiveness track; OLS with controls (trust in NHS, vaccine manufacturers and the Prime Minister, age, gender, COVID history, self-reported vulnerability); paired-samples t-tests for overall change from Stage 1 to Stage 2; chi-squared tests on crosstabulations for the mechanism question.",
+  "Assumptions (as stated or clearly required)": "- Random assignment produced comparable arms\n- Treating 0-6 scales as interval so OLS is meaningful\n- Repeated measures at Stage 2 do not bias the between-arm comparison (memory and consistency effects equal across arms)\n- Hypothetical vaccine and stated intention approximate real attitudes\n- Treatment text is understood (checked in a separate comprehension survey)",
+  "Evaluation design": "Pre-stated hypotheses H1 (no costs), H2 (benefits) and H3 (mechanism), each tested separately for the safety and effectiveness tracks and for intention and perception outcomes. A pure control and a no-update condition exist but are not used in the analysis.",
+  "Key results (with numbers)": "- Stage 1: no cost of either uncertainty treatment on vaccination intentions in either track.\n- Safety track: the explained-interval arm lowered perceived safety by 0.16 points on the seven-point scale, described as small and just significant; the authors do not read it as a clear effect of the explanation because the two uncertainty arms' intervals overlap.\n- Overall Stage 2 update: significant declines in all three outcomes; intentions fell by 0.14 points, safety by 0.24 and effectiveness by 0.27.\n- Stage 2: effectiveness track, both uncertainty arms gave significantly higher intention than the point-estimate arm (H2a); safety track similar but not quite significant; little support for H2b on perceptions, except a borderline case (explained interval, effectiveness).\n- Mechanism: those shown an interval were more likely to say the update was as expected rather than a little less safe/effective; in the safety track 36 per cent of the point-estimate arm read the update as expected. The safety update was 6 in 10,000 versus 2 in 10,000 originally.",
+  "Stated limitations": "- Sample is relatively vaccine-willing, educated and liberal; hesitant people may react differently\n- Only intentions, not actual vaccination\n- COVID-19 is a high-salience case, so generalisation to other forecasts is unclear",
+  "Stated future work": "- Track respondents over real time as real information emerges\n- Test settings where the incentive to process uncertainty is weaker\n- Further work on wording of explanations of uncertainty (treated as a pilot)",
+  "Claims and support": "Uncertainty intervals do not reduce vaccination intention at Stage 1 | application | Figure 1, OLS\nExplained interval slightly lowers perceived safety | application | Figure 1, safety track\nAn interval cushions the drop in intention after a negative update (effectiveness track) | application | Figure 2\nBenefit operates by making the update less surprising | application | Table 3 crosstabs, chi-squared tests\nSample size gives considerable power | assertion | Data section\nNull results show no costs | argument | Results (no equivalence test reported)\nRepeated-measures bias is equal across arms | argument | Design section",
+  "Reader notes": "[reader note] H1 is a no-effect hypothesis but non-significance is used as acceptance; no equivalence test (TOST) or minimum detectable effect is reported in the text, so absence of cost is not shown at a stated margin.\n[reader note] Many tests (two tracks, two arms, two stages, intention and perception) with no multiplicity adjustment is mentioned; the 0.16 safety result and the borderline effectiveness result are fragile under Holm or Benjamini-Hochberg.\n[reader note] The mechanism H3 is tested by crosstabulation of a post-treatment question; this is correlational mediation evidence, and chi-squared on three-category answers does not establish mediation of the intention effect (sequential ignorability needed, cf. Imai et al. 2011).\n[reader note] The Stage 2 effect is a comparison of post-update levels by Stage 1 arm; if Stage 1 arms differ slightly in level (intentions were if anything higher under uncertainty), the Stage 2 difference could partly be a carried-over Stage 1 difference, not a cushioning effect. A change-score or ANCOVA analysis with Stage 1 outcome is the check.\n[reader note] Stage 2 updates are at the lower limit of the interval, so the update is by design 'just within'; the point-estimate arm saw no interval, so the contrast mixes surprise with an explicit worst-case anchor. Results for updates outside the interval are not tested.\n[reader note] Prolific opt-in sample, unweighted; sample average treatment effects are not population effects. The paper cites Miratrix et al. (2018) on not weighting, but heterogeneity by vaccine willingness is not analysed, and the authors speculate on it in the limitations.\n[reader note] 'Considerable power' is asserted with no power calculation in the text. Ordinal 0-6 outcomes analysed by OLS assume equal spacing; ordered-logit robustness is not mentioned.\n[reader note] The chi-squared mechanism tables use slightly smaller Ns because of no-answer options, a differential-missingness risk across arms that is not examined in the text."
+ },
+ "enc": {
+  "short": "Two-stage randomised survey experiment on Prolific showing confidence intervals on vaccine figures carry little cost and may cushion a later negative update",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Experimental test of the cost of reporting a numerical confidence interval on vaccine safety/effectiveness for beliefs and intentions, separating uncertainty from vagueness",
+    "error_source": ["MEAS.instrument.order"],
+    "structure": ["S.experiment"],
+    "regime": ["R.nonprobability"],
+    "methods": ["EVAL.experiment", "EST.model.glm"],
+    "estimands": ["E.effect"],
+    "assumptions": ["A.random_assignment", "A.cardinal_scale"],
+    "datasets": ["Prolific UK survey experiment, December 2020, N=2165 (public via OSF)"]
+   },
+   {
+    "id": "C2",
+    "text": "Two-stage design testing whether prior uncertainty reporting dampens reactions to a worse-than-expected update, with a surprise-based mechanism test",
+    "error_source": ["MEAS.instrument.order"],
+    "structure": ["S.experiment"],
+    "regime": ["R.nonprobability"],
+    "methods": ["EVAL.experiment", "TEST.classical"],
+    "estimands": ["E.effect"],
+    "assumptions": ["A.random_assignment", "A.no_carryover", "A.cardinal_scale"],
+    "datasets": ["Prolific UK survey experiment, December 2020, N=2165 (public via OSF)"]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "Reporting a confidence interval does not reduce vaccination intention or belief in the statistics at Stage 1 (H1 accepted, with one small exception for explained intervals on perceived safety)",
+    "properties": ["P.causal", "P.power"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "Prior interval reporting cushions the fall in vaccination intention after a negative update, clearly on the effectiveness track",
+    "properties": ["P.causal"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL3",
+    "text": "The benefit works because respondents shown an interval find the update less surprising",
+    "properties": ["P.causal"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "Findings support communicating uncertainty as a general rule",
+    "properties": ["P.generalizability"],
+    "evidence": "argument",
+    "status": "asserted",
+    "contribution": "C2"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Opt-in Prolific sample, unweighted, more willing and educated than UK adults; treatment effects may differ for vaccine-hesitant people",
+    "concerns": ["A.ignorable", "P.generalizability"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "Null results accepted from non-significance with power asserted rather than shown; no equivalence margin",
+    "concerns": ["P.power"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "Many outcome-by-track-by-arm tests with no multiplicity control; borderline findings rest on single tests",
+    "concerns": ["P.test_validity"],
+    "contribution": "C2"
+   },
+   {
+    "id": "L4",
+    "text": "Mechanism evidence is a crosstab of a post-treatment question, not a mediation analysis; Stage 2 comparison does not adjust for Stage 1 level",
+    "concerns": ["A.no_carryover", "P.causal"],
+    "contribution": "C2"
+   },
+   {
+    "id": "L5",
+    "text": "Stated intentions on a hypothetical vaccine in a high-salience setting; 0-6 scales analysed by OLS as interval",
+    "concerns": ["A.cardinal_scale", "P.generalizability"],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Equivalence-test margins and minimum detectable effects for the Stage 1 nulls given N=2165 split across tracks and arms: what cost on 0-6 intention can be ruled out at 90 percent power, from design information alone",
+    "structure": ["S.decision"],
+    "error_source": [],
+    "uses": ["TEST.equivalence"],
+    "proves": ["P.power"],
+    "relaxes": [],
+    "targets": ["E.effect"],
+    "tests": ["CL1"],
+    "resolves": ["L2"]
+   },
+   {
+    "id": "Q2",
+    "text": "Simulation of the family of eight-plus hypothesis tests (two tracks, two arms, two outcomes, two stages) showing familywise error and the survival of the 0.16 and borderline results under Holm and Benjamini-Hochberg",
+    "structure": ["S.decision"],
+    "error_source": [],
+    "uses": ["TEST.multiplicity", "EVAL.simulation"],
+    "proves": ["P.test_validity"],
+    "relaxes": [],
+    "targets": ["E.effect"],
+    "tests": ["CL2"],
+    "resolves": ["L3"]
+   },
+   {
+    "id": "Q3",
+    "text": "Bound on the bias of the post-update between-arm contrast when Stage 1 arms differ in level, comparing the raw contrast, change-score and ANCOVA estimators under a repeated-measures linear model with arm-specific carryover",
+    "structure": ["S.estimation"],
+    "error_source": [],
+    "uses": ["EST.model.glm", "THEORY"],
+    "proves": ["P.consistency"],
+    "relaxes": ["A.no_carryover"],
+    "targets": ["E.effect"],
+    "tests": ["CL2"],
+    "resolves": ["L4"]
+   },
+   {
+    "id": "Q4",
+    "text": "Sensitivity bounds on the share of the intention effect attributable to the surprise mechanism when the post-treatment surprise answer and intention share unmeasured confounders",
+    "structure": ["S.robustness"],
+    "error_source": [],
+    "uses": ["TEST.sensitivity", "EST.partialid"],
+    "proves": ["P.causal"],
+    "relaxes": ["A.random_assignment"],
+    "targets": ["E.effect"],
+    "tests": ["CL3"],
+    "resolves": ["L4"]
+   },
+   {
+    "id": "Q5",
+    "text": "Simulation of the bias in OLS treatment effects on a 0-6 ordinal outcome when the latent response is ordered-logit with unequal category spacing, versus ordered-logit estimates",
+    "structure": ["S.robustness"],
+    "error_source": [],
+    "uses": ["EVAL.simulation", "EST.model.glm"],
+    "proves": ["P.stability"],
+    "relaxes": ["A.cardinal_scale"],
+    "targets": ["E.effect"],
+    "tests": ["CL1"],
+    "resolves": ["L5"]
+   }
+  ]
+ }
+}

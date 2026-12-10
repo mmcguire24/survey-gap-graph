@@ -1,0 +1,297 @@
+{
+ "paper_id": "poq-nfad036",
+ "doi": "10.1093/poq/nfad036",
+ "short": "Big Five Conscientiousness and Agreeableness and direct cognitive ability as predictors of top-decile satisficing in a probability and an opt-in UK sample",
+ "reading_record": "claude/reading_records/poq-nfad036.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "First test of Big Five Conscientiousness and Agreeableness as predictors of midpoint, straightlining and Don't Know response styles across a probability face-to-face and an opt-in online sample, with omitted-variable sensitivity analysis",
+   "error_source": [
+    "MEAS.validity",
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.descriptive",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.probability",
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "TEST.sensitivity",
+    "DETECT.quality_indicators"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.proxy_valid",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "UK Household Longitudinal Study wave 3 (public)",
+    "British Election Study Online Panel wave 1 (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Direct multi-test cognitive ability measure (memory, numeric, verbal) shown to predict satisficing beyond educational qualification",
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.model.latent"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.unidimensional",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "UK Household Longitudinal Study wave 3 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Higher Conscientiousness and Agreeableness reduce the probability of top-decile straightlining and midpoint responding in both samples",
+   "properties": [
+    "P.validity",
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The personality effects are likely causal because they survive confounders as strong as cognitive ability or political attentiveness",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Direct cognitive ability predicts all three satisficing indicators and is not reducible to education",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Results are the same for top 5 and 15 percent cut-offs and broadly similar in linear models",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Reported effects are large and probably underestimated, because of selection, short scales and mediation",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Traits, cognitive tests and satisficing are all self-report or in-interview measures, so shared response style could produce the association; benchmark confounders do not cover it",
+   "concerns": [
+    "A.ignorable",
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Top-decile dichotomisation with an arbitrary threshold and battery-dependent counts",
+   "concerns": [
+    "A.proxy_valid",
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Many tests across outcomes, traits and samples without multiplicity control; marginal p values for key coefficients",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Sensitivity analysis run on a linear probability model with figures not reconcilable with the logit tables; sample sizes differ across text and tables; linear-model signs for straightlining contradict the hypotheses",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Short personality scales have unreported reliability; attenuation and selection are claimed but not quantified",
+   "concerns": [
+    "P.validity"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Closed-form and simulated attenuation of a logit coefficient for a trait scored with 2 or 3 items of stated reliability, under a top-decile outcome; derive the regression-calibration correction and show how much of the reported Conscientiousness and Agreeableness effect is recoverable",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.reliability"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Recompute Cinelli-Hazlett robustness values and extreme-scenario bounds for every coefficient in Tables 1 and 2 from the published t statistics and sample sizes, and state the partial R2 a shared response-style confounder must have to nullify each effect",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Apply Holm and Benjamini-Hochberg corrections to the full family of personality and cognitive ability coefficients in Tables 1 and 2 using the printed p values, and report which headline findings survive",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation of power and bias of a logit on the top-decile indicator versus a count (negative binomial) model when the latent satisficing propensity is continuous, over thresholds 5, 10 and 15 percent and with ties",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.power",
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Reconcile the reported coefficient tables: derive from Tables 1, 2, 3, A1 and A2 which differences in sign, N and scale between logit, linear probability and OLS specifications are mechanical, and document the sample sizes (25,007, 24,980, 25,073)",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

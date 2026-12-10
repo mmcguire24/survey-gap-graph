@@ -1,0 +1,284 @@
+{
+ "paper_id": "poq-nfae010",
+ "doi": "10.1093/poq/nfae010",
+ "short": "Two-stage randomised survey experiment on Prolific showing confidence intervals on vaccine figures carry little cost and may cushion a later negative update",
+ "reading_record": "claude/reading_records/poq-nfae010.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Experimental test of the cost of reporting a numerical confidence interval on vaccine safety/effectiveness for beliefs and intentions, separating uncertainty from vagueness",
+   "error_source": [
+    "MEAS.instrument.order"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.cardinal_scale"
+   ],
+   "datasets": [
+    "Prolific UK survey experiment, December 2020, N=2165 (public via OSF)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Two-stage design testing whether prior uncertainty reporting dampens reactions to a worse-than-expected update, with a surprise-based mechanism test",
+   "error_source": [
+    "MEAS.instrument.order"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.no_carryover",
+    "A.cardinal_scale"
+   ],
+   "datasets": [
+    "Prolific UK survey experiment, December 2020, N=2165 (public via OSF)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Reporting a confidence interval does not reduce vaccination intention or belief in the statistics at Stage 1 (H1 accepted, with one small exception for explained intervals on perceived safety)",
+   "properties": [
+    "P.causal",
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Prior interval reporting cushions the fall in vaccination intention after a negative update, clearly on the effectiveness track",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "The benefit works because respondents shown an interval find the update less surprising",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Findings support communicating uncertainty as a general rule",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Opt-in Prolific sample, unweighted, more willing and educated than UK adults; treatment effects may differ for vaccine-hesitant people",
+   "concerns": [
+    "A.ignorable",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Null results accepted from non-significance with power asserted rather than shown; no equivalence margin",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Many outcome-by-track-by-arm tests with no multiplicity control; borderline findings rest on single tests",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Mechanism evidence is a crosstab of a post-treatment question, not a mediation analysis; Stage 2 comparison does not adjust for Stage 1 level",
+   "concerns": [
+    "A.no_carryover",
+    "P.causal"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Stated intentions on a hypothetical vaccine in a high-salience setting; 0-6 scales analysed by OLS as interval",
+   "concerns": [
+    "A.cardinal_scale",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Equivalence-test margins and minimum detectable effects for the Stage 1 nulls given N=2165 split across tracks and arms: what cost on 0-6 intention can be ruled out at 90 percent power, from design information alone",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation of the family of eight-plus hypothesis tests (two tracks, two arms, two outcomes, two stages) showing familywise error and the survival of the 0.16 and borderline results under Holm and Benjamini-Hochberg",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Bound on the bias of the post-update between-arm contrast when Stage 1 arms differ in level, comparing the raw contrast, change-score and ANCOVA estimators under a repeated-measures linear model with arm-specific carryover",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.glm",
+    "THEORY"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.no_carryover"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Sensitivity bounds on the share of the intention effect attributable to the surprise mechanism when the post-treatment surprise answer and intention share unmeasured confounders",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.causal"
+   ],
+   "relaxes": [
+    "A.random_assignment"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Simulation of the bias in OLS treatment effects on a 0-6 ordinal outcome when the latent response is ordered-logit with unequal category spacing, versus ordered-logit estimates",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

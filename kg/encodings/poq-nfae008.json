@@ -1,0 +1,271 @@
+{
+ "paper_id": "poq-nfae008",
+ "doi": "10.1093/poq/nfae008",
+ "short": "Cross-sectional online-panel survey of Polish Catholics: collective narcissism outpredicts ingroup satisfaction for defensive reactions to allegations about John Paul II",
+ "reading_record": "claude/reading_records/poq-nfae008.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Compares the predictive power of national and Catholic collective narcissism with ingroup satisfaction for defensive reactions to allegations about a religious authority, using OLS, dominance analysis, Bayes factors and a multivariate random forest",
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "TEST.classical",
+    "EST.model.trees",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.cardinal_scale",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Ariadna Research Panel survey of Polish adults, March 2023, N=1,019 (Catholics N=811) (public replication data on OSF)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Four-factor measurement model separating national and Catholic CN and IS as distinct constructs, with a robustness check substituting identity strength",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.latent"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "TEST.reliability"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.unidimensional",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Ariadna Research Panel survey of Polish adults, March 2023, N=1,019 (Catholics N=811) (public replication data on OSF)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "National and Catholic CN predict book offensiveness and blame defection net of IS and controls",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "CN contributes more than IS to predicting defensive responses within each identity, according to dominance statistics, Bayes factors and random-forest importance",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "CN and IS are empirically distinct constructs (four-factor CFA fits far better than two-factor)",
+   "properties": [
+    "P.unidimensionality"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The survey sample is representative of Polish adults",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Reported test statistics, Bayes factor labels and effect-size sentences are internally consistent",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Cross-sectional observational data: no causal interpretation and direction of the association unknown (stated by authors)",
+   "concerns": [
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Opt-in commercial panel with quota-based representativeness, no weights or coverage assessment; subsample of self-identified Catholics",
+   "concerns": [
+    "P.generalizability",
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "No formal test of the CN-minus-IS contrast and no multiplicity control; CN and IS are highly correlated so dominance and permutation importance are collinearity-sensitive",
+   "concerns": [
+    "P.test_validity",
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Several numbers and labels disagree with the tables (percentage increases, Bayes factor categories, CFA difference test degrees of freedom, hypothesis numbering)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Outcome items overlap in content with CN items, and ordinal items are treated as interval and compared across scales",
+   "concerns": [
+    "A.cardinal_scale",
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Using the published correlations (Table 1) and coefficients, derive the sampling distribution of the contrast b_CN minus b_IS under collinearity and show by Monte Carlo when dominance-statistic ordering of two correlated predictors (r near 0.69 to 0.81) agrees with a Wald test of equal coefficients, including type I error of the ordering rule",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Recompute from the printed chi-square values, degrees of freedom and BIC difference what the scaled difference test and BIC-implied Bayes factor should be, and show which printed CFA comparison statistics are mutually consistent",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Sensitivity bounds for the CN coefficient under nonprobability selection into the panel, using the Catholic subsample selection as outcome-related: how strong must selection on CN be to remove the CN-over-IS ordering",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation of how item overlap between CN items and outcome items, and treating ordinal 7-point scales as interval, inflates the CN regression coefficient and dominance share relative to IS, with scale reliabilities set at the published alphas",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

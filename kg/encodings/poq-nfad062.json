@@ -1,0 +1,242 @@
+{
+ "paper_id": "poq-nfad062",
+ "doi": "10.1093/poq/nfad062",
+ "short": "Six-wave YouGov panel and mixed logit show partisan gaps in COVID health behaviors vanish when Trump support is controlled",
+ "reading_record": "claude/reading_records/poq-nfad062.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Panel evidence that partisan differences in nine self-reported COVID-19 behaviors over six waves are accounted for by Trump support rather than party or ideology",
+   "error_source": [
+    "REP.selection.nonprob",
+    "MEAS.sensitive"
+   ],
+   "structure": [
+    "S.descriptive",
+    "S.identification"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.multilevel",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.truthful_reports",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "Six-wave YouGov COVID-19 panel, about 3,000 respondents, March 2020 to March 2021 (public replication data)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Partisan differences in health behavior are explained almost entirely by Trump support and not by ideology or party identity",
+   "properties": [
+    "P.test_validity",
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Results are robust to attrition, alternative measures, individual fixed effects and model selection",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "citation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The panel is representative of Americans and supports generalisation to the US population",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No causal interpretation: ordering among party, ideology and Trump support is unknown and observational",
+   "concerns": [
+    "A.ignorable",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Nonsignificance of party coefficients after controlling for Trump support is read as no difference, without equivalence testing or multiplicity control over many wave-by-outcome coefficients",
+   "concerns": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Self-reported behaviors may be misreported differentially by political group",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Opt-in panel representativeness and attrition handling are in the supplement only; the main text does not show weighting",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Equivalence test (TOST) for party-ID contrasts after conditioning on Trump support: derive the minimum detectable log-odds difference given collinearity between party and vote intention, using the published standard errors and the replication data",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Apply Holm and Benjamini-Hochberg corrections to the family of wave-by-group interaction p-values in table 1 and report which differences survive",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Rosenbaum-style or E-value sensitivity bounds for the Trump-support coefficient under an unobserved common cause of vote intention and behavior, and bounds when Trump support equals Biden opposition",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation of differential over-reporting of mask wearing and hand washing by party under a mixed logit, quantifying bias in the Trump versus Biden coefficients",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.sensitive"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.multilevel"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Poststratification or inverse-probability-of-attrition reweighting of the six-wave panel to ACS margins to test whether the coefficients change, with design-based standard errors",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.selection.nonprob",
+    "REP.nonresponse.attrition"
+   ],
+   "uses": [
+    "EST.weight.calibration",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.generalizability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

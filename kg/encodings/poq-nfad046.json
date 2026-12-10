@@ -1,0 +1,280 @@
+{
+ "paper_id": "poq-nfad046",
+ "doi": "10.1093/poq/nfad046",
+ "short": "Multiparty extension of a Bayesian bias-variance decomposition for election polls, applied to 5,240 German polls",
+ "reading_record": "claude/reading_records/poq-nfad046.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Hierarchical Bayesian model separating party-election bias, house effects and excess variance in multiparty polls, with spline time trends",
+   "error_source": [
+    "REP.selection",
+    "REP.nonresponse"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.multilevel",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.association",
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.stationary",
+    "A.gaussian",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "German national election polls 1994-2021 (public, scraped)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Empirical estimates of election-day bias and variance inflation in German Bundestag polls",
+   "error_source": [
+    "REP.selection",
+    "REP.nonresponse"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.srs"
+   ],
+   "datasets": [
+    "German national election polls 1994-2021 (public, scraped)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Average absolute election-day bias is about 1.5 percentage points, from 0.9 to 3.2 across parties",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Total variance is on average about twice that implied by SRS margins of error",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Little evidence of house or mode effects; common biases indicate industry effects",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Spline time trends dramatically improve fit over linear and polynomial trends",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No simulation or recovery check that the model separates bias from variance and from spline trend",
+   "concerns": [
+    "A.stationary",
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Variance ratio is not a design effect; cannot be compared with Schnell and Noack without individual-level data",
+   "concerns": [
+    "A.srs"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Polls treated as independent given the mean; herding and overlapping fieldwork ignored in uncertainty of bias",
+   "concerns": [
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Past bias does not predict current errors",
+   "concerns": [
+    "A.stationary"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Count of regional polls reported inconsistently (1,751 versus 1,754)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation recovery study: generate multiparty polls from the model with known party-election bias, house effects and excess variance plus a late-swing component, and measure bias and credible-interval coverage of the estimated election-day bias and variance ratio",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL1",
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Show analytically when party-election bias, spline trend extrapolated to election day and late swing are separately identified from polls within one election, and give the bound on bias when the time-trend is only partially pinned down",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.stationary"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Variance of the average poll when polls share a common bias and are correlated (equicorrelated herding): effective sample size of poll averaging and the limit of variance reduction as the number of polls grows",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.decision",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Relate the printed total/SRS variance ratio to a design effect and a data-defect correlation (Meng 2018): bound the design effect implied by the ratios in Table 1 if nonsampling variance is a given share",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "THEORY.design"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.srs"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Sensitivity of estimated bias and variance ratio to spline knot number and prior scale, by reanalysis of the public replication data",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": []
+  }
+ ]
+}

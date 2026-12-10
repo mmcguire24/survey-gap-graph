@@ -1,0 +1,313 @@
+{
+ "meta": {
+  "paper_id": "poq-nfad046",
+  "doi": "10.1093/poq/nfad046",
+  "title": "Bias and Variance in Multiparty Election Polls",
+  "authors": [
+   "Peter Selb",
+   "Sina Chen",
+   "John Körtner",
+   "Philipp Bosch"
+  ],
+  "journal": "POQ",
+  "date": "2023-Winter",
+  "source_url": "https://kops.uni-konstanz.de/server/api/core/bitstreams/d23681c6-43c3-49cb-bc00-c4c4845d42a5/content",
+  "source_version": "submitted version (author manuscript, KOPS repository); published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "figures 1-4 (plots)",
+   "Supplementary Material (prior specification, regional and AfD results)",
+   "equations partly garbled in extraction"
+  ],
+  "read_date": "2026-12-10"
+ },
+ "sections": {
+  "Research question": "Can systematic (bias) and random (excess variance) errors in election polls be separated when there are several parties rather than two, and how large are they in German Bundestag polls?",
+  "Setup and estimand": "Each poll j reports vote shares for K parties (five major parties plus 'others', K=6) that sum to one. Targets: party-by-election average election-day bias, its absolute and relative (relbias) form, party-institute (house) effects, and total variance relative to the SRS variance. The election result is treated as the true population value.",
+  "Data": "5,240 national German polls from eight Bundestag elections, 1994-2021, scraped from wahlrecht.de and dawum.de (nine firms) plus earlier data shared by Jochen Gross; vote shares in percent; also 1,754 regional polls (71 Landtag elections) in the Supplementary Material. Replication data public (Harvard Dataverse DOI 10.7910/DVN/SRU6IT). Missing sample size imputed for 251 polls; 11 undated and 40 incomplete polls excluded.",
+  "Methods": "Hierarchical Bayesian model extending Shirani-Mehr et al. (2018): normal likelihood for each party's poll share around a normalised (inverse multinomial link) mean; log mean = log true vote share + party-election bias + party-institute effect + cubic B-spline time trend varying by party and election; variance = SRS multinomial variance plus a party-election deviation modelled on the log scale; multivariate normal priors on bias terms, hierarchical priors elsewhere (details in the Supplementary Material).",
+  "Assumptions (as stated or clearly required)": "- Election result is the true target of every poll in the cycle (no true opinion change after the poll beyond the spline trend)\n- Spline trends and extrapolation to election day capture the shifts in mood\n- Bias terms are multivariate normal and sum to zero across parties\n- Excess variance is constant within party and election\n- Redundant parametrisation with the last category fixed at 0 identifies parameters\n- Published sample sizes are correct",
+  "Evaluation design": "Fit to all polls in each legislative period; posterior summaries of election-day bias, relbias, party-institute effects and variance ratios; comparison with Shirani-Mehr et al. (US) and Schnell and Noack (design effects). No simulation or out-of-sample check of the model is reported in the main text.",
+  "Key results (with numbers)": "- Average absolute election-day bias per party about 1.5 percentage points (abstract); by party: CDU/CSU 3.167, SPD 1.296, GRUENE 0.918, FDP 1.298, LINKE 0.938, Others 1.020\n- Relbias: CDU/CSU 0.095, SPD 0.051, GRUENE 0.098, FDP 0.140, LINKE 0.147, Others 0.169\n- Total variance: 0.029 (CDU/CSU), 0.032 (SPD), 0.013 (GRUENE), 0.008 (FDP), 0.005 (LINKE), 0.011 (Others) against SRS variance 0.013, 0.012, 0.006, 0.004, 0.004, 0.004\n- Variance ratios 2.137, 2.627, 2.158, 2.120, 1.570, 3.101; average 2.3; Schnell and Noack design effects 1.4 to 2.0\n- 2005 largest miss: all institutes overestimated CDU/CSU\n- House effects weak relative to election-day bias; no clear mode pattern; common biases suggest industry-wide effects or herding",
+  "Stated limitations": "- Model is ad hoc relative to compositional data analysis\n- Cannot directly assess design effects without individual-level data\n- Past bias does not predict the size or direction of errors in current polls\n- Smaller house effects of newer online institutes may be an artifact of smoothing\n- 'Others' category composition varies by election",
+  "Stated future work": "- Add predictors at several levels to anticipate polling misses\n- Include past errors in election forecasts",
+  "Claims and support": "Average absolute bias per party 0.9 to 3.2 points | application | Table 1, Fig. 2\nVariance about twice SRS margin implies | application | Table 1, Fig. 4\nLittle evidence of house or mode effects | application | Fig. 3\nCommon biases indicate industry effects | argument | Fig. 3, conclusion\nModel adapts Shirani-Mehr to multiparty and improves temporal flexibility | argument | Methods; splines claimed to improve fit dramatically, no fit statistics shown\nPoll averaging cannot remove systematic error | argument | Conclusion",
+  "Reader notes": "[reader note] Text says 1,751 regional polls in the abstract and Data section but 1,754 in the introduction and Data Availability: reporting inconsistency.\n[reader note] Text says 'slightly higher' than Schnell and Noack's design effects, while ratios in Table 1 include nonsampling variance; the ratio mixes design effect and excess nonsampling variance and is not a design effect.\n[reader note] Units of the variances in Table 1 are not stated (percent versus proportion); the ratio of printed total to SRS variance does not always reproduce the printed ratio (rounding, or the ratio is a posterior mean of ratios).\n[reader note] Bias is defined against the election result using extrapolation to election day; a late swing is thus counted as bias, and bias and spline trend are weakly separated, especially for the 135 polls of 1994. Sensitivity to spline knots (deciles) is untested.\n[reader note] With 0.9 to 3.2 points, bias is estimated with posterior sd of 0.2 to 0.5, only 8 elections per party; hierarchical shrinkage of the party-election bias is not reported as a sensitivity analysis. No multiplicity or calibration check (posterior predictive, simulation recovery) is given.\n[reader note] Ignored: polls are not independent across institutes (overlapping fieldwork, herding) and the model treats polls as independent given the mean; this likely understates the variance of bias estimates. Imputing sample size for 251 polls affects the SRS variance directly.\n[reader note] The approach relates to the total survey error decomposition and to Xiao-Li Meng's (2018) data-defect correlation, which gives a bias-variance split for non-probability data and could benchmark the estimates."
+ },
+ "enc": {
+  "short": "Multiparty extension of a Bayesian bias-variance decomposition for election polls, applied to 5,240 German polls",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Hierarchical Bayesian model separating party-election bias, house effects and excess variance in multiparty polls, with spline time trends",
+    "error_source": [
+     "REP.selection",
+     "REP.nonresponse"
+    ],
+    "structure": [
+     "S.estimation"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "EST.model.multilevel",
+     "COMP.mcmc"
+    ],
+    "estimands": [
+     "E.association",
+     "E.composition"
+    ],
+    "assumptions": [
+     "A.stationary",
+     "A.gaussian",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "German national election polls 1994-2021 (public, scraped)"
+    ]
+   },
+   {
+    "id": "C2",
+    "text": "Empirical estimates of election-day bias and variance inflation in German Bundestag polls",
+    "error_source": [
+     "REP.selection",
+     "REP.nonresponse"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "EVAL.descriptive"
+    ],
+    "estimands": [
+     "E.composition"
+    ],
+    "assumptions": [
+     "A.srs"
+    ],
+    "datasets": [
+     "German national election polls 1994-2021 (public, scraped)"
+    ]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "Average absolute election-day bias is about 1.5 percentage points, from 0.9 to 3.2 across parties",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL2",
+    "text": "Total variance is on average about twice that implied by SRS margins of error",
+    "properties": [
+     "P.coverage"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL3",
+    "text": "Little evidence of house or mode effects; common biases indicate industry effects",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "Spline time trends dramatically improve fit over linear and polynomial trends",
+    "properties": [
+     "P.reporting"
+    ],
+    "evidence": "none",
+    "status": "asserted",
+    "contribution": "C1"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "No simulation or recovery check that the model separates bias from variance and from spline trend",
+    "concerns": [
+     "A.stationary",
+     "A.correct_spec"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "Variance ratio is not a design effect; cannot be compared with Schnell and Noack without individual-level data",
+    "concerns": [
+     "A.srs"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L3",
+    "text": "Polls treated as independent given the mean; herding and overlapping fieldwork ignored in uncertainty of bias",
+    "concerns": [
+     "A.independent_units"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L4",
+    "text": "Past bias does not predict current errors",
+    "concerns": [
+     "A.stationary"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L5",
+    "text": "Count of regional polls reported inconsistently (1,751 versus 1,754)",
+    "concerns": [
+     "P.reporting"
+    ],
+    "contribution": "C2"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Simulation recovery study: generate multiparty polls from the model with known party-election bias, house effects and excess variance plus a late-swing component, and measure bias and credible-interval coverage of the estimated election-day bias and variance ratio",
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [],
+    "uses": [
+     "EVAL.simulation",
+     "COMP.mcmc"
+    ],
+    "proves": [
+     "P.coverage",
+     "P.identifiability"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [
+     "CL1",
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
+   },
+   {
+    "id": "Q2",
+    "text": "Show analytically when party-election bias, spline trend extrapolated to election day and late swing are separately identified from polls within one election, and give the bound on bias when the time-trend is only partially pinned down",
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [],
+    "uses": [
+     "EST.partialid"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.stationary"
+    ],
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L1"
+    ]
+   },
+   {
+    "id": "Q3",
+    "text": "Variance of the average poll when polls share a common bias and are correlated (equicorrelated herding): effective sample size of poll averaging and the limit of variance reduction as the number of polls grows",
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [],
+    "uses": [
+     "THEORY.decision",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L3"
+    ]
+   },
+   {
+    "id": "Q4",
+    "text": "Relate the printed total/SRS variance ratio to a design effect and a data-defect correlation (Meng 2018): bound the design effect implied by the ratios in Table 1 if nonsampling variance is a given share",
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [],
+    "uses": [
+     "EST.partialid",
+     "THEORY.design"
+    ],
+    "proves": [],
+    "relaxes": [
+     "A.srs"
+    ],
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L2"
+    ]
+   },
+   {
+    "id": "Q5",
+    "text": "Sensitivity of estimated bias and variance ratio to spline knot number and prior scale, by reanalysis of the public replication data",
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [],
+    "uses": [
+     "TEST.sensitivity",
+     "COMP.mcmc"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": []
+   }
+  ]
+ }
+}

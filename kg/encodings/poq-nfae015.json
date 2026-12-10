@@ -1,0 +1,292 @@
+{
+ "paper_id": "poq-nfae015",
+ "doi": "10.1093/poq/nfae015",
+ "short": "Survey experiment in a German opt-in panel: showing last constituency result and national polls improves accuracy of constituency vote expectations",
+ "reading_record": "claude/reading_records/poq-nfae015.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Randomised pre-post information experiment showing that last constituency results, national polls or both reduce the error of voters' constituency vote-share expectations",
+   "error_source": [
+    "MEAS.instrument.order"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.no_carryover",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Respondi opt-in panel survey, German federal election 2021, 6448 respondents (access not stated)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Rate-of-adaptation analysis of how respondents update towards poll and past-result signals, with moderators (political interest, ideology, constituency context)",
+   "error_source": [
+    "MEAS.instrument.order"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Respondi opt-in panel survey, German federal election 2021, 6448 respondents (access not stated)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "All three information arms decrease MAE of constituency expectations, with the largest drop for the last-result arm (7.08 to 6.25)",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Last constituency results improve accuracy more than the national poll alone, and combining them adds nothing",
+   "properties": [
+    "P.causal",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Respondents update towards the signals and may use a uniform-swing heuristic",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Results generalise to voters in constituency elections with low information",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Reported statistics are internally consistent (text, tables, figure)",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No no-information re-ask arm, so pre-post change is confounded with repetition and anchoring",
+   "concerns": [
+    "A.no_carryover",
+    "A.random_assignment"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Opt-in panel without weights or quotas; transfer to the electorate untested",
+   "concerns": [
+    "A.ignorable",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Standard errors for stacked respondent-candidate rows do not mention clustering by respondent or constituency; many subgroup tests without multiplicity control",
+   "concerns": [
+    "A.independent_units",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Text, tables and figure disagree in places (footnote 7 p-value, Table SM2 columns, political interest means)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Show by a variance derivation that the pre-post difference-in-differences between arms is identified under randomisation while the within-arm pre-post drop is not, and bound the repetition effect needed to explain the observed -0.36 under no information effect",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument.order"
+   ],
+   "uses": [
+    "EST.partialid",
+    "EST.did"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.no_carryover"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation of design effect for treatment contrasts in 90272 stacked rows with respondent and constituency intraclass correlation, comparing naive and cluster-robust coverage of the Table SM4 interaction terms",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Reanalysis of published Tables SM4, SM7 to SM11 recomputing differences and p-values (including footnote 7, 0.15 difference) and applying Holm or Benjamini-Hochberg across the reported subgroup contrasts",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L4",
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Prove that regressing the post-treatment absolute deviation on the pre-treatment expectation (Table SM11) induces regression to the mean, and quantify the bias in the tercile effects under a measurement-error model for expectations",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q5",
+   "text": "Sensitivity of the opt-in panel effect to selection: bounds on the population arm contrasts when panel membership depends on political interest, using published interest shares (Table SM1) and subgroup effects (Table SM7)",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.generalizability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}
