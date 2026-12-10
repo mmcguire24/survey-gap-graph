@@ -1,0 +1,280 @@
+{
+ "paper_id": "jrsssa-qnae084",
+ "doi": "10.1093/jrsssa/qnae084",
+ "short": "Synthesis (statistical plus mathematical model) AIPW estimators for transporting a trial effect to a target population when a continuous covariate violates sampling positivity",
+ "reading_record": "claude/reading_records/jrsssa-qnae084.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Two AIPW synthesis estimators (marginal structural model and conditional average causal effect) that fill nonpositive covariate regions with externally informed mathematical models, with bounds or semiparametric bootstrap inference",
+   "error_source": [
+    "REP.selection",
+    "REP.integration"
+   ],
+   "structure": [
+    "S.identification",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.multisource",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.dr",
+    "EST.synthesis",
+    "EST.partialid"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.overlap",
+    "A.ignorable",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "ACTG 175 trial (public use)",
+    "WIHS cohort wave one (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Showing statistical extrapolation, restricting the target population and restricting the covariate set to be special cases or inadequate alternatives, with a Monte Carlo comparison",
+   "error_source": [
+    "REP.selection"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EVAL.simulation",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.overlap",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Simulated CD4 data (author-generated)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Synthesis estimators have little bias and near-nominal coverage in simulation when mathematical parameters are correct in expectation",
+   "properties": [
+    "P.coverage",
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Synthesis AIPW estimators are consistent and asymptotically normal under a correct mathematical model, with multiply robust statistical component",
+   "properties": [
+    "P.consistency",
+    "P.double_robust"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Extrapolation from a statistical model is equivalent to a synthesis model whose mathematical component is exactly zero",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Restricting the population or covariate set and extrapolating give biased estimates and poor coverage under effect heterogeneity by the nonpositive covariate",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Simulated external information is unbiased by construction; behaviour under misspecified mathematical models is not studied",
+   "concerns": [
+    "A.correct_spec",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Inference mixes bootstrap resampling with prior-like draws or extreme-value bounds; frequentist coverage of the bootstrap intervals and of bounds for psi is shown only in two simulation designs",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Parametric nuisance models only; no machine learning or nonparametric nuisance estimation",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Application bounds on the effect in nonpositive regions rest on small external studies with no sensitivity analysis, and trial eligibility thresholds are only approximately known",
+   "concerns": [
+    "A.overlap",
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Derive the asymptotic bias of the synthesis CACE estimator when the mathematical shift delta is off by a fixed amount, and give the bias as a function of the target mass in the nonpositive region (bias = probability mass times delta error), then verify by simulation with a biased external sample",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Monte Carlo study of coverage of the semiparametric bootstrap percentile interval and of the sandwich-based bounds interval for psi (versus Imbens-Manski type intervals) across many repetitions, nonpositive mass and n0, including mathematical parameter distributions that are too narrow",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Reanalysis of the public ACTG 175 and WIHS data: tabulate how the bounds on psi vary over a grid of delta1 and delta2 (including the stated -20, 150 and 100 values) and with shifted thresholds around 124 and 771, giving a sensitivity surface",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.dr"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.overlap"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Prove that the bounds on psi from the synthesis estimator are linear in the nonpositive mass times the delta range, and that with a zero-centred prior of width w the extrapolation estimator is recovered; derive the variance decomposition showing the share of variance due to psi1 explains why n2 from 2000 to 8000 yields little precision gain",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.overlap"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q5",
+   "text": "Recompute the simulation with the published code and check the text-table statement that non-synthesis coverage is near zero in scenario 2, reporting Monte Carlo standard errors for all coverage entries",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": []
+  }
+ ]
+}

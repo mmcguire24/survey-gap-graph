@@ -1,0 +1,304 @@
+{
+ "paper_id": "jrsssa-qnae058",
+ "doi": "10.1093/jrsssa/qnae058",
+ "short": "Bayesian melding of point and areal data with a shared-field log-Gaussian Cox process for preferential sampling, fitted by INLA-SPDE",
+ "reading_record": "claude/reading_records/jrsssa-qnae058.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "PSmelding: a joint model fusing point and areal spatial data while adjusting for preferential sampling of point locations, with INLA-SPDE implementation",
+   "error_source": [
+    "REP.selection",
+    "REP.integration"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.computation"
+   ],
+   "regime": [
+    "R.multisource",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.spatial",
+    "COMP.mcmc",
+    "EST.synthesis"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.gaussian",
+    "A.stationary"
+   ],
+   "datasets": [
+    "EPA PM2.5 monitor data 2019 (public)",
+    "Hammer et al. satellite PM2.5 grid (public)",
+    "US Census state population density (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Simulation study across six scenarios with MSE, MAE, Wasserstein distance, coverage and interval score, plus PM2.5 application with a perceptron test for preferential sampling",
+   "error_source": [
+    "REP.selection"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.multisource"
+   ],
+   "methods": [
+    "EVAL.simulation",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "simulated Matérn fields on unit square (synthetic)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "PSmelding gives lower MSE, MAE and WD than Melding and PSgeo under preferential sampling when areal data are few",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Without preferential sampling PSmelding performs like the standard melding model",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "PSmelding yields better posterior means and credible-interval coverage for the fixed effect and microergodic parameter",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "INLA-SPDE fitting is computationally advantageous over MCMC",
+   "properties": [
+    "P.scalability"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Monitor siting for PM2.5 in the USA is preferential even given population density",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Point-data influence vanishes as the number of areas grows because the areal likelihood dominates",
+   "concerns": [
+    "P.efficiency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Correctness rests on the shared-field LGCP specification; only one misspecification (a threshold rule) is examined and it is in the supplement",
+   "concerns": [
+    "A.correct_spec",
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Simulation comparisons lack paired comparison, Monte Carlo error or multiplicity control, and no run times or hold-out validation on real data are reported",
+   "concerns": [
+    "P.test_validity",
+    "P.scalability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Identification of the preferentiality parameter gamma from one realisation is not studied; priors for the field are set from the same areal data (vocab proposal: weak identification of selection parameter, nearest P.identifiability)",
+   "concerns": [
+    "P.identifiability",
+    "P.stability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Preferential sampling of areal data is not handled in the fitted model and the shared-field assumption must be relaxed ad hoc in the application",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of the posterior for gamma and the microergodic parameter under the shared-field LGCP in a fixed domain: how do coverage and posterior concentration of gamma behave as the number of points grows with the range held fixed, and what prior sensitivity arises",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Paired Monte Carlo comparison of PSmelding, Melding and PSgeo on the same 100 surfaces with Monte Carlo standard errors and Holm correction across metrics and scenarios, re-deriving whether the differences in Table 2 exceed simulation noise",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1",
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Closed-form Gaussian calculation of the posterior weight on point versus areal data in the melding model as the number of areas J grows (precision contribution of each likelihood), giving the J at which preferential-sampling adjustment can no longer change the predictions",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.integration"
+   ],
+   "uses": [
+    "THEORY.design",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Sensitivity analysis of prediction error and bias to departures from the shared-field assumption: sampling intensity driven by a field correlated (correlation between 0 and 1) with, rather than equal to, the response field, and by non-LGCP rules (threshold, covariate-plus-noise)",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Reanalysis of the public EPA and satellite PM2.5 data with spatial block cross-validation, comparing PSmelding, Melding and PSgeo on held-out monitors and reporting run time against an MCMC fit of the same model",
+   "structure": [
+    "S.computation"
+   ],
+   "error_source": [
+    "REP.integration"
+   ],
+   "uses": [
+    "EVAL.descriptive",
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.scalability",
+    "P.validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL4",
+    "CL5"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

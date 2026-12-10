@@ -1,0 +1,348 @@
+{
+ "paper_id": "jrsssa-qnae059",
+ "doi": "10.1093/jrsssa/qnae059",
+ "short": "Calibrated pseudoweighting of a volunteer cohort using survey mortality-based influence functions to estimate population lung cancer pure risk",
+ "reading_record": "claude/reading_records/jrsssa-qnae059.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Calibrate IPW pseudoweights of a cohort to a combined cohort-plus-survey sample on influence functions of Cox log-HRs from the survey's cancer mortality (CIPW), improving efficiency and reducing sensitivity to propensity misspecification",
+   "error_source": [
+    "REP.selection.nonprob",
+    "REP.integration"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.multisource",
+    "R.nonprobability",
+    "R.probability"
+   ],
+   "methods": [
+    "EST.weight.calibration",
+    "EST.prop",
+    "EST.weight"
+   ],
+   "estimands": [
+    "E.prediction",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.overlap",
+    "A.external_known"
+   ],
+   "datasets": [
+    "PLCO cohort (restricted)",
+    "NHIS 1997-2000 linked to NDI (restricted linkage)",
+    "CDC registry rates 1999-2006 (public aggregate)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "CIPW-I: impute time to incidence for survey mortality cases with a gap-time model from the cohort, then calibrate on influence functions of the imputed-incidence Cox model",
+   "error_source": [
+    "REP.integration"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.impute",
+    "EST.weight.calibration"
+   ],
+   "estimands": [
+    "E.prediction",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "PLCO cohort (restricted)",
+    "NHIS 1997-2000 linked to NDI (restricted linkage)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Jackknife variance estimation that repeats propensity estimation, combination, calibration and imputation in each replicate",
+   "error_source": [
+    "REP.integration"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.variance"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.independent_units"
+   ],
+   "datasets": [
+    "PLCO cohort (restricted)",
+    "NHIS 1997-2000 linked to NDI (restricted linkage)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "CIPW and CIPW-I are more efficient than IPW for hazard ratios and pure risks, especially for fatal disease",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Calibration on influence functions reduces bias from a misspecified propensity model",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Jackknife confidence intervals have coverage close to nominal",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL4",
+   "text": "CIPW-I is unbiased only when gap time between incidence and death is unrelated to risk factors",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Calibrated estimators reproduce CDC incidence by demographic group and show that PLCO overstates HRs for NH Black and heavy smokers",
+   "properties": [
+    "P.validity",
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL6",
+   "text": "Estimators are consistent for finite-population HRs and baseline hazard under a correct propensity model",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Informative cohort participation depends on unobserved incidence, replaced by mortality in the propensity model; bias persists for less fatal disease",
+   "concerns": [
+    "A.ignorable",
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "CIPW-I is biased when gap time depends on predictors because censoring of surviving cases is informative",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "No analytical variance or theory in main text; coverage shown only by simulation with PPS survey, and jackknife fails when estimator is biased",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "Efficiency requires enough survey deaths; few deaths for non-fatal diseases",
+   "concerns": [
+    "P.efficiency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Agreement with CDC rates is partly by construction through poststratification, and registry and linkage are treated as error-free",
+   "concerns": [
+    "A.external_known",
+    "A.no_classification_error",
+    "P.validity"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Derive the asymptotic bias of the CIPW-I Cox log-HR when surviving survey cases are censored with gap-time-dependent censoring, as a function of the coefficient linking gap time to covariates, and a bound or correction (inverse-probability-of-censoring weights); verify against the scenario 2 numbers by simulation",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.integration"
+   ],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.impute"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Linearisation variance of the calibrated Cox estimator accounting for estimated propensity and estimated combined-sample totals, and a proof of its agreement with the delete-a-group jackknife under PSU clustering",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.integration"
+   ],
+   "uses": [
+    "EST.variance",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Show whether calibration on estimated influence functions is doubly robust: consistent if either the propensity model or the mortality-to-incidence relation in the calibration is correct, and give the bias when both fail with participation depending on incidence",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "EST.dr",
+    "EST.weight.calibration"
+   ],
+   "proves": [
+    "P.double_robust",
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation of the efficiency gain of CIPW over IPW as a function of the number of survey deaths and the incidence-to-mortality ratio, including multiple replication counts with Monte Carlo errors, to give a minimum survey-death rule for non-fatal diseases",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.weight.calibration"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Bounds on the pure risk when registry composite incidence rates and NDI linkage have misclassification within a known interval, and a split-sample check of CDC agreement without poststratification on the same rates",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.integration"
+   ],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.external_known",
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

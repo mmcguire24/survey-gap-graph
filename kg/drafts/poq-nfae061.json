@@ -1,0 +1,177 @@
+{
+ "meta": {
+  "paper_id": "poq-nfae061",
+  "doi": "10.1093/poq/nfae061",
+  "title": "Did Trump's Indictments Rally His Base? Evidence from the Counterfactual Format",
+  "authors": ["Soubhik Barari", "Alexander Coppock", "Matthew H. Graham", "Zoe Padgett"],
+  "journal": "POQ",
+  "date": "2024-Winter",
+  "source_url": "https://osf.io/csh8g/download",
+  "source_version": "OSF preprint, submitted version dated April 10, 2024, CC BY; published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "Figure 1 is only available as axis labels, so the plotted proportions were not seen",
+   "Appendix tables (A-1 weighted demographics, A-2 threshold results, party-identification splits) are not in the text file",
+   "Table 2 was extracted as flattened text; column alignment was reconstructed by the reader"
+  ],
+  "read_date": "2026-12-10"
+ },
+ "sections": {
+  "Research question": "How did Trump's federal indictment over classified documents change beliefs and vote intentions, as measured by retrospective self-assessments, and does the counterfactual question format avoid the response-substitution bias of the usual change format, including when a finer response scale is used?",
+  "Setup and estimand": "Because about 92 to 93 percent of people already knew of the indictment, a pre/post randomized exposure is impossible (the pretreatment problem). Respondents were randomized to one of two question formats. Change format: one question asking whether the indictment made the respondent more likely, less likely or no change. Counterfactual format: report current attitude on a 0-100 scale, then report the attitude they would have given had they not known of the indictment. The estimand is the mean self-perceived effect (actual minus counterfactual) by primary-voting group, and, for the change format, the percent more likely minus percent less likely.",
+  "Data": "SurveyMonkey river-sample (nonprobability, opt-in) web survey of 5,011 Americans completed out of 6,877 who began, fielded June 22-27, 2023. Weighted by multi-stage raking to age, gender, race, education, region, Census division and state, using the 2019 American Community Survey. Respondents split by plan to vote in the Republican primary, the Democratic primary or neither. Access level: authors' own survey; no data release is mentioned in the text, so treat as restricted or unknown.",
+  "Methods": "Randomized split-sample experiment between two question formats (half and half). Counterfactual-format effect is a within-person difference of two 0-100 answers, averaged with weights; standard errors are robust. Change-format results are differences in weighted percentages. A descriptive device (Figure 1) varies the threshold in absolute points at which a counterfactual difference is counted as 'change', to compare category shares with the change format.",
+  "Assumptions (as stated or clearly required)": "- Respondents can report counterfactual attitudes (the second answer reflects what they would have said without knowing); the authors say respondents can be wrong\n- Raking on demographics makes the opt-in sample adequate for the weighted estimates\n- Random assignment between formats gives comparable arms\n- The counterfactual format is plausibly free of response substitution; the authors state this is not proven\n- No anchoring or straightlining between the two consecutive questions (acknowledged as untested)",
+  "Evaluation design": "Between-format comparison within party-primary subgroups. Validity of weighting checked by comparing weighted Biden approval with a poll average. Explanation of format discrepancy tested by threshold plots: if undersensitivity of the counterfactual format explained the gap, shares at the smallest threshold would match the change format.",
+  "Key results (with numbers)": "- Republican primary voters, counterfactual format: belief Trump mishandled documents 27.1 actual vs 24.6 if not indicted, difference +2.5 (s.e. 0.6); primary vote 64.1 vs 65.7, difference -1.6 (s.e. 0.6, p = 0.02)\n- Republican primary voters, change format: 43% more likely and 16% less likely to support Trump; 16% more likely and 40% less likely to believe he mishandled documents\n- Democratic primary voters, counterfactual: belief 85.3 vs 79.5, difference +5.8 (s.e. 0.6); vote for Trump 11.1 vs 10.1 (difference 0.9, s.e. 0.8, p = 0.22)\n- Democratic primary voters, change format: 76.0 more likely to believe, 60.2 less likely to vote for Trump\n- Neither group, counterfactual: belief 55.7 vs 54.2; vote 42.2 vs 41.9; change format difference 21.6 (s.e. 3.9) for belief and -10.5 (s.e. 4.0) for vote\n- Text reports the neither-group belief effect as +1.8 pp (s.e. = 0.9, p = 0.05) and the vote effect as +0.1 pp (s.e. = 0.9, p = 0.89), while Table 2 prints 1.5 and 0.3\n- Weighted Biden approval 40.4% vs 40.3% from FiveThirtyEight; completion rate 73%\n- Figure 1: the change and counterfactual formats agree among those in neither primary, but not among partisans even at the smallest threshold",
+  "Stated limitations": "- Counterfactual format only approximates the causal effect; respondents may be wrong about their own counterfactual\n- Possible anchoring and straightlining across the two consecutive questions\n- Response substitution explanation is suggestive, not proven\n- Overall response rate cannot be computed for a river sample\n- Change and counterfactual formats were not compared at matched scale granularity in the same survey",
+  "Stated future work": "- Put granular versions of change and counterfactual formats in the same survey\n- Separate the two counterfactual questions to reduce anchoring\n- Screen likely straightliners with adapted mock vignette checks",
+  "Claims and support": "Change format overstates congenial change (response substitution) | application | Table 2, Figure 1\nIndictment slightly lowered Trump primary support among Republican primary voters | application | Table 2 (-1.6 pp, p = 0.02)\nGap between formats is not due to coarse scales | application | Figure 1, suggestive only\nWeighting works as expected | application | Biden approval 40.4% vs 40.3%\nCounterfactual format outperforms change format in any news setting | argument | Discussion\nCounterfactual format is plausibly free of response substitution | argument | Introduction, Discussion",
+  "Reader notes": "[reader note] Inconsistencies between text and Table 2: the text gives +1.8 pp for belief and +0.1 pp for vote among those in neither primary, while the table gives 1.5 and 0.3. The table's printed differences also do not always equal the difference of printed means (for example 11.1 minus 10.1 vs 0.9), which is probably rounding of unrounded means.\n[reader note] Table 2 reports 6 groups by outcome and many starred tests with no multiplicity control; the -1.6 pp primary effect (p = 0.02) would not survive a Bonferroni correction over the six counterfactual contrasts (threshold 0.05/6). The headline 'indictment lowered support' rests on it.\n[reader note] Counterfactual effect = difference of two answers by the same person, so any anchoring or consistency motive biases the difference toward zero; that is also what a 'small effect' conclusion looks like. The format is validated only against the change format, not against a ground-truth effect. A benchmark (Graham and Coppock 2021 style, or a randomized exposure of unexposed respondents) is absent.\n[reader note] The comparison of formats is across different outcome types (3-category vs 0-100). The Figure 1 threshold device treats any threshold as a different measurement; no sampling uncertainty is shown for the shares. Bootstrap bands would let the claim of 'approximately similar' among independents be tested.\n[reader note] The raking checks (one Biden approval comparison) do not show that a river sample is ignorable for the outcome; opt-in samples have nonignorable selection into primary-voter subgroups. Standard errors ignore weight variability only to the extent 'robust' means HC; design effects from raking are not reported.\n[reader note] Subgroups defined by primary intention are post-randomization-independent (measured before the format questions), so randomization balance is preserved, but the Republican-primary stratum relies on a self-report; misclassification would dilute subgroup contrasts."
+ },
+ "enc": {
+  "short": "Randomized comparison of change versus counterfactual retrospective-effect questions on Trump's indictment in an opt-in SurveyMonkey sample",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Randomized comparison of the change and counterfactual question formats for retrospective causal self-assessment, with a fine 0-100 scale to separate response substitution from undersensitivity",
+    "error_source": ["MEAS.instrument", "MEAS.sensitive"],
+    "structure": ["S.experiment"],
+    "regime": ["R.nonprobability"],
+    "methods": ["EVAL.experiment", "EST.weight.calibration"],
+    "estimands": ["E.effect"],
+    "assumptions": ["A.random_assignment", "A.truthful_reports"],
+    "datasets": ["SurveyMonkey river sample, June 2023, n = 5,011 (restricted or unknown)"]
+   },
+   {
+    "id": "C2",
+    "text": "Application estimating the self-perceived effect of the Trump document indictment on belief and vote intention by primary-voting group",
+    "error_source": ["MEAS.instrument", "REP.selection.nonprob"],
+    "structure": ["S.descriptive"],
+    "regime": ["R.nonprobability"],
+    "methods": ["EST.weight.calibration", "TEST.classical"],
+    "estimands": ["E.treatment_effect"],
+    "assumptions": ["A.ignorable", "A.truthful_reports"],
+    "datasets": ["SurveyMonkey river sample, June 2023, n = 5,011 (restricted or unknown)"]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "The change format overstates change in the congenial direction because of response substitution",
+    "properties": ["P.validity"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "The gap between formats is not explained by coarse scales hiding small changes",
+    "properties": ["P.validity"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL3",
+    "text": "The indictment slightly reduced Republican primary voters' support for Trump (minus 1.6 points)",
+    "properties": ["P.causal", "P.test_validity"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "The counterfactual format outperforms the change format in any news-event setting",
+    "properties": ["P.generalizability"],
+    "evidence": "argument",
+    "status": "asserted",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL5",
+    "text": "Raking to demographics on the opt-in sample reproduces known population quantities",
+    "properties": ["P.validity"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Counterfactual answers may be anchored on the first answer or straightlined, which biases effects toward zero",
+    "concerns": ["A.no_carryover", "A.proxy_valid"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "No ground-truth effect benchmarks either format; respondents' counterfactual beliefs may be wrong",
+    "concerns": ["A.truthful_reports", "P.validity"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "Opt-in river sample with a single weighting check; no response rate and no design-effect or multiplicity treatment of the many starred tests",
+    "concerns": ["A.ignorable", "P.test_validity"],
+    "contribution": "C2"
+   },
+   {
+    "id": "L4",
+    "text": "Text and Table 2 disagree on two reported differences for the neither-primary group (1.8 vs 1.5 and 0.1 vs 0.3)",
+    "concerns": ["P.reporting"],
+    "contribution": "C2"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Simulate a within-person counterfactual design with a latent true effect, an anchoring weight on the first answer and a congenial-level response-substitution rate in the change format; show how the counterfactual-format difference is attenuated by the anchoring weight and find the anchoring level at which a true -1.6 point effect is indistinguishable from zero at n of about 1,000 per arm",
+    "structure": ["S.identification"],
+    "error_source": ["MEAS.instrument.order"],
+    "uses": ["EVAL.simulation", "TEST.sensitivity"],
+    "proves": ["P.identifiability"],
+    "relaxes": ["A.no_carryover"],
+    "targets": ["E.effect"],
+    "tests": ["CL3"],
+    "resolves": ["L1"]
+   },
+   {
+    "id": "Q2",
+    "text": "Bounds on the true mean effect given the counterfactual-format self-report when a share of respondents report the opposite-sign or zero effect: derive Manski-type bounds in terms of the misreporting share",
+    "structure": ["S.identification"],
+    "error_source": ["MEAS.instrument"],
+    "uses": ["EST.partialid"],
+    "proves": ["P.identifiability"],
+    "relaxes": ["A.truthful_reports"],
+    "targets": ["E.treatment_effect"],
+    "tests": [],
+    "resolves": ["L2"]
+   },
+   {
+    "id": "Q3",
+    "text": "Recompute the six counterfactual contrasts of Table 2 from the printed means and standard errors, apply Holm and Benjamini-Hochberg corrections, and report which contrasts remain significant; also reconcile the text (1.8, 0.1) with the table (1.5, 0.3) by finding rounding ranges consistent with the printed means",
+    "structure": ["S.decision"],
+    "error_source": [],
+    "uses": ["TEST.multiplicity", "EVAL.descriptive"],
+    "proves": ["P.test_validity", "P.reporting"],
+    "relaxes": [],
+    "targets": [],
+    "tests": ["CL3"],
+    "resolves": ["L3", "L4"]
+   },
+   {
+    "id": "Q4",
+    "text": "Derive the variance of a raked within-person difference with unequal weights (Kish design effect) and the resulting coverage of the robust standard error, by simulation under an opt-in selection model",
+    "structure": ["S.uncertainty"],
+    "error_source": ["REP.selection.nonprob"],
+    "uses": ["EST.variance", "EVAL.simulation"],
+    "proves": ["P.coverage"],
+    "relaxes": ["A.ignorable"],
+    "targets": ["E.effect"],
+    "tests": ["CL5"],
+    "resolves": ["L3"]
+   }
+  ]
+ }
+}

@@ -1,0 +1,280 @@
+{
+ "paper_id": "jrsssa-qnae036",
+ "doi": "10.1093/jrsssa/qnae036",
+ "short": "Hierarchical binomial BYM2 model (INLA) of dose-to-dose attrition in Scottish COVID-19 vaccination by age, sex and council area",
+ "reading_record": "claude/reading_records/jrsssa-qnae036.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Joint hierarchical binomial logistic model of attrition across sequential vaccine doses with sex- and transition-specific BYM2 age and area effects, fitted by INLA to public aggregate counts",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive",
+    "S.computation"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.spatial",
+    "EST.model.multilevel",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.odds_ratio",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Public Health Scotland COVID-19 vaccination in Scotland, cumulative counts to 19 April 2022 (public aggregate)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Substantive findings on age, sex, transition and council area patterns of vaccine fatigue in Scotland",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.odds_ratio"
+   ],
+   "assumptions": [
+    "A.stationary",
+    "A.homogeneous"
+   ],
+   "datasets": [
+    "Public Health Scotland COVID-19 vaccination in Scotland, cumulative counts to 19 April 2022 (public aggregate)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Odds of attrition decrease smoothly with age for both sexes and both transitions",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Males have about 1.1 times the odds of attrition of females, and the odds are about 4.1 times higher for dose 2 to 3 than for dose 1 to 2",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Higher attrition in deprived council areas indicates deprivation drives fatigue",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Sex- and transition-specific age effects and transition-specific area effects are supported over simpler structures",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Cumulative counts at a single date confound delay with refusal and staged eligibility; attrition is read as fatigue",
+   "concerns": [
+    "A.stationary",
+    "A.proxy_valid"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Pure binomial likelihood without overdispersion term, so intervals for fixed effects may be too narrow",
+   "concerns": [
+    "P.coverage",
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Binary border adjacency and equal-step age adjacency imposed; area structure with only 32 areas; shared hyperparameters",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "WAIC and DIC disagree on the best model and are reported without effective parameter counts or uncertainty",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Area-level deprivation interpretation is ecological and untested in the main model",
+   "concerns": [
+    "P.causal"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation: generate cell counts from the fitted model with extra-binomial dispersion (beta-binomial) and measure coverage of 95% credible intervals for the sex and transition odds ratios under the pure binomial BYM2 model versus a beta-binomial or observation-level random effect model",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.multilevel"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.odds_ratio"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Sensitivity analysis: refit by INLA on the public counts with alternative age-adjacency (distance-weighted by band width), distance-based and non-binary area adjacency and local-smoothing (Lee and Mitchell) priors, and report movement in area odds ratios and the area ranking",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.model.spatial"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.odds_ratio"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Partial identification: bound the transition odds ratio when a known range of the dose-2 and dose-3 population is not yet eligible or delayed by the cutoff date (right-truncation of timing), using the daily public counts to give worst-case and ignorable-case attrition",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.stationary"
+   ],
+   "targets": [
+    "E.odds_ratio"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Replicate model comparison on the public data and quantify the difference between WAIC and DIC rankings with effective parameter numbers and a standard error of the WAIC difference between Models 1 and 2",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.ppc",
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Reanalysis of public area deprivation index with a measurement-error-aware second-stage regression of the posterior area effects on deprivation, to test whether the deprivation story holds under the area-level uncertainty",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.glm",
+    "EST.synthesis"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}
