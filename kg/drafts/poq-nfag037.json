@@ -267,7 +267,8 @@
     "error_source": [],
     "uses": [
      "EST.variance",
-     "EVAL.simulation"
+     "EVAL.simulation",
+     "EST.meas_error"
     ],
     "proves": [
      "P.coverage"
@@ -341,7 +342,8 @@
     "error_source": [],
     "uses": [
      "EST.model.latent",
-     "TEST.sensitivity"
+     "TEST.sensitivity",
+     "EST.model.factor"
     ],
     "proves": [
      "P.identifiability"

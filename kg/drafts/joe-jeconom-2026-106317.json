@@ -47,14 +47,15 @@
      "S.estimation"
     ],
     "regime": [
-     "R.synthetic"
+     "R.synthetic",
+     "R.timeseries"
     ],
     "methods": [
      "COMP.asymptotic",
      "EST.model.glm"
     ],
     "estimands": [
-     "E.association"
+     "E.parameter"
     ],
     "assumptions": [
      "A.correct_spec",
@@ -80,7 +81,7 @@
      "EVAL.simulation"
     ],
     "estimands": [
-     "E.association"
+     "E.parameter"
     ],
     "assumptions": [
      "A.independent_units"
@@ -99,17 +100,19 @@
      "S.descriptive"
     ],
     "regime": [
-     "R.aggregate"
+     "R.aggregate",
+     "R.timeseries"
     ],
     "methods": [
      "EVAL.descriptive",
-     "EST.model.glm"
+     "EST.model.glm",
+     "EVAL.forecast"
     ],
     "estimands": [
      "E.prediction"
     ],
     "assumptions": [
-     "A.stationary"
+     "A.ts_stationary"
     ],
     "datasets": [
      "FRED-MD 2015:4 and 2024:12 vintages (public)",
@@ -219,7 +222,7 @@
     ],
     "relaxes": [],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL3"
@@ -243,7 +246,7 @@
     ],
     "relaxes": [],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL2"
@@ -268,7 +271,7 @@
     ],
     "relaxes": [],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL1"
@@ -318,7 +321,7 @@
     ],
     "relaxes": [],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL4"

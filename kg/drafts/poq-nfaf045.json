@@ -3,7 +3,10 @@
   "paper_id": "poq-nfaf045",
   "doi": "10.1093/poq/nfaf045",
   "title": "Susceptibility to Moral Arguments Among Liberals and Conservatives",
-  "authors": ["Fredrik Jansson", "Pontus Strimling"],
+  "authors": [
+   "Fredrik Jansson",
+   "Pontus Strimling"
+  ],
   "journal": "POQ",
   "date": "2025-Fall",
   "source_url": "https://europepmc.org/article/PMC/12695052",
@@ -87,20 +90,44 @@
    {
     "id": "C1",
     "text": "Randomized pretest-posttest test of moral foundation matching for nine moral stances, with composite opinion change by ideology and foundation scores",
-    "error_source": ["REP.selection.nonprob", "REP.nonresponse.attrition", "MEAS.instrument.order"],
-    "structure": ["S.experiment"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EVAL.experiment", "EST.model.glm", "TEST.classical"],
-    "estimands": ["E.effect", "E.association"],
-    "assumptions": ["A.random_assignment", "A.cardinal_scale", "A.no_carryover"],
-    "datasets": ["MTurk moral argument experiment, N = 375, 2018 (aggregate only)"]
+    "error_source": [
+     "REP.selection.nonprob",
+     "REP.nonresponse.attrition",
+     "MEAS.instrument.order"
+    ],
+    "structure": [
+     "S.experiment"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EVAL.experiment",
+     "EST.model.glm",
+     "TEST.classical"
+    ],
+    "estimands": [
+     "E.effect",
+     "E.association"
+    ],
+    "assumptions": [
+     "A.random_assignment",
+     "A.cardinal_scale",
+     "A.no_carryover"
+    ],
+    "datasets": [
+     "MTurk moral argument experiment, N = 375, 2018 (aggregate only)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Individualizing arguments increase agreement for both liberals and conservatives",
-    "properties": ["P.causal", "P.test_validity"],
+    "properties": [
+     "P.causal",
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -108,7 +135,10 @@
    {
     "id": "CL2",
     "text": "Binding arguments increase agreement among conservatives but have no effect on liberals",
-    "properties": ["P.causal", "P.test_validity"],
+    "properties": [
+     "P.causal",
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -116,7 +146,9 @@
    {
     "id": "CL3",
     "text": "Susceptibility to each argument type tracks own foundation endorsement beyond ideology",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -124,7 +156,9 @@
    {
     "id": "CL4",
     "text": "Treatment does not change MFQ scores, so posttreatment measurement is not a bias",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -134,31 +168,45 @@
    {
     "id": "L1",
     "text": "Many hypotheses tested without multiplicity adjustment; nulls on liberals interpreted as no effect without equivalence test",
-    "concerns": ["P.test_validity", "P.power"],
+    "concerns": [
+     "P.test_validity",
+     "P.power"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Loss between waves (466 of 795) and attention-check exclusion (to 375) occur after randomization and arm-specific loss is not reported",
-    "concerns": ["A.random_assignment", "P.causal"],
+    "concerns": [
+     "A.random_assignment",
+     "P.causal"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Reported counts and degrees of freedom disagree across text and tables (arm Ns sum to 363, ANOVA df imply other counts, missing adjusted R2)",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "MFQ measured after treatment and entered within arm; foundation effect is conditional on a post-treatment variable and ideology causality is open",
-    "concerns": ["P.causal", "A.random_assignment"],
+    "concerns": [
+     "P.causal",
+     "A.random_assignment"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L5",
     "text": "Opt-in MTurk sample, composite of nine items on a -100 to 100 scale treated as interval, one argument pair per item",
-    "concerns": ["P.generalizability", "A.cardinal_scale"],
+    "concerns": [
+     "P.generalizability",
+     "A.cardinal_scale"
+    ],
     "contribution": "C1"
    }
   ],
@@ -166,62 +214,126 @@
    {
     "id": "Q1",
     "text": "Apply Holm and Benjamini-Hochberg adjustments to the family of reported p-values (0.022, 0.007, 0.013, 0.004, 0.011, 0.045, 0.016, 0.56, 0.73) and bound the family-wise error under dependence between the overlapping contrasts; state which hypotheses survive",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity", "TEST.classical"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.multiplicity",
+     "TEST.classical"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL1", "CL2"],
-    "resolves": ["L1"]
-  },
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL1",
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
+   },
    {
     "id": "Q2",
     "text": "Equivalence test for the null of no binding effect on liberals: from the published means, SDs and Welch df, derive the TOST confidence interval and the smallest equivalence margin that rejects, and compare with the effect size of 0.44 seen for conservatives",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.equivalence"],
-    "proves": ["P.power"],
+    "uses": [
+     "TEST.equivalence"
+    ],
+    "proves": [
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL2"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q3",
     "text": "Lee-type trimming bounds on arm contrasts when loss after randomization (466 of 795 completing, 375 retained) differs by arm, as a function of the unknown differential retention rates",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["EST.partialid"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.random_assignment"],
-    "targets": ["E.effect"],
-    "tests": ["CL1"],
-    "resolves": ["L2"]
+    "uses": [
+     "EST.partialid"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.random_assignment"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q4",
     "text": "Simulation of the bias of within-arm OLS coefficients on post-treatment MFQ scores when treatment shifts MFQ responses of a subset or when attention-check exclusion depends on MFQ answers; compare with the ANOVA check's power to detect such shifts",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.model.glm"],
-    "proves": ["P.causal"],
-    "relaxes": ["A.random_assignment"],
-    "targets": ["E.association"],
-    "tests": ["CL3", "CL4"],
-    "resolves": ["L4"]
+    "uses": [
+     "EVAL.simulation",
+     "EST.model.glm"
+    ],
+    "proves": [
+     "P.causal"
+    ],
+    "relaxes": [
+     "A.random_assignment"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3",
+     "CL4"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q5",
     "text": "Reconstruct cell sizes from the published Welch t statistics, df, means and SDs and from Table 2 and 3 coefficients and F statistics, and test whether a single set of arm-by-ideology Ns reproduces every reported number",
-    "structure": ["S.descriptive"],
+    "structure": [
+     "S.descriptive"
+    ],
     "error_source": [],
-    "uses": ["TEST.classical"],
-    "proves": ["P.reporting"],
+    "uses": [
+     "TEST.classical"
+    ],
+    "proves": [
+     "P.reporting"
+    ],
     "relaxes": [],
     "targets": [],
     "tests": [],
-    "resolves": ["L3"]
+    "resolves": [
+     "L3"
+    ]
    }
   ]
  }

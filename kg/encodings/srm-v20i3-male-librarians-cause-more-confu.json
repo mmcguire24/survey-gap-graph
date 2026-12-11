@@ -206,7 +206,8 @@
     "MEAS.instrument"
    ],
    "uses": [
-    "EST.partialid"
+    "EST.partialid",
+    "EST.meas_error"
    ],
    "proves": [
     "P.identifiability"
@@ -233,7 +234,8 @@
    "error_source": [],
    "uses": [
     "EVAL.simulation",
-    "EST.variance"
+    "EST.variance",
+    "EST.variance.robust"
    ],
    "proves": [
     "P.coverage"

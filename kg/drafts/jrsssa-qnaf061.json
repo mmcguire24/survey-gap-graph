@@ -3,7 +3,12 @@
   "paper_id": "jrsssa-qnaf061",
   "doi": "10.1093/jrsssa/qnaf061",
   "title": "The analysis of criminal recidivism: a hierarchical model-based approach for the analysis of zero-inflated, spatially correlated recurring event data",
-  "authors": ["Alisson C. C. Silva", "Fabio N. Demarqui", "Braulio F. Silva", "Marcos O. Prates"],
+  "authors": [
+   "Alisson C. C. Silva",
+   "Fabio N. Demarqui",
+   "Braulio F. Silva",
+   "Marcos O. Prates"
+  ],
   "journal": "JRSS A",
   "date": "2026-07",
   "source_url": "https://arxiv.org/pdf/2405.02666",
@@ -36,31 +41,70 @@
    {
     "id": "C1",
     "text": "Zero-inflated non-homogeneous Poisson process models with ICAR spatial random effects, with power-law and Bernstein polynomial baseline intensities, fitted by HMC",
-    "error_source": ["NA"],
-    "structure": ["S.estimation", "S.computation"],
-    "regime": ["R.synthetic"],
-    "methods": ["EST.model.spatial", "EST.model.mixture", "EST.model.multilevel", "COMP.mcmc"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.independent_units", "A.correct_spec", "A.identifying_constraint"],
-    "datasets": ["Records of Social Defense Events, Belo Horizonte metropolitan region, 2013-2019 (restricted)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.computation"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "EST.model.spatial",
+     "EST.model.mixture",
+     "EST.model.multilevel",
+     "COMP.mcmc"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.independent_units",
+     "A.correct_spec",
+     "A.identifying_constraint"
+    ],
+    "datasets": [
+     "Records of Social Defense Events, Belo Horizonte metropolitan region, 2013-2019 (restricted)"
+    ]
    },
    {
     "id": "C2",
     "text": "Monte Carlo evaluation of parameter recovery, coverage and PSIS-LOO model choice under power-law and non-monotone generators",
-    "error_source": ["NA"],
-    "structure": ["S.uncertainty", "S.robustness"],
-    "regime": ["R.synthetic"],
-    "methods": ["EVAL.simulation", "TEST.ppc"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.correct_spec"],
-    "datasets": ["simulated data on the 133-area map"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.uncertainty",
+     "S.robustness"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "EVAL.simulation",
+     "TEST.ppc"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "simulated data on the 133-area map"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Posterior estimates have small relative bias and near-nominal coverage that improve with sample size and expected number of events",
-    "properties": ["P.consistency", "P.coverage"],
+    "properties": [
+     "P.consistency",
+     "P.coverage"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C2"
@@ -68,7 +112,9 @@
    {
     "id": "CL2",
     "text": "The Bernstein-polynomial semiparametric model fits non-monotone baseline intensities better than the power-law model",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C2"
@@ -76,7 +122,9 @@
    {
     "id": "CL3",
     "text": "Zero inflation with spatial effects and sex in the logistic part gives the best fit to the Belo Horizonte data, and men have higher recidivism probability",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -84,7 +132,9 @@
    {
     "id": "CL4",
     "text": "Proposed models contain conventional recurrent-event models as special cases and thus outperform them",
-    "properties": ["P.identifiability"],
+    "properties": [
+     "P.identifiability"
+    ],
     "evidence": "none",
     "status": "asserted",
     "contribution": "C1"
@@ -94,25 +144,35 @@
    {
     "id": "L1",
     "text": "Likelihood and interpretation of the zero-inflation probability pi are inconsistent between Equation (5) and the application text",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Spatial precision tau is weakly identified and prior sensitive: biased in small simulations and with extremely wide posterior intervals in the application",
-    "concerns": ["P.stability", "P.identifiability"],
+    "concerns": [
+     "P.stability",
+     "P.identifiability",
+     "A.strong_id"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Individuals enter through a first recorded crime and follow-up or entry time is not modeled, so zero counts mix non-recidivism with short follow-up",
-    "concerns": ["A.ignorable"],
+    "concerns": [
+     "A.ignorable"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Reported numerical statements (odds ratio 1.48, 11.54% versus 11.15, duplicate tables, SE versus SDE scale) do not reconcile with the printed tables",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C2"
    }
   ],
@@ -120,61 +180,133 @@
    {
     "id": "Q1",
     "text": "Derive the marginal likelihood of the zero-inflated NHPP under Pr(V=1)=pi, show whether Equation (5) is the correct density, and quantify by simulation the bias in pi and the power-law shape when the printed form is fitted to data generated from the correct mixture",
-    "structure": ["S.estimation"],
+    "structure": [
+     "S.estimation"
+    ],
     "error_source": [],
-    "uses": ["EST.model.mixture", "EVAL.simulation"],
-    "proves": ["P.consistency"],
+    "uses": [
+     "EST.model.mixture",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL1"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Simulate ICAR precision recovery with the 133-area map across Gamma(a,b) priors and with a BYM2-type split of structured and unstructured effects; report bias, interval length and coverage of tau and area effects",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.model.spatial", "TEST.sensitivity"],
-    "proves": ["P.stability", "P.coverage"],
-    "relaxes": ["A.identifying_constraint"],
-    "targets": ["E.association"],
-    "tests": ["CL1"],
-    "resolves": ["L2"]
+    "uses": [
+     "EVAL.simulation",
+     "EST.model.spatial",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.stability",
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.identifying_constraint"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Show by derivation and simulation how conditioning on at least one recorded crime and a staggered entry date biases pi and the baseline shape of a zero-inflated NHPP, and give a likelihood with entry time (left truncation) that corrects it",
-    "structure": ["S.identification"],
-    "error_source": ["REP.selection"],
-    "uses": ["EST.model.mixture", "EVAL.simulation"],
-    "proves": ["P.identifiability", "P.consistency"],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.association"],
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "REP.selection"
+    ],
+    "uses": [
+     "EST.model.mixture",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.identifiability",
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.association"
+    ],
     "tests": [],
-    "resolves": ["L3"]
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Recompute from the published Table 4 and 5 estimates the odds ratio, the non-recidivism probabilities by sex and the area ratio, and show which statements in Section 7 are not reproducible",
-    "structure": ["S.descriptive"],
+    "structure": [
+     "S.descriptive"
+    ],
     "error_source": [],
-    "uses": ["EVAL.descriptive"],
-    "proves": ["P.reporting"],
+    "uses": [
+     "EVAL.descriptive"
+    ],
+    "proves": [
+     "P.reporting"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
-    "resolves": ["L4"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q5",
     "text": "Simulation of how often PSIS-LOO (with standard error of the difference and Pareto k) selects the parametric versus Bernstein model as degree, n and the true intensity shape vary, including when sex acts in both the intensity and the logistic part",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "TEST.ppc"],
-    "proves": ["P.validity"],
-    "relaxes": ["A.correct_spec"],
-    "targets": ["E.association"],
-    "tests": ["CL2", "CL3"],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.ppc"
+    ],
+    "proves": [
+     "P.validity"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL2",
+     "CL3"
+    ],
     "resolves": []
    }
   ]

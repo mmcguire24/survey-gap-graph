@@ -3,7 +3,11 @@
   "paper_id": "poq-nfae038",
   "doi": "10.1093/poq/nfae038",
   "title": "Ordering Effects versus Cognitive Burden: How Should We Structure Attributes in Conjoint Experiments?",
-  "authors": ["Lukas Rudolph", "Markus Freitag", "Paul W. Thurner"],
+  "authors": [
+   "Lukas Rudolph",
+   "Markus Freitag",
+   "Paul W. Thurner"
+  ],
   "journal": "POQ",
   "date": "2024-Fall",
   "source_url": "https://kops.uni-konstanz.de/server/api/core/bitstreams/69c9bc46-860d-41b2-9822-a157c5ab165c/content",
@@ -36,31 +40,67 @@
    {
     "id": "C1",
     "text": "Preregistered randomized experiment comparing attribute ordering types in a conjoint on response burden (timing, self-reported ease) and AMCEs",
-    "error_source": ["MEAS.instrument.order"],
-    "structure": ["S.experiment"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EVAL.experiment", "EST.model.glm"],
-    "estimands": ["E.effect"],
-    "assumptions": ["A.random_assignment", "A.proxy_valid", "A.no_carryover"],
-    "datasets": ["Rudolph, Freitag, Thurner arms export conjoint, Germany and France 2020, N = 6,617 (public replication data)"]
+    "error_source": [
+     "MEAS.instrument.order"
+    ],
+    "structure": [
+     "S.experiment"
+    ],
+    "regime": [
+     "R.nonprobability",
+     "R.admin"
+    ],
+    "methods": [
+     "EVAL.experiment",
+     "EST.model.glm"
+    ],
+    "estimands": [
+     "E.effect"
+    ],
+    "assumptions": [
+     "A.random_assignment",
+     "A.proxy_valid",
+     "A.no_carryover"
+    ],
+    "datasets": [
+     "Rudolph, Freitag, Thurner arms export conjoint, Germany and France 2020, N = 6,617 (public replication data)"
+    ]
    },
    {
     "id": "C2",
     "text": "Introduction of block randomization of theory-based attribute bundles as a design alternative, with exploratory evidence on subgroups of engaged respondents",
-    "error_source": ["MEAS.instrument.order"],
-    "structure": ["S.experiment"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EST.model.glm", "EVAL.experiment"],
-    "estimands": ["E.effect"],
-    "assumptions": ["A.random_assignment", "A.cardinal_scale"],
-    "datasets": ["Rudolph, Freitag, Thurner arms export conjoint, Germany and France 2020, N = 6,617 (public replication data)"]
+    "error_source": [
+     "MEAS.instrument.order"
+    ],
+    "structure": [
+     "S.experiment"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EST.model.glm",
+     "EVAL.experiment"
+    ],
+    "estimands": [
+     "E.effect"
+    ],
+    "assumptions": [
+     "A.random_assignment",
+     "A.cardinal_scale"
+    ],
+    "datasets": [
+     "Rudolph, Freitag, Thurner arms export conjoint, Germany and France 2020, N = 6,617 (public replication data)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Ordering type does not significantly affect first-task response time or self-reported ease of answering overall",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -68,7 +108,9 @@
    {
     "id": "CL2",
     "text": "Primacy effects on AMCEs are small: only two of nine attributes differ when presented first, and block versus complete randomization differences are mostly below one percentage point",
-    "properties": ["P.stability"],
+    "properties": [
+     "P.stability"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -76,7 +118,9 @@
    {
     "id": "CL3",
     "text": "Block randomization may reduce perceived burden for engaged respondents (high political interest, high issue salience)",
-    "properties": ["P.test_validity"],
+    "properties": [
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -84,7 +128,9 @@
    {
     "id": "CL4",
     "text": "The trade-off between cognitive burden and ordering effects is minimal, so block randomization is a safe middle ground",
-    "properties": ["P.generalizability"],
+    "properties": [
+     "P.generalizability"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C2"
@@ -94,25 +140,36 @@
    {
     "id": "L1",
     "text": "Null results are interpreted without equivalence tests or minimum detectable effects",
-    "concerns": ["P.power"],
+    "concerns": [
+     "P.power"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Many AMCE contrasts and post hoc subgroup interactions are reported without multiplicity control",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L3",
     "text": "Single application, nine attributes, opt-in panel; results may not carry over to other designs or populations",
-    "concerns": ["P.generalizability", "A.ignorable"],
+    "concerns": [
+     "P.generalizability",
+     "A.ignorable"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Burden is measured by first-task time and a self-developed 7-point battery treated as interval, without reliability or validity evidence; sample sizes in figures are inconsistent (4,357 versus 6,617)",
-    "concerns": ["A.proxy_valid", "A.cardinal_scale", "P.reporting"],
+    "concerns": [
+     "A.proxy_valid",
+     "A.cardinal_scale",
+     "P.reporting"
+    ],
     "contribution": "C1"
    }
   ],
@@ -120,62 +177,136 @@
    {
     "id": "Q1",
     "text": "Equivalence test and minimum detectable effect for the difference in first-task response time and in the ease items between block and complete randomization, given arm sizes of one third and two thirds and the reported variances; show what effect sizes can be ruled out",
-    "structure": ["S.decision"],
-    "error_source": ["MEAS.instrument.order"],
-    "uses": ["TEST.equivalence"],
-    "proves": ["P.power"],
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [
+     "MEAS.instrument.order"
+    ],
+    "uses": [
+     "TEST.equivalence"
+    ],
+    "proves": [
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL1"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Apply Holm and Benjamini-Hochberg corrections to the attribute-level first-versus-not AMCE contrasts and the subgroup interaction coefficients, and derive a single omnibus Wald test of equal AMCE vectors between block and complete randomization with respondent-clustered variance",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity", "TEST.classical"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.multiplicity",
+     "TEST.classical"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL3"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Simulation of a conjoint with satisficing respondents who read attributes top-down and stop once utility difference exceeds a threshold, varying number of attributes and primacy strength, to map when complete randomization yields AMCE bias relative to block randomization and the sample size needed to detect it",
-    "structure": ["S.experiment"],
-    "error_source": ["MEAS.instrument.order"],
-    "uses": ["EVAL.simulation"],
-    "proves": ["P.stability", "P.power"],
-    "relaxes": ["A.proxy_valid"],
-    "targets": ["E.effect"],
-    "tests": ["CL4"],
-    "resolves": ["L3"]
+    "structure": [
+     "S.experiment"
+    ],
+    "error_source": [
+     "MEAS.instrument.order"
+    ],
+    "uses": [
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.stability",
+     "P.power"
+    ],
+    "relaxes": [
+     "A.proxy_valid"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Show analytically that under complete randomization the AMCE averages over display positions, and bound the difference between the position-specific AMCE and the marginal AMCE in terms of the first-position selection probability and the first-versus-not contrast",
-    "structure": ["S.identification"],
-    "error_source": ["MEAS.instrument.order"],
-    "uses": ["THEORY"],
-    "proves": ["P.identifiability", "P.causal"],
-    "relaxes": ["A.random_assignment"],
-    "targets": ["E.effect"],
-    "tests": ["CL2"],
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "MEAS.instrument.order"
+    ],
+    "uses": [
+     "THEORY"
+    ],
+    "proves": [
+     "P.identifiability",
+     "P.causal"
+    ],
+    "relaxes": [
+     "A.random_assignment"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL2"
+    ],
     "resolves": []
    },
    {
     "id": "Q5",
     "text": "Treating the 7-point ease items as ordinal, re-estimate arm differences with an ordered-logit model and report the sensitivity of the conclusions to the interval-scale assumption using the public replication data",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["TEST.sensitivity", "EST.model.glm"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.cardinal_scale"],
-    "targets": ["E.effect"],
-    "tests": ["CL1"],
-    "resolves": ["L4"]
+    "uses": [
+     "TEST.sensitivity",
+     "EST.model.glm"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.cardinal_scale"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L4"
+    ]
    }
   ]
  }

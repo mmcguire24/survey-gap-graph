@@ -3,13 +3,20 @@
   "paper_id": "jebs-10769986251397558",
   "doi": "10.3102/10769986251397558",
   "title": "Propensity Score Methods for Local Test Score Equating: Stratification and Inverse Probability Weighting",
-  "authors": ["Gabriel Wallin", "Marie Wiberg"],
+  "authors": [
+   "Gabriel Wallin",
+   "Marie Wiberg"
+  ],
   "journal": "Journal of Educational and Behavioral Statistics",
   "date": "2026-12",
   "source_url": "https://arxiv.org/pdf/2410.22989",
   "source_version": "arXiv preprint (v2, submitted version); published version may differ",
   "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
-  "gaps_in_reading": ["figures 1-9 are only axis text, so curves and boxplots were not seen", "appendix figures for N = 5000 not in the text", "simulation code only available on request"],
+  "gaps_in_reading": [
+   "figures 1-9 are only axis text, so curves and boxplots were not seen",
+   "appendix figures for N = 5000 not in the text",
+   "simulation code only available on request"
+  ],
   "read_date": "2026-12-11"
  },
  "sections": {
@@ -31,31 +38,65 @@
    {
     "id": "C1",
     "text": "Local linear equating within propensity score strata (stratification) and with stabilized truncated IPW weights within strata, using covariates in place of an anchor test",
-    "error_source": ["REP.selection"],
-    "structure": ["S.identification", "S.estimation"],
-    "regime": ["R.synthetic"],
-    "methods": ["EST.prop", "EST.weight"],
-    "estimands": ["E.fp_mean"],
-    "assumptions": ["A.ignorable", "A.overlap", "A.correct_spec"],
-    "datasets": ["SweSAT quantitative forms, 14,644 examinees (access not stated)"]
+    "error_source": [
+     "REP.selection"
+    ],
+    "structure": [
+     "S.identification",
+     "S.estimation"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "EST.prop",
+     "EST.weight"
+    ],
+    "estimands": [
+     "E.fp_mean"
+    ],
+    "assumptions": [
+     "A.ignorable",
+     "A.overlap",
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "SweSAT quantitative forms, 14,644 examinees (access not stated)"
+    ]
    },
    {
     "id": "C2",
     "text": "Simulation comparison of anchor, stratification and IPW equating under weak and medium covariate-ability correlation (500 replications)",
-    "error_source": ["REP.selection"],
-    "structure": ["S.robustness"],
-    "regime": ["R.synthetic"],
-    "methods": ["EVAL.simulation"],
-    "estimands": ["E.fp_mean"],
-    "assumptions": ["A.ignorable"],
-    "datasets": ["Simulated 2PL data, 60 items, N = 1000 and 5000"]
+    "error_source": [
+     "REP.selection"
+    ],
+    "structure": [
+     "S.robustness"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "EVAL.simulation"
+    ],
+    "estimands": [
+     "E.fp_mean"
+    ],
+    "assumptions": [
+     "A.ignorable"
+    ],
+    "datasets": [
+     "Simulated 2PL data, 60 items, N = 1000 and 5000"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Estimated stratum-specific equating functions converge in probability to the true stratum-specific functions under positivity, unconfoundedness and correct propensity model",
-    "properties": ["P.consistency"],
+    "properties": [
+     "P.consistency"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -63,7 +104,10 @@
    {
     "id": "CL2",
     "text": "Both propensity score methods adjust for group differences and perform comparably to anchor-based equating, with IPW having smaller bias under weak covariate-ability correlation",
-    "properties": ["P.efficiency", "P.validity"],
+    "properties": [
+     "P.efficiency",
+     "P.validity"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C2"
@@ -71,7 +115,9 @@
    {
     "id": "CL3",
     "text": "Stratification and IPW give nearly identical equating functions",
-    "properties": ["P.stability"],
+    "properties": [
+     "P.stability"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C2"
@@ -79,7 +125,9 @@
    {
     "id": "CL4",
     "text": "Covariate-balance diagnostics support 20 strata in the SweSAT application",
-    "properties": ["P.reporting"],
+    "properties": [
+     "P.reporting"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -89,19 +137,25 @@
    {
     "id": "L1",
     "text": "Unconfoundedness given covariates is strong and untested; covariates may not capture latent ability, and the simulation assignment depends on the anchor which the methods do not use",
-    "concerns": ["A.ignorable"],
+    "concerns": [
+     "A.ignorable"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "No variance or interval estimates for equating functions, and the bias measure is a mean absolute deviation without Monte Carlo error",
-    "concerns": ["P.coverage"],
+    "concerns": [
+     "P.coverage"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L3",
     "text": "Number of strata chosen by ad hoc balance rule; stated balance percentages disagree with Table 2",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    }
   ],
@@ -109,62 +163,125 @@
    {
     "id": "Q1",
     "text": "Show analytically that within-stratum stabilized IPW weights converge to 1 as the number of propensity strata grows, bound the difference between stratified and IPW linear equating functions in terms of within-stratum propensity range, and check by simulation against the reported 0.08 gap",
-    "structure": ["S.estimation"],
+    "structure": [
+     "S.estimation"
+    ],
     "error_source": [],
-    "uses": ["THEORY", "EST.prop"],
-    "proves": ["P.efficiency"],
+    "uses": [
+     "THEORY",
+     "EST.prop"
+    ],
+    "proves": [
+     "P.efficiency"
+    ],
     "relaxes": [],
-    "targets": ["E.fp_mean"],
-    "tests": ["CL3"],
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL3"
+    ],
     "resolves": []
    },
    {
     "id": "Q2",
     "text": "Bound the bias of the propensity-stratum equating function relative to the theta-conditional function as a function of the reliability of covariates for theta, with the number of strata K, and find the K minimizing bias plus variance",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["COMP.asymptotic", "EST.prop"],
-    "proves": ["P.consistency"],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.fp_mean"],
-    "tests": ["CL1"],
-    "resolves": ["L1", "L3"]
+    "uses": [
+     "COMP.asymptotic",
+     "EST.prop"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L1",
+     "L3"
+    ]
    },
    {
     "id": "Q3",
     "text": "Delta-method and bootstrap standard errors for stratum-specific linear equating functions with estimated propensity scores, with simulated coverage by stratum and score",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EST.variance", "EVAL.simulation"],
-    "proves": ["P.coverage"],
+    "uses": [
+     "EST.variance",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
     "relaxes": [],
-    "targets": ["E.fp_mean"],
+    "targets": [
+     "E.fp_mean"
+    ],
     "tests": [],
-    "resolves": ["L2"]
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q4",
     "text": "Sensitivity analysis on the equating function when an unmeasured component of ability, partly captured by the anchor, drives form assignment: report the range of equated scores as the confounding strength varies, using the simulation design with the anchor in the assignment model",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["TEST.sensitivity", "EVAL.simulation"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.fp_mean"],
-    "tests": ["CL2"],
-    "resolves": ["L1"]
+    "uses": [
+     "TEST.sensitivity",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q5",
     "text": "Recompute the ASMD balance shares from the printed Table 2 and recheck the stated percentages; rerun the stratification with K varied to show how balance and the equated scores change",
-    "structure": ["S.descriptive"],
+    "structure": [
+     "S.descriptive"
+    ],
     "error_source": [],
-    "uses": ["EVAL.descriptive"],
-    "proves": ["P.reporting"],
+    "uses": [
+     "EVAL.descriptive"
+    ],
+    "proves": [
+     "P.reporting"
+    ],
     "relaxes": [],
     "targets": [],
-    "tests": ["CL4"],
-    "resolves": ["L3"]
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L3"
+    ]
    }
   ]
  }

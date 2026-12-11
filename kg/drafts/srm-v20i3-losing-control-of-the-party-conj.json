@@ -3,7 +3,10 @@
   "paper_id": "srm-v20i3-losing-control-of-the-party-conj",
   "doi": "10.18148/srm/2026.v20i2.8550",
   "title": "Losing Control (of the Party): Conjectural Bias in Survey Experiments",
-  "authors": ["Alexander G. Theodoridis", "Stephen N. Goggin"],
+  "authors": [
+   "Alexander G. Theodoridis",
+   "Stephen N. Goggin"
+  ],
   "journal": "Survey Research Methods",
   "date": "2026-10",
   "source_url": "https://ojs.ub.uni-konstanz.de/srm/article/download/8550/7975",
@@ -36,31 +39,65 @@
    {
     "id": "C1",
     "text": "Defines conjectural bias: an omitted salient label is imputed by respondents through an interaction of vignette valence and own identity, so no-label controls do not give a well-defined counterfactual",
-    "error_source": ["MEAS.instrument"],
-    "structure": ["S.experiment", "S.identification"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EVAL.experiment"],
-    "estimands": ["E.effect"],
-    "assumptions": ["A.random_assignment", "A.proxy_valid"],
-    "datasets": ["2010 CES YouGov vignette experiment (N = 1674, public)", "2014 SSI party-guess experiment (N = 1609, public)"]
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "structure": [
+     "S.experiment",
+     "S.identification"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EVAL.experiment"
+    ],
+    "estimands": [
+     "E.effect"
+    ],
+    "assumptions": [
+     "A.random_assignment",
+     "A.proxy_valid"
+    ],
+    "datasets": [
+     "2010 CES YouGov vignette experiment (N = 1674, public)",
+     "2014 SSI party-guess experiment (N = 1609, public)"
+    ]
    },
    {
     "id": "C2",
     "text": "Recommends dropping no-label arms, adding control checks that ask respondents to guess omitted information, and reporting party-versus-party contrasts instead of effects against control",
-    "error_source": ["MEAS.instrument"],
-    "structure": ["S.experiment"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EVAL.experiment"],
-    "estimands": ["E.effect"],
-    "assumptions": ["A.proxy_valid", "A.random_assignment"],
-    "datasets": ["2014 SSI party-guess experiment (N = 1609, public)"]
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "structure": [
+     "S.experiment"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EVAL.experiment"
+    ],
+    "estimands": [
+     "E.effect"
+    ],
+    "assumptions": [
+     "A.proxy_valid",
+     "A.random_assignment"
+    ],
+    "datasets": [
+     "2014 SSI party-guess experiment (N = 1609, public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "In a negative vignette the no-party control mean is close to the out-party condition for both Democratic and Republican respondents",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -68,7 +105,9 @@
    {
     "id": "CL2",
     "text": "Partisans guess that a positive story is about a copartisan and a negative story about the other party",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -76,7 +115,10 @@
    {
     "id": "CL3",
     "text": "With a negative vignette, respondents who give no party guess still rate the candidate close to the out-party, so conjecture persists without an explicit guess",
-    "properties": ["P.validity", "P.test_validity"],
+    "properties": [
+     "P.validity",
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "asserted",
     "contribution": "C1"
@@ -84,7 +126,9 @@
    {
     "id": "CL4",
     "text": "The no-label cell is a blend of untreated respondents and respondents self-selecting into other arms, so control contrasts are biased",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -92,7 +136,9 @@
    {
     "id": "CL5",
     "text": "Abandoning no-label conditions is the only certain way to eliminate the bias",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C2"
@@ -102,25 +148,37 @@
    {
     "id": "L1",
     "text": "Conditioning on the guessed party uses a post-treatment, self-selected variable, so conditional rating differences lack a causal reading",
-    "concerns": ["A.random_assignment", "A.proxy_valid"],
+    "concerns": [
+     "A.random_assignment",
+     "A.proxy_valid"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "No formal tests, effect sizes, standard errors or multiplicity control are reported for the cell-mean comparisons by respondent party, valence and guess",
-    "concerns": ["P.test_validity", "P.reporting"],
+    "concerns": [
+     "P.test_validity",
+     "P.reporting"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Subgroup analysis by respondent party cannot correct the bias without assumptions on its nature and symmetry; the size of the bias as a function of partisan composition is not derived",
-    "concerns": ["A.homogeneous", "P.generalizability"],
+    "concerns": [
+     "A.homogeneous",
+     "P.generalizability"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L4",
     "text": "Two nonprobability samples with different outcomes and years; Ordinal items averaged as interval scales",
-    "concerns": ["A.cardinal_scale", "P.generalizability"],
+    "concerns": [
+     "A.cardinal_scale",
+     "P.generalizability"
+    ],
     "contribution": "C1"
    }
   ],
@@ -128,62 +186,137 @@
    {
     "id": "Q1",
     "text": "Treat the no-label cell as a mixture of the two label potential-outcome means with respondent-specific inference probabilities; derive sharp bounds on the no-label-versus-label contrast from the three arm means and show the testable implication that the control mean lies between the two label means, then check this on the public Study 1 replication data",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["EST.partialid", "EST.model.mixture"],
-    "proves": ["P.identifiability", "P.causal"],
-    "relaxes": ["A.random_assignment"],
-    "targets": ["E.effect"],
-    "tests": ["CL4"],
-    "resolves": ["L3"]
+    "uses": [
+     "EST.partialid",
+     "EST.model.mixture"
+    ],
+    "proves": [
+     "P.identifiability",
+     "P.causal"
+    ],
+    "relaxes": [
+     "A.random_assignment"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q2",
     "text": "Closed-form bias of the control-versus-label contrast as a function of the share of Democratic, Republican and Independent respondents, the guess probabilities by valence, and the true label effect; simulate to show when sign reversal occurs in a sample whose partisan composition differs from the population",
-    "structure": ["S.experiment"],
+    "structure": [
+     "S.experiment"
+    ],
     "error_source": [],
-    "uses": ["THEORY", "EVAL.simulation"],
-    "proves": ["P.causal", "P.generalizability"],
+    "uses": [
+     "THEORY",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.causal",
+     "P.generalizability"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL1", "CL4"],
-    "resolves": ["L3"]
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL1",
+     "CL4"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q3",
     "text": "Bound the bias from conditioning on the post-outcome party guess by principal stratification (guess types) or Lee-style trimming bounds and apply them to the public Study 2 data to see if the copartisan credit premium survives",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
-    "proves": ["P.causal"],
-    "relaxes": ["A.proxy_valid"],
-    "targets": ["E.effect"],
-    "tests": ["CL2"],
-    "resolves": ["L1"]
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.causal"
+    ],
+    "relaxes": [
+     "A.proxy_valid"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q4",
     "text": "Reanalyse the public Study 2 data with an interaction test of valence by guess category by respondent party and a TOST equivalence test of the no-guess mean against the midpoint of the two guess groups, with Holm correction across the six respondent-party-by-valence cells",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.equivalence", "TEST.multiplicity"],
-    "proves": ["P.test_validity", "P.power"],
+    "uses": [
+     "TEST.equivalence",
+     "TEST.multiplicity"
+    ],
+    "proves": [
+     "P.test_validity",
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL3"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q5",
     "text": "Sensitivity of the cell-mean differences to treating 5-point and 9-point items as interval scales: compute ordinal dominance (stochastic ordering) comparisons of the same cells and see whether the control-closer-to-out-party pattern is preserved",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["TEST.sensitivity", "TEST.permutation"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.cardinal_scale"],
-    "targets": ["E.effect"],
-    "tests": ["CL1"],
-    "resolves": ["L4"]
+    "uses": [
+     "TEST.sensitivity",
+     "TEST.permutation"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.cardinal_scale"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L4"
+    ]
    }
   ]
  }

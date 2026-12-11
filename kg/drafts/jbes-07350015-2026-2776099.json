@@ -103,7 +103,8 @@
     ],
     "regime": [
      "R.synthetic",
-     "R.aggregate"
+     "R.aggregate",
+     "R.timeseries"
     ],
     "methods": [
      "TEST.permutation",
@@ -111,10 +112,10 @@
      "EST.dr"
     ],
     "estimands": [
-     "E.association"
+     "E.parameter"
     ],
     "assumptions": [
-     "A.stationary",
+     "A.ts_stationary",
      "A.correct_spec"
     ],
     "datasets": [
@@ -139,7 +140,7 @@
      "COMP.asymptotic"
     ],
     "estimands": [
-     "E.association"
+     "E.parameter"
     ],
     "assumptions": [
      "A.correct_spec"
@@ -261,7 +262,7 @@
     "id": "L6",
     "text": "Stationarity of the regression is relaxed but the null is stated for all times; time-varying conditional dependence with breakpoints is untreated (vocab proposal: nonstationarity as assumption, nearest A.stationary)",
     "concerns": [
-     "A.stationary"
+     "A.ts_stationary"
     ],
     "contribution": "C1"
    }
@@ -282,7 +283,7 @@
     ],
     "relaxes": [],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL2",
@@ -308,7 +309,7 @@
     ],
     "relaxes": [],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL6"

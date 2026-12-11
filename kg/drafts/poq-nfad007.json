@@ -3,7 +3,10 @@
   "paper_id": "poq-nfad007",
   "doi": "10.1093/poq/nfad007",
   "title": "\"Deservingness\" and Public Support for Universal Public Goods: A Survey Experiment",
-  "authors": ["Thomas Gift", "Carlos X. Lastra-Anadón"],
+  "authors": [
+   "Thomas Gift",
+   "Carlos X. Lastra-Anadón"
+  ],
   "journal": "POQ",
   "date": "2023-Spring",
   "source_url": "https://discovery.ucl.ac.uk/id/eprint/10187326/1/Deservingness%20and%20Public%20Support%20for%20Universal%20Public%20Goods%20A%20Survey%20Experiment.pdf",
@@ -35,20 +38,40 @@
    {
     "id": "C1",
     "text": "Randomized vignette experiment separating noncontribution from perceived motivation in support for a universal public good",
-    "error_source": ["MEAS.instrument.order", "REP.selection.nonprob"],
-    "structure": ["S.experiment"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EVAL.experiment", "EST.model.glm"],
-    "estimands": ["E.effect"],
-    "assumptions": ["A.random_assignment", "A.cardinal_scale", "A.truthful_reports"],
-    "datasets": ["UK SSI/Dynata online panel, February 2018, n = 3000 (public replication data on Harvard Dataverse)"]
+    "error_source": [
+     "MEAS.instrument.order",
+     "REP.selection.nonprob"
+    ],
+    "structure": [
+     "S.experiment"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EVAL.experiment",
+     "EST.model.glm"
+    ],
+    "estimands": [
+     "E.effect"
+    ],
+    "assumptions": [
+     "A.random_assignment",
+     "A.cardinal_scale",
+     "A.truthful_reports"
+    ],
+    "datasets": [
+     "UK SSI/Dynata online panel, February 2018, n = 3000 (public replication data on Harvard Dataverse)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Framing NHS users as noncontributors lowers the probability of supporting more spending",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -56,7 +79,10 @@
    {
     "id": "CL2",
     "text": "Support is lower when noncontributors are portrayed as unmotivated than as motivated (motivation-based preferences)",
-    "properties": ["P.causal", "P.test_validity"],
+    "properties": [
+     "P.causal",
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -64,7 +90,9 @@
    {
     "id": "CL3",
     "text": "Income and older age do not moderate the effect and medical need does not change it",
-    "properties": ["P.power"],
+    "properties": [
+     "P.power"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -72,7 +100,9 @@
    {
     "id": "CL4",
     "text": "Findings suggest effects would be at least as large for universal goods with less solid support",
-    "properties": ["P.generalizability"],
+    "properties": [
+     "P.generalizability"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -82,31 +112,42 @@
    {
     "id": "L1",
     "text": "Marginal p-values (.087 linear probability, .142 ordered logit) and no multiplicity control across many models and subgroups",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Subgroup and need interactions are underpowered and nulls are interpreted as no moderation",
-    "concerns": ["P.power"],
+    "concerns": [
+     "P.power"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Opt-in panel with quota matching, unweighted analysis; 3,505 starters versus 3,000 completers with no attrition-by-arm analysis",
-    "concerns": ["A.random_assignment", "A.ignorable"],
+    "concerns": [
+     "A.random_assignment",
+     "A.ignorable"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Five-point outcome dichotomized at a high baseline, results depend on specification",
-    "concerns": ["A.cardinal_scale"],
+    "concerns": [
+     "A.cardinal_scale"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L5",
     "text": "Footnote misinterprets a p-value and table entries are hard to reconcile with the text (reporting)",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    }
   ],
@@ -114,62 +155,122 @@
    {
     "id": "Q1",
     "text": "Apply Holm and Benjamini-Hochberg adjustments, and a randomization-inference version of the pooled and motivation contrasts, to the published p-values (.001, .087, .095 and the Table 3 and 4 families) and report which survive at 0.05",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity", "TEST.permutation"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.multiplicity",
+     "TEST.permutation"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL2"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Minimum detectable effect and equivalence-test bounds for the Table 3 and Table 4 interaction terms, using n = 3000, the nine cell sizes and the reported baseline of about 0.83 to 0.86",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.equivalence"],
-    "proves": ["P.power"],
+    "uses": [
+     "TEST.equivalence"
+    ],
+    "proves": [
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL3"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Lee-type bounds on the motivation contrast given 3,505 starters and 3,000 completers, as a function of the unknown differential breakoff rate between arms",
-    "structure": ["S.identification"],
-    "error_source": ["REP.nonresponse.attrition"],
-    "uses": ["EST.partialid"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.random_assignment"],
-    "targets": ["E.effect"],
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "REP.nonresponse.attrition"
+    ],
+    "uses": [
+     "EST.partialid"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.random_assignment"
+    ],
+    "targets": [
+     "E.effect"
+    ],
     "tests": [],
-    "resolves": ["L3"]
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Monte Carlo study of linear probability, logit and ordered logit estimators of the arm contrast for a ceiling-bound 5-point outcome with baseline near 0.85, comparing size, power and bias of the dichotomization",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.model.glm"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.cardinal_scale"],
-    "targets": ["E.effect"],
+    "uses": [
+     "EVAL.simulation",
+     "EST.model.glm"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.cardinal_scale"
+    ],
+    "targets": [
+     "E.effect"
+    ],
     "tests": [],
-    "resolves": ["L4"]
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q5",
     "text": "Reconstruct Tables 2 to 4 from the public Harvard Dataverse replication files and check signs, p-values and SEs, and the footnote 14 interpretation, against the printed text",
-    "structure": ["S.descriptive"],
+    "structure": [
+     "S.descriptive"
+    ],
     "error_source": [],
-    "uses": ["EVAL.descriptive"],
-    "proves": ["P.reporting"],
+    "uses": [
+     "EVAL.descriptive"
+    ],
+    "proves": [
+     "P.reporting"
+    ],
     "relaxes": [],
     "targets": [],
     "tests": [],
-    "resolves": ["L5"]
+    "resolves": [
+     "L5"
+    ]
    }
   ]
  }

@@ -3,7 +3,11 @@
   "paper_id": "jrsssa-qnae138",
   "doi": "10.1093/jrsssa/qnae138",
   "title": "A Bayesian approach to model local and temporal heterogeneity in repeated cross-sectional health surveys",
-  "authors": ["Mattia Stival", "Lorenzo Schiavon", "Stefano Campostrini"],
+  "authors": [
+   "Mattia Stival",
+   "Lorenzo Schiavon",
+   "Stefano Campostrini"
+  ],
   "journal": "JRSS A",
   "date": "2026-01",
   "source_url": "https://arxiv.org/pdf/2402.19162",
@@ -35,31 +39,74 @@
    {
     "id": "C1",
     "text": "Multivariate temporal logistic model for chronic diagnoses with cohort-based pseudo-panel time axis, latent comorbidity propensity, and local-health-unit coefficient heterogeneity whose correlation is a convex combination of kernels built from exogenous local information",
-    "error_source": ["NA"],
-    "structure": ["S.latent", "S.computation"],
-    "regime": ["R.probability", "R.multisource"],
-    "methods": ["EST.model.multilevel", "EST.model.spatial", "EST.model.latent", "COMP.mcmc"],
-    "estimands": ["E.association", "E.prediction"],
-    "assumptions": ["A.stationary", "A.ignorable", "A.truthful_reports", "A.identifying_constraint"],
-    "datasets": ["PASSI Italian behavioural risk factor surveillance 2008-2020 (restricted, on request)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.latent",
+     "S.computation"
+    ],
+    "regime": [
+     "R.probability",
+     "R.multisource"
+    ],
+    "methods": [
+     "EST.model.multilevel",
+     "EST.model.spatial",
+     "EST.model.latent",
+     "COMP.mcmc"
+    ],
+    "estimands": [
+     "E.association",
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.stationary",
+     "A.ignorable",
+     "A.truthful_reports",
+     "A.identifying_constraint"
+    ],
+    "datasets": [
+     "PASSI Italian behavioural risk factor surveillance 2008-2020 (restricted, on request)"
+    ]
    },
    {
     "id": "C2",
     "text": "Shrinkage prior construction (gamma-weighted factorisation of national effects, normal-gamma local scales, Dirichlet kernel weights) and model comparison against four simpler specifications",
-    "error_source": ["NA"],
-    "structure": ["S.estimation", "S.robustness"],
-    "regime": ["R.probability"],
-    "methods": ["EST.model.multilevel", "TEST.ppc", "COMP.mcmc"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.correct_spec", "A.stationary"],
-    "datasets": ["PASSI Italian behavioural risk factor surveillance 2008-2020 (restricted, on request)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.robustness"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "EST.model.multilevel",
+     "TEST.ppc",
+     "COMP.mcmc"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.stationary"
+    ],
+    "datasets": [
+     "PASSI Italian behavioural risk factor surveillance 2008-2020 (restricted, on request)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Using birth cohort rather than interview year as the time axis reduces bias in the estimated age effect on morbidity",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -67,7 +114,10 @@
    {
     "id": "CL2",
     "text": "The full spatio-temporal model has better predictive capacity than simpler specifications (differences 6.09 (4.25) to 117.59 (26.80) in LOO-IC)",
-    "properties": ["P.efficiency", "P.generalizability"],
+    "properties": [
+     "P.efficiency",
+     "P.generalizability"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -75,7 +125,9 @@
    {
     "id": "CL3",
     "text": "Ignoring sampling weights has no significant benefit for coefficient inference because weights are near one and functions of covariates already in the predictor",
-    "properties": ["P.consistency"],
+    "properties": [
+     "P.consistency"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -83,7 +135,9 @@
    {
     "id": "CL4",
     "text": "Posterior predictive checks show no substantial model deficiency",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -91,7 +145,9 @@
    {
     "id": "CL5",
     "text": "Treating former smokers as smokers yields conservative (attenuated) smoking effects",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -101,31 +157,45 @@
    {
     "id": "L1",
     "text": "Period effects are excluded; age, cohort and survey year are collinear, so the age effect depends on the stationarity assumption, and only five cohorts are available",
-    "concerns": ["A.stationary", "A.identifying_constraint"],
+    "concerns": [
+     "A.stationary",
+     "A.identifying_constraint"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Sampling weights are not used, so results do not extend to design-valid local or national prevalences",
-    "concerns": ["A.ignorable"],
+    "concerns": [
+     "A.ignorable"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Predictive gains over simpler local-temporal models are within about two standard errors and are measured by pointwise LOO, not by prediction for new units",
-    "concerns": ["P.generalizability", "P.coverage"],
+    "concerns": [
+     "P.generalizability",
+     "P.coverage"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L4",
     "text": "Self-reported diagnoses and smoking status are treated as exact; former smokers are merged with current smokers",
-    "concerns": ["A.truthful_reports", "A.no_classification_error"],
+    "concerns": [
+     "A.truthful_reports",
+     "A.no_classification_error"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L5",
     "text": "No simulation study of parameter recovery or interval coverage; computation takes more than a day for 3000 iterations",
-    "concerns": ["P.coverage", "P.scalability"],
+    "concerns": [
+     "P.coverage",
+     "P.scalability"
+    ],
     "contribution": "C1"
    }
   ],
@@ -133,62 +203,135 @@
    {
     "id": "Q1",
     "text": "Prove that with cohort = year minus age, a linear age term and a linear cohort drift cannot be separated from a linear period trend, and derive the sign and size of bias in the age coefficient as a function of the period slope; check by simulation under the paper's design (cohorts 1956 to 1960, ages 51 to 62)",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["EST.partialid", "EST.decomposition"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.stationary", "A.identifying_constraint"],
-    "targets": ["E.association"],
-    "tests": ["CL1"],
-    "resolves": ["L1"]
+    "uses": [
+     "EST.partialid",
+     "EST.decomposition"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.stationary",
+     "A.identifying_constraint"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Simulation of the sampling distribution of LOO-IC and WAIC differences and their standard errors for nested hierarchical logistic models with the PASSI sample size, to estimate the probability of selecting the true model and the calibration of the reported s.e.; add leave-one-health-unit-out and leave-one-cohort-out comparison",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "TEST.ppc"],
-    "proves": ["P.generalizability"],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.ppc"
+    ],
+    "proves": [
+     "P.generalizability"
+    ],
     "relaxes": [],
-    "targets": ["E.prediction"],
-    "tests": ["CL2"],
-    "resolves": ["L3"]
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q3",
     "text": "Bound the bias in a coefficient estimated without weights when selection depends on the outcome through a covariate omitted from the predictor, and give the conditions under which weights that are functions of included covariates are ignorable; verify by simulation with PASSI-like weight dispersion",
-    "structure": ["S.estimation"],
+    "structure": [
+     "S.estimation"
+    ],
     "error_source": [],
-    "uses": ["EST.weight", "EVAL.simulation"],
-    "proves": ["P.consistency"],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
-    "resolves": ["L2"]
+    "uses": [
+     "EST.weight",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q4",
     "text": "Derive the attenuation or inflation of the smoking odds ratio when former smokers are merged with current smokers, under non-differential and differential timing of quitting relative to diagnosis, and give bounds on the true current-smoker effect from the observed contrast",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["EST.partialid"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.no_classification_error", "A.truthful_reports"],
-    "targets": ["E.odds_ratio"],
-    "tests": ["CL5"],
-    "resolves": ["L4"]
+    "uses": [
+     "EST.partialid"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.no_classification_error",
+     "A.truthful_reports"
+    ],
+    "targets": [
+     "E.odds_ratio"
+    ],
+    "tests": [
+     "CL5"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q5",
     "text": "Simulation of parameter recovery and 90 percent credible-interval coverage for local coefficients and the loading vector gamma under the paper's priors, with n of about 22 thousand, 5 cohorts and about 100 local units, including sensitivity to the Dirichlet and normal-gamma hyperparameters",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "TEST.sensitivity"],
-    "proves": ["P.coverage", "P.stability"],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.coverage",
+     "P.stability"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL4"],
-    "resolves": ["L5"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L5"
+    ]
    }
   ]
  }

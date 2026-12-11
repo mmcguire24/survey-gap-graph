@@ -3,7 +3,11 @@
   "paper_id": "jrsssa-qnae068",
   "doi": "10.1093/jrsssa/qnae068",
   "title": "Relational hyperevent models for the coevolution of coauthoring and citation networks",
-  "authors": ["Jürgen Lerner", "Marian-Gabriel Hâncean", "Alessandro Lomi"],
+  "authors": [
+   "Jürgen Lerner",
+   "Marian-Gabriel Hâncean",
+   "Alessandro Lomi"
+  ],
   "journal": "JRSS A",
   "date": "2025-04",
   "source_url": "https://arxiv.org/pdf/2308.01722",
@@ -35,31 +39,64 @@
    {
     "id": "C1",
     "text": "New hyperedge covariates extending relational hyperevent models to mixed two-mode author-paper publication events, estimated as a stratified Cox model with nested case-control sampling",
-    "error_source": ["NA"],
-    "structure": ["S.computation"],
-    "regime": ["R.aggregate"],
-    "methods": ["EST.model.glm", "COMP.asymptotic"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.independent_units", "A.correct_spec"],
-    "datasets": ["Aminer DBLP-Citation-network V14 (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.computation"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "EST.model.glm",
+     "COMP.asymptotic"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.independent_units",
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "Aminer DBLP-Citation-network V14 (public)"
+    ]
    },
    {
     "id": "C2",
     "text": "Empirical decomposition of effects by log-likelihood contribution, finding that citing a paper together with its references and repeated citation by the same authors are strongest",
-    "error_source": ["NA"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.aggregate"],
-    "methods": ["EVAL.descriptive"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.correct_spec", "A.stationary"],
-    "datasets": ["Aminer DBLP-Citation-network V14 (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "EVAL.descriptive"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.stationary"
+    ],
+    "datasets": [
+     "Aminer DBLP-Citation-network V14 (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Sampled partial likelihood with q = 5 controls gives consistent and reliable coefficient estimates",
-    "properties": ["P.consistency"],
+    "properties": [
+     "P.consistency"
+    ],
     "evidence": "citation",
     "status": "asserted",
     "contribution": "C1"
@@ -67,7 +104,9 @@
    {
     "id": "CL2",
     "text": "Citing a paper together with part of its references is the strongest effect, indicating references come in packages",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -75,7 +114,9 @@
    {
     "id": "CL3",
     "text": "Robust standard errors protect inference against dependence not captured by the covariates",
-    "properties": ["P.coverage"],
+    "properties": [
+     "P.coverage"
+    ],
     "evidence": "citation",
     "status": "asserted",
     "contribution": "C1"
@@ -85,25 +126,35 @@
    {
     "id": "L1",
     "text": "Conditional independence of events given the past, including same-year events, is assumed and untested",
-    "concerns": ["A.independent_units"],
+    "concerns": [
+     "A.independent_units"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "No goodness-of-fit assessment and sensitivity to half-life, transformation and q not explored",
-    "concerns": ["P.stability", "A.correct_spec"],
+    "concerns": [
+     "P.stability",
+     "A.correct_spec"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Copying of references cannot be separated from topical similarity because no exogenous covariates are used",
-    "concerns": ["P.causal", "A.correct_spec"],
+    "concerns": [
+     "P.causal",
+     "A.correct_spec"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L4",
     "text": "Standard errors ignore the Monte Carlo variability of sampled controls; the bootstrap checks only signs",
-    "concerns": ["P.coverage"],
+    "concerns": [
+     "P.coverage"
+    ],
     "contribution": "C1"
    }
   ],
@@ -111,50 +162,108 @@
    {
     "id": "Q1",
     "text": "Derive the asymptotic variance of the sampled-risk-set partial likelihood estimator as a function of q, with the efficiency loss relative to the full partial likelihood, and a variance estimator that adds the control-sampling component; verify by simulation of a small hyperevent process",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["COMP.asymptotic", "EVAL.simulation"],
-    "proves": ["P.coverage", "P.efficiency"],
+    "uses": [
+     "COMP.asymptotic",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.coverage",
+     "P.efficiency"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL1"],
-    "resolves": ["L4"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q2",
     "text": "Simulation of the coverage of coxph sandwich standard errors when events are generated with unmodeled dependence (e.g., a latent topic shared by citing and cited papers, or same-year interactions), compared with a cluster bootstrap over papers",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.variance"],
-    "proves": ["P.coverage"],
-    "relaxes": ["A.independent_units"],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
-    "resolves": ["L1"]
+    "uses": [
+     "EVAL.simulation",
+     "EST.variance",
+     "EST.variance.robust"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q3",
     "text": "Simulate reference lists from a topic-similarity generator with no copying mechanism and show how large the cite-paper-and-its-refs coefficient becomes; then bound the coefficient attributable to copying under a sensitivity parameter for omitted similarity",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["TEST.sensitivity", "EVAL.simulation"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.correct_spec"],
-    "targets": ["E.association"],
-    "tests": ["CL2"],
-    "resolves": ["L3"]
+    "uses": [
+     "TEST.sensitivity",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Simulation of bias of subset-repetition coefficients when the true decay half-life differs from the assumed 3 years or the true effect has two time scales, and when covariate transformation is wrong",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "TEST.sensitivity"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.correct_spec"],
-    "targets": ["E.association"],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.association"
+    ],
     "tests": [],
-    "resolves": ["L2"]
+    "resolves": [
+     "L2"
+    ]
    }
   ]
  }

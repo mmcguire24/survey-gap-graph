@@ -3,7 +3,10 @@
   "paper_id": "ssr-ssresearch-2026-103444",
   "doi": "10.1016/j.ssresearch.2026.103444",
   "title": "Neither settling nor conforming: expectations and reactions to low quality jobs of migrant-origin workers in the Netherlands",
-  "authors": ["Leandro Iván Canzio", "Valentina Di Stasio"],
+  "authors": [
+   "Leandro Iván Canzio",
+   "Valentina Di Stasio"
+  ],
   "journal": "Social Science Research",
   "date": "2026-11",
   "source_url": "https://osf.io/hjr9t/download",
@@ -35,20 +38,41 @@
    {
     "id": "C1",
     "text": "Direct test of expectation, dissatisfaction and turnover mechanisms by migrant generation using RE and FE panel regressions",
-    "error_source": ["MEAS.instrument", "REP.selection"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.probability"],
-    "methods": ["EST.model.glm", "EST.model.multilevel"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.cardinal_scale", "A.invariance", "A.correct_spec", "A.ignorable"],
-    "datasets": ["LISS panel Work and Schooling module 2008-2024 (restricted)"]
+    "error_source": [
+     "MEAS.instrument",
+     "REP.selection"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "EST.model.glm",
+     "EST.model.multilevel"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.cardinal_scale",
+     "A.invariance",
+     "A.correct_spec",
+     "A.ignorable"
+    ],
+    "datasets": [
+     "LISS panel Work and Schooling module 2008-2024 (restricted)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Migrant-origin workers do not have lower wage or working hours expectations than natives",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -56,7 +80,9 @@
    {
     "id": "CL2",
     "text": "Migrant-origin workers are as dissatisfied or more when expectations are unmet, and intend to leave as often",
-    "properties": ["P.test_validity"],
+    "properties": [
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -64,7 +90,9 @@
    {
     "id": "CL3",
     "text": "First-generation migrants are less likely to change jobs after dissatisfaction despite similar intentions, pointing to demand-side constraints",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -72,7 +100,9 @@
    {
     "id": "CL4",
     "text": "Employment selection and under-representation of low-paid second-generation migrants do not change the conclusions",
-    "properties": ["P.stability"],
+    "properties": [
+     "P.stability"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -82,37 +112,50 @@
    {
     "id": "L1",
     "text": "Null differences are interpreted as similarity without equivalence tests or power analysis",
-    "concerns": ["P.power"],
+    "concerns": [
+     "P.power"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Many interaction tests with borderline p-values and no multiplicity control",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Sample restricted to employed workers; selection handled only by indirect comparison",
-    "concerns": ["A.ignorable"],
+    "concerns": [
+     "A.ignorable"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Single-item satisfaction and expectation measures assumed comparable across groups and treated as cardinal",
-    "concerns": ["A.invariance", "A.cardinal_scale"],
+    "concerns": [
+     "A.invariance",
+     "A.cardinal_scale"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L5",
     "text": "Text and results disagree in places (turnover intention direction in introduction, panel references)",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L6",
     "text": "Linear probability models with fixed effects and interactions for a rare job-change outcome",
-    "concerns": ["A.correct_spec"],
+    "concerns": [
+     "A.correct_spec"
+    ],
     "contribution": "C1"
    }
   ],
@@ -120,62 +163,134 @@
    {
     "id": "Q1",
     "text": "Equivalence (TOST) tests and minimum detectable interaction effects for the null findings on expectations and turnover intentions, given N = 3744 individuals, 7% group shares and within-person correlation, via simulation of the RE/FE design",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.equivalence", "EVAL.simulation"],
-    "proves": ["P.power"],
+    "uses": [
+     "TEST.equivalence",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL1", "CL2"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL1",
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Apply Holm and Benjamini-Hochberg adjustment to the family of reported interaction tests and show which of the borderline p-values (0.077, 0.070, 0.074, 0.056) survive",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.multiplicity"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL2"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Lee-type trimming bounds on the migrant-native gap in the slope of job change on dissatisfaction when employment selection differs by group, with sensitivity to the selection rate difference",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.association"],
-    "tests": ["CL4"],
-    "resolves": ["L3"]
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Simulation of bias in FE linear probability interaction estimates versus conditional logit for a rare binary outcome with group-specific base rates, calibrated to first-generation share and job change frequency",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.model.glm"],
-    "proves": ["P.consistency"],
-    "relaxes": ["A.correct_spec"],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
-    "resolves": ["L6"]
+    "uses": [
+     "EVAL.simulation",
+     "EST.model.glm"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L6"
+    ]
    },
    {
     "id": "Q5",
     "text": "Bound on bias of group differences in standardized single-item satisfaction slopes when response thresholds differ across groups (ordinal model with group-specific cutpoints versus cardinal treatment)",
-    "structure": ["S.latent"],
+    "structure": [
+     "S.latent"
+    ],
     "error_source": [],
-    "uses": ["EST.model.latent", "EVAL.simulation"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.cardinal_scale", "A.invariance"],
-    "targets": ["E.association"],
-    "tests": ["CL2"],
-    "resolves": ["L4"]
+    "uses": [
+     "EST.model.latent",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.cardinal_scale",
+     "A.invariance"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L4"
+    ]
    }
   ]
  }

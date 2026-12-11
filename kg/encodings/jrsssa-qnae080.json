@@ -21,7 +21,8 @@
    "methods": [
     "EST.model.latent",
     "EST.model.spatial",
-    "COMP.mcmc"
+    "COMP.mcmc",
+    "EST.model.factor"
    ],
    "estimands": [
     "E.association",
@@ -208,7 +209,8 @@
    "error_source": [],
    "uses": [
     "THEORY",
-    "COMP.asymptotic"
+    "COMP.asymptotic",
+    "EST.model.factor"
    ],
    "proves": [
     "P.identifiability"
@@ -291,7 +293,8 @@
    ],
    "error_source": [],
    "uses": [
-    "COMP.mcmc"
+    "COMP.mcmc",
+    "EST.model.factor"
    ],
    "proves": [
     "P.scalability"

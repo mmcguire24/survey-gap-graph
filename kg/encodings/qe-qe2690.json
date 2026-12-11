@@ -23,10 +23,10 @@
     "EST.variance"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
-    "A.stationary",
+    "A.ts_stationary",
     "A.identifying_constraint",
     "A.correct_spec"
    ],
@@ -44,17 +44,18 @@
     "S.descriptive"
    ],
    "regime": [
-    "R.process"
+    "R.process",
+    "R.timeseries"
    ],
    "methods": [
     "TEST.multiplicity",
     "EVAL.descriptive"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "datasets": [
     "NYSE TAQ, Dow Jones Industrial Average members and SPY, 2010-2023 (proprietary)"
@@ -118,7 +119,7 @@
    "id": "L2",
    "text": "Diurnal curves are assumed exactly recurrent across days and the stochastic part stationary and mixing, untested in the application",
    "concerns": [
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "contribution": "C1"
   },
@@ -165,7 +166,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL4"
@@ -190,7 +191,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL2"
@@ -263,7 +264,7 @@
     "A.correct_spec"
    ],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [],
    "resolves": [

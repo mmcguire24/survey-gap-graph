@@ -3,7 +3,11 @@
   "paper_id": "jbes-07350015-2026-2757286",
   "doi": "10.1080/07350015.2026.2757286",
   "title": "State-Varying Model Averaging Prediction",
-  "authors": ["Yuying Sun", "Shaoxin Hong", "Zongwu Cai"],
+  "authors": [
+   "Yuying Sun",
+   "Shaoxin Hong",
+   "Zongwu Cai"
+  ],
   "journal": "Journal of Business & Economic Statistics",
   "date": "2026-11-02 (online)",
   "source_url": "https://kuwpaper.ku.edu/2025Papers/202507.pdf",
@@ -35,31 +39,70 @@
    {
     "id": "C1",
     "text": "State-varying model averaging prediction: weights chosen by a local leave-h-out forward-validation criterion, asymptotically optimal in out-of-sample prediction risk with diverging q and M",
-    "error_source": ["NA"],
-    "structure": ["S.estimation"],
-    "regime": ["R.synthetic", "R.aggregate"],
-    "methods": ["EST.model", "COMP.asymptotic", "EVAL.simulation"],
-    "estimands": ["E.prediction"],
-    "assumptions": ["A.stationary", "A.correct_spec"],
-    "datasets": ["FRED monthly stock return and macro series (public)", "FRED-MD with EPU index (public)", "Monte Carlo designs, Examples 1-4"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation"
+    ],
+    "regime": [
+     "R.synthetic",
+     "R.aggregate"
+    ],
+    "methods": [
+     "EST.model",
+     "COMP.asymptotic",
+     "EVAL.simulation"
+    ],
+    "estimands": [
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.ts_stationary",
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "FRED monthly stock return and macro series (public)",
+     "FRED-MD with EPU index (public)",
+     "Monte Carlo designs, Examples 1-4"
+    ]
    },
    {
     "id": "C2",
     "text": "Extensions to ultra-high dimension via model screening and to state-varying factor-augmented regressions, with optimality corollaries",
-    "error_source": ["NA"],
-    "structure": ["S.estimation", "S.computation"],
-    "regime": ["R.aggregate"],
-    "methods": ["EST.model", "COMP.asymptotic"],
-    "estimands": ["E.prediction"],
-    "assumptions": ["A.stationary"],
-    "datasets": ["FRED-MD with EPU index (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.computation"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "EST.model",
+     "COMP.asymptotic"
+    ],
+    "estimands": [
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.ts_stationary"
+    ],
+    "datasets": [
+     "FRED-MD with EPU index (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Out-of-sample risk of the SVMA prediction is asymptotically equal to the infimum over averaging weights when all candidate models are misspecified",
-    "properties": ["P.efficiency", "P.consistency"],
+    "properties": [
+     "P.efficiency",
+     "P.consistency"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C1"
@@ -67,7 +110,9 @@
    {
     "id": "CL2",
     "text": "When correctly specified models are present, SVMA weights on them tend to one",
-    "properties": ["P.consistency"],
+    "properties": [
+     "P.consistency"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C1"
@@ -75,7 +120,9 @@
    {
     "id": "CL3",
     "text": "SVMA has smaller prediction risk than simple averaging, resolving the forecast combination puzzle",
-    "properties": ["P.efficiency"],
+    "properties": [
+     "P.efficiency"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C1"
@@ -83,7 +130,10 @@
    {
     "id": "CL4",
     "text": "SVMA gives lower MSFE than SA, AICc, SAICc, SAIC and SBIC in all simulation cells and in both applications, significantly by DM tests",
-    "properties": ["P.efficiency", "P.test_validity"],
+    "properties": [
+     "P.efficiency",
+     "P.test_validity"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C1"
@@ -93,25 +143,34 @@
    {
     "id": "L1",
     "text": "Optimality theorem requires all candidates misspecified and strict stationarity; near-correct candidate case and nonstationarity are not covered",
-    "concerns": ["A.correct_spec", "A.stationary"],
+    "concerns": [
+     "A.correct_spec",
+     "A.ts_stationary"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Evaluation windows are short and overlapping, DM tests are uncorrected for multiplicity and for nested-model estimation effects, and simulations report no Monte Carlo errors",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Rule-of-thumb bandwidth with no sensitivity analysis, while the theory requires under-smoothing",
-    "concerns": ["P.stability"],
+    "concerns": [
+     "P.stability"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Dominance over simple averaging is proved only under growth conditions that exclude the weight-estimation-error regime behind the forecast combination puzzle",
-    "concerns": ["P.efficiency"],
+    "concerns": [
+     "P.efficiency"
+    ],
     "contribution": "C1"
    }
   ],
@@ -119,50 +178,107 @@
    {
     "id": "Q1",
     "text": "Simulate the size and power of the one-sided Diebold-Mariano test at evaluation windows of 12 to 24 overlapping monthly forecasts, comparing nested varying-coefficient forecasts, with and without Clark-West or Giacomini-White adjustment and Holm correction over five comparators",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "TEST.multiplicity", "TEST.classical"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.multiplicity",
+     "TEST.classical",
+     "EVAL.forecast"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.prediction"],
-    "tests": ["CL4"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q2",
     "text": "Monte Carlo of the risk ratio R(w_hat)/inf R(w) as one candidate model moves from misspecified to correct (misspecification size shrinking with T), locating where Theorem 1 conditions fail and where Theorem 2 takes over",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "COMP.asymptotic"],
-    "proves": ["P.consistency"],
-    "relaxes": ["A.correct_spec"],
-    "targets": ["E.prediction"],
-    "tests": ["CL1", "CL2"],
-    "resolves": ["L1"]
+    "uses": [
+     "EVAL.simulation",
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL1",
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q3",
     "text": "Finite-sample risk comparison of SVMA and equal weights as M and the number of misspecified models K vary, including the regime of weak signal where estimated-weight variance dominates, to delimit the rate conditions of the dominance corollary",
-    "structure": ["S.estimation"],
+    "structure": [
+     "S.estimation"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "COMP.asymptotic"],
-    "proves": ["P.efficiency"],
+    "uses": [
+     "EVAL.simulation",
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.efficiency"
+    ],
     "relaxes": [],
-    "targets": ["E.prediction"],
-    "tests": ["CL3"],
-    "resolves": ["L4"]
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q4",
     "text": "Sensitivity of the estimated state-dependent weights and MSFE to the bandwidth multiplier, including under-smoothed bandwidths that satisfy Remark 1, in Examples 1-4 and with a cross-validated bandwidth",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["TEST.sensitivity", "EVAL.simulation"],
-    "proves": ["P.stability"],
+    "uses": [
+     "TEST.sensitivity",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.stability"
+    ],
     "relaxes": [],
-    "targets": ["E.prediction"],
-    "tests": ["CL4"],
-    "resolves": ["L3"]
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L3"
+    ]
    }
   ]
  }

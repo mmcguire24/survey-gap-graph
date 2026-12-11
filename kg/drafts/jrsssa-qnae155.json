@@ -3,7 +3,11 @@
   "paper_id": "jrsssa-qnae155",
   "doi": "10.1093/jrsssa/qnae155",
   "title": "Mid-quantile mixed graphical models with an application to mass public shootings in the U.S.",
-  "authors": ["Luca Merlo", "Marco Geraci", "Lea Petrella"],
+  "authors": [
+   "Luca Merlo",
+   "Marco Geraci",
+   "Lea Petrella"
+  ],
   "journal": "JRSS A",
   "date": "2026-01",
   "source_url": "https://arxiv.org/pdf/2309.05084",
@@ -36,31 +40,65 @@
    {
     "id": "C1",
     "text": "Quantile mixed graphical model using Parzen mid-quantiles with node-wise LASSO neighbourhood selection and a two-step estimator, with a proposition linking zero coefficients to conditional independence",
-    "error_source": ["NA"],
-    "structure": ["S.estimation"],
-    "regime": ["R.synthetic"],
-    "methods": ["EST.model.glm", "COMP.asymptotic"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.correct_spec", "A.independent_units"],
-    "datasets": ["Violence Project mass shooter database (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "EST.model.glm",
+     "COMP.asymptotic"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "Violence Project mass shooter database (public)"
+    ]
    },
    {
     "id": "C2",
     "text": "Simulation comparison of QMGM with mean-based MGM and of BIC and AIC criteria for tuning, plus an application to 188 US mass shootings",
-    "error_source": ["NA"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.synthetic"],
-    "methods": ["EVAL.simulation", "EST.impute"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.ignorable", "A.independent_units"],
-    "datasets": ["Violence Project mass shooter database (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "EVAL.simulation",
+     "EST.impute"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.ignorable",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "Violence Project mass shooter database (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Zero mid-quantile coefficients at all quantile levels hold if and only if conditional independence",
-    "properties": ["P.identifiability"],
+    "properties": [
+     "P.identifiability"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C1"
@@ -68,7 +106,9 @@
    {
     "id": "CL2",
     "text": "QMGM has higher AUC for edge recovery than the mean-based MGM in simulation",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "simulation",
     "status": "simulated",
     "contribution": "C2"
@@ -76,7 +116,10 @@
    {
     "id": "CL3",
     "text": "The BIC-type criterion recovers the true edge structure, with the constant chosen from simulation",
-    "properties": ["P.validity", "P.stability"],
+    "properties": [
+     "P.validity",
+     "P.stability"
+    ],
     "evidence": "simulation",
     "status": "simulated",
     "contribution": "C2"
@@ -84,7 +127,9 @@
    {
     "id": "CL4",
     "text": "The estimated shooting network is robust to the number of quantile levels",
-    "properties": ["P.stability"],
+    "properties": [
+     "P.stability"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -94,25 +139,33 @@
    {
     "id": "L1",
     "text": "Proposition 3.1 relies on the linear mid-quantile model being correct; misspecification can hide dependence",
-    "concerns": ["A.correct_spec"],
+    "concerns": [
+     "A.correct_spec"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "No edge-level uncertainty or multiplicity control; union over quantile levels and directions may inflate false edges",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "BIC constant chosen in simulation (p = 10, n of 500 and 1000) is not the one used in the application (n = 188, p = 14); reasons given are inconsistent",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L4",
     "text": "Binary nodes: two-step mid-quantile estimator has higher variability than the GLM, so single-level QMGM loses",
-    "concerns": ["P.efficiency"],
+    "concerns": [
+     "P.efficiency"
+    ],
     "contribution": "C1"
    }
   ],
@@ -120,62 +173,121 @@
    {
     "id": "Q1",
     "text": "Counterexample and sufficient condition: construct joint laws where Y_j depends on Y_k but all linear mid-quantile coefficients are zero at every tau, and give conditions on the conditional law under which Proposition 3.1 holds for the best linear approximation",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["COMP.asymptotic"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.correct_spec"],
-    "targets": ["E.association"],
-    "tests": ["CL1"],
-    "resolves": ["L1"]
+    "uses": [
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Simulation of false-edge rate of the union-over-quantile-levels and OR-rule edge set as a function of L and p under a sparse null graph, and of a stability-selection or bootstrap edge-inclusion frequency as a control",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.variance"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "EVAL.simulation",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
+    "targets": [
+     "E.association"
+    ],
     "tests": [],
-    "resolves": ["L2"]
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Simulation at the application's size (n = 188, p = 14) of edge-recovery F1 and MCC for BIC constants C_n = 1, log(p-1) and half and third of it, and for AIC, to check which criterion should have been used",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "TEST.sensitivity"],
-    "proves": ["P.stability"],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.stability"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
-    "resolves": ["L3"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Asymptotic variance of the two-step mid-median estimator for a binary node versus the logistic GLM estimator, showing the variance inflation from the first-step CDF estimate",
-    "structure": ["S.estimation"],
+    "structure": [
+     "S.estimation"
+    ],
     "error_source": [],
-    "uses": ["COMP.asymptotic"],
-    "proves": ["P.efficiency"],
+    "uses": [
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.efficiency"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
+    "targets": [
+     "E.association"
+    ],
     "tests": [],
-    "resolves": ["L4"]
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q5",
     "text": "Reference distribution for the normalised Hamming distance: bootstrap the 188 public records to get the distance between graphs from resampled fits of the same method, and compare with the reported QMGM versus MGM distance and the L = 7 versus L = 17 distance",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EST.variance", "EVAL.descriptive"],
+    "uses": [
+     "EST.variance",
+     "EVAL.descriptive"
+    ],
     "proves": [],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL4"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L2"
+    ]
    }
   ]
  }

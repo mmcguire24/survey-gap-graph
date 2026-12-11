@@ -3,7 +3,10 @@
   "paper_id": "jrsssa-qnae069",
   "doi": "10.1093/jrsssa/qnae069",
   "title": "Embrace the noise: it is ok to ignore measurement error in a covariate, sometimes",
-  "authors": ["Hao Dong", "Daniel L. Millimet"],
+  "authors": [
+   "Hao Dong",
+   "Daniel L. Millimet"
+  ],
   "journal": "JRSS A",
   "date": "2025-04",
   "source_url": "https://www.econstor.eu/bitstream/10419/282635/1/dp16508.pdf",
@@ -36,42 +39,94 @@
    {
     "id": "C1",
     "text": "Asymptotic theory for OLS and IV when a covariate is mismeasured for a vanishing share of observations, with conditions under which OLS is consistent and more efficient than IV",
-    "error_source": ["MEAS"],
-    "structure": ["S.estimation", "S.robustness"],
-    "regime": ["R.synthetic"],
-    "methods": ["COMP.asymptotic", "EST.iv", "EST.model.glm"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.independent_units", "A.correct_spec", "A.exclusion"],
+    "error_source": [
+     "MEAS"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.robustness"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "COMP.asymptotic",
+     "EST.iv",
+     "EST.model.glm"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.independent_units",
+     "A.correct_spec",
+     "A.exclusion"
+    ],
     "datasets": []
    },
    {
     "id": "C2",
     "text": "Monte Carlo evidence on RMSE and bias of OLS, IV and pretest estimators across instrument strengths, reliability ratios and sample sizes, with Hausman test size and power",
-    "error_source": ["MEAS"],
-    "structure": ["S.estimation", "S.decision"],
-    "regime": ["R.synthetic"],
-    "methods": ["EVAL.simulation", "TEST.classical", "EST.iv"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.gaussian", "A.independent_units"],
+    "error_source": [
+     "MEAS"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.decision"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "EVAL.simulation",
+     "TEST.classical",
+     "EST.iv"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.gaussian",
+     "A.independent_units"
+    ],
     "datasets": []
    },
    {
     "id": "C3",
     "text": "Application to BMI and family income using NHANES 2017-2018, comparing self-reported BMI with OLS and IV to measured BMI",
-    "error_source": ["MEAS"],
-    "structure": ["S.estimation"],
-    "regime": ["R.probability"],
-    "methods": ["EST.iv", "EST.model.glm", "TEST.classical"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.exclusion", "A.correct_spec"],
-    "datasets": ["NHANES 2017-2018 (public)"]
+    "error_source": [
+     "MEAS"
+    ],
+    "structure": [
+     "S.estimation"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "EST.iv",
+     "EST.model.glm",
+     "TEST.classical"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.exclusion",
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "NHANES 2017-2018 (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "OLS is consistent when measurement error affects order N^delta units with delta<1, and asymptotically normal with the error-free variance when delta<1/2",
-    "properties": ["P.consistency"],
+    "properties": [
+     "P.consistency"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C1"
@@ -79,7 +134,9 @@
    {
     "id": "CL2",
     "text": "OLS is asymptotically more efficient than IV for delta<1/2",
-    "properties": ["P.efficiency"],
+    "properties": [
+     "P.efficiency"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C1"
@@ -87,7 +144,9 @@
    {
     "id": "CL3",
     "text": "OLS has lower RMSE than IV in samples as small as 500 even with F about 20 and error in all observations",
-    "properties": ["P.efficiency"],
+    "properties": [
+     "P.efficiency"
+    ],
     "evidence": "simulation",
     "status": "simulated",
     "contribution": "C2"
@@ -95,7 +154,10 @@
    {
     "id": "CL4",
     "text": "The Hausman test has roughly correct size with large N and a strong instrument and is a useful specification test here",
-    "properties": ["P.test_validity", "P.power"],
+    "properties": [
+     "P.test_validity",
+     "P.power"
+    ],
     "evidence": "simulation",
     "status": "simulated",
     "contribution": "C2"
@@ -103,7 +165,9 @@
    {
     "id": "CL5",
     "text": "In NHANES, OLS with self-reported BMI matches OLS with measured BMI while IV is imprecise, so OLS is preferred",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C3"
@@ -113,31 +177,43 @@
    {
     "id": "L1",
     "text": "The delta framework is a triangular-array device; delta cannot be estimated from one sample and the test uses H0: delta = 1/2 minus epsilon, so non-rejection is weak evidence",
-    "concerns": ["P.test_validity", "P.power"],
+    "concerns": [
+     "P.test_validity",
+     "P.power"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "RMSE of just-identified IV has no finite-sample moments, so RMSE comparisons in simulation depend on tail behaviour",
-    "concerns": ["P.efficiency"],
+    "concerns": [
+     "P.efficiency"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L3",
     "text": "NHANES complex design (weights, strata, clusters) and interval-coded income are not handled in inference; standard error and Hausman validity under the design is not shown",
-    "concerns": ["P.coverage", "A.independent_units"],
+    "concerns": [
+     "P.coverage",
+     "A.independent_units"
+    ],
     "contribution": "C3"
    },
    {
     "id": "L4",
     "text": "Instrument validity (family diabetes history) is assumed; exclusion is doubtful and first-stage F is as low as 1.2 in some subsamples",
-    "concerns": ["A.exclusion"],
+    "concerns": [
+     "A.exclusion"
+    ],
     "contribution": "C3"
    },
    {
     "id": "L5",
     "text": "No Monte Carlo error is reported for the 1,000 replications and the claim about all grid cells is not summarised in a table the text can be checked against",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C2"
    }
   ],
@@ -145,62 +221,142 @@
    {
     "id": "Q1",
     "text": "Derive the exact order of the bias and the limiting law of OLS and IV at delta = 1/2 and for delta slightly below 1/2 (Edgeworth-type expansion), giving the delta-dependent noncentrality and the sample size at which the root-N rule becomes reliable",
-    "structure": ["S.estimation"],
-    "error_source": ["MEAS"],
-    "uses": ["COMP.asymptotic", "EST.iv"],
-    "proves": ["P.consistency", "P.efficiency"],
+    "structure": [
+     "S.estimation"
+    ],
+    "error_source": [
+     "MEAS"
+    ],
+    "uses": [
+     "COMP.asymptotic",
+     "EST.iv"
+    ],
+    "proves": [
+     "P.consistency",
+     "P.efficiency"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL1", "CL2"],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL1",
+     "CL2"
+    ],
     "resolves": []
    },
    {
     "id": "Q2",
     "text": "Replace the point null delta = 1/2 minus epsilon by an equivalence-style test or sensitivity bound showing what a Hausman non-rejection implies about delta, and compute its power curve analytically",
-    "structure": ["S.decision"],
-    "error_source": ["MEAS"],
-    "uses": ["TEST.equivalence", "TEST.classical"],
-    "proves": ["P.test_validity", "P.power"],
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [
+     "MEAS"
+    ],
+    "uses": [
+     "TEST.equivalence",
+     "TEST.classical"
+    ],
+    "proves": [
+     "P.test_validity",
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL4"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q3",
     "text": "Re-run the simulation grid reporting median absolute error and truncated-loss or quantile-based risk for IV, plus Monte Carlo standard errors of each RMSE difference, to show whether the OLS advantage is robust to infinite-moment IV",
-    "structure": ["S.robustness"],
-    "error_source": ["MEAS"],
-    "uses": ["EVAL.simulation"],
-    "proves": ["P.efficiency", "P.reporting"],
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [
+     "MEAS"
+    ],
+    "uses": [
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.efficiency",
+     "P.reporting"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
-    "resolves": ["L2", "L5"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L2",
+     "L5"
+    ]
    },
    {
     "id": "Q4",
     "text": "Redo the NHANES 2017-2018 comparison (public data) with survey weights and design-based (linearization or replicate) standard errors for OLS, IV and the Hausman variance difference, and report how often the variance difference is non-positive",
-    "structure": ["S.uncertainty"],
-    "error_source": ["MEAS"],
-    "uses": ["EST.variance", "EST.iv"],
-    "proves": ["P.coverage", "P.test_validity"],
-    "relaxes": ["A.independent_units"],
-    "targets": ["E.association"],
-    "tests": ["CL5"],
-    "resolves": ["L3"]
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [
+     "MEAS"
+    ],
+    "uses": [
+     "EST.variance",
+     "EST.iv"
+    ],
+    "proves": [
+     "P.coverage",
+     "P.test_validity"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL5"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q5",
     "text": "Bound the bias of IV with a mildly invalid instrument (small direct effect on income) relative to the OLS bias from the mismeasured fraction, giving the exclusion-violation size at which IV loses its advantage",
-    "structure": ["S.robustness"],
-    "error_source": ["MEAS"],
-    "uses": ["TEST.sensitivity", "EST.iv"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.exclusion"],
-    "targets": ["E.association"],
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [
+     "MEAS"
+    ],
+    "uses": [
+     "TEST.sensitivity",
+     "EST.iv"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.exclusion"
+    ],
+    "targets": [
+     "E.association"
+    ],
     "tests": [],
-    "resolves": ["L4"]
+    "resolves": [
+     "L4"
+    ]
    }
   ]
  }

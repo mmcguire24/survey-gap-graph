@@ -23,7 +23,7 @@
     "EVAL.descriptive"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.truthful_reports",
@@ -57,7 +57,7 @@
    "assumptions": [
     "A.unconfounded",
     "A.correct_spec",
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "datasets": [
     "Blue Chip Economic Indicators and Financial Forecasts (proprietary)"
@@ -73,7 +73,8 @@
     "S.descriptive"
    ],
    "regime": [
-    "R.multisource"
+    "R.multisource",
+    "R.timeseries"
    ],
    "methods": [
     "EST.model.glm",
@@ -205,7 +206,8 @@
    "uses": [
     "EVAL.simulation",
     "EST.variance",
-    "TEST.classical"
+    "TEST.classical",
+    "EST.variance.robust"
    ],
    "proves": [
     "P.coverage",

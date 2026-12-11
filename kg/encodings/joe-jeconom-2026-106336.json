@@ -22,7 +22,7 @@
     "TEST.classical"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.correct_spec",
@@ -50,7 +50,7 @@
     "TEST.multiplicity"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.correct_spec",
@@ -178,7 +178,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL3"
@@ -202,7 +202,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL2"
@@ -226,7 +226,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL4"
@@ -252,7 +252,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL5"
@@ -270,7 +270,8 @@
    "error_source": [],
    "uses": [
     "EVAL.simulation",
-    "TEST.sensitivity"
+    "TEST.sensitivity",
+    "EST.model.timeseries"
    ],
    "proves": [
     "P.test_validity"
@@ -279,7 +280,7 @@
     "A.independent_units"
    ],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [],
    "resolves": [

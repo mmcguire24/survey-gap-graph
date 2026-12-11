@@ -5805,6 +5805,53 @@
     "G4|Sensitivity analysis for Item sum measures one construct",
     "G4|Theoretical analysis for Detectors' errors independent"
    ]
+  },
+  {
+   "reason": "solved",
+   "note": "Inference with few clusters or serial correlation: wild cluster bootstrap and small-cluster corrections (Cameron, Gelbach & Miller 2008; Bell-McCaffrey; MacKinnon & Webb 2017), HAC (Newey & West 1987); the questions in this cluster apply these to single papers",
+   "leads": [
+    "G6|Robust model-based standard errors (HAC, cluster-robust, wild bootstrap)",
+    "G4|Robust model-based standard errors (HAC, cluster-robust, wild bootstrap) for Nominal interval coverage",
+    "G4|Robust model-based standard errors (HAC, cluster-robust, wild bootstrap) for Causal interpretation"
+   ]
+  },
+  {
+   "reason": "solved",
+   "note": "Weak-identification-robust inference is established (Anderson-Rubin; Stock & Yogo 2005; Andrews, Stock & Sun 2019); the shared limitation spans unrelated models (IV, link ratios, spatial precision)",
+   "leads": [
+    "G5|Strong identification (relevant instruments, informative moments)"
+   ]
+  },
+  {
+   "reason": "textbook",
+   "note": "Limit theory without stationarity (unit-root, explosive, local-to-unity and cointegrated processes) is standard time-series econometrics (Phillips 1987; Phillips & Magdalinos 2007); the shared assumption has no survey analogue in these papers",
+   "leads": [
+    "G3|Stationary, weakly dependent time series",
+    "G5|Stationary, weakly dependent time series"
+   ]
+  },
+  {
+   "reason": "textbook",
+   "note": "Tests of equal predictive accuracy (Diebold & Mariano 1995; Giacomini & White 2006; model confidence set, Hansen, Lunde & Nason 2011); the questions ask to apply them to each paper's forecasts",
+   "leads": [
+    "G6|Forecast evaluation (out-of-sample loss, Diebold-Mariano, model confidence set)"
+   ]
+  },
+  {
+   "reason": "method cluster only",
+   "note": "Papers share a method family (time-series models, factor models) or the kind of result (characterization) but no common narrow gap",
+   "leads": [
+    "G6|Time-series models (VAR, ARMA, state space, GARCH, cointegration)",
+    "G6|Factor models for panels and time series",
+    "G6|Characterization or equivalence result"
+   ]
+  },
+  {
+   "reason": "method cluster only",
+   "note": "Measurement-error and misclassification corrections across unrelated survey uses (misreported citizenship, misclassified moderators, misperceived manipulations, scale validity). Closest narrow candidate: attenuation of a treatment-by-moderator interaction when the moderator is misclassified, which follows from nondifferential misclassification results (Bross 1954; Greenland 1980). The citizenship case is Agent B's card GC61",
+   "leads": [
+    "G6|Measurement-error and misclassification correction"
+   ]
   }
  ],
  "value_rubric": {

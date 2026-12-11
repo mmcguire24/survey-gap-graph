@@ -3,7 +3,11 @@
   "paper_id": "jrsssa-qnaf043",
   "doi": "10.1093/jrsssa/qnaf043",
   "title": "Bayesian unit-level models for longitudinal survey data under informative sampling: an analysis of expected job loss using the Household Pulse Survey",
-  "authors": ["Daniel Vedensky", "Paul A. Parker", "Scott H. Holan"],
+  "authors": [
+   "Daniel Vedensky",
+   "Paul A. Parker",
+   "Scott H. Holan"
+  ],
   "journal": "JRSS A",
   "date": "2026-04",
   "source_url": "https://arxiv.org/pdf/2304.07897",
@@ -36,42 +40,105 @@
    {
     "id": "C1",
     "text": "Gaussian time-dependent unit-level model with AR(1) within-respondent correlation and AR(1) area effects, using a survey-weighted pseudo-likelihood and Gibbs sampling",
-    "error_source": ["REP.selection"],
-    "structure": ["S.estimation", "S.computation"],
-    "regime": ["R.probability"],
-    "methods": ["EST.sae", "EST.model.multilevel", "EST.model.spatial", "COMP.mcmc", "EST.weight"],
-    "estimands": ["E.fp_mean"],
-    "assumptions": ["A.correct_spec", "A.stationary", "A.known_sampling_variance"],
-    "datasets": ["Household Pulse Survey phase 1 public-use microdata (public)"]
+    "error_source": [
+     "REP.selection"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.computation"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "EST.sae",
+     "EST.model.multilevel",
+     "EST.model.spatial",
+     "COMP.mcmc",
+     "EST.weight"
+    ],
+    "estimands": [
+     "E.fp_mean"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.stationary",
+     "A.known_sampling_variance"
+    ],
+    "datasets": [
+     "Household Pulse Survey phase 1 public-use microdata (public)"
+    ]
    },
    {
     "id": "C2",
     "text": "Binomial time-dependent unit-level model with a lagged-response synthetic covariate and Polya-Gamma Gibbs sampler, applied to expected job loss",
-    "error_source": ["REP.selection", "REP.nonresponse.attrition"],
-    "structure": ["S.estimation", "S.computation"],
-    "regime": ["R.probability"],
-    "methods": ["EST.sae", "EST.model.rp", "EST.model.multilevel", "COMP.mcmc", "EST.weight"],
-    "estimands": ["E.composition", "E.fp_mean"],
-    "assumptions": ["A.ignorable", "A.correct_spec", "A.external_known"],
-    "datasets": ["Household Pulse Survey phase 1 public-use microdata (public)", "Current Population Survey cell counts (public)"]
+    "error_source": [
+     "REP.selection",
+     "REP.nonresponse.attrition"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.computation"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "EST.sae",
+     "EST.model.rp",
+     "EST.model.multilevel",
+     "COMP.mcmc",
+     "EST.weight"
+    ],
+    "estimands": [
+     "E.composition",
+     "E.fp_mean"
+    ],
+    "assumptions": [
+     "A.ignorable",
+     "A.correct_spec",
+     "A.external_known"
+    ],
+    "datasets": [
+     "Household Pulse Survey phase 1 public-use microdata (public)",
+     "Current Population Survey cell counts (public)"
+    ]
    },
    {
     "id": "C3",
     "text": "Empirical simulation from HPS as population with Poisson PPS informative samples comparing direct, baseline and longitudinal models",
-    "error_source": ["REP.selection"],
-    "structure": ["S.estimation", "S.uncertainty"],
-    "regime": ["R.probability", "R.synthetic"],
-    "methods": ["EVAL.simulation"],
-    "estimands": ["E.fp_mean"],
-    "assumptions": ["A.correct_spec"],
-    "datasets": ["Household Pulse Survey phase 1 public-use microdata (public)"]
+    "error_source": [
+     "REP.selection"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.uncertainty"
+    ],
+    "regime": [
+     "R.probability",
+     "R.synthetic"
+    ],
+    "methods": [
+     "EVAL.simulation"
+    ],
+    "estimands": [
+     "E.fp_mean"
+    ],
+    "assumptions": [
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "Household Pulse Survey phase 1 public-use microdata (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "G-TULM has lower MSE and interval score than G-BULM and direct estimators in the Gaussian simulation",
-    "properties": ["P.efficiency"],
+    "properties": [
+     "P.efficiency"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C1"
@@ -79,7 +146,9 @@
    {
     "id": "CL2",
     "text": "B-TULM has lower MSE and interval score than B-BULM and direct estimators in the binary simulation",
-    "properties": ["P.efficiency"],
+    "properties": [
+     "P.efficiency"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C2"
@@ -87,7 +156,9 @@
    {
     "id": "CL3",
     "text": "Model credible intervals achieve near nominal coverage (95% and 98%) in simulation",
-    "properties": ["P.coverage"],
+    "properties": [
+     "P.coverage"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C3"
@@ -95,7 +166,9 @@
    {
     "id": "CL4",
     "text": "Pseudo-posterior with scaled weights is valid for the longitudinal models",
-    "properties": ["P.consistency"],
+    "properties": [
+     "P.consistency"
+    ],
     "evidence": "citation",
     "status": "asserted",
     "contribution": "C1"
@@ -103,7 +176,9 @@
    {
     "id": "CL5",
     "text": "B-TULM standard errors are no more than 0.3 of direct standard errors in the HPS application",
-    "properties": ["P.efficiency"],
+    "properties": [
+     "P.efficiency"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -113,31 +188,44 @@
    {
     "id": "L1",
     "text": "Pseudo-likelihood treats repeated responses of the same unit as independent weighted terms, so intervals may not reflect within-respondent clustering and weights are not rescaled for it",
-    "concerns": ["A.independent_units", "P.coverage"],
+    "concerns": [
+     "A.independent_units",
+     "P.coverage"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Nonresponse and panel attrition are assumed fully handled by the survey weights; the lagged-response covariate may itself be selected",
-    "concerns": ["A.ignorable", "A.stationary"],
+    "concerns": [
+     "A.ignorable",
+     "A.stationary"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L3",
     "text": "Simulation uses one informative design and 100 samples without Monte Carlo errors; the larger absolute bias of the TULM models is not decomposed or explored across informativeness",
-    "concerns": ["P.stability"],
+    "concerns": [
+     "P.stability"
+    ],
     "contribution": "C3"
    },
    {
     "id": "L4",
     "text": "Convergence only checked by visual trace plots; Table 2 caption and some text statements (Florida record after data end, age band) are inconsistent",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C3"
    },
    {
     "id": "L5",
     "text": "Binary model handles within-respondent dependence by a lagged covariate rather than a joint model; post-stratification treats everyone as unsampled before week one",
-    "concerns": ["A.correct_spec", "A.no_carryover"],
+    "concerns": [
+     "A.correct_spec",
+     "A.no_carryover"
+    ],
     "contribution": "C2"
    }
   ],
@@ -145,62 +233,131 @@
    {
     "id": "Q1",
     "text": "Simulation of the effect of within-respondent weight dependence: compare nominal and actual coverage of pseudo-posterior credible intervals with and without a sandwich (Williams-Savitsky style) adjustment when repeated responses of a unit are correlated at known rho",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EST.variance", "EVAL.simulation"],
-    "proves": ["P.coverage"],
-    "relaxes": ["A.independent_units"],
-    "targets": ["E.fp_mean"],
-    "tests": ["CL3"],
-    "resolves": ["L1"]
+    "uses": [
+     "EST.variance",
+     "EVAL.simulation",
+     "EST.variance.robust"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Sensitivity analysis of the TULM versus direct MSE ranking as the informativeness coefficients in s_i, the sampling fraction and the number of replications vary, with Monte Carlo standard errors and a bias-variance decomposition",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["TEST.sensitivity", "EVAL.simulation"],
-    "proves": ["P.stability"],
+    "uses": [
+     "TEST.sensitivity",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.stability"
+    ],
     "relaxes": [],
-    "targets": ["E.fp_mean"],
-    "tests": ["CL1", "CL2"],
-    "resolves": ["L3"]
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL1",
+     "CL2"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q3",
     "text": "Bounds on the area proportion when follow-up response depends on the previous answer: partial identification of the population proportion under a range of selection odds for entering week two and three of the panel",
-    "structure": ["S.identification"],
-    "error_source": ["REP.nonresponse.attrition"],
-    "uses": ["EST.partialid"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.composition"],
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "REP.nonresponse.attrition"
+    ],
+    "uses": [
+     "EST.partialid"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.composition"
+    ],
     "tests": [],
-    "resolves": ["L2"]
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q4",
     "text": "Compare the lagged-covariate binary model with an exact joint latent-Gaussian random-intercept model on simulated panels with known dependence, measuring bias of the area proportion and predictive checks",
-    "structure": ["S.estimation"],
+    "structure": [
+     "S.estimation"
+    ],
     "error_source": [],
-    "uses": ["EST.model.multilevel", "TEST.ppc"],
-    "proves": ["P.consistency"],
-    "relaxes": ["A.correct_spec"],
-    "targets": ["E.fp_mean"],
-    "tests": ["CL2"],
-    "resolves": ["L5"]
+    "uses": [
+     "EST.model.multilevel",
+     "TEST.ppc"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L5"
+    ]
    },
    {
     "id": "Q5",
     "text": "Recompute convergence diagnostics (split R-hat, effective sample size) for the Gaussian AR(1) sampler on the public HPS data across iteration lengths to show whether 2,000 iterations suffice",
-    "structure": ["S.computation"],
+    "structure": [
+     "S.computation"
+    ],
     "error_source": [],
-    "uses": ["COMP.mcmc"],
-    "proves": ["P.reporting"],
+    "uses": [
+     "COMP.mcmc"
+    ],
+    "proves": [
+     "P.reporting"
+    ],
     "relaxes": [],
     "targets": [],
-    "tests": ["CL1"],
-    "resolves": ["L4"]
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L4"
+    ]
    }
   ]
  }

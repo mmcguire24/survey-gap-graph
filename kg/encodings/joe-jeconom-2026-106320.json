@@ -21,15 +21,16 @@
    ],
    "methods": [
     "COMP.asymptotic",
-    "TEST.classical"
+    "TEST.classical",
+    "TEST.specification"
    ],
    "estimands": [
-    "E.association",
+    "E.parameter",
     "E.prediction"
    ],
    "assumptions": [
     "A.correct_spec",
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "datasets": [
     "Welch and Goyal (2008) S&P 500 predictors 1952-2019 (public)"
@@ -53,7 +54,7 @@
     "EVAL.simulation"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.correct_spec",
@@ -79,7 +80,7 @@
     "COMP.asymptotic"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.correct_spec"
@@ -213,7 +214,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL2"
@@ -239,7 +240,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL6",
@@ -258,7 +259,8 @@
    ],
    "error_source": [],
    "uses": [
-    "EVAL.simulation"
+    "EVAL.simulation",
+    "EST.model.timeseries"
    ],
    "proves": [
     "P.test_validity",
@@ -268,7 +270,7 @@
     "A.correct_spec"
    ],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL3"
@@ -293,7 +295,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL4"
@@ -320,7 +322,7 @@
     "A.correct_spec"
    ],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL3"

@@ -179,24 +179,32 @@ for st, br in span.items():
     ps = set().union(*br.values())
     gaps.append(dict(rule="G7 structure analogy cluster", subject=T["structure"][st]["label"], papers=sorted(S_(p) for p in ps),
                      branches={T["error_source"][b]["label"]: sorted(S_(p) for p in v) for b, v in br.items()}))
-# G4 method transfer, aggregated: question in A uses M to fix X; B has a limitation on X, lacks M, and shares a structure with A
+# G4 method transfer, aggregated: question in A uses M to fix X on a survey error source; B has a limitation on X,
+# lacks M, shares a structure with A and an error-source branch with A's question. Since batch A8 (vocabulary review at
+# 322 papers) source questions must carry a survey error source (not NA), the target must share its branch, and
+# P.reporting is never a transfer target: without these, method/property co-occurrence across unrelated papers
+# (mostly econometrics papers tagged NA, and template audits) produced most G4 leads and no cards.
+def branches(errs): return {branch(e_) for e_ in errs if e_ != "NA"}
+paper_br = {pid: branches(P[pid]["err"] | set().union(*[qs["err"] for _, _, qs in P[pid]["questions"]])) for pid in P}
 fixes = defaultdict(set)
 for pid in P:
     for _, _, qs in P[pid]["questions"]:
         primary = next((m for m in qs["uses_ordered"] if "method:" + m not in GENERIC), None)  # first-listed specific method
-        if primary:
-            for x in qs["proves"] | qs["relaxes"]: fixes[(primary, x)].add((pid, frozenset(qs["struct"])))
+        qbr = branches(qs["err"])
+        if primary and qbr:
+            for x in (qs["proves"] | qs["relaxes"]) - {"P.reporting"}:
+                fixes[(primary, x)].add((pid, frozenset(qs["struct"]), frozenset(qbr)))
 for (m, x), srcs in fixes.items():
     targets = set()
     for b_ in P:
         if x in P[b_]["lim_targets"] and m not in P[b_]["methods"]:
             bstruct = set().union(*[cs["struct"] for _, cs in P[b_]["contributions"]], *[qs["struct"] for _, _, qs in P[b_]["questions"]])
-            if any(st & bstruct for _, st in srcs if _ != b_): targets.add(b_)
+            if any(st & bstruct and br & paper_br[b_] for a_, st, br in srcs if a_ != b_): targets.add(b_)
     if targets:
         lab = (T["assumption"].get(x) or T["property"].get(x))["label"]
         gaps.append(dict(rule="G4 method transfer", subject=f"{T['method'][m]['label']} for {lab}",
-                         papers=sorted({S_(p) for p, _ in srcs} | {S_(p) for p in targets}),
-                         sources=sorted({S_(p) for p, _ in srcs}), targets=sorted(S_(p) for p in targets)))
+                         papers=sorted({S_(p) for p, _, _ in srcs} | {S_(p) for p in targets}),
+                         sources=sorted({S_(p) for p, _, _ in srcs}), targets=sorted(S_(p) for p in targets)))
 # G8 empty facet cells among well-populated rows and columns (3+ papers each)
 cell, rows, cols = defaultdict(set), defaultdict(set), defaultdict(set)
 for st, br in span.items():

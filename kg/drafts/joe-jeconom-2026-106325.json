@@ -3,7 +3,9 @@
   "paper_id": "joe-jeconom-2026-106325",
   "doi": "10.1016/j.jeconom.2026.106325",
   "title": "Normal approximation for U-statistics with cross-sectional dependence",
-  "authors": ["Weiguang Liu"],
+  "authors": [
+   "Weiguang Liu"
+  ],
   "journal": "Journal of Econometrics",
   "date": "2026-11",
   "source_url": "https://arxiv.org/pdf/2411.16978",
@@ -83,42 +85,88 @@
    {
     "id": "C1",
     "text": "Wasserstein bounds and CLTs for second-order U-statistics under beta-mixing cross-sectional dependence (Stein coupling plus decomposable method), non-degenerate and degenerate",
-    "error_source": ["NA"],
-    "structure": ["S.uncertainty"],
-    "regime": ["R.synthetic"],
-    "methods": ["COMP.asymptotic", "THEORY"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.independent_units"],
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.uncertainty"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "COMP.asymptotic",
+     "THEORY"
+    ],
+    "estimands": [
+     "E.parameter"
+    ],
+    "assumptions": [
+     "A.independent_units"
+    ],
     "datasets": []
    },
    {
     "id": "C2",
     "text": "Variance estimation: network HAC estimator for the non-degenerate case and a result that the iid variance estimator remains consistent in the degenerate case under sparsity",
-    "error_source": ["NA"],
-    "structure": ["S.uncertainty"],
-    "regime": ["R.synthetic"],
-    "methods": ["EST.variance", "COMP.asymptotic"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.independent_units"],
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.uncertainty"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "EST.variance",
+     "COMP.asymptotic",
+     "EST.variance.robust"
+    ],
+    "estimands": [
+     "E.parameter"
+    ],
+    "assumptions": [
+     "A.independent_units"
+    ],
     "datasets": []
    },
    {
     "id": "C3",
     "text": "Nonparametric specification test allowing cross-sectional dependence, with simulation and a Dublin Airbnb pricing application",
-    "error_source": ["NA"],
-    "structure": ["S.decision"],
-    "regime": ["R.synthetic"],
-    "methods": ["TEST.classical", "EVAL.simulation"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.correct_spec", "A.independent_units"],
-    "datasets": ["Inside Airbnb Dublin listings, September 2025 (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.decision"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "TEST.classical",
+     "EVAL.simulation",
+     "TEST.specification"
+    ],
+    "estimands": [
+     "E.parameter"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "Inside Airbnb Dublin listings, September 2025 (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Normalised non-degenerate U-statistic is within a stated Wasserstein distance of N(0,1) under beta-mixing and sparsity conditions",
-    "properties": ["P.coverage"],
+    "properties": [
+     "P.coverage"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C1"
@@ -126,7 +174,9 @@
    {
     "id": "CL2",
     "text": "Degenerate U-statistic is asymptotically normal under beta-mixing, sparse dependence and Hall-type moment conditions",
-    "properties": ["P.coverage"],
+    "properties": [
+     "P.coverage"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C1"
@@ -134,7 +184,9 @@
    {
     "id": "CL3",
     "text": "The iid-style variance estimator is consistent for the degenerate statistic under sparse weak dependence",
-    "properties": ["P.consistency"],
+    "properties": [
+     "P.consistency"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C2"
@@ -142,7 +194,9 @@
    {
     "id": "CL4",
     "text": "The specification test has size close to nominal under AR and two-way clustering dependence",
-    "properties": ["P.test_validity"],
+    "properties": [
+     "P.test_validity"
+    ],
     "evidence": "simulation",
     "status": "simulated",
     "contribution": "C3"
@@ -150,7 +204,9 @@
    {
     "id": "CL5",
     "text": "A linear model adequately describes log price against log distance in Dublin Airbnb data",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C3"
@@ -160,31 +216,44 @@
    {
     "id": "L1",
     "text": "Variance estimator for the degenerate case ignores dependence; power falls under strong dependence and validity needs sparsity",
-    "concerns": ["P.coverage", "P.power"],
+    "concerns": [
+     "P.coverage",
+     "P.power"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L2",
     "text": "No bootstrap theory for degenerate U-statistics under cross-sectional dependence; the bootstrap checks in the application are heuristic",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C3"
    },
    {
     "id": "L3",
     "text": "Simulation draws regressors independently of the dependence structure and tests only index-based dependence in errors",
-    "concerns": ["A.independent_units", "P.generalizability"],
+    "concerns": [
+     "A.independent_units",
+     "P.generalizability"
+    ],
     "contribution": "C3"
    },
    {
     "id": "L4",
     "text": "Non-rejection in the Dublin application is interpreted as adequacy of linearity without a power analysis; seven bootstrap p-values are reported without sensitivity summary",
-    "concerns": ["P.power", "P.test_validity"],
+    "concerns": [
+     "P.power",
+     "P.test_validity"
+    ],
     "contribution": "C3"
    },
    {
     "id": "L5",
     "text": "Bounds use only the maximal neighbourhood size, which is suited to uniform index spaces and loose for heterogeneous networks",
-    "concerns": ["P.efficiency"],
+    "concerns": [
+     "P.efficiency"
+    ],
     "contribution": "C1"
    }
   ],
@@ -192,50 +261,108 @@
    {
     "id": "Q1",
     "text": "Closed-form asymptotic bias of the iid-style variance estimator s_n^2 for the kernel statistic with Gaussian AR(1) errors as a function of rho, and the resulting size distortion of T_n; compare with Table 1",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["COMP.asymptotic", "EST.variance"],
-    "proves": ["P.coverage"],
-    "relaxes": ["A.independent_units"],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
-    "resolves": ["L1"]
+    "uses": [
+     "COMP.asymptotic",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Monte Carlo of size of T_n when Z is spatially dependent and correlated with the error field on a lattice with distance-decaying beta-mixing, comparing the naive variance, a HAC-type variance and a block wild bootstrap",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.variance"],
-    "proves": ["P.test_validity"],
-    "relaxes": ["A.independent_units"],
-    "targets": ["E.association"],
-    "tests": ["CL4"],
-    "resolves": ["L3", "L2"]
+    "uses": [
+     "EVAL.simulation",
+     "EST.variance",
+     "EST.variance.robust"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L3",
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Local power curve and minimum detectable deviation from linearity of T_n at n = 2494 on the Dublin design (public Inside Airbnb data, fitted null as data-generating process with added smooth deviations), to interpret the non-rejection",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.equivalence", "EVAL.simulation"],
-    "proves": ["P.power"],
+    "uses": [
+     "TEST.equivalence",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL5"],
-    "resolves": ["L4"]
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL5"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q4",
     "text": "Numerical evaluation of the Theorem 3.2 Wasserstein bound against the exact Wasserstein distance (by simulation) for a dependency-graph design with known neighbourhood size eta, checking the rate in n and the role of maximal neighbourhood size versus shell sizes on a heterogeneous star-plus-lattice network",
-    "structure": ["S.computation"],
+    "structure": [
+     "S.computation"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "COMP.asymptotic"],
-    "proves": ["P.efficiency"],
+    "uses": [
+     "EVAL.simulation",
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.efficiency"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL1"],
-    "resolves": ["L5"]
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L5"
+    ]
    }
   ]
  }

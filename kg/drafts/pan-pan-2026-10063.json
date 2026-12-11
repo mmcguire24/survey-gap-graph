@@ -82,7 +82,8 @@
      "EST.weight",
      "EST.dr",
      "COMP.asymptotic",
-     "EVAL.simulation"
+     "EVAL.simulation",
+     "EST.variance.robust"
     ],
     "estimands": [
      "E.treatment_effect"
@@ -203,7 +204,8 @@
     "text": "Weak instruments from high noncompliance together with reweighting cause large variance inflation, and the ratio-based Wald interval is not studied for a weak first stage",
     "concerns": [
      "P.coverage",
-     "P.efficiency"
+     "P.efficiency",
+     "A.strong_id"
     ],
     "contribution": "C2"
    },
@@ -292,7 +294,8 @@
     "error_source": [],
     "uses": [
      "EST.variance",
-     "EVAL.simulation"
+     "EVAL.simulation",
+     "EST.variance.robust"
     ],
     "proves": [
      "P.coverage"

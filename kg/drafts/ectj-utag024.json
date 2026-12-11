@@ -50,15 +50,16 @@
     ],
     "methods": [
      "EST",
-     "TEST.classical"
+     "TEST.classical",
+     "EST.model.timeseries"
     ],
     "estimands": [
-     "E.association"
+     "E.parameter"
     ],
     "assumptions": [
      "A.gaussian",
      "A.correct_spec",
-     "A.stationary"
+     "A.ts_stationary"
     ],
     "datasets": [
      "Global Carbon Budget 2023 global file (public)",
@@ -86,7 +87,7 @@
      "E.prediction"
     ],
     "assumptions": [
-     "A.stationary",
+     "A.ts_stationary",
      "A.correct_spec"
     ],
     "datasets": [
@@ -176,7 +177,7 @@
     "text": "Linear sink relation and constant parameters assumed out of sample",
     "concerns": [
      "A.correct_spec",
-     "A.stationary"
+     "A.ts_stationary"
     ],
     "contribution": "C2"
    }
@@ -198,7 +199,7 @@
     ],
     "relaxes": [],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL2"
@@ -223,7 +224,7 @@
     ],
     "relaxes": [],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL1"
@@ -291,7 +292,9 @@
     "error_source": [],
     "uses": [
      "TEST.multiplicity",
-     "EVAL.simulation"
+     "EVAL.simulation",
+     "EVAL.forecast",
+     "EST.variance.robust"
     ],
     "proves": [
      "P.test_validity"

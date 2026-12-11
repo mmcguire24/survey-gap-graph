@@ -3,7 +3,9 @@
   "paper_id": "poq-nfac052",
   "doi": "10.1093/poq/nfac052",
   "title": "Estimating the Between-Issue Variation in Party Elite Cue Effects",
-  "authors": ["Ben M. Tappin"],
+  "authors": [
+   "Ben M. Tappin"
+  ],
   "journal": "POQ",
   "date": "2022-Winter",
   "source_url": "https://www.psyarxiv.org/files/osf/p48zb_v1/3/Tappin_2023_elite_cues_variation.pdf",
@@ -79,31 +81,71 @@
    {
     "id": "C1",
     "text": "Estimate of the between-issue variation in party elite cue effects from a Bayesian multilevel model, compared with the between-study range in the literature",
-    "error_source": ["REP.selection.nonprob", "MEAS.validity"],
-    "structure": ["S.estimation", "S.descriptive"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EST.model.multilevel", "EVAL.experiment"],
-    "estimands": ["E.effect", "E.association"],
-    "assumptions": ["A.random_assignment", "A.cardinal_scale", "A.gaussian", "A.no_carryover"],
-    "datasets": ["Barber and Pope (2019) YouGov experiment (public)", "Original 34-issue Lucid experiment, August 2020 (public, OSF)"]
+    "error_source": [
+     "REP.selection.nonprob",
+     "MEAS.validity"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EST.model.multilevel",
+     "EVAL.experiment"
+    ],
+    "estimands": [
+     "E.effect",
+     "E.association"
+    ],
+    "assumptions": [
+     "A.random_assignment",
+     "A.cardinal_scale",
+     "A.gaussian",
+     "A.no_carryover"
+    ],
+    "datasets": [
+     "Barber and Pope (2019) YouGov experiment (public)",
+     "Original 34-issue Lucid experiment, August 2020 (public, OSF)"
+    ]
    },
    {
     "id": "C2",
     "text": "Exploratory evidence that cue effects correlate negatively with baseline in-party agreement and differ across policy domains",
-    "error_source": ["MEAS.instrument"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EST.model.multilevel", "EVAL.descriptive"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.correct_spec", "A.cardinal_scale"],
-    "datasets": ["Original 34-issue Lucid experiment, August 2020 (public, OSF)"]
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EST.model.multilevel",
+     "EVAL.descriptive"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.cardinal_scale"
+    ],
+    "datasets": [
+     "Original 34-issue Lucid experiment, August 2020 (public, OSF)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "The between-issue range of cue effects is 16 to 27 percent of the scale, one-third to two-thirds of the between-study range",
-    "properties": ["P.generalizability"],
+    "properties": [
+     "P.generalizability"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -111,7 +153,10 @@
    {
     "id": "CL2",
     "text": "A majority of between-study variation could be explained by small idiosyncratic samples of issues",
-    "properties": ["P.generalizability", "P.validity"],
+    "properties": [
+     "P.generalizability",
+     "P.validity"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -119,7 +164,9 @@
    {
     "id": "CL3",
     "text": "Cue effects are weaker on issues with higher baseline in-party agreement (correlation -0.70, HPDI [-0.95, -0.28])",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -127,7 +174,9 @@
    {
     "id": "CL4",
     "text": "Multilevel shrinkage gives a more accurate range than the raw spread of issue-level OLS ATEs",
-    "properties": ["P.efficiency"],
+    "properties": [
+     "P.efficiency"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -137,25 +186,38 @@
    {
     "id": "L1",
     "text": "Range estimates vary from 6 to 27 percent with wide intervals; the SD is weakly identified with 10 issues and prior-dependent",
-    "concerns": ["P.stability", "P.coverage"],
+    "concerns": [
+     "P.stability",
+     "P.coverage",
+     "A.strong_id"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Range of latent true effects (normal 2.3 SD) is compared with range of observed study estimates, which are different quantities",
-    "concerns": ["P.validity", "P.reporting"],
+    "concerns": [
+     "P.validity",
+     "P.reporting"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Attention-check filtering selects 31 percent of respondents and SD doubles; selection and dilution are not separated",
-    "concerns": ["P.generalizability", "A.random_assignment"],
+    "concerns": [
+     "P.generalizability",
+     "A.random_assignment"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Exploratory intercept-slope correlation and domain contrasts have no multiplicity control and may reflect scale ceilings; Likert scale treated as interval",
-    "concerns": ["A.cardinal_scale", "P.test_validity"],
+    "concerns": [
+     "A.cardinal_scale",
+     "P.test_validity"
+    ],
     "contribution": "C2"
    }
   ],
@@ -163,50 +225,110 @@
    {
     "id": "Q1",
     "text": "Simulation of the mean plus or minus 2.3 SD range estimator under a normal random-slope model with J=10 and J=34 issues and the paper's sample sizes: bias, interval coverage and prior sensitivity (half-normal vs half-Cauchy) of the posterior SD and range, and expected sample range of K study draws",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.model.multilevel"],
-    "proves": ["P.coverage", "P.stability"],
-    "relaxes": ["A.gaussian"],
-    "targets": ["E.effect"],
-    "tests": ["CL1", "CL4"],
-    "resolves": ["L1"]
+    "uses": [
+     "EVAL.simulation",
+     "EST.model.multilevel"
+    ],
+    "proves": [
+     "P.coverage",
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.gaussian"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL1",
+     "CL4"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Closed-form relation between the ratio of between-issue and between-study SD and the share of between-study variance explained (ratio squared), and the expected range of n study estimates drawn from a normal with the given SD; shows how the one-third to two-thirds range ratio maps to a variance share",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["THEORY", "EST.synthesis"],
-    "proves": ["P.validity"],
+    "uses": [
+     "THEORY",
+     "EST.synthesis"
+    ],
+    "proves": [
+     "P.validity"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL2"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Simulation of attention filtering: respondents with a pre-treatment attention flag have larger cue effects (or inattentive respondents have zero effects and noise); compute the expected change in mean ATE and between-issue SD in the filtered subsample and see whether the observed doubling of SD is compatible with dilution",
-    "structure": ["S.robustness"],
-    "error_source": ["MEAS.validity"],
-    "uses": ["EVAL.simulation", "EST.model.multilevel"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.proxy_valid"],
-    "targets": ["E.effect"],
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [
+     "MEAS.validity"
+    ],
+    "uses": [
+     "EVAL.simulation",
+     "EST.model.multilevel"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.proxy_valid"
+    ],
+    "targets": [
+     "E.effect"
+    ],
     "tests": [],
-    "resolves": ["L3"]
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Bound the mechanical correlation between issue baseline mean and issue ATE on a bounded 0-1 scale with ceiling effects, versus a permutation null from reshuffled cue labels, using the public replication data",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.permutation", "EVAL.simulation"],
-    "proves": ["P.test_validity"],
-    "relaxes": ["A.cardinal_scale"],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
-    "resolves": ["L4"]
+    "uses": [
+     "TEST.permutation",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
+    "relaxes": [
+     "A.cardinal_scale"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L4"
+    ]
    }
   ]
  }

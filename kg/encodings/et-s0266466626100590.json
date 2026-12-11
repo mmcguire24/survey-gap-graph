@@ -23,11 +23,11 @@
     "EST.model.glm"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.correct_spec",
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "datasets": []
   },
@@ -50,7 +50,7 @@
     "COMP.asymptotic"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.correct_spec",
@@ -69,14 +69,15 @@
     "S.decision"
    ],
    "regime": [
-    "R.aggregate"
+    "R.aggregate",
+    "R.timeseries"
    ],
    "methods": [
     "EST.model.glm",
     "TEST.classical"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.correct_spec",
@@ -197,10 +198,10 @@
    ],
    "relaxes": [
     "A.gaussian",
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL3"
@@ -226,7 +227,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL3"
@@ -253,7 +254,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL5"
@@ -272,7 +273,8 @@
    "error_source": [],
    "uses": [
     "COMP.asymptotic",
-    "EVAL.simulation"
+    "EVAL.simulation",
+    "EST.model.timeseries"
    ],
    "proves": [
     "P.consistency",
@@ -280,7 +282,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL4"

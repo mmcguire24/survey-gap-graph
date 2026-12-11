@@ -3,7 +3,12 @@
   "paper_id": "sp-sp-2026-0040",
   "doi": "10.29115/sp-2026-0040",
   "title": "Recruiting Probabilistic E-Mail Survey Panels from Address-Based Samples",
-  "authors": ["George Parsons", "Anna Birkenbach", "Brian Cortes", "Baoren Lui"],
+  "authors": [
+   "George Parsons",
+   "Anna Birkenbach",
+   "Brian Cortes",
+   "Baoren Lui"
+  ],
   "journal": "Survey Practice",
   "date": "2026-11-16",
   "source_url": "https://www.surveypractice.org/article/171550.pdf",
@@ -35,31 +40,65 @@
    {
     "id": "C1",
     "text": "ABS-to-e-mail panel recruitment design with mixed response modes and reminder waves, applied in two geographically narrow studies",
-    "error_source": ["REP.selection.frame", "REP.nonresponse"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.probability"],
-    "methods": ["EVAL.descriptive"],
-    "estimands": ["E.response_rate"],
-    "assumptions": ["A.ignorable"],
-    "datasets": ["Urban Study and Coastal Study address samples (authors, aggregate tables only)"]
+    "error_source": [
+     "REP.selection.frame",
+     "REP.nonresponse"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "EVAL.descriptive"
+    ],
+    "estimands": [
+     "E.response_rate"
+    ],
+    "assumptions": [
+     "A.ignorable"
+    ],
+    "datasets": [
+     "Urban Study and Coastal Study address samples (authors, aggregate tables only)"
+    ]
    },
    {
     "id": "C2",
     "text": "Randomized pilot of five prepaid incentive structures with logit analysis of incentive and mailing-wave effects on recruitment, and cost per 100 recruits",
-    "error_source": ["REP.nonresponse"],
-    "structure": ["S.experiment"],
-    "regime": ["R.probability"],
-    "methods": ["EVAL.experiment", "EST.model.glm"],
-    "estimands": ["E.effect", "E.response_rate"],
-    "assumptions": ["A.random_assignment", "A.independent_units"],
-    "datasets": ["Urban Test and Coastal Test pilots (authors, aggregate tables only)"]
+    "error_source": [
+     "REP.nonresponse"
+    ],
+    "structure": [
+     "S.experiment"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "EVAL.experiment",
+     "EST.model.glm"
+    ],
+    "estimands": [
+     "E.effect",
+     "E.response_rate"
+    ],
+    "assumptions": [
+     "A.random_assignment",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "Urban Test and Coastal Test pilots (authors, aggregate tables only)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Prepaid cash incentives increase recruitment, with diminishing returns beyond moderate amounts ($5 about equal to $10 and $20)",
-    "properties": ["P.test_validity"],
+    "properties": [
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -67,7 +106,9 @@
    {
     "id": "CL2",
     "text": "The $5-centered incentive structure is the most cost-effective recruitment strategy",
-    "properties": ["P.efficiency"],
+    "properties": [
+     "P.efficiency"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -75,7 +116,9 @@
    {
     "id": "CL3",
     "text": "Allowing mail, e-mail and text responses broadens participation",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -83,7 +126,9 @@
    {
     "id": "CL4",
     "text": "The method produces a probabilistic e-mail panel suitable for geographically targeted representative surveys",
-    "properties": ["P.generalizability"],
+    "properties": [
+     "P.generalizability"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -93,31 +138,44 @@
    {
     "id": "L1",
     "text": "No sampling variance or tests for arm differences; about 90 households per arm",
-    "concerns": ["P.coverage", "P.power"],
+    "concerns": [
+     "P.coverage",
+     "P.power"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L2",
     "text": "Cost ranking in Table 5 has no uncertainty interval and unit cost inputs are not shown",
-    "concerns": ["P.efficiency", "P.reporting"],
+    "concerns": [
+     "P.efficiency",
+     "P.reporting"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L3",
     "text": "Recruited households are a self-selected subset (33% to 63%); no nonresponse bias or representativeness evidence for the panel",
-    "concerns": ["A.ignorable"],
+    "concerns": [
+     "A.ignorable"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Incentive amount is confounded with mailing wave in the logit, and the Urban Study incentive scheme differs from the pilot",
-    "concerns": ["A.random_assignment", "P.identifiability"],
+    "concerns": [
+     "A.random_assignment",
+     "P.identifiability"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L5",
     "text": "Mode benefits and issue-salience explanation are not identified from the design",
-    "concerns": ["P.causal"],
+    "concerns": [
+     "P.causal"
+    ],
     "contribution": "C1"
    }
   ],
@@ -125,50 +183,111 @@
    {
     "id": "Q1",
     "text": "Equivalence test for the Urban Test arms $5-2-5, $10-2-10 and $20-2-20 from the published rates and arm sizes: for a stated margin, size and power of TOST, and the smallest margin at which equivalence of $5 and $10 or $20 is declared",
-    "structure": ["S.uncertainty"],
-    "error_source": ["REP.nonresponse"],
-    "uses": ["TEST.equivalence", "EST.variance"],
-    "proves": ["P.power", "P.test_validity"],
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [
+     "REP.nonresponse"
+    ],
+    "uses": [
+     "TEST.equivalence",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.power",
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL1"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Delta-method and parametric-bootstrap confidence interval for cost per 100 recruits under each incentive arm, and the probability that $5-2-5 is the cheapest arm given binomial uncertainty in the recruitment rate",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EST.variance", "EVAL.simulation"],
-    "proves": ["P.coverage", "P.efficiency"],
+    "uses": [
+     "EST.variance",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.coverage",
+     "P.efficiency"
+    ],
     "relaxes": [],
-    "targets": ["E.response_rate"],
-    "tests": ["CL2"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.response_rate"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Show which contrasts in the logit with incentive dummies and wave dummies are identified under the Table 1a design, and whether a discrete-time hazard with arm-by-wave cells recovers the randomized arm effects",
-    "structure": ["S.identification"],
-    "error_source": ["REP.nonresponse"],
-    "uses": ["EST.model.glm"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.stationary"],
-    "targets": ["E.effect"],
-    "tests": ["CL1"],
-    "resolves": ["L4"]
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "REP.nonresponse"
+    ],
+    "uses": [
+     "EST.model.glm"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.stationary"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q4",
     "text": "Worst-case and monotone-selection bounds on a population mean or share for an outcome measured only on recruited households, as a function of the recruitment rate (33% to 63%), and the bias an ignorable-recruitment assumption can hide",
-    "structure": ["S.identification"],
-    "error_source": ["REP.nonresponse"],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "REP.nonresponse"
+    ],
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
     "proves": [],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.fp_mean"],
-    "tests": ["CL4"],
-    "resolves": ["L3"]
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L3"
+    ]
    }
   ]
  }

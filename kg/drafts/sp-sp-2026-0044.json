@@ -3,7 +3,9 @@
   "paper_id": "sp-sp-2026-0044",
   "doi": "10.29115/sp-2026-0044",
   "title": "Vocal vs. typed responses in AI-Moderated Interviews: A Comparative Study of Data Quality, Disclosure, and Participant Experience",
-  "authors": ["Veronica Valli"],
+  "authors": [
+   "Veronica Valli"
+  ],
   "journal": "Survey Practice",
   "date": "2026-10-20",
   "source_url": "https://www.surveypractice.org/article/171999.pdf",
@@ -35,20 +37,43 @@
    {
     "id": "C1",
     "text": "Three-arm field experiment comparing response richness and participant experience across voice, text and hybrid answer modalities in AI-moderated interviews",
-    "error_source": ["MEAS.mode", "MEAS.sensitive"],
-    "structure": ["S.experiment"],
-    "regime": ["R.nonprobability", "R.process"],
-    "methods": ["EVAL.experiment", "TEST.classical", "DETECT.audio_ml"],
-    "estimands": ["E.effect"],
-    "assumptions": ["A.random_assignment", "A.cardinal_scale", "A.independent_units"],
-    "datasets": ["Prolific AI-moderated interviews on living alone, n = 252 (proprietary, Glaut)"]
+    "error_source": [
+     "MEAS.mode",
+     "MEAS.sensitive"
+    ],
+    "structure": [
+     "S.experiment"
+    ],
+    "regime": [
+     "R.nonprobability",
+     "R.process"
+    ],
+    "methods": [
+     "EVAL.experiment",
+     "TEST.classical",
+     "DETECT.audio_ml"
+    ],
+    "estimands": [
+     "E.effect"
+    ],
+    "assumptions": [
+     "A.random_assignment",
+     "A.cardinal_scale",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "Prolific AI-moderated interviews on living alone, n = 252 (proprietary, Glaut)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Voice responses are longer, more lexically diverse, more descriptive and thematically richer than text responses",
-    "properties": ["P.validity", "P.test_validity"],
+    "properties": [
+     "P.validity",
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -56,7 +81,10 @@
    {
     "id": "CL2",
     "text": "Ease, empathy and willingness to disclose do not differ across modalities",
-    "properties": ["P.power", "P.test_validity"],
+    "properties": [
+     "P.power",
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -64,7 +92,9 @@
    {
     "id": "CL3",
     "text": "Reported test statistics and degrees of freedom are internally consistent",
-    "properties": ["P.reporting"],
+    "properties": [
+     "P.reporting"
+    ],
     "evidence": "none",
     "status": "asserted",
     "contribution": "C1"
@@ -74,25 +104,36 @@
    {
     "id": "L1",
     "text": "Completion differs by arm (Voice 81%, Text 94%, Hybrid 92%) and richness is observed only for completers; assignment through separate Prolific studies",
-    "concerns": ["A.random_assignment", "A.ignorable"],
+    "concerns": [
+     "A.random_assignment",
+     "A.ignorable"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "No equivalence margin or power analysis for the no-difference conclusion on experience; ordinal items analyzed by means; no multiplicity control",
-    "concerns": ["P.power", "A.cardinal_scale", "P.test_validity"],
+    "concerns": [
+     "P.power",
+     "A.cardinal_scale",
+     "P.test_validity"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Single UK opt-in sample and a single topic; device and environment not modeled",
-    "concerns": ["P.generalizability"],
+    "concerns": [
+     "P.generalizability"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Welch degrees of freedom, chi-square degrees of freedom and percentage increases are not consistent with the printed means and sample sizes",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    }
   ],
@@ -100,50 +141,106 @@
    {
     "id": "Q1",
     "text": "Recompute Welch's ANOVA F statistic and denominator degrees of freedom from the printed group means, SDs and n for the four richness outcomes and compare with the reported F(2, 9.69) and similar values; recompute the percentage increases",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.descriptive", "TEST.classical"],
-    "proves": ["P.reporting"],
+    "uses": [
+     "EVAL.descriptive",
+     "TEST.classical"
+    ],
+    "proves": [
+     "P.reporting"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL3"],
-    "resolves": ["L4"]
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q2",
     "text": "Lee-type trimming bounds on the Voice versus Text mean word count when completion is 81% versus 94%, using the printed means and SDs under a stated distributional family, and the amount of differential attrition that would erase the effect",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.random_assignment"],
-    "targets": ["E.effect"],
-    "tests": ["CL1"],
-    "resolves": ["L1"]
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.random_assignment"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q3",
     "text": "Two one-sided equivalence tests and minimum detectable effects for the three experience ratings given n = 78, 89 and 85 and a range of rating SDs, to show which equivalence margins the no-difference result can support",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.equivalence"],
-    "proves": ["P.power"],
+    "uses": [
+     "TEST.equivalence"
+    ],
+    "proves": [
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL2"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q4",
     "text": "Monte Carlo comparison of Welch ANOVA with a rank-based or permutation test and Holm correction for right-skewed count outcomes with unequal variances and group sizes 78, 89, 85: size and power across the five outcomes",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "TEST.permutation", "TEST.multiplicity"],
-    "proves": ["P.test_validity"],
-    "relaxes": ["A.gaussian"],
-    "targets": ["E.effect"],
-    "tests": ["CL1"],
-    "resolves": ["L2"]
+    "uses": [
+     "EVAL.simulation",
+     "TEST.permutation",
+     "TEST.multiplicity"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
+    "relaxes": [
+     "A.gaussian"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L2"
+    ]
    }
   ]
  }

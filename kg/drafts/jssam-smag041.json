@@ -3,7 +3,10 @@
   "paper_id": "jssam-smag041",
   "doi": "10.1093/jssam/smag041",
   "title": "An Experimental Assessment of Sex Differences in Mode-Induced Social Desirability Bias",
-  "authors": ["Patrick Sturgis", "Jouni Kuha"],
+  "authors": [
+   "Patrick Sturgis",
+   "Jouni Kuha"
+  ],
   "journal": "JSSAM",
   "date": "2026-11",
   "source_url": "https://osf.io/p6wr8/download",
@@ -35,31 +38,74 @@
    {
     "id": "C1",
     "text": "Experimental estimates of the effect of telephone versus web interviewing on 13 positively and negatively valenced outcomes, overall and by respondent sex, with covariate adjustment for differential nonresponse",
-    "error_source": ["MEAS.mode", "MEAS.sensitive", "REP.nonresponse"],
-    "structure": ["S.experiment"],
-    "regime": ["R.probability"],
-    "methods": ["EVAL.experiment", "EST.model.glm", "EST.weight.calibration"],
-    "estimands": ["E.effect"],
-    "assumptions": ["A.random_assignment", "A.ignorable", "A.correct_spec", "A.cardinal_scale"],
-    "datasets": ["NatCen online probability panel mode experiment, May 2025 (public per authors)"]
+    "error_source": [
+     "MEAS.mode",
+     "MEAS.sensitive",
+     "REP.nonresponse"
+    ],
+    "structure": [
+     "S.experiment"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "EVAL.experiment",
+     "EST.model.glm",
+     "EST.weight.calibration"
+    ],
+    "estimands": [
+     "E.effect"
+    ],
+    "assumptions": [
+     "A.random_assignment",
+     "A.ignorable",
+     "A.correct_spec",
+     "A.cardinal_scale"
+    ],
+    "datasets": [
+     "NatCen online probability panel mode experiment, May 2025 (public per authors)"
+    ]
    },
    {
     "id": "C2",
     "text": "Test of sex-by-mode interaction in social desirability bias and a placebo test on non-sensitive leisure items",
-    "error_source": ["MEAS.sensitive", "MEAS.mode"],
-    "structure": ["S.experiment", "S.decision"],
-    "regime": ["R.probability"],
-    "methods": ["TEST.classical", "EST.model.glm"],
-    "estimands": ["E.effect", "E.association"],
-    "assumptions": ["A.random_assignment", "A.proxy_valid", "A.truthful_reports"],
-    "datasets": ["NatCen online probability panel mode experiment, May 2025 (public per authors)"]
+    "error_source": [
+     "MEAS.sensitive",
+     "MEAS.mode"
+    ],
+    "structure": [
+     "S.experiment",
+     "S.decision"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "TEST.classical",
+     "EST.model.glm"
+    ],
+    "estimands": [
+     "E.effect",
+     "E.association"
+    ],
+    "assumptions": [
+     "A.random_assignment",
+     "A.proxy_valid",
+     "A.truthful_reports"
+    ],
+    "datasets": [
+     "NatCen online probability panel mode experiment, May 2025 (public per authors)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "CATI inflates reports of positively valenced outcomes relative to CAWI (all seven significant)",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -67,7 +113,9 @@
    {
     "id": "CL2",
     "text": "CATI suppresses reports of negatively valenced outcomes; only one of six negative outcomes is significant, yet the discussion states H2 is supported",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "asserted",
     "contribution": "C1"
@@ -75,7 +123,10 @@
    {
     "id": "CL3",
     "text": "Women show larger interviewer-induced SDB than men (significant interactions on four of 13 outcomes at p<0.1)",
-    "properties": ["P.test_validity", "P.generalizability"],
+    "properties": [
+     "P.test_validity",
+     "P.generalizability"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -83,7 +134,10 @@
    {
     "id": "CL4",
     "text": "The placebo test shows observed differences are due to SDB and not to selection or measurement format",
-    "properties": ["P.causal", "P.validity"],
+    "properties": [
+     "P.causal",
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "asserted",
     "contribution": "C2"
@@ -93,31 +147,45 @@
    {
     "id": "L1",
     "text": "Differential nonresponse by arm (32% versus 58%) is handled by covariate adjustment under ignorability only, not by bounds",
-    "concerns": ["A.ignorable", "A.random_assignment"],
+    "concerns": [
+     "A.ignorable",
+     "A.random_assignment"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "No multiplicity control across 13 outcomes, interaction tests at p<0.1, and low power for interactions; H3 not pre-registered",
-    "concerns": ["P.test_validity", "P.power"],
+    "concerns": [
+     "P.test_validity",
+     "P.power"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L3",
     "text": "Aural versus visual format and interviewer presence are confounded in the CATI/CAWI contrast; placebo test is not an equivalence test",
-    "concerns": ["P.causal", "A.random_assignment"],
+    "concerns": [
+     "P.causal",
+     "A.random_assignment"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L4",
     "text": "'More is better' rule is used instead of a validation criterion, and ordinal items are treated as interval after min-max rescaling",
-    "concerns": ["A.truthful_reports", "A.cardinal_scale"],
+    "concerns": [
+     "A.truthful_reports",
+     "A.cardinal_scale"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L5",
     "text": "Sign and group labelling inconsistent between Equation (1), Equation (2) and figures, and a general health estimate printed as 0.52 in text versus 0.052 in Figure 1",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    }
   ],
@@ -125,62 +193,143 @@
    {
     "id": "Q1",
     "text": "Derive trimming (Lee-type) and Manski-type bounds on the mode effect given arm-specific response rates of 32% and 58% and show how large a selection shift would be needed to remove the effect on a 0-1 outcome",
-    "structure": ["S.identification"],
-    "error_source": ["REP.nonresponse"],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.effect"],
-    "tests": ["CL1", "CL4"],
-    "resolves": ["L1"]
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "REP.nonresponse"
+    ],
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL1",
+     "CL4"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Simulation of the family-wise error and false discovery rate of 13 interaction tests at levels 0.05 and 0.1, with and without Holm and Benjamini-Hochberg corrections, and the power curve for a sex difference of six percentage points at the reported sample sizes",
-    "structure": ["S.decision"],
-    "error_source": ["MEAS.mode"],
-    "uses": ["TEST.multiplicity", "EVAL.simulation"],
-    "proves": ["P.test_validity", "P.power"],
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [
+     "MEAS.mode"
+    ],
+    "uses": [
+     "TEST.multiplicity",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.test_validity",
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL3"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Equivalence test (TOST) bounds for the 12 placebo items showing the smallest mode effect on a log-odds scale that the placebo test could rule out at the given sample sizes",
-    "structure": ["S.decision"],
-    "error_source": ["MEAS.mode"],
-    "uses": ["TEST.equivalence"],
-    "proves": ["P.power"],
-    "relaxes": ["A.random_assignment"],
-    "targets": ["E.effect"],
-    "tests": ["CL4"],
-    "resolves": ["L3"]
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [
+     "MEAS.mode"
+    ],
+    "uses": [
+     "TEST.equivalence"
+    ],
+    "proves": [
+     "P.power"
+    ],
+    "relaxes": [
+     "A.random_assignment"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Show analytically how a sex difference in baseline prevalence and a ceiling on a 0-1 linear probability scale can generate a nonzero mode-by-sex interaction when the latent shift in misreporting is the same for both sexes, and compare with a logit or probit interaction",
-    "structure": ["S.identification"],
-    "error_source": ["MEAS.sensitive"],
-    "uses": ["EST.model.glm", "THEORY"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.cardinal_scale", "A.correct_spec"],
-    "targets": ["E.effect"],
-    "tests": ["CL3"],
-    "resolves": ["L4"]
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "MEAS.sensitive"
+    ],
+    "uses": [
+     "EST.model.glm",
+     "THEORY"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.cardinal_scale",
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q5",
     "text": "Recompute from the published replication data the general health effect by sex and check the Equation (2) labelling and the 0.52 versus 0.052 discrepancy, then report all 13 effects with the correct sign convention",
-    "structure": ["S.descriptive"],
+    "structure": [
+     "S.descriptive"
+    ],
     "error_source": [],
-    "uses": ["EVAL.descriptive", "EST.model.glm"],
-    "proves": ["P.reporting"],
+    "uses": [
+     "EVAL.descriptive",
+     "EST.model.glm"
+    ],
+    "proves": [
+     "P.reporting"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL1"],
-    "resolves": ["L5"]
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L5"
+    ]
    }
   ]
  }

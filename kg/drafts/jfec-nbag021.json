@@ -90,7 +90,8 @@
      "S.estimation"
     ],
     "regime": [
-     "R.aggregate"
+     "R.aggregate",
+     "R.timeseries"
     ],
     "methods": [
      "EST.model",
@@ -100,7 +101,7 @@
      "E.prediction"
     ],
     "assumptions": [
-     "A.stationary"
+     "A.ts_stationary"
     ],
     "datasets": [
      "Lobster intraday prices, 50 largest US stocks, 2007-2021 (proprietary)"
@@ -117,7 +118,8 @@
      "S.computation"
     ],
     "regime": [
-     "R.aggregate"
+     "R.aggregate",
+     "R.timeseries"
     ],
     "methods": [
      "EST.model"
@@ -126,7 +128,7 @@
      "E.prediction"
     ],
     "assumptions": [
-     "A.stationary",
+     "A.ts_stationary",
      "A.independent_units"
     ],
     "datasets": [
@@ -147,13 +149,14 @@
     ],
     "methods": [
      "TEST.equivalence",
-     "EVAL.descriptive"
+     "EVAL.descriptive",
+     "EVAL.forecast"
     ],
     "estimands": [
      "E.prediction"
     ],
     "assumptions": [
-     "A.stationary"
+     "A.ts_stationary"
     ],
     "datasets": [
      "Lobster intraday prices, 50 largest US stocks, 2007-2021 (proprietary)"
@@ -287,7 +290,8 @@
      "THEORY"
     ],
     "proves": [
-     "P.identifiability"
+     "P.identifiability",
+     "P.characterization"
     ],
     "relaxes": [],
     "targets": [
@@ -334,7 +338,8 @@
     "error_source": [],
     "uses": [
      "EVAL.simulation",
-     "TEST.multiplicity"
+     "TEST.multiplicity",
+     "EVAL.forecast"
     ],
     "proves": [
      "P.test_validity"
@@ -357,7 +362,8 @@
     "error_source": [],
     "uses": [
      "COMP.asymptotic",
-     "TEST.classical"
+     "TEST.classical",
+     "EST.variance.robust"
     ],
     "proves": [
      "P.coverage"

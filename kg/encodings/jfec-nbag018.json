@@ -21,10 +21,11 @@
    "methods": [
     "EST.model.trees",
     "COMP.mcmc",
-    "EST.model.multilevel"
+    "EST.model.multilevel",
+    "EST.model.factor"
    ],
    "estimands": [
-    "E.association",
+    "E.parameter",
     "E.prediction"
    ],
    "assumptions": [
@@ -56,12 +57,12 @@
     "EVAL.descriptive"
    ],
    "estimands": [
-    "E.association",
+    "E.parameter",
     "E.prediction"
    ],
    "assumptions": [
     "A.unconfounded",
-    "A.stationary",
+    "A.ts_stationary",
     "A.proxy_valid"
    ],
    "datasets": [
@@ -181,14 +182,15 @@
    "uses": [
     "EVAL.simulation",
     "EST.model.trees",
-    "COMP.mcmc"
+    "COMP.mcmc",
+    "EST.model.factor"
    ],
    "proves": [
     "P.coverage"
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL2"
@@ -213,7 +215,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL2"
@@ -240,7 +242,7 @@
     "A.unconfounded"
    ],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL5"

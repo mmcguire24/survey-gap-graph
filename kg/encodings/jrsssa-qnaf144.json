@@ -21,7 +21,8 @@
    ],
    "methods": [
     "EST.model.latent",
-    "EST.model.multilevel"
+    "EST.model.multilevel",
+    "EST.model.timeseries"
    ],
    "estimands": [
     "E.prediction"
@@ -50,7 +51,8 @@
    ],
    "methods": [
     "EVAL.simulation",
-    "EVAL.descriptive"
+    "EVAL.descriptive",
+    "EVAL.forecast"
    ],
    "estimands": [
     "E.prediction"
@@ -207,7 +209,8 @@
    "error_source": [],
    "uses": [
     "EVAL.simulation",
-    "EST.variance"
+    "EST.variance",
+    "EST.model.timeseries"
    ],
    "proves": [
     "P.coverage"
@@ -232,7 +235,8 @@
    "error_source": [],
    "uses": [
     "TEST.multiplicity",
-    "TEST.classical"
+    "TEST.classical",
+    "EVAL.forecast"
    ],
    "proves": [
     "P.test_validity"

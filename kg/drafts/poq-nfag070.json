@@ -3,7 +3,10 @@
   "paper_id": "poq-nfag070",
   "doi": "10.1093/poq/nfag070",
   "title": "What Role Did Immigration Attitudes Play in Latinos' 2016-2024 Swing Toward the GOP?",
-  "authors": ["Daniel J. Hopkins", "William Marble"],
+  "authors": [
+   "Daniel J. Hopkins",
+   "William Marble"
+  ],
   "journal": "POQ",
   "date": "2026-11-16 (online)",
   "source_url": "https://osf.io/jgmqh/download",
@@ -88,31 +91,75 @@
    {
     "id": "C1",
     "text": "Decomposes Latino 2016-2024 GOP swing into attitude change, perceived party repositioning and issue-weight change using a spatial voting model and several population-based panels",
-    "error_source": ["NA"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.probability"],
-    "methods": ["EST.model.glm", "EST.decomposition"],
-    "estimands": ["E.association", "E.fp_mean"],
-    "assumptions": ["A.cardinal_scale", "A.correct_spec", "A.stationary", "A.truthful_reports"],
-    "datasets": ["GfK KnowledgePanel Latino panel 2016-2018 (access not stated)", "NORC AmeriSpeak 2024 panel (access not stated)", "ISCAP panel (access not stated)", "CES 2018-2024 (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "EST.model.glm",
+     "EST.decomposition"
+    ],
+    "estimands": [
+     "E.association",
+     "E.fp_mean"
+    ],
+    "assumptions": [
+     "A.cardinal_scale",
+     "A.correct_spec",
+     "A.stationary",
+     "A.truthful_reports"
+    ],
+    "datasets": [
+     "GfK KnowledgePanel Latino panel 2016-2018 (access not stated)",
+     "NORC AmeriSpeak 2024 panel (access not stated)",
+     "ISCAP panel (access not stated)",
+     "CES 2018-2024 (public)"
+    ]
    },
    {
     "id": "C2",
     "text": "Documents a restrictionist shift in Latinos' immigration attitudes and slight perceived moderation of both parties on a common 7-point scale",
-    "error_source": ["MEAS.instrument.order"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.probability", "R.nonprobability"],
-    "methods": ["EVAL.descriptive"],
-    "estimands": ["E.fp_mean", "E.composition"],
-    "assumptions": ["A.cardinal_scale", "A.invariance"],
-    "datasets": ["GfK KnowledgePanel Latino panel 2016-2018 (access not stated)", "NORC AmeriSpeak 2024 panel (access not stated)", "CES 2018-2024 (public)", "AP VoteCast 2018-2024 (access not stated)"]
+    "error_source": [
+     "MEAS.instrument.order"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.probability",
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EVAL.descriptive"
+    ],
+    "estimands": [
+     "E.fp_mean",
+     "E.composition"
+    ],
+    "assumptions": [
+     "A.cardinal_scale",
+     "A.invariance"
+    ],
+    "datasets": [
+     "GfK KnowledgePanel Latino panel 2016-2018 (access not stated)",
+     "NORC AmeriSpeak 2024 panel (access not stated)",
+     "CES 2018-2024 (public)",
+     "AP VoteCast 2018-2024 (access not stated)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Latinos' attitudes on unauthorized immigration became more restrictionist from 2016 to 2024, corroborated in CES and VoteCast",
-    "properties": ["P.generalizability"],
+    "properties": [
+     "P.generalizability"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -120,7 +167,10 @@
    {
     "id": "CL2",
     "text": "The weight Latinos place on immigration in vote choice was unchanged across 2016, 2020 and 2024 (0.127, 0.163, 0.136)",
-    "properties": ["P.stability", "P.test_validity"],
+    "properties": [
+     "P.stability",
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -128,7 +178,9 @@
    {
     "id": "CL3",
     "text": "Changing issue weights (priming or salience) cannot explain the swing; attitude change and perceived repositioning do",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -136,7 +188,9 @@
    {
     "id": "CL4",
     "text": "The immigration-vote association is not driven by projection of partisanship onto attitudes",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "application",
     "status": "asserted",
     "contribution": "C1"
@@ -146,31 +200,45 @@
    {
     "id": "L1",
     "text": "No single panel spans 2016 to 2024; comparisons mix vendors, recruitment rates and modes with no sensitivity or bounds for house effects, nonresponse or attrition",
-    "concerns": ["A.stationary", "A.ignorable"],
+    "concerns": [
+     "A.stationary",
+     "A.ignorable"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Stability of issue weights is inferred from non-rejection of equality with small samples (N 105 in 2020), without equivalence tests or power",
-    "concerns": ["P.power", "P.test_validity"],
+    "concerns": [
+     "P.power",
+     "P.test_validity"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "OLS on a trichotomous vote with absolute-distance advantage is not the probit quadratic-loss model of Appendix C; coefficient stability need not imply utility-weight stability",
-    "concerns": ["A.correct_spec", "P.validity"],
+    "concerns": [
+     "A.correct_spec",
+     "P.validity"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Perceived party placements and vote are from the same respondents, so projection and false consensus can bias the weight; the check uses a small first-difference regression",
-    "concerns": ["A.unconfounded", "P.causal"],
+    "concerns": [
+     "A.unconfounded",
+     "P.causal"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L5",
     "text": "Sample sizes, wave labels and covariate scaling are inconsistent between text, Table 3, Figure 5 and appendix tables; no share of the swing is attributed to each channel",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    }
   ],
@@ -178,62 +246,137 @@
    {
     "id": "Q1",
     "text": "Equivalence test and minimum detectable difference for the issue weights 0.127 (SE 0.012), 0.163 (SE 0.024), 0.136 (SE 0.013) treated as independent estimates: for which equivalence margins can stability be established at the 5% level, and what power does the 2020 panel have",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.equivalence", "THEORY.decision"],
-    "proves": ["P.power", "P.test_validity"],
+    "uses": [
+     "TEST.equivalence",
+     "THEORY.decision"
+    ],
+    "proves": [
+     "P.power",
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL2"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q2",
     "text": "Monte Carlo of the Appendix C probit quadratic-loss model with fixed utility weight while the attitude distribution and party positions shift as in the paper: bias and drift of the OLS slope on the absolute-distance advantage with a trichotomous outcome",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.model.glm"],
-    "proves": ["P.stability", "P.validity"],
-    "relaxes": ["A.correct_spec"],
-    "targets": ["E.association"],
-    "tests": ["CL2", "CL3"],
-    "resolves": ["L3"]
+    "uses": [
+     "EVAL.simulation",
+     "EST.model.glm"
+    ],
+    "proves": [
+     "P.stability",
+     "P.validity"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL2",
+     "CL3"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q3",
     "text": "Kitagawa/Oaxaca-type decomposition of the change in mean net Republican vote into attitude, perceived party position, issue-weight and residual terms using the published means of distances and coefficients in Table 3, with delta-method uncertainty",
-    "structure": ["S.estimation"],
+    "structure": [
+     "S.estimation"
+    ],
     "error_source": [],
-    "uses": ["EST.decomposition"],
+    "uses": [
+     "EST.decomposition"
+    ],
     "proves": [],
     "relaxes": [],
-    "targets": ["E.fp_mean"],
-    "tests": ["CL3"],
-    "resolves": ["L5"]
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L5"
+    ]
    },
    {
     "id": "Q4",
     "text": "Manski-type bounds on the 2016 to 2024 change in mean Pathway self-placement allowing nonignorable nonresponse and attrition, with response rates of 49%, 22.3% and 18.5% and wave sizes 820, 452, 223 as inputs",
-    "structure": ["S.identification"],
-    "error_source": ["REP.nonresponse.attrition", "REP.nonresponse.unit_mnar"],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.ignorable", "A.stationary"],
-    "targets": ["E.fp_mean"],
-    "tests": ["CL1"],
-    "resolves": ["L1"]
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "REP.nonresponse.attrition",
+     "REP.nonresponse.unit_mnar"
+    ],
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.ignorable",
+     "A.stationary"
+    ],
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q5",
     "text": "Sensitivity analysis of the issue-weight coefficient to a projection parameter in which perceived party position moves toward own position, and power of the first-difference regression to detect a party-ID effect of the size 0.048 given SE 0.029",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["TEST.sensitivity", "EVAL.simulation"],
-    "proves": ["P.power"],
-    "relaxes": ["A.unconfounded"],
-    "targets": ["E.association"],
-    "tests": ["CL4"],
-    "resolves": ["L4"]
+    "uses": [
+     "TEST.sensitivity",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.power"
+    ],
+    "relaxes": [
+     "A.unconfounded"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L4"
+    ]
    }
   ]
  }

@@ -3,7 +3,14 @@
   "paper_id": "poq-nfaf027",
   "doi": "10.1093/poq/nfaf027",
   "title": "How the Age-Friendly Domains Apply to Low-Income Cities and Guide Improvements: Perspectives of Long-Term Residents in New Jersey",
-  "authors": ["Amanda Jones-Layman", "Francine P. Cartwright", "Seran Schug", "Jennifer Kitson", "Lisa Siegert", "Rachel A. Pruchno"],
+  "authors": [
+   "Amanda Jones-Layman",
+   "Francine P. Cartwright",
+   "Seran Schug",
+   "Jennifer Kitson",
+   "Lisa Siegert",
+   "Rachel A. Pruchno"
+  ],
   "journal": "POQ",
   "date": "2025",
   "source_url": "https://europepmc.org/article/PMC/12411912",
@@ -81,31 +88,62 @@
    {
     "id": "C1",
     "text": "Thematic analysis showing that the eight AFC domains frame how older long-term residents of low-income cities describe neighborhoods, with safety and agency as cross-cutting themes",
-    "error_source": ["NA"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EVAL.qualitative"],
-    "estimands": ["E.composition"],
-    "assumptions": ["A.proxy_valid"],
-    "datasets": ["ORANJ BOWL interview subsample, 28 long-term residents (restricted)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EVAL.qualitative"
+    ],
+    "estimands": [
+     "E.composition"
+    ],
+    "assumptions": [
+     "A.proxy_valid"
+    ],
+    "datasets": [
+     "ORANJ BOWL interview subsample, 28 long-term residents (restricted)"
+    ]
    },
    {
     "id": "C2",
     "text": "Recruitment and interview design for reaching long-term residents of low-income cities from an existing panel, with phone or audio Zoom modes",
-    "error_source": ["REP.selection.nonprob", "REP.nonresponse"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EVAL.qualitative"],
-    "estimands": ["E.response_rate"],
-    "assumptions": ["A.ignorable"],
-    "datasets": ["ORANJ BOWL panel (N = 5,688), 90 eligible panelists (restricted)"]
+    "error_source": [
+     "REP.selection.nonprob",
+     "REP.nonresponse"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EVAL.qualitative"
+    ],
+    "estimands": [
+     "E.response_rate"
+    ],
+    "assumptions": [
+     "A.ignorable"
+    ],
+    "datasets": [
+     "ORANJ BOWL panel (N = 5,688), 90 eligible panelists (restricted)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Descriptions given by participants map onto all eight AFC domains even without leading questions",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -113,7 +151,9 @@
    {
     "id": "CL2",
     "text": "Safety and agency are themes linking the domains",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -121,7 +161,9 @@
    {
     "id": "CL3",
     "text": "No differences in themes across age, race/ethnicity, gender or city",
-    "properties": ["P.power"],
+    "properties": [
+     "P.power"
+    ],
     "evidence": "none",
     "status": "asserted",
     "contribution": "C1"
@@ -129,7 +171,9 @@
    {
     "id": "CL4",
     "text": "Interview mode (phone vs Zoom) did not change depth or data quality",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C2"
@@ -139,25 +183,33 @@
    {
     "id": "L1",
     "text": "Convenience sample with 35 interviews from 90 eligible panelists, 31 not located; selection into interview unmodelled",
-    "concerns": ["A.ignorable"],
+    "concerns": [
+     "A.ignorable"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L2",
     "text": "No intercoder agreement statistic; discrepancies resolved by adding both codes",
-    "concerns": ["A.no_classification_error"],
+    "concerns": [
+     "A.no_classification_error"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Null findings across subgroups and modes with 28 participants and no test",
-    "concerns": ["P.power"],
+    "concerns": [
+     "P.power"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Table 1 counts and percentages inconsistent with N = 28 for income (8, 11, 3) and marital status",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    }
   ],
@@ -165,50 +217,103 @@
    {
     "id": "Q1",
     "text": "Minimum detectable difference in the share of participants mentioning a domain between two groups (for example women vs men, 21 vs 7) at n = 28, giving the power curve behind the claim of no subgroup differences",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.equivalence", "TEST.permutation"],
-    "proves": ["P.power"],
+    "uses": [
+     "TEST.equivalence",
+     "TEST.permutation"
+    ],
+    "proves": [
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
-    "resolves": ["L3"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q2",
     "text": "Bounds on the share of long-term residents mentioning a domain, given that only 35 of 90 eligible panelists were interviewed and 31 could not be located, with worst-case and sensitivity ranges",
-    "structure": ["S.identification"],
-    "error_source": ["REP.nonresponse"],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.composition"],
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "REP.nonresponse"
+    ],
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.composition"
+    ],
     "tests": [],
-    "resolves": ["L1"]
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q3",
     "text": "Simulation of how much two coders' disagreement, resolved by taking the union of codes, inflates code frequencies and the apparent domain ranking, compared with Cohen's kappa or Krippendorff alpha under assumed error rates",
-    "structure": ["S.uncertainty"],
-    "error_source": ["MEAS.instrument"],
-    "uses": ["EVAL.simulation", "TEST.reliability"],
-    "proves": ["P.classification_error"],
-    "relaxes": ["A.no_classification_error"],
-    "targets": ["E.composition"],
-    "tests": ["CL1"],
-    "resolves": ["L2"]
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.reliability"
+    ],
+    "proves": [
+     "P.classification_error"
+    ],
+    "relaxes": [
+     "A.no_classification_error"
+    ],
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q4",
     "text": "Reconstruct which Table 1 income and marital-status cells are consistent with N = 28 under integer counts and rounding to whole percentages (a feasibility check of the printed counts and percentages)",
-    "structure": ["S.descriptive"],
+    "structure": [
+     "S.descriptive"
+    ],
     "error_source": [],
-    "uses": ["EVAL.descriptive"],
-    "proves": ["P.reporting"],
+    "uses": [
+     "EVAL.descriptive"
+    ],
+    "proves": [
+     "P.reporting"
+    ],
     "relaxes": [],
     "targets": [],
     "tests": [],
-    "resolves": ["L4"]
+    "resolves": [
+     "L4"
+    ]
    }
   ]
  }

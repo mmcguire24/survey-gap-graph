@@ -208,7 +208,8 @@
    "error_source": [],
    "uses": [
     "EVAL.simulation",
-    "COMP.asymptotic"
+    "COMP.asymptotic",
+    "EST.model.timeseries"
    ],
    "proves": [
     "P.coverage"
@@ -235,7 +236,9 @@
    "error_source": [],
    "uses": [
     "EVAL.simulation",
-    "EST.model.glm"
+    "EST.model.glm",
+    "EST.model.timeseries",
+    "EST.variance.robust"
    ],
    "proves": [
     "P.coverage"

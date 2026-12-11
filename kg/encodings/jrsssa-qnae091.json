@@ -15,7 +15,8 @@
     "S.identification"
    ],
    "regime": [
-    "R.aggregate"
+    "R.aggregate",
+    "R.admin"
    ],
    "methods": [
     "EST.did",
@@ -47,7 +48,8 @@
    "methods": [
     "TEST.sensitivity",
     "EST.did",
-    "EST.model.glm"
+    "EST.model.glm",
+    "EST.variance.robust"
    ],
    "estimands": [
     "E.treatment_effect"
@@ -158,7 +160,8 @@
    ],
    "uses": [
     "EVAL.simulation",
-    "EST.variance"
+    "EST.variance",
+    "EST.variance.robust"
    ],
    "proves": [
     "P.coverage"

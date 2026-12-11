@@ -3,7 +3,12 @@
   "paper_id": "joe-jeconom-2026-106319",
   "doi": "10.1016/j.jeconom.2026.106319",
   "title": "Spatio-temporal autoregressions for high dimensional matrix-valued time series",
-  "authors": ["Baojun Dou", "Jing He", "Sudhir Tiwari", "Qiwei Yao"],
+  "authors": [
+   "Baojun Dou",
+   "Jing He",
+   "Sudhir Tiwari",
+   "Qiwei Yao"
+  ],
   "journal": "Journal of Econometrics",
   "date": "2026-11",
   "source_url": "https://arxiv.org/pdf/2508.10291",
@@ -37,42 +42,94 @@
    {
     "id": "C1",
     "text": "Iterated generalized Yule-Walker estimator for matrix spatio-temporal autoregression with known weights and unknown diagonal coefficients, with consistency and asymptotic normality",
-    "error_source": ["NA"],
-    "structure": ["S.estimation"],
-    "regime": ["R.synthetic"],
-    "methods": ["COMP.asymptotic", "EVAL.simulation"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.identifying_constraint", "A.stationary"],
-    "datasets": ["Simulated matrix time series (synthetic)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "COMP.asymptotic",
+     "EVAL.simulation",
+     "EST.model.timeseries"
+    ],
+    "estimands": [
+     "E.parameter"
+    ],
+    "assumptions": [
+     "A.identifying_constraint",
+     "A.ts_stationary"
+    ],
+    "datasets": [
+     "Simulated matrix time series (synthetic)"
+    ]
    },
    {
     "id": "C2",
     "text": "Banded unknown weight matrices for rows and columns, nearest-Kronecker-product initialisation and ratio-based two-step selection of two bandwidths, with selection consistency",
-    "error_source": ["NA"],
-    "structure": ["S.estimation", "S.computation"],
-    "regime": ["R.synthetic"],
-    "methods": ["COMP.asymptotic", "EVAL.simulation"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.identifying_constraint", "A.correct_spec"],
-    "datasets": ["Simulated matrix time series (synthetic)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.computation"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "COMP.asymptotic",
+     "EVAL.simulation"
+    ],
+    "estimands": [
+     "E.parameter"
+    ],
+    "assumptions": [
+     "A.identifying_constraint",
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "Simulated matrix time series (synthetic)"
+    ]
    },
    {
     "id": "C3",
     "text": "Application to one-day-ahead intraday volume, VWAP and POV execution for five Japanese stocks versus MAR and moving average benchmarks",
-    "error_source": ["NA"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.aggregate"],
-    "methods": ["EST.model.glm", "EVAL.descriptive"],
-    "estimands": ["E.prediction"],
-    "assumptions": ["A.stationary", "A.correct_spec"],
-    "datasets": ["5-minute trading volumes of five Japanese stocks, 2023-2024 (proprietary)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "EST.model.glm",
+     "EVAL.descriptive"
+    ],
+    "estimands": [
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.ts_stationary",
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "5-minute trading volumes of five Japanese stocks, 2023-2024 (proprietary)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Iterated generalized Yule-Walker estimators are consistent and asymptotically normal for both models",
-    "properties": ["P.consistency"],
+    "properties": [
+     "P.consistency"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C2"
@@ -80,7 +137,10 @@
    {
     "id": "CL2",
     "text": "The ratio-based estimator recovers both bandwidths with probability tending to one and is insensitive to the upper bound K",
-    "properties": ["P.consistency", "P.stability"],
+    "properties": [
+     "P.consistency",
+     "P.stability"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C2"
@@ -88,7 +148,9 @@
    {
     "id": "CL3",
     "text": "Iterated Yule-Walker has smaller error than nearest Kronecker product at all simulated (p,q,n)",
-    "properties": ["P.efficiency"],
+    "properties": [
+     "P.efficiency"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C2"
@@ -96,7 +158,10 @@
    {
     "id": "CL4",
     "text": "The spatio-temporal models achieve statistically significant outperformance in volume forecasts over MAR and SMA benchmarks",
-    "properties": ["P.test_validity", "P.efficiency"],
+    "properties": [
+     "P.test_validity",
+     "P.efficiency"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C3"
@@ -104,7 +169,9 @@
    {
     "id": "CL5",
     "text": "Improved volume forecasts translate into better POV execution (participation rate and timing)",
-    "properties": ["P.generalizability"],
+    "properties": [
+     "P.generalizability"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C3"
@@ -112,7 +179,9 @@
    {
     "id": "CL6",
     "text": "Reported text statements on best methods agree with the printed tables (YW best overall)",
-    "properties": ["P.reporting"],
+    "properties": [
+     "P.reporting"
+    ],
     "evidence": "application",
     "status": "asserted",
     "contribution": "C3"
@@ -122,43 +191,60 @@
    {
     "id": "L1",
     "text": "No test, standard error or multiplicity control for the claimed significant forecast gains over three months of data and five stocks",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C3"
    },
    {
     "id": "L2",
     "text": "Benchmarks do not use the same information set (same-day earlier buckets used only by the proposed model)",
-    "concerns": ["P.validity"],
+    "concerns": [
+     "P.validity"
+    ],
     "contribution": "C3"
    },
    {
     "id": "L3",
     "text": "Ordering, band choice and bandwidths are selected from data overlapping the evaluation period and from noisy thresholded conditional independence tests, with post-selection inference ignored",
-    "concerns": ["A.correct_spec", "P.coverage"],
+    "concerns": [
+     "A.correct_spec",
+     "P.coverage"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L4",
     "text": "High-dimensional regime not probed: simulations use d up to 30 and application has q equal to 5, while theorems restrict d relative to n",
-    "concerns": ["P.scalability", "P.consistency"],
+    "concerns": [
+     "P.scalability",
+     "P.consistency"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L5",
     "text": "Log-scale forecasts are back-transformed by exp without bias correction, targeting a median rather than the mean volume",
-    "concerns": ["A.gaussian"],
+    "concerns": [
+     "A.gaussian"
+    ],
     "contribution": "C3"
    },
    {
     "id": "L6",
     "text": "Several textual statements disagree with the tables (best method, effect of unknown bandwidths), and the printed conditional adjacency matrix is asymmetric",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C3"
    },
    {
     "id": "L7",
     "text": "Convergence of the non-convex alternating scheme and the feasible variance estimator for the limiting covariance are not documented",
-    "concerns": ["P.coverage", "P.consistency"],
+    "concerns": [
+     "P.coverage",
+     "P.consistency"
+    ],
     "contribution": "C1"
    }
   ],
@@ -166,62 +252,133 @@
    {
     "id": "Q1",
     "text": "Simulation of coverage of Wald intervals built from the sandwich limit S_n, U_diag for the Kronecker product entries at (p,q) in (10,10),(20,20),(30,30) and n from 200 to 5000, with and without data-driven bandwidth selection, to quantify post-selection undercoverage",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "COMP.asymptotic"],
-    "proves": ["P.coverage"],
+    "uses": [
+     "EVAL.simulation",
+     "COMP.asymptotic",
+     "EST.variance.robust"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL1", "CL2"],
-    "resolves": ["L3", "L7"]
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL1",
+     "CL2"
+    ],
+    "resolves": [
+     "L3",
+     "L7"
+    ]
    },
    {
     "id": "Q2",
     "text": "Diebold-Mariano style test with HAC variance on the paired daily absolute relative errors of YW against adjusted SMA and adjusted MAR, using only the published mean errors plus a simulation calibrating how many days are needed to detect the reported gaps at the size and power stated",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity", "EVAL.simulation"],
-    "proves": ["P.test_validity", "P.power"],
+    "uses": [
+     "TEST.multiplicity",
+     "EVAL.simulation",
+     "EVAL.forecast",
+     "EST.variance.robust"
+    ],
+    "proves": [
+     "P.test_validity",
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.prediction"],
-    "tests": ["CL4"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q3",
     "text": "Bias bound for exp-back-transformed forecasts: show that exp(X_hat+S) estimates the conditional median under Gaussian errors with bias factor exp(sigma^2/2) for the mean, and simulate its effect on the over/under-prediction asymmetry of participation rate errors",
-    "structure": ["S.estimation"],
+    "structure": [
+     "S.estimation"
+    ],
     "error_source": [],
-    "uses": ["THEORY", "EVAL.simulation"],
-    "proves": ["P.consistency"],
-    "relaxes": ["A.gaussian"],
-    "targets": ["E.prediction"],
-    "tests": ["CL5"],
-    "resolves": ["L5"]
+    "uses": [
+     "THEORY",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.gaussian"
+    ],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL5"
+    ],
+    "resolves": [
+     "L5"
+    ]
    },
    {
     "id": "Q4",
     "text": "Monte Carlo giving all six methods the same information set (same-day earlier buckets entering MAR and SMA through a vector autoregression with the contemporaneous block) to separate the gain from banded spatial structure from the gain from intraday information",
-    "structure": ["S.estimation"],
+    "structure": [
+     "S.estimation"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation"],
-    "proves": ["P.efficiency"],
+    "uses": [
+     "EVAL.simulation",
+     "EST.model.timeseries"
+    ],
+    "proves": [
+     "P.efficiency"
+    ],
     "relaxes": [],
-    "targets": ["E.prediction"],
-    "tests": ["CL4", "CL3"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL4",
+     "CL3"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q5",
     "text": "Recompute the best-method table from Tables 5 and 6 to check each textual claim of dominance, and assess whether the asymmetric printed conditional adjacency matrix is consistent with the stated banded permutation",
-    "structure": ["S.descriptive"],
+    "structure": [
+     "S.descriptive"
+    ],
     "error_source": [],
-    "uses": ["EVAL.descriptive"],
-    "proves": ["P.reporting"],
+    "uses": [
+     "EVAL.descriptive"
+    ],
+    "proves": [
+     "P.reporting"
+    ],
     "relaxes": [],
     "targets": [],
-    "tests": ["CL6"],
-    "resolves": ["L6"]
+    "tests": [
+     "CL6"
+    ],
+    "resolves": [
+     "L6"
+    ]
    }
   ]
  }

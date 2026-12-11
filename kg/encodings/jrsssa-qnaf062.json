@@ -21,7 +21,8 @@
    "methods": [
     "EST.model.latent",
     "EST.model.glm",
-    "COMP.mcmc"
+    "COMP.mcmc",
+    "EST.model.factor"
    ],
    "estimands": [
     "E.prediction"
@@ -84,7 +85,8 @@
    ],
    "error_source": [],
    "uses": [
-    "EST.model.latent"
+    "EST.model.latent",
+    "EST.model.factor"
    ],
    "proves": [
     "P.identifiability"

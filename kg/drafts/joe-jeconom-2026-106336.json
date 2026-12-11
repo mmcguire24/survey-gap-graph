@@ -3,7 +3,11 @@
   "paper_id": "joe-jeconom-2026-106336",
   "doi": "10.1016/j.jeconom.2026.106336",
   "title": "High dimensional alpha test for linear factor pricing model with Lq-norm",
-  "authors": ["Ping Zhao", "Huifang Ma", "Long Feng"],
+  "authors": [
+   "Ping Zhao",
+   "Huifang Ma",
+   "Long Feng"
+  ],
   "journal": "Journal of Econometrics",
   "date": "2026-11",
   "source_url": "https://arxiv.org/pdf/2603.29764",
@@ -36,31 +40,67 @@
    {
     "id": "C1",
     "text": "Lq-norm alpha tests for finite even q with joint asymptotic normality under the independent component model and thresholded covariance estimation, and a power characterisation by sparsity",
-    "error_source": ["NA"],
-    "structure": ["S.decision"],
-    "regime": ["R.synthetic"],
-    "methods": ["COMP.asymptotic", "TEST.classical"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.correct_spec", "A.independent_units"],
-    "datasets": ["Simulated factor-pricing designs (synthetic)", "S&P 500 monthly returns 2005-2024 with Fama-French factors (public factor data; price source not named)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.decision"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "COMP.asymptotic",
+     "TEST.classical"
+    ],
+    "estimands": [
+     "E.parameter"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "Simulated factor-pricing designs (synthetic)",
+     "S&P 500 monthly returns 2005-2024 with Fama-French factors (public factor data; price source not named)"
+    ]
    },
    {
     "id": "C2",
     "text": "Asymptotic independence of the max statistic and the Lq block, giving a four-way Cauchy combination test with a standard Cauchy null tail",
-    "error_source": ["NA"],
-    "structure": ["S.decision"],
-    "regime": ["R.synthetic"],
-    "methods": ["COMP.asymptotic", "TEST.multiplicity"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.correct_spec", "A.independent_units"],
-    "datasets": ["Simulated factor-pricing designs (synthetic)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.decision"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "COMP.asymptotic",
+     "TEST.multiplicity"
+    ],
+    "estimands": [
+     "E.parameter"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "Simulated factor-pricing designs (synthetic)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "The L2, L4, L6 statistics are jointly asymptotically normal under H0 with a consistently estimable covariance matrix",
-    "properties": ["P.test_validity", "P.consistency"],
+    "properties": [
+     "P.test_validity",
+     "P.consistency"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C1"
@@ -68,7 +108,9 @@
    {
     "id": "CL2",
     "text": "Power ordering shifts from L2 > L4 > L6 under dense weak alternatives to L6 > L4 > L2 under sparse strong alternatives",
-    "properties": ["P.power"],
+    "properties": [
+     "P.power"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C1"
@@ -76,7 +118,9 @@
    {
     "id": "CL3",
     "text": "The max statistic and the Lq block are asymptotically independent, so the Cauchy combination has a standard Cauchy null tail",
-    "properties": ["P.test_validity"],
+    "properties": [
+     "P.test_validity"
+    ],
     "evidence": "proof",
     "status": "asserted",
     "contribution": "C2"
@@ -84,7 +128,10 @@
    {
     "id": "CL4",
     "text": "The tests have good finite-sample size and the combination tests are robust across sparsity levels",
-    "properties": ["P.test_validity", "P.power"],
+    "properties": [
+     "P.test_validity",
+     "P.power"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C2"
@@ -92,7 +139,10 @@
    {
     "id": "CL5",
     "text": "CAPM rejection in S&P 500 data is persistent and not event-specific, with combination tests as informative as the best single test",
-    "properties": ["P.validity", "P.reporting"],
+    "properties": [
+     "P.validity",
+     "P.reporting"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -102,31 +152,44 @@
    {
     "id": "L1",
     "text": "Theory assumes temporally independent returns and i.i.d. latent components; serial dependence and time-varying loadings are excluded",
-    "concerns": ["A.independent_units", "A.correct_spec"],
+    "concerns": [
+     "A.independent_units",
+     "A.correct_spec"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Local-alternative power theorem requires vanishing maximal signal but is used to rank tests for constant or growing signals; non-local power not derived",
-    "concerns": ["P.power"],
+    "concerns": [
+     "P.power"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Oversized combination and max tests in small T cells, Monte Carlo replications unreported, and growth condition on N and T not met in simulated cells",
-    "concerns": ["P.test_validity", "P.reporting"],
+    "concerns": [
+     "P.test_validity",
+     "P.reporting"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L4",
     "text": "Empirical rejection frequencies over overlapping rolling windows have no uncertainty statement and the text claim about combination tests is not matched by Table 5",
-    "concerns": ["P.reporting", "P.validity"],
+    "concerns": [
+     "P.reporting",
+     "P.validity"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L5",
     "text": "Cauchy tail approximation is stated at fixed thresholds although L2, L4, L6 are strongly correlated and the result is a tail approximation",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C2"
    }
   ],
@@ -134,62 +197,127 @@
    {
     "id": "Q1",
     "text": "Derive the null tail error sup over thresholds of the difference between the tail of the four-way Cauchy combination and the standard Cauchy tail when the L2, L4, L6 z-scores have the limiting correlation matrix implied by B (for example the L2-L4 correlation under Sigma = I) and the max component is independent Gumbel-based; state the largest error for the nominal 5% level",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["COMP.asymptotic", "THEORY"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "COMP.asymptotic",
+     "THEORY"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
-    "resolves": ["L5"]
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L5"
+    ]
    },
    {
     "id": "Q2",
     "text": "Non-local power theorem for equal-amplitude sparse alternatives with fixed or growing amplitude and support k = o(N): derive the mean shift and the variance inflation of Q2, Q4, Q6 under the alternative, and the exact critical support sizes where L4 overtakes L2 and L6 overtakes L4",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["COMP.asymptotic"],
-    "proves": ["P.power"],
+    "uses": [
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL2"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Monte Carlo study of size at N of order T squared and beyond the growth condition, with Gaussian and t8 errors, at 10000 replications per cell with Monte Carlo standard errors, isolating the sqrt(N)/T centring bias from t_v versus normal moments and the threshold-estimation error",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL4"],
-    "resolves": ["L3"]
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Null simulation of the rolling-window design with the paper's data-generating process to obtain the sampling distribution and effective number of independent windows of the rejection frequency under overlapping windows, giving a confidence band for the Table 5 rejection rates and a check of the claim that combination tests match the best single test",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.variance"],
-    "proves": ["P.coverage", "P.reporting"],
+    "uses": [
+     "EVAL.simulation",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.coverage",
+     "P.reporting"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL5"],
-    "resolves": ["L4"]
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL5"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q5",
     "text": "Size and power simulation with serially dependent (AR and GARCH) idiosyncratic errors and time-varying volatility to measure how far the thresholded covariance and Gumbel calibration are distorted when temporal independence fails, and the size of a long-run-variance correction",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "TEST.sensitivity"],
-    "proves": ["P.test_validity"],
-    "relaxes": ["A.independent_units"],
-    "targets": ["E.association"],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.sensitivity",
+     "EST.model.timeseries"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.parameter"
+    ],
     "tests": [],
-    "resolves": ["L1"]
+    "resolves": [
+     "L1"
+    ]
    }
   ]
  }

@@ -3,7 +3,12 @@
   "paper_id": "jrsssa-qnae136",
   "doi": "10.1093/jrsssa/qnae136",
   "title": "Evaluating infectious disease forecasts with allocation scoring rules",
-  "authors": ["Aaron Gerding", "Nicholas G. Reich", "Benjamin Rogers", "Evan L. Ray"],
+  "authors": [
+   "Aaron Gerding",
+   "Nicholas G. Reich",
+   "Benjamin Rogers",
+   "Evan L. Ray"
+  ],
   "journal": "JRSS A",
   "date": "2025-10",
   "source_url": "https://arxiv.org/pdf/2312.16201",
@@ -80,31 +85,62 @@
    {
     "id": "C1",
     "text": "Allocation score and integrated allocation score as proper Bayes scoring rules derived from a resource allocation problem, with quantile-form Bayes act",
-    "error_source": ["NA"],
-    "structure": ["S.decision"],
-    "regime": ["R.aggregate"],
-    "methods": ["THEORY.decision", "COMP.asymptotic"],
-    "estimands": ["E.prediction"],
-    "assumptions": ["A.external_known"],
-    "datasets": ["US COVID-19 Forecast Hub hospital admission forecasts (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.decision"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "THEORY.decision",
+     "COMP.asymptotic"
+    ],
+    "estimands": [
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.external_known"
+    ],
+    "datasets": [
+     "US COVID-19 Forecast Hub hospital admission forecasts (public)"
+    ]
    },
    {
     "id": "C2",
     "text": "Illustrative comparison of AS and WIS rankings for COVID-19 hospitalization forecasts in the Omicron wave, with propriety analysis of post hoc quantile-based scoring",
-    "error_source": ["NA"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.aggregate"],
-    "methods": ["EVAL.descriptive"],
-    "estimands": ["E.prediction"],
-    "assumptions": ["A.external_known"],
-    "datasets": ["US COVID-19 Forecast Hub hospital admission forecasts (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "EVAL.descriptive"
+    ],
+    "estimands": [
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.external_known"
+    ],
+    "datasets": [
+     "US COVID-19 Forecast Hub hospital admission forecasts (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "The allocation score is a proper scoring rule and its Bayes act is a vector of marginal quantiles at a shared probability level",
-    "properties": ["P.identifiability"],
+    "properties": [
+     "P.identifiability"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C1"
@@ -112,7 +148,9 @@
    {
     "id": "CL2",
     "text": "Model rankings by allocation score differ substantially from rankings by weighted interval score",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -120,7 +158,9 @@
    {
     "id": "CL3",
     "text": "Post hoc allocation scoring from submitted quantiles with imputed CDFs is improper",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C2"
@@ -128,7 +168,9 @@
    {
     "id": "CL4",
     "text": "Only the ensemble forecast outperformed both the baseline and per-capita allocations on mean allocation score",
-    "properties": ["P.test_validity"],
+    "properties": [
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -138,31 +180,43 @@
    {
     "id": "L1",
     "text": "No standard errors or tests for score differences across models and weeks",
-    "concerns": ["P.test_validity", "P.coverage"],
+    "concerns": [
+     "P.test_validity",
+     "P.coverage"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L2",
     "text": "Imputed CDFs make post hoc AS improper; size of the distortion not quantified",
-    "concerns": ["P.validity"],
+    "concerns": [
+     "P.validity"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L3",
     "text": "Numerical allocation algorithm has no rigorous approximation error analysis, with ties and point masses handled by convention",
-    "concerns": ["P.consistency"],
+    "concerns": [
+     "P.consistency"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Need is assumed equal to hospital admissions and K fixed at 15,000, so conclusions on rankings are tied to a synthetic decision problem",
-    "concerns": ["P.generalizability", "A.external_known"],
+    "concerns": [
+     "P.generalizability",
+     "A.external_known"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L5",
     "text": "Text inconsistencies in dates and week counts between the narrative and the tables",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C2"
    }
   ],
@@ -170,61 +224,139 @@
    {
     "id": "Q1",
     "text": "Quantify the expected-score distortion of post hoc AS: for lognormal truth F and normal-tail extrapolation from 23 hub quantiles, simulate the regret EF[SA(Gq)] minus EF[SA(F)] as a function of K and the tail level tau, and give a bound in terms of tail quantile mismatch",
-    "structure": ["S.robustness"],
-    "error_source": ["NA"],
-    "uses": ["EVAL.simulation", "THEORY.decision"],
-    "proves": ["P.validity"],
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "EVAL.simulation",
+     "THEORY.decision"
+    ],
+    "proves": [
+     "P.validity"
+    ],
     "relaxes": [],
-    "targets": ["E.prediction"],
-    "tests": ["CL3"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q2",
     "text": "Block-bootstrap or Diebold-Mariano style test of differences in weekly allocation scores and of rank disagreement between AS and WIS, using the public hub forecasts, with autocorrelation along the wave",
-    "structure": ["S.uncertainty"],
-    "error_source": ["NA"],
-    "uses": ["TEST.permutation", "EVAL.simulation"],
-    "proves": ["P.test_validity", "P.coverage"],
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "TEST.permutation",
+     "EVAL.simulation",
+     "EVAL.forecast"
+    ],
+    "proves": [
+     "P.test_validity",
+     "P.coverage"
+    ],
     "relaxes": [],
-    "targets": ["E.prediction"],
-    "tests": ["CL2", "CL4"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL2",
+     "CL4"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q3",
     "text": "Prove existence and uniqueness of the shared probability level tau for general marginals (atoms, flat densities) and a bisection error bound on the allocation and score in terms of the tolerance epsilon",
-    "structure": ["S.computation"],
-    "error_source": ["NA"],
-    "uses": ["COMP.asymptotic"],
-    "proves": ["P.consistency", "P.identifiability"],
+    "structure": [
+     "S.computation"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.consistency",
+     "P.identifiability"
+    ],
     "relaxes": [],
-    "targets": ["E.prediction"],
-    "tests": ["CL1"],
-    "resolves": ["L3"]
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Sensitivity of the week-averaged AS ranking to the constraint K and the IAS weighting: recompute rankings over a grid of K from the public hub data and give a rank-stability (Kendall tau) profile versus K relative to observed total need",
-    "structure": ["S.robustness"],
-    "error_source": ["NA"],
-    "uses": ["TEST.sensitivity", "EVAL.descriptive"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.external_known"],
-    "targets": ["E.prediction"],
-    "tests": ["CL4"],
-    "resolves": ["L4"]
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "TEST.sensitivity",
+     "EVAL.descriptive"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.external_known"
+    ],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q5",
     "text": "Show the AS depends on F only through its marginals, construct two forecasts with equal marginals and different cross-location dependence that tie on AS, and characterise when a dependence-sensitive variant (for example total-need constraint with random K) restores strictness",
-    "structure": ["S.identification"],
-    "error_source": ["NA"],
-    "uses": ["THEORY.decision"],
-    "proves": ["P.identifiability"],
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "THEORY.decision"
+    ],
+    "proves": [
+     "P.identifiability",
+     "P.characterization"
+    ],
     "relaxes": [],
-    "targets": ["E.prediction"],
-    "tests": ["CL1"],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL1"
+    ],
     "resolves": []
    }
   ]

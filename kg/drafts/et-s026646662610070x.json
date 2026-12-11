@@ -87,14 +87,15 @@
      "S.identification"
     ],
     "regime": [
-     "R.synthetic"
+     "R.synthetic",
+     "R.timeseries"
     ],
     "methods": [
      "COMP.asymptotic",
      "THEORY"
     ],
     "estimands": [
-     "E.association"
+     "E.parameter"
     ],
     "assumptions": [
      "A.independent_units"
@@ -118,7 +119,7 @@
      "THEORY"
     ],
     "estimands": [
-     "E.association"
+     "E.parameter"
     ],
     "assumptions": [
      "A.independent_units"
@@ -139,10 +140,11 @@
     ],
     "methods": [
      "COMP.asymptotic",
-     "TEST.classical"
+     "TEST.classical",
+     "EST.model.timeseries"
     ],
     "estimands": [
-     "E.association"
+     "E.parameter"
     ],
     "assumptions": [
      "A.independent_units"
@@ -245,7 +247,7 @@
     ],
     "relaxes": [],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL3"
@@ -271,7 +273,7 @@
      "A.independent_units"
     ],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL2"
@@ -289,14 +291,15 @@
     "error_source": [],
     "uses": [
      "EVAL.simulation",
-     "TEST.classical"
+     "TEST.classical",
+     "EST.model.timeseries"
     ],
     "proves": [
      "P.test_validity"
     ],
     "relaxes": [],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL4"

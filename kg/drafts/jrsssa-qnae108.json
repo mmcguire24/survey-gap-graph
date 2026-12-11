@@ -3,7 +3,10 @@
   "paper_id": "jrsssa-qnae108",
   "doi": "10.1093/jrsssa/qnae108",
   "title": "Extreme-value modelling of migratory bird arrival dates: insights from citizen science data",
-  "authors": ["Jonathan Koh", "Thomas Opitz"],
+  "authors": [
+   "Jonathan Koh",
+   "Thomas Opitz"
+  ],
   "journal": "JRSS A",
   "date": "2025-07",
   "source_url": "https://arxiv.org/pdf/2312.01870",
@@ -89,31 +92,70 @@
    {
     "id": "C1",
     "text": "Spatiotemporal Bayesian hierarchical model sharing latent niche, effort and arrival fields across Poisson, binomial and GEV layers to bias-correct first arrival dates at infinite effort",
-    "error_source": ["REP.selection.nonprob", "REP.integration"],
-    "structure": ["S.estimation", "S.identification"],
-    "regime": ["R.nonprobability", "R.multisource"],
-    "methods": ["EST.model.spatial", "EST.model.multilevel", "COMP.mcmc"],
-    "estimands": ["E.prediction"],
-    "assumptions": ["A.correct_spec", "A.no_classification_error", "A.stationary"],
-    "datasets": ["eBird Basic Dataset (public)", "North American Breeding Bird Survey (public)"]
+    "error_source": [
+     "REP.selection.nonprob",
+     "REP.integration"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.identification"
+    ],
+    "regime": [
+     "R.nonprobability",
+     "R.multisource"
+    ],
+    "methods": [
+     "EST.model.spatial",
+     "EST.model.multilevel",
+     "COMP.mcmc"
+    ],
+    "estimands": [
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.no_classification_error",
+     "A.stationary"
+    ],
+    "datasets": [
+     "eBird Basic Dataset (public)",
+     "North American Breeding Bird Survey (public)"
+    ]
    },
    {
     "id": "C2",
     "text": "Saturating nonlinear sharing function for effort and Vecchia-approximated MALA MCMC sampler for latent Gaussian fields in a spatial extremes model",
-    "error_source": ["NA"],
-    "structure": ["S.computation"],
-    "regime": ["R.nonprobability"],
-    "methods": ["COMP.mcmc", "EST.model.spatial"],
-    "estimands": ["E.prediction"],
-    "assumptions": ["A.gaussian"],
-    "datasets": ["eBird Basic Dataset (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.computation"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "COMP.mcmc",
+     "EST.model.spatial"
+    ],
+    "estimands": [
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.gaussian"
+    ],
+    "datasets": [
+     "eBird Basic Dataset (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Higher sampling effort is associated with earlier observed first arrival dates, with positive preference and mostly negative activity sharing parameters",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -121,7 +163,10 @@
    {
     "id": "CL2",
     "text": "The latent components (niche, effort, arrival location and scale) are identifiable and recovered essentially without bias",
-    "properties": ["P.identifiability", "P.consistency"],
+    "properties": [
+     "P.identifiability",
+     "P.consistency"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C1"
@@ -129,7 +174,9 @@
    {
     "id": "CL3",
     "text": "Predicting at near-infinite sampling effort yields bias-corrected true first arrival dates",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -137,7 +184,10 @@
    {
     "id": "CL4",
     "text": "Vecchia approximation with five neighbours is adequate for the latent fields",
-    "properties": ["P.scalability", "P.stability"],
+    "properties": [
+     "P.scalability",
+     "P.stability"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C2"
@@ -147,31 +197,46 @@
    {
     "id": "L1",
     "text": "No external validation of bias-corrected dates; extrapolation to infinite effort lies outside observed effort range",
-    "concerns": ["P.validity", "A.correct_spec"],
+    "concerns": [
+     "P.validity",
+     "A.correct_spec"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Detectability is confounded with niche, and pseudo-absences treat nondetection as absence",
-    "concerns": ["A.no_classification_error", "A.truthful_reports"],
+    "concerns": [
+     "A.no_classification_error",
+     "A.truthful_reports"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Identifiability checked only by simulation from the fitted model class; no theory and no misspecified effort link",
-    "concerns": ["P.identifiability", "A.correct_spec"],
+    "concerns": [
+     "P.identifiability",
+     "A.correct_spec"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "GEV approximation to minima of few dependent dates in pixel-years with small counts; pixel-years without sightings dropped",
-    "concerns": ["A.independent_units", "A.ignorable"],
+    "concerns": [
+     "A.independent_units",
+     "A.ignorable"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L5",
     "text": "Residual MCMC autocorrelation, no effective sample size reported, and no multiplicity or spatial adjustment for land-cover correlations",
-    "concerns": ["P.test_validity", "P.stability"],
+    "concerns": [
+     "P.test_validity",
+     "P.stability"
+    ],
     "contribution": "C2"
    }
   ],
@@ -179,61 +244,138 @@
    {
     "id": "Q1",
     "text": "Fisher-information or profile-likelihood analysis of the saturating link g: show when the bound x_bound and the effort offset theta_eff are separately identifiable as a function of the observed range of effort, and the loss of identifiability when effort never nears saturation",
-    "structure": ["S.identification"],
-    "error_source": ["REP.selection.nonprob"],
-    "uses": ["COMP.asymptotic", "EVAL.simulation"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.correct_spec"],
-    "targets": ["E.prediction"],
-    "tests": ["CL2"],
-    "resolves": ["L3"]
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "REP.selection.nonprob"
+    ],
+    "uses": [
+     "COMP.asymptotic",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q2",
     "text": "Simulation with a data-generating process where the true first arrival is known, effort-dependent detection follows an alternative (non-saturating, or observer-learning) form, and checking bias and 95% interval coverage of the infinite-effort prediction under link misspecification",
-    "structure": ["S.robustness"],
-    "error_source": ["REP.selection.nonprob"],
-    "uses": ["EVAL.simulation", "TEST.sensitivity"],
-    "proves": ["P.coverage", "P.stability"],
-    "relaxes": ["A.correct_spec"],
-    "targets": ["E.prediction"],
-    "tests": ["CL3"],
-    "resolves": ["L1"]
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [
+     "REP.selection.nonprob"
+    ],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.coverage",
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q3",
     "text": "Closed-form bias of the GEV-fitted minimum for a random number N of dated sightings (order-statistic distribution under Poisson N with effort-dependent rate) versus the GEV limit, showing how bias depends on N and the lower-tail shape",
-    "structure": ["S.estimation"],
-    "error_source": ["REP.selection.nonprob"],
-    "uses": ["COMP.asymptotic", "EVAL.simulation"],
-    "proves": ["P.consistency"],
-    "relaxes": ["A.independent_units"],
-    "targets": ["E.prediction"],
-    "tests": ["CL1"],
-    "resolves": ["L4"]
+    "structure": [
+     "S.estimation"
+    ],
+    "error_source": [
+     "REP.selection.nonprob"
+    ],
+    "uses": [
+     "COMP.asymptotic",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q4",
     "text": "Reanalysis of the public eBird and BBS data with effective sample size and Monte Carlo standard errors, and spatially adjusted (effective degrees of freedom) tests with Holm or Benjamini-Hochberg correction for the land-cover correlations and sharing parameters across ten species",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity", "EST.variance"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.multiplicity",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL1"],
-    "resolves": ["L5"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L5"
+    ]
    },
    {
     "id": "Q5",
     "text": "Simulation comparing Vecchia neighbour sizes k = 5, 10, 20 against exact GP likelihood on a reduced grid, reporting error in posterior means of latent fields and in credible interval coverage",
-    "structure": ["S.computation"],
+    "structure": [
+     "S.computation"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "COMP.mcmc"],
-    "proves": ["P.coverage", "P.scalability"],
+    "uses": [
+     "EVAL.simulation",
+     "COMP.mcmc"
+    ],
+    "proves": [
+     "P.coverage",
+     "P.scalability"
+    ],
     "relaxes": [],
-    "targets": ["E.prediction"],
-    "tests": ["CL4"],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL4"
+    ],
     "resolves": []
    }
   ]

@@ -3,7 +3,11 @@
   "paper_id": "jrsssa-qnae137",
   "doi": "10.1093/jrsssa/qnae137",
   "title": "On the convergence of credit risk in current consumer automobile loans",
-  "authors": ["Jackson P. Lautier", "Vladimir Pozdnyakov", "Jun Yan"],
+  "authors": [
+   "Jackson P. Lautier",
+   "Vladimir Pozdnyakov",
+   "Jun Yan"
+  ],
   "journal": "JRSS A",
   "date": "2026-01",
   "source_url": "https://arxiv.org/pdf/2211.09176",
@@ -35,31 +39,71 @@
    {
     "id": "C1",
     "text": "Discrete-time cause-specific hazard estimator under left truncation and right censoring for ABS loan data, with asymptotic normality and a confidence interval overlap rule to date convergence of default hazards between risk bands",
-    "error_source": ["REP.selection"],
-    "structure": ["S.uncertainty", "S.decision"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EST", "COMP.asymptotic", "TEST.classical"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.independent_units", "A.ignorable", "A.stationary"],
-    "datasets": ["SEC EDGAR Reg AB II auto ABS loan-level data, 2017 and 2019 issuance (public)"]
+    "error_source": [
+     "REP.selection"
+    ],
+    "structure": [
+     "S.uncertainty",
+     "S.decision"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EST",
+     "COMP.asymptotic",
+     "TEST.classical"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.independent_units",
+     "A.ignorable",
+     "A.stationary"
+    ],
+    "datasets": [
+     "SEC EDGAR Reg AB II auto ABS loan-level data, 2017 and 2019 issuance (public)"
+    ]
    },
    {
     "id": "C2",
     "text": "Empirical application: convergence matrix of default hazards across five APR-defined risk bands, COVID, collateral and issuer sensitivity, refinance savings and lender return calculations",
-    "error_source": ["REP.selection", "MEAS.validity"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EVAL.descriptive", "EST"],
-    "estimands": ["E.prediction"],
-    "assumptions": ["A.proxy_valid", "A.stationary"],
-    "datasets": ["SEC EDGAR Reg AB II auto ABS loan-level data, 2017 and 2019 issuance (public)", "Manheim Used Auto Price Index (proprietary index, published series)"]
+    "error_source": [
+     "REP.selection",
+     "MEAS.validity"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EVAL.descriptive",
+     "EST"
+    ],
+    "estimands": [
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.proxy_valid",
+     "A.stationary"
+    ],
+    "datasets": [
+     "SEC EDGAR Reg AB II auto ABS loan-level data, 2017 and 2019 issuance (public)",
+     "Manheim Used Auto Price Index (proprietary index, published series)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "The hazard estimators are consistent, asymptotically normal and independent across ages",
-    "properties": ["P.consistency", "P.coverage"],
+    "properties": [
+     "P.consistency",
+     "P.coverage"
+    ],
     "evidence": "proof",
     "status": "asserted",
     "contribution": "C1"
@@ -67,7 +111,10 @@
    {
     "id": "CL2",
     "text": "Overlap of confidence intervals at an age identifies that default hazards of two risk bands have converged",
-    "properties": ["P.test_validity", "P.power"],
+    "properties": [
+     "P.test_validity",
+     "P.power"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -75,7 +122,10 @@
    {
     "id": "CL3",
     "text": "Default risk of all current risk bands converges before term, and this is not explained by COVID-19, collateral type or originator",
-    "properties": ["P.stability", "P.generalizability"],
+    "properties": [
+     "P.stability",
+     "P.generalizability"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -83,7 +133,10 @@
    {
     "id": "CL4",
     "text": "Borrowers in non-super-prime bands delay credit-based refinancing and forgo savings, with near-prime and prime losing most",
-    "properties": ["P.validity", "P.reporting"],
+    "properties": [
+     "P.validity",
+     "P.reporting"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -93,31 +146,44 @@
    {
     "id": "L1",
     "text": "Failure to reject equality is read as convergence; no equivalence margin, power or size analysis, and risk sets shrink with age",
-    "concerns": ["P.power", "P.test_validity"],
+    "concerns": [
+     "P.power",
+     "P.test_validity"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Tests at every age and for ten band pairs with a two-consecutive-month rule have no multiplicity control",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Independence of loan lifetime and entry time into the ABS is argued, not tested; calendar-time shocks (COVID) are confounded with loan age and cohort",
-    "concerns": ["A.ignorable", "A.stationary"],
+    "concerns": [
+     "A.ignorable",
+     "A.stationary"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Risk bands defined by APR are confounded with issuer and pool, and independence of loans within pools is assumed",
-    "concerns": ["A.proxy_valid", "A.independent_units"],
+    "concerns": [
+     "A.proxy_valid",
+     "A.independent_units"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L5",
     "text": "Sample sizes, savings ranges and convergence ages are reported inconsistently between abstract, text, captions and tables",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C2"
    }
   ],
@@ -125,62 +191,132 @@
    {
     "id": "Q1",
     "text": "Simulation of the false-convergence rate and power of the 95% interval overlap rule versus a TOST equivalence test on the hazard ratio, as a function of risk set size and default count, using the paper's discrete hazard and truncation structure",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.equivalence", "EVAL.simulation"],
-    "proves": ["P.test_validity", "P.power"],
+    "uses": [
+     "TEST.equivalence",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.test_validity",
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL2"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Familywise error of the two-consecutive-month convergence rule across about 45 ages and ten band pairs, and a Holm or simultaneous-band version with controlled error",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity", "EVAL.simulation"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.multiplicity",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL2"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Bounds on cause-specific hazards, and hence on the convergence age, when loan lifetime and trust entry are dependent within a stated sensitivity range",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
-    "proves": ["P.identifiability", "P.stability"],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
-    "resolves": ["L3"]
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.identifiability",
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Show by simulation that a calendar-time shock with age-specific exposure produces apparent hazard convergence between bands under a discrete-time hazard model with no true age effect, and state the identification constraint needed to separate age from period",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["EST.model.glm", "EVAL.simulation"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.stationary"],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
-    "resolves": ["L3"]
+    "uses": [
+     "EST.model.glm",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.stationary"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q5",
     "text": "Recompute Table 3 savings from the printed balances, payments and APRs by amortisation arithmetic and reconcile them with the abstract, introduction and Section 4.2 ranges",
-    "structure": ["S.descriptive"],
+    "structure": [
+     "S.descriptive"
+    ],
     "error_source": [],
-    "uses": ["EVAL.descriptive"],
-    "proves": ["P.reporting"],
+    "uses": [
+     "EVAL.descriptive"
+    ],
+    "proves": [
+     "P.reporting"
+    ],
     "relaxes": [],
-    "targets": ["E.prediction"],
-    "tests": ["CL4"],
-    "resolves": ["L5"]
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L5"
+    ]
    }
   ]
  }

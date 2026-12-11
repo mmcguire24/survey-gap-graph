@@ -3,7 +3,11 @@
   "paper_id": "jrsssa-qnaf052",
   "doi": "10.1093/jrsssa/qnaf052",
   "title": "The short-term association between environmental variables and mortality: evidence from Europe",
-  "authors": ["Jens Robben", "Katrien Antonio", "Torsten Kleinow"],
+  "authors": [
+   "Jens Robben",
+   "Katrien Antonio",
+   "Torsten Kleinow"
+  ],
   "journal": "JRSS A",
   "date": "2026-04",
   "source_url": "https://pure.uva.nl/ws/files/324049833/qnaf052.pdf",
@@ -86,31 +90,70 @@
    {
     "id": "C1",
     "text": "(vocab proposal: gradient boosting trees, nearest EST.model.trees) Penalized Poisson Serfling baseline with neighbour-smoothness penalty, and an XGBoost excess-mortality model on gridded environmental anomalies and extreme indices for over 550 European NUTS 3 regions",
-    "error_source": ["NA"],
-    "structure": ["S.estimation"],
-    "regime": ["R.aggregate"],
-    "methods": ["EST.model.trees", "EST.model.spatial"],
-    "estimands": ["E.association", "E.prediction"],
-    "assumptions": ["A.correct_spec", "A.stationary"],
-    "datasets": ["Eurostat weekly deaths by NUTS 3 (public)", "E-OBS gridded weather (public)", "CAMS European air quality reanalysis (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "EST.model.trees",
+     "EST.model.spatial",
+     "EST.model.ml"
+    ],
+    "estimands": [
+     "E.association",
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.stationary"
+    ],
+    "datasets": [
+     "Eurostat weekly deaths by NUTS 3 (public)",
+     "E-OBS gridded weather (public)",
+     "CAMS European air quality reanalysis (public)"
+    ]
    },
    {
     "id": "C2",
     "text": "Interpretation of the fitted model by feature importance, ALE main, regional and interaction effects with bootstrap intervals, and a descriptive harvesting analysis",
-    "error_source": ["NA"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.aggregate"],
-    "methods": ["EVAL.descriptive", "EST.variance"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.independent_units"],
-    "datasets": ["Eurostat weekly deaths by NUTS 3 (public)", "E-OBS gridded weather (public)", "CAMS European air quality reanalysis (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "EVAL.descriptive",
+     "EST.variance"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.independent_units"
+    ],
+    "datasets": [
+     "Eurostat weekly deaths by NUTS 3 (public)",
+     "E-OBS gridded weather (public)",
+     "CAMS European air quality reanalysis (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Temperature-related features are the most influential in explaining weekly mortality deviations from the baseline",
-    "properties": ["P.stability"],
+    "properties": [
+     "P.stability"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -118,7 +161,10 @@
    {
     "id": "CL2",
     "text": "ALE effects of hot-week and cold-week indices are statistically significant according to 95% bootstrap intervals",
-    "properties": ["P.coverage", "P.test_validity"],
+    "properties": [
+     "P.coverage",
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -126,7 +172,10 @@
    {
     "id": "CL3",
     "text": "Environmental features improve one-year-ahead deviance in about 55% of regions, more in the south than the north",
-    "properties": ["P.generalizability", "P.test_validity"],
+    "properties": [
+     "P.generalizability",
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -134,7 +183,10 @@
    {
     "id": "CL4",
     "text": "A harvesting effect exists after hot weeks (about 5% fewer deaths than baseline after a hot week followed by a normal week)",
-    "properties": ["P.causal", "P.coverage"],
+    "properties": [
+     "P.causal",
+     "P.coverage"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -144,31 +196,46 @@
    {
     "id": "L1",
     "text": "Row-resampling bootstrap ignores dependence across weeks and neighbouring regions and holds tuning fixed, so intervals and significance statements may be too narrow",
-    "concerns": ["A.independent_units", "P.coverage"],
+    "concerns": [
+     "A.independent_units",
+     "P.coverage"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L2",
     "text": "Baseline is fitted on the same years as the environmental signal and treated as known; its uncertainty and possible absorption of environmental effects are not assessed",
-    "concerns": ["A.correct_spec", "P.consistency"],
+    "concerns": [
+     "A.correct_spec",
+     "P.consistency"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Back-test uses one year, with no test or multiplicity control for the share of regions that benefit",
-    "concerns": ["P.test_validity", "P.generalizability"],
+    "concerns": [
+     "P.test_validity",
+     "P.generalizability"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Harvesting grid means are reported without intervals or cell counts, and the deficit may reflect baseline mis-specification",
-    "concerns": ["P.causal", "A.correct_spec"],
+    "concerns": [
+     "P.causal",
+     "A.correct_spec"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L5",
     "text": "Influenza and cause-specific mortality are omitted and relationship assumed stable over time; associations are not causal",
-    "concerns": ["A.stationary", "P.causal"],
+    "concerns": [
+     "A.stationary",
+     "P.causal"
+    ],
     "contribution": "C1"
    }
   ],
@@ -176,50 +243,110 @@
    {
     "id": "Q1",
     "text": "Simulate spatio-temporally dependent Poisson-type weekly counts on a region adjacency graph with a known environmental effect and compare coverage of row-resampling bootstrap against block (time) and spatial-block bootstrap intervals for ALE main effects and gain importance",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EST.variance", "EVAL.simulation"],
-    "proves": ["P.coverage"],
-    "relaxes": ["A.independent_units"],
-    "targets": ["E.association"],
-    "tests": ["CL2"],
-    "resolves": ["L1"]
+    "uses": [
+     "EST.variance",
+     "EVAL.simulation",
+     "EST.variance.robust"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Simulate a data-generating process with heat-wave excess mortality and no true harvesting, fit the Fourier-trend baseline on the full period, and measure the spurious deficit in grid-cell mean excess death proportion after a hot week; derive the bias of baseline-then-residual estimation against joint fitting",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "TEST.sensitivity"],
-    "proves": ["P.consistency"],
-    "relaxes": ["A.correct_spec"],
-    "targets": ["E.association"],
-    "tests": ["CL4"],
-    "resolves": ["L2", "L4"]
+    "uses": [
+     "EVAL.simulation",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L2",
+     "L4"
+    ]
    },
    {
     "id": "Q3",
     "text": "Using the public Eurostat, E-OBS and CAMS data and the authors' code, test per-region deviance improvement in the 2019 back-test with a Diebold-Mariano type statistic and Benjamini-Hochberg control, then repeat for rolling origins 2017-2019 to see whether the 55% share is distinguishable from chance",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.multiplicity",
+     "EVAL.forecast"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.prediction"],
-    "tests": ["CL3"],
-    "resolves": ["L3"]
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Show by simulation how overdispersed negative-binomial weekly counts distort UBRE-selected smoothing parameters and Poisson-loss tuning in the penalized baseline, and compare with a quasi-likelihood or negative-binomial penalized fit",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.model.spatial"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.correct_spec"],
-    "targets": ["E.prediction"],
-    "tests": ["CL1"],
-    "resolves": ["L2"]
+    "uses": [
+     "EVAL.simulation",
+     "EST.model.spatial"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L2"
+    ]
    }
   ]
  }

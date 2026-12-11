@@ -3,7 +3,11 @@
   "paper_id": "jrsssa-qnae051",
   "doi": "10.1093/jrsssa/qnae051",
   "title": "Estimating the proportion of modern contraceptives supplied by the public and private sectors using a Bayesian hierarchical penalized spline model",
-  "authors": ["Hannah Comiskey", "Leontine Alkema", "Niamh Cahill"],
+  "authors": [
+   "Hannah Comiskey",
+   "Leontine Alkema",
+   "Niamh Cahill"
+  ],
   "journal": "JRSS A",
   "date": "2025-04",
   "source_url": "https://mural.maynoothuniversity.ie/id/eprint/18657/1/qnae051.pdf",
@@ -35,20 +39,44 @@
    {
     "id": "C1",
     "text": "Hierarchical penalized spline random-walk model with cross-method correlated changes and delta-method survey error, giving annual estimates and projections of sector supply shares by country and method",
-    "error_source": ["NA"],
-    "structure": ["S.estimation", "S.uncertainty"],
-    "regime": ["R.probability", "R.aggregate"],
-    "methods": ["EST.model.multilevel", "EST.model.spatial", "COMP.mcmc"],
-    "estimands": ["E.composition", "E.prediction"],
-    "assumptions": ["A.known_sampling_variance", "A.stationary", "A.truthful_reports"],
-    "datasets": ["DHS microdata, 30 countries, 1461 observations (public after registration)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.uncertainty"
+    ],
+    "regime": [
+     "R.probability",
+     "R.aggregate"
+    ],
+    "methods": [
+     "EST.model.multilevel",
+     "EST.model.spatial",
+     "COMP.mcmc"
+    ],
+    "estimands": [
+     "E.composition",
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.known_sampling_variance",
+     "A.stationary",
+     "A.truthful_reports"
+    ],
+    "datasets": [
+     "DHS microdata, 30 countries, 1461 observations (public after registration)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "The model is well calibrated and has lower RMSE for left-out observations than simpler alternatives",
-    "properties": ["P.efficiency", "P.coverage"],
+    "properties": [
+     "P.efficiency",
+     "P.coverage"
+    ],
     "evidence": "application",
     "status": "asserted",
     "contribution": "C1"
@@ -56,7 +84,9 @@
    {
     "id": "CL2",
     "text": "Imposing correlation between changes across methods improves estimates where data are limited",
-    "properties": ["P.efficiency"],
+    "properties": [
+     "P.efficiency"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -64,7 +94,9 @@
    {
     "id": "CL3",
     "text": "The hierarchical structure absorbs spatial residual dependence between countries",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "none",
     "status": "asserted",
     "contribution": "C1"
@@ -74,25 +106,36 @@
    {
     "id": "L1",
     "text": "Cross-method correlations are estimated in a first-stage fit and plugged in as fixed values, and they are weak (at most 0.17)",
-    "concerns": ["P.coverage", "A.independent_units"],
+    "concerns": [
+     "P.coverage",
+     "A.independent_units"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "DHS linearization variances are treated as known, with the logit delta method applied to shares from as few as 20 women",
-    "concerns": ["A.known_sampling_variance", "P.coverage"],
+    "concerns": [
+     "A.known_sampling_variance",
+     "P.coverage"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Projections assume zero drift past the last survey; interval coverage at long horizons is not shown in the main text",
-    "concerns": ["A.stationary", "P.coverage"],
+    "concerns": [
+     "A.stationary",
+     "P.coverage"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Validation results and spatial dependence checks are not reported in the main text, and counts in the text and tables disagree (54% vs 46%, Table 2 rows not summing to 100)",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    }
   ],
@@ -100,62 +143,126 @@
    {
     "id": "Q1",
     "text": "Simulation of rolling-origin projections under a data-generating process with drift and varying horizon (1 to 15 years from last survey): coverage and RMSE of the constant-projection random-walk model versus a model with a local linear trend",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.model.multilevel"],
-    "proves": ["P.coverage", "P.efficiency"],
-    "relaxes": ["A.stationary"],
-    "targets": ["E.prediction"],
-    "tests": ["CL1"],
-    "resolves": ["L3"]
+    "uses": [
+     "EVAL.simulation",
+     "EST.model.multilevel"
+    ],
+    "proves": [
+     "P.coverage",
+     "P.efficiency"
+    ],
+    "relaxes": [
+     "A.stationary"
+    ],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q2",
     "text": "Closed-form prior predictive variance of the share at horizon h under the first-order random walk anchored at the last survey, as a function of the smoothness SD and knot spacing, and its comparison with the zero-change median used for projections",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["THEORY", "EST.model.spatial"],
-    "proves": ["P.coverage"],
+    "uses": [
+     "THEORY",
+     "EST.model.spatial"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
     "relaxes": [],
-    "targets": ["E.prediction"],
+    "targets": [
+     "E.prediction"
+    ],
     "tests": [],
-    "resolves": ["L3"]
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q3",
     "text": "Simulation comparing plug-in posterior-mean correlation between methods with a joint LKJ prior on the correlation matrix: MSE and coverage of coefficient changes when true correlations are 0, 0.17 and 0.6",
-    "structure": ["S.estimation"],
+    "structure": [
+     "S.estimation"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "COMP.mcmc"],
-    "proves": ["P.efficiency", "P.coverage"],
+    "uses": [
+     "EVAL.simulation",
+     "COMP.mcmc"
+    ],
+    "proves": [
+     "P.efficiency",
+     "P.coverage"
+    ],
     "relaxes": [],
-    "targets": ["E.composition"],
-    "tests": ["CL2"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q4",
     "text": "Simulation of the accuracy of the logit delta-method variance for cluster-sample shares with 20 to 100 women and true shares from 0.02 to 0.98, with and without treating the variance as known (generalized variance smoothing)",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.sae"],
-    "proves": ["P.coverage"],
-    "relaxes": ["A.known_sampling_variance"],
-    "targets": ["E.composition"],
+    "uses": [
+     "EVAL.simulation",
+     "EST.sae"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.known_sampling_variance"
+    ],
+    "targets": [
+     "E.composition"
+    ],
     "tests": [],
-    "resolves": ["L2"]
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q5",
     "text": "Recompute from the public DHS microdata the share of countries with a survey after 2015 and the Table 2 row sums with rounding, and check variance outputs for consistency with the posterior samples released in the mcmsupply package",
-    "structure": ["S.descriptive"],
+    "structure": [
+     "S.descriptive"
+    ],
     "error_source": [],
-    "uses": ["EVAL.descriptive"],
-    "proves": ["P.reporting"],
+    "uses": [
+     "EVAL.descriptive"
+    ],
+    "proves": [
+     "P.reporting"
+    ],
     "relaxes": [],
-    "targets": ["E.composition"],
+    "targets": [
+     "E.composition"
+    ],
     "tests": [],
-    "resolves": ["L4"]
+    "resolves": [
+     "L4"
+    ]
    }
   ]
  }

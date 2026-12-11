@@ -3,7 +3,10 @@
   "paper_id": "jrsssa-qnae116",
   "doi": "10.1093/jrsssa/qnae116",
   "title": "A statistical assessment of influenza intensity thresholds from the moving epidemic and WHO methods",
-  "authors": ["Johannes Bracher", "Jonas M. Littek"],
+  "authors": [
+   "Johannes Bracher",
+   "Jonas M. Littek"
+  ],
   "journal": "JRSS A",
   "date": "2025-10",
   "source_url": "https://www.medrxiv.org/content/medrxiv/early/2021/06/24/2021.06.22.21259305.full.pdf",
@@ -35,23 +38,61 @@
    {
     "id": "C1",
     "text": "Seasonal block bootstrap on four national influenza series showing thresholds from the MEM default (log, n = 30/m) rise with the number of seasons and over-flag high and very high intensity for small m; recommendation of n = 1 with log transformation",
-    "error_source": ["NA"],
-    "structure": ["S.decision", "S.robustness"],
-    "regime": ["R.aggregate", "R.synthetic"],
-    "methods": ["EVAL.simulation", "THEORY.decision"],
-    "estimands": ["E.composition"],
-    "assumptions": ["A.stationary", "A.independent_units", "A.gaussian"],
-    "datasets": ["Reseau Sentinelles France ILI 1985-2019 (public)", "Spain influenza surveillance weekly confirmed cases 1998-2019 (public, from graphs)", "Swiss ILI 2000-2016 (public)", "US CDC wILI 1998-2017 (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.decision",
+     "S.robustness"
+    ],
+    "regime": [
+     "R.aggregate",
+     "R.synthetic"
+    ],
+    "methods": [
+     "EVAL.simulation",
+     "THEORY.decision",
+     "EST.variance.robust"
+    ],
+    "estimands": [
+     "E.composition"
+    ],
+    "assumptions": [
+     "A.stationary",
+     "A.independent_units",
+     "A.gaussian"
+    ],
+    "datasets": [
+     "Reseau Sentinelles France ILI 1985-2019 (public)",
+     "Spain influenza surveillance weekly confirmed cases 1998-2019 (public, from graphs)",
+     "Swiss ILI 2000-2016 (public)",
+     "US CDC wILI 1998-2017 (public)"
+    ]
    },
    {
     "id": "C2",
     "text": "Analytical approximation of expected thresholds from the means and covariances of the n largest values per season, explaining the downward bias for n > 1 and the interpretation of the thresholds as prediction rather than confidence intervals",
-    "error_source": ["NA"],
-    "structure": ["S.decision"],
-    "regime": ["R.aggregate"],
-    "methods": ["COMP.asymptotic", "THEORY.decision"],
-    "estimands": ["E.composition"],
-    "assumptions": ["A.stationary", "A.gaussian", "A.independent_units"],
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.decision"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "COMP.asymptotic",
+     "THEORY.decision"
+    ],
+    "estimands": [
+     "E.composition"
+    ],
+    "assumptions": [
+     "A.stationary",
+     "A.gaussian",
+     "A.independent_units"
+    ],
     "datasets": []
    }
   ],
@@ -59,7 +100,9 @@
    {
     "id": "CL1",
     "text": "A log transformation yields thresholds closer to nominal exceedance rates than no transformation",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C1"
@@ -67,7 +110,9 @@
    {
     "id": "CL2",
     "text": "With n = 30/m thresholds increase in m and are too low for few seasons, so too many peaks are flagged high or very high",
-    "properties": ["P.classification_error"],
+    "properties": [
+     "P.classification_error"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C1"
@@ -75,7 +120,9 @@
    {
     "id": "CL3",
     "text": "With n = 1 the mean thresholds approximately achieve the intended 60%/10%/2.5% exceedance of season peaks",
-    "properties": ["P.classification_error"],
+    "properties": [
+     "P.classification_error"
+    ],
     "evidence": "proof",
     "status": "asserted",
     "contribution": "C2"
@@ -83,7 +130,9 @@
    {
     "id": "CL4",
     "text": "The analytical approximation of mean thresholds agrees very well with simulation",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C2"
@@ -93,25 +142,35 @@
    {
     "id": "L1",
     "text": "Seasons are treated as independent draws from one process, although subtype alternation and immunity create dependence and drift",
-    "concerns": ["A.independent_units", "A.stationary"],
+    "concerns": [
+     "A.independent_units",
+     "A.stationary"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Class shares are computed on the same historical peaks that were resampled, so there is no held-out season evaluation and no Monte Carlo error is reported",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Thresholds use a normal plug-in with sample sd rather than a prediction interval with small-sample correction; exceedance for new peaks is not guaranteed even with n = 1 and the thresholds are highly variable for m between 5 and 10",
-    "concerns": ["A.gaussian", "P.classification_error"],
+    "concerns": [
+     "A.gaussian",
+     "P.classification_error"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L4",
     "text": "Only four countries with different indicators, one series digitized from graphs; generalization to other regions and diseases untested",
-    "concerns": ["P.generalizability"],
+    "concerns": [
+     "P.generalizability"
+    ],
     "contribution": "C1"
    }
   ],
@@ -119,49 +178,112 @@
    {
     "id": "Q1",
     "text": "Derive the exact exceedance probability of a new peak for the plug-in threshold ybar + z s with n = 1 under normal peaks (a noncentral-t expression in m) and the t-based prediction-interval correction ybar + t_{m-1,alpha} s sqrt(1+1/m) that achieves the nominal 40/10/2.5 percentile exceedance; tabulate the gap for m = 5,...,15",
-    "structure": ["S.decision"],
-    "error_source": ["NA"],
-    "uses": ["THEORY.decision", "COMP.asymptotic"],
-    "proves": ["P.classification_error"],
-    "relaxes": ["A.gaussian"],
-    "targets": ["E.composition"],
-    "tests": ["CL3"],
-    "resolves": ["L3"]
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "THEORY.decision",
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.classification_error"
+    ],
+    "relaxes": [
+     "A.gaussian"
+    ],
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q2",
     "text": "Leave-one-season-out replication of the four-variant comparison on the public France, Switzerland and US series, scoring the class of each held-out season peak with thresholds from m earlier seasons, with Monte Carlo standard errors for 500 replications",
-    "structure": ["S.uncertainty"],
-    "error_source": ["NA"],
-    "uses": ["EVAL.simulation", "EVAL.descriptive"],
-    "proves": ["P.reporting", "P.classification_error"],
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "EVAL.simulation",
+     "EVAL.descriptive"
+    ],
+    "proves": [
+     "P.reporting",
+     "P.classification_error"
+    ],
     "relaxes": [],
-    "targets": ["E.composition"],
-    "tests": ["CL1", "CL2"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [
+     "CL1",
+     "CL2"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Simulation with a serially dependent season-peak process (AR(1) on log peaks, alternating subtype regimes) to quantify how dependence changes the variance and exceedance rates of n = 1 log-scale thresholds",
-    "structure": ["S.robustness"],
-    "error_source": ["NA"],
-    "uses": ["EVAL.simulation", "TEST.sensitivity"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.independent_units", "A.stationary"],
-    "targets": ["E.composition"],
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.independent_units",
+     "A.stationary"
+    ],
+    "targets": [
+     "E.composition"
+    ],
     "tests": [],
-    "resolves": ["L1"]
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q4",
     "text": "Closed-form bound on E(S^2) and E(q_alpha) as a function of n from order-statistic moments, proving that E(Ybar) is decreasing in n and giving conditions under which thresholds for n > 1 lie below those for n = 1",
-    "structure": ["S.decision"],
-    "error_source": ["NA"],
-    "uses": ["THEORY.decision", "COMP.asymptotic"],
-    "proves": ["P.classification_error"],
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "THEORY.decision",
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.classification_error"
+    ],
     "relaxes": [],
-    "targets": ["E.composition"],
-    "tests": ["CL2"],
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [
+     "CL2"
+    ],
     "resolves": []
    }
   ]

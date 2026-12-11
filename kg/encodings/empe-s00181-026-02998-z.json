@@ -16,17 +16,19 @@
     "S.robustness"
    ],
    "regime": [
-    "R.aggregate"
+    "R.aggregate",
+    "R.timeseries"
    ],
    "methods": [
     "EST.model.glm",
-    "EVAL.descriptive"
+    "EVAL.descriptive",
+    "EST.model.timeseries"
    ],
    "estimands": [
     "E.prediction"
    ],
    "assumptions": [
-    "A.stationary",
+    "A.ts_stationary",
     "A.gaussian",
     "A.correct_spec"
    ],
@@ -91,7 +93,7 @@
    "id": "L2",
    "text": "Final-vintage data and full-sample seasonal adjustment used instead of real-time vintages; ragged edge fixed at the latest vintage",
    "concerns": [
-    "A.stationary",
+    "A.ts_stationary",
     "P.validity"
    ],
    "contribution": "C1"
@@ -124,7 +126,8 @@
    "error_source": [],
    "uses": [
     "TEST.multiplicity",
-    "TEST.classical"
+    "TEST.classical",
+    "EVAL.forecast"
    ],
    "proves": [
     "P.test_validity"
@@ -148,7 +151,8 @@
    ],
    "error_source": [],
    "uses": [
-    "EVAL.simulation"
+    "EVAL.simulation",
+    "EVAL.forecast"
    ],
    "proves": [
     "P.test_validity"
@@ -176,13 +180,14 @@
    "error_source": [],
    "uses": [
     "TEST.sensitivity",
-    "TEST.permutation"
+    "TEST.permutation",
+    "EVAL.forecast"
    ],
    "proves": [
     "P.stability"
    ],
    "relaxes": [
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "targets": [
     "E.prediction"

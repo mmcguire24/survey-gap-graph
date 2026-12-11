@@ -15,20 +15,21 @@
     "S.estimation"
    ],
    "regime": [
-    "R.aggregate"
+    "R.aggregate",
+    "R.timeseries"
    ],
    "methods": [
     "EST.model.glm",
     "EST.iv"
    ],
    "estimands": [
-    "E.association",
+    "E.parameter",
     "E.prediction"
    ],
    "assumptions": [
     "A.correct_spec",
     "A.exclusion",
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "datasets": [
     "Bank of England MPC forecasts and outturns, 1997 to 2024 (public)"
@@ -44,7 +45,8 @@
     "S.descriptive"
    ],
    "regime": [
-    "R.aggregate"
+    "R.aggregate",
+    "R.timeseries"
    ],
    "methods": [
     "EVAL.descriptive"
@@ -53,7 +55,7 @@
     "E.prediction"
    ],
    "assumptions": [
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "datasets": [
     "Bank of England MPC forecasts and outturns, 1997 to 2024 (public)"
@@ -69,17 +71,18 @@
     "S.identification"
    ],
    "regime": [
-    "R.aggregate"
+    "R.aggregate",
+    "R.timeseries"
    ],
    "methods": [
     "EST.model.glm"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.correct_spec",
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "datasets": [
     "Bank of England MPC forecasts and outturns, 1997 to 2024 (public)"
@@ -190,14 +193,15 @@
    "error_source": [],
    "uses": [
     "EVAL.simulation",
-    "EST.variance"
+    "EST.variance",
+    "EST.variance.robust"
    ],
    "proves": [
     "P.coverage"
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL4"
@@ -221,7 +225,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL3"
@@ -240,7 +244,9 @@
    "error_source": [],
    "uses": [
     "TEST.multiplicity",
-    "TEST.classical"
+    "TEST.classical",
+    "EVAL.forecast",
+    "EST.variance.robust"
    ],
    "proves": [
     "P.test_validity"
@@ -300,7 +306,7 @@
     "A.identifying_constraint"
    ],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL3"

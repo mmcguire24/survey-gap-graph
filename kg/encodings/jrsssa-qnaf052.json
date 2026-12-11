@@ -19,7 +19,8 @@
    ],
    "methods": [
     "EST.model.trees",
-    "EST.model.spatial"
+    "EST.model.spatial",
+    "EST.model.ml"
    ],
    "estimands": [
     "E.association",
@@ -166,7 +167,8 @@
    "error_source": [],
    "uses": [
     "EST.variance",
-    "EVAL.simulation"
+    "EVAL.simulation",
+    "EST.variance.robust"
    ],
    "proves": [
     "P.coverage"
@@ -220,7 +222,8 @@
    ],
    "error_source": [],
    "uses": [
-    "TEST.multiplicity"
+    "TEST.multiplicity",
+    "EVAL.forecast"
    ],
    "proves": [
     "P.test_validity"

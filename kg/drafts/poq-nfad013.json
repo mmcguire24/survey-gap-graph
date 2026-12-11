@@ -296,7 +296,8 @@
     "error_source": [],
     "uses": [
      "EVAL.simulation",
-     "EST.variance"
+     "EST.variance",
+     "EST.variance.robust"
     ],
     "proves": [
      "P.coverage",
@@ -322,7 +323,8 @@
     "error_source": [],
     "uses": [
      "TEST.sensitivity",
-     "EVAL.simulation"
+     "EVAL.simulation",
+     "EST.meas_error"
     ],
     "proves": [
      "P.consistency"

@@ -3,7 +3,13 @@
   "paper_id": "jrsssa-qnae089",
   "doi": "10.1093/jrsssa/qnae089",
   "title": "Doubly robust machine learning-based estimation methods for instrumental variables with an application to surgical care for cholecystitis",
-  "authors": ["Kenta Takatsu", "Alexander W. Levis", "Edward Kennedy", "Rachel Kelz", "Luke Keele"],
+  "authors": [
+   "Kenta Takatsu",
+   "Alexander W. Levis",
+   "Edward Kennedy",
+   "Rachel Kelz",
+   "Luke Keele"
+  ],
   "journal": "JRSS A",
   "date": "2025-10",
   "source_url": "https://arxiv.org/pdf/2307.06269",
@@ -35,42 +41,95 @@
    {
     "id": "C1",
     "text": "Doubly robust ML estimator of the LATE with cross-fitting and efficient-influence-function Wald intervals for binary instrument and treatment",
-    "error_source": ["NA"],
-    "structure": ["S.estimation", "S.uncertainty"],
-    "regime": ["R.synthetic"],
-    "methods": ["EST.dr", "EST.iv"],
-    "estimands": ["E.treatment_effect"],
-    "assumptions": ["A.exclusion", "A.overlap", "A.independent_units"],
-    "datasets": ["AMA Physician Masterfile linked to NY, FL, PA discharge claims 2012-2013 (proprietary)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.uncertainty"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "EST.dr",
+     "EST.iv"
+    ],
+    "estimands": [
+     "E.treatment_effect"
+    ],
+    "assumptions": [
+     "A.exclusion",
+     "A.overlap",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "AMA Physician Masterfile linked to NY, FL, PA discharge claims 2012-2013 (proprietary)"
+    ]
    },
    {
     "id": "C2",
     "text": "DR-Learner for conditional LATE with bootstrap intervals, and DR profiling of complier, always-taker and never-taker covariate distributions",
-    "error_source": ["NA"],
-    "structure": ["S.estimation"],
-    "regime": ["R.synthetic"],
-    "methods": ["EST.hte", "EST.dr"],
-    "estimands": ["E.treatment_effect"],
-    "assumptions": ["A.exclusion", "A.overlap"],
-    "datasets": ["AMA Physician Masterfile linked to NY, FL, PA discharge claims 2012-2013 (proprietary)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "EST.hte",
+     "EST.dr"
+    ],
+    "estimands": [
+     "E.treatment_effect"
+    ],
+    "assumptions": [
+     "A.exclusion",
+     "A.overlap"
+    ],
+    "datasets": [
+     "AMA Physician Masterfile linked to NY, FL, PA discharge claims 2012-2013 (proprietary)"
+    ]
    },
    {
     "id": "C3",
     "text": "Sensitivity analysis for the monotonicity assumption through defier share and complier-defier effect gap",
-    "error_source": ["NA"],
-    "structure": ["S.robustness"],
-    "regime": ["R.synthetic"],
-    "methods": ["TEST.sensitivity", "EST.dr"],
-    "estimands": ["E.treatment_effect"],
-    "assumptions": ["A.exclusion"],
-    "datasets": ["AMA Physician Masterfile linked to NY, FL, PA discharge claims 2012-2013 (proprietary)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.robustness"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "TEST.sensitivity",
+     "EST.dr"
+    ],
+    "estimands": [
+     "E.treatment_effect"
+    ],
+    "assumptions": [
+     "A.exclusion"
+    ],
+    "datasets": [
+     "AMA Physician Masterfile linked to NY, FL, PA discharge claims 2012-2013 (proprietary)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "The DRML IV estimator is asymptotically normal at the root-n rate with efficient variance when nuisance product error is o(n^-1/2)",
-    "properties": ["P.consistency", "P.coverage", "P.double_robust"],
+    "properties": [
+     "P.consistency",
+     "P.coverage",
+     "P.double_robust"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C1"
@@ -78,7 +137,9 @@
    {
     "id": "CL2",
     "text": "Nonparametric DRML has lower bias and RMSE than TSLS in a nonlinear data-generating process",
-    "properties": ["P.efficiency"],
+    "properties": [
+     "P.efficiency"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C1"
@@ -86,7 +147,9 @@
    {
     "id": "CL3",
     "text": "Bootstrap intervals from the DR-Learner for the CLATE are valid even without refitting first-stage nuisances",
-    "properties": ["P.coverage"],
+    "properties": [
+     "P.coverage"
+    ],
     "evidence": "none",
     "status": "asserted",
     "contribution": "C2"
@@ -94,7 +157,10 @@
    {
     "id": "CL4",
     "text": "Sign of the surgery effect is robust to reasonable violations of monotonicity",
-    "properties": ["P.stability", "P.causal"],
+    "properties": [
+     "P.stability",
+     "P.causal"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C3"
@@ -102,7 +168,9 @@
    {
     "id": "CL5",
     "text": "Patients over age 70 are more susceptible to adverse events after surgery, which is not what the heatmap discussion describes for non-septic patients",
-    "properties": ["P.reporting"],
+    "properties": [
+     "P.reporting"
+    ],
     "evidence": "none",
     "status": "asserted",
     "contribution": "C2"
@@ -112,31 +180,43 @@
    {
     "id": "L1",
     "text": "CLATE bootstrap intervals assume first-stage nuisance error is negligible and have no coverage theory; ratio of regressions unstable where first stage is weak",
-    "concerns": ["P.coverage"],
+    "concerns": [
+     "P.coverage"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L2",
     "text": "Patients are treated as i.i.d. though clustered within surgeons and hospitals, with TTO a surgeon-level instrument",
-    "concerns": ["A.independent_units", "P.coverage"],
+    "concerns": [
+     "A.independent_units",
+     "P.coverage"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Identification relies on monotonicity and exclusion, untestable and questionable for preference instruments; sensitivity frontier ignores sampling error",
-    "concerns": ["A.exclusion"],
+    "concerns": [
+     "A.exclusion"
+    ],
     "contribution": "C3"
    },
    {
     "id": "L4",
     "text": "Subgroup heterogeneity results are exploratory with no multiplicity control, and continuous-covariate profile densities lack valid inference",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L5",
     "text": "Simulation reports one scenario in the main text and does not study weak instruments or clustering; sample size of application not stated",
-    "concerns": ["P.generalizability"],
+    "concerns": [
+     "P.generalizability",
+     "A.strong_id"
+    ],
     "contribution": "C1"
    }
   ],
@@ -144,62 +224,127 @@
    {
     "id": "Q1",
     "text": "Simulate surgeon-clustered data with a surgeon-level TTO instrument and compare coverage of the patient-level Wald interval with a cluster-robust or surgeon-level cross-fitted interval for the DRML LATE",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.variance"],
-    "proves": ["P.coverage"],
-    "relaxes": ["A.independent_units"],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL1"],
-    "resolves": ["L2"]
+    "uses": [
+     "EVAL.simulation",
+     "EST.variance",
+     "EST.variance.robust"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q2",
     "text": "Simulate coverage of the percentile bootstrap that resamples only the second split for the CLATE, against a full cross-fit bootstrap, as first-stage strength and nuisance rates vary",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.hte"],
-    "proves": ["P.coverage"],
+    "uses": [
+     "EVAL.simulation",
+     "EST.hte"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
     "relaxes": [],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL3"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q3",
     "text": "Derive sharp bounds on the complier effect over the region of (delta1, delta2) with delta1 bounded, including the sampling uncertainty of the first stage, and show when the sign frontier of the plug-in map is conservative",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.exclusion"],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL4"],
-    "resolves": ["L3"]
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.exclusion"
+    ],
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Recompute the identity linking the IV ratio to the complier LATE under defiers and show that the paper's reported thresholds (25% defiers with gap below 10%; 5% defiers with gap up to 50%) are mutually consistent with a first stage of 0.95 minus 0.45 and an IV estimate of about minus 0.04",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["THEORY"],
-    "proves": ["P.reporting"],
+    "uses": [
+     "THEORY"
+    ],
+    "proves": [
+     "P.reporting"
+    ],
     "relaxes": [],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL4"],
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL4"
+    ],
     "resolves": []
    },
    {
     "id": "Q5",
     "text": "Monte Carlo of the ratio-form DR-Learner CLATE with Benjamini-Hochberg correction across subgroup cells, to measure false discovery of spurious effect modifiers when the true CLATE is constant",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "TEST.multiplicity"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.multiplicity"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.treatment_effect"],
+    "targets": [
+     "E.treatment_effect"
+    ],
     "tests": [],
-    "resolves": ["L4"]
+    "resolves": [
+     "L4"
+    ]
    }
   ]
  }

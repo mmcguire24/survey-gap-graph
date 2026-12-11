@@ -3,7 +3,11 @@
   "paper_id": "jae-jae-70087",
   "doi": "10.1002/jae.70087",
   "title": "Small Area Consumption Estimates Combining Survey and Financial Footprints Data",
-  "authors": ["Peter Levell", "Lars P. Nesheim", "Gautam Vyas"],
+  "authors": [
+   "Peter Levell",
+   "Lars P. Nesheim",
+   "Gautam Vyas"
+  ],
   "journal": "Journal of Applied Econometrics",
   "date": "2026-11",
   "source_url": "https://ifs.org.uk/sites/default/files/2026-04/WP202625-Small-area-comsumption-estimates-combining-survey-and-financial-footprints-data.pdf",
@@ -35,42 +39,98 @@
    {
     "id": "C1",
     "text": "Nested error EB estimates of average equivalised consumption for 367 local authority districts using area-level bank outflow and energy covariates, with MSE gain from bank data quantified",
-    "error_source": ["REP.integration"],
-    "structure": ["S.estimation"],
-    "regime": ["R.multisource", "R.probability"],
-    "methods": ["EST.sae", "EST.model.multilevel", "EST.synthesis"],
-    "estimands": ["E.fp_mean", "E.prediction"],
-    "assumptions": ["A.correct_spec", "A.gaussian", "A.ignorable"],
-    "datasets": ["Living Costs and Food Survey 2018-2019 (restricted)", "Annual Population Survey 2018-2019 (restricted)", "FINDS bank account data (restricted)"]
+    "error_source": [
+     "REP.integration"
+    ],
+    "structure": [
+     "S.estimation"
+    ],
+    "regime": [
+     "R.multisource",
+     "R.probability"
+    ],
+    "methods": [
+     "EST.sae",
+     "EST.model.multilevel",
+     "EST.synthesis"
+    ],
+    "estimands": [
+     "E.fp_mean",
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.gaussian",
+     "A.ignorable"
+    ],
+    "datasets": [
+     "Living Costs and Food Survey 2018-2019 (restricted)",
+     "Annual Population Survey 2018-2019 (restricted)",
+     "FINDS bank account data (restricted)"
+    ]
    },
    {
     "id": "C2",
     "text": "Model-based bootstrap and design-based split-sample MSE comparison of EB, regression-synthetic and direct estimators",
-    "error_source": ["NA"],
-    "structure": ["S.uncertainty"],
-    "regime": ["R.synthetic", "R.probability"],
-    "methods": ["EVAL.simulation", "EST.variance"],
-    "estimands": ["E.fp_mean"],
-    "assumptions": ["A.correct_spec", "A.known_sampling_variance"],
-    "datasets": ["Living Costs and Food Survey 2018-2019 (restricted)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.uncertainty"
+    ],
+    "regime": [
+     "R.synthetic",
+     "R.probability"
+    ],
+    "methods": [
+     "EVAL.simulation",
+     "EST.variance"
+    ],
+    "estimands": [
+     "E.fp_mean"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.known_sampling_variance"
+    ],
+    "datasets": [
+     "Living Costs and Food Survey 2018-2019 (restricted)"
+    ]
    },
    {
     "id": "C3",
     "text": "Comparison of local rankings under three consumption measures tied to welfare assumptions, and versus per capita income",
-    "error_source": ["NA"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.multisource"],
-    "methods": ["EVAL.descriptive"],
-    "estimands": ["E.fp_mean", "E.inequality"],
-    "assumptions": ["A.proxy_valid"],
-    "datasets": ["Gross Disposable Household Income by local authority (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.multisource"
+    ],
+    "methods": [
+     "EVAL.descriptive"
+    ],
+    "estimands": [
+     "E.fp_mean",
+     "E.inequality"
+    ],
+    "assumptions": [
+     "A.proxy_valid"
+    ],
+    "datasets": [
+     "Gross Disposable Household Income by local authority (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "EB estimator has lower MSE than the sample mean and the regression-only estimator in every reported area",
-    "properties": ["P.efficiency"],
+    "properties": [
+     "P.efficiency"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C2"
@@ -78,7 +138,9 @@
    {
     "id": "CL2",
     "text": "Adding bank account data reduces average MSE by 9.2% (model-based), but only 2.3% in the design-based holdout check",
-    "properties": ["P.efficiency"],
+    "properties": [
+     "P.efficiency"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C2"
@@ -86,7 +148,9 @@
    {
     "id": "CL3",
     "text": "Bootstrap standard errors give usable 95% intervals for area estimates",
-    "properties": ["P.coverage"],
+    "properties": [
+     "P.coverage"
+    ],
     "evidence": "none",
     "status": "asserted",
     "contribution": "C1"
@@ -94,7 +158,9 @@
    {
     "id": "CL4",
     "text": "Local authority rankings are sensitive to consumption definition and differ markedly from income rankings",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C3"
@@ -104,31 +170,42 @@
    {
     "id": "L1",
     "text": "Standard errors hold estimated area effects fixed and ignore parameter uncertainty; some estimates fall outside their intervals; no coverage evaluation",
-    "concerns": ["P.coverage"],
+    "concerns": [
+     "P.coverage"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Model-based MSE gains are evaluated under the fitted model itself; the design-based check gives a much smaller gain",
-    "concerns": ["A.correct_spec", "P.stability"],
+    "concerns": [
+     "A.correct_spec",
+     "P.stability"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L3",
     "text": "Budget survey is not self-weighting within areas, so the direct mean is biased in small areas and the nested error model ignores the design",
-    "concerns": ["A.ignorable"],
+    "concerns": [
+     "A.ignorable"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Bank covariate comes from one bank, a later period than the target and is treated as exact; area-level covariate error not modelled",
-    "concerns": ["A.proxy_valid"],
+    "concerns": [
+     "A.proxy_valid"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L5",
     "text": "Ranking statements are made without rank uncertainty although intervals are wide",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C3"
    }
   ],
@@ -136,62 +213,131 @@
    {
     "id": "Q1",
     "text": "Simulation of coverage of the paper's fixed-random-effect bootstrap intervals against the Molina-Rao parametric bootstrap MSE intervals under the nested error model with lognormal back-transformation, as a function of area sample size",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.variance"],
-    "proves": ["P.coverage"],
+    "uses": [
+     "EVAL.simulation",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
     "relaxes": [],
-    "targets": ["E.fp_mean"],
-    "tests": ["CL3"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Simulation of the MSE gain from an area covariate observed with error (classical or Berkson, increasing variance, plus a period shift) relative to EB without it, showing the break-even error variance at which the 9.2% gain disappears",
-    "structure": ["S.estimation"],
+    "structure": [
+     "S.estimation"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.sae"],
-    "proves": ["P.efficiency"],
-    "relaxes": ["A.proxy_valid"],
-    "targets": ["E.fp_mean"],
-    "tests": ["CL2"],
-    "resolves": ["L4"]
+    "uses": [
+     "EVAL.simulation",
+     "EST.sae"
+    ],
+    "proves": [
+     "P.efficiency"
+    ],
+    "relaxes": [
+     "A.proxy_valid"
+    ],
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q3",
     "text": "Bias and MSE of the nested error EB and of the direct mean when sample inclusion depends on area-level covariates and outcome (informative sampling), with a pseudo-EB estimator using design weights as the repair",
-    "structure": ["S.estimation"],
-    "error_source": ["REP.selection"],
-    "uses": ["EST.weight", "EST.sae"],
-    "proves": ["P.consistency"],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.fp_mean"],
+    "structure": [
+     "S.estimation"
+    ],
+    "error_source": [
+     "REP.selection"
+    ],
+    "uses": [
+     "EST.weight",
+     "EST.sae"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.fp_mean"
+    ],
     "tests": [],
-    "resolves": ["L3"]
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Joint rank confidence sets and probability of a given area rank for the C3 estimates from the bootstrap draws, quantifying how many of the reported ranking differences survive multiplicity control",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity", "EST.variance"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.multiplicity",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.fp_mean"],
-    "tests": ["CL4"],
-    "resolves": ["L5"]
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L5"
+    ]
    },
    {
     "id": "Q5",
     "text": "Closed-form comparison of the model-based MSE of the EB estimator with the design-based split-sample MSE, deriving the inflation from the holdout mean's own sampling variance and the half-sample estimation, to reconcile 9.2% with 2.3%",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["COMP.asymptotic", "EST.sae"],
-    "proves": ["P.reporting"],
+    "uses": [
+     "COMP.asymptotic",
+     "EST.sae"
+    ],
+    "proves": [
+     "P.reporting"
+    ],
     "relaxes": [],
-    "targets": ["E.fp_mean"],
-    "tests": ["CL2"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L2"
+    ]
    }
   ]
  }

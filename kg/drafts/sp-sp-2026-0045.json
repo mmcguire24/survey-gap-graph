@@ -3,7 +3,9 @@
   "paper_id": "sp-sp-2026-0045",
   "doi": "10.29115/sp-2026-0045",
   "title": "Post-Covid, are our Respondents using Cash?",
-  "authors": ["Jennifer Sinibaldi"],
+  "authors": [
+   "Jennifer Sinibaldi"
+  ],
   "journal": "Survey Practice",
   "date": "2026-10-13",
   "source_url": "https://www.surveypractice.org/article/171951.pdf",
@@ -69,20 +71,40 @@
    {
     "id": "C1",
     "text": "Descriptive evidence that panel respondents mostly pay with cards and carry but rarely use cash, with demographic correlates from logistic regressions",
-    "error_source": ["REP.selection.nonprob", "MEAS.instrument"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EST.model.glm", "EVAL.descriptive"],
-    "estimands": ["E.composition", "E.association"],
-    "assumptions": ["A.truthful_reports", "A.cardinal_scale"],
-    "datasets": ["Census Research Panel web survey, December 2024 (restricted)"]
+    "error_source": [
+     "REP.selection.nonprob",
+     "MEAS.instrument"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EST.model.glm",
+     "EVAL.descriptive"
+    ],
+    "estimands": [
+     "E.composition",
+     "E.association"
+    ],
+    "assumptions": [
+     "A.truthful_reports",
+     "A.cardinal_scale"
+    ],
+    "datasets": [
+     "Census Research Panel web survey, December 2024 (restricted)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Credit and debit cards are the most used methods for common expenses; cash is used by a minority",
-    "properties": ["P.generalizability"],
+    "properties": [
+     "P.generalizability"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -90,7 +112,9 @@
    {
     "id": "CL2",
     "text": "Respondents carry cash but rarely use it, and correlates of carrying differ from correlates of using",
-    "properties": ["P.test_validity"],
+    "properties": [
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -98,7 +122,9 @@
    {
     "id": "CL3",
     "text": "Cash is no longer king for incentives because cash use is concentrated in a small subgroup",
-    "properties": ["P.generalizability"],
+    "properties": [
+     "P.generalizability"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -108,25 +134,33 @@
    {
     "id": "L1",
     "text": "Convenience panel with 33% conditional response, unweighted; results do not generalize to the population or to survey samples",
-    "concerns": ["A.ignorable"],
+    "concerns": [
+     "A.ignorable"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "No multiplicity control or reported variance handling across many regression coefficients; Tables not checkable here",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Ordinal frequency answers dichotomised at one cut-off; 'have cash' wording ambiguous",
-    "concerns": ["A.cardinal_scale"],
+    "concerns": [
+     "A.cardinal_scale"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Payment behaviour is used as a proxy for incentive preference without testing the link",
-    "concerns": ["A.proxy_valid"],
+    "concerns": [
+     "A.proxy_valid"
+    ],
     "contribution": "C1"
    }
   ],
@@ -134,50 +168,111 @@
    {
     "id": "Q1",
     "text": "Bound the population share who often use cash when the panel is a self-selected subset: Manski-type worst-case bounds and a sensitivity curve over the unknown difference in cash use between panel members and non-members, using the reported response chain (30,000 panel, about 10,000 responses)",
-    "structure": ["S.identification"],
-    "error_source": ["REP.selection.nonprob"],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.composition"],
-    "tests": ["CL1"],
-    "resolves": ["L1"]
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "REP.selection.nonprob"
+    ],
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Simulation of familywise false-positive rate for the roughly dozen covariate coefficients across carry and use models, with and without Holm or Benjamini-Hochberg correction, under a null of no demographic association",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity", "EVAL.simulation"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.multiplicity",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL2"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Simulation showing how the sign and significance of a covariate effect can change between two ordinal outcomes when both are dichotomised at Always/Most of the time, versus a proportional-odds fit on all five categories",
-    "structure": ["S.robustness"],
-    "error_source": ["MEAS.instrument"],
-    "uses": ["EVAL.simulation", "EST.model.glm"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.cardinal_scale"],
-    "targets": ["E.association"],
-    "tests": ["CL2"],
-    "resolves": ["L3"]
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "uses": [
+     "EVAL.simulation",
+     "EST.model.glm"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.cardinal_scale"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Partial-identification bound on the effect of a cash versus digital incentive on response rate for a subgroup, given only the share who use cash and an assumed range for the correlation between cash use and incentive responsiveness",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["EST.partialid"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.proxy_valid"],
-    "targets": ["E.effect"],
-    "tests": ["CL3"],
-    "resolves": ["L4"]
+    "uses": [
+     "EST.partialid"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.proxy_valid"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L4"
+    ]
    }
   ]
  }

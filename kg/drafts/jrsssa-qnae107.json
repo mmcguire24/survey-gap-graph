@@ -3,7 +3,14 @@
   "paper_id": "jrsssa-qnae107",
   "doi": "10.1093/jrsssa/qnae107",
   "title": "Studying Chinese immigrants' spatial distribution in the Raleigh–Durham area by linking survey and commercial data using romanized names",
-  "authors": ["Eric A. Bai", "Botao Ju", "Madeleine Beckner", "Jerome P. Reiter", "M. Giovanna Merli", "Ted Mouw"],
+  "authors": [
+   "Eric A. Bai",
+   "Botao Ju",
+   "Madeleine Beckner",
+   "Jerome P. Reiter",
+   "M. Giovanna Merli",
+   "Ted Mouw"
+  ],
   "journal": "JRSS A",
   "date": "2025-01",
   "source_url": "https://arxiv.org/pdf/2310.13907",
@@ -34,31 +41,70 @@
    {
     "id": "C1",
     "text": "Four-level comparison variable for romanized names (exact, Wade-Giles equivalent, Jaro-Winkler above 0.9, other) used inside a Fellegi-Sunter comparison vector",
-    "error_source": ["REP.integration", "MEAS.instrument.crosscultural"],
-    "structure": ["S.estimation"],
-    "regime": ["R.multisource"],
-    "methods": ["EST.linkage"],
-    "estimands": ["E.prediction"],
-    "assumptions": ["A.no_classification_error", "A.detector_indep"],
-    "datasets": ["ChIRDU Study (restricted)", "InfoUSA 2018 (proprietary)"]
+    "error_source": [
+     "REP.integration",
+     "MEAS.instrument.crosscultural"
+    ],
+    "structure": [
+     "S.estimation"
+    ],
+    "regime": [
+     "R.multisource"
+    ],
+    "methods": [
+     "EST.linkage"
+    ],
+    "estimands": [
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.no_classification_error",
+     "A.detector_indep"
+    ],
+    "datasets": [
+     "ChIRDU Study (restricted)",
+     "InfoUSA 2018 (proprietary)"
+    ]
    },
    {
     "id": "C2",
     "text": "Application of Sadinle's Bayesian bipartite linkage to attach residential locations to ChIRDU respondents, with posterior draws used to show spatial distribution and linkage uncertainty and linkage quality by subgroup",
-    "error_source": ["REP.integration", "REP.selection.nonprob"],
-    "structure": ["S.descriptive", "S.uncertainty"],
-    "regime": ["R.multisource", "R.nonprobability"],
-    "methods": ["EST.linkage", "COMP.mcmc"],
-    "estimands": ["E.composition"],
-    "assumptions": ["A.ignorable", "A.independent_units"],
-    "datasets": ["ChIRDU Study (restricted)", "InfoUSA 2018 (proprietary)"]
+    "error_source": [
+     "REP.integration",
+     "REP.selection.nonprob"
+    ],
+    "structure": [
+     "S.descriptive",
+     "S.uncertainty"
+    ],
+    "regime": [
+     "R.multisource",
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EST.linkage",
+     "COMP.mcmc"
+    ],
+    "estimands": [
+     "E.composition"
+    ],
+    "assumptions": [
+     "A.ignorable",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "ChIRDU Study (restricted)",
+     "InfoUSA 2018 (proprietary)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "The four-level name comparison with Bayesian linkage finds 196 likely links (interval 182 to 219) versus 64 from exact matching on all four fields",
-    "properties": ["P.classification_error"],
+    "properties": [
+     "P.classification_error"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -66,7 +112,9 @@
    {
     "id": "CL2",
     "text": "Linked respondents concentrate in Chapel Hill and Morrisville/Cary, and spatial patterns differ by duration of residence",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -74,7 +122,9 @@
    {
     "id": "CL3",
     "text": "Linked respondents' spatial distribution is similar enough to InfoUSA Chinese residences to support neighbourhood analysis",
-    "properties": ["P.generalizability"],
+    "properties": [
+     "P.generalizability"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C2"
@@ -82,7 +132,9 @@
    {
     "id": "CL4",
     "text": "The comparison-vector strategy generalizes to other transliterations and commercial files",
-    "properties": ["P.generalizability"],
+    "properties": [
+     "P.generalizability"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -92,31 +144,44 @@
    {
     "id": "L1",
     "text": "No ground truth or clerical review, so false-match and missed-match rates of the linkage are unknown; more links is not shown to mean more correct links",
-    "concerns": ["P.classification_error", "A.no_classification_error"],
+    "concerns": [
+     "P.classification_error",
+     "A.no_classification_error"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Link probability varies with duration, education and age, so spatial summaries of linked respondents are selected and not reweighted",
-    "concerns": ["A.ignorable", "P.validity"],
+    "concerns": [
+     "A.ignorable",
+     "P.validity"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L3",
     "text": "Fellegi-Sunter conditional independence across name, zip code and age fields is assumed without checking (vocab proposal: conditional independence of comparison fields, nearest A.detector_indep)",
-    "concerns": ["A.detector_indep"],
+    "concerns": [
+     "A.detector_indep"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Link-tracing sample treated as population representative with no design handling; density comparison with InfoUSA is visual only, with no uncertainty from linkage carried into the density",
-    "concerns": ["A.ignorable", "P.coverage"],
+    "concerns": [
+     "A.ignorable",
+     "P.coverage"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L5",
     "text": "Reporting inconsistencies: match rate stated as roughly 39% and as 40%, wrong index range for linked set, mislabelled Table 1 column, mixed definitions of link rate",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C2"
    }
   ],
@@ -124,62 +189,137 @@
    {
     "id": "Q1",
     "text": "Simulate bipartite linkage with synthetic Chinese-style names generated under multiple romanization regimes with known truth, and compare false-match rate, missed-match rate and posterior calibration of the four-level versus a two-level (exact or Jaro-Winkler only) name comparison under Sadinle's model",
-    "structure": ["S.estimation"],
-    "error_source": ["REP.integration"],
-    "uses": ["EVAL.simulation", "EST.linkage"],
-    "proves": ["P.classification_error"],
+    "structure": [
+     "S.estimation"
+    ],
+    "error_source": [
+     "REP.integration"
+    ],
+    "uses": [
+     "EVAL.simulation",
+     "EST.linkage"
+    ],
+    "proves": [
+     "P.classification_error"
+    ],
     "relaxes": [],
-    "targets": ["E.detector_rates"],
-    "tests": ["CL1", "CL4"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.detector_rates"
+    ],
+    "tests": [
+     "CL1",
+     "CL4"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Derive the bias of the density or share of linked respondents when link probability depends on duration, education and age, and show that inverse-link-probability weighting using posterior link probabilities removes it under ignorable linkage given those covariates",
-    "structure": ["S.estimation"],
-    "error_source": ["REP.integration"],
-    "uses": ["EST.weight", "EST.prop"],
-    "proves": ["P.consistency"],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.composition"],
-    "tests": ["CL2"],
-    "resolves": ["L2"]
+    "structure": [
+     "S.estimation"
+    ],
+    "error_source": [
+     "REP.integration"
+    ],
+    "uses": [
+     "EST.weight",
+     "EST.prop"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Bound the proportion of respondents living in a given area when the unlinked share (313 of 509 without a link) may be missing not at random, using worst-case and Manski-type bounds with a sensitivity parameter on relative link rates by area",
-    "structure": ["S.identification"],
-    "error_source": ["REP.integration"],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "REP.integration"
+    ],
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
     "proves": [],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.composition"],
-    "tests": ["CL3"],
-    "resolves": ["L2", "L4"]
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L2",
+     "L4"
+    ]
    },
    {
     "id": "Q4",
     "text": "Show by simulation that Rubin combining rules applied to estimates from each posterior draw of the linkage give valid interval coverage for a regression or share estimated on linked data, and compare with plugging in the posterior mode",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EST.impute", "EVAL.simulation"],
-    "proves": ["P.coverage"],
+    "uses": [
+     "EST.impute",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
+    "targets": [
+     "E.association"
+    ],
     "tests": [],
-    "resolves": ["L4"]
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q5",
     "text": "Quantify bias in the estimated match and non-match probabilities when name, zip code and age comparisons are conditionally dependent given match status (shared romanization regime), via analytic misspecification of the Fellegi-Sunter likelihood plus a simulation with correlated comparison fields",
-    "structure": ["S.robustness"],
-    "error_source": ["REP.integration"],
-    "uses": ["THEORY", "EVAL.simulation"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.detector_indep"],
-    "targets": ["E.detector_rates"],
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [
+     "REP.integration"
+    ],
+    "uses": [
+     "THEORY",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.detector_indep"
+    ],
+    "targets": [
+     "E.detector_rates"
+    ],
     "tests": [],
-    "resolves": ["L3"]
+    "resolves": [
+     "L3"
+    ]
    }
   ]
  }

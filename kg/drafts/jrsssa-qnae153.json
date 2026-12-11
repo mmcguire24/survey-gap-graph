@@ -3,7 +3,11 @@
   "paper_id": "jrsssa-qnae153",
   "doi": "10.1093/jrsssa/qnae153",
   "title": "Policy effect evaluation under counterfactual neighbourhood intervention in the presence of spillover",
-  "authors": ["Youjin Lee", "Gary Hettinger", "Nandita Mitra"],
+  "authors": [
+   "Youjin Lee",
+   "Gary Hettinger",
+   "Nandita Mitra"
+  ],
   "journal": "JRSS A",
   "date": "2026-01",
   "source_url": "https://arxiv.org/pdf/2303.06227",
@@ -35,31 +39,68 @@
    {
     "id": "C1",
     "text": "Define the average offset treatment effect on the treated under counterfactual neighbourhood treatment and give identification conditions via conditional parallel trends plus an offsetting-effect assumption",
-    "error_source": ["NA"],
-    "structure": ["S.identification"],
-    "regime": ["R.aggregate"],
-    "methods": ["EST.did"],
-    "estimands": ["E.treatment_effect"],
-    "assumptions": ["A.parallel_trends", "A.overlap", "A.independent_units"],
-    "datasets": ["IRI beverage sales, Philadelphia, neighbouring counties and Baltimore (proprietary)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.identification"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "EST.did"
+    ],
+    "estimands": [
+     "E.treatment_effect"
+    ],
+    "assumptions": [
+     "A.parallel_trends",
+     "A.overlap",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "IRI beverage sales, Philadelphia, neighbouring counties and Baltimore (proprietary)"
+    ]
    },
    {
     "id": "C2",
     "text": "Doubly robust and efficient-influence-function estimator for the AOTT with multi-period extension, evaluated by simulation and applied to the Philadelphia beverage tax",
-    "error_source": ["NA"],
-    "structure": ["S.estimation"],
-    "regime": ["R.synthetic", "R.aggregate"],
-    "methods": ["EST.dr", "EVAL.simulation"],
-    "estimands": ["E.treatment_effect"],
-    "assumptions": ["A.parallel_trends", "A.independent_units", "A.correct_spec"],
-    "datasets": ["IRI beverage sales, Philadelphia, neighbouring counties and Baltimore (proprietary)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation"
+    ],
+    "regime": [
+     "R.synthetic",
+     "R.aggregate"
+    ],
+    "methods": [
+     "EST.dr",
+     "EVAL.simulation"
+    ],
+    "estimands": [
+     "E.treatment_effect"
+    ],
+    "assumptions": [
+     "A.parallel_trends",
+     "A.independent_units",
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "IRI beverage sales, Philadelphia, neighbouring counties and Baltimore (proprietary)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "The doubly robust AOTT estimator is consistent if either the propensity or the outcome models are correct",
-    "properties": ["P.double_robust", "P.consistency"],
+    "properties": [
+     "P.double_robust",
+     "P.consistency"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C2"
@@ -67,7 +108,9 @@
    {
     "id": "CL2",
     "text": "The estimator attains the semiparametric efficiency bound when both nuisance models are correct",
-    "properties": ["P.efficiency"],
+    "properties": [
+     "P.efficiency"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C2"
@@ -75,7 +118,9 @@
    {
     "id": "CL3",
     "text": "Influence-function intervals have near-nominal coverage under either misspecification in simulation",
-    "properties": ["P.coverage"],
+    "properties": [
+     "P.coverage"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C2"
@@ -83,7 +128,10 @@
    {
     "id": "CL4",
     "text": "The AOTT is identified under the counterfactual offsetting-effect assumption, and the Philadelphia tax effect stays significantly negative if neighbours were also taxed",
-    "properties": ["P.identifiability", "P.causal"],
+    "properties": [
+     "P.identifiability",
+     "P.causal"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -93,25 +141,35 @@
    {
     "id": "L1",
     "text": "Units treated as i.i.d. although stores are spatially dependent and there is a single treated city",
-    "concerns": ["A.independent_units", "P.coverage"],
+    "concerns": [
+     "A.independent_units",
+     "P.coverage"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L2",
     "text": "The offsetting-effect assumption cannot be tested and no sensitivity analysis is provided",
-    "concerns": ["A.parallel_trends", "P.identifiability"],
+    "concerns": [
+     "A.parallel_trends",
+     "P.identifiability"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Reported estimates and conventions are internally inconsistent (AOTT value in text versus table, reversed interval endpoints, offset sign convention)",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L4",
     "text": "Simulated standard errors are smaller under a misspecified propensity model than when both models are correct, which is unexplained and weakens the efficiency illustration",
-    "concerns": ["P.efficiency"],
+    "concerns": [
+     "P.efficiency"
+    ],
     "contribution": "C2"
    }
   ],
@@ -119,50 +177,106 @@
    {
     "id": "Q1",
     "text": "Simulation of coverage of the influence-function interval when store outcomes share spatial and city-level common shocks with a single treated city, comparing it with a cluster or wild-bootstrap interval",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.variance"],
-    "proves": ["P.coverage"],
-    "relaxes": ["A.independent_units"],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL3"],
-    "resolves": ["L1"]
+    "uses": [
+     "EVAL.simulation",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Bound on the bias of the AOTT estimator as a function of the deviation of the offsetting effect from minus the conditional spillover effect, giving a sensitivity parameter and breakdown value for the sign of the Philadelphia AOTT using Table 5",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["TEST.sensitivity", "EST.partialid"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.parallel_trends"],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL4"],
-    "resolves": ["L2"]
+    "uses": [
+     "TEST.sensitivity",
+     "EST.partialid"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.parallel_trends"
+    ],
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Exact decomposition of ATN plus offsetting effect as a covariance term between covariate density ratio and conditional spillover, verified on Table 1 and with a bound when spillover is monotone in X",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["THEORY", "EST.did"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.overlap"],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL4"],
+    "uses": [
+     "THEORY",
+     "EST.did"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.overlap"
+    ],
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL4"
+    ],
     "resolves": []
    },
    {
     "id": "Q4",
     "text": "Finite-sample variance comparison of the doubly robust estimator under all-correct versus misspecified-propensity models, showing whether the scenario (c) SE below scenario (a) reflects the covariate set used or a violation of the efficiency calculation",
-    "structure": ["S.estimation"],
+    "structure": [
+     "S.estimation"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "COMP.asymptotic"],
-    "proves": ["P.efficiency"],
+    "uses": [
+     "EVAL.simulation",
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.efficiency"
+    ],
     "relaxes": [],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL2"],
-    "resolves": ["L4"]
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L4"
+    ]
    }
   ]
  }

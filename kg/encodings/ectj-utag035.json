@@ -19,14 +19,15 @@
    ],
    "methods": [
     "EST.model.glm",
-    "COMP.asymptotic"
+    "COMP.asymptotic",
+    "EST.model.timeseries"
    ],
    "estimands": [
     "E.prediction"
    ],
    "assumptions": [
     "A.correct_spec",
-    "A.stationary",
+    "A.ts_stationary",
     "A.identifying_constraint"
    ],
    "datasets": [
@@ -52,11 +53,11 @@
     "EST.model.glm"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.unconfounded",
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "datasets": [
     "Actuaries Climate Index (public)",
@@ -185,7 +186,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL1"
@@ -237,7 +238,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL1"
@@ -264,7 +265,7 @@
     "A.unconfounded"
    ],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL2",

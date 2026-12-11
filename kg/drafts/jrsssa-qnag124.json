@@ -3,7 +3,9 @@
   "paper_id": "jrsssa-qnag124",
   "doi": "10.1093/jrsssa/qnag124",
   "title": "Are new parties shut out of the UK House of Commons?",
-  "authors": ["Guy P. Nason"],
+  "authors": [
+   "Guy P. Nason"
+  ],
   "journal": "JRSS A",
   "date": "2026-11-17",
   "source_url": "https://arxiv.org/pdf/2610.28866",
@@ -36,42 +38,91 @@
    {
     "id": "C1",
     "text": "Negative binomial regression of the number of new parties per election, with inversion to date when a new-party probability falls to a given level",
-    "error_source": ["NA"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.aggregate"],
-    "methods": ["EST.model.glm"],
-    "estimands": ["E.association", "E.prediction"],
-    "assumptions": ["A.correct_spec", "A.independent_units"],
-    "datasets": ["UK General Election seats by party 1929-2024 (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "EST.model.glm"
+    ],
+    "estimands": [
+     "E.association",
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "UK General Election seats by party 1929-2024 (public)"
+    ]
    },
    {
     "id": "C2",
     "text": "Good-Turing estimate of the probability that a previously unseen party appears after each election",
-    "error_source": ["NA"],
-    "structure": ["S.estimation"],
-    "regime": ["R.aggregate"],
-    "methods": ["EST.capture_recapture"],
-    "estimands": ["E.composition"],
-    "assumptions": ["A.stationary", "A.independent_units"],
-    "datasets": ["UK General Election seats by party 1929-2024 (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "EST.capture_recapture"
+    ],
+    "estimands": [
+     "E.composition"
+    ],
+    "assumptions": [
+     "A.stationary",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "UK General Election seats by party 1929-2024 (public)"
+    ]
    },
    {
     "id": "C3",
     "text": "Kaplan-Meier lifetime and persistence analysis of parties and seat-concentration indices D(y) and Tp(y)",
-    "error_source": ["NA"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.aggregate"],
-    "methods": ["EVAL.descriptive", "TEST.classical"],
-    "estimands": ["E.inequality", "E.association"],
-    "assumptions": ["A.no_classification_error"],
-    "datasets": ["UK General Election seats by party 1929-2024 (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "EVAL.descriptive",
+     "TEST.classical"
+    ],
+    "estimands": [
+     "E.inequality",
+     "E.association"
+    ],
+    "assumptions": [
+     "A.no_classification_error"
+    ],
+    "datasets": [
+     "UK General Election seats by party 1929-2024 (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "The mean number of new parties per election declined from about three in 1931 to under one in 2024",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -79,7 +130,9 @@
    {
     "id": "CL2",
     "text": "The probability of a new party appearing is about 8% in recent elections and declining",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -87,7 +140,9 @@
    {
     "id": "CL3",
     "text": "The probability of at least one new party reaches 50% around 2042 and the cumulative expected counts in Table 4 follow from the fitted model",
-    "properties": ["P.reporting"],
+    "properties": [
+     "P.reporting"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -95,7 +150,9 @@
    {
     "id": "CL4",
     "text": "Count data are overdispersed, so a negative binomial model is appropriate",
-    "properties": ["P.test_validity"],
+    "properties": [
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -103,7 +160,9 @@
    {
     "id": "CL5",
     "text": "Median party lifetime is two elections and survival declines slowly after that",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C3"
@@ -113,25 +172,35 @@
    {
     "id": "L1",
     "text": "Good-Turing p0 relies on exchangeable draws of parties from an infinite population and may decline mechanically as cumulative counts grow",
-    "concerns": ["A.stationary", "A.independent_units"],
+    "concerns": [
+     "A.stationary",
+     "A.independent_units"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L2",
     "text": "Uncertainty in theta (SE 79.84) and the log-linear trend is not propagated into extrapolated dates or cumulative counts",
-    "concerns": ["P.coverage", "A.correct_spec"],
+    "concerns": [
+     "P.coverage",
+     "A.correct_spec"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Parties that return after a gap are treated as ceased, and party identity is defined by name",
-    "concerns": ["A.no_classification_error"],
+    "concerns": [
+     "A.no_classification_error"
+    ],
     "contribution": "C3"
    },
    {
     "id": "L4",
     "text": "Reported probabilities (about 8% versus a model-implied 50% or more) and Table 4 totals are not reconciled",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    }
   ],
@@ -139,50 +208,100 @@
    {
     "id": "Q1",
     "text": "Recompute the NB-implied P(N>0) per election and the Table 4 cumulative sums from the published coefficients, and show with a delta-method or parametric-bootstrap interval (using the printed covariance of beta and theta) how wide the interval for the 50% election number is",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EST.variance", "EST.model.glm"],
-    "proves": ["P.reporting", "P.coverage"],
+    "uses": [
+     "EST.variance",
+     "EST.model.glm"
+    ],
+    "proves": [
+     "P.reporting",
+     "P.coverage"
+    ],
     "relaxes": [],
-    "targets": ["E.prediction"],
-    "tests": ["CL3"],
-    "resolves": ["L2", "L4"]
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L2",
+     "L4"
+    ]
    },
    {
     "id": "Q2",
     "text": "Simulation under a constant entry rate with cumulative party-appearance counts: show how much of the decline in the Good-Turing p0 series arises mechanically, and compare with the observed series",
-    "structure": ["S.estimation"],
+    "structure": [
+     "S.estimation"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.capture_recapture"],
+    "uses": [
+     "EVAL.simulation",
+     "EST.capture_recapture"
+    ],
     "proves": [],
-    "relaxes": ["A.stationary"],
-    "targets": ["E.composition"],
-    "tests": ["CL2"],
-    "resolves": ["L1"]
+    "relaxes": [
+     "A.stationary"
+    ],
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q3",
     "text": "Simulation of size and power of the Poisson overdispersion test and the chi-square goodness-of-fit test with 25 counts and a log-linear declining mean, to show whether marginal overdispersion arises from the trend alone",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "TEST.classical"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.classical",
+     "TEST.specification"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
     "targets": [],
-    "tests": ["CL4"],
+    "tests": [
+     "CL4"
+    ],
     "resolves": []
    },
    {
     "id": "Q4",
     "text": "Bounds on the Kaplan-Meier survival curve when every party that lost all seats might return, using the extreme assignments of censoring versus event for the lapsed parties",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["EST.partialid"],
+    "uses": [
+     "EST.partialid"
+    ],
     "proves": [],
-    "relaxes": ["A.no_classification_error"],
-    "targets": ["E.composition"],
-    "tests": ["CL5"],
-    "resolves": ["L3"]
+    "relaxes": [
+     "A.no_classification_error"
+    ],
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [
+     "CL5"
+    ],
+    "resolves": [
+     "L3"
+    ]
    }
   ]
  }

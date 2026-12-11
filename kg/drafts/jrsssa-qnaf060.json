@@ -3,7 +3,10 @@
   "paper_id": "jrsssa-qnaf060",
   "doi": "10.1093/jrsssa/qnaf060",
   "title": "Estimating methane emissions from the upstream oil and gas industry using a multi-stage framework",
-  "authors": ["Augustine Wigle", "Audrey Béliveau"],
+  "authors": [
+   "Augustine Wigle",
+   "Audrey Béliveau"
+  ],
   "journal": "JRSS A",
   "date": "2026-04",
   "source_url": "https://arxiv.org/pdf/2407.08827",
@@ -36,42 +39,97 @@
    {
     "id": "C1",
     "text": "Three-stage (components, days, detection) design-based total estimator with analytic variance, stage-wise variance decomposition and stratum totals",
-    "error_source": ["REP.nonresponse", "REP.selection"],
-    "structure": ["S.estimation", "S.uncertainty"],
-    "regime": ["R.probability"],
-    "methods": ["EST.weight", "EST.variance"],
-    "estimands": ["E.fp_mean"],
-    "assumptions": ["A.srs", "A.independent_units", "A.known_sampling_variance"],
-    "datasets": ["BC 2021 aerial methane survey (restricted, subset in R package)"]
+    "error_source": [
+     "REP.nonresponse",
+     "REP.selection"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.uncertainty"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "EST.weight",
+     "EST.variance"
+    ],
+    "estimands": [
+     "E.fp_mean"
+    ],
+    "assumptions": [
+     "A.srs",
+     "A.independent_units",
+     "A.known_sampling_variance"
+    ],
+    "datasets": [
+     "BC 2021 aerial methane survey (restricted, subset in R package)"
+    ]
    },
    {
     "id": "C2",
     "text": "Hajek modification of the detection correction with a conditional stage II design to avoid empty samples",
-    "error_source": ["REP.nonresponse"],
-    "structure": ["S.estimation"],
-    "regime": ["R.probability"],
-    "methods": ["EST.weight", "EST.impute"],
-    "estimands": ["E.fp_mean"],
-    "assumptions": ["A.ignorable", "A.overlap"],
-    "datasets": ["BC 2021 aerial methane survey (restricted, subset in R package)"]
+    "error_source": [
+     "REP.nonresponse"
+    ],
+    "structure": [
+     "S.estimation"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "EST.weight",
+     "EST.impute"
+    ],
+    "estimands": [
+     "E.fp_mean"
+    ],
+    "assumptions": [
+     "A.ignorable",
+     "A.overlap"
+    ],
+    "datasets": [
+     "BC 2021 aerial methane survey (restricted, subset in R package)"
+    ]
    },
    {
     "id": "C3",
     "text": "Monte Carlo algorithm adding measurement error from a log-logistic model to the multi-stage estimate and variance",
-    "error_source": ["MEAS.instrument"],
-    "structure": ["S.uncertainty", "S.computation"],
-    "regime": ["R.probability", "R.synthetic"],
-    "methods": ["EVAL.simulation", "EST.model"],
-    "estimands": ["E.fp_mean"],
-    "assumptions": ["A.truthful_reports"],
-    "datasets": ["BC 2021 aerial methane survey (restricted, subset in R package)"]
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "structure": [
+     "S.uncertainty",
+     "S.computation"
+    ],
+    "regime": [
+     "R.probability",
+     "R.synthetic"
+    ],
+    "methods": [
+     "EVAL.simulation",
+     "EST.model",
+     "EST.meas_error"
+    ],
+    "estimands": [
+     "E.fp_mean"
+    ],
+    "assumptions": [
+     "A.truthful_reports"
+    ],
+    "datasets": [
+     "BC 2021 aerial methane survey (restricted, subset in R package)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "The multi-stage IPW estimator is unbiased for the total with respect to the sampling design and detection stages",
-    "properties": ["P.consistency"],
+    "properties": [
+     "P.consistency"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -79,7 +137,10 @@
    {
     "id": "CL2",
     "text": "IPW with measurement uncertainty reproduces the nested Monte Carlo inventory at a fraction of the computation (8000 versus 10 8 iterations)",
-    "properties": ["P.scalability", "P.validity"],
+    "properties": [
+     "P.scalability",
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C3"
@@ -87,7 +148,9 @@
    {
     "id": "CL3",
     "text": "Wald intervals have close to nominal coverage for the provincial total despite small samples and skewness",
-    "properties": ["P.coverage"],
+    "properties": [
+     "P.coverage"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C1"
@@ -95,7 +158,9 @@
    {
     "id": "CL4",
     "text": "The Hajek estimator is more efficient than IPW for detection correction",
-    "properties": ["P.efficiency"],
+    "properties": [
+     "P.efficiency"
+    ],
     "evidence": "none",
     "status": "asserted",
     "contribution": "C2"
@@ -105,31 +170,43 @@
    {
     "id": "L1",
     "text": "Stage I and II designs are post hoc: survey was a census of southern facilities, days were not randomly drawn, and the number of days depended on detections",
-    "concerns": ["A.srs", "A.ignorable"],
+    "concerns": [
+     "A.srs",
+     "A.ignorable"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Stage II variance treats days as independent across components although components of a facility share survey days",
-    "concerns": ["A.independent_units"],
+    "concerns": [
+     "A.independent_units"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Wald intervals rely on normality with few facilities and skewed emissions; sweet gas plant coverage was 88%",
-    "concerns": ["P.coverage"],
+    "concerns": [
+     "P.coverage"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Detection function and measurement model are treated as known; measurement draws enter nonlinearly through the inverse detection weight",
-    "concerns": ["A.known_sampling_variance", "A.no_classification_error"],
+    "concerns": [
+     "A.known_sampling_variance",
+     "A.no_classification_error"
+    ],
     "contribution": "C3"
    },
    {
     "id": "L5",
     "text": "Benefit of the Hajek estimator over IPW unresolved; variance larger in the data and decomposition distorted",
-    "concerns": ["P.efficiency"],
+    "concerns": [
+     "P.efficiency"
+    ],
     "contribution": "C2"
    }
   ],
@@ -137,62 +214,128 @@
    {
     "id": "Q1",
     "text": "Simulation of coverage of the Wald interval versus a t interval with Satterthwaite degrees of freedom and a percentile bootstrap, in strata with 10 to 20 facilities and right-skewed (log-normal or log-logistic) emission rates",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.variance"],
-    "proves": ["P.coverage"],
+    "uses": [
+     "EVAL.simulation",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
     "relaxes": [],
-    "targets": ["E.fp_mean"],
-    "tests": ["CL3"],
-    "resolves": ["L3"]
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q2",
     "text": "Derive the exact stage II variance of the total when all components of a facility share the same sampled days, and quantify the bias of the independent-days variance estimator as a function of within-facility day correlation",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EST.variance", "THEORY"],
-    "proves": ["P.coverage"],
-    "relaxes": ["A.independent_units"],
-    "targets": ["E.fp_mean"],
+    "uses": [
+     "EST.variance",
+     "THEORY"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.fp_mean"
+    ],
     "tests": [],
-    "resolves": ["L2"]
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Prove the sign and size of the bias of the Monte Carlo IPW total when the true rate is drawn from the log-logistic model and 1/phi(Y) is convex in Y, and compare with the multiplicative 0.918 correction",
-    "structure": ["S.estimation"],
+    "structure": [
+     "S.estimation"
+    ],
     "error_source": [],
-    "uses": ["COMP.asymptotic", "EVAL.simulation"],
-    "proves": ["P.consistency"],
-    "relaxes": ["A.no_classification_error"],
-    "targets": ["E.fp_mean"],
-    "tests": ["CL1"],
-    "resolves": ["L4"]
+    "uses": [
+     "COMP.asymptotic",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.no_classification_error"
+    ],
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q4",
     "text": "Bounds on the provincial total when unsampled northern facilities have mean emission within a stated ratio range of sampled southern facilities in the same stratum",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
     "proves": [],
-    "relaxes": ["A.ignorable", "A.overlap"],
-    "targets": ["E.fp_mean"],
+    "relaxes": [
+     "A.ignorable",
+     "A.overlap"
+    ],
+    "targets": [
+     "E.fp_mean"
+    ],
     "tests": [],
-    "resolves": ["L1"]
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q5",
     "text": "Compare mean squared error of IPW and Hajek estimators of the daily component rate under Poisson detection conditioned on at least one detection, giving conditions on detection probabilities and rate heterogeneity where Hajek wins",
-    "structure": ["S.estimation"],
+    "structure": [
+     "S.estimation"
+    ],
     "error_source": [],
-    "uses": ["THEORY", "EVAL.simulation"],
-    "proves": ["P.efficiency"],
+    "uses": [
+     "THEORY",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.efficiency"
+    ],
     "relaxes": [],
-    "targets": ["E.fp_mean"],
-    "tests": ["CL4"],
-    "resolves": ["L5"]
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L5"
+    ]
    }
   ]
  }

@@ -3,13 +3,26 @@
   "paper_id": "sp-sp-2026-0035",
   "doi": "10.29115/sp-2026-0035",
   "title": "Adapting Sampling and Incentive Strategies to Improve Survey Response for Rural Latino Adults",
-  "authors": ["Hannah Murrow","Barbara M Fernandez","Lauren Sedlak","Brian M Wells","Simon Page","Maria-Elena De Trinidad Young","Sharon Tafolla","Alec M Chan-Golston"],
+  "authors": [
+   "Hannah Murrow",
+   "Barbara M Fernandez",
+   "Lauren Sedlak",
+   "Brian M Wells",
+   "Simon Page",
+   "Maria-Elena De Trinidad Young",
+   "Sharon Tafolla",
+   "Alec M Chan-Golston"
+  ],
   "journal": "Survey Practice",
   "date": "2026-09-07",
   "source_url": "https://www.surveypractice.org/article/165907.pdf",
   "source_version": "publisher version (Survey Practice, open access, CC BY-NC-ND)",
   "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
-  "gaps_in_reading": ["Appendix Figures A1-A7 (scripts, mailing materials) are referenced but not in the text file", "no figures; tables extracted as text, column alignment inferred", "unit-level data and sample counts per arm/stratum not published"],
+  "gaps_in_reading": [
+   "Appendix Figures A1-A7 (scripts, mailing materials) are referenced but not in the text file",
+   "no figures; tables extracted as text, column alignment inferred",
+   "unit-level data and sample counts per arm/stratum not published"
+  ],
   "read_date": "2026-12-11"
  },
  "sections": {
@@ -31,31 +44,69 @@
    {
     "id": "C1",
     "text": "Randomized test of one $2 bill versus two $1 bills as a prepaid mail incentive in an address-based sample of rural Latino adults",
-    "error_source": ["REP.nonresponse"],
-    "structure": ["S.experiment"],
-    "regime": ["R.probability"],
-    "methods": ["EVAL.experiment", "TEST.classical"],
-    "estimands": ["E.response_rate", "E.effect"],
-    "assumptions": ["A.random_assignment"],
-    "datasets": ["2024 Community Health Survey, ABS Wave 1 (aggregate only)"]
+    "error_source": [
+     "REP.nonresponse"
+    ],
+    "structure": [
+     "S.experiment"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "EVAL.experiment",
+     "TEST.classical"
+    ],
+    "estimands": [
+     "E.response_rate",
+     "E.effect"
+    ],
+    "assumptions": [
+     "A.random_assignment"
+    ],
+    "datasets": [
+     "2024 Community Health Survey, ABS Wave 1 (aggregate only)"
+    ]
    },
    {
     "id": "C2",
     "text": "Documented wave-by-wave responsive design changes (sample pruning, Spanish-first outreach, post-incentive) with response, composition and cost outcomes",
-    "error_source": ["REP.nonresponse", "REP.selection.frame"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.probability", "R.multisource"],
-    "methods": ["EVAL.descriptive", "TEST.classical"],
-    "estimands": ["E.response_rate", "E.composition"],
-    "assumptions": ["A.stationary", "A.proxy_valid"],
-    "datasets": ["2024 Community Health Survey, ABS and prepaid cell (aggregate only)"]
+    "error_source": [
+     "REP.nonresponse",
+     "REP.selection.frame"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.probability",
+     "R.multisource"
+    ],
+    "methods": [
+     "EVAL.descriptive",
+     "TEST.classical"
+    ],
+    "estimands": [
+     "E.response_rate",
+     "E.composition"
+    ],
+    "assumptions": [
+     "A.stationary",
+     "A.proxy_valid"
+    ],
+    "datasets": [
+     "2024 Community Health Survey, ABS and prepaid cell (aggregate only)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "A single $2 bill gives a marginally higher response rate than two $1 bills (5.6% vs 4.9%, p = .055)",
-    "properties": ["P.causal", "P.power"],
+    "properties": [
+     "P.causal",
+     "P.power"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -63,7 +114,10 @@
    {
     "id": "CL2",
     "text": "Responsive changes raised ABS response rates from Wave 1 to Waves 2 and 3",
-    "properties": ["P.causal", "P.test_validity"],
+    "properties": [
+     "P.causal",
+     "P.test_validity"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C2"
@@ -71,7 +125,9 @@
    {
     "id": "CL3",
     "text": "Cost per interview fell to 60 percent of Wave 1 despite the added post-incentive",
-    "properties": ["P.reporting"],
+    "properties": [
+     "P.reporting"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -79,7 +135,9 @@
    {
     "id": "CL4",
     "text": "Later waves drew younger respondents from larger households, increasing sample diversity",
-    "properties": ["P.generalizability"],
+    "properties": [
+     "P.generalizability"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -89,25 +147,35 @@
    {
     "id": "L1",
     "text": "Wave changes are not randomized, so incentive, stratum mix and timing effects are confounded",
-    "concerns": ["A.stationary", "A.random_assignment"],
+    "concerns": [
+     "A.stationary",
+     "A.random_assignment"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L2",
     "text": "Chi-square tests are unweighted and ignore clustering and multiplicity, and the incentive test has unreported arm sizes and unclear power",
-    "concerns": ["A.independent_units"],
+    "concerns": [
+     "A.independent_units"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Likely-Hispanic vendor flags used for stratification and pruning are imperfect proxies for ethnicity",
-    "concerns": ["A.no_classification_error", "A.proxy_valid"],
+    "concerns": [
+     "A.no_classification_error",
+     "A.proxy_valid"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L4",
     "text": "Some figures disagree across text and tables (overall rate, US-born shares, cost decline wording, sample counts)",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C2"
    }
   ],
@@ -115,50 +183,112 @@
    {
     "id": "Q1",
     "text": "Power and minimum detectable difference of the two-arm prepaid test: for RR3 of 5.6 and 4.9 percent, derive the arm size needed for 80 percent power and the TOST equivalence margin supported by the observed data",
-    "structure": ["S.decision"],
-    "error_source": ["REP.nonresponse"],
-    "uses": ["TEST.equivalence", "THEORY.design"],
-    "proves": ["P.power"],
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [
+     "REP.nonresponse"
+    ],
+    "uses": [
+     "TEST.equivalence",
+     "THEORY.design"
+    ],
+    "proves": [
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL1"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q2",
     "text": "Bounds on the effect of the post-incentive on ABS response when the Wave 1 to Wave 3 change is confounded by dropping low-yield strata: sharp bounds as a function of stratum yields and mix change",
-    "structure": ["S.identification"],
-    "error_source": ["REP.nonresponse"],
-    "uses": ["EST.partialid", "EST.decomposition"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.stationary"],
-    "targets": ["E.response_rate"],
-    "tests": ["CL2"],
-    "resolves": ["L1"]
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "REP.nonresponse"
+    ],
+    "uses": [
+     "EST.partialid",
+     "EST.decomposition"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.stationary"
+    ],
+    "targets": [
+     "E.response_rate"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q3",
     "text": "Simulation of the type I error of unweighted Pearson chi-square tests on response rates and composition when sampling is clustered by county and the rate is weighted, versus a Rao-Scott corrected test",
-    "structure": ["S.uncertainty"],
-    "error_source": ["REP.nonresponse"],
-    "uses": ["EVAL.simulation", "EST.variance"],
-    "proves": ["P.test_validity", "P.coverage"],
-    "relaxes": ["A.independent_units"],
-    "targets": ["E.response_rate"],
-    "tests": ["CL2"],
-    "resolves": ["L2"]
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [
+     "REP.nonresponse"
+    ],
+    "uses": [
+     "EVAL.simulation",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.test_validity",
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.response_rate"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q4",
     "text": "Recompute and reconcile the published tables: cost ratios, 'at least 33 and 40 percent' statements, overall response rates, US-born shares in Tables 3 and 5, and the implied sample counts",
-    "structure": ["S.descriptive"],
+    "structure": [
+     "S.descriptive"
+    ],
     "error_source": [],
-    "uses": ["EVAL.descriptive"],
-    "proves": ["P.reporting"],
+    "uses": [
+     "EVAL.descriptive"
+    ],
+    "proves": [
+     "P.reporting"
+    ],
     "relaxes": [],
-    "targets": ["E.response_rate"],
-    "tests": ["CL3"],
-    "resolves": ["L4"]
+    "targets": [
+     "E.response_rate"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L4"
+    ]
    }
   ]
  }

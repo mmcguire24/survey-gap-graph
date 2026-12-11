@@ -55,7 +55,7 @@
      "EST.model.glm"
     ],
     "estimands": [
-     "E.association"
+     "E.parameter"
     ],
     "assumptions": [
      "A.random_assignment",
@@ -208,7 +208,8 @@
     "error_source": [],
     "uses": [
      "EVAL.simulation",
-     "EST.variance"
+     "EST.variance",
+     "EST.variance.robust"
     ],
     "proves": [
      "P.coverage"
@@ -298,7 +299,7 @@
      "A.independent_units"
     ],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL1"

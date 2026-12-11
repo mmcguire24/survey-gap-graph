@@ -3,7 +3,9 @@
   "paper_id": "pan-pan-2026-10065",
   "doi": "10.1017/pan.2026.10065",
   "title": "Uncertain Performance: How to Quantify Uncertainty and Draw Test Sets When Evaluating Classifiers",
-  "authors": ["Francisco Tomas-Valiente"],
+  "authors": [
+   "Francisco Tomas-Valiente"
+  ],
   "journal": "Political Analysis",
   "date": "2026-11-24",
   "source_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/DE187FBB9A3EC9792465DAAE85E952DE/S1047198726100655a.pdf/div-class-title-uncertain-performance-how-to-quantify-uncertainty-and-draw-test-sets-when-evaluating-classifiers-div.pdf",
@@ -36,23 +38,54 @@
    {
     "id": "C1",
     "text": "Analytical sampling variance and Wilson intervals for precision, recall and F1 under SRS test sets, showing typical test sets are too small under imbalance",
-    "error_source": ["NA"],
-    "structure": ["S.uncertainty"],
-    "regime": ["R.synthetic"],
-    "methods": ["EST.variance", "COMP.asymptotic"],
-    "estimands": ["E.detector_rates"],
-    "assumptions": ["A.srs"],
-    "datasets": ["Test-set sizes from 86 APSR and Political Analysis papers (public, hand-collected)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.uncertainty"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "EST.variance",
+     "COMP.asymptotic"
+    ],
+    "estimands": [
+     "E.detector_rates"
+    ],
+    "assumptions": [
+     "A.srs"
+    ],
+    "datasets": [
+     "Test-set sizes from 86 APSR and Political Analysis papers (public, hand-collected)"
+    ]
    },
    {
     "id": "C2",
     "text": "Efficient stratified sampling of test sets by predicted class, with stratified weighted estimators and delta-method variance for binary and macro-F1, extending Shang et al. (2023)",
-    "error_source": ["NA"],
-    "structure": ["S.estimation", "S.uncertainty"],
-    "regime": ["R.synthetic", "R.probability"],
-    "methods": ["THEORY.design", "EST.weight", "EST.variance"],
-    "estimands": ["E.detector_rates"],
-    "assumptions": ["A.no_classification_error"],
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.uncertainty"
+    ],
+    "regime": [
+     "R.synthetic",
+     "R.probability"
+    ],
+    "methods": [
+     "THEORY.design",
+     "EST.weight",
+     "EST.variance"
+    ],
+    "estimands": [
+     "E.detector_rates"
+    ],
+    "assumptions": [
+     "A.no_classification_error"
+    ],
     "datasets": [
      "Comparative Manifesto Project English quasi-sentences (public)",
      "Blick comments toxicity annotations (aggregate: predictions and labels public, raw text restricted)"
@@ -61,20 +94,37 @@
    {
     "id": "C3",
     "text": "Sample size calculation for a target SE of F1, plus R package testsampleR",
-    "error_source": ["NA"],
-    "structure": ["S.decision"],
-    "regime": ["R.probability"],
-    "methods": ["THEORY.design", "EVAL.simulation"],
-    "estimands": ["E.detector_rates"],
-    "assumptions": ["A.no_classification_error"],
-    "datasets": ["Blick comments toxicity annotations (aggregate: predictions and labels public, raw text restricted)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.decision"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "THEORY.design",
+     "EVAL.simulation"
+    ],
+    "estimands": [
+     "E.detector_rates"
+    ],
+    "assumptions": [
+     "A.no_classification_error"
+    ],
+    "datasets": [
+     "Blick comments toxicity annotations (aggregate: predictions and labels public, raw text restricted)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "SRS test sets of typical size give very wide F1 intervals under class imbalance, for example 23.3 pp with 10,000 observations at 0.5% positives",
-    "properties": ["P.power"],
+    "properties": [
+     "P.power"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -82,7 +132,9 @@
    {
     "id": "CL2",
     "text": "Stratified weighted estimators of performance metrics are consistent given inverse-probability weighting, positivity and no leakage; unweighted balanced test sets overstate F1",
-    "properties": ["P.consistency"],
+    "properties": [
+     "P.consistency"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C2"
@@ -90,7 +142,9 @@
    {
     "id": "CL3",
     "text": "Efficient stratification lowers the variance and MAE of F1 versus SRS and proportional stratification, halving SD in imbalanced cases",
-    "properties": ["P.efficiency"],
+    "properties": [
+     "P.efficiency"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C2"
@@ -98,7 +152,9 @@
    {
     "id": "CL4",
     "text": "Analytical logit or arcsine intervals from the stratified variances have appropriate coverage",
-    "properties": ["P.coverage"],
+    "properties": [
+     "P.coverage"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C2"
@@ -106,7 +162,9 @@
    {
     "id": "CL5",
     "text": "Efficient stratification roughly halves the required test set size in the toxicity example (1,394 versus 2,756)",
-    "properties": ["P.efficiency"],
+    "properties": [
+     "P.efficiency"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C3"
@@ -116,31 +174,41 @@
    {
     "id": "L1",
     "text": "Optimal allocation depends on guesses of precision and recall unknown before annotation; the variance of the resulting design with estimated guesses is shown only by simulation",
-    "concerns": ["P.stability"],
+    "concerns": [
+     "P.stability"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L2",
     "text": "Human labels treated as error-free; annotator disagreement adds uncertainty not captured by the intervals",
-    "concerns": ["A.no_classification_error"],
+    "concerns": [
+     "A.no_classification_error"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L3",
     "text": "Delta-method variances and intervals rely on large-sample approximations, yet the motivating case has few positives per stratum",
-    "concerns": ["P.coverage"],
+    "concerns": [
+     "P.coverage"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L4",
     "text": "Selecting the best of several classifiers on the same test set gives optimism bias and no multiplicity control",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L5",
     "text": "Evidence that political science test sets are underpowered rests on test-set sizes under assumed equal imbalance and performance, not on observed confusion matrices",
-    "concerns": ["P.power"],
+    "concerns": [
+     "P.power"
+    ],
     "contribution": "C1"
    }
   ],
@@ -148,62 +216,125 @@
    {
     "id": "Q1",
     "text": "Derive the design variance and mean-squared error of the two-bin stratified F1 estimator when the allocation uses estimated guesses of precision and false omission rate with a stated error, and give the guess error under which efficient stratification is no better than SRS",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["COMP.asymptotic", "THEORY.design"],
-    "proves": ["P.stability", "P.efficiency"],
+    "uses": [
+     "COMP.asymptotic",
+     "THEORY.design"
+    ],
+    "proves": [
+     "P.stability",
+     "P.efficiency"
+    ],
     "relaxes": [],
-    "targets": ["E.detector_rates"],
-    "tests": ["CL3"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.detector_rates"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Simulate coverage of the logit, arcsine and bootstrap intervals for stratified F1, precision and recall as a function of the expected number of positives per stratum, to find the minimum counts at which nominal 95% coverage holds",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.variance"],
-    "proves": ["P.coverage"],
+    "uses": [
+     "EVAL.simulation",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
     "relaxes": [],
-    "targets": ["E.detector_rates"],
-    "tests": ["CL4"],
-    "resolves": ["L3"]
+    "targets": [
+     "E.detector_rates"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q3",
     "text": "Bound the true precision and recall of a classifier when human labels have known misclassification rates within an interval, and derive how this widens the stratified confidence interval",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["EST.partialid"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.no_classification_error"],
-    "targets": ["E.detector_rates"],
+    "uses": [
+     "EST.partialid"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.no_classification_error"
+    ],
+    "targets": [
+     "E.detector_rates"
+    ],
     "tests": [],
-    "resolves": ["L2"]
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q4",
     "text": "Quantify the optimism bias of the best-of-K classifier's estimated F1 on a shared stratified test set versus SRS, and provide a Holm or Bonferroni adjusted family of intervals for the K classifiers",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity", "EVAL.simulation"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.multiplicity",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.detector_rates"],
+    "targets": [
+     "E.detector_rates"
+    ],
     "tests": [],
-    "resolves": ["L4"]
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q5",
     "text": "Using the quartile sizes in Table 1 and Equation 3, compute for a grid of imbalance and F1 values the 95% CI width of F1 at the median, Q1 and Q3 test-set sizes",
-    "structure": ["S.descriptive"],
+    "structure": [
+     "S.descriptive"
+    ],
     "error_source": [],
-    "uses": ["EVAL.descriptive", "EST.variance"],
-    "proves": ["P.power"],
+    "uses": [
+     "EVAL.descriptive",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.detector_rates"],
-    "tests": ["CL1"],
-    "resolves": ["L5"]
+    "targets": [
+     "E.detector_rates"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L5"
+    ]
    }
   ]
  }

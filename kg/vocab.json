@@ -1,9 +1,9 @@
 {
  "version": "0.5",
  "last_review": {
-  "date": "2026-12-10",
-  "papers_at_review": 222,
-  "note": "promoted 2"
+  "date": "2026-12-11",
+  "papers_at_review": 322,
+  "note": "promoted 15"
  },
  "growth_policy": {
   "who": "Claude adds and merges terms without asking, including facet values and error-source terms.",
@@ -569,6 +569,45 @@
     "audit": {
      "kind": "seed",
      "note": "Seed term created in the 5-paper pilot; reviewed at the first 25-paper review."
+    }
+   },
+   {
+    "id": "R.timeseries",
+    "label": "Aggregate time series (macro, financial, high-frequency)",
+    "definition": "Macroeconomic, financial or high-frequency series observed over time; the unit of analysis is the period, not a sampled unit",
+    "introduced_by": "jfec-nbag021",
+    "date": "2026-12-11",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "R.aggregate"
+     ],
+     "distinctness_test": "R.aggregate is published cross-sectional tables; here observations are periods of one or a few series",
+     "bad_fit": "R.aggregate implies tables of a population at one time; R.synthetic was used for real market data",
+     "not_combination": "R.aggregate plus R.process does not describe price or macro series"
+    }
+   },
+   {
+    "id": "R.admin",
+    "label": "Administrative or register microdata",
+    "definition": "Unit-level records from administrative systems or registers (tax, health, education, credit, court records) analysed without a survey",
+    "introduced_by": "jrsssa-qnag121",
+    "date": "2026-12-11",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "R.multisource",
+      "R.aggregate"
+     ],
+     "distinctness_test": "Unit-level and not combined with a survey (R.multisource) or reduced to tables (R.aggregate)",
+     "bad_fit": "R.aggregate loses that the data are unit-level; R.multisource implies a survey is involved",
+     "not_combination": "R.aggregate plus R.multisource would claim both tables and a survey"
     }
    }
   ],
@@ -1725,6 +1764,214 @@
      "not_combination": null
     },
     "parent": "EST"
+   },
+   {
+    "id": "EST.model.timeseries",
+    "label": "Time-series models (VAR, ARMA, state space, GARCH, cointegration)",
+    "definition": "Models for serially dependent series: autoregressive and moving-average models, vector autoregressions, state-space and volatility models, cointegrated systems",
+    "introduced_by": "ectj-utag024",
+    "date": "2026-12-11",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.model.multilevel",
+      "EST.model.spatial"
+     ],
+     "distinctness_test": "Dependence runs over time within one or a few series, not across groups or space",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST.model"
+   },
+   {
+    "id": "EST.model.factor",
+    "label": "Factor models for panels and time series",
+    "definition": "Approximate or dynamic factor models and principal components that summarize many series or units by a few common factors, for estimation or forecasting",
+    "introduced_by": "jbes-07350015-2026-2736042",
+    "date": "2026-12-11",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.model.latent"
+     ],
+     "distinctness_test": "Factors summarize co-movement across many series; latent-variable models measure a construct from a set of items",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST.model"
+   },
+   {
+    "id": "EST.model.ml",
+    "label": "Machine-learning prediction (boosting, forests, neural networks)",
+    "definition": "Algorithmic predictors fitted for accuracy: gradient boosting, random forests, neural networks, penalized-regression ensembles",
+    "introduced_by": "jrsssa-qnag121",
+    "date": "2026-12-11",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.model.trees",
+      "EST.model.glm"
+     ],
+     "distinctness_test": "No Bayesian tree prior (EST.model.trees) and no parametric mean model (EST.model.glm)",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST.model"
+   },
+   {
+    "id": "EST.panel",
+    "label": "Panel-data estimators (fixed effects, dynamic panels, interactive effects)",
+    "definition": "Estimators for repeated observations of the same units: fixed or correlated random effects, dynamic-panel GMM, interactive or grouped fixed effects",
+    "introduced_by": "ectj-utag034",
+    "date": "2026-12-11",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.model.multilevel",
+      "EST.did"
+     ],
+     "distinctness_test": "Unit effects are nuisance parameters removed by differencing or projection, not random effects used for prediction; no treatment-timing contrast is required",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "EST.quantile",
+    "label": "Quantile and distributional regression",
+    "definition": "Estimation of conditional quantiles or whole conditional distributions: quantile regression, distribution regression, changes-in-changes",
+    "introduced_by": "jae-jae-70082",
+    "date": "2026-12-11",
+    "status": "provisional",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.model.glm",
+      "EST.decomposition"
+     ],
+     "distinctness_test": "Targets quantiles or the distribution, not the conditional mean",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "EST.selection",
+    "label": "Sample selection models (Heckman, control function)",
+    "definition": "Point identification under outcome-dependent selection by modelling selection jointly with the outcome: Heckman two-step, control functions, selection equations with exclusion restrictions",
+    "introduced_by": "empe-s00181-026-02995-2",
+    "date": "2026-12-11",
+    "status": "provisional",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.weight",
+      "EST.partialid"
+     ],
+     "distinctness_test": "Point identification from a selection equation and an exclusion restriction, not reweighting and not bounds",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "EST.meas_error",
+    "label": "Measurement-error and misclassification correction",
+    "definition": "Correcting estimates for errors in recorded values or categories: validation or replicate data, instruments for mismeasured regressors, deconvolution, SIMEX, misclassification matrices",
+    "introduced_by": "jrsssa-qnag123",
+    "date": "2026-12-11",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.partialid",
+      "EST.impute"
+     ],
+     "distinctness_test": "Point correction under a model of the error, not bounds (EST.partialid) and not filling in missing values (EST.impute)",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST"
+   },
+   {
+    "id": "EVAL.forecast",
+    "label": "Forecast evaluation (out-of-sample loss, Diebold-Mariano, model confidence set)",
+    "definition": "Comparing predictions out of sample by loss functions and tests of equal predictive accuracy: Diebold-Mariano, Giacomini-White, Clark-West, model confidence set",
+    "introduced_by": "empe-s00181-026-02998-z",
+    "date": "2026-12-11",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EVAL.descriptive",
+      "EVAL.simulation"
+     ],
+     "distinctness_test": "Real out-of-sample comparison with a formal accuracy test; not a descriptive summary or a simulation",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EVAL"
+   },
+   {
+    "id": "EST.variance.robust",
+    "label": "Robust model-based standard errors (HAC, cluster-robust, wild bootstrap)",
+    "definition": "Model-based variance estimators robust to heteroskedasticity, clustering or serial correlation: sandwich, cluster-robust, HAC, wild and block bootstrap, randomization-based variance for regression",
+    "introduced_by": "qe-qe2933",
+    "date": "2026-12-11",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "EST.variance"
+     ],
+     "distinctness_test": "Variance from the error structure of a regression model, not from the sampling design",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "EST.variance"
+   },
+   {
+    "id": "TEST.specification",
+    "label": "Specification and goodness-of-fit tests",
+    "definition": "Tests that a model or distribution is correctly specified: conditional-moment, goodness-of-fit, overidentification and distributional-equality tests",
+    "introduced_by": "er-07474938-2026-2721271",
+    "date": "2026-12-11",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "TEST.classical",
+      "TEST.ppc"
+     ],
+     "distinctness_test": "The null is a whole model specification, not a parameter value; frequentist, not posterior predictive",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "TEST"
    }
   ],
   "assumption": [
@@ -2206,6 +2453,46 @@
      "bad_fit": "A.ignorable at 121 of 222 papers lumped selection with confounding, so G4 and G3 leads joined sensitivity analyses for unmeasured confounders with nonresponse bounds",
      "not_combination": "not A.ignorable plus A.correct_spec: holds or fails regardless of the outcome model"
     }
+   },
+   {
+    "id": "A.ts_stationary",
+    "label": "Stationary, weakly dependent time series",
+    "definition": "Series are stationary (or stationary after differencing) with dependence that dies out fast enough for laws of large numbers and central limit theorems",
+    "introduced_by": "et-s026646662610070x",
+    "date": "2026-12-11",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.stationary",
+      "A.independent_units"
+     ],
+     "distinctness_test": "A.stationary is a selection or data-generating mechanism stable across waves; this is a probabilistic condition on a time series",
+     "bad_fit": null,
+     "not_combination": null
+    }
+   },
+   {
+    "id": "A.strong_id",
+    "label": "Strong identification (relevant instruments, informative moments)",
+    "definition": "The identifying variation is strong: instruments are relevant and the objective is not flat near the truth, so standard asymptotics apply",
+    "introduced_by": "jrsssa-qnae058",
+    "date": "2026-12-11",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.exclusion",
+      "A.identifying_constraint"
+     ],
+     "distinctness_test": "About the strength of identifying variation, not the validity of an exclusion or the choice of a normalisation",
+     "bad_fit": null,
+     "not_combination": null
+    }
    }
   ],
   "estimand": [
@@ -2338,7 +2625,7 @@
     "definition": "Scalar summary of the dispersion of an income-type distribution in a finite population or domain",
     "introduced_by": "jssam-smaf024",
     "date": "2026-12-01",
-    "status": "provisional",
+    "status": "active",
     "merged_into": null,
     "aliases": [],
     "audit": {
@@ -2388,6 +2675,45 @@
       "E.composition"
      ],
      "distinctness_test": "Targets individual or future values, not a finite-population mean or share",
+     "bad_fit": null,
+     "not_combination": null
+    }
+   },
+   {
+    "id": "E.parameter",
+    "label": "Structural or model parameter",
+    "definition": "A parameter of an economic or statistical model that is of interest in itself (elasticity, preference parameter, factor loading, autoregressive or cointegrating coefficient), not a population summary",
+    "introduced_by": "ecta-ecta22363",
+    "date": "2026-12-11",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "E.association"
+     ],
+     "distinctness_test": "E.association is a descriptive association; here the quantity is defined only within the model",
+     "bad_fit": null,
+     "not_combination": null
+    }
+   },
+   {
+    "id": "E.distribution",
+    "label": "Distribution or quantile function",
+    "definition": "A whole distribution, distribution function or set of quantiles of an outcome, marginal or conditional",
+    "introduced_by": "jae-jae-70082",
+    "date": "2026-12-11",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "E.inequality",
+      "E.fp_mean"
+     ],
+     "distinctness_test": "Not a scalar summary (mean or inequality index) but the distribution itself",
      "bad_fit": null,
      "not_combination": null
     }
@@ -2663,6 +2989,26 @@
       "P.test_validity"
      ],
      "distinctness_test": "A checkable property of the paper's numbers, not of the measure (validity) or the test procedure (test_validity).",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "provable": true
+   },
+   {
+    "id": "P.characterization",
+    "label": "Characterization or equivalence result",
+    "definition": "Conditions under which two models, estimators, hypotheses or model classes coincide or are observationally equivalent",
+    "introduced_by": "ecta-ecta23921",
+    "date": "2026-12-11",
+    "status": "active",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "P.identifiability"
+     ],
+     "distinctness_test": "Compares two objects; identifiability is uniqueness of one target",
      "bad_fit": null,
      "not_combination": null
     },
@@ -3223,6 +3569,161 @@
    "action": "review_note",
    "papers": 222,
    "note": "Full review at 222 papers (replaces the scripted-only note above). (1) A.ignorable was tagged on 121 of 222 papers (36 of 50 in A7) because it covered both ignorable selection/missingness and unconfoundedness of treatment, exposure or mediator; added A.unconfounded (active), narrowed A.ignorable to selection, nonresponse, missingness, linkage and verification, and moved 94 tags (91 confounding uses, 3 items now carry both) in encodings and drafts after reading each item text. Cards GC29 and GC56 moved to A.unconfounded; GC08 stays (Hartman-Huang concerns weights for selection). The new term created 4 leads: G3 and G4 sensitivity attached to GC29, G5 rejected as solved (E-values, Cinelli-Hazlett), G4 calibration rejected as an artifact. (2) THEORY.design (optimal design) was used for power/MDE calculations, design-effect bounds, identification questions and closed-form derivations; re-tagged 10 questions (to TEST.equivalence, TEST.classical, EST.variance or THEORY). (3) Merged single-paper DETECT.knowledge and DETECT.consistency into DETECT.rules. Kept the other single-paper leaves (EST.model.fnch, COMP.abc, EVAL.agent_sim, REP.nonresponse.item.pnr: each distinct, merging would create false links) and the provisional terms used by cards (A.overlap_known, E.inequality, A.agent_representative). (4) Checked: no blank definitions; P.reporting on 42 of 50 papers is within its definition (readers found many text-table mismatches, spot-checks confirmed); MEAS parent used directly by jrsssa-qnae069 (covariate measurement error) because no child fits. (5) The A6 concern that simulation-first questions inflate G4 is moot: build.py already skips EVAL.simulation, EVAL.descriptive, TEST.classical and EST.model.glm when choosing a question's primary method. A7 G4 leads come from template audits (EST.partialid, TEST.sensitivity, TEST.multiplicity, TEST.equivalence first on 31, 28, 21 and 16 questions)."
+  },
+  {
+   "date": "2026-12-11",
+   "action": "review",
+   "papers": 322,
+   "promoted": [
+    "estimand:E.inequality"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.model.timeseries",
+   "by": "ectj-utag024"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.model.factor",
+   "by": "jbes-07350015-2026-2736042"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.model.ml",
+   "by": "jrsssa-qnag121"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.panel",
+   "by": "ectj-utag034"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.quantile",
+   "by": "jae-jae-70082"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.selection",
+   "by": "empe-s00181-026-02995-2"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.meas_error",
+   "by": "jrsssa-qnag123"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "add",
+   "vocab": "method",
+   "id": "EVAL.forecast",
+   "by": "empe-s00181-026-02998-z"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "add",
+   "vocab": "method",
+   "id": "EST.variance.robust",
+   "by": "qe-qe2933"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "add",
+   "vocab": "method",
+   "id": "TEST.specification",
+   "by": "er-07474938-2026-2721271"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.ts_stationary",
+   "by": "et-s026646662610070x"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.strong_id",
+   "by": "jrsssa-qnae058"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "add",
+   "vocab": "regime",
+   "id": "R.timeseries",
+   "by": "jfec-nbag021"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "add",
+   "vocab": "regime",
+   "id": "R.admin",
+   "by": "jrsssa-qnag121"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "add",
+   "vocab": "estimand",
+   "id": "E.parameter",
+   "by": "ecta-ecta22363"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "add",
+   "vocab": "estimand",
+   "id": "E.distribution",
+   "by": "jae-jae-70082"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "add",
+   "vocab": "property",
+   "id": "P.characterization",
+   "by": "ecta-ecta23921"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "review",
+   "papers": 322,
+   "promoted": [
+    "regime:R.timeseries",
+    "regime:R.admin",
+    "method:EST.model.timeseries",
+    "method:EST.model.factor",
+    "method:EST.model.ml",
+    "method:EST.panel",
+    "method:EST.meas_error",
+    "method:EVAL.forecast",
+    "method:EST.variance.robust",
+    "method:TEST.specification",
+    "assumption:A.ts_stationary",
+    "assumption:A.strong_id",
+    "estimand:E.parameter",
+    "estimand:E.distribution",
+    "property:P.characterization"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "action": "review_note",
+   "papers": 322,
+   "note": "Full review at 322 papers (batch A8 brought 48 econometrics and finance papers; the queue now covers 24 journals). (1) Econometrics papers had no fitting terms: readers used R.synthetic, E.association, COMP.asymptotic, A.stationary and A.correct_spec as nearest fits, so papers sharing a method did not link. Added 17 terms with nearest-term and distinctness audits: methods EST.model.timeseries, EST.model.factor, EST.model.ml, EST.panel, EST.quantile, EST.selection, EST.meas_error, EVAL.forecast, EST.variance.robust, TEST.specification; assumptions A.ts_stationary, A.strong_id; regimes R.timeseries, R.admin; estimands E.parameter, E.distribution; property P.characterization (from 4 reader proposals on ecta-ecta23921). (2) Re-tagged all encodings and drafts by keyword rules on each item's text (scratchpad retag_econ.py, counts): A.stationary to A.ts_stationary on econometrics-journal papers (63 items); E.association to E.parameter on econometrics-journal papers (138); EST.variance.robust 61, EST.model.timeseries 29, P.characterization 21, R.timeseries 20, EVAL.forecast 17, EST.model.factor 14, EST.meas_error 14, R.admin 9, A.strong_id 8, EST.panel 6, EST.model.ml 5, TEST.specification 4, E.distribution 4, EST.quantile 1. New tags were added to existing ones (a question's primary method is unchanged). 15 terms promoted to active by use on 2+ papers; still provisional: method:EST.dualframe, method:EST.quantile, method:EST.selection, assumption:A.overlap_known. (3) G4 method transfer in build.py now needs the source question to carry a survey error source (not NA), the target paper to share its error-source branch, and never targets P.reporting. G4 gaps fell from 362 to 245. Cards that drew reach from removed G4 leads lost value: GC71 and GC73 (no lead left) and GC66 left the shortlist (33 to 30). (4) The retag created 11 leads; all rejected in kg/cards_a8_review.py (solved or textbook: few-cluster and HAC inference, weak-IV robust inference, nonstationary limit theory, forecast-accuracy tests; method clusters). (5) Not changed: error_source has no econometrics branch on purpose. Econometrics contributions stay NA unless they address a survey error, and transfer questions carry the survey error source they target (reader prompt, 2026-12-11)."
   }
  ],
  "encoding_conventions": [

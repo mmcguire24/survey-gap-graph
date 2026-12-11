@@ -3,7 +3,9 @@
   "paper_id": "ectj-utag036",
   "doi": "10.1093/ectj/utag036",
   "title": "How do macroeconomic expectations react to extreme weather shocks?",
-  "authors": ["Andrew B. Martinez"],
+  "authors": [
+   "Andrew B. Martinez"
+  ],
   "journal": "The Econometrics Journal",
   "date": "2026-11-14 (online)",
   "source_url": "https://www2.gwu.edu/~forcpgm/2025-001.pdf",
@@ -36,42 +38,101 @@
    {
     "id": "C1",
     "text": "Biweekly panel merging two Blue Chip surveys plus a real-time hurricane damage shock built from catastrophe-modeler estimates",
-    "error_source": ["REP.integration", "REP.selection.nonprob"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.nonprobability", "R.multisource"],
-    "methods": ["EVAL.descriptive"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.truthful_reports", "A.independent_units"],
-    "datasets": ["Blue Chip Economic Indicators and Financial Forecasts (proprietary)", "NOAA/NHC hurricane damages and catastrophe-modeler estimates (public, news-collected)"]
+    "error_source": [
+     "REP.integration",
+     "REP.selection.nonprob"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.nonprobability",
+     "R.multisource"
+    ],
+    "methods": [
+     "EVAL.descriptive"
+    ],
+    "estimands": [
+     "E.parameter"
+    ],
+    "assumptions": [
+     "A.truthful_reports",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "Blue Chip Economic Indicators and Financial Forecasts (proprietary)",
+     "NOAA/NHC hurricane damages and catastrophe-modeler estimates (public, news-collected)"
+    ]
    },
    {
     "id": "C2",
     "text": "Immediate versus total dynamic effect of a shock on revisions via an ARDL revision model, and a test of weaker revision efficiency (common-factor restriction)",
-    "error_source": ["NA"],
-    "structure": ["S.identification", "S.decision"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EST.model.glm", "TEST.classical"],
-    "estimands": ["E.treatment_effect"],
-    "assumptions": ["A.unconfounded", "A.correct_spec", "A.stationary"],
-    "datasets": ["Blue Chip Economic Indicators and Financial Forecasts (proprietary)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.identification",
+     "S.decision"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EST.model.glm",
+     "TEST.classical"
+    ],
+    "estimands": [
+     "E.treatment_effect"
+    ],
+    "assumptions": [
+     "A.unconfounded",
+     "A.correct_spec",
+     "A.ts_stationary"
+    ],
+    "datasets": [
+     "Blue Chip Economic Indicators and Financial Forecasts (proprietary)"
+    ]
    },
    {
     "id": "C3",
     "text": "Comparison of expected effects with realized activity (local projections) and with FRB staff forecasts; system VARX of GDP, inflation and yield revisions",
-    "error_source": ["NA"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.multisource"],
-    "methods": ["EST.model.glm", "EVAL.descriptive"],
-    "estimands": ["E.treatment_effect", "E.prediction"],
-    "assumptions": ["A.unconfounded", "A.correct_spec"],
-    "datasets": ["Blue Chip forecasts (proprietary)", "FRB staff forecasts (Chang and Levinson 2023)", "Weekly, monthly and quarterly activity series 1990-2019 (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.multisource",
+     "R.timeseries"
+    ],
+    "methods": [
+     "EST.model.glm",
+     "EVAL.descriptive"
+    ],
+    "estimands": [
+     "E.treatment_effect",
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.unconfounded",
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "Blue Chip forecasts (proprietary)",
+     "FRB staff forecasts (Chang and Levinson 2023)",
+     "Weekly, monthly and quarterly activity series 1990-2019 (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "A Katrina-sized shock lowers current-quarter GDP growth expectations and the total dynamic effect is significantly larger (more than double) than the immediate effect",
-    "properties": ["P.causal", "P.test_validity"],
+    "properties": [
+     "P.causal",
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -79,7 +140,9 @@
    {
     "id": "CL2",
     "text": "Revision dynamics matter: weaker revision efficiency is rejected",
-    "properties": ["P.test_validity"],
+    "properties": [
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -87,7 +150,10 @@
    {
     "id": "CL3",
     "text": "The proposed weaker-efficiency test has advantages shown by derivations and simulation",
-    "properties": ["P.test_validity", "P.power"],
+    "properties": [
+     "P.test_validity",
+     "P.power"
+    ],
     "evidence": "simulation",
     "status": "simulated",
     "contribution": "C2"
@@ -95,7 +161,9 @@
    {
     "id": "CL4",
     "text": "Expectations treat a hurricane as a temporary negative supply shock (growth down, inflation up, yields down)",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C3"
@@ -103,7 +171,9 @@
    {
     "id": "CL5",
     "text": "Blue Chip forecasters show delayed overshooting relative to actual activity while FRB staff forecasts do not",
-    "properties": ["P.generalizability"],
+    "properties": [
+     "P.generalizability"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C3"
@@ -113,31 +183,45 @@
    {
     "id": "L1",
     "text": "Shock identification rests on very few large events (30 large-shock cells, essentially Katrina) and two-way clustered standard errors with 54 firms; inference for a Katrina-sized effect is not validated",
-    "concerns": ["P.coverage", "A.independent_units"],
+    "concerns": [
+     "P.coverage",
+     "A.independent_units"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L2",
     "text": "Real-time damage shock is an average of noisy early modeler estimates that are biased low; measurement error in the regressor is not addressed",
-    "concerns": ["A.truthful_reports", "P.consistency"],
+    "concerns": [
+     "A.truthful_reports",
+     "P.consistency"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Exogeneity of the shock (no anticipation, dominance over other news in the window) is argued, not tested",
-    "concerns": ["A.unconfounded", "P.causal"],
+    "concerns": [
+     "A.unconfounded",
+     "P.causal"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L4",
     "text": "Reported significance of total versus immediate effect is borderline (p 0.074 and 0.043), depends on shock size, and many subsample and shock comparisons are made without multiplicity control; headline wording overstates it",
-    "concerns": ["P.test_validity", "P.reporting"],
+    "concerns": [
+     "P.test_validity",
+     "P.reporting"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L5",
     "text": "Cell counts by shock size (sum 14424) do not match the regression sample (13,747); sample period is stated as both 2001-2019 and 2001-2020",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    }
   ],
@@ -145,62 +229,130 @@
    {
     "id": "Q1",
     "text": "Simulation of size and power of the weaker-efficiency Wald test (common-factor restriction) and coverage of the delta-method interval for the total effect, in a panel with 54 units, about 300 periods, a common shock that is nonzero in few periods, and two-way clustering, versus a wild bootstrap by shock event",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.variance", "TEST.classical"],
-    "proves": ["P.coverage", "P.test_validity", "P.power"],
+    "uses": [
+     "EVAL.simulation",
+     "EST.variance",
+     "TEST.classical",
+     "EST.variance.robust"
+    ],
+    "proves": [
+     "P.coverage",
+     "P.test_validity",
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL2", "CL3"],
-    "resolves": ["L1", "L4"]
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL2",
+     "CL3"
+    ],
+    "resolves": [
+     "L1",
+     "L4"
+    ]
    },
    {
     "id": "Q2",
     "text": "Closed-form delta-method variance and a Fieller-type confidence set for the total effect (beta0(1+alpha2 S)+beta1)/(1-alpha1) as a function of shock size S, and the shock-size region on which the common-factor null is rejected (formalising the footnote on 0.5 and 0.9 percent of GDP)",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["COMP.asymptotic", "EST.variance"],
-    "proves": ["P.coverage", "P.test_validity"],
+    "uses": [
+     "COMP.asymptotic",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.coverage",
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL1"],
-    "resolves": ["L4"]
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q3",
     "text": "Bounds on the immediate and total effects when other news in the revision window contaminates the shock (relative-exogeneity violated by a bounded share of variance), indexed by a sensitivity parameter",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
-    "proves": ["P.identifiability", "P.causal"],
-    "relaxes": ["A.unconfounded"],
-    "targets": ["E.treatment_effect"],
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.identifiability",
+     "P.causal"
+    ],
+    "relaxes": [
+     "A.unconfounded"
+    ],
+    "targets": [
+     "E.treatment_effect"
+    ],
     "tests": [],
-    "resolves": ["L3"]
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Attenuation bias of immediate and total effects when the real-time shock is a mean of M noisy modeler estimates (classical error with variance falling as 1/M); show correction by using split-sample modeler averages as mutual instruments and quantify the implied rescaling of a Katrina-sized effect",
-    "structure": ["S.estimation"],
+    "structure": [
+     "S.estimation"
+    ],
     "error_source": [],
-    "uses": ["EST.iv", "EVAL.simulation"],
-    "proves": ["P.consistency"],
-    "relaxes": ["A.truthful_reports"],
-    "targets": ["E.treatment_effect"],
+    "uses": [
+     "EST.iv",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.truthful_reports"
+    ],
+    "targets": [
+     "E.treatment_effect"
+    ],
     "tests": [],
-    "resolves": ["L2"]
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q5",
     "text": "Reconcile the reported counts: recompute the sample size implied by the shock-size cells in Figure 4.1 against 13,747 given the lag structure and missing BCEI months, and bound how the discrepancy affects the Table 4.1 standard errors",
-    "structure": ["S.descriptive"],
+    "structure": [
+     "S.descriptive"
+    ],
     "error_source": [],
-    "uses": ["EVAL.descriptive"],
-    "proves": ["P.reporting"],
+    "uses": [
+     "EVAL.descriptive"
+    ],
+    "proves": [
+     "P.reporting"
+    ],
     "relaxes": [],
     "targets": [],
     "tests": [],
-    "resolves": ["L5"]
+    "resolves": [
+     "L5"
+    ]
    }
   ]
  }

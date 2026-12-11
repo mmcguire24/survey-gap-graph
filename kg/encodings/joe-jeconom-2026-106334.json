@@ -23,7 +23,7 @@
     "EVAL.simulation"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.correct_spec",
@@ -52,7 +52,7 @@
     "EVAL.simulation"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.correct_spec"
@@ -177,7 +177,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL1"
@@ -200,7 +200,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL2"
@@ -224,7 +224,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL3"
@@ -243,7 +243,8 @@
    "error_source": [],
    "uses": [
     "EVAL.simulation",
-    "EST.variance"
+    "EST.variance",
+    "EST.variance.robust"
    ],
    "proves": [
     "P.coverage"
@@ -252,7 +253,7 @@
     "A.correct_spec"
    ],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL5"
@@ -274,7 +275,7 @@
    "proves": [],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL3"

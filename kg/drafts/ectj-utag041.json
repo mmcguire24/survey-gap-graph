@@ -3,7 +3,9 @@
   "paper_id": "ectj-utag041",
   "doi": "10.1093/ectj/utag041",
   "title": "Testing Hypotheses About Ratios of Linear Trend Slopes in Systems of Equations with a Focus on Tests of Equal Trend Ratios",
-  "authors": ["Timothy J. Vogelsang"],
+  "authors": [
+   "Timothy J. Vogelsang"
+  ],
   "journal": "The Econometrics Journal",
   "date": "2026-11-24",
   "source_url": "https://arxiv.org/pdf/2602.23482",
@@ -35,31 +37,68 @@
    {
     "id": "C1",
     "text": "Multi-pair IV estimation of trend slope ratios and Wald/t tests of linear restrictions with fixed-b asymptotics under large, very small and zero slopes",
-    "error_source": ["NA"],
-    "structure": ["S.uncertainty", "S.decision"],
-    "regime": ["R.synthetic"],
-    "methods": ["EST.iv", "TEST.classical", "COMP.asymptotic"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.correct_spec"],
-    "datasets": ["Simulated AR(1) noise"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.uncertainty",
+     "S.decision"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "EST.iv",
+     "TEST.classical",
+     "COMP.asymptotic"
+    ],
+    "estimands": [
+     "E.parameter"
+    ],
+    "assumptions": [
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "Simulated AR(1) noise"
+    ]
    },
    {
     "id": "C2",
     "text": "Product-of-slopes t test of equal trend ratios that avoids ratio estimation, with asymptotics and simulation comparison to the IV test; application to five observed tropical temperature data sets",
-    "error_source": ["NA"],
-    "structure": ["S.decision", "S.robustness"],
-    "regime": ["R.synthetic", "R.aggregate"],
-    "methods": ["TEST.classical", "COMP.asymptotic", "EVAL.simulation"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.correct_spec"],
-    "datasets": ["Tropical temperature series 1958-2024, five sets (access unclear)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.decision",
+     "S.robustness"
+    ],
+    "regime": [
+     "R.synthetic",
+     "R.aggregate"
+    ],
+    "methods": [
+     "TEST.classical",
+     "COMP.asymptotic",
+     "EVAL.simulation"
+    ],
+    "estimands": [
+     "E.parameter"
+    ],
+    "assumptions": [
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "Tropical temperature series 1958-2024, five sets (access unclear)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "IV ratio estimator is consistent and asymptotically normal when slopes are not very small, and inconsistent when slopes are of order T to the minus 3/2",
-    "properties": ["P.consistency"],
+    "properties": [
+     "P.consistency"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C1"
@@ -67,7 +106,9 @@
    {
     "id": "CL2",
     "text": "Both tests are conservative when slopes are very small or zero, so rejections of equal ratios are robust to small slopes",
-    "properties": ["P.test_validity"],
+    "properties": [
+     "P.test_validity"
+    ],
     "evidence": "simulation",
     "status": "simulated",
     "contribution": "C2"
@@ -75,7 +116,9 @@
    {
     "id": "CL3",
     "text": "t_IV and t_prod have the same null limit but different local power; power cannot be ranked for medium to small slopes",
-    "properties": ["P.power"],
+    "properties": [
+     "P.power"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C2"
@@ -83,7 +126,9 @@
    {
     "id": "CL4",
     "text": "Observed temperature data sets differ in amplification ratios across pressure levels, except the two reanalyses",
-    "properties": ["P.test_validity"],
+    "properties": [
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -93,31 +138,41 @@
    {
     "id": "L1",
     "text": "Limits for very small and zero slopes are nonpivotal; conservativeness is shown only by simulation for a few AR(1) designs",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L2",
     "text": "Tests over-reject under positive serial correlation with small bandwidth, yet the application uses the data-dependent bandwidth with 67 annual observations",
-    "concerns": ["P.coverage"],
+    "concerns": [
+     "P.coverage"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L3",
     "text": "No multiplicity control across pairs and pressure levels, and two statistics recommended in tandem",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L4",
     "text": "Low power for small slopes and no ranking between the two tests",
-    "concerns": ["P.power"],
+    "concerns": [
+     "P.power"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L5",
     "text": "Linear trend with stationary noise assumed; no check against nonlinear trends",
-    "concerns": ["A.correct_spec"],
+    "concerns": [
+     "A.correct_spec"
+    ],
     "contribution": "C1"
    }
   ],
@@ -125,50 +180,95 @@
    {
     "id": "Q1",
     "text": "Derive and simulate the rejection probability of t_IV and t_prod under the very-small-slope and zero-slope limits of Theorems 2 and 3 as a function of the nuisance noise parameters (noise scale ratio, within-pair correlation), and establish whether it is bounded by the nominal level",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["COMP.asymptotic", "EVAL.simulation"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "COMP.asymptotic",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
     "targets": [],
-    "tests": ["CL2"],
-    "resolves": ["L1"]
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Compare the local noncentrality of t_IV and t_prod from Theorems 2 and 3 as a function of slope ratio and noise covariance, and characterise where each is more powerful",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["COMP.asymptotic"],
-    "proves": ["P.power"],
+    "uses": [
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.power",
+     "P.characterization"
+    ],
     "relaxes": [],
     "targets": [],
-    "tests": ["CL3"],
-    "resolves": ["L4"]
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q3",
     "text": "Simulate size of the pairwise equal-ratio tests with T = 67, AR(1) coefficients up to 0.9 and the A91 versus fixed b = 0.25 bandwidths, then apply Holm and Benjamini-Hochberg across 12 levels and 10 pairs, to quantify familywise error and false discovery",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity", "EVAL.simulation"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.multiplicity",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
     "targets": [],
-    "tests": ["CL4"],
-    "resolves": ["L2", "L3"]
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L2",
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Prove size control for an Anderson-Rubin type test of equal ratios in which a common theta is profiled out, valid for arbitrary slopes including zero, and compare its power with t_IV and t_prod",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["TEST.sensitivity", "COMP.asymptotic"],
-    "proves": ["P.test_validity", "P.identifiability"],
+    "uses": [
+     "TEST.sensitivity",
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.test_validity",
+     "P.identifiability"
+    ],
     "relaxes": [],
     "targets": [],
     "tests": [],
-    "resolves": ["L1", "L4"]
+    "resolves": [
+     "L1",
+     "L4"
+    ]
    }
   ]
  }

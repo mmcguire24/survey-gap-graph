@@ -19,13 +19,14 @@
    ],
    "methods": [
     "COMP.asymptotic",
-    "THEORY"
+    "THEORY",
+    "EST.model.timeseries"
    ],
    "estimands": [
     "E.prediction"
    ],
    "assumptions": [
-    "A.stationary",
+    "A.ts_stationary",
     "A.identifying_constraint"
    ],
    "datasets": [
@@ -80,7 +81,7 @@
     "E.prediction"
    ],
    "assumptions": [
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "datasets": [
     "OptionMetrics option prices 1996 to 2023 (proprietary)"
@@ -180,7 +181,7 @@
    "id": "L5",
    "text": "Gap between daily and limit prices under non-monotonic kernels depends on the assumed constant scaling of the variance risk-preference parameter",
    "concerns": [
-    "A.stationary",
+    "A.ts_stationary",
     "P.stability"
    ],
    "contribution": "C1"
@@ -224,7 +225,8 @@
     "COMP.asymptotic"
    ],
    "proves": [
-    "P.consistency"
+    "P.consistency",
+    "P.characterization"
    ],
    "relaxes": [],
    "targets": [
@@ -253,7 +255,7 @@
     "A.identifying_constraint"
    ],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL2"
@@ -272,10 +274,11 @@
     "EVAL.simulation"
    ],
    "proves": [
-    "P.stability"
+    "P.stability",
+    "P.characterization"
    ],
    "relaxes": [
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "targets": [
     "E.prediction"
@@ -294,7 +297,8 @@
    "error_source": [],
    "uses": [
     "EVAL.simulation",
-    "TEST.classical"
+    "TEST.classical",
+    "EST.variance.robust"
    ],
    "proves": [
     "P.test_validity"

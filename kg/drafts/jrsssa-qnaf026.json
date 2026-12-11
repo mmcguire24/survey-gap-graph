@@ -3,7 +3,10 @@
   "paper_id": "jrsssa-qnaf026",
   "doi": "10.1093/jrsssa/qnaf026",
   "title": "A Bayesian model of later life mortality trends and implications for longevity",
-  "authors": ["Julian Ashwin", "Andrew Scott"],
+  "authors": [
+   "Julian Ashwin",
+   "Andrew Scott"
+  ],
   "journal": "JRSS A",
   "date": "2026-04",
   "source_url": "https://lbsresearch.london.edu/id/eprint/4067/1/qnaf026.pdf",
@@ -36,31 +39,70 @@
    {
     "id": "C1",
     "text": "Dynamic Bayesian state space model with time-varying Siler parameters (random walk level and drift) fitted by NUTS to long mortality histories",
-    "error_source": ["NA"],
-    "structure": ["S.estimation"],
-    "regime": ["R.aggregate"],
-    "methods": ["COMP.mcmc", "EST.model.spatial"],
-    "estimands": ["E.prediction"],
-    "assumptions": ["A.correct_spec", "A.gaussian", "A.independent_units"],
-    "datasets": ["Human Mortality Database (public)", "UN World Population Prospects (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "COMP.mcmc",
+     "EST.model.spatial",
+     "EST.model.timeseries"
+    ],
+    "estimands": [
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.gaussian",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "Human Mortality Database (public)",
+     "UN World Population Prospects (public)"
+    ]
    },
    {
     "id": "C2",
     "text": "Decomposition of historical and projected life expectancy gains, lifespan equality and upper bound of age at death into Siler parameters, with country projections and convergence analysis",
-    "error_source": ["NA"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.aggregate"],
-    "methods": ["EST.decomposition", "EST.model.spatial"],
-    "estimands": ["E.prediction", "E.association"],
-    "assumptions": ["A.correct_spec", "A.stationary"],
-    "datasets": ["Human Mortality Database (public)", "UN World Population Prospects (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "EST.decomposition",
+     "EST.model.spatial"
+    ],
+    "estimands": [
+     "E.prediction",
+     "E.association"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.stationary"
+    ],
+    "datasets": [
+     "Human Mortality Database (public)",
+     "UN World Population Prospects (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Since 1960 86% of best practice life expectancy gains come from the modal age of death C",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -68,7 +110,9 @@
    {
     "id": "CL2",
     "text": "No sign of a limit to average life expectancy; best practice life expectancy rises 1.94 years per decade to 2050 while country-level gains slow",
-    "properties": ["P.generalizability"],
+    "properties": [
+     "P.generalizability"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -76,7 +120,9 @@
    {
     "id": "CL3",
     "text": "Convergence in longevity indicators (correlation −0.85 with initial life expectancy) is projected to reverse into divergence",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -84,7 +130,10 @@
    {
     "id": "CL4",
     "text": "The dynamic Siler model forecasts out of sample well, often beating Lee-Carter variants",
-    "properties": ["P.validity", "P.coverage"],
+    "properties": [
+     "P.validity",
+     "P.coverage"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C1"
@@ -94,31 +143,42 @@
    {
     "id": "L1",
     "text": "Conclusions depend on the Siler form and random walk drift dynamics, with no biological constraint",
-    "concerns": ["A.correct_spec"],
+    "concerns": [
+     "A.correct_spec"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Log-normal error on rates with independent diagonal shocks; rates at oldest ages are noisy and HMD interpolates above age 90",
-    "concerns": ["A.gaussian", "A.independent_units"],
+    "concerns": [
+     "A.gaussian",
+     "A.independent_units"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Convergence and divergence claims rest on correlations of initial level with change, without uncertainty or tests",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L4",
     "text": "Decomposition shares use posterior medians and a linear approximation, with no uncertainty",
-    "concerns": ["P.coverage"],
+    "concerns": [
+     "P.coverage"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L5",
     "text": "Text has figure and year typos and forecast validation is only in the supplement",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    }
   ],
@@ -126,62 +186,130 @@
    {
     "id": "Q1",
     "text": "Derive the h-step predictive variance of life expectancy under the random walk level plus random walk drift specification and show by simulation how nominal 70% and 95% predictive intervals behave when the true drift is constant or mean reverting",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "COMP.mcmc"],
-    "proves": ["P.coverage"],
-    "relaxes": ["A.correct_spec"],
-    "targets": ["E.prediction"],
-    "tests": ["CL2", "CL4"],
-    "resolves": ["L1"]
+    "uses": [
+     "EVAL.simulation",
+     "COMP.mcmc"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL2",
+     "CL4"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Bias of the Pearson correlation between initial level and subsequent change as a convergence test when initial levels have measurement error, with a corrected test using the errors-in-variables bound",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["TEST.classical", "EVAL.simulation"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.classical",
+     "EVAL.simulation",
+     "EST.meas_error"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
-    "resolves": ["L3"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q3",
     "text": "Order dependence and approximation error of the linear decomposition of life expectancy into Siler parameter contributions, comparing with Shapley-style exact decomposition using published parameter paths",
-    "structure": ["S.estimation"],
+    "structure": [
+     "S.estimation"
+    ],
     "error_source": [],
-    "uses": ["EST.decomposition"],
-    "proves": ["P.validity"],
+    "uses": [
+     "EST.decomposition"
+    ],
+    "proves": [
+     "P.validity"
+    ],
     "relaxes": [],
-    "targets": ["E.prediction"],
-    "tests": ["CL1"],
-    "resolves": ["L4"]
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q4",
     "text": "Fisher information and local identifiability of Siler parameters c and C from 5-year averaged log mortality under log-normal errors, and the effect of dropping rates above age 90 on posterior width",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["TEST.sensitivity", "EVAL.simulation"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.gaussian"],
-    "targets": ["E.prediction"],
+    "uses": [
+     "TEST.sensitivity",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.gaussian"
+    ],
+    "targets": [
+     "E.prediction"
+    ],
     "tests": [],
-    "resolves": ["L2"]
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q5",
     "text": "Sensitivity of the posterior drift of C and of the 1.94 years per decade forecast to the IG(2, 0.1) shock variance priors and the drift prior, by re-running the public code on public data",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["TEST.sensitivity", "COMP.mcmc"],
-    "proves": ["P.stability"],
+    "uses": [
+     "TEST.sensitivity",
+     "COMP.mcmc"
+    ],
+    "proves": [
+     "P.stability"
+    ],
     "relaxes": [],
-    "targets": ["E.prediction"],
-    "tests": ["CL2"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
    }
   ]
  }

@@ -3,7 +3,11 @@
   "paper_id": "pan-pan-2026-10066",
   "doi": "10.1017/pan.2026.10066",
   "title": "Caliper Synthetic Matching: Generalized Radius Matching with Local Synthetic Controls",
-  "authors": ["Jonathan Che", "Xiang Meng", "Luke W. Miratrix"],
+  "authors": [
+   "Jonathan Che",
+   "Xiang Meng",
+   "Luke W. Miratrix"
+  ],
   "journal": "Political Analysis",
   "date": "2026-12-04 (online)",
   "source_url": "https://arxiv.org/pdf/2411.05246",
@@ -28,7 +32,7 @@
    "Toy design: CSM does well even against machine-learning methods; methods without access to the covariate interaction show high bias (figure values not visible in text).",
    "Canonical simulations: CSM beats simple matching, balancing and basic outcome or propensity modelling, but is beaten by complex machine-learning approaches; it is nearly as good as them on the Kang and Schafer and Hainmueller data. Matching deteriorates relative to modelling as covariates increase.",
    "Table 3 (500 trials per overlap level, 100 treated units): Very Low overlap avg ESS of controls 23.9, avg estimated SE 0.12, avg true SE 0.11, Bias 0.04, RMSE 0.12, Coverage 0.95; Low 39.2, 0.10, 0.10, 0.02, 0.10, 0.94; Medium 51.5, 0.09, 0.08, 0.01, 0.08, 0.96; High 61.3, 0.08, 0.08, 0.01, 0.08, 0.95; Very High 70.2, 0.08, 0.08, 0.01, 0.08, 0.94. Monte Carlo SEs are around 0.025 for true SE and RMSE and 0.01 for coverage. Bootstrap variants (casewise and Otsu-Rai weighted) did not work well.",
-  "Jovem de Futuro: with c = 0.35, 49 (91%) of 54 treated units have a control within the caliper; covariate-wise caliper 0.2 for test scores and 1/1000 for the Sao Paulo indicator, so the guaranteed marginal difference is 0.35*0.2 = 0.07 for scores and 3.5e-4 for the indicator.",
+   "Jovem de Futuro: with c = 0.35, 49 (91%) of 54 treated units have a control within the caliper; covariate-wise caliper 0.2 for test scores and 1/1000 for the Sao Paulo indicator, so the guaranteed marginal difference is 0.35*0.2 = 0.07 for scores and 3.5e-4 for the indicator.",
    "Table 5 (49 feasible units): CSM mean individual imbalance 0.057, median 0.000, ESS 95, 155 unique controls; Average weights 0.118, 0.091, ESS 202, 580 unique controls; 1-NN 0.158, 0.148, ESS 49, 49 unique controls.",
    "Table 6 SATT estimates (true effect zero): CSM 0.035 (SE 0.039); Average 0.013 (SE 0.038); 1-NN 0.008 (SE 0.053). All confidence intervals in Figure 8 include 0."
   ],
@@ -63,114 +67,343 @@
    {
     "id": "C1",
     "text": "Caliper Synthetic Matching: scaled-distance radius matching with adaptive calipers and local synthetic controls for the ATT",
-    "error_source": ["NA"],
-    "structure": ["S.estimation", "S.robustness"],
-    "regime": ["R.synthetic"],
-    "methods": ["EST.weight", "EST.prop"],
-    "estimands": ["E.treatment_effect"],
-    "assumptions": ["A.unconfounded", "A.overlap"],
-    "datasets": ["Kang and Schafer 2007 simulation (public)", "Hainmueller 2012 simulation (public)", "ACIC 2016 simulation (public)", "Jovem de Futuro schools, Brazil (access not stated)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.robustness"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "EST.weight",
+     "EST.prop"
+    ],
+    "estimands": [
+     "E.treatment_effect"
+    ],
+    "assumptions": [
+     "A.unconfounded",
+     "A.overlap"
+    ],
+    "datasets": [
+     "Kang and Schafer 2007 simulation (public)",
+     "Hainmueller 2012 simulation (public)",
+     "ACIC 2016 simulation (public)",
+     "Jovem de Futuro schools, Brazil (access not stated)"
+    ]
    },
    {
     "id": "C2",
     "text": "Theory: MIB property, Wasserstein bound on joint imbalance, Lipschitz bias bound, o(c) bias with exact local synthetic controls, factor-two improvement over CEM",
-    "error_source": ["NA"],
-    "structure": ["S.identification", "S.estimation"],
-    "regime": ["R.synthetic"],
-    "methods": ["THEORY", "COMP.asymptotic"],
-    "estimands": ["E.treatment_effect"],
-    "assumptions": ["A.unconfounded", "A.correct_spec"],
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.identification",
+     "S.estimation"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "THEORY",
+     "COMP.asymptotic"
+    ],
+    "estimands": [
+     "E.treatment_effect"
+    ],
+    "assumptions": [
+     "A.unconfounded",
+     "A.correct_spec"
+    ],
     "datasets": []
    },
    {
     "id": "C3",
     "text": "Plug-in variance estimator using effective sample size of the control weights and pooled within-cluster residuals, assessed by simulation",
-    "error_source": ["NA"],
-    "structure": ["S.uncertainty"],
-    "regime": ["R.synthetic"],
-    "methods": ["EST.variance", "EVAL.simulation"],
-    "estimands": ["E.treatment_effect"],
-    "assumptions": ["A.unconfounded", "A.independent_units"],
-    "datasets": ["Toy two-covariate simulation (authors' design)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.uncertainty"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "EST.variance",
+     "EVAL.simulation"
+    ],
+    "estimands": [
+     "E.treatment_effect"
+    ],
+    "assumptions": [
+     "A.unconfounded",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "Toy two-covariate simulation (authors' design)"
+    ]
    }
   ],
   "claims": [
-   {"id": "CL1", "text": "Distance-metric caliper matching is monotonic imbalance bounding and bounds marginal imbalance by the covariate-wise caliper", "properties": ["P.validity"], "evidence": "proof", "status": "proven", "contribution": "C2"},
-   {"id": "CL2", "text": "Radius matching with caliper c bounds the Wasserstein distance between treated and matched control joint distributions by c", "properties": ["P.validity"], "evidence": "proof", "status": "proven", "contribution": "C2"},
-   {"id": "CL3", "text": "Worst-case bias of the FSATT estimate is at most lambda*c for a Lipschitz control outcome function; synthetic controls with exact local balance reduce it to o(c)", "properties": ["P.consistency"], "evidence": "proof", "status": "proven", "contribution": "C2"},
-   {"id": "CL4", "text": "CSM with caliper pi/2 has a bias bound half that of CEM with coarsening pi", "properties": ["P.efficiency"], "evidence": "proof", "status": "proven", "contribution": "C2"},
-   {"id": "CL5", "text": "The plug-in variance estimator yields near-nominal 95% coverage and slightly overestimates the SE across overlap levels", "properties": ["P.coverage"], "evidence": "simulation", "status": "simulated", "contribution": "C3"},
-   {"id": "CL6", "text": "CSM outperforms simple matching, balancing and basic modelling and is close to machine-learning estimators on canonical benchmarks", "properties": ["P.efficiency"], "evidence": "simulation", "status": "simulated", "contribution": "C1"},
-   {"id": "CL7", "text": "In the Jovem de Futuro within-study comparison CSM recovers a null effect and synthetic controls give the lowest imbalance", "properties": ["P.validity"], "evidence": "application", "status": "empirical", "contribution": "C1"}
+   {
+    "id": "CL1",
+    "text": "Distance-metric caliper matching is monotonic imbalance bounding and bounds marginal imbalance by the covariate-wise caliper",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL2",
+    "text": "Radius matching with caliper c bounds the Wasserstein distance between treated and matched control joint distributions by c",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL3",
+    "text": "Worst-case bias of the FSATT estimate is at most lambda*c for a Lipschitz control outcome function; synthetic controls with exact local balance reduce it to o(c)",
+    "properties": [
+     "P.consistency"
+    ],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "CSM with caliper pi/2 has a bias bound half that of CEM with coarsening pi",
+    "properties": [
+     "P.efficiency"
+    ],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL5",
+    "text": "The plug-in variance estimator yields near-nominal 95% coverage and slightly overestimates the SE across overlap levels",
+    "properties": [
+     "P.coverage"
+    ],
+    "evidence": "simulation",
+    "status": "simulated",
+    "contribution": "C3"
+   },
+   {
+    "id": "CL6",
+    "text": "CSM outperforms simple matching, balancing and basic modelling and is close to machine-learning estimators on canonical benchmarks",
+    "properties": [
+     "P.efficiency"
+    ],
+    "evidence": "simulation",
+    "status": "simulated",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL7",
+    "text": "In the Jovem de Futuro within-study comparison CSM recovers a null effect and synthetic controls give the lowest imbalance",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   }
   ],
   "limitations": [
-   {"id": "L1", "text": "The o(c) bias result requires exact local balance, which fails for treated units outside the convex hull of their matched controls", "concerns": ["A.overlap", "A.correct_spec"], "contribution": "C2"},
-   {"id": "L2", "text": "Variance estimator rests on a homoskedastic working model, is inflated by variation in f0 within clusters, has no consistency theory, and targets conditional RMSE rather than coverage; bootstrap fails", "concerns": ["P.coverage"], "contribution": "C3"},
-   {"id": "L3", "text": "Unconfoundedness and overlap are assumed; no sensitivity analysis, and the empirical check is one within-study comparison", "concerns": ["A.unconfounded", "A.overlap"], "contribution": "C1"},
-   {"id": "L4", "text": "Caliper c is tuned by looking at the data and the resulting selection is ignored in the standard error", "concerns": ["P.stability", "P.coverage"], "contribution": "C1"},
-   {"id": "L5", "text": "Local matching degrades with covariate dimension and loses to machine-learning estimators on canonical benchmarks; bounds do not apply to treated units with adaptive calipers", "concerns": ["P.efficiency", "P.generalizability"], "contribution": "C1"},
-   {"id": "L6", "text": "Text and Table 5 disagree on the number of distinct controls for average weights (202 vs 580) and the toy design lists the same control cluster centre twice", "concerns": ["P.reporting"], "contribution": "C1"}
+   {
+    "id": "L1",
+    "text": "The o(c) bias result requires exact local balance, which fails for treated units outside the convex hull of their matched controls",
+    "concerns": [
+     "A.overlap",
+     "A.correct_spec"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L2",
+    "text": "Variance estimator rests on a homoskedastic working model, is inflated by variation in f0 within clusters, has no consistency theory, and targets conditional RMSE rather than coverage; bootstrap fails",
+    "concerns": [
+     "P.coverage"
+    ],
+    "contribution": "C3"
+   },
+   {
+    "id": "L3",
+    "text": "Unconfoundedness and overlap are assumed; no sensitivity analysis, and the empirical check is one within-study comparison",
+    "concerns": [
+     "A.unconfounded",
+     "A.overlap"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L4",
+    "text": "Caliper c is tuned by looking at the data and the resulting selection is ignored in the standard error",
+    "concerns": [
+     "P.stability",
+     "P.coverage"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L5",
+    "text": "Local matching degrades with covariate dimension and loses to machine-learning estimators on canonical benchmarks; bounds do not apply to treated units with adaptive calipers",
+    "concerns": [
+     "P.efficiency",
+     "P.generalizability"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L6",
+    "text": "Text and Table 5 disagree on the number of distinct controls for average weights (202 vs 580) and the toy design lists the same control cluster centre twice",
+    "concerns": [
+     "P.reporting"
+    ],
+    "contribution": "C1"
+   }
   ],
   "questions": [
    {
     "id": "Q1",
     "text": "Bound the bias of the CSM estimator when synthetic control weights leave residual local imbalance delta_t (treated unit outside the convex hull): derive a bound of the form gradient-norm times mean imbalance plus o(c) and check it by simulation as overlap decreases",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["THEORY", "EVAL.simulation"],
-    "proves": ["P.consistency"],
-    "relaxes": ["A.overlap"],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL3"],
-    "resolves": ["L1"]
+    "uses": [
+     "THEORY",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.overlap"
+    ],
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Show consistency (or bias bound) of the pooled within-cluster variance S^2 under control reuse and drop of size-1 clusters, and compare the plug-in SE with the Abadie-Imbens matching variance and a bias-corrected conditional MSE, in a Monte Carlo over heteroskedastic designs",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EST.variance", "EVAL.simulation"],
-    "proves": ["P.coverage"],
-    "relaxes": ["A.independent_units"],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL5"],
-    "resolves": ["L2"]
+    "uses": [
+     "EST.variance",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL5"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Quantify the coverage loss from choosing the caliper c by inspecting nearest-match histograms on the same data, by a simulation that repeats the data-driven choice inside each trial, and derive a conservative correction",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.variance"],
-    "proves": ["P.coverage", "P.stability"],
+    "uses": [
+     "EVAL.simulation",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.coverage",
+     "P.stability"
+    ],
     "relaxes": [],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL5"],
-    "resolves": ["L4"]
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL5"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q4",
     "text": "Rosenbaum-type sensitivity bounds for the CSM weighted contrast: how large a hidden-bias odds ratio is needed to change the Jovem de Futuro conclusion, computed from the published estimates and the matched-set weights",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["TEST.sensitivity"],
+    "uses": [
+     "TEST.sensitivity"
+    ],
     "proves": [],
-    "relaxes": ["A.unconfounded"],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL7"],
-    "resolves": ["L3"]
+    "relaxes": [
+     "A.unconfounded"
+    ],
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL7"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q5",
     "text": "Is the factor-two advantage over CEM in Proposition 4.6 sharp? Construct an example attaining the CEM bound lambda*c and one attaining lambda*c/2, and simulate the actual bias of CEM and CSM as dimension p grows",
-    "structure": ["S.estimation"],
+    "structure": [
+     "S.estimation"
+    ],
     "error_source": [],
-    "uses": ["THEORY", "EVAL.simulation"],
-    "proves": ["P.efficiency"],
+    "uses": [
+     "THEORY",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.efficiency"
+    ],
     "relaxes": [],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL4"],
-    "resolves": ["L5"]
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L5"
+    ]
    }
   ]
  }

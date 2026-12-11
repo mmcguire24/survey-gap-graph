@@ -19,14 +19,15 @@
    ],
    "methods": [
     "COMP.asymptotic",
-    "EVAL.simulation"
+    "EVAL.simulation",
+    "EST.model.timeseries"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.identifying_constraint",
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "datasets": [
     "Simulated matrix time series (synthetic)"
@@ -50,7 +51,7 @@
     "EVAL.simulation"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.identifying_constraint",
@@ -80,7 +81,7 @@
     "E.prediction"
    ],
    "assumptions": [
-    "A.stationary",
+    "A.ts_stationary",
     "A.correct_spec"
    ],
    "datasets": [
@@ -223,14 +224,15 @@
    "error_source": [],
    "uses": [
     "EVAL.simulation",
-    "COMP.asymptotic"
+    "COMP.asymptotic",
+    "EST.variance.robust"
    ],
    "proves": [
     "P.coverage"
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL1",
@@ -250,7 +252,9 @@
    "error_source": [],
    "uses": [
     "TEST.multiplicity",
-    "EVAL.simulation"
+    "EVAL.simulation",
+    "EVAL.forecast",
+    "EST.variance.robust"
    ],
    "proves": [
     "P.test_validity",
@@ -302,7 +306,8 @@
    ],
    "error_source": [],
    "uses": [
-    "EVAL.simulation"
+    "EVAL.simulation",
+    "EST.model.timeseries"
    ],
    "proves": [
     "P.efficiency"

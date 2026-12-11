@@ -102,10 +102,11 @@
     ],
     "methods": [
      "COMP.asymptotic",
-     "TEST.classical"
+     "TEST.classical",
+     "TEST.specification"
     ],
     "estimands": [
-     "E.association"
+     "E.parameter"
     ],
     "assumptions": [
      "A.correct_spec",
@@ -130,10 +131,11 @@
     ],
     "methods": [
      "EST.variance",
-     "TEST.permutation"
+     "TEST.permutation",
+     "EST.variance.robust"
     ],
     "estimands": [
-     "E.association"
+     "E.parameter"
     ],
     "assumptions": [
      "A.correct_spec"
@@ -159,7 +161,7 @@
      "EST.model.glm"
     ],
     "estimands": [
-     "E.association"
+     "E.parameter"
     ],
     "assumptions": [
      "A.correct_spec"
@@ -285,7 +287,7 @@
     ],
     "relaxes": [],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL4"
@@ -310,7 +312,7 @@
     ],
     "relaxes": [],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL4"
@@ -337,7 +339,7 @@
      "A.correct_spec"
     ],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL6"
@@ -361,7 +363,7 @@
     ],
     "relaxes": [],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL5"

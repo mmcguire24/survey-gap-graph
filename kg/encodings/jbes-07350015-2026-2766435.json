@@ -22,10 +22,10 @@
     "EVAL.descriptive"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
-    "A.stationary",
+    "A.ts_stationary",
     "A.correct_spec"
    ],
    "datasets": [
@@ -52,10 +52,10 @@
     "TEST.classical"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
-    "A.stationary",
+    "A.ts_stationary",
     "A.independent_units",
     "A.homogeneous"
    ],
@@ -166,7 +166,7 @@
    "id": "L5",
    "text": "P sample (from 2014) and Q sample (from July 2017) cover different periods, and trailing realized variance proxies expected physical variance",
    "concerns": [
-    "A.stationary",
+    "A.ts_stationary",
     "P.validity"
    ],
    "contribution": "C1"
@@ -191,7 +191,8 @@
    "error_source": [],
    "uses": [
     "EVAL.simulation",
-    "COMP.asymptotic"
+    "COMP.asymptotic",
+    "EST.variance.robust"
    ],
    "proves": [
     "P.coverage"
@@ -200,7 +201,7 @@
     "A.independent_units"
    ],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL1",
@@ -228,7 +229,7 @@
     "A.homogeneous"
    ],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL4"
@@ -273,10 +274,10 @@
    ],
    "proves": [],
    "relaxes": [
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL4",
@@ -303,7 +304,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL1"

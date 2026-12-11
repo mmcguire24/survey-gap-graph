@@ -51,7 +51,7 @@
      "EST.iv"
     ],
     "estimands": [
-     "E.association"
+     "E.parameter"
     ],
     "assumptions": [
      "A.correct_spec",
@@ -80,10 +80,11 @@
     "methods": [
      "EST.model.glm",
      "EST.iv",
-     "TEST.sensitivity"
+     "TEST.sensitivity",
+     "EST.panel"
     ],
     "estimands": [
-     "E.association"
+     "E.parameter"
     ],
     "assumptions": [
      "A.invariance",
@@ -238,7 +239,7 @@
      "A.srs"
     ],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL3"
@@ -265,7 +266,7 @@
      "A.independent_units"
     ],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL6"
@@ -292,7 +293,7 @@
      "A.unconfounded"
     ],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL4"
@@ -319,7 +320,7 @@
      "A.exclusion"
     ],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL2"
@@ -349,7 +350,7 @@
      "A.invariance"
     ],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL3"

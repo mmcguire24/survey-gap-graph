@@ -3,7 +3,10 @@
   "paper_id": "jrsssa-qnaf003",
   "doi": "10.1093/jrsssa/qnaf003",
   "title": "A calibrated BISG for inferring race from surname and geolocation",
-  "authors": ["Philip Greengard", "Andrew Gelman"],
+  "authors": [
+   "Philip Greengard",
+   "Andrew Gelman"
+  ],
   "journal": "JRSS A",
   "date": "2026-01",
   "source_url": "https://arxiv.org/pdf/2304.09126",
@@ -34,31 +37,71 @@
    {
     "id": "C1",
     "text": "Raking-based calibrated BISG that relaxes surname-geolocation conditional independence and matches statewide race and surname-by-geography margins",
-    "error_source": ["REP.integration", "MEAS.instrument"],
-    "structure": ["S.estimation", "S.robustness"],
-    "regime": ["R.multisource", "R.aggregate"],
-    "methods": ["EST.weight.calibration", "EST.model.glm"],
-    "estimands": ["E.composition", "E.prediction"],
-    "assumptions": ["A.external_known", "A.truthful_reports"],
-    "datasets": ["Florida voter file 2020 (public)", "North Carolina voter files 2010 and 2020 (public)", "CPS Voter Supplement race distribution (public aggregate)", "Census surname list (public)"]
+    "error_source": [
+     "REP.integration",
+     "MEAS.instrument"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.robustness"
+    ],
+    "regime": [
+     "R.multisource",
+     "R.aggregate"
+    ],
+    "methods": [
+     "EST.weight.calibration",
+     "EST.model.glm"
+    ],
+    "estimands": [
+     "E.composition",
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.external_known",
+     "A.truthful_reports"
+    ],
+    "datasets": [
+     "Florida voter file 2020 (public)",
+     "North Carolina voter files 2010 and 2020 (public)",
+     "CPS Voter Supplement race distribution (public aggregate)",
+     "Census surname list (public)"
+    ]
    },
    {
     "id": "C2",
     "text": "Error analysis of BISG fit and tested on the same labeled voter file, isolating the effect of the independence assumption",
-    "error_source": ["MEAS.instrument"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.aggregate"],
-    "methods": ["EVAL.descriptive"],
-    "estimands": ["E.composition"],
-    "assumptions": ["A.no_classification_error"],
-    "datasets": ["Florida voter file 2020 (public)", "North Carolina voter files 2010 and 2020 (public)"]
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "EVAL.descriptive"
+    ],
+    "estimands": [
+     "E.composition"
+    ],
+    "assumptions": [
+     "A.no_classification_error"
+    ],
+    "datasets": [
+     "Florida voter file 2020 (public)",
+     "North Carolina voter files 2010 and 2020 (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "BISG's independence assumption yields systematic same-signed errors for minority subpopulations across counties",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -66,7 +109,9 @@
    {
     "id": "CL2",
     "text": "Raking matches the statewide race distribution and surname-by-geography margin exactly and is the unique KL-closest solution",
-    "properties": ["P.consistency"],
+    "properties": [
+     "P.consistency"
+    ],
     "evidence": "citation",
     "status": "asserted",
     "contribution": "C1"
@@ -74,7 +119,9 @@
    {
     "id": "CL3",
     "text": "Raking has lower county-level mean absolute error than BISG",
-    "properties": ["P.efficiency"],
+    "properties": [
+     "P.efficiency"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -82,7 +129,9 @@
    {
     "id": "CL4",
     "text": "Raking is better calibrated than BISG by Kuiper statistics",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -90,7 +139,9 @@
    {
     "id": "CL5",
     "text": "Raking is more accurate than BISG at the individual surname-county level",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "none",
     "status": "asserted",
     "contribution": "C1"
@@ -100,31 +151,43 @@
    {
     "id": "L1",
     "text": "Raking margins (CPS race distribution, voter-file counts) are treated as exact although CPS is a sample with over-reporting and voter files contain deadwood",
-    "concerns": ["A.external_known"],
+    "concerns": [
+     "A.external_known"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "No standard errors, intervals or resampling for any accuracy or calibration comparison; no multiplicity control",
-    "concerns": ["P.test_validity", "P.coverage"],
+    "concerns": [
+     "P.test_validity",
+     "P.coverage"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Self-identified race in voter files treated as truth; race nonrespondents dropped, with high nonresponse in North Carolina",
-    "concerns": ["A.truthful_reports", "A.no_classification_error"],
+    "concerns": [
+     "A.truthful_reports",
+     "A.no_classification_error"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L4",
     "text": "Validation only on registered voters in two states at county level; generalizability to other populations and geographies untested",
-    "concerns": ["P.generalizability"],
+    "concerns": [
+     "P.generalizability"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L5",
     "text": "Individual-level gains are small or negative in several tables, and errors remain correlated with county size; no explanation of why",
-    "concerns": ["P.validity"],
+    "concerns": [
+     "P.validity"
+    ],
     "contribution": "C1"
    }
   ],
@@ -132,62 +195,131 @@
    {
     "id": "Q1",
     "text": "Prove that the raked individual-level probability equals BISG's P(r|s,g) tilted by a single global vector exp(theta_r) and renormalised (theta_sg cancels), and bound the l1 and negative log-likelihood change relative to BISG as a function of the tilt; check against the near-ties in the published Tables 3-5",
-    "structure": ["S.estimation"],
+    "structure": [
+     "S.estimation"
+    ],
     "error_source": [],
-    "uses": ["THEORY", "EST.weight.calibration"],
-    "proves": ["P.validity"],
+    "uses": [
+     "THEORY",
+     "EST.weight.calibration"
+    ],
+    "proves": [
+     "P.validity"
+    ],
     "relaxes": [],
-    "targets": ["E.prediction"],
-    "tests": ["CL5"],
-    "resolves": ["L5"]
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL5"
+    ],
+    "resolves": [
+     "L5"
+    ]
    },
    {
     "id": "Q2",
     "text": "Show by the generalised Pythagorean identity for I-projections that KL(truth, raked) <= KL(truth, BISG) when the two margins are exact, and give a counterexample bound when the race margin is perturbed by a CPS-sized error; state when the guarantee fails for l1",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["THEORY", "TEST.sensitivity"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.external_known"],
-    "targets": ["E.composition"],
-    "tests": ["CL4"],
-    "resolves": ["L1"]
+    "uses": [
+     "THEORY",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.external_known"
+    ],
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q3",
     "text": "Simulation on synthetic surname-by-county-by-race tables with a controlled within-race surname-geography dependence (for example ethnic sub-clusters), measuring county-level bias sign and size of BISG versus raking, with replicated draws to give Monte Carlo intervals and the dependence level at which raking stops helping",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.weight.calibration"],
-    "proves": ["P.coverage", "P.efficiency"],
+    "uses": [
+     "EVAL.simulation",
+     "EST.weight.calibration"
+    ],
+    "proves": [
+     "P.coverage",
+     "P.efficiency"
+    ],
     "relaxes": [],
-    "targets": ["E.composition"],
-    "tests": ["CL3", "CL1"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [
+     "CL3",
+     "CL1"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q4",
     "text": "Closed-form county-level bias of BISG for a two-group model in which surname frequency and county are dependent within race, showing why errors are same-signed for the smaller group and correlate with county size",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["THEORY", "COMP.asymptotic"],
-    "proves": ["P.identifiability"],
+    "uses": [
+     "THEORY",
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
     "relaxes": [],
-    "targets": ["E.composition"],
-    "tests": ["CL1"],
-    "resolves": ["L5"]
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L5"
+    ]
    },
    {
     "id": "Q5",
     "text": "Bounds on county subpopulation sizes when the race margin lies in an interval implied by CPS sampling error and over-reporting, and when race nonrespondents (high in North Carolina) are dropped, using published voter-file and CPS tables in Table 6",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["EST.partialid", "EST.weight.calibration"],
+    "uses": [
+     "EST.partialid",
+     "EST.weight.calibration"
+    ],
     "proves": [],
-    "relaxes": ["A.external_known", "A.truthful_reports"],
-    "targets": ["E.composition"],
+    "relaxes": [
+     "A.external_known",
+     "A.truthful_reports"
+    ],
+    "targets": [
+     "E.composition"
+    ],
     "tests": [],
-    "resolves": ["L1", "L3"]
+    "resolves": [
+     "L1",
+     "L3"
+    ]
    }
   ]
  }

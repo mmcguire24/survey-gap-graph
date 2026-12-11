@@ -3,7 +3,10 @@
   "paper_id": "jrsssa-qnaf180",
   "doi": "10.1093/jrsssa/qnaf180",
   "title": "Tensor time series change-point detection in cryptocurrency network data",
-  "authors": ["Andreas Anastasiou", "Ivor Cribben"],
+  "authors": [
+   "Andreas Anastasiou",
+   "Ivor Cribben"
+  ],
   "journal": "JRSS A",
   "date": "2026-04",
   "source_url": "https://arxiv.org/pdf/2510.06211",
@@ -36,31 +39,66 @@
    {
     "id": "C1",
     "text": "TenSeg, a change-point detector for second-order (network) structure of tensor time series, combining CP decomposition with CCID and an information criterion",
-    "error_source": ["NA"],
-    "structure": ["S.decision", "S.computation"],
-    "regime": ["R.synthetic"],
-    "methods": ["DETECT.rules", "EVAL.simulation"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.gaussian", "A.stationary"],
-    "datasets": ["Simulated 20x20x20xT tensors (AR, SB, ER precision structures)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.decision",
+     "S.computation"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "DETECT.rules",
+     "EVAL.simulation"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.gaussian",
+     "A.stationary"
+    ],
+    "datasets": [
+     "Simulated 20x20x20xT tensors (AR, SB, ER precision structures)"
+    ]
    },
    {
     "id": "C2",
     "text": "Application to Ethereum token networks (6 tokens, 100 investors, 300 days) and Enron email tensors",
-    "error_source": ["NA"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.aggregate"],
-    "methods": ["EVAL.descriptive"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.proxy_valid"],
-    "datasets": ["Ethereum token networks (public)", "CALO Enron email dataset (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "EVAL.descriptive"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.proxy_valid"
+    ],
+    "datasets": [
+     "Ethereum token networks (public)",
+     "CALO Enron email dataset (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "TenSeg estimates the number and location of multiple network change-points more accurately than adapted competitors",
-    "properties": ["P.power", "P.classification_error"],
+    "properties": [
+     "P.power",
+     "P.classification_error"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C1"
@@ -68,7 +106,9 @@
    {
     "id": "CL2",
     "text": "TenSeg is robust to the number of CP components, to autocorrelation and to the decomposition method",
-    "properties": ["P.stability"],
+    "properties": [
+     "P.stability"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C1"
@@ -76,7 +116,9 @@
    {
     "id": "CL3",
     "text": "Detected Ethereum change-points coincide with macro blockchain events and flag possible manipulation",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "asserted",
     "contribution": "C2"
@@ -84,7 +126,9 @@
    {
     "id": "CL4",
     "text": "TenSeg is computationally fast and adaptable to online detection",
-    "properties": ["P.scalability"],
+    "properties": [
+     "P.scalability"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C1"
@@ -94,25 +138,36 @@
    {
     "id": "L1",
     "text": "No theory for the combined decomposition plus detection pipeline; factors are estimated on data containing the change-points",
-    "concerns": ["P.consistency"],
+    "concerns": [
+     "P.consistency"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Event matching for Ethereum change-points has no placebo or multiplicity control and no labelled manipulation ground truth",
-    "concerns": ["P.test_validity", "P.validity"],
+    "concerns": [
+     "P.test_validity",
+     "P.validity"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L3",
     "text": "Accuracy degrades for small change magnitudes with few CP components and for ER structure with autocorrelation",
-    "concerns": ["P.power", "P.stability"],
+    "concerns": [
+     "P.power",
+     "P.stability"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Main simulations assume i.i.d. Gaussian-type noise and a favourable low-rank design; false-positive rate under the null is not reported in the main text",
-    "concerns": ["A.gaussian", "P.generalizability"],
+    "concerns": [
+     "A.gaussian",
+     "P.generalizability"
+    ],
     "contribution": "C1"
    }
   ],
@@ -120,50 +175,111 @@
    {
     "id": "Q1",
     "text": "Prove consistency of the number and location of change-points for the pipeline in which CP factors are fitted on the full series, giving a localisation rate in terms of CP rank, change size and minimum spacing",
-    "structure": ["S.identification"],
-    "error_source": ["NA"],
-    "uses": ["COMP.asymptotic"],
-    "proves": ["P.consistency"],
-    "relaxes": ["A.gaussian"],
-    "targets": ["E.association"],
-    "tests": ["CL1"],
-    "resolves": ["L1"]
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.gaussian"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Permutation test of the Ethereum event coincidence: compare the observed matches of 7 detected points to the dated event timeline with the null distribution from random change-point sets of equal size, with Bonferroni or Holm correction across the event windows",
-    "structure": ["S.decision"],
-    "error_source": ["NA"],
-    "uses": ["TEST.permutation", "TEST.multiplicity"],
-    "proves": ["P.test_validity"],
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "TEST.permutation",
+     "TEST.multiplicity"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
-    "resolves": ["L2"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Monte Carlo estimate of the false-positive rate under the no-change setting CP0 and under AR(1) noise of coefficient 0.7 with both stopping rules, across CP rank 5, 10, 20",
-    "structure": ["S.decision"],
-    "error_source": ["NA"],
-    "uses": ["EVAL.simulation"],
-    "proves": ["P.classification_error"],
-    "relaxes": ["A.gaussian"],
-    "targets": ["E.association"],
-    "tests": ["CL2"],
-    "resolves": ["L4"]
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.classification_error"
+    ],
+    "relaxes": [
+     "A.gaussian"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q4",
     "text": "Power curve of TenSeg and the five competitors as a function of change magnitude and CP rank, locating the detection boundary where exact-count frequency falls below one half",
-    "structure": ["S.robustness"],
-    "error_source": ["NA"],
-    "uses": ["EVAL.simulation"],
-    "proves": ["P.power"],
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL1"],
-    "resolves": ["L3"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L3"
+    ]
    }
   ]
  }

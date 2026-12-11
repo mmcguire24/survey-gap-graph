@@ -3,7 +3,10 @@
   "paper_id": "poq-nfae053",
   "doi": "10.1093/poq/nfae053",
   "title": "Affective Polarization towards Parties and Leaders, and Electoral Participation in 13 Parliamentary Democracies, 1980–2019",
-  "authors": ["Frederico Ferreira da Silva", "Diego Garzia"],
+  "authors": [
+   "Frederico Ferreira da Silva",
+   "Diego Garzia"
+  ],
   "journal": "POQ",
   "date": "2024-Winter",
   "source_url": "https://europepmc.org/article/PMC/11957244",
@@ -67,20 +70,41 @@
    {
     "id": "C1",
     "text": "First longitudinal comparative comparison of party and leader affective polarization as correlates of turnout outside the US, using pooled election studies",
-    "error_source": ["MEAS.instrument.crosscultural", "MEAS.sensitive"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.probability"],
-    "methods": ["EST.model.glm", "EVAL.descriptive"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.invariance", "A.cardinal_scale", "A.truthful_reports", "A.correct_spec"],
-    "datasets": ["National election studies, 13 countries, 87 elections 1980-2019 (public)"]
+    "error_source": [
+     "MEAS.instrument.crosscultural",
+     "MEAS.sensitive"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "EST.model.glm",
+     "EVAL.descriptive"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.invariance",
+     "A.cardinal_scale",
+     "A.truthful_reports",
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "National election studies, 13 countries, 87 elections 1980-2019 (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Both party and leader affective polarization are positively associated with turnout",
-    "properties": ["P.generalizability"],
+    "properties": [
+     "P.generalizability"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -88,7 +112,9 @@
    {
     "id": "CL2",
     "text": "Only leader affective polarization became more strongly related to turnout over time; its effect is now comparable to or greater than the party effect",
-    "properties": ["P.test_validity"],
+    "properties": [
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -96,7 +122,10 @@
    {
     "id": "CL3",
     "text": "Findings are robust to specification and to validated turnout in Norway, Sweden and the United Kingdom",
-    "properties": ["P.stability", "P.validity"],
+    "properties": [
+     "P.stability",
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -106,31 +135,44 @@
    {
     "id": "L1",
     "text": "The differential time trend is inferred from one interaction being significant and the other not, with no test of equality of slopes and no multiplicity control",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Standard errors not stated to account for clustering of respondents within elections and countries; year interaction varies only at election level",
-    "concerns": ["P.coverage", "A.independent_units"],
+    "concerns": [
+     "P.coverage",
+     "A.independent_units"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Self-reported turnout may be overreported in ways related to polarization; validated turnout only for three countries",
-    "concerns": ["A.truthful_reports", "P.validity"],
+    "concerns": [
+     "A.truthful_reports",
+     "P.validity"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Comparability of like-dislike scores and of the weighted-distance measure across countries, decades and changing party and leader sets is assumed",
-    "concerns": ["A.invariance", "A.cardinal_scale"],
+    "concerns": [
+     "A.invariance",
+     "A.cardinal_scale"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L5",
     "text": "Main text prints no coefficients, standard errors or sample sizes; results are available only in figures and the supplement",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    }
   ],
@@ -138,50 +180,104 @@
    {
     "id": "Q1",
     "text": "Wald test for equality of the PAP-by-year and LAP-by-year logit coefficients (and of the difference in average marginal effects at the latest election) from the joint covariance matrix, with size and power by simulation when PAP and LAP are correlated",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.classical", "EVAL.simulation"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.classical",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL2"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Simulation of the coverage of respondent-level versus election-clustered (and wild cluster bootstrap) standard errors for the year-interaction coefficient with 87 elections in 13 countries and election-level random effects",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EST.variance", "EVAL.simulation"],
-    "proves": ["P.coverage"],
-    "relaxes": ["A.independent_units"],
-    "targets": ["E.association"],
+    "uses": [
+     "EST.variance",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.association"
+    ],
     "tests": [],
-    "resolves": ["L2"]
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Bounds on the average marginal effect of polarization on true turnout when overreporting rates, taken from published validated-vote studies, may depend on polarization level",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.truthful_reports"],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
-    "resolves": ["L3"]
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.truthful_reports"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Simulation showing how the vote-share-weighted distance-from-most-liked-party index changes mechanically with the number and sizes of parties and with the share of respondents rating leaders, so that trends in PAP and LAP can arise without attitude change",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.invariance", "A.cardinal_scale"],
+    "uses": [
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.invariance",
+     "A.cardinal_scale"
+    ],
     "targets": [],
-    "tests": ["CL2"],
-    "resolves": ["L4"]
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L4"
+    ]
    }
   ]
  }

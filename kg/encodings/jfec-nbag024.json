@@ -44,17 +44,18 @@
     "S.descriptive"
    ],
    "regime": [
-    "R.aggregate"
+    "R.aggregate",
+    "R.timeseries"
    ],
    "methods": [
     "EST.model.glm",
     "EVAL.descriptive"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
-    "A.stationary",
+    "A.ts_stationary",
     "A.correct_spec"
    ],
    "datasets": [
@@ -197,7 +198,8 @@
    "error_source": [],
    "uses": [
     "EVAL.simulation",
-    "TEST.classical"
+    "TEST.classical",
+    "EST.variance.robust"
    ],
    "proves": [
     "P.test_validity"
@@ -206,7 +208,7 @@
     "A.correct_spec"
    ],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL3"
@@ -276,10 +278,10 @@
     "P.test_validity"
    ],
    "relaxes": [
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL4"

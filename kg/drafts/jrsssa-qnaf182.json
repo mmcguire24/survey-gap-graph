@@ -82,7 +82,8 @@
     ],
     "methods": [
      "THEORY",
-     "EST.model.spatial"
+     "EST.model.spatial",
+     "EST.model.timeseries"
     ],
     "estimands": [
      "E.association"
@@ -107,7 +108,8 @@
     ],
     "methods": [
      "EST.model.spatial",
-     "EVAL.descriptive"
+     "EVAL.descriptive",
+     "EST.model.timeseries"
     ],
     "estimands": [
      "E.prediction"
@@ -302,7 +304,10 @@
     "error_source": [],
     "uses": [
      "TEST.classical",
-     "EVAL.descriptive"
+     "EVAL.descriptive",
+     "EST.model.timeseries",
+     "EVAL.forecast",
+     "EST.variance.robust"
     ],
     "proves": [
      "P.reporting",

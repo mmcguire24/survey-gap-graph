@@ -17,7 +17,8 @@
    ],
    "regime": [
     "R.synthetic",
-    "R.aggregate"
+    "R.aggregate",
+    "R.timeseries"
    ],
    "methods": [
     "EST.model.latent",
@@ -28,7 +29,7 @@
    ],
    "assumptions": [
     "A.identifying_constraint",
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "datasets": [
     "Human Mortality Database U.S. male log mortality curves (public)",
@@ -49,14 +50,15 @@
    ],
    "methods": [
     "COMP.asymptotic",
-    "EVAL.simulation"
+    "EVAL.simulation",
+    "EST.model.timeseries"
    ],
    "estimands": [
     "E.prediction"
    ],
    "assumptions": [
     "A.correct_spec",
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "datasets": [
     "Monte Carlo designs M1-M5 (simulated)"
@@ -72,17 +74,19 @@
     "S.estimation"
    ],
    "regime": [
-    "R.aggregate"
+    "R.aggregate",
+    "R.timeseries"
    ],
    "methods": [
     "EVAL.descriptive",
-    "EST.model.latent"
+    "EST.model.latent",
+    "EST.model.factor"
    ],
    "estimands": [
     "E.prediction"
    ],
    "assumptions": [
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "datasets": [
     "Human Mortality Database U.S. male log mortality curves (public)",
@@ -181,7 +185,7 @@
    "id": "L5",
    "text": "Stationary VAR scores and a small q0 are assumed; sensitivity to q0, seasonality or persistent factors is not examined",
    "concerns": [
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "contribution": "C2"
   }
@@ -247,7 +251,7 @@
    ],
    "proves": [],
    "relaxes": [
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "targets": [
     "E.prediction"
@@ -268,7 +272,8 @@
    "error_source": [],
    "uses": [
     "TEST.multiplicity",
-    "TEST.classical"
+    "TEST.classical",
+    "EVAL.forecast"
    ],
    "proves": [
     "P.test_validity",

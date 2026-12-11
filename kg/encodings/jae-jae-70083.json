@@ -25,7 +25,7 @@
     "E.prediction"
    ],
    "assumptions": [
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "datasets": [
     "EA-MD-QD (public)"
@@ -42,12 +42,14 @@
     "S.uncertainty"
    ],
    "regime": [
-    "R.aggregate"
+    "R.aggregate",
+    "R.timeseries"
    ],
    "methods": [
     "EST.iv",
     "EST.model.latent",
-    "EST.model.glm"
+    "EST.model.glm",
+    "EST.model.timeseries"
    ],
    "estimands": [
     "E.treatment_effect"
@@ -55,7 +57,7 @@
    "assumptions": [
     "A.exclusion",
     "A.correct_spec",
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "datasets": [
     "EA-MD-QD (public)",
@@ -78,7 +80,7 @@
     "TEST.classical"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.independent_units"
@@ -193,7 +195,7 @@
    "id": "L5",
    "text": "Linear time-invariant VAR across 2002 to 2023 including COVID with volatility scaling",
    "concerns": [
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "contribution": "C2"
   }
@@ -211,13 +213,14 @@
     "TEST.multiplicity"
    ],
    "proves": [
-    "P.test_validity"
+    "P.test_validity",
+    "P.characterization"
    ],
    "relaxes": [
     "A.independent_units"
    ],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL4"
@@ -262,7 +265,9 @@
    "error_source": [],
    "uses": [
     "EVAL.simulation",
-    "COMP.asymptotic"
+    "COMP.asymptotic",
+    "EST.model.timeseries",
+    "EST.model.factor"
    ],
    "proves": [
     "P.coverage",
@@ -290,7 +295,8 @@
    "error_source": [],
    "uses": [
     "THEORY",
-    "EST.model.latent"
+    "EST.model.latent",
+    "EST.model.timeseries"
    ],
    "proves": [
     "P.identifiability",

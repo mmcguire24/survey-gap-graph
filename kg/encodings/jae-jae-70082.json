@@ -16,7 +16,8 @@
     "S.uncertainty"
    ],
    "regime": [
-    "R.aggregate"
+    "R.aggregate",
+    "R.timeseries"
    ],
    "methods": [
     "EST.model.glm",
@@ -44,14 +45,15 @@
     "S.identification"
    ],
    "regime": [
-    "R.aggregate"
+    "R.aggregate",
+    "R.timeseries"
    ],
    "methods": [
     "EST.model.glm"
    ],
    "estimands": [
     "E.treatment_effect",
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.unconfounded",
@@ -169,7 +171,8 @@
    "error_source": [],
    "uses": [
     "EVAL.simulation",
-    "EST.variance"
+    "EST.variance",
+    "EST.variance.robust"
    ],
    "proves": [
     "P.coverage"
@@ -201,7 +204,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL2"

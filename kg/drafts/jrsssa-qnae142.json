@@ -3,13 +3,21 @@
   "paper_id": "jrsssa-qnae142",
   "doi": "10.1093/jrsssa/qnae142",
   "title": "Hierarchical Bayesian models to mitigate systematic disparities in prediction with proxy outcomes",
-  "authors": ["Jonas M. Mikhaeil", "Andrew Gelman", "Philip Greengard"],
+  "authors": [
+   "Jonas M. Mikhaeil",
+   "Andrew Gelman",
+   "Philip Greengard"
+  ],
   "journal": "JRSS A",
   "date": "2026-01",
   "source_url": "https://arxiv.org/pdf/2403.00639",
   "source_version": "arXiv preprint (v2, submitted version, CC BY); published version may differ",
   "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
-  "gaps_in_reading": ["Appendices A (proofs), B (diabetes thresholds, Table 1) and C (which parameters need strong priors) are not in the text file", "Figures 1-7 are only available as axis labels and captions; plotted values not seen", "Section 3 simulation settings (sample size, replications) not given in the main text"],
+  "gaps_in_reading": [
+   "Appendices A (proofs), B (diabetes thresholds, Table 1) and C (which parameters need strong priors) are not in the text file",
+   "Figures 1-7 are only available as axis labels and captions; plotted values not seen",
+   "Section 3 simulation settings (sample size, replications) not given in the main text"
+  ],
   "read_date": "2026-12-03"
  },
  "sections": {
@@ -31,86 +39,261 @@
    {
     "id": "C1",
     "text": "Closed-form characterization of how regression on a proxy outcome biases coefficients and correlates prediction error with covariates (Propositions 1 to 3)",
-    "error_source": ["MEAS.instrument"],
-    "structure": ["S.identification"],
-    "regime": ["R.synthetic"],
-    "methods": ["THEORY", "EST.model.glm"],
-    "estimands": ["E.prediction", "E.association"],
-    "assumptions": ["A.proxy_valid", "A.correct_spec"],
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "structure": [
+     "S.identification"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "THEORY",
+     "EST.model.glm"
+    ],
+    "estimands": [
+     "E.prediction",
+     "E.association"
+    ],
+    "assumptions": [
+     "A.proxy_valid",
+     "A.correct_spec"
+    ],
     "datasets": []
    },
    {
     "id": "C2",
     "text": "Bayesian hierarchical leakage and threshold measurement models with informative priors on non-identified parameters, and sensitivity analysis over those parameters",
-    "error_source": ["MEAS.instrument"],
-    "structure": ["S.latent", "S.robustness"],
-    "regime": ["R.synthetic", "R.probability"],
-    "methods": ["EST.model.latent", "EST.model.multilevel", "COMP.mcmc", "TEST.sensitivity"],
-    "estimands": ["E.prediction"],
-    "assumptions": ["A.gaussian", "A.truthful_reports", "A.no_classification_error"],
-    "datasets": ["Zanger-Tishler et al. (2024) simulated crime and arrests model (synthetic)", "NHANES diabetes data, Coots et al. (2023) version (public)"]
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "structure": [
+     "S.latent",
+     "S.robustness"
+    ],
+    "regime": [
+     "R.synthetic",
+     "R.probability"
+    ],
+    "methods": [
+     "EST.model.latent",
+     "EST.model.multilevel",
+     "COMP.mcmc",
+     "TEST.sensitivity"
+    ],
+    "estimands": [
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.gaussian",
+     "A.truthful_reports",
+     "A.no_classification_error"
+    ],
+    "datasets": [
+     "Zanger-Tishler et al. (2024) simulated crime and arrests model (synthetic)",
+     "NHANES diabetes data, Coots et al. (2023) version (public)"
+    ]
    }
   ],
   "claims": [
-   {"id": "CL1", "text": "Proxy regression yields prediction error correlated with covariates whenever the measurement error is", "properties": ["P.validity"], "evidence": "proof", "status": "proven", "contribution": "C1"},
-   {"id": "CL2", "text": "The Bayesian error model gives lower RMSE than simple or complex proxy regression and is close to the oracle, with prediction errors uncorrelated with neighborhood", "properties": ["P.efficiency", "P.validity"], "evidence": "simulation", "status": "simulated", "contribution": "C2"},
-   {"id": "CL3", "text": "Misspecified non-identified parameters degrade accuracy, with beta decisive for disparity", "properties": ["P.stability"], "evidence": "simulation", "status": "simulated", "contribution": "C2"},
-   {"id": "CL4", "text": "The threshold model predicts diabetes risk better and is better calibrated than regression on diagnosis labels for insured and uninsured", "properties": ["P.validity"], "evidence": "application", "status": "empirical", "contribution": "C2"}
+   {
+    "id": "CL1",
+    "text": "Proxy regression yields prediction error correlated with covariates whenever the measurement error is",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "The Bayesian error model gives lower RMSE than simple or complex proxy regression and is close to the oracle, with prediction errors uncorrelated with neighborhood",
+    "properties": [
+     "P.efficiency",
+     "P.validity"
+    ],
+    "evidence": "simulation",
+    "status": "simulated",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL3",
+    "text": "Misspecified non-identified parameters degrade accuracy, with beta decisive for disparity",
+    "properties": [
+     "P.stability"
+    ],
+    "evidence": "simulation",
+    "status": "simulated",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "The threshold model predicts diabetes risk better and is better calibrated than regression on diagnosis labels for insured and uninsured",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   }
   ],
   "limitations": [
-   {"id": "L1", "text": "Non-identified parameters rely on strong priors centered on the truth in the simulation and on external estimates in the application", "concerns": ["A.identifying_constraint", "P.identifiability"], "contribution": "C2"},
-   {"id": "L2", "text": "No false positives assumed in the threshold model, and self-reported diagnosis taken as truthful", "concerns": ["A.truthful_reports", "A.no_classification_error"], "contribution": "C2"},
-   {"id": "L3", "text": "No Monte Carlo error, interval coverage or survey-design treatment reported for the comparisons", "concerns": ["P.coverage", "P.reporting"], "contribution": "C2"},
-   {"id": "L4", "text": "Proposition 3 is only a lower bound, so the size of the loss from proxy regression is not characterized exactly", "concerns": ["P.efficiency"], "contribution": "C1"}
+   {
+    "id": "L1",
+    "text": "Non-identified parameters rely on strong priors centered on the truth in the simulation and on external estimates in the application",
+    "concerns": [
+     "A.identifying_constraint",
+     "P.identifiability"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L2",
+    "text": "No false positives assumed in the threshold model, and self-reported diagnosis taken as truthful",
+    "concerns": [
+     "A.truthful_reports",
+     "A.no_classification_error"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L3",
+    "text": "No Monte Carlo error, interval coverage or survey-design treatment reported for the comparisons",
+    "concerns": [
+     "P.coverage",
+     "P.reporting"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L4",
+    "text": "Proposition 3 is only a lower bound, so the size of the loss from proxy regression is not characterized exactly",
+    "concerns": [
+     "P.efficiency"
+    ],
+    "contribution": "C1"
+   }
   ],
   "questions": [
    {
     "id": "Q1",
     "text": "Show whether Proposition 3 holds with equality for population least squares (Pythagorean decomposition) and give the exact excess MSE as a function of the covariance of the error with X and u",
-    "structure": ["S.identification"],
-    "error_source": ["MEAS.instrument"],
-    "uses": ["THEORY", "EST.model.glm"],
-    "proves": ["P.validity"],
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "uses": [
+     "THEORY",
+     "EST.model.glm"
+    ],
+    "proves": [
+     "P.validity"
+    ],
     "relaxes": [],
-    "targets": ["E.prediction"],
-    "tests": ["CL1"],
-    "resolves": ["L4"]
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q2",
     "text": "Derive sharp bounds on the predictions of the leakage model when beta and gamma lie in an interval, with no prior, and compare the bound width with the Figure 6 sensitivity grid",
-    "structure": ["S.identification", "S.robustness"],
-    "error_source": ["MEAS.instrument"],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.identifying_constraint"],
-    "targets": ["E.prediction"],
-    "tests": ["CL3"],
-    "resolves": ["L1"]
+    "structure": [
+     "S.identification",
+     "S.robustness"
+    ],
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.identifying_constraint"
+    ],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q3",
     "text": "Simulation of posterior interval coverage and RMSE with Monte Carlo standard errors for the leakage model when prior centers are drawn from a distribution around the truth rather than at the truth",
-    "structure": ["S.uncertainty"],
-    "error_source": ["MEAS.instrument"],
-    "uses": ["EVAL.simulation", "COMP.mcmc"],
-    "proves": ["P.coverage"],
-    "relaxes": ["A.identifying_constraint"],
-    "targets": ["E.prediction"],
-    "tests": ["CL2"],
-    "resolves": ["L3", "L1"]
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "uses": [
+     "EVAL.simulation",
+     "COMP.mcmc"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.identifying_constraint"
+    ],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L3",
+     "L1"
+    ]
    },
    {
     "id": "Q4",
     "text": "Reanalysis of public NHANES data with survey weights, varying the assumed undiagnosed shares by insurance status over a range around 29% and 16%, and allowing a false-positive fraction, to measure how calibration of the threshold model changes",
-    "structure": ["S.robustness"],
-    "error_source": ["MEAS.instrument"],
-    "uses": ["TEST.sensitivity", "EST.model.latent"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.no_classification_error", "A.truthful_reports"],
-    "targets": ["E.prediction"],
-    "tests": ["CL4"],
-    "resolves": ["L2", "L3"]
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "uses": [
+     "TEST.sensitivity",
+     "EST.model.latent"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.no_classification_error",
+     "A.truthful_reports"
+    ],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L2",
+     "L3"
+    ]
    }
   ]
  }

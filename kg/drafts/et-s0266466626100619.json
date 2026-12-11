@@ -103,7 +103,7 @@
      "THEORY"
     ],
     "estimands": [
-     "E.association"
+     "E.parameter"
     ],
     "assumptions": [
      "A.correct_spec"
@@ -126,7 +126,7 @@
      "EST.model.glm"
     ],
     "estimands": [
-     "E.association"
+     "E.parameter"
     ],
     "assumptions": [
      "A.identifying_constraint",
@@ -231,7 +231,7 @@
     ],
     "relaxes": [],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL3"
@@ -256,7 +256,7 @@
     ],
     "relaxes": [],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL4"
@@ -274,7 +274,8 @@
     "error_source": [],
     "uses": [
      "THEORY",
-     "COMP.asymptotic"
+     "COMP.asymptotic",
+     "EST.variance.robust"
     ],
     "proves": [
      "P.efficiency"
@@ -283,7 +284,7 @@
      "A.homogeneous"
     ],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL4"
@@ -308,7 +309,7 @@
     ],
     "relaxes": [],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL3"

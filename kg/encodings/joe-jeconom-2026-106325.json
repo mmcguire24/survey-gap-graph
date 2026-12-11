@@ -22,7 +22,7 @@
     "THEORY"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.independent_units"
@@ -43,10 +43,11 @@
    ],
    "methods": [
     "EST.variance",
-    "COMP.asymptotic"
+    "COMP.asymptotic",
+    "EST.variance.robust"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.independent_units"
@@ -67,10 +68,11 @@
    ],
    "methods": [
     "TEST.classical",
-    "EVAL.simulation"
+    "EVAL.simulation",
+    "TEST.specification"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.correct_spec",
@@ -197,7 +199,7 @@
     "A.independent_units"
    ],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL3"
@@ -215,7 +217,8 @@
    "error_source": [],
    "uses": [
     "EVAL.simulation",
-    "EST.variance"
+    "EST.variance",
+    "EST.variance.robust"
    ],
    "proves": [
     "P.test_validity"
@@ -224,7 +227,7 @@
     "A.independent_units"
    ],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL4"
@@ -250,7 +253,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL5"
@@ -275,7 +278,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL1"

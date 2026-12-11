@@ -3,7 +3,9 @@
   "paper_id": "poq-nfag012",
   "doi": "10.1093/poq/nfag012",
   "title": "Perceived Economic Contributions Increase Positivity Toward Undocumented Immigrants",
-  "authors": ["Marco M. Avina"],
+  "authors": [
+   "Marco M. Avina"
+  ],
   "journal": "POQ",
   "date": "2026-Fall",
   "source_url": "https://osf.io/ud9k4/download",
@@ -36,42 +38,97 @@
    {
     "id": "C1",
     "text": "Randomized comparison of corrective facts vs individual narratives on three attitude outcomes, overall and by party",
-    "error_source": ["REP.selection.nonprob", "MEAS.sensitive"],
-    "structure": ["S.experiment"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EVAL.experiment", "EST.model.glm"],
-    "estimands": ["E.effect"],
-    "assumptions": ["A.random_assignment", "A.cardinal_scale", "A.truthful_reports"],
-    "datasets": ["Prolific online sample, August 2022, n=1,999 (public replication data)"]
+    "error_source": [
+     "REP.selection.nonprob",
+     "MEAS.sensitive"
+    ],
+    "structure": [
+     "S.experiment"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EVAL.experiment",
+     "EST.model.glm"
+    ],
+    "estimands": [
+     "E.effect"
+    ],
+    "assumptions": [
+     "A.random_assignment",
+     "A.cardinal_scale",
+     "A.truthful_reports"
+    ],
+    "datasets": [
+     "Prolific online sample, August 2022, n=1,999 (public replication data)"
+    ]
    },
    {
     "id": "C2",
     "text": "Forced-choice conjoint comparing the illegal status penalty with premiums for education, employment and taxes paid",
-    "error_source": ["MEAS.instrument.order", "MEAS.sensitive"],
-    "structure": ["S.experiment"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EVAL.experiment", "EST.model.glm"],
-    "estimands": ["E.effect"],
-    "assumptions": ["A.random_assignment", "A.no_carryover", "A.correct_spec"],
-    "datasets": ["Prolific online sample, August 2022, n=1,999 (public replication data)"]
+    "error_source": [
+     "MEAS.instrument.order",
+     "MEAS.sensitive"
+    ],
+    "structure": [
+     "S.experiment"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EVAL.experiment",
+     "EST.model.glm"
+    ],
+    "estimands": [
+     "E.effect"
+    ],
+    "assumptions": [
+     "A.random_assignment",
+     "A.no_carryover",
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "Prolific online sample, August 2022, n=1,999 (public replication data)"
+    ]
    },
    {
     "id": "C3",
     "text": "Factorial vignette separating economic contributions, cultural assimilation and individual vs group narrative on support for remaining in the US",
-    "error_source": ["REP.selection.nonprob", "MEAS.instrument.order"],
-    "structure": ["S.experiment"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EVAL.experiment", "TEST.classical"],
-    "estimands": ["E.effect"],
-    "assumptions": ["A.random_assignment", "A.no_carryover"],
-    "datasets": ["HarrisX omnibus survey, April 2023, n=2,008 (public replication data)"]
+    "error_source": [
+     "REP.selection.nonprob",
+     "MEAS.instrument.order"
+    ],
+    "structure": [
+     "S.experiment"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EVAL.experiment",
+     "TEST.classical"
+    ],
+    "estimands": [
+     "E.effect"
+    ],
+    "assumptions": [
+     "A.random_assignment",
+     "A.no_carryover"
+    ],
+    "datasets": [
+     "HarrisX omnibus survey, April 2023, n=2,008 (public replication data)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "Both facts and narratives raise positive evaluations and support for reform overall",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -79,7 +136,9 @@
    {
     "id": "CL2",
     "text": "Narratives are more effective than facts, shown by one significant outcome and a borderline index test",
-    "properties": ["P.test_validity"],
+    "properties": [
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -87,7 +146,10 @@
    {
     "id": "CL3",
     "text": "Economic premiums outweigh the illegal status penalty, including among Republicans",
-    "properties": ["P.causal", "P.generalizability"],
+    "properties": [
+     "P.causal",
+     "P.generalizability"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -95,7 +157,9 @@
    {
     "id": "CL4",
     "text": "Individual narratives with economic and cultural content are most persuasive among Republicans",
-    "properties": ["P.test_validity"],
+    "properties": [
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C3"
@@ -103,7 +167,9 @@
    {
     "id": "CL5",
     "text": "Reported counts and percentages in the text and tables agree with each other",
-    "properties": ["P.reporting"],
+    "properties": [
+     "P.reporting"
+    ],
     "evidence": "none",
     "status": "asserted",
     "contribution": "C1"
@@ -113,37 +179,52 @@
    {
     "id": "L1",
     "text": "No multiplicity control across outcomes, subgroups and treatment arms",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Opt-in panels with weights; effects not shown to transport to the national population",
-    "concerns": ["P.generalizability", "A.ignorable"],
+    "concerns": [
+     "P.generalizability",
+     "A.ignorable"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Null subgroup results (Democrats and facts, education, income, race) interpreted without power or equivalence tests",
-    "concerns": ["P.power"],
+    "concerns": [
+     "P.power"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Ordinal and binary outcomes analysed as linear 0-1 scores; predicted probabilities reach 0.00 and 1.00",
-    "concerns": ["A.cardinal_scale", "A.correct_spec"],
+    "concerns": [
+     "A.cardinal_scale",
+     "A.correct_spec"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L5",
     "text": "Post-consent exclusions and quits removed from analysis; possible differential post-treatment attrition",
-    "concerns": ["A.ignorable", "A.random_assignment"],
+    "concerns": [
+     "A.ignorable",
+     "A.random_assignment"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L6",
     "text": "Small numeric inconsistencies in the text (refusal rate, range of narrative shares, Table 1 average)",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    }
   ],
@@ -151,62 +232,130 @@
    {
     "id": "Q1",
     "text": "Holm and Benjamini-Hochberg adjusted p-values for the full family of Study 1 treatment-effect and equality tests (3 outcomes, index, party subsets), reanalysing the public replication data; does the narrative-vs-facts result survive?",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity", "TEST.classical"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.multiplicity",
+     "TEST.classical"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL2", "CL4"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL2",
+     "CL4"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Lee trimming bounds for Study 1 treatment effects when the 64 quitters and 129 flagged respondents may drop out differentially by arm",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["EST.partialid"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.random_assignment"],
-    "targets": ["E.effect"],
-    "tests": ["CL1"],
-    "resolves": ["L5"]
+    "uses": [
+     "EST.partialid"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.random_assignment"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L5"
+    ]
    },
    {
     "id": "Q3",
     "text": "Equivalence tests (TOST) and minimum detectable effect for the null facts effect among Democrats and for null education, income and race moderation, given the arm sizes",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.equivalence"],
-    "proves": ["P.power"],
+    "uses": [
+     "TEST.equivalence"
+    ],
+    "proves": [
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
+    "targets": [
+     "E.effect"
+    ],
     "tests": [],
-    "resolves": ["L3"]
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Simulation comparing linear-probability AMCEs with logit-based marginal effects for forced-choice conjoints with large effects, showing how often predicted probabilities fall outside [0,1] and how Table 3 values change",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.model.glm"],
-    "proves": ["P.validity"],
-    "relaxes": ["A.correct_spec"],
-    "targets": ["E.effect"],
-    "tests": ["CL3"],
-    "resolves": ["L4"]
+    "uses": [
+     "EVAL.simulation",
+     "EST.model.glm"
+    ],
+    "proves": [
+     "P.validity"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q5",
     "text": "Sensitivity of the ordinal legal-immigration effect to monotone rescaling: test of first-order stochastic dominance between arms and the range of sign-preserving scalings",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["TEST.sensitivity", "TEST.permutation"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.cardinal_scale"],
-    "targets": ["E.effect"],
-    "tests": ["CL1"],
-    "resolves": ["L4"]
+    "uses": [
+     "TEST.sensitivity",
+     "TEST.permutation"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.cardinal_scale"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L4"
+    ]
    }
   ]
  }

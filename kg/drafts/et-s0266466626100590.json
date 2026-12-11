@@ -3,7 +3,9 @@
   "paper_id": "et-s0266466626100590",
   "doi": "10.1017/s0266466626100590",
   "title": "Estimation and inference of nonlinear autoregressive distributed lag models with time trend by ordinary least squares",
-  "authors": ["Jin Seo Cho"],
+  "authors": [
+   "Jin Seo Cho"
+  ],
   "journal": "Econometric Theory",
   "date": "2026-10-15 (online)",
   "source_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/7FC6A999BA91CF7CA0394FF53AB57882/S0266466626100590a.pdf/div-class-title-estimation-and-inference-of-nonlinear-autoregressive-distributed-lag-models-with-time-trend-by-ordinary-least-squares-div.pdf",
@@ -35,42 +37,93 @@
    {
     "id": "C1",
     "text": "Limit theory for OLS in a NARDL model with trend despite an asymptotically singular normalised moment matrix: consistency and mixed normal limit, via an augmented FWL representation through non-singular primitive estimators",
-    "error_source": ["NA"],
-    "structure": ["S.estimation", "S.uncertainty"],
-    "regime": ["R.synthetic"],
-    "methods": ["COMP.asymptotic", "EST.model.glm"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.correct_spec", "A.stationary"],
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.uncertainty"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "COMP.asymptotic",
+     "EST.model.glm"
+    ],
+    "estimands": [
+     "E.parameter"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.ts_stationary"
+    ],
     "datasets": []
    },
    {
     "id": "C2",
     "text": "Wald tests of long-run, short-run and joint asymmetry with their limit distributions, supplementary Wald tests from primitive estimators, and a residual bootstrap, checked by Monte Carlo",
-    "error_source": ["NA"],
-    "structure": ["S.uncertainty", "S.decision"],
-    "regime": ["R.synthetic"],
-    "methods": ["TEST.classical", "EVAL.simulation", "COMP.asymptotic"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.correct_spec", "A.gaussian"],
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.uncertainty",
+     "S.decision"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "TEST.classical",
+     "EVAL.simulation",
+     "COMP.asymptotic"
+    ],
+    "estimands": [
+     "E.parameter"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.gaussian"
+    ],
     "datasets": []
    },
    {
     "id": "C3",
     "text": "Application to US GDP and Romer and Romer exogenous tax shocks finding no long- or short-run asymmetry between tax increases and decreases",
-    "error_source": ["NA"],
-    "structure": ["S.estimation", "S.decision"],
-    "regime": ["R.aggregate"],
-    "methods": ["EST.model.glm", "TEST.classical"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.correct_spec", "A.unconfounded"],
-    "datasets": ["Romer and Romer (2010) exogenous tax changes with US GDP, quarterly 1947Q1-2007Q4 (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.decision"
+    ],
+    "regime": [
+     "R.aggregate",
+     "R.timeseries"
+    ],
+    "methods": [
+     "EST.model.glm",
+     "TEST.classical"
+    ],
+    "estimands": [
+     "E.parameter"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.unconfounded"
+    ],
+    "datasets": [
+     "Romer and Romer (2010) exogenous tax changes with US GDP, quarterly 1947Q1-2007Q4 (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "OLS is consistent for the NARDL parameters and has a mixed normal limit despite the asymptotically singular matrix",
-    "properties": ["P.consistency"],
+    "properties": [
+     "P.consistency"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C1"
@@ -78,7 +131,10 @@
    {
     "id": "CL2",
     "text": "Standard OLS Wald tests of symmetry have mixed chi-square null limits and are consistent against asymmetry",
-    "properties": ["P.test_validity", "P.power"],
+    "properties": [
+     "P.test_validity",
+     "P.power"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C2"
@@ -86,7 +142,10 @@
    {
     "id": "CL3",
     "text": "The residual bootstrap controls the level of all Wald statistics and the supplementary tests perform better than the standard ones",
-    "properties": ["P.test_validity", "P.power"],
+    "properties": [
+     "P.test_validity",
+     "P.power"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C2"
@@ -94,7 +153,9 @@
    {
     "id": "CL4",
     "text": "OLS and 2SNARDL converge at the same rate for the targeted parameter, with OLS preferable for large samples",
-    "properties": ["P.efficiency"],
+    "properties": [
+     "P.efficiency"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -102,7 +163,10 @@
    {
     "id": "CL5",
     "text": "There is no statistical evidence of long- or short-run asymmetry between tax increases and decreases on US GDP",
-    "properties": ["P.test_validity", "P.reporting"],
+    "properties": [
+     "P.test_validity",
+     "P.reporting"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C3"
@@ -112,25 +176,36 @@
    {
     "id": "L1",
     "text": "Bootstrap validity for the nonstandard null limits is supported only by simulation from one DGP (Gaussian errors, one drift value, fixed regressors)",
-    "concerns": ["P.test_validity", "A.gaussian"],
+    "concerns": [
+     "P.test_validity",
+     "A.gaussian"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L2",
     "text": "Nonrejection of symmetry is read as evidence of symmetry without power or equivalence analysis, and with no multiplicity control over many tests",
-    "concerns": ["P.power", "P.test_validity"],
+    "concerns": [
+     "P.power",
+     "P.test_validity"
+    ],
     "contribution": "C3"
    },
    {
     "id": "L3",
     "text": "Tables contain inconsistencies with the text (hypothesis stated as beta equal to 0 in simulation notes, a p-value of 0.0398 against a text claim of no short-run rejection, identical AIC and BIC values)",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C3"
    },
    {
     "id": "L4",
     "text": "OLS carries an asymptotically negligible but finite-sample bias from the long-run covariance between differenced regressors and cointegration error; limit theory assumes correct specification, conditional homoskedasticity and a drift that is not near zero",
-    "concerns": ["A.correct_spec", "P.consistency"],
+    "concerns": [
+     "A.correct_spec",
+     "P.consistency"
+    ],
     "contribution": "C1"
    }
   ],
@@ -138,50 +213,112 @@
    {
     "id": "Q1",
     "text": "Monte Carlo study of the finite-sample size and size-corrected power of the standard and supplementary Wald tests when the drift of the differenced regressor is small or the shocks are sparse (as in the Romer tax series with 54 nonzero changes in 244 quarters), with heteroskedastic and non-Gaussian errors, for T from 100 to 500",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "TEST.classical"],
-    "proves": ["P.test_validity", "P.power"],
-    "relaxes": ["A.gaussian", "A.stationary"],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
-    "resolves": ["L1"]
+    "uses": [
+     "EVAL.simulation",
+     "TEST.classical"
+    ],
+    "proves": [
+     "P.test_validity",
+     "P.power"
+    ],
+    "relaxes": [
+     "A.gaussian",
+     "A.ts_stationary"
+    ],
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Prove (or give a counterexample to) first-order validity of the residual bootstrap that does not resample the differenced regressors, for the supplementary long-run Wald statistic whose null limit depends on the one-sided long-run covariance term",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["COMP.asymptotic", "TEST.classical"],
-    "proves": ["P.test_validity", "P.coverage"],
+    "uses": [
+     "COMP.asymptotic",
+     "TEST.classical"
+    ],
+    "proves": [
+     "P.test_validity",
+     "P.coverage"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q3",
     "text": "Reanalysis of the public Romer and Romer data: recompute the OLS and 2SNARDL tables, reconcile the printed AIC and BIC, Wald statistics and p-values with the text, apply Holm correction across the reported symmetry tests, and compute the minimum detectable asymmetry in the long-run slope",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity", "TEST.equivalence", "EVAL.descriptive"],
-    "proves": ["P.reporting", "P.power"],
+    "uses": [
+     "TEST.multiplicity",
+     "TEST.equivalence",
+     "EVAL.descriptive"
+    ],
+    "proves": [
+     "P.reporting",
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL5"],
-    "resolves": ["L2", "L3"]
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL5"
+    ],
+    "resolves": [
+     "L2",
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Derive the asymptotic bias of OLS for theta induced by the one-sided long-run covariance of the differenced regressor and the cointegration error, and compare by simulation the finite-sample bias and MSE of OLS, 2SNARDL and a fully modified correction at small T",
-    "structure": ["S.estimation"],
+    "structure": [
+     "S.estimation"
+    ],
     "error_source": [],
-    "uses": ["COMP.asymptotic", "EVAL.simulation"],
-    "proves": ["P.consistency", "P.efficiency"],
+    "uses": [
+     "COMP.asymptotic",
+     "EVAL.simulation",
+     "EST.model.timeseries"
+    ],
+    "proves": [
+     "P.consistency",
+     "P.efficiency"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL4"],
-    "resolves": ["L4"]
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L4"
+    ]
    }
   ]
  }

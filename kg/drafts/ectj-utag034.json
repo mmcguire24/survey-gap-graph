@@ -52,13 +52,14 @@
     ],
     "methods": [
      "EST.model.mixture",
-     "COMP"
+     "COMP",
+     "EST.panel"
     ],
     "estimands": [
-     "E.association"
+     "E.parameter"
     ],
     "assumptions": [
-     "A.stationary",
+     "A.ts_stationary",
      "A.correct_spec",
      "A.independent_units"
     ],
@@ -83,10 +84,10 @@
      "COMP.asymptotic"
     ],
     "estimands": [
-     "E.association"
+     "E.parameter"
     ],
     "assumptions": [
-     "A.stationary",
+     "A.ts_stationary",
      "A.independent_units"
     ],
     "datasets": []
@@ -101,16 +102,17 @@
      "S.descriptive"
     ],
     "regime": [
-     "R.aggregate"
+     "R.aggregate",
+     "R.timeseries"
     ],
     "methods": [
      "EST.model.mixture"
     ],
     "estimands": [
-     "E.association"
+     "E.parameter"
     ],
     "assumptions": [
-     "A.stationary"
+     "A.ts_stationary"
     ],
     "datasets": [
      "Global Carbon Project national fossil carbon emissions v2024 (public)",
@@ -187,7 +189,7 @@
     "text": "Clustering accuracy deteriorates for dynamic panels (Nickell-type bias), serially correlated errors and small T, and does not improve with N",
     "concerns": [
      "P.consistency",
-     "A.stationary"
+     "A.ts_stationary"
     ],
     "contribution": "C1"
    },
@@ -227,14 +229,15 @@
     "error_source": [],
     "uses": [
      "EVAL.simulation",
-     "COMP.asymptotic"
+     "COMP.asymptotic",
+     "EST.variance.robust"
     ],
     "proves": [
      "P.coverage"
     ],
     "relaxes": [],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL2"
@@ -258,10 +261,10 @@
      "P.consistency"
     ],
     "relaxes": [
-     "A.stationary"
+     "A.ts_stationary"
     ],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [
      "CL1"
@@ -334,7 +337,7 @@
      "A.independent_units"
     ],
     "targets": [
-     "E.association"
+     "E.parameter"
     ],
     "tests": [],
     "resolves": [

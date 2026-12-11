@@ -27,7 +27,7 @@
     "E.prediction"
    ],
    "assumptions": [
-    "A.stationary",
+    "A.ts_stationary",
     "A.correct_spec"
    ],
    "datasets": [
@@ -57,7 +57,7 @@
     "E.prediction"
    ],
    "assumptions": [
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "datasets": [
     "FRED-MD with EPU index (public)"
@@ -114,7 +114,7 @@
    "text": "Optimality theorem requires all candidates misspecified and strict stationarity; near-correct candidate case and nonstationarity are not covered",
    "concerns": [
     "A.correct_spec",
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "contribution": "C1"
   },
@@ -154,7 +154,8 @@
    "uses": [
     "EVAL.simulation",
     "TEST.multiplicity",
-    "TEST.classical"
+    "TEST.classical",
+    "EVAL.forecast"
    ],
    "proves": [
     "P.test_validity"

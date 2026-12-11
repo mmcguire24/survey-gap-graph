@@ -3,7 +3,14 @@
   "paper_id": "jrsssa-qnae083",
   "doi": "10.1093/jrsssa/qnae083",
   "title": "A general framework for regression with mismatched data based on mixture modelling",
-  "authors": ["Martin Slawski", "Brady T. West", "Priyanjali Bukke", "Zhenbang Wang", "Guoqing Diao", "Emanuel Ben-David"],
+  "authors": [
+   "Martin Slawski",
+   "Brady T. West",
+   "Priyanjali Bukke",
+   "Zhenbang Wang",
+   "Guoqing Diao",
+   "Emanuel Ben-David"
+  ],
   "journal": "JRSS A",
   "date": "2025-07",
   "source_url": "https://arxiv.org/pdf/2306.00909",
@@ -83,31 +90,76 @@
    {
     "id": "C1",
     "text": "Two-component mixture (correct match vs independent mismatch) composite-likelihood and EM framework for post-linkage regression, covariance and table analysis using only the linked file",
-    "error_source": ["REP.integration", "MEAS.validity"],
-    "structure": ["S.estimation", "S.latent"],
-    "regime": ["R.multisource", "R.synthetic"],
-    "methods": ["EST.model.mixture", "EST.linkage", "EST.model.glm", "COMP.asymptotic"],
-    "estimands": ["E.association", "E.composition"],
-    "assumptions": ["A.correct_spec", "A.independent_units"],
-    "datasets": ["Life-M birth-death linkage (public)", "HRS 2018 and Medicare claims (restricted)", "Washington nurse credential data (public)"]
+    "error_source": [
+     "REP.integration",
+     "MEAS.validity"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.latent"
+    ],
+    "regime": [
+     "R.multisource",
+     "R.synthetic"
+    ],
+    "methods": [
+     "EST.model.mixture",
+     "EST.linkage",
+     "EST.model.glm",
+     "COMP.asymptotic"
+    ],
+    "estimands": [
+     "E.association",
+     "E.composition"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "Life-M birth-death linkage (public)",
+     "HRS 2018 and Medicare claims (restricted)",
+     "Washington nurse credential data (public)"
+    ]
    },
    {
     "id": "C2",
     "text": "Bayesian penalised-spline version with Gibbs sampler and a split likelihood ratio test of zero mismatch",
-    "error_source": ["REP.integration"],
-    "structure": ["S.computation", "S.decision"],
-    "regime": ["R.multisource"],
-    "methods": ["COMP.mcmc", "EST.model.mixture", "TEST.classical"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.gaussian", "A.correct_spec"],
-    "datasets": ["Washington nurse credential data (public)"]
+    "error_source": [
+     "REP.integration"
+    ],
+    "structure": [
+     "S.computation",
+     "S.decision"
+    ],
+    "regime": [
+     "R.multisource"
+    ],
+    "methods": [
+     "COMP.mcmc",
+     "EST.model.mixture",
+     "TEST.classical"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.gaussian",
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "Washington nurse credential data (public)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "In Poisson regression the adjusted estimator removes the attenuation bias of the naive fit and keeps nominal coverage, including under some misspecification",
-    "properties": ["P.consistency", "P.coverage"],
+    "properties": [
+     "P.consistency",
+     "P.coverage"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C1"
@@ -115,7 +167,10 @@
    {
     "id": "CL2",
     "text": "Estimators are root-n consistent and asymptotically normal with a valid sandwich covariance",
-    "properties": ["P.consistency", "P.coverage"],
+    "properties": [
+     "P.consistency",
+     "P.coverage"
+    ],
     "evidence": "citation",
     "status": "asserted",
     "contribution": "C1"
@@ -123,7 +178,9 @@
    {
     "id": "CL3",
     "text": "The approach is robust to departures from the assumptions A1 and IND and to misspecified mismatch models",
-    "properties": ["P.stability"],
+    "properties": [
+     "P.stability"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C1"
@@ -131,7 +188,9 @@
    {
     "id": "CL4",
     "text": "Adjustment recovers benchmark agreement statistics in the HRS-Medicare table",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -139,7 +198,9 @@
    {
     "id": "CL5",
     "text": "The split likelihood ratio test provides finite-sample type I error control for zero mismatch",
-    "properties": ["P.test_validity"],
+    "properties": [
+     "P.test_validity"
+    ],
     "evidence": "citation",
     "status": "asserted",
     "contribution": "C2"
@@ -149,31 +210,44 @@
    {
     "id": "L1",
     "text": "Linkage must be independent of the analysis variables (A1) and mismatched pairs must be independent (IND); not tested separately",
-    "concerns": ["A.independent_units", "A.ignorable"],
+    "concerns": [
+     "A.independent_units",
+     "A.ignorable"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Identification is not proved; mismatch rate not estimable for tables and poorly estimated for binary outcomes",
-    "concerns": ["P.identifiability"],
+    "concerns": [
+     "P.identifiability"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Sandwich variance treats the dependent mismatch indicators as independent; no proof of regularity conditions",
-    "concerns": ["P.coverage"],
+    "concerns": [
+     "P.coverage"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Zero-mismatch test has no power study and depends on the split; the pseudo-likelihood is not a true likelihood",
-    "concerns": ["P.test_validity", "P.power"],
+    "concerns": [
+     "P.test_validity",
+     "P.power"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L5",
     "text": "Applications are single-draw or ad hoc (fixed mismatch rate 0.164, plateau chosen by eye); data design and weights ignored",
-    "concerns": ["P.reporting", "A.independent_units"],
+    "concerns": [
+     "P.reporting",
+     "A.independent_units"
+    ],
     "contribution": "C1"
    }
   ],
@@ -181,62 +255,139 @@
    {
     "id": "Q1",
     "text": "Prove necessary and sufficient conditions for identifiability of (theta, gamma) in the mixture of conditional model and marginal of y (Gaussian linear, Poisson and logistic cases), and show non-identifiability of the mismatch rate in saturated two-way tables",
-    "structure": ["S.identification"],
-    "error_source": ["REP.integration"],
-    "uses": ["EST.model.mixture", "THEORY"],
-    "proves": ["P.identifiability"],
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "REP.integration"
+    ],
+    "uses": [
+     "EST.model.mixture",
+     "THEORY"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
+    "targets": [
+     "E.association"
+    ],
     "tests": [],
-    "resolves": ["L2"]
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q2",
     "text": "Derive the probability limit of the composite-likelihood estimator when mismatch depends on x (A1 fails) in linear Gaussian regression and give the bias as a function of the dependence strength",
-    "structure": ["S.robustness"],
-    "error_source": ["REP.integration"],
-    "uses": ["COMP.asymptotic", "EST.model.mixture"],
-    "proves": ["P.consistency", "P.stability"],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
-    "resolves": ["L1"]
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [
+     "REP.integration"
+    ],
+    "uses": [
+     "COMP.asymptotic",
+     "EST.model.mixture"
+    ],
+    "proves": [
+     "P.consistency",
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q3",
     "text": "Compute the Fisher information about slope parameters lost by mismatch adjustment as a function of mismatch rate and signal strength, and explain the observed standard-deviation inflation and conservative coverage for binary outcomes in Table 2",
-    "structure": ["S.uncertainty"],
-    "error_source": ["REP.integration"],
-    "uses": ["COMP.asymptotic", "EST.model.glm"],
-    "proves": ["P.coverage", "P.efficiency"],
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [
+     "REP.integration"
+    ],
+    "uses": [
+     "COMP.asymptotic",
+     "EST.model.glm"
+    ],
+    "proves": [
+     "P.coverage",
+     "P.efficiency"
+    ],
     "relaxes": [],
-    "targets": ["E.association"],
-    "tests": ["CL2"],
-    "resolves": ["L3"]
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Simulate the power and type I error of the split likelihood ratio test of zero mismatch against mismatch rate, sample size and split ratio, with and without averaging over multiple splits, using the pseudo-likelihood",
-    "structure": ["S.decision"],
-    "error_source": ["REP.integration"],
-    "uses": ["EVAL.simulation", "TEST.classical"],
-    "proves": ["P.power", "P.test_validity"],
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [
+     "REP.integration"
+    ],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.classical"
+    ],
+    "proves": [
+     "P.power",
+     "P.test_validity"
+    ],
     "relaxes": [],
     "targets": [],
-    "tests": ["CL5"],
-    "resolves": ["L4"]
+    "tests": [
+     "CL5"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q5",
     "text": "Bounds on the kappa and chi-square association of a two-way table as the fixed mismatch rate varies over an interval, applied to the published values of Table 4",
-    "structure": ["S.identification"],
-    "error_source": ["REP.integration"],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "REP.integration"
+    ],
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
     "proves": [],
-    "relaxes": ["A.no_classification_error"],
-    "targets": ["E.composition"],
-    "tests": ["CL4"],
-    "resolves": ["L2", "L5"]
+    "relaxes": [
+     "A.no_classification_error"
+    ],
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L2",
+     "L5"
+    ]
    }
   ]
  }

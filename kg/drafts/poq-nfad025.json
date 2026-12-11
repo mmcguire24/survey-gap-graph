@@ -3,7 +3,10 @@
   "paper_id": "poq-nfad025",
   "doi": "10.1093/poq/nfad025",
   "title": "Income Source Confusion Using the SILC",
-  "authors": ["Christopher R. Bollinger", "Iva Tasseva"],
+  "authors": [
+   "Christopher R. Bollinger",
+   "Iva Tasseva"
+  ],
   "journal": "POQ",
   "date": "2023",
   "source_url": "https://researchonline.lse.ac.uk/id/eprint/119351/1/Income_source_confusion.pdf",
@@ -35,31 +38,71 @@
    {
     "id": "C1",
     "text": "Documents the extent and structure of misreporting and cross-reporting among three similar unemployment benefits and between benefits and earnings using linked survey and administrative data",
-    "error_source": ["MEAS.instrument.order", "MEAS.sensitive", "REP.integration"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.multisource", "R.probability"],
-    "methods": ["EVAL.descriptive", "EST.model.glm"],
-    "estimands": ["E.detector_rates", "E.association"],
-    "assumptions": ["A.truthful_reports", "A.no_classification_error"],
-    "datasets": ["Austrian EU-SILC 2008-2011 linked to administrative earnings and benefit records (restricted)"]
+    "error_source": [
+     "MEAS.instrument.order",
+     "MEAS.sensitive",
+     "REP.integration"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.multisource",
+     "R.probability"
+    ],
+    "methods": [
+     "EVAL.descriptive",
+     "EST.model.glm"
+    ],
+    "estimands": [
+     "E.detector_rates",
+     "E.association"
+    ],
+    "assumptions": [
+     "A.truthful_reports",
+     "A.no_classification_error"
+    ],
+    "datasets": [
+     "Austrian EU-SILC 2008-2011 linked to administrative earnings and benefit records (restricted)"
+    ]
    },
    {
     "id": "C2",
     "text": "Shows how source confusion biases Mincer returns to education and returns to job training, by comparing survey and administrative versions of outcomes and samples",
-    "error_source": ["MEAS.instrument", "REP.integration"],
-    "structure": ["S.robustness"],
-    "regime": ["R.multisource"],
-    "methods": ["EST.model.glm", "EST.decomposition", "TEST.classical"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.correct_spec", "A.no_classification_error"],
-    "datasets": ["Austrian EU-SILC 2008-2011 linked to administrative earnings and benefit records (restricted)"]
+    "error_source": [
+     "MEAS.instrument",
+     "REP.integration"
+    ],
+    "structure": [
+     "S.robustness"
+    ],
+    "regime": [
+     "R.multisource"
+    ],
+    "methods": [
+     "EST.model.glm",
+     "EST.decomposition",
+     "TEST.classical"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.no_classification_error"
+    ],
+    "datasets": [
+     "Austrian EU-SILC 2008-2011 linked to administrative earnings and benefit records (restricted)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "False negative rates are 42.6 percent for UI, 52.1 percent for UA and 77.4 percent for ACLC",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -67,7 +110,9 @@
    {
     "id": "CL2",
     "text": "Respondents report unemployment benefits as earnings, close to Euro-for-Euro for men",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -75,7 +120,9 @@
    {
     "id": "CL3",
     "text": "Reports of benefits as earnings bias downward the returns to education for men; joint test p = .041",
-    "properties": ["P.test_validity"],
+    "properties": [
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -83,7 +130,9 @@
    {
     "id": "CL4",
     "text": "Failure to report benefits biases returns to labor market agency job training through sample selection, including sign changes for some training types",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -91,7 +140,9 @@
    {
     "id": "CL5",
     "text": "Correcting a single income component with administrative data, or taking the maximum of survey and administrative values, is problematic compared with correcting the sum",
-    "properties": ["P.consistency"],
+    "properties": [
+     "P.consistency"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C2"
@@ -101,25 +152,35 @@
    {
     "id": "L1",
     "text": "Administrative earnings may omit under-the-table earnings, so cross-reporting of benefits as earnings cannot be separated from missing administrative earnings",
-    "concerns": ["A.no_classification_error", "A.truthful_reports"],
+    "concerns": [
+     "A.no_classification_error",
+     "A.truthful_reports"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Mechanism of cross-reporting (timing, stigma, confusion) is not identified; regressions are associations conditioned on other post-response error indicators",
-    "concerns": ["A.correct_spec"],
+    "concerns": [
+     "A.correct_spec"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Joint tests of equal coefficients between survey-based and administrative-based regressions on overlapping but different samples have no stated covariance; identical p-value .043 reported for two models",
-    "concerns": ["P.test_validity", "P.reporting"],
+    "concerns": [
+     "P.test_validity",
+     "P.reporting"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L4",
     "text": "Many coefficients are interpreted without multiplicity control, and no weighting is described",
-    "concerns": ["P.test_validity"],
+    "concerns": [
+     "P.test_validity"
+    ],
     "contribution": "C1"
    }
   ],
@@ -127,61 +188,128 @@
    {
     "id": "Q1",
     "text": "Bounds on the returns-to-education coefficient when administrative earnings may omit an unknown share of true earnings, using the published survey, intermediate and administrative coefficients (Tables 10 and 11) and a sensitivity parameter for the share of survey earnings that are benefits",
-    "structure": ["S.identification"],
-    "error_source": ["MEAS.sensitive"],
-    "uses": ["EST.partialid", "TEST.sensitivity"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.no_classification_error"],
-    "targets": ["E.association"],
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "MEAS.sensitive"
+    ],
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.no_classification_error"
+    ],
+    "targets": [
+     "E.association"
+    ],
     "tests": [],
-    "resolves": ["L1"]
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Derive the bias of an OLS education coefficient when the earnings error equals a fraction of the unreported benefit amount (Table 8 slopes) and benefit receipt correlates with education, and check it against the published coefficient gaps in Tables 10 and 11 by simulation",
-    "structure": ["S.estimation"],
-    "error_source": ["MEAS.instrument"],
-    "uses": ["THEORY", "EVAL.simulation"],
-    "proves": ["P.consistency"],
-    "relaxes": ["A.truthful_reports"],
-    "targets": ["E.association"],
-    "tests": ["CL3"],
+    "structure": [
+     "S.estimation"
+    ],
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "uses": [
+     "THEORY",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.truthful_reports"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
     "resolves": []
    },
    {
     "id": "Q3",
     "text": "Simulation of the size and power of the joint Wald test of equal coefficients between survey-based and administrative-based regressions on overlapping persons, comparing a test that ignores the cross-regression covariance with a stacked (seemingly unrelated) clustered covariance",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EST.variance", "EVAL.simulation"],
-    "proves": ["P.test_validity", "P.coverage"],
+    "uses": [
+     "EST.variance",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.test_validity",
+     "P.coverage"
+    ],
     "relaxes": [],
     "targets": [],
-    "tests": ["CL3"],
-    "resolves": ["L3"]
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Reanalysis of the published p-values in Tables 4, 5, 8, 10 and 12 with Holm and Benjamini-Hochberg adjustment to show which cross-reporting coefficients survive multiplicity control",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.multiplicity"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
     "targets": [],
-    "tests": ["CL2"],
-    "resolves": ["L4"]
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q5",
     "text": "Prove when correcting the sum of benefits plus earnings is consistent while replacing a single component by administrative data is not, under a model where a fixed share of misreported benefits is relabelled as earnings",
-    "structure": ["S.estimation"],
-    "error_source": ["REP.integration"],
-    "uses": ["THEORY", "EST.dr"],
-    "proves": ["P.consistency"],
-    "relaxes": ["A.truthful_reports"],
-    "targets": ["E.fp_mean"],
-    "tests": ["CL5"],
+    "structure": [
+     "S.estimation"
+    ],
+    "error_source": [
+     "REP.integration"
+    ],
+    "uses": [
+     "THEORY",
+     "EST.dr"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.truthful_reports"
+    ],
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL5"
+    ],
     "resolves": []
    }
   ]

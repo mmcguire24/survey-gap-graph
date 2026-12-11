@@ -3,7 +3,11 @@
   "paper_id": "et-s0266466626100681",
   "doi": "10.1017/s0266466626100681",
   "title": "Jackknife empirical likelihood for infinite-order U-statistics",
-  "authors": ["Qing Wang", "Yichuan Zhao", "Ting Zhang"],
+  "authors": [
+   "Qing Wang",
+   "Yichuan Zhao",
+   "Ting Zhang"
+  ],
   "journal": "Econometric Theory",
   "date": "2026-10-16 (online)",
   "source_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F7A039A5B9057FEB89CEF8E45296B547/S0266466626100681a.pdf/div-class-title-jackknife-empirical-likelihood-for-infinite-order-em-class-italic-u-em-statistics-div.pdf",
@@ -35,42 +39,88 @@
    {
     "id": "C1",
     "text": "Chi-squared limit of the jackknife empirical likelihood ratio for the mean of an infinite-order U-statistic under growth conditions on the degree k_n",
-    "error_source": ["NA"],
-    "structure": ["S.uncertainty"],
-    "regime": ["R.synthetic"],
-    "methods": ["COMP.asymptotic", "EST.variance"],
-    "estimands": ["E.fp_mean"],
-    "assumptions": ["A.independent_units"],
-    "datasets": ["Simulated data and USFS timber auctions (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.uncertainty"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "COMP.asymptotic",
+     "EST.variance"
+    ],
+    "estimands": [
+     "E.fp_mean"
+    ],
+    "assumptions": [
+     "A.independent_units"
+    ],
+    "datasets": [
+     "Simulated data and USFS timber auctions (public)"
+    ]
    },
    {
     "id": "C2",
     "text": "Partition-sampling scheme giving delete-one incomplete U-statistics without refitting, so JEL costs about as much as the ensemble itself",
-    "error_source": ["NA"],
-    "structure": ["S.computation"],
-    "regime": ["R.synthetic"],
-    "methods": ["EST.variance"],
-    "estimands": ["E.prediction"],
-    "assumptions": ["A.independent_units"],
-    "datasets": ["Simulated data and USFS timber auctions (public)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.computation"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "EST.variance"
+    ],
+    "estimands": [
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.independent_units"
+    ],
+    "datasets": [
+     "Simulated data and USFS timber auctions (public)"
+    ]
    },
    {
     "id": "C3",
     "text": "Simulation comparison of JEL intervals with four normal-interval variance estimators for subbagging and sub-random forests and for the maximum test",
-    "error_source": ["NA"],
-    "structure": ["S.uncertainty"],
-    "regime": ["R.synthetic"],
-    "methods": ["EVAL.simulation"],
-    "estimands": ["E.prediction"],
-    "assumptions": ["A.independent_units"],
-    "datasets": ["Simulated SLR, Friedman #1, maximum test"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.uncertainty"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "EVAL.simulation",
+     "EST.model.ml"
+    ],
+    "estimands": [
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.independent_units"
+    ],
+    "datasets": [
+     "Simulated SLR, Friedman #1, maximum test"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "The JEL ratio statistic converges to a chi-squared variable with 1 degree of freedom for infinite-order U-statistics under assumptions A1-A5, B1-B2",
-    "properties": ["P.coverage"],
+    "properties": [
+     "P.coverage"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C1"
@@ -78,7 +128,9 @@
    {
     "id": "CL2",
     "text": "The limit carries over to incomplete U-statistics when B/n tends to infinity",
-    "properties": ["P.coverage"],
+    "properties": [
+     "P.coverage"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -86,7 +138,10 @@
    {
     "id": "CL3",
     "text": "JEL intervals attain coverage closer to 0.95 than Unbiased, Unbiased+, IJ and IV intervals, and stay robust when k_n grows as a fixed fraction of n",
-    "properties": ["P.coverage", "P.stability"],
+    "properties": [
+     "P.coverage",
+     "P.stability"
+    ],
     "evidence": "simulation",
     "status": "empirical",
     "contribution": "C3"
@@ -94,7 +149,9 @@
    {
     "id": "CL4",
     "text": "Partition sampling computes the n delete-one U-statistics at no extra fitting cost",
-    "properties": ["P.scalability"],
+    "properties": [
+     "P.scalability"
+    ],
     "evidence": "proof",
     "status": "proven",
     "contribution": "C2"
@@ -104,25 +161,33 @@
    {
     "id": "L1",
     "text": "Assumption A2 as printed is vacuous and the proof requires k_n = o(n^(1/2)) and zeta_{1,kn} bounded below, while the favourable simulations use k_n up to 0.50n; the theorem does not cover them",
-    "concerns": ["P.coverage"],
+    "concerns": [
+     "P.coverage"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Asymptotic normality (B2) is assumed, and the conditions are verified only for the maximum test, not for tree-based kernels",
-    "concerns": ["P.coverage"],
+    "concerns": [
+     "P.coverage"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Coverage is 1.000 for small B and the interval is only near nominal for large B; the validity of the incomplete-U-statistic version is argued via a citation, not proved, and the Monte Carlo variance is not separated",
-    "concerns": ["P.coverage"],
+    "concerns": [
+     "P.coverage"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Reported true values and coverage have no Monte Carlo standard errors; some true values differ across blocks (18.495 vs 18.459) and typos appear in tables",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C3"
    }
   ],
@@ -130,50 +195,102 @@
    {
     "id": "Q1",
     "text": "Exact conditions on k_n for the maximum-test kernel exp(eps*sum X_i): compute zeta_{1,kn}, the Hajek-projection variance ratio and the asymptotic-normality failure boundary, and derive the limit of -2 log R when k_n is a fixed fraction of n (is it a scaled chi-squared with a non-unit constant?)",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["COMP.asymptotic"],
-    "proves": ["P.coverage"],
+    "uses": [
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
     "relaxes": [],
-    "targets": ["E.fp_mean"],
-    "tests": ["CL3"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Variance decomposition of the incomplete partition-sampled U-statistic into complete-U Hajek variance plus Monte Carlo variance, and the resulting coverage of the JEL interval as a function of B k_n/n, showing the over-coverage at small B",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EST.variance", "COMP.asymptotic"],
-    "proves": ["P.coverage"],
+    "uses": [
+     "EST.variance",
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
     "relaxes": [],
-    "targets": ["E.fp_mean"],
-    "tests": ["CL2"],
-    "resolves": ["L3"]
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q3",
     "text": "Replicate Tables 2 and 8 with 10^4 replications for the exp kernel (closed form so no tree noise) and report Monte Carlo SEs of coverage, compared with Bartlett-corrected or calibrated EL, to separate noise from true differences between JEL and the competitors",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation"],
-    "proves": ["P.coverage"],
+    "uses": [
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
     "relaxes": [],
-    "targets": ["E.fp_mean"],
-    "tests": ["CL3"],
-    "resolves": ["L4"]
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L4"
+    ]
    },
    {
     "id": "Q4",
     "text": "Prove the identity that delete-one pseudo-values from the partition scheme average exactly to U_{n,B} and bound the correlation among pseudo-values induced by the shared blocks, to check the asymptotic-independence step used in the empirical likelihood argument",
-    "structure": ["S.computation"],
+    "structure": [
+     "S.computation"
+    ],
     "error_source": [],
-    "uses": ["THEORY"],
-    "proves": ["P.scalability", "P.coverage"],
-    "relaxes": ["A.independent_units"],
-    "targets": ["E.prediction"],
-    "tests": ["CL4"],
-    "resolves": ["L2"]
+    "uses": [
+     "THEORY"
+    ],
+    "proves": [
+     "P.scalability",
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L2"
+    ]
    }
   ]
  }

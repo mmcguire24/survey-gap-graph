@@ -3,7 +3,12 @@
   "paper_id": "poq-nfae061",
   "doi": "10.1093/poq/nfae061",
   "title": "Did Trump's Indictments Rally His Base? Evidence from the Counterfactual Format",
-  "authors": ["Soubhik Barari", "Alexander Coppock", "Matthew H. Graham", "Zoe Padgett"],
+  "authors": [
+   "Soubhik Barari",
+   "Alexander Coppock",
+   "Matthew H. Graham",
+   "Zoe Padgett"
+  ],
   "journal": "POQ",
   "date": "2024-Winter",
   "source_url": "https://osf.io/csh8g/download",
@@ -35,31 +40,67 @@
    {
     "id": "C1",
     "text": "Randomized comparison of the change and counterfactual question formats for retrospective causal self-assessment, with a fine 0-100 scale to separate response substitution from undersensitivity",
-    "error_source": ["MEAS.instrument", "MEAS.sensitive"],
-    "structure": ["S.experiment"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EVAL.experiment", "EST.weight.calibration"],
-    "estimands": ["E.effect"],
-    "assumptions": ["A.random_assignment", "A.truthful_reports"],
-    "datasets": ["SurveyMonkey river sample, June 2023, n = 5,011 (restricted or unknown)"]
+    "error_source": [
+     "MEAS.instrument",
+     "MEAS.sensitive"
+    ],
+    "structure": [
+     "S.experiment"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EVAL.experiment",
+     "EST.weight.calibration"
+    ],
+    "estimands": [
+     "E.effect"
+    ],
+    "assumptions": [
+     "A.random_assignment",
+     "A.truthful_reports"
+    ],
+    "datasets": [
+     "SurveyMonkey river sample, June 2023, n = 5,011 (restricted or unknown)"
+    ]
    },
    {
     "id": "C2",
     "text": "Application estimating the self-perceived effect of the Trump document indictment on belief and vote intention by primary-voting group",
-    "error_source": ["MEAS.instrument", "REP.selection.nonprob"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EST.weight.calibration", "TEST.classical"],
-    "estimands": ["E.treatment_effect"],
-    "assumptions": ["A.ignorable", "A.truthful_reports"],
-    "datasets": ["SurveyMonkey river sample, June 2023, n = 5,011 (restricted or unknown)"]
+    "error_source": [
+     "MEAS.instrument",
+     "REP.selection.nonprob"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EST.weight.calibration",
+     "TEST.classical"
+    ],
+    "estimands": [
+     "E.treatment_effect"
+    ],
+    "assumptions": [
+     "A.ignorable",
+     "A.truthful_reports"
+    ],
+    "datasets": [
+     "SurveyMonkey river sample, June 2023, n = 5,011 (restricted or unknown)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "The change format overstates change in the congenial direction because of response substitution",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -67,7 +108,9 @@
    {
     "id": "CL2",
     "text": "The gap between formats is not explained by coarse scales hiding small changes",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -75,7 +118,10 @@
    {
     "id": "CL3",
     "text": "The indictment slightly reduced Republican primary voters' support for Trump (minus 1.6 points)",
-    "properties": ["P.causal", "P.test_validity"],
+    "properties": [
+     "P.causal",
+     "P.test_validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -83,7 +129,9 @@
    {
     "id": "CL4",
     "text": "The counterfactual format outperforms the change format in any news-event setting",
-    "properties": ["P.generalizability"],
+    "properties": [
+     "P.generalizability"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -91,7 +139,9 @@
    {
     "id": "CL5",
     "text": "Raking to demographics on the opt-in sample reproduces known population quantities",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -101,25 +151,36 @@
    {
     "id": "L1",
     "text": "Counterfactual answers may be anchored on the first answer or straightlined, which biases effects toward zero",
-    "concerns": ["A.no_carryover", "A.proxy_valid"],
+    "concerns": [
+     "A.no_carryover",
+     "A.proxy_valid"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "No ground-truth effect benchmarks either format; respondents' counterfactual beliefs may be wrong",
-    "concerns": ["A.truthful_reports", "P.validity"],
+    "concerns": [
+     "A.truthful_reports",
+     "P.validity"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Opt-in river sample with a single weighting check; no response rate and no design-effect or multiplicity treatment of the many starred tests",
-    "concerns": ["A.ignorable", "P.test_validity"],
+    "concerns": [
+     "A.ignorable",
+     "P.test_validity"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L4",
     "text": "Text and Table 2 disagree on two reported differences for the neither-primary group (1.8 vs 1.5 and 0.1 vs 0.3)",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C2"
    }
   ],
@@ -127,50 +188,112 @@
    {
     "id": "Q1",
     "text": "Simulate a within-person counterfactual design with a latent true effect, an anchoring weight on the first answer and a congenial-level response-substitution rate in the change format; show how the counterfactual-format difference is attenuated by the anchoring weight and find the anchoring level at which a true -1.6 point effect is indistinguishable from zero at n of about 1,000 per arm",
-    "structure": ["S.identification"],
-    "error_source": ["MEAS.instrument.order"],
-    "uses": ["EVAL.simulation", "TEST.sensitivity"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.no_carryover"],
-    "targets": ["E.effect"],
-    "tests": ["CL3"],
-    "resolves": ["L1"]
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "MEAS.instrument.order"
+    ],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.no_carryover"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q2",
     "text": "Bounds on the true mean effect given the counterfactual-format self-report when a share of respondents report the opposite-sign or zero effect: derive Manski-type bounds in terms of the misreporting share",
-    "structure": ["S.identification"],
-    "error_source": ["MEAS.instrument"],
-    "uses": ["EST.partialid"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.truthful_reports"],
-    "targets": ["E.treatment_effect"],
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "uses": [
+     "EST.partialid"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.truthful_reports"
+    ],
+    "targets": [
+     "E.treatment_effect"
+    ],
     "tests": [],
-    "resolves": ["L2"]
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q3",
     "text": "Recompute the six counterfactual contrasts of Table 2 from the printed means and standard errors, apply Holm and Benjamini-Hochberg corrections, and report which contrasts remain significant; also reconcile the text (1.8, 0.1) with the table (1.5, 0.3) by finding rounding ranges consistent with the printed means",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity", "EVAL.descriptive"],
-    "proves": ["P.test_validity", "P.reporting"],
+    "uses": [
+     "TEST.multiplicity",
+     "EVAL.descriptive"
+    ],
+    "proves": [
+     "P.test_validity",
+     "P.reporting"
+    ],
     "relaxes": [],
     "targets": [],
-    "tests": ["CL3"],
-    "resolves": ["L3", "L4"]
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L3",
+     "L4"
+    ]
    },
    {
     "id": "Q4",
     "text": "Derive the variance of a raked within-person difference with unequal weights (Kish design effect) and the resulting coverage of the robust standard error, by simulation under an opt-in selection model",
-    "structure": ["S.uncertainty"],
-    "error_source": ["REP.selection.nonprob"],
-    "uses": ["EST.variance", "EVAL.simulation"],
-    "proves": ["P.coverage"],
-    "relaxes": ["A.ignorable"],
-    "targets": ["E.effect"],
-    "tests": ["CL5"],
-    "resolves": ["L3"]
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [
+     "REP.selection.nonprob"
+    ],
+    "uses": [
+     "EST.variance",
+     "EVAL.simulation",
+     "EST.variance.robust"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL5"
+    ],
+    "resolves": [
+     "L3"
+    ]
    }
   ]
  }

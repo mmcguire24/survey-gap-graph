@@ -19,13 +19,14 @@
    ],
    "methods": [
     "COMP.asymptotic",
-    "THEORY"
+    "THEORY",
+    "EST.model.timeseries"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
-    "A.stationary",
+    "A.ts_stationary",
     "A.correct_spec"
    ],
    "datasets": []
@@ -47,7 +48,7 @@
     "THEORY"
    ],
    "estimands": [
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.gaussian",
@@ -109,7 +110,7 @@
    "id": "L3",
    "text": "Short memory innovations only; intercept not allowed to drift",
    "concerns": [
-    "A.stationary"
+    "A.ts_stationary"
    ],
    "contribution": "C1"
   }
@@ -124,14 +125,15 @@
    "error_source": [],
    "uses": [
     "EVAL.simulation",
-    "COMP.asymptotic"
+    "COMP.asymptotic",
+    "EST.model.timeseries"
    ],
    "proves": [
     "P.coverage"
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL2"
@@ -158,7 +160,7 @@
     "A.gaussian"
    ],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL3"
@@ -182,7 +184,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL1"
@@ -203,11 +205,12 @@
     "THEORY"
    ],
    "proves": [
-    "P.coverage"
+    "P.coverage",
+    "P.characterization"
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL3"

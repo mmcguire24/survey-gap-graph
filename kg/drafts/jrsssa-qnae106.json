@@ -3,7 +3,13 @@
   "paper_id": "jrsssa-qnae106",
   "doi": "10.1093/jrsssa/qnae106",
   "title": "Does ad hoc language training improve the economic integration of refugees? Evidence from Germany's response to the Syrian refugee crisis",
-  "authors": ["Moritz Marbach", "Ehsan Vallizadeh", "Niklas Harder", "Dominik Hangartner", "Jens Hainmueller"],
+  "authors": [
+   "Moritz Marbach",
+   "Ehsan Vallizadeh",
+   "Niklas Harder",
+   "Dominik Hangartner",
+   "Jens Hainmueller"
+  ],
   "journal": "JRSS A",
   "date": "2025-10",
   "source_url": "https://researchonline.lse.ac.uk/id/eprint/126883/1/qnae106.pdf",
@@ -36,31 +42,67 @@
    {
     "id": "C1",
     "text": "RDD estimate of the intention-to-treat effect of eligibility for a large-scale ad hoc language programme on refugee employment, with inferiority tests to rule out sizeable effects",
-    "error_source": ["NA"],
-    "structure": ["S.identification"],
-    "regime": ["R.multisource"],
-    "methods": ["EST.iv", "EST.model.glm", "TEST.equivalence"],
-    "estimands": ["E.treatment_effect"],
-    "assumptions": ["A.random_assignment"],
-    "datasets": ["IAB Integrated Employment Biographies and Statushistorik Zuwanderung (restricted, on-site)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.identification"
+    ],
+    "regime": [
+     "R.multisource"
+    ],
+    "methods": [
+     "EST.iv",
+     "EST.model.glm",
+     "TEST.equivalence"
+    ],
+    "estimands": [
+     "E.treatment_effect"
+    ],
+    "assumptions": [
+     "A.random_assignment"
+    ],
+    "datasets": [
+     "IAB Integrated Employment Biographies and Statushistorik Zuwanderung (restricted, on-site)"
+    ]
    },
    {
     "id": "C2",
     "text": "Staggered DID estimates of the effect of enrolling in the pre-existing comprehensive programme on employment using imputation with interactive fixed effects and a doubly robust estimator",
-    "error_source": ["NA"],
-    "structure": ["S.identification", "S.robustness"],
-    "regime": ["R.multisource"],
-    "methods": ["EST.did", "EST.dr"],
-    "estimands": ["E.treatment_effect"],
-    "assumptions": ["A.parallel_trends", "A.overlap"],
-    "datasets": ["IAB Integrated Employment Biographies and Statushistorik Zuwanderung, random 50,000-person sample (restricted, on-site)"]
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.identification",
+     "S.robustness"
+    ],
+    "regime": [
+     "R.multisource"
+    ],
+    "methods": [
+     "EST.did",
+     "EST.dr",
+     "EST.panel"
+    ],
+    "estimands": [
+     "E.treatment_effect"
+    ],
+    "assumptions": [
+     "A.parallel_trends",
+     "A.overlap"
+    ],
+    "datasets": [
+     "IAB Integrated Employment Biographies and Statushistorik Zuwanderung, random 50,000-person sample (restricted, on-site)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "The ad hoc programme had no discernible effect on employment 6 to 22 months after arrival",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -68,7 +110,9 @@
    {
     "id": "CL2",
     "text": "Effects of 1.5 percentage points or larger can be rejected, so the null is not due to lack of precision",
-    "properties": ["P.power"],
+    "properties": [
+     "P.power"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -76,7 +120,9 @@
    {
     "id": "CL3",
     "text": "The pre-existing programme raised employment by about 4 to 5 percentage points 12 months after enrolment",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -84,7 +130,10 @@
    {
     "id": "CL4",
     "text": "Language courses are not generally ineffective in refugee crises; comprehensiveness (duration, certificate, standards) explains the contrast between programmes",
-    "properties": ["P.generalizability", "P.causal"],
+    "properties": [
+     "P.generalizability",
+     "P.causal"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C2"
@@ -94,31 +143,42 @@
    {
     "id": "L1",
     "text": "Monthly RDD estimates are tested separately without multiplicity control, and the 1.5 point inferiority threshold is not justified",
-    "concerns": ["P.test_validity", "P.power"],
+    "concerns": [
+     "P.test_validity",
+     "P.power"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Participation is unobserved, so only the ITT of eligibility is estimated; take-up (a drop of about 21 percentage points) is from a secondary source with no uncertainty, and the effect of participation is not reported",
-    "concerns": ["A.exclusion"],
+    "concerns": [
+     "A.exclusion"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "DID relies on conditional parallel trends with self-selected enrolment; pre-trend tests are low-powered and no sensitivity analysis is given",
-    "concerns": ["A.parallel_trends"],
+    "concerns": [
+     "A.parallel_trends"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L4",
     "text": "The two programmes are compared across different designs, estimands and populations, so the comprehensiveness explanation is not identified",
-    "concerns": ["P.generalizability"],
+    "concerns": [
+     "P.generalizability"
+    ],
     "contribution": "C2"
    },
    {
     "id": "L5",
     "text": "Units of reported effects are unstated and Table 1 running-variable ranges conflict with the sample restriction",
-    "concerns": ["P.reporting"],
+    "concerns": [
+     "P.reporting"
+    ],
     "contribution": "C1"
    }
   ],
@@ -126,50 +186,109 @@
    {
     "id": "Q1",
     "text": "Derive the Wald (fuzzy RDD) rescaling of the reported ITT intervals by a take-up jump of about 21 percentage points estimated with its own sampling error, and show how the 1.5 point inferiority bound and the CI at each month translate into bounds on the effect of participation (delta-method and Fieller intervals)",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EST.iv", "EST.variance"],
-    "proves": ["P.coverage", "P.power"],
-    "relaxes": ["A.exclusion"],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL2"],
-    "resolves": ["L2"]
+    "uses": [
+     "EST.iv",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.coverage",
+     "P.power"
+    ],
+    "relaxes": [
+     "A.exclusion"
+    ],
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q2",
     "text": "Simulation of family-wise error and false-positive rate across 17 correlated monthly RDD estimates (months 6 to 22) under a true null, comparing unadjusted 95% intervals, Holm and a sup-t band, to show how likely two significant months (19 and 20) are by chance",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.multiplicity", "EVAL.simulation"],
-    "proves": ["P.test_validity"],
+    "uses": [
+     "TEST.multiplicity",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
     "relaxes": [],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL1"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q3",
     "text": "Sensitivity of the DID estimates to violations of parallel trends: bounds on the month-12 effect when post-treatment trend deviation is at most a multiple of the largest pre-treatment deviation, using the published event-study coefficients",
-    "structure": ["S.robustness"],
+    "structure": [
+     "S.robustness"
+    ],
     "error_source": [],
-    "uses": ["TEST.sensitivity", "EST.partialid"],
-    "proves": ["P.stability"],
-    "relaxes": ["A.parallel_trends"],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL3"],
-    "resolves": ["L3"]
+    "uses": [
+     "TEST.sensitivity",
+     "EST.partialid"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.parallel_trends"
+    ],
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L3"
+    ]
    },
    {
     "id": "Q4",
     "text": "Show formally that the ITT of eligibility among near-cutoff arrivals and the ATT of enrolment among self-selected enrollees are different estimands, giving the weighting under which they coincide, and bound the gap given the differing Syrian and education shares in Table 1",
-    "structure": ["S.identification"],
+    "structure": [
+     "S.identification"
+    ],
     "error_source": [],
-    "uses": ["EST.partialid", "EST.decomposition"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.homogeneous"],
-    "targets": ["E.treatment_effect"],
-    "tests": ["CL4"],
-    "resolves": ["L4"]
+    "uses": [
+     "EST.partialid",
+     "EST.decomposition"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.homogeneous"
+    ],
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L4"
+    ]
    }
   ]
  }

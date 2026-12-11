@@ -23,7 +23,7 @@
    ],
    "estimands": [
     "E.treatment_effect",
-    "E.association"
+    "E.parameter"
    ],
    "assumptions": [
     "A.independent_units",
@@ -250,7 +250,8 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.treatment_effect"
+    "E.treatment_effect",
+    "E.distribution"
    ],
    "tests": [],
    "resolves": [
@@ -273,7 +274,7 @@
    ],
    "relaxes": [],
    "targets": [
-    "E.association"
+    "E.parameter"
    ],
    "tests": [
     "CL3"

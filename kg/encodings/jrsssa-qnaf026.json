@@ -19,7 +19,8 @@
    ],
    "methods": [
     "COMP.mcmc",
-    "EST.model.spatial"
+    "EST.model.spatial",
+    "EST.model.timeseries"
    ],
    "estimands": [
     "E.prediction"
@@ -188,7 +189,8 @@
    "error_source": [],
    "uses": [
     "TEST.classical",
-    "EVAL.simulation"
+    "EVAL.simulation",
+    "EST.meas_error"
    ],
    "proves": [
     "P.test_validity"

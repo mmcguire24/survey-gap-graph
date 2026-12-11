@@ -3,7 +3,10 @@
   "paper_id": "srm-v20i3-male-librarians-cause-more-confu",
   "doi": "10.18148/srm/2026.v20i3.8579",
   "title": "Male Librarians Cause More Confusion than Female Engineers: Evidence on the Difficulties in Correctly Assessing the Gender Composition of Occupations from a Survey Experiment",
-  "authors": ["Lena Hipp", "Sandra Leumann"],
+  "authors": [
+   "Lena Hipp",
+   "Sandra Leumann"
+  ],
   "journal": "Survey Research Methods",
   "date": "2026-10",
   "source_url": "https://ojs.ub.uni-konstanz.de/srm/article/download/8579/7949",
@@ -34,31 +37,65 @@
    {
     "id": "C1",
     "text": "Diagnoses a null result in a vignette experiment as partial treatment non-reception, by comparing effects defined by actual versus perceived occupational gender typing",
-    "error_source": ["MEAS.instrument"],
-    "structure": ["S.experiment", "S.identification"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EVAL.experiment", "EST.model.glm"],
-    "estimands": ["E.effect"],
-    "assumptions": ["A.random_assignment", "A.proxy_valid"],
-    "datasets": ["German factorial survey experiment on dating desirability 2019-2020, opt-in panel (proprietary)"]
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "structure": [
+     "S.experiment",
+     "S.identification"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EVAL.experiment",
+     "EST.model.glm"
+    ],
+    "estimands": [
+     "E.effect"
+    ],
+    "assumptions": [
+     "A.random_assignment",
+     "A.proxy_valid"
+    ],
+    "datasets": [
+     "German factorial survey experiment on dating desirability 2019-2020, opt-in panel (proprietary)"
+    ]
    },
    {
     "id": "C2",
     "text": "Documents systematic misclassification of occupational gender composition by respondents, worst for medium- and high-status female-dominated occupations and male vignette persons",
-    "error_source": ["MEAS.instrument.evaluation"],
-    "structure": ["S.descriptive"],
-    "regime": ["R.nonprobability"],
-    "methods": ["EST.model.glm", "DETECT.quality_indicators"],
-    "estimands": ["E.association"],
-    "assumptions": ["A.no_classification_error"],
-    "datasets": ["German factorial survey experiment on dating desirability 2019-2020, opt-in panel (proprietary)"]
+    "error_source": [
+     "MEAS.instrument.evaluation"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EST.model.glm",
+     "DETECT.quality_indicators"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.no_classification_error"
+    ],
+    "datasets": [
+     "German factorial survey experiment on dating desirability 2019-2020, opt-in panel (proprietary)"
+    ]
    }
   ],
   "claims": [
    {
     "id": "CL1",
     "text": "No effect of occupational gender-typicality on perceived dating desirability in the experiment",
-    "properties": ["P.causal"],
+    "properties": [
+     "P.causal"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C1"
@@ -66,7 +103,9 @@
    {
     "id": "CL2",
     "text": "Misperception of occupational gender composition is systematic and concentrated in medium- and high-status female-dominated occupations",
-    "properties": ["P.validity"],
+    "properties": [
+     "P.validity"
+    ],
     "evidence": "application",
     "status": "empirical",
     "contribution": "C2"
@@ -74,7 +113,10 @@
    {
     "id": "CL3",
     "text": "Misperceived treatment attenuated the average treatment effect and likely explains the null",
-    "properties": ["P.causal", "P.power"],
+    "properties": [
+     "P.causal",
+     "P.power"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -82,7 +124,9 @@
    {
     "id": "CL4",
     "text": "The design identifies only an intent-to-treat effect of occupational gender typing",
-    "properties": ["P.identifiability"],
+    "properties": [
+     "P.identifiability"
+    ],
     "evidence": "argument",
     "status": "asserted",
     "contribution": "C1"
@@ -92,25 +136,35 @@
    {
     "id": "L1",
     "text": "Null result reported without equivalence test or minimum detectable effect, and achieved sample far below plan",
-    "concerns": ["P.power"],
+    "concerns": [
+     "P.power"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L2",
     "text": "Treatment defined from 4-digit aggregate statistics applied to 5-digit job titles, so treatment status is misclassified",
-    "concerns": ["A.no_classification_error"],
+    "concerns": [
+     "A.no_classification_error"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L3",
     "text": "Perceived-typing analysis is not randomized and no formal attenuation or complier analysis is given",
-    "concerns": ["A.unconfounded", "P.causal"],
+    "concerns": [
+     "A.unconfounded",
+     "P.causal"
+    ],
     "contribution": "C1"
    },
    {
     "id": "L4",
     "text": "Sample sizes and ratings counts are inconsistent across figures and text; subgroup analyses lack multiplicity control and occupation-level clustering",
-    "concerns": ["P.reporting", "P.test_validity"],
+    "concerns": [
+     "P.reporting",
+     "P.test_validity"
+    ],
     "contribution": "C2"
    }
   ],
@@ -118,50 +172,115 @@
    {
     "id": "Q1",
     "text": "Closed-form attenuation: with random assignment and a binary perceived-typing indicator, ITT equals compliance share times complier effect; derive the compliance share implied by the reported misclassification rates and the effect size an experiment with N = 657 could have detected",
-    "structure": ["S.identification"],
-    "error_source": ["MEAS.instrument"],
-    "uses": ["EST.iv", "THEORY.design"],
-    "proves": ["P.identifiability", "P.power"],
-    "relaxes": ["A.no_classification_error"],
-    "targets": ["E.effect"],
-    "tests": ["CL3", "CL4"],
-    "resolves": ["L3"]
-  },
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "uses": [
+     "EST.iv",
+     "THEORY.design"
+    ],
+    "proves": [
+     "P.identifiability",
+     "P.power"
+    ],
+    "relaxes": [
+     "A.no_classification_error"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL3",
+     "CL4"
+    ],
+    "resolves": [
+     "L3"
+    ]
+   },
    {
     "id": "Q2",
     "text": "Minimum detectable effect and TOST equivalence bounds for the 0-100 slider outcome with 657 respondents, five ratings each, respondent-clustered errors and an intraclass correlation grid, compared with the planned 1200",
-    "structure": ["S.decision"],
+    "structure": [
+     "S.decision"
+    ],
     "error_source": [],
-    "uses": ["TEST.equivalence", "EVAL.simulation"],
-    "proves": ["P.power"],
+    "uses": [
+     "TEST.equivalence",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.power"
+    ],
     "relaxes": [],
-    "targets": ["E.effect"],
-    "tests": ["CL1"],
-    "resolves": ["L1"]
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L1"
+    ]
    },
    {
     "id": "Q3",
     "text": "Partial-identification bounds on the effect of true gender typing when the binary treatment dummy is misclassified at a rate within an interval implied by the reported 60% and 70% threshold mismatch shares",
-    "structure": ["S.identification"],
-    "error_source": ["MEAS.instrument"],
-    "uses": ["EST.partialid"],
-    "proves": ["P.identifiability"],
-    "relaxes": ["A.no_classification_error"],
-    "targets": ["E.effect"],
-    "tests": ["CL3"],
-    "resolves": ["L2"]
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "uses": [
+     "EST.partialid",
+     "EST.meas_error"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.no_classification_error"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L2"
+    ]
    },
    {
     "id": "Q4",
     "text": "Simulation of cluster-robust standard error coverage when treatment is assigned at the occupation level (60 occupations, at least 47 raters each) but standard errors are clustered only by respondent, with crossed respondent and occupation effects",
-    "structure": ["S.uncertainty"],
+    "structure": [
+     "S.uncertainty"
+    ],
     "error_source": [],
-    "uses": ["EVAL.simulation", "EST.variance"],
-    "proves": ["P.coverage"],
-    "relaxes": ["A.independent_units"],
-    "targets": ["E.effect"],
-    "tests": ["CL1"],
-    "resolves": ["L4"]
+    "uses": [
+     "EVAL.simulation",
+     "EST.variance",
+     "EST.variance.robust"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L4"
+    ]
    }
   ]
  }
