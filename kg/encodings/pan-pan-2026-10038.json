@@ -1,0 +1,232 @@
+{
+ "paper_id": "pan-pan-2026-10038",
+ "doi": "10.1017/pan.2026.10038",
+ "short": "Audit of vision-language models: identical neutral ads with varied candidate race and gender show gender-linked, model-dependent race-linked ideology attributions",
+ "reading_record": "claude/reading_records/pan-pan-2026-10038.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Controlled experiment showing that VLMs attribute ideology by candidate gender and (model-dependently) race in identical ads, compared with survey benchmarks",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.multilevel",
+    "TEST.classical",
+    "EST.did"
+   ],
+   "estimands": [
+    "E.association",
+    "E.distribution"
+   ],
+   "assumptions": [
+    "A.cardinal_scale",
+    "A.no_classification_error",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "GAN Face Database campaign-ad stimuli (public, synthetic)",
+    "Weidenbaum Center Survey (YouGov)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Women receive more liberal attributions than men in all three models, and the GPT-4o-mini effect exceeds the survey gender gap",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Racial associations are strong in GPT-4o-mini, attenuated in GPT-4o and not significant in LLaVA",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The associations persist across temperature, label order and a debiasing instruction",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Inference treats thousands of responses as units although only 40 images are sampled; no cluster-robust or design-corrected tests for the chi-square comparisons or small-cluster regressions",
+   "concerns": [
+    "A.independent_units",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Model and survey ideology effects are compared as linear coefficients on a bounded five-point scale with floor effects; no standard error for the difference between them",
+   "concerns": [
+    "A.cardinal_scale",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Automated coding of model text by GPT-4o is validated only in a pilot and assumed independent of the demographic cue; refusals by group are not analysed in the main text",
+   "concerns": [
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Ablation and cross-model differences are described as attenuation without tests of differences; survey benchmark weights not described",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Transfer question: bias and correction of a subgroup-gap estimator when an LLM codes open-ended survey answers into ideology categories and its misclassification rates depend on a respondent attribute (differential misclassification). Derive the bias of the gap in coded means in terms of the coder's group-specific confusion matrices, and the corrected estimator using a human-coded validation subsample drawn with known probabilities under a stratified design with weights, with its linearization variance; verify by simulation varying the subsample size and the degree of differential error.",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The paper's own measurements rest on GPT-4o coding that it reports as matching human coding in a pilot; if coder errors depend on the demographic cue, the gender effect b = 0.41 and the race effect b = 0.44 are biased, and the same holds for survey gaps coded by LLMs.",
+   "known": "Misclassification-corrected group contrasts with validation data are standard (Buonaccorsi 2010; Carroll et al. 2006) and prediction-powered inference gives valid intervals with a labelled subsample (Angelopoulos et al. 2023); their use for LLM-coded survey text under complex designs with differential error by respondent group has not been worked out."
+  },
+  {
+   "id": "Q2",
+   "text": "Scale non-invariance of the amplification claim: under an ordered-response model with a shared latent gap but different cut points (model outputs shifted toward liberal labels), derive how the linear-model coefficient ratio between the model and the survey depends on the cut points and show it can exceed or fall below the latent ratio; then refit ordered-probit models to the model-output and survey tables and test whether the latent gender gap differs, with a delta-method or bootstrap standard error for the difference.",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.model.glm",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.characterization"
+   ],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The statement that the gender effect (b = 0.41, SE = 0.09) is nearly three times the WCS benchmark (b = 0.15, SE = 0.07) depends on linear coefficients on a scale where the model almost never says conservative; a latent-scale comparison could shrink or enlarge the ratio.",
+   "known": "Linear-regression comparisons of ordinal outcomes can give wrong group-difference signs or magnitudes when latent variances or thresholds differ (Bauer and Sterba 2011; Liddell and Kruschke 2018); this has not been applied to model-output versus survey comparisons."
+  },
+  {
+   "id": "Q3",
+   "text": "Valid inference when units are responses nested in a small number of stimuli (G = 40 images, 10 per race-by-gender cell): simulation of coverage and size for the image random-intercept t test, cluster-robust CR2 with Satterthwaite degrees of freedom, and wild cluster bootstrap, at intraclass correlations spanning the range implied by the model outputs, and a Rao-Scott design-effect correction of the chi-square goodness-of-fit tests against baselines.",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.variance.robust",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The text says deviations from every baseline are 'always statistically significant' from thousands of responses, and race and gender effects are significant with SE = 0.09 and 0.08; with only 40 images, corrected tests could change which effects, including the nonsignificant Black x Women interaction of -0.10 (0.10), are declared significant.",
+   "known": "Small-cluster inference (Cameron, Gelbach and Miller 2008; Pustejovsky and Tipton 2018) and Rao-Scott corrections for clustered chi-square tests (Rao and Scott 1981) are established; their application to repeated stochastic completions of a small stimulus set from a language model is not in the paper."
+  },
+  {
+   "id": "Q4",
+   "text": "Transfer question: a randomized-stimulus audit design for LLM-assisted survey coding or interviewer-facing tools, with respondent cues (name, photo-derived attributes, dialect) varied independently of answer text. Derive the estimand for a cue effect with image or name as a random factor, the number of distinct stimuli needed so that the variance of the cue effect is controlled when stimulus-level variance dominates repeated completions, and a decision rule for flagging a coder with a threshold on the effect; verify by simulation varying the number of stimuli, completions per stimulus and variance ratio.",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "THEORY.design",
+    "EST.model.multilevel"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The paper gets 8,000 responses from 40 images and 50 completions each, but states it may lack power for small interactions; the design formula shows whether adding completions (cheap) or images (needed) is what shrinks the standard errors such as 0.09 for gender.",
+   "known": "Optimal allocation of stimuli versus replications in crossed-random-effects designs is known (Westfall, Kenny and Judd 2014); it has not been applied to auditing automated coders used in surveys."
+  }
+ ]
+}

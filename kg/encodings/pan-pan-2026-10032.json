@@ -1,0 +1,302 @@
+{
+ "paper_id": "pan-pan-2026-10032",
+ "doi": "10.1017/pan.2026.10032",
+ "short": "Gaussian process regression with automated hyperparameters gives intervals that widen at the data edge for poor overlap, ITS and RD",
+ "reading_record": "claude/reading_records/pan-pan-2026-10032.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "GP regression with a fixed prior scale, covariate-only bandwidth rule and line search on residual variance, whose posterior intervals reflect extrapolation uncertainty",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.spatial",
+    "EST.model.ml"
+   ],
+   "estimands": [
+    "E.prediction",
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.overlap",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Simulated overlap and RD designs (synthetic)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "GP-based regression discontinuity estimator (GPrd and causal-bandwidth variants) benchmarked against rdrobust with placebo cutoffs",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.admin"
+   ],
+   "methods": [
+    "EST.model.spatial",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Lee, Moretti and Butler 2004 House elections (public)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Additive-kernel GP for interrupted time series that makes the assumed extrapolating function class explicit",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "EST.model.spatial",
+    "EST.did"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.ts_stationary",
+    "A.unconfounded"
+   ],
+   "datasets": [
+    "Handgun background checks, DC and Vermont (public replication archive)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Single-model intervals under extrapolation are too narrow; GP intervals widen with distance from supporting data",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "GPrd keeps nominal or conservative coverage with lower RMSE than rdrobust, especially in small samples",
+   "properties": [
+    "P.coverage",
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "The RMSE gain comes from regularization by the residual variance rather than flexibility or outliers",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The automated hyperparameter procedure is stable across the DGPs tried",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Gaussian homoskedastic noise assumed and used to set sigma^2 by marginal likelihood; violations only partly explored",
+   "concerns": [
+    "A.gaussian"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No frequentist coverage result for a fixed CEF; simulations draw CEFs from random quadratics, and undercoverage of roughly 75% persists under severe non-overlap",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Observations treated as independent draws; no handling of weights, clustering or nonresponse",
+   "concerns": [
+    "A.independent_units",
+    "A.srs"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "ITS conclusion depends on the chosen kernel family and no formal sensitivity summary is given",
+   "concerns": [
+    "A.ts_stationary"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L5",
+   "text": "Evidence for the source of the RMSE gain is argument plus selected simulations; GPrd loses in sharp-deflection settings",
+   "concerns": [
+    "P.efficiency"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Frequentist coverage of the GP posterior interval for the RD boundary prediction at a fixed (not prior-drawn) CEF in a Holder or Sobolev smoothness class, with the Gaussian kernel and bandwidth chosen by the variance-of-kernel rule: derive the bias-to-posterior-sd ratio and state a worst-case coverage bound as a function of n, smoothness bound and sigma^2, then check in a simulation with fixed CEFs of varying curvature",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL2 rests on coverage of 97%-98% in simulations whose CEFs are random quadratics; for a fixed CEF with a sharp deflection near the cutoff the credible interval may undercover, which would change the recommendation to use GPrd over rdrobust in small samples.",
+   "known": "Credible sets of GPs can have poor frequentist coverage under oversmoothing (Szabo, van der Vaart and van Zanten 2015) and honest RD intervals under bounded smoothness are available (Armstrong and Kolesar 2018); a bound for this tuning rule is not given in the paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Transfer to nonresponse adjustment: coverage of a GP-based poststratified estimator of a finite-population mean when respondents overlap only part of the covariate range of nonrespondents and the sample has unequal inclusion probabilities. Design: simulate a finite population with a covariate-dependent response propensity that is zero over part of the range, draw a PPS sample, fit the GP on weighted or unweighted respondents, predict nonrespondents, and compare design-based (Horvitz-Thompson-linearized) coverage against LM, BART and weighting; vary overlap, informative sampling and R2",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "EST.model.spatial",
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.overlap",
+    "A.independent_units",
+    "A.srs"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "CL1 shows that LM gives 55% coverage and an RMSE 1.52 times larger than the GP under poor overlap with iid data; whether the GP advantage survives informative design weights and nonresponse determines if it can replace single-model prediction in survey nonresponse adjustment.",
+   "known": "Survey statistics handles poor overlap by weight trimming, calibration and bounds (Little and Vartivarian 2005; Rubin 2001 on propensity diagnostics) and GP/kernel smoothers are used in model-assisted estimation (Breidt and Opsomer 2000); extrapolation-aware intervals from GP posteriors under complex designs are not established."
+  },
+  {
+   "id": "Q3",
+   "text": "Transfer to mode-switch breaks in repeated surveys: apply the additive-kernel GP ITS (Gaussian plus periodic plus linear or quadratic) to a monthly published survey indicator series with a known change in data-collection mode, and derive a breakdown rule giving the smallest mode effect distinguishable from extrapolation uncertainty as a function of the kernel family; calibrate it by simulation with known injected level shifts, seasonality and sampling-error autocorrelation from rotating panels",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.mode"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.model.spatial",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.ts_stationary",
+    "A.stationary"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "In the Vermont application the estimated effect disappears when a quadratic rather than linear component is added; a breakdown rule would show which mode-effect size a survey series can detect before the kernel choice decides the answer.",
+   "known": "Mode-change breaks are usually handled by structural time-series models and parallel running (van den Brakel and Roels 2010) and sensitivity to trend violations by Rambachan and Roth (2023); a kernel-class breakdown rule for GP counterfactuals is not in the literature I know."
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation design to test whether the RMSE gain of GPrd is due to regularization by sigma^2: use a common CEF family with a controlled number of outlying observations near the cutoff and a controlled deflection size at the cutoff, compare GPrd, a local linear fit with matched ridge penalty, and rdrobust, and decompose MSE into variance and bias at the boundary as signal-to-noise ratio and n vary",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.spatial"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L5"
+   ],
+   "stakes": "CL3 attributes the lower RMSE to regularization, with GP underperforming on the Ludwig and Miller setting and at low noise in the Lee setting; a matched-penalty local linear comparator would show whether the advantage is specific to GP or to shrinkage generally.",
+   "known": "Ridge-penalized local polynomial and boundary-corrected kernel estimators are known (Imbens and Wager 2019 on optimized RD inference); the matched-penalty comparison is not reported in the paper."
+  }
+ ]
+}

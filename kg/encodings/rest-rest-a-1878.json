@@ -1,0 +1,285 @@
+{
+ "paper_id": "rest-rest-a-1878",
+ "doi": "10.1162/rest.a.1878",
+ "short": "Randomized timing and tranching of cash transfers in rural Kenya: preferences, seasonal income effects and sensitivity of stated preferences to small cash differences",
+ "reading_record": "claude/reading_records/rest-rest-a-1878.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Revealed-preference elicitation of transfer structure with random implementation, showing demand for lumpy transfers and some deferral",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.descriptive",
+    "S.experiment"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "GiveDirectly Kenya preferences study, 513 households (access not stated)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Quadratic dose-response of income on transfer timing in two randomized studies, with seasonal interpretation",
+   "error_source": [
+    "MEAS.instrument.order"
+   ],
+   "structure": [
+    "S.experiment",
+    "S.identification"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.iv",
+    "EST.model.glm",
+    "TEST.specification"
+   ],
+   "estimands": [
+    "E.treatment_effect",
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "GiveDirectly Kenya preferences study (access not stated)",
+    "Egger et al. 2022 replication data (public)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Randomized timing of a token transfer shows stated deferral preferences respond to small cash differences, with a product-of-effects estimate of the income consequence",
+   "error_source": [
+    "MEAS.instrument.order"
+   ],
+   "structure": [
+    "S.experiment",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.homogeneous"
+   ],
+   "datasets": [
+    "GiveDirectly Kenya preferences study (access not stated)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Receiving transfers later in the year raised income 1.5 years later in both studies",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Giving each recipient the timing they preferred would not have maximized income effects",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Willingness to defer is sensitive to small changes in cash flow at decision time",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL4",
+   "text": "Perturbing the timing of the USD 35 token raised annual income by USD 41",
+   "properties": [
+    "P.causal",
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "Seasonality, and possibly planning, explain the timing effect",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Peak timing and its comparison with preferred timing rely on a ratio of quadratic coefficients with borderline significance and no stated interval",
+   "concerns": [
+    "P.coverage",
+    "A.correct_spec"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "In the preferences study, timing is confounded with notice period and with time before the fixed endline, so seasonal and planning channels are not separated",
+   "concerns": [
+    "P.identifiability",
+    "A.random_assignment"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Feedback-loop estimate of USD 41 combines two estimates without variance and assumes compliers share the average timing response",
+   "concerns": [
+    "A.homogeneous",
+    "P.coverage"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "Reporting inconsistencies: peak and Appendix D use different columns of Table 2; 13.6 percentage points versus other figures for the token effect; study cited as 2021 and 2022",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L5",
+   "text": "Many outcomes and specifications with borderline p-values and no multiplicity control",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Confidence set for the income-maximizing start month (negative ratio of linear to twice the squared coefficient) in the quadratic IV dose-response of Equation 2: compare delta-method, Fieller and test-inversion sets and the implied test that preferred timing equals the optimum, in a simulation whose data-generating process mimics Table 2 (sample size about 420, coefficient t-ratios between 1.8 and 3.6, uniform timing over twelve months, random-draw assignment), measuring coverage and length of each set",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance.robust",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The 5.3 month optimum and the rejection at p < 0.001 of preferred timing as income-maximizing depend on a ratio whose squared-term estimate in column 1 is -10.39 with SE 5.72; a Fieller set could be much wider than the delta-method interval.",
+   "known": "Fieller (1954) and Lind and Mehlum (2010) cover U-shape tests and ratio inference; coverage of the extremum interval under a randomized uniform-timing design with borderline curvature is not reported in the paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Identification result for the seasonal-timing effect when endline interview date, time since receipt and notice period are linear functions of receipt month: state the conditions on a rolling randomized fieldwork schedule under which calendar timing, duration and planning effects are separately identified, and derive the bias of the quadratic timing coefficients when the survey date is fixed (as in the preferences study); then give the variance-minimizing allocation of interview dates",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument.order"
+   ],
+   "uses": [
+    "THEORY.design",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.stationary"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The claim that seasonality explains the timing effect (CL5) rests on EHMNW because the preferences study with a single endline cannot separate it from planning; the estimated endline-date effect of 22.74 per month shows measurement timing moves measured income.",
+   "known": "Age-period-cohort type collinearity is known (Holford 1983; Fosse and Winship 2019) and the paper's Table A.9 gives an empirical adjustment; the identified set and the optimal rolling-interview allocation for seasonal household income surveys are not derived. Survey transfer: panel surveys of seasonal outcomes with randomized interview dates."
+  },
+  {
+   "id": "Q3",
+   "text": "Bounds on the average income gain from a token-induced shift in deferral that allow the shift and the household-level timing slope to covary, using the estimated first-stage distribution of preferred onset months and the quadratic response from randomly assigned timing; closed form for the bias of the product-of-means calculation and its delta-method variance",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.homogeneous"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The USD 41 or 5% 'small push' effect, the paper's headline feedback-loop number, is a product of two estimates with no stated uncertainty; with correlated heterogeneity it could be smaller or larger.",
+   "known": "Product-of-coefficients and mediation bounds under heterogeneity are known (Imai, Keele and Yamamoto 2010; Angrist, Imbens and Rubin 1996 for compliers); their use for this token-timing mediator is not in the paper."
+  }
+ ]
+}

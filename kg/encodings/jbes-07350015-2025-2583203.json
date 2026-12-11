@@ -1,0 +1,274 @@
+{
+ "paper_id": "jbes-07350015-2025-2583203",
+ "doi": "10.1080/07350015.2025.2583203",
+ "short": "l0-penalized structural break estimation in time series regressions via mixed integer quadratic programming, with consistency theory and simulations against fused LASSO and Bai-Perron",
+ "reading_record": "claude/reading_records/jbes-07350015-2025-2583203.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Mixed integer quadratic programming formulation of l0-penalized least squares for estimating number, dates and coefficients of structural breaks in one step",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.computation",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "EST.model.timeseries",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.ts_stationary"
+   ],
+   "datasets": [
+    "Simulated break designs (public)",
+    "US real interest rate 1961Q1-1986Q3 (public)",
+    "Census manufacturers' inventory-to-shipment ratio 1992-2023 (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Consistency of the number of breaks, break dates and coefficients under weaker conditions than Qian and Su (2016), plus asymptotic normality given m* breaks",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "EST.model.timeseries"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.ts_stationary",
+    "A.strong_id"
+   ],
+   "datasets": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The MIO estimator recovers the true number of breaks with probability tending to one when lambda lies in the stated range",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "The MIO estimator needs weaker assumptions than the fused LASSO of Qian and Su (2016) and avoids shrinkage bias and multi-step selection",
+   "properties": [
+    "P.consistency",
+    "P.efficiency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "MIO has higher percentage of correct break-count detection than GFL in all many-break designs and than competitors at n = 500 in most one-break designs",
+   "properties": [
+    "P.efficiency",
+    "P.validity"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Problems are solved to provable optimality in practical time with a standard solver",
+   "properties": [
+    "P.scalability"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Theorem 1 needs lambda in a range that depends on unknown m*, J_min and I_min; the information-criterion grid rule used in practice is not covered by the theory",
+   "concerns": [
+    "P.consistency",
+    "A.strong_id"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Detection collapses with high noise and many breaks (pce of 27.0 at R = 20, sigma_u = 0.5) and under GARCH errors; no finite-sample detection threshold is given",
+   "concerns": [
+    "P.power",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Table 1 DGP-6 rows are identical across the three noise levels, and labels switch between MIO and MIP; the sample size of 380 does not match the stated dates",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Time limit of 450 seconds may return non-optimal solutions; optimality gaps are reported only in an unseen supplement, and no Monte Carlo errors are reported",
+   "concerns": [
+    "P.scalability",
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Errors are treated through an iid-type penalty; serial correlation and heteroscedasticity of errors are not accommodated in the choice of lambda",
+   "concerns": [
+    "A.ts_stationary",
+    "P.validity"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation (transfer to survey series): generate monthly survey estimates y_t = mu_t + e_t where mu_t has a level shift from a redesign or mode change and e_t is the sampling error of a rotating panel (MA/AR structure from overlap of rotation groups) with known heteroscedastic design variance; vary the shift size, the rotation overlap, the number of breaks and T; compare the l0 MIO estimator with unweighted penalty, the same estimator with a variance-weighted loss and lambda scaled by a long-run design variance estimate, GFL and Bai-Perron BIC, measuring false-break rate, pce and date error",
+   "structure": [
+    "S.computation",
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.mode",
+    "REP.selection.frame"
+   ],
+   "uses": [
+    "EST.variance.robust",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.independent_units",
+    "A.ts_stationary"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L5"
+   ],
+   "stakes": "The paper's simulation advantage (CL3) is shown with iid or simple AR errors, but survey series carry autocorrelated, heteroscedastic sampling error; if false breaks are inflated there, the estimator would flag spurious redesign breaks in published survey series.",
+   "known": "Structural change tests with HAC correction exist (Bai and Perron 2003; Perron and Qu 2006) and survey time-series modelling of rotating-panel error uses structural/state-space models (Bell and Hillmer 1990; Tiller 1992); the l0 MIO estimator has not been studied with design-based sampling error."
+  },
+  {
+   "id": "Q2",
+   "text": "Theorem: consistency (P(m_hat = m*) tends to 1) of the data-driven rule that solves the MIO along a lambda grid and picks the minimizer of log mean squared residual plus a penalty c*p(m+1)/sqrt(T), stating the penalty rates and the conditions on I_min and J_min under which it works, or a counterexample with a lambda path that never contains the right m*",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.model.timeseries"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.strong_id"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "Theorem 1 needs lambda between m* T delta_T and J_min^2 I_min, but every simulated and empirical number (for example the 4 breaks in the real interest rate series) comes from the IC-selected lambda, so CL1 does not currently cover the reported estimates.",
+   "known": "Consistency of IC-based selection along an l1 path is shown by Qian and Su (2016); for the exact l0 path with penalty in lambda the same step is not proved in the paper; best subset selection theory (Bertsimas et al. 2016) is for regression, not breaks."
+  },
+  {
+   "id": "Q3",
+   "text": "Nonasymptotic bound on the probability that the exact l0 estimator recovers all m* breaks in the alternating 0/1 design with Gaussian noise, as a function of sigma_u, regime length I_min, jump size J_min and m*, with a computational check against Table 2 (including the cell R = 20, sigma_u = 0.5, T = 600)",
+   "structure": [
+    "S.identification",
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.decision",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "Table 2 shows pce of 27.0 for MIO at sigma_u = 0.5, R = 20 but 100.0 at sigma_u = 0.2; a signal-to-noise threshold would say when the claimed dominance over GFL (1.8) means anything and when no method can succeed.",
+   "known": "Minimax detection boundaries for piecewise constant means are known (Frick, Munk and Sieling 2014; Verzelen et al. 2023); they are not connected to the regression-with-breaks MIO formulation or to the paper's simulation cells."
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation with design stated: the same alternating 0/1 many-break DGP with T from 150 to 600, solver time limit varied (for example 30, 100, 450 seconds) and optimality-gap tolerance varied; measure the share of runs ending non-optimal, the number of breaks of the incumbent solution against the optimal one, and pce, to separate computational from statistical error",
+   "structure": [
+    "S.computation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.scalability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "CL4 and the 450 second limit determine whether the Table 2 detection rates are those of the exact l0 estimator or of truncated search, and whether the stated overestimation in small samples comes from the criterion or from incumbent solutions.",
+   "known": "Branch-and-bound gaps for l0-regularized regression are studied by Bertsimas et al. (2016) and Hazimeh et al. (2023); no result is available for the break-point formulation with big-M constraints."
+  }
+ ]
+}

@@ -1,0 +1,302 @@
+{
+ "paper_id": "jbes-07350015-2025-2590126",
+ "doi": "10.1080/07350015.2025.2590126",
+ "short": "Dynamic semiparametric CoCAViaR models for (VaR, CoVaR), a two-step M-estimator with consistency and normality theory, and out-of-sample comparison against DCC-GARCH on US G-SIBs",
+ "reading_record": "claude/reading_records/jbes-07350015-2025-2590126.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "CoCAViaR: joint dynamic semiparametric models for the pair (VaR, CoVaR) nesting CAViaR",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "EST.quantile",
+    "EST.model.timeseries"
+   ],
+   "estimands": [
+    "E.prediction",
+    "E.distribution"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.ts_stationary"
+   ],
+   "datasets": [
+    "Refinitiv daily log-losses of BAC, C, GS, JPM, S&P 500 Financials and S&P 500, 2000-2021 (proprietary)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Two-step M-estimator based on multi-objective elicitability, with consistency, normality, variance estimation and misinitialization results",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.timeseries",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.quantile",
+    "COMP.asymptotic",
+    "EST.variance.robust"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.ts_stationary",
+    "A.strong_id"
+   ],
+   "datasets": [
+    "Simulated ECCC-GARCH data (synthetic)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Out-of-sample forecast comparison showing CoCAViaR beats DCC-GARCH CoVaR forecasts",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "EVAL.forecast"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.ts_stationary"
+   ],
+   "datasets": [
+    "Refinitiv daily log-losses of BAC, C, GS, JPM, S&P 500 Financials and S&P 500, 2000-2021 (proprietary)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Two-step M-estimator of the CoCAViaR parameters is consistent",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Estimator is asymptotically normal with a consistently estimable variance, giving valid inference",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Finite-sample properties of the estimator are good in simulations",
+   "properties": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "CoCAViaR CoVaR forecasts are superior to DCC-GARCH benchmark forecasts",
+   "properties": [
+    "P.efficiency",
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "DCC-GARCH CoVaR forecasts are ambiguous because the square root of H_t is not identified for non-spherical shocks",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Confidence intervals for CoVaR parameters undercover at extreme levels and the variance estimator is not improved by bandwidth changes; the text also describes alpha = beta = 0.9 coverage as almost correct although Table 1 shows lower values",
+   "concerns": [
+    "P.coverage",
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Theory assumes correct specification and strict stationarity of the observables while the application spans crisis periods",
+   "concerns": [
+    "A.correct_spec",
+    "A.ts_stationary"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Forecast comparison uses a single arbitrary baseline and many p-values with no multiplicity control; the same score is used for estimation and evaluation",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "Model must exclude lagged CoVaR from the VaR equation and lagged VaR from the CoVaR equation, which restricts the model class",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Design-weighted analogue of the two-step estimator for survey data: the alpha-quantile of Y within the domain {X >= estimated beta-quantile of X} under a stratified clustered probability design with unequal weights. Derive consistency and the linearization (Woodruff-type) variance including the first-step threshold-estimation term, and compare in a simulation (finite population with correlated heavy-tailed (X, Y), stratified cluster sampling, varying cluster intraclass correlation, weight variability and alpha = beta in {0.9, 0.95}) the coverage of linearization, delete-a-group jackknife and bootstrap intervals",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EST.quantile"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.srs",
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.distribution"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The paper shows that estimating the VaR in step one changes the asymptotic variance of the CoVaR step (Appendix C) and that CoVaR parameter intervals undercover (0.77 to 0.90 at alpha = beta = 0.95); in a survey of income or wealth the same domain-by-estimated-threshold structure (for example poverty-line domains) would have understated variance if the first step is ignored. (vocab proposal: sampling variance of domain quantiles with estimated threshold, nearest EST.variance)",
+   "known": "Variance of quantiles and of estimated-threshold poverty measures under complex designs is established (Woodruff 1952; Francisco and Fuller 1991; Berger and Skinner 2003); the conditional quantile within a tail domain of a second variable is not covered and the paper's i.i.d./martingale arguments do not apply to weighted clustered data."
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation comparing coverage of the asymptotic-variance intervals of Theorem 4 with subsampling, moving-block bootstrap and smoothed-score (induced smoothing) intervals for the CoVaR parameters of the SAV-diag CoCAViaR model, in the paper's ECCC-GARCH design (t errors with nu = 8, rho = 0.5), varying alpha = beta in {0.9, 0.95, 0.975}, n up to 8000 and window of exceedances; measure coverage and interval length",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance.robust"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "Table 1 prints CoVaR coverage of 0.85 (omega2) and 0.85 (B22) at alpha = beta = 0.95 even at n = 4000, and the authors conclude that variance estimation needs future research; a resampling interval that reaches nominal coverage would settle whether the problem is the kernel plug-in or the small effective sample.",
+   "known": "Bandwidth changes were tried in Appendix L.1 and did not help; subsampling and block bootstrap are valid for non-smooth M-estimators under mixing (Politis, Romano and Wolf 1999) and induced smoothing exists for quantile regression (Brown and Wang 2005), but none has been applied to the two-step (VaR, CoVaR) estimator."
+  },
+  {
+   "id": "Q3",
+   "text": "Characterisation of the probability limit (pseudo-true parameter) of the two-step estimator when the VaR model, the CoVaR model or both are misspecified, and when the data have a structural break, showing the second step then targets a conditional alpha-quantile within the wrongly estimated stress event; accompanied by a simulation with a mean-shift break and misspecified VaR dynamics measuring bias in the CoVaR forecast and CoVaR hit rate",
+   "structure": [
+    "S.robustness",
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "TEST.specification"
+   ],
+   "proves": [
+    "P.characterization",
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.correct_spec",
+    "A.ts_stationary"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The CoCAViaR CoVaR hit rates reported in Table 4 are near 5 for most models, while DCC models exceed 10%; if the advantage rests on the second step tolerating a misspecified VaR stress event, the theory of Theorem 1 (which assumes correct specification) does not explain it, and the claimed superiority could be a feature of the scoring approach rather than of consistency.",
+   "known": "Pseudo-true limits for misspecified quasi-likelihood (White 1982) and for CAViaR under misspecification are known in outline; the lexicographic structure with a discontinuous second-step score in the VaR parameter has no misspecification result (Fissler and Hoga 2024 treat elicitability, not estimator limits)."
+  },
+  {
+   "id": "Q4",
+   "text": "Size and power of the one and a half-sided comparative backtest of Fissler and Hoga (2024) with rolling-window estimated forecasts, in a simulation with ECCC-GARCH data: vary the evaluation length, beta (hence the number of VaR exceedances used in the CoVaR component) and the ratio of estimation window to evaluation window, with and without an equal-accuracy design between a true-model and an estimated-model forecast",
+   "structure": [
+    "S.decision",
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.forecast",
+    "TEST.specification"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The superiority claim rests on zone assignments such as BAC SAV-fullA green with p-value 0.01 and C AS-mixed green with p-value 0.05 at about 5% exceedance days; if the test over-rejects when estimation windows are of length 3000 and exceedance counts are small, the green-zone results near 0.05 would not support CL4.",
+   "known": "Giacomini and White (2006) give tests valid under rolling-window estimation for scalar scores; Fissler and Hoga (2024) develop the bivariate test, and its finite-sample size under rolling estimation with few exceedances is not reported in this paper."
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "meta": {
+  "paper_id": "jbes-07350015-2025-2583203",
+  "doi": "10.1080/07350015.2025.2583203",
+  "title": "Change-Point Detection in Time Series Using Mixed Integer Programming",
+  "authors": ["Artem Prokhorov", "Peter Radchenko", "Alexander Semenov", "Anton Skrobotov"],
+  "journal": "Journal of Business & Economic Statistics",
+  "date": "2026-10-02",
+  "source_url": "https://arxiv.org/pdf/2408.05665",
+  "source_version": "arXiv preprint v3 (submitted version, 9 May 2025, CC BY-NC-ND); published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "Appendices A-E (equivalence proof, assumptions A1-A2, proofs, zero-break results) are referred to but not in the text file",
+   "Online supplement with optimality gaps and run times not available",
+   "Figures 1 and 2 not available as images"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "Can structural breaks in a time series regression (number, dates and coefficients) be estimated jointly and to provable optimality by solving the l0-penalized least squares problem as a mixed integer quadratic program, and does it beat l1 (fused LASSO) and classical Bai-Perron procedures?",
+  "Setup and estimand": "Linear model y_t = beta_t' x_t + u_t with piecewise constant coefficients, m* unknown breakpoints T*_1..T*_m*, regimes with coefficients alpha*_j. Targets: m*, break dates and regime coefficients. The estimator minimizes the sum of squared residuals plus lambda times the number of coefficient jumps, written as a big-M mixed integer program with binary break indicators z_t and a constraint z_t + z_{t+1} <= 1 that forbids consecutive breaks (can be extended to enforce a longer minimum regime).",
+  "Data": "Simulated series (500 replications per design; T of 100, 200, 500 for one break; T of 180, 300, 600 and 150, 300, 600 for many breaks). Empirical: US real interest rate, 1961Q1 to 1986Q3 (used by Garcia and Perron 1996; public aggregate series); US Census Bureau monthly Manufacturers' Shipments, Inventories and Orders, total manufacturing inventory-to-shipment ratio, January 1992 to May 2023, 380 observations, not seasonally adjusted (public aggregate). Code said to be on the corresponding author's web page and Github.",
+  "Methods": "Gurobi 9.5 on one core of an AWS machine, time limit 450 seconds per problem. Solve the MIO over a grid of lambda values covering 0 to B breaks (for example B = 25, enlarged by 1.2 until the chosen number of breaks is below B), then choose lambda by an information criterion of Qian and Su type (log mean squared residual plus a penalty of order 1/sqrt(T) times p(m+1)). Comparators: group fused LASSO (GFL, Qian and Su 2016, regsc package), BIC and LWZ for Bai-Perron global minimization, and the sequential SEQ test procedure.",
+  "Assumptions (as stated or clearly required)": [
+   "(x_t, u_t) strong mixing with geometric decay, moment conditions (A1, A2 as in Qian and Su 2016; stated in appendix)",
+   "Minimal regime length I_min and jump sizes: J_max = O(1), T*delta_T*J_min^2/(log T)^c_delta goes to infinity, delta_T = O(I_min^{1/2}/T), T^{1/2} m* (I_min J_min^2)^{-1} goes to 0 (A3)",
+   "Penalty lambda in the range m* T delta_T << lambda << J_min^2 I_min, so the user must pick lambda from unknown quantities",
+   "For asymptotic normality: m* fixed and nonzero, plus A4; limit holds for the estimator constrained to exactly m* breaks",
+   "No upper bound m* = O(log T) and no cap on the estimated number of breaks is imposed"
+  ],
+  "Evaluation design": "Monte Carlo: no break, one break (six DGPs with iid, AR(1) or MA(1) errors, AR(1) regressor, GARCH-type errors, and an AR(1)-in-y model) and many breaks (alternating coefficient 0 and 1, DGPn-1 fixed regime length 30 with R in {6, 10, 20}; DGPn-2 fixed R = 10 with T varying). Metrics: percentage of correct detections (pce) and Hausdorff distance divided by T (hd/T) conditional on correct count. Two empirical applications compare estimated breaks across the five methods.",
+  "Key results (with numbers)": [
+   "Theorem 1: with lambda in the stated range, P(m_hat = m*) goes to 1, max break-date error is at most T*delta_T with probability going to 1, and alpha_hat_j - alpha*_j = O_p([I*_j]^{-1/2}).",
+   "Theorem 2: D_hat (alpha_hat_{m*} - alpha*) converges in distribution to N(0, Psi^{-1} Phi Psi^{-1}), a direct consequence of Theorem 3.6 of Qian and Su (2016).",
+   "One break (Table 1), DGP-1, sigma_u = 0.5, T = 100: pce 94.2 for MIO, 98.6 GFL, 96.4 BIC, 100 LWZ, 88.6 SEQ. At T = 500 MIO has 100.",
+   "One break, DGP-4 (GARCH errors), sigma_u = 1.5: pce 23.6 at T = 100 for MIO, falling to 3.6 at T = 500; all methods behave poorly.",
+   "Many breaks (Table 2), DGPn-1, sigma_u = 0.2, R = 20, T = 600: pce 100.0 for MIO versus 56.4 for GFL. With sigma_u = 0.5, R = 20, T = 600: 27.0 versus 1.8.",
+   "DGPn-2, sigma_u = 0.5, R = 10, T = 150: pce 43.2 MIO versus 12.4 GFL; at T = 600: 100.0 versus 23.0.",
+   "US real interest rate (Table 3): MIO and GFL find 4 breaks, MIO at 1972Q4, 1980Q1, 1981Q3, 1983Q1; BIC 2, LWZ 0, SEQ 3 breaks.",
+   "Inventory-to-shipment ratio: four regimes with breaks in January 1997, October 2008 and November 2019, estimated values of (1-alpha) of 0.142, 0.135, 0.094 and 0.041, implying adjustment speed alpha of 85.8-95.9%; GFL finds zero breaks, BIC and SEQ four breaks with negative estimates, LWZ three breaks."
+  ],
+  "Stated limitations": [
+   "MIO tends to overestimate the number of breaks in small samples while GFL tends to underestimate",
+   "All estimators perform extremely poorly in the GARCH design with sigma_u = 1.5 regardless of sample size",
+   "Normality result only for fixed m* and for the estimator restricted to exactly m* breaks"
+  ],
+  "Stated future work": "None stated beyond extensions of the asymptotic normality result to growing m* (outlined) and the partial structural change model (claimed to follow with more tedious proofs).",
+  "Claims and support": [
+   "l0 MIO estimator recovers the true number of breaks with probability going to 1 | proof | Theorem 1, Appendix C (not seen)",
+   "Assumptions weaker than Qian and Su (2016): no m* = O(log T), no cap on m_hat | argument | Remark 3 (compare assumption lists)",
+   "Estimator avoids the shrinkage bias of l1 and needs no multi-step procedure | argument | Remarks 3-4; Section 4 (but the final estimator still uses a grid of lambda and an information criterion)",
+   "Asymptotic normality of coefficients | proof | Theorem 2, Appendix D (not seen); inherits from Qian and Su (2016) Theorem 3.6",
+   "MIO uniformly dominates GFL in many-break designs in correct detections | simulation | Table 2",
+   "MIO outperforms all competitors in correct detections at n = 500 except DGP-4 at low signal to noise | simulation | Table 1 (LWZ ties or exceeds at 100 in several rows)",
+   "Solutions are provably optimal and fast | simulation | optimality gaps and run times only in online supplement (not seen)",
+   "Inventory adjustment is much faster than earlier estimates | application | Section 5.2, single series, estimates only"
+  ],
+  "Reader notes": [
+   "[reader note] Theorem 1 requires lambda between m* T delta_T and J_min^2 I_min, which depends on unknown m*, J_min and I_min. The simulations instead pick lambda from a grid by an information criterion with penalty of order 1/sqrt(T). The paper does not prove consistency of this two-stage rule, so the headline theorem and the practical estimator are not the same object.",
+   "[reader note] Table 1, DGP-6: the rows are identical for sigma_u = 0.5, 1 and 1.5 at every T (for example 65 and 8.1 at T = 100). This looks like a copy or coding error, since noise level should matter; it is a reporting problem.",
+   "[reader note] Labels switch between MIO and MIP (Table 2, Table 3, text of Section 5.1). The text calls sigma_u = 0.5 the case of higher error variance, which is consistent with the table (0.2 vs 0.5), but the claim that MIO dominates in every cell glosses over R = 20, sigma_u = 0.5 where pce is only 27.0.",
+   "[reader note] The time limit of 450 seconds means some runs may be returned before optimality. If those runs are the hard ones (many breaks, T large) the reported pce mixes statistical and computational error; the gaps are in the unseen supplement.",
+   "[reader note] Claim of 'no multi-step procedures' needs care: the lambda grid plus information criterion is itself a selection step, and its IC penalty form is borrowed from Qian and Su (2016) without a proof for the l0 path.",
+   "[reader note] The text says the sample has 380 observations from January 1992 to May 2023. Counting months gives a different number by my own count (377); possible reporting mismatch.",
+   "[reader note] Only 500 replications and no Monte Carlo standard errors; differences of one or two points in pce (for example 99.4 versus 99.2) are within simulation noise (binomial s.e. near 0.4 points).",
+   "[reader note] Errors in the GARCH and MA designs are handled by the same iid-type penalty; no HAC-type scaling of lambda is used, so size of false-break rates under serial correlation is not controlled. The Bai-Perron literature (Bai and Perron 2003; Perron and Qu 2006) shows break counts are sensitive to serial correlation in errors.",
+   "[reader note] Economic interpretation of the inventory result rests on one series and on a power relation among estimates that holds for only the extreme pair (0.142 and 0.041); the intermediate regimes do not satisfy it. This is suggestive, not a test.",
+   "[reader note] Survey relevance: the method applies to published survey time series (monthly estimates from rotating panels, redesign and mode-change breaks). It does not use survey weights or design variance; the sampling error of survey estimates is autocorrelated and heteroscedastic, so the iid-style penalty is not directly justified."
+  ]
+ },
+ "enc": {
+  "short": "l0-penalized structural break estimation in time series regressions via mixed integer quadratic programming, with consistency theory and simulations against fused LASSO and Bai-Perron",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Mixed integer quadratic programming formulation of l0-penalized least squares for estimating number, dates and coefficients of structural breaks in one step",
+    "error_source": ["NA"],
+    "structure": ["S.computation", "S.estimation"],
+    "regime": ["R.timeseries"],
+    "methods": ["EST.model.timeseries", "COMP.asymptotic"],
+    "estimands": ["E.parameter"],
+    "assumptions": ["A.ts_stationary"],
+    "datasets": ["Simulated break designs (public)", "US real interest rate 1961Q1-1986Q3 (public)", "Census manufacturers' inventory-to-shipment ratio 1992-2023 (public)"]
+   },
+   {
+    "id": "C2",
+    "text": "Consistency of the number of breaks, break dates and coefficients under weaker conditions than Qian and Su (2016), plus asymptotic normality given m* breaks",
+    "error_source": ["NA"],
+    "structure": ["S.estimation"],
+    "regime": ["R.timeseries"],
+    "methods": ["COMP.asymptotic", "EST.model.timeseries"],
+    "estimands": ["E.parameter"],
+    "assumptions": ["A.ts_stationary", "A.strong_id"],
+    "datasets": []
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "The MIO estimator recovers the true number of breaks with probability tending to one when lambda lies in the stated range",
+    "properties": ["P.consistency"],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL2",
+    "text": "The MIO estimator needs weaker assumptions than the fused LASSO of Qian and Su (2016) and avoids shrinkage bias and multi-step selection",
+    "properties": ["P.consistency", "P.efficiency"],
+    "evidence": "argument",
+    "status": "asserted",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL3",
+    "text": "MIO has higher percentage of correct break-count detection than GFL in all many-break designs and than competitors at n = 500 in most one-break designs",
+    "properties": ["P.efficiency", "P.validity"],
+    "evidence": "simulation",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL4",
+    "text": "Problems are solved to provable optimality in practical time with a standard solver",
+    "properties": ["P.scalability"],
+    "evidence": "simulation",
+    "status": "empirical",
+    "contribution": "C1"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Theorem 1 needs lambda in a range that depends on unknown m*, J_min and I_min; the information-criterion grid rule used in practice is not covered by the theory",
+    "concerns": ["P.consistency", "A.strong_id"],
+    "contribution": "C2"
+   },
+   {
+    "id": "L2",
+    "text": "Detection collapses with high noise and many breaks (pce of 27.0 at R = 20, sigma_u = 0.5) and under GARCH errors; no finite-sample detection threshold is given",
+    "concerns": ["P.power", "P.generalizability"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "Table 1 DGP-6 rows are identical across the three noise levels, and labels switch between MIO and MIP; the sample size of 380 does not match the stated dates",
+    "concerns": ["P.reporting"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L4",
+    "text": "Time limit of 450 seconds may return non-optimal solutions; optimality gaps are reported only in an unseen supplement, and no Monte Carlo errors are reported",
+    "concerns": ["P.scalability", "P.reporting"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L5",
+    "text": "Errors are treated through an iid-type penalty; serial correlation and heteroscedasticity of errors are not accommodated in the choice of lambda",
+    "concerns": ["A.ts_stationary", "P.validity"],
+    "contribution": "C2"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Simulation (transfer to survey series): generate monthly survey estimates y_t = mu_t + e_t where mu_t has a level shift from a redesign or mode change and e_t is the sampling error of a rotating panel (MA/AR structure from overlap of rotation groups) with known heteroscedastic design variance; vary the shift size, the rotation overlap, the number of breaks and T; compare the l0 MIO estimator with unweighted penalty, the same estimator with a variance-weighted loss and lambda scaled by a long-run design variance estimate, GFL and Bai-Perron BIC, measuring false-break rate, pce and date error",
+    "structure": ["S.computation", "S.uncertainty"],
+    "error_source": ["MEAS.mode", "REP.selection.frame"],
+    "uses": ["EST.variance.robust", "EVAL.simulation"],
+    "proves": ["P.validity"],
+    "relaxes": ["A.independent_units", "A.ts_stationary"],
+    "targets": ["E.parameter"],
+    "tests": ["CL3"],
+    "resolves": ["L5"],
+    "stakes": "The paper's simulation advantage (CL3) is shown with iid or simple AR errors, but survey series carry autocorrelated, heteroscedastic sampling error; if false breaks are inflated there, the estimator would flag spurious redesign breaks in published survey series.",
+    "known": "Structural change tests with HAC correction exist (Bai and Perron 2003; Perron and Qu 2006) and survey time-series modelling of rotating-panel error uses structural/state-space models (Bell and Hillmer 1990; Tiller 1992); the l0 MIO estimator has not been studied with design-based sampling error."
+   },
+   {
+    "id": "Q2",
+    "text": "Theorem: consistency (P(m_hat = m*) tends to 1) of the data-driven rule that solves the MIO along a lambda grid and picks the minimizer of log mean squared residual plus a penalty c*p(m+1)/sqrt(T), stating the penalty rates and the conditions on I_min and J_min under which it works, or a counterexample with a lambda path that never contains the right m*",
+    "structure": ["S.estimation"],
+    "error_source": [],
+    "uses": ["COMP.asymptotic", "EST.model.timeseries"],
+    "proves": ["P.consistency"],
+    "relaxes": ["A.strong_id"],
+    "targets": ["E.parameter"],
+    "tests": ["CL1"],
+    "resolves": ["L1"],
+    "stakes": "Theorem 1 needs lambda between m* T delta_T and J_min^2 I_min, but every simulated and empirical number (for example the 4 breaks in the real interest rate series) comes from the IC-selected lambda, so CL1 does not currently cover the reported estimates.",
+    "known": "Consistency of IC-based selection along an l1 path is shown by Qian and Su (2016); for the exact l0 path with penalty in lambda the same step is not proved in the paper; best subset selection theory (Bertsimas et al. 2016) is for regression, not breaks."
+   },
+   {
+    "id": "Q3",
+    "text": "Nonasymptotic bound on the probability that the exact l0 estimator recovers all m* breaks in the alternating 0/1 design with Gaussian noise, as a function of sigma_u, regime length I_min, jump size J_min and m*, with a computational check against Table 2 (including the cell R = 20, sigma_u = 0.5, T = 600)",
+    "structure": ["S.identification", "S.decision"],
+    "error_source": [],
+    "uses": ["THEORY.decision", "COMP.asymptotic"],
+    "proves": ["P.power"],
+    "relaxes": ["A.gaussian"],
+    "targets": ["E.parameter"],
+    "tests": ["CL3"],
+    "resolves": ["L2"],
+    "stakes": "Table 2 shows pce of 27.0 for MIO at sigma_u = 0.5, R = 20 but 100.0 at sigma_u = 0.2; a signal-to-noise threshold would say when the claimed dominance over GFL (1.8) means anything and when no method can succeed.",
+    "known": "Minimax detection boundaries for piecewise constant means are known (Frick, Munk and Sieling 2014; Verzelen et al. 2023); they are not connected to the regression-with-breaks MIO formulation or to the paper's simulation cells."
+   },
+   {
+    "id": "Q4",
+    "text": "Simulation with design stated: the same alternating 0/1 many-break DGP with T from 150 to 600, solver time limit varied (for example 30, 100, 450 seconds) and optimality-gap tolerance varied; measure the share of runs ending non-optimal, the number of breaks of the incumbent solution against the optimal one, and pce, to separate computational from statistical error",
+    "structure": ["S.computation"],
+    "error_source": [],
+    "uses": ["EVAL.simulation"],
+    "proves": ["P.scalability"],
+    "relaxes": [],
+    "targets": ["E.parameter"],
+    "tests": ["CL4"],
+    "resolves": ["L4"],
+    "stakes": "CL4 and the 450 second limit determine whether the Table 2 detection rates are those of the exact l0 estimator or of truncated search, and whether the stated overestimation in small samples comes from the criterion or from incumbent solutions.",
+    "known": "Branch-and-bound gaps for l0-regularized regression are studied by Bertsimas et al. (2016) and Hazimeh et al. (2023); no result is available for the break-point formulation with big-M constraints."
+   }
+  ]
+ }
+}

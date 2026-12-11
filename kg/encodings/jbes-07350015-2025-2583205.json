@@ -1,0 +1,272 @@
+{
+ "paper_id": "jbes-07350015-2025-2583205",
+ "doi": "10.1080/07350015.2025.2583205",
+ "short": "Projection-based split of a factor-model break into a rotation (factor covariance) and an orthogonal loading shift, with sup-Wald tests and a US macro application",
+ "reading_record": "claude/reading_records/jbes-07350015-2025-2583205.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Decomposition of post-break loadings into a rotation Z and an orthogonal shift W, with sup-Z and joint/individual W tests that have standard Andrews-type limits",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification",
+    "S.decision"
+   ],
+   "regime": [
+    "R.timeseries",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.factor",
+    "TEST.specification",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.identifying_constraint",
+    "A.ts_stationary"
+   ],
+   "datasets": [
+    "Monte Carlo design with r=3, N=200 (synthetic)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Application to FRED-QD (124 series, 1959Q3-2019Q4): Great Moderation read as a factor-variance break with a trace-ratio estimate and bootstrap CI",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "EST.model.factor",
+    "EST.variance.robust"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.identifying_constraint",
+    "A.ts_stationary"
+   ],
+   "datasets": [
+    "FRED-QD (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "sup-Z and sup-W tests have adequate size and power and reject only for their own break type",
+   "properties": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Under the stated assumptions the sup-Z and W statistics have Andrews-type limits and are consistent",
+   "properties": [
+    "P.consistency",
+    "P.test_validity"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The Great Moderation is a break in the factor variance rather than the loadings, with an over 70% fall in total factor variance",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Rotation and orthogonal shift correspond to changes in factor variance and loadings respectively",
+   "properties": [
+    "P.characterization",
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Loading shift is assumed exactly orthogonal to the pre-break loadings; shifts inside the factor span are classed as variance breaks",
+   "concerns": [
+    "A.identifying_constraint"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Text says size is close to 5% when T > N but Table 1 shows 0.174 for sup-Z at T=200 and 0.118 for sup-W at T=500 (unadjusted); also text/table mismatches in adjusted p-values and rejection counts",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Break dates are estimated on the same data and treated as fixed; number of factors differs across criteria and is held equal before and after",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "No check of coverage of the block-bootstrap interval for the trace ratio; no multiplicity control for the 124 individual tests in the main table",
+   "concerns": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Transfer to survey indicator panels: simulate N=100 to 200 area-level or domain-level survey estimates generated as a common factor plus sampling error that is cross-correlated through shared calibration and rotating-panel overlap, with the sampling-error variance changing at a redesign date (sample cut or mode switch) while the true factor variance and loadings stay fixed. Measure the rejection rates of sup-Z and sup-W at the redesign date, and give the condition under which the redesign is classed as a rotation Z or as a shift W.",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.mode",
+    "REP.integration"
+   ],
+   "uses": [
+    "TEST.specification",
+    "EST.model.factor"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.independent_units",
+    "A.ts_stationary"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "If a survey redesign is read as a break in the factor variance, as the paper reads the Great Moderation (over 70% fall in total factor variance), nowcasts and trend estimates built from survey-indicator factors would use a wrong volatility regime; the paper's Assumption 3 allows only weak dependence of errors that does not change over time.",
+   "known": "Common sampling error and design breaks in survey time series are handled with structural time-series models (Pfeffermann 1991; Bollineni-Balabay et al. 2017); factor-model break tests under a break in the error covariance are not covered by Han and Inoue (2015) or this paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Characterise the probability limits of Z~ and W~ when the loading shift is W = Lambda1 C + W_perp with C nonzero (a dense shift partly inside the old factor space, for example proportional rescaling of a block of series), derive which statistic (sup-Z or joint sup-W) has power and the size of the induced rotation in terms of C, and give a simulation checking the formulas for r=3, N=200.",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.model.factor"
+   ],
+   "proves": [
+    "P.characterization",
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The reading of the Great Moderation as a variance break (sup-Z p-values 0.030, 0.021, 0.000, 0.000 with sup-W not rejected) is only as good as the claim that loading breaks are orthogonal; if in-span shifts are classed as Z, the same p-values are also produced by proportional loading changes.",
+   "known": "Orthogonality of the idiosyncratic loading shift is assumed in Pelger and Xiong (2022) and Massacci (2021) and in Assumption 2 here; the size of the misattribution when it fails is not derived in the paper."
+  },
+  {
+   "id": "Q3",
+   "text": "Size correction for T close to N: Monte Carlo comparing the asymptotic sup-Z and joint sup-W critical values with a wild or block bootstrap for factor models (Goncalves and Perron 2020) over a grid N,T in {100, 200, 500} with factor persistence rho in {0, 0.7}, reporting rejection under the null and the break-date estimation effect.",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.variance.robust",
+    "TEST.specification"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.ts_stationary"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The paper recommends the tests on the basis of Table 1, yet unadjusted sup-Z rejects 0.174 at T=200 and sup-W rejects 0.118 at T=500 with rho=0.7; the application p-values for r=3 and r=4 (0.000) are unaffected, but those near 0.03 (r=1) are not.",
+   "known": "The paper cites bootstrap procedures (Djogbenou et al. 2015; Goncalves and Perron 2020) as an alternative but does not run them; Bonferroni-Holm already corrects only the pairing of the two tests."
+  },
+  {
+   "id": "Q4",
+   "text": "Coverage of the block-bootstrap interval for tr(Z Sigma Z')/tr(Sigma) in a simulation with a true ratio near 0.2 and 1, T in {100, 200}, block sizes 4, 8, 16, factors AR(1) with rho in {0, 0.7}, comparing percentile intervals with intervals on the log ratio.",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.variance.robust"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "The over 70% reduction claim rests on intervals such as [0.229, 0.345] (r=1) from a block of size 8; if coverage is poor at T near 200 the claimed range of the reduction changes.",
+   "known": "Block bootstrap validity for smooth functions of second moments is standard (Lahiri 2003), but its finite-sample coverage for a trace ratio of estimated rotated factors with principal components error is not reported."
+  }
+ ]
+}

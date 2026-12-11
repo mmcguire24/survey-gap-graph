@@ -1,0 +1,202 @@
+{
+ "meta": {
+  "paper_id": "pan-pan-2026-10040",
+  "doi": "10.1017/pan.2026.10040",
+  "title": "Adaptive Randomization in Conjoint Survey Experiments",
+  "authors": ["Jennah Gosciak", "Daniel Molitor", "Ian Lundberg"],
+  "journal": "Political Analysis",
+  "date": "2026-10",
+  "source_url": "https://europepmc.org/article/PMC/13107200",
+  "source_version": "publisher version (open access via PMC)",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "all mathematical notation and displayed equations are missing from the extracted text (symbols dropped), so estimands and proofs in Appendices B, C, F were read only through the surrounding prose",
+   "figures (1 to 9, C1, C2, D1, D2, A1) not available; numeric values in Appendix D simulations (numbers of contexts, accuracy levels, posterior thresholds) are missing from the text",
+   "Algorithm 1 pseudocode not in the text"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "Can a conjoint-style survey experiment be redesigned so that, for one focal attribute, it searches adaptively for the context (the vector of all other attribute values) in which the focal attribute has its most positive and its most negative effect on choice, and still delivers valid inference?",
+  "Setup and estimand": "Each respondent sees one pair of profiles that share the same context attribute vector but differ on a binary focal attribute; each context value is shown through one of two random 'signals' so that the profiles are not identical. The estimand is the choice probability, within a context, of picking the profile showing the focal value (0.5 means no effect, by forced choice). The targets are the contexts that maximize and minimize this probability and the probabilities at those contexts, which bound the full range of focal effects. With four binary context attributes there are 16 contexts.",
+  "Data": "Illustration 1: Prolific opt-in online sample (nonprobability), 10,000 respondents, collected 24 June 2024 to 30 June 2024; immigrant admission pairs, focal attribute education (college degree vs no formal education), four binary context attributes. Average age 35, 68% white, 56% female. Illustration 2: Prolific, 8 February 2024 to 13 March 2024; job applicants, focal attribute motherhood, two context attributes (race, institution rank), four contexts. ACS 2022 via IPUMS used for poststratification weights (public). Replication package on Dataverse and GitHub (public). Simulation data in Appendix D are synthetic.",
+  "Methods": "Three-phase design. (1) Warm-up with equal allocation over contexts. (2) Adaptive phase: Beta(1,1) prior on each context's choice probability, conjugate Beta-Bernoulli updating, Thompson-type assignment of each new respondent to a context with probability equal to the Monte Carlo posterior probability (100,000 draws) that the context is the maximum, in a separate search for the minimum; the searches run in sequence (illustration 1) or in parallel (illustration 2); updating is continuous or in batches. (3) Validation phase: new respondents assigned with fixed equal probabilities to the two selected contexts; unweighted means and confidence intervals give the preferred estimates and avoid the winner's curse. Appendix A poststratifies with an additive logistic model and ACS cells. Appendix D simulates adaptive against fixed randomization. Appendix E gives an analytic example of three-way interactions missed by low-order regressions. Appendix F compares the estimands with AMCE, ACE and AMIE.",
+  "Assumptions (as stated or clearly required)": "- Consistency of potential choices in (context, signal permutation, focal permutation)\n- Random assignment of focal attribute and signals within pairs; in the validation phase contexts are assigned at equal probability (implemented as two simultaneous experiments)\n- Respondents see a single pair so no carryover across tasks\n- Signals of the same context value have minimal effect (not required for identification of the marginalized estimand)\n- Respondents are not suspicious of matched profiles\n- Number of contexts is moderate so each context can be explored with data\n- Poststratification (Appendix A) requires participation independent of the outcome given age, sex, race and Hispanicity",
+  "Evaluation design": "Two online experiments on Prolific; validation results compared with warm-up plus adaptive estimates; signal-effect checks; poststratified re-estimates; simulation of correct-arm selection and of sample size needed to reach a posterior probability threshold for the maximum, comparing adaptive and fixed randomization, with 1,000 simulations.",
+  "Key results (with numbers)": "- Illustration 1 allocation: 2,000 respondents to warm-up (approximately 125 per each of 16 arms), 6,000 to the adaptive phase (3,000 for the maximum search and 3,000 for the minimum search) and 2,000 to validation (1,000 for each selected context).\n- Preference for the college-educated profile in all contexts, with estimates from below 65% to above 75%.\n- The chosen maximum arm has the highest posterior draw in 79% of posterior draws; the chosen minimum arm has the lowest in 49% of draws.\n- Validation estimates are very similar to adaptive-phase estimates but slightly closer to 0.5, as expected from the winner's curse.\n- Signal checks: in all 16 contexts between 45% and 55% chose the primary signal value, while more than 63% chose the college profile; in the job illustration the left profile was chosen between 49% and 53% of the time.\n- Illustration 2: all four contexts near 0.5; the context with white candidates from mid-ranked institutions has a 39% posterior probability of being the maximum and the context with black candidates from highly ranked institutions has a 47% posterior probability of being the minimum; the study was stopped without a validation phase; adaptive batches of 200 participants.\n- Appendix D: adaptive randomization reaches a stated posterior probability of selecting the maximum arm at roughly half the number of respondents required by fixed randomization at all numbers of contexts; correct-arm selection compared over 1,000 simulations; the adaptive warm-up used 100 observations.\n- Appendix E: with a three-way interaction DGP the true choice probability ranges from 0.1 to 0.9 while the best linear approximation ranges only from 0.425 to 0.575, which is 19% of the true range.\n- Appendix F: the average marginal effect, ACE and AMIE are fixed by design (zero marginal, AMIE zero), so the design does not serve AMCE-type estimands.",
+  "Stated limitations": "- Wrong contexts may be selected (posterior probabilities of 79% and 49% in illustration 1); validation estimates are then unbiased for the selected context but not for the true extreme\n- Validation estimates are statistically uncertain, so sample must be split between search and validation\n- Only one task per respondent, less data per respondent than a standard conjoint\n- Participant suspicion because profiles match on context and differ on the focal attribute\n- Does not give well-powered estimates for all attributes; works only for moderate numbers of contexts\n- Prolific respondents may not generalize to real decision makers (employers)\n- Adaptive design finds nothing when heterogeneity is absent",
+  "Stated future work": "- Optimal allocation of sample across warm-up, adaptive and validation phases\n- Alternative stopping rules, such as a target posterior probability\n- Optimal mixing of the maximum and minimum searches over time\n- Model-based pooling across contexts for hundreds or thousands of contexts\n- Adaptive audit studies, requiring faster outcome collection",
+  "Claims and support": "Adaptive randomization selects the extreme context with fewer respondents than fixed randomization | simulation | Appendix D, Figures D1 and D2\nValidation phase with fixed assignment gives unbiased, asymptotically normal estimates for the selected contexts and removes the winner's curse | argument | Section 3.1.3, Appendix B\nLow-order interaction models can badly understate the range of effects | proof | Appendix E\nIllustration 1 shows substantial heterogeneity in the effect of education | application | Figures 5 and 6\nIllustration 2 shows effectively no heterogeneity of motherhood effects | application | Figure 9\nSignals have minimal effects and the estimands are identified even if not | proof and application | Appendix C\nPoststratified estimates are very similar to unweighted ones | application | Figure A1\nAdaptive and traditional conjoint serve different estimands | proof | Appendix F",
+  "Reader notes": "[reader note] The validation phase is unbiased for the selected context's choice probability, but the stated estimands are the extremes over all contexts. The reported range from the validation arms is therefore a statement about the selected pair, and with posterior probabilities 79% and 49% of being the true extremes the width of the range is biased downward through wrong selection; no interval for the true max or min is given.\n[reader note] The validation CI is conditional on selection and treats the selected arms as fixed; this is valid for selected-arm parameters (sample splitting, cf. Fithian, Sun and Taylor 2017 on selective inference), but the text slides between 'selected context' and 'true extreme'.\n[reader note] Thompson assignment in a best-arm problem over-samples the leader and under-explores; top-two Thompson sampling (Russo 2020) or similar is known to be better for identification of the best arm, so the efficiency gain in Appendix D is against fixed allocation only and not against best-arm-identification algorithms. The stated 'roughly half' figure cannot be reproduced from the text because the simulation parameters (K values, threshold) are lost in extraction.\n[reader note] The minimum-search and maximum-search are run on separate respondents (3,000 each), so each uses only about half the adaptive sample; a single bandit with a pooled posterior for both ends could use all data.\n[reader note] The validation phase for the two selected contexts was implemented as two simultaneous Prolific experiments, not individual randomization; self-selection of respondents into one of the two postings is possible, although the authors argue it is as good as random.\n[reader note] Adaptive-phase data are used in the reported posterior means; these are likelihood-valid Bayesian summaries but frequentist coverage under adaptive sampling is not established (Hadad et al. 2021 discuss non-normality of IPW and sample means under adaptivity).\n[reader note] Measurement: one pair per respondent and a forced choice means any inattentive or random responder pushes every context toward 0.5, so the observable range of effects is attenuated and the maximum search is made noisier. No attention or quality filter is discussed.\n[reader note] Poststratification (Appendix A) uses an additive logistic model for the outcome while the paper's central claim is strong heterogeneity across contexts; the poststratification model ignores treatment-by-demographic interactions, and the statement that estimates are 'very similar' is by eye only.\n[reader note] The extracted text lacks all equations and figure values, so Appendix B and C proofs and Appendix D numbers could not be checked; the 'Claims' lines that depend on them rest on prose only.\n[reader note] Transfer to survey practice: the same three-phase logic applies to survey experiments on design variants (incentive, mailing, wording arms) where the interest is the best and worst arm, but the paper does not treat nonresponse, weights or clustering."
+ },
+ "enc": {
+  "short": "Three-phase (warm-up, Thompson-sampling adaptive, fixed validation) design to find the contexts where one focal conjoint attribute has most positive and most negative effect",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Adaptive conjoint design with one focal attribute, matched context attributes and two signals per context value, randomized by Thompson sampling to search for the max and min context-specific choice probabilities",
+    "error_source": ["NA"],
+    "structure": ["S.experiment"],
+    "regime": ["R.nonprobability"],
+    "methods": ["THEORY.design", "EST.hte"],
+    "estimands": ["E.effect"],
+    "assumptions": ["A.random_assignment", "A.no_carryover", "A.cardinal_scale"],
+    "datasets": ["Prolific immigrant conjoint, 10,000 respondents (public replication package)", "Prolific job applicant motherhood experiment (public replication package)"]
+   },
+   {
+    "id": "C2",
+    "text": "Validation phase with fixed assignment to the selected contexts as a simple remedy for the winner's curse and for inference under adaptive assignment",
+    "error_source": ["NA"],
+    "structure": ["S.uncertainty"],
+    "regime": ["R.nonprobability"],
+    "methods": ["EST.variance", "TEST.classical"],
+    "estimands": ["E.effect"],
+    "assumptions": ["A.random_assignment"],
+    "datasets": ["Prolific immigrant conjoint, 10,000 respondents (public replication package)"]
+   },
+   {
+    "id": "C3",
+    "text": "Simulation and analytic example showing efficiency of adaptive over fixed randomization and the failure of low-order interaction summaries to capture the full range of effects",
+    "error_source": ["NA"],
+    "structure": ["S.experiment"],
+    "regime": ["R.synthetic"],
+    "methods": ["EVAL.simulation"],
+    "estimands": ["E.effect"],
+    "assumptions": ["A.correct_spec"],
+    "datasets": ["simulated data (Appendix D)"]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "Adaptive randomization identifies the context with the largest choice probability at roughly half the sample size needed by fixed randomization",
+    "properties": ["P.efficiency"],
+    "evidence": "simulation",
+    "status": "simulated",
+    "contribution": "C3"
+   },
+   {
+    "id": "CL2",
+    "text": "The validation phase yields valid, unbiased and asymptotically normal estimates for the selected contexts and removes the winner's curse",
+    "properties": ["P.coverage", "P.consistency"],
+    "evidence": "argument",
+    "status": "asserted",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL3",
+    "text": "Models with low-order interactions can understate the range of focal effects: range of fitted values 0.425 to 0.575 against true 0.1 to 0.9",
+    "properties": ["P.characterization"],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C3"
+   },
+   {
+    "id": "CL4",
+    "text": "The immigrant experiment discovers substantial heterogeneity in the effect of education across contexts",
+    "properties": ["P.validity"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL5",
+    "text": "Signals have minimal effects and the estimands marginalized over signals are identified even when they do not",
+    "properties": ["P.identifiability"],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C1"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Wrong contexts may be selected (posterior probability 79% for the maximum and 49% for the minimum in illustration 1); validation estimates are unbiased only for the selected context, not for the true extreme, and no interval for the true extremes is given",
+    "concerns": ["P.coverage"],
+    "contribution": "C2"
+   },
+   {
+    "id": "L2",
+    "text": "Opt-in Prolific samples; poststratification assumes participation independent of the outcome given demographics and uses an additive outcome model",
+    "concerns": ["A.ignorable", "P.generalizability"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "No guidance on splitting sample across warm-up, adaptive and validation phases or on stopping rules; allocation of 2,000, 6,000 and 2,000 is ad hoc",
+    "concerns": ["P.efficiency"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L4",
+    "text": "One task per respondent and matched profiles risk suspicion; respondent inattention or random responding is not modelled and would attenuate the choice probabilities toward 0.5",
+    "concerns": ["A.truthful_reports"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L5",
+    "text": "Simulation compares only with fixed equal allocation, not with best-arm-identification or top-two samplers; Appendix D parameters are not recoverable from the text, and the extracted text lacks all equations and figures",
+    "concerns": ["P.reporting"],
+    "contribution": "C3"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Confidence set and bias bound for the true maximum and minimum choice probabilities when the validation phase estimates only the selected contexts: derive the downward bias of the validation-based range estimate as a function of the posterior probability of selecting the true extreme, and construct a confidence statement for max_c theta_c (for example by combining validation estimates with the adaptive-phase posterior over the argmax). Simulation design: K=16 contexts, theta values between 0.3 and 0.7 with varying gap between the top two, total n of 10,000 split in the paper's proportions, varying the gap; measure coverage of the range and bias of the reported range",
+    "structure": ["S.uncertainty"],
+    "error_source": ["NA"],
+    "uses": ["EST.variance", "EVAL.simulation"],
+    "proves": ["P.coverage"],
+    "relaxes": [],
+    "targets": ["E.effect"],
+    "tests": ["CL2"],
+    "resolves": ["L1"],
+    "stakes": "The paper reports a maximum arm that is the highest in 79% of posterior draws and a minimum arm that is the lowest in 49%; the headline range of effects (from below 65% to above 75%) may understate the true range, and the answer determines whether validation intervals can be read as intervals for the extremes.",
+    "known": "Sample-splitting and selective inference give valid intervals for the selected parameter (Fithian, Sun and Taylor 2017); inference on the value of the best arm in bandits is treated by Hadad et al. 2021 and by best-arm identification theory (Russo 2020), but not for the range under a two-sided Thompson search."
+   },
+   {
+    "id": "Q2",
+    "text": "Optimal split of a fixed total n between warm-up, adaptive and validation phases: a decision rule or numerical optimization minimizing the expected squared error of the estimated range (max minus min), using a Beta-Bernoulli model with K contexts, a known gap structure and top-two or Thompson sampling in the adaptive phase, with the paper's 2,000, 6,000 and 2,000 split as the benchmark. Design: vary K from 4 to 64, effect gap and total n, and report the loss-minimizing split",
+    "structure": ["S.experiment"],
+    "error_source": ["NA"],
+    "uses": ["THEORY.design", "EVAL.simulation"],
+    "proves": ["P.efficiency"],
+    "relaxes": [],
+    "targets": ["E.effect"],
+    "tests": ["CL1"],
+    "resolves": ["L3", "L5"],
+    "stakes": "The paper leaves the phase split to the application and its efficiency claim (roughly half the sample) is against fixed allocation only; the answer changes whether the 2,000, 6,000 and 2,000 allocation and the Thompson sampler are near optimal.",
+    "known": "Best-arm identification and simple-regret allocation results exist (Bubeck, Munos and Stoltz 2011; Russo 2020); a decision rule for a three-phase design that ends with a fixed validation sample and estimates both extremes is not worked out and is named as future work by the authors."
+   },
+   {
+    "id": "Q3",
+    "text": "Transfer to survey experiments with many design arms: adaptive three-phase search for the best and worst of K mailing, incentive or wording arms when the outcome is a response indicator under a probability sample with unit nonresponse and unequal weights. Show how the Beta-Bernoulli posterior and the validation estimator must be changed (design-weighted posterior or estimating equation) so that the selected arm's weighted estimate stays design-consistent, and give simulation with weights correlated with arm effects and nonresponse differing by arm",
+    "structure": ["S.experiment"],
+    "error_source": ["REP.nonresponse"],
+    "uses": ["EST.weight", "EST.variance"],
+    "proves": ["P.consistency"],
+    "relaxes": ["A.srs", "A.ignorable"],
+    "targets": ["E.response_rate"],
+    "tests": [],
+    "resolves": ["L2"],
+    "stakes": "The paper's unweighted estimates, such as the preference for the college-educated profile in all contexts, apply to the Prolific sample; under unequal weights the context found as maximum can differ from the population maximum, which would change which arms the adaptive phase explores.",
+    "known": "Adaptive designs in surveys exist as responsive and adaptive survey design (Schouten, Calinescu and Luiten 2013) and bandits for survey arms have been proposed, but selection-based search for extremes with weights and arm-dependent nonresponse is not established; the paper only poststratifies the validation estimates (Appendix A)."
+   },
+   {
+    "id": "Q4",
+    "text": "Bias of the estimated range of focal effects when a share of respondents answers at random (mixture of attentive respondents and random responders with arm-independent probability): derive in closed form the attenuation of every context's choice probability and of the range, show that argmax identification is unchanged in expectation but that the posterior probability of correct selection falls, and give a correction using an attention-check rate or a validation sample of known attentive respondents",
+    "structure": ["S.identification"],
+    "error_source": ["MEAS.validity"],
+    "uses": ["EST.model.mixture", "EST.meas_error"],
+    "proves": ["P.identifiability"],
+    "relaxes": ["A.truthful_reports"],
+    "targets": ["E.effect"],
+    "tests": ["CL4"],
+    "resolves": ["L4"],
+    "stakes": "Estimates in illustration 1 range from below 65% to above 75% and the second illustration finds all four contexts near 0.5; if careless or bot responders in an opt-in panel pull choice probabilities toward 0.5, the null finding of illustration 2 and the size of the heterogeneity in illustration 1 both change.",
+    "known": "Attenuation toward the null by careless responding and mixture corrections are known in survey experiments (Alvarez et al. 2019; Berinsky, Margolis and Sances 2014 on attention screening); their effect on a search for extremes in an adaptive conjoint is not studied."
+   }
+  ]
+ }
+}
