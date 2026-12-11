@@ -1,0 +1,248 @@
+{
+ "paper_id": "jebs-10769986261467898",
+ "doi": "10.3102/10769986261467898",
+ "short": "Sparse Bayesian joint modal estimation (penalized joint likelihood with Laplace prior on loadings) for exploratory ordinal item factor analysis, scalable by proximal gradient and cross-validated penalty",
+ "reading_record": "claude/reading_records/jebs-10769986261467898.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Sparse BJME algorithm for the multidimensional graded response model: alternating gradient and proximal updates, parallelized, with a two-stage cross-validation rule for the penalty weight",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.latent",
+    "S.computation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.ignorable",
+    "A.identifying_constraint"
+   ],
+   "datasets": [
+    "Simulated item responses (studies 1-4)",
+    "SAPA Personality Inventory, 4,000 respondents, 135 items (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "BJME is substantially faster than MCMC and MMLE in moderate and large settings",
+   "properties": [
+    "P.scalability"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "BJME recovers the zero pattern of loadings with high accuracy, better than sparse or rotated MMLE, and improves as N and J grow",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "BJME estimates of loadings and intercepts are accurate, slightly worse than MCMC or MMLE at moderate scale",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "On the SPI data the estimated loading structure is interpretable and consistent with the design matrix",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Point estimates only: no standard errors or intervals for loadings or selection, and no coverage evaluation",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Respondents are treated as iid with no weights or clustering; missing entries are assumed ignorable; real data are a self-selected web sample",
+   "concerns": [
+    "A.independent_units",
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Joint modal estimation is biased at moderate J and loadings are shrunk by the L1 penalty; relative bias is reported only in figures and gives no theory for fixed J",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Comparisons confound algorithm with tuning (cross-validated lambda versus hyperprior versus BIC) and use different selection rules; the MMLE baseline has near-zero penalty",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Number of factors and factor covariance are fixed in advance",
+   "concerns": [
+    "A.identifying_constraint"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Design-weighted (pseudo-likelihood) sparse BJME for item batteries from complex surveys: simulate a finite population from the graded response model, draw a stratified clustered sample with informative selection depending on the factor scores, and compare unweighted versus weighted-penalized estimates for bias of loadings, misselection rate and false positive rate, with a cluster-bootstrap check of the selected support",
+   "structure": [
+    "S.latent",
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.model.latent",
+    "EST.weight"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.independent_units",
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL2 rests on iid simulated respondents; if informative selection or clustering moves the support recovery, the loading structure from survey batteries (like the 70 SPI items) would not be the population structure.",
+   "known": "Pseudo-maximum likelihood with design weights for latent variable models is established (Skinner 1989; Muthen and Satorra 1995; Asparouhov 2005), but not for penalized joint-mode IFA with selection of the zero pattern."
+  },
+  {
+   "id": "Q2",
+   "text": "Item nonresponse where the probability of a skip or prefer-not-to-respond answer depends on the latent factor score: simulate the graded response model with sparse loadings and MNAR missingness, and measure bias of loadings, false positive and false negative rates of the selected structure when missing entries are dropped from the likelihood (as in the paper) versus a joint model for the missingness indicators",
+   "structure": [
+    "S.latent",
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.nonresponse.item",
+    "REP.nonresponse.item.pnr"
+   ],
+   "uses": [
+    "EST.model.latent",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The paper sets missing entries aside and its cross-validation also holds entries out as if at random; if missingness is related to the trait, both the loadings and the chosen lambda shift, changing which items are declared to load on which factor.",
+   "known": "Ignorability under MAR versus MNAR for IRT is treated in Holman and Glas 2005 and Rose et al. 2010; the effect on penalized joint-mode selection and on missing-entry cross-validation is not covered."
+  },
+  {
+   "id": "Q3",
+   "text": "Bias of the penalized joint mode for the loading matrix at fixed and growing J: derive the order of the incidental-parameter bias of the L1-penalized joint maximizer for the graded response model (leading term in 1/J and in lambda), and simulate relative bias across J in {10, 20, 30, 50} with N fixed, to give a bias-corrected estimator",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "CL3 says estimates are accurate but slightly worse than MCMC at J = 30; a closed-form bias order would show whether that gap is a finite-J incidental-parameter effect that vanishes at the larger N and J of studies 3 and 4 or a penalty effect that does not.",
+   "known": "Joint ML is consistent when N and J both diverge (Chen et al. 2019; 2020) and has O(1/J) bias in fixed J (Haberman 1977); a bias expansion for the L1-penalized joint mode with an ordinal-response model is not given."
+  },
+  {
+   "id": "Q4",
+   "text": "Valid post-selection intervals for loadings from the sparse BJME fit: compare a debiased-Lasso interval built from the joint Hessian, a respondent bootstrap, and the design-based cluster bootstrap for survey data, by simulation with the paper's data-generating process (N = 500 and 1000, J = 30, K = 3, rho in {0.1, 0.4}), recording coverage and width for non-zero loadings and false-inclusion rates for zero loadings",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.variance",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL4 rests on the correlation 0.83 and mean absolute loadings 0.22 and 1.82 with no uncertainty; intervals would show which cross-loadings on SPI items are distinguishable from zero.",
+   "known": "Debiased Lasso intervals are known for linear and generalized linear models (van de Geer et al. 2014; Javanmard and Montanari 2014); they have not been worked out for the joint penalized latent-factor objective, and survey analogues use replicate-weight bootstraps (Rao and Wu 1988)."
+  }
+ ]
+}

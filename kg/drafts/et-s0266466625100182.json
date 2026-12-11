@@ -1,0 +1,374 @@
+{
+ "meta": {
+  "paper_id": "et-s0266466625100182",
+  "doi": "10.1017/s0266466625100182",
+  "title": "Switching Regime Integer Autoregressions",
+  "authors": [
+   "Leopoldo Catania",
+   "Eduardo Rossi",
+   "Paolo Santucci de Magistris"
+  ],
+  "journal": "Econometric Theory",
+  "date": "2026-10",
+  "source_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/9BD9436E66847CD18A2AECB9972A379D/S0266466625100182a.pdf/div-class-title-switching-regime-integer-autoregressions-div.pdf",
+  "source_version": "publisher version (Cambridge University Press, open access, CC BY-NC-ND)",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "Supplementary Material (Tables S2, S3, standard errors, harmonic-seasonality results) not in the text file",
+   "Figures 1-10 are images; only captions and surrounding text seen",
+   "Appendix proofs (A.3 to A.5) were skimmed for structure, not checked line by line",
+   "Some equations in the extracted text are garbled (subscripts, matrices)"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "Can a count time series with strong over-dispersion, persistence and regime shifts be modelled by an INAR(1) whose thinning probability and innovation distribution are driven by hidden Markov chains, while keeping closed-form moments, a valid asymptotic theory and a fast EM estimator?",
+  "Setup and estimand": "Y_t = binomial thinning of Y_{t-1} (success rate alpha depends on a hidden chain S^alpha with J states) plus a Poisson-mixture innovation (K components chosen through Z_t, whose weights depend on a second chain S^eta with L states). Combined into one chain with H = JKL states. Targets are the parameter vector theta (alphas, lambdas, mixture weights, two transition matrices), moments and ACF of Y_t, and one-step predictive distributions.",
+  "Data": "Simulated data for the Monte Carlo (HMM(2,2,2)-INAR, 10,000 replications). Empirical: one-minute counts of SPY (S&P 500 ETF) trades from TAQ, 2 January 2001 to 31 August 2001, 390 observations per day, 146 days, 59,940 points; in-sample 73 days (28,470 obs.), out-of-sample 73 days. Proprietary (TAQ licence); data supplied by a third party; code on GitHub.",
+  "Methods": "Single-chain representation S_t; stationarity and geometric ergodicity via Markov chain arguments; moments by matrix recursions; conditional MLE with forward filter; consistency and asymptotic normality by transferring Douc, Moulines and Ryden (2004); EM with closed-form M-step (extended to ECM for seasonal dummies and an opening-of-day thinning parameter); BIC order selection; Diebold-Mariano tests with HAC errors on median absolute forecast error; randomized PIT and residual ACF diagnostics.",
+  "Assumptions (as stated or clearly required)": [
+   "Both hidden chains are ergodic first-order Markov with all transition probabilities strictly positive and finite state spaces",
+   "Thinning and innovation draws are independent of the chains and of each other; at least one alpha_j is below 1",
+   "Omega has full rank with K >= L and ordered lambdas (identification); compact parameter space",
+   "True parameter in the interior for asymptotic normality",
+   "Number of states J, K, L fixed and known in the theory",
+   "Counts observed exactly; parameters kept fixed over the out-of-sample period"
+  ],
+  "Evaluation design": "Monte Carlo with T of 250, 500, 1,000, 5,000 and 10,000 replications for one DGP (bias, RMSE, Z-test rejection at 5%). BIC order selection simulations are in the Supplement. Empirical: BIC comparison of nested and competing models (INAR(1), Mix-INAR, one-chain versions, periodic NB-Softplus INGARCH), residual ACF, randomized PIT, out-of-sample MAFE with Diebold-Mariano tests, dispersion and kurtosis ratios.",
+  "Key results (with numbers)": [
+   "Illustration DGP for ID: INAR(1) with alpha = 0.7 and lambda = 3 gives ID = 1; HMM(2,1,1) and HMM(1,2,1) both give ID of about 1.8; in HMM(2,1,1) about 83% of variability is from Var[A_t]; in HMM(1,2,1) around 40% from Var[eta_t]",
+   "Monte Carlo (Table 1): at T = 250 the Z-test rejection frequency is 0.170 for gamma^eta_11 and 0.182 for gamma^eta_22; at T = 5,000 it is 0.069 and 0.054; for alpha_1 it is 0.061 at T = 250 and 0.059 at T = 5,000; RMSE of lambda_2 falls from 0.465 to 0.097",
+   "BIC picks the correct order in over 99% of cases at T = 1,000 (Table S3, not read)",
+   "Data: mean number of trades 8.60, ID 5.31 for the full day and 10.29 at the opening; Harris-McCabe independence test rejects in 141 out of 146 days",
+   "BIC selects J = 4, K = 8, L = 3 with 132 parameters and BIC 153885.3; competitors: INAR(1) 184387.7, Mix-INAR 160966.4, HMM(1,K,L) 154313.2, INGARCH 158305.3",
+   "alpha estimates range from 0.067 to 0.777; the opening thinning parameter is estimated at zero in all specifications",
+   "Out-of-sample MAFE relative to the unrestricted model (Table 3, full day): INAR(1) 1.13, Mix-INAR 1.10, HMM(J,K,1) 1.03, HMM(1,K,L) 1.02, HMM(J,1,1) 1.04, RW 1.56, INGARCH 1.05; at the opening HMM(1,K,L) is 0.88 and INGARCH 0.97"
+  ],
+  "Stated limitations": [
+   "Asymptotics assume fixed, known numbers of states; order selection is handled by BIC and simulation",
+   "Likelihood has multiple local optima; multiple starting values advised",
+   "Initial-state distribution estimates are inconsistent (unit vector) with no asymptotic effect",
+   "The 81 seasons are described as inherently arbitrary",
+   "Multivariate and compound extensions left to future research"
+  ],
+  "Stated future work": [
+   "Multivariate HMM-INAR",
+   "Compound structure extensions"
+  ],
+  "Claims and support": [
+   "Unique stationary geometrically ergodic solution exists | proof | Theorem 1, Appendix A.3",
+   "Closed-form first two moments and ACF | proof | Theorem 2, Appendix A.4",
+   "Conditional MLE is consistent and asymptotically normal | proof (relies on Douc et al. 2004) | Theorem 3, Appendix A.5",
+   "EM has closed-form M-step | proof | Section 5.1",
+   "Gaussian approximation of the Z-test adequate for moderate T | simulation | Table 1, one DGP",
+   "BIC consistently selects the number of states | citation + simulation | Section 5.3, Table S3 in Supplement",
+   "HMM-INAR fits and forecasts SPY trade counts better than alternatives | application | Section 6, Tables 3 and 4, one asset and one period"
+  ],
+  "Reader notes": [
+   "[reader note] Table 1 reports rejection frequency of 'theta_i = 0' yet values converge to about 0.05 at T = 5,000, which is the size of a test at the true value, not of a test of zero (the true gamma, alpha and lambda are far from 0). The label is wrong or the test is of the true value; either way text and table disagree.",
+   "[reader note] The text says the Gaussian approximation is adequate even for moderate T, but Table 1 shows rejection of 0.170 and 0.182 for the persistent eta-chain transition probabilities at T = 250 and 0.148 and 0.153 at T = 1,000; Wald intervals for transition probabilities near the boundary are known to be poor, and bootstrap or profile intervals (Visser, Raijmakers and Molenaar 2000) are the standard fix.",
+   "[reader note] Theorem 3 needs alpha_j in (0,1) and an interior true parameter, but the opening-of-day thinning parameter is estimated at zero in all specifications (boundary), and alpha_j = 1 regimes are allowed in Assumption 1; standard Z or Wald inference does not apply there (Self and Liang 1987; Andrews 1999).",
+   "[reader note] The theory fixes J, K and L, while the application chooses J = 4, K = 8, L = 3 by BIC and then reports estimates and tests as if the orders were known; BIC for HMMs is only shown consistent for finite-valued observations (Gassiat and Boucheron 2003), and Poisson counts are unbounded, so the cited result does not directly cover the model.",
+   "[reader note] Text says the out-of-sample period runs to 31 August 2021; the data end 31 August 2001. Table 3 labels the opening as the first 15 minutes while Table 2 uses 30 minutes, the column RW78 does not match RW390 in the text, and the Table 4 note lists the HMM(J,K,L)-INAR twice (one should be HMM(J,K,1)).",
+   "[reader note] The text counts 81 seasons as three seasons for each of the first three minutes, one each for minutes 4 and 5, and 77 more 5-minute blocks; this adds to more than 81 as written, and with beta_1 = 1 only 80 seasonal parameters are free, so the parameter count M = 132 needs checking.",
+   "[reader note] Forecast evidence: one asset, one 73-day window, fixed in-sample parameters, MAFE of integer medians (many ties) with Diebold-Mariano tests across 81 periods and several competitors, no multiplicity control; differences of 1.02 to 1.05 are small. The one-chain HMM(1,K,L) model has 139 parameters and wins at the opening, so the claim that the unrestricted model is superior is not clear.",
+   "[reader note] Survey relevance: binomial thinning is exactly a retention (attrition) mechanism and the innovation is a refreshment or new-arrival term, so the model is a candidate for aggregate counts of active panel members, call attempts or web-survey completions per period; the paper itself has no survey content, and the counts are treated as exact, which fails when they are survey estimates."
+  ]
+ },
+ "enc": {
+  "short": "Hidden-Markov integer autoregression (INAR(1) with regime-switching thinning and Poisson-mixture innovations): ergodicity, moments, MLE theory, EM, and an application to minute-level trade counts",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "HMM-INAR model with two hidden chains, stationarity and ergodicity, closed-form moments and ACF decomposition",
+    "error_source": [],
+    "structure": [
+     "S.estimation"
+    ],
+    "regime": [
+     "R.timeseries"
+    ],
+    "methods": [
+     "EST.model.timeseries",
+     "EST.model.mixture"
+    ],
+    "estimands": [
+     "E.parameter"
+    ],
+    "assumptions": [
+     "A.ts_stationary"
+    ],
+    "datasets": []
+   },
+   {
+    "id": "C2",
+    "text": "Consistency and asymptotic normality of the conditional MLE and a closed-form EM/ECM algorithm",
+    "error_source": [],
+    "structure": [
+     "S.estimation",
+     "S.computation"
+    ],
+    "regime": [
+     "R.timeseries",
+     "R.synthetic"
+    ],
+    "methods": [
+     "COMP.asymptotic",
+     "EST.model.timeseries"
+    ],
+    "estimands": [
+     "E.parameter"
+    ],
+    "assumptions": [
+     "A.ts_stationary",
+     "A.strong_id"
+    ],
+    "datasets": []
+   },
+   {
+    "id": "C3",
+    "text": "Seasonal HMM-INAR applied to one-minute SPY trade counts with in-sample and out-of-sample comparison",
+    "error_source": [],
+    "structure": [
+     "S.estimation"
+    ],
+    "regime": [
+     "R.timeseries"
+    ],
+    "methods": [
+     "EST.model.timeseries",
+     "EVAL.forecast"
+    ],
+    "estimands": [
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.ts_stationary"
+    ],
+    "datasets": [
+     "SPY one-minute trade counts, TAQ, 2001 (proprietary)"
+    ]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "A unique strictly stationary geometrically ergodic solution exists and closed-form moments and ACF are available",
+    "properties": [
+     "P.identifiability"
+    ],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "Conditional MLE is consistent and asymptotically normal under Assumptions 1 to 3",
+    "properties": [
+     "P.consistency"
+    ],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL3",
+    "text": "The Gaussian approximation to the Z-test is adequate even for moderate sample sizes",
+    "properties": [
+     "P.coverage"
+    ],
+    "evidence": "simulation",
+    "status": "simulated",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "BIC consistently selects the number of hidden states",
+    "properties": [
+     "P.consistency"
+    ],
+    "evidence": "simulation",
+    "status": "simulated",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL5",
+    "text": "HMM-INAR fits better and forecasts better out of sample than alternative count models",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C3"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Asymptotic theory fixes the numbers of states; the application selects J, K, L by BIC and reports inference as if known",
+    "concerns": [
+     "P.coverage"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L2",
+    "text": "Inference requires interior parameters, but the opening-of-day thinning parameter is estimated at zero and unit-root regimes are allowed",
+    "concerns": [
+     "A.strong_id",
+     "P.coverage"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L3",
+    "text": "Simulation covers one DGP; Z-test rejection reaches 0.170 for transition probabilities at T = 250, yet text calls approximation adequate",
+    "concerns": [
+     "P.coverage"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L4",
+    "text": "Counts are treated as exactly observed; no allowance for measurement or sampling error in the observed counts",
+    "concerns": [
+     "A.no_classification_error"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L5",
+    "text": "Text and table inconsistencies (Table 1 null label, out-of-sample dates, opening window length, RW78 versus RW390, season count)",
+    "concerns": [
+     "P.reporting"
+    ],
+    "contribution": "C3"
+   },
+   {
+    "id": "L6",
+    "text": "Forecast superiority shown on one asset and one window, without multiplicity control across periods and competitors",
+    "concerns": [
+     "P.test_validity"
+    ],
+    "contribution": "C3"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Transfer to panel attrition counts: for an HMM-INAR in which alpha_j is the retention probability of a panel member and eta_t the refreshment arrivals, derive in closed form the mean, index of dispersion and ACF of the observed series when each active member is recorded only with probability p (independent thinning, as under frame undercoverage or nonresponse to a status check). Show which of alpha_j, lambda_k, the transition matrices remain identified, and give a bias-corrected EM using the known or estimated p, checked by simulation (DGP: HMM(2,2,2) of Section 5.2 thinned with p varied from 0.5 to 1; measure bias and RMSE of alpha_j and lambda_k).",
+    "structure": [
+     "S.identification",
+     "S.estimation"
+    ],
+    "error_source": [
+     "REP.nonresponse.attrition",
+     "REP.selection.frame"
+    ],
+    "uses": [
+     "EST.meas_error",
+     "EST.model.timeseries"
+    ],
+    "proves": [
+     "P.identifiability",
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.no_classification_error"
+    ],
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [],
+    "resolves": [
+     "L4"
+    ],
+    "stakes": "The paper's estimates of alpha (0.067 to 0.777) and lambda read the counts as exact; in a panel or call-attempt setting the observed counts are themselves survey estimates or thinned records, so retention and refreshment would be biased by an amount the paper cannot tell.",
+    "known": "Thinning of an INAR(1) process by observation or reporting is studied for the Poisson INAR (e.g. Weiss and co-authors on INAR with underreporting) and measurement error in state-space count models exists, but identification of regime-specific retention under thinning has not been worked out for HMM-INAR; survey statistics models attrition by Markov or hazard models on microdata (Little and Rubin 2002), not by aggregate integer autoregressions."
+   },
+   {
+    "id": "Q2",
+    "text": "Limiting distribution of the HMM-INAR MLE and of the likelihood ratio statistic for H0: opening thinning parameter = 0 (and for alpha_j = 1 regimes), when the parameter lies on the boundary; derive a chi-bar-square type law and compare by simulation (DGP: seasonal HMM-INAR with the opening parameter at 0, 0.05 and 0.2; T = 28,470; measure size of Wald, LR and a bootstrap).",
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [],
+    "uses": [
+     "COMP.asymptotic",
+     "TEST.classical"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.strong_id"
+    ],
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L2"
+    ],
+    "stakes": "The opening thinning parameter is estimated at zero in all specifications and is read as no persistence across the overnight break, but Theorem 3 does not give a valid test or interval at that value.",
+    "known": "Boundary asymptotics for likelihood ratio tests are standard (Self and Liang 1987; Andrews 1999); they are not worked out for the HMM-INAR with its Douc-Moulines-Ryden-based theory."
+   },
+   {
+    "id": "Q3",
+    "text": "Coverage of Wald intervals versus parametric-bootstrap and profile-likelihood intervals for the transition probabilities and mixture weights of the HMM(2,2,2)-INAR, with persistence of the chains varied (diagonal 0.7, 0.9, 0.95, 0.99) and T in 250, 500, 1,000, 5,000; measure coverage and length.",
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [],
+    "uses": [
+     "EST.variance.robust",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L3"
+    ],
+    "stakes": "Table 1 shows rejection frequencies of 0.170 and 0.182 at T = 250 and 0.148 and 0.153 at T = 1,000 for the eta-chain transition probabilities, so CL3 (Gaussian approximation adequate) fails exactly where the empirical application finds persistent, polarized eta-chain transition matrices.",
+    "known": "Bootstrap and profile intervals for HMM parameters are known (Visser, Raijmakers and Molenaar 2000; Bacci, Pandolfi and Pennoni 2014 for latent Markov models); their coverage for HMM-INAR with persistence near one is not reported in the paper."
+   },
+   {
+    "id": "Q4",
+    "text": "Order selection for the HMM-INAR: derive a decision rule or simulation-based assessment of BIC against a penalized or sequential likelihood-ratio rule when the unbounded Poisson-mixture components are close (lambda gaps 0.5 to 2) and chains are persistent; the DGP is HMM(J,K,L) with J, K, L from 1 to 3, T from 1,000 to 28,470, measuring the probability of correct order and of overestimating K.",
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [],
+    "uses": [
+     "TEST.specification",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L1"
+    ],
+    "stakes": "The application selects J = 4, K = 8 and L = 3 with 132 parameters by BIC, and all later inference and the claimed superiority in CL5 are conditional on that choice.",
+    "known": "BIC consistency for HMMs with finite-valued observations is proved (Csiszar and Shields 2000; Gassiat and Boucheron 2003), but not for unbounded Poisson-mixture observations; the paper's check is the Supplementary Table S3 on one DGP."
+   }
+  ]
+ }
+}

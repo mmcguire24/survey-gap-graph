@@ -1,0 +1,324 @@
+{
+ "paper_id": "et-s0266466625100145",
+ "doi": "10.1017/s0266466625100145",
+ "short": "Asymptotic theory for the false-detection gauge and local power of simplified step-indicator saturation for level shifts in time series",
+ "reading_record": "claude/reading_records/et-s0266466625100145.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Consistency, asymptotic normality and Poisson limits of the gauge of stylized and split-half SIS for stationary and non-stationary regressors",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.decision",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.timeseries",
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "EST.model.timeseries"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.ts_stationary"
+   ],
+   "datasets": [
+    "simulated DGP1 to DGP3"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Local power comparison of stylized SIS with the Andrews break test: SIS wins for late or closely offsetting breaks, Andrews for central breaks",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.timeseries",
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.gaussian"
+   ],
+   "datasets": [
+    "simulated DGP3"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Application to U.K. labour productivity growth 1980 to 2021 showing multiple small shifts around 2000, 2008 and 2020",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.timeseries",
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.timeseries"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.gaussian"
+   ],
+   "datasets": [
+    "U.K. labour productivity per hour, ONS, 1980:1 to 2021:3 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The frequency gauge of SIS is consistent for the nominal gamma, so the cut-off can be chosen without knowing the regressor type",
+   "properties": [
+    "P.consistency",
+    "P.test_validity"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The frequency gauge is asymptotically normal with variance depending on regressor persistence and the variance falls rapidly as the cut-off grows",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "A smaller gauge reduces bias in post-selection regression estimates with dynamic regressors",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "SIS has higher power than the Andrews test for breaks near the sample end and for close offsetting breaks, and lower power for central breaks",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "The power conclusions carry over to the Bai-Perron procedure",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL6",
+   "text": "U.K. productivity growth slowed after the 2008 financial crisis and conventional diagnostics do not reveal this",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Known i.i.d. innovation distribution required; no way to calibrate the cut-off when errors are non-normal, heteroskedastic or serially correlated",
+   "concerns": [
+    "A.gaussian"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Post-selection bias of the updated coefficient estimate is only conjectured from simulation and no valid inference after selection is given",
+   "concerns": [
+    "P.coverage",
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Theory covers simplified split-half algorithms, not the multi-path SIS actually used; the paper itself shows the split-half version misses one of two offsetting 2008 indicators",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "Notation and cross-reference slips between text and equations (algorithm numbering, variance term labels, third long-run mean 0.04% versus 0.043%)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Power results are for no-regressor models and local alternatives; Bai-Perron comparison is argued only, and Table 2 is not size corrected",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Gauge of split-half SIS when the innovations are MA(q) (as for a survey series from a rotating panel with overlapping samples) instead of i.i.d.: derive the limit of the frequency gauge, the corrected cut-off formula in terms of the autocovariances of the first-half residuals, and a simulation (DGP: AR(1) signal plus MA(1) sampling error with rotation overlap, vary overlap share and n=100, 400, 1,600; measure realised gauge against nominal 1%)",
+   "structure": [
+    "S.decision",
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.mode",
+    "REP.nonresponse.attrition"
+   ],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.independent_units",
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The recommended cut-off c=2.58 for gamma=1% rests on i.i.d. normal innovations (CL1); with overlapping-sample error the realised false-detection rate for a repeated survey estimate would differ from 1%, so level-shift flags for redesign or mode changes would be mis-calibrated.",
+   "known": "Gauge theory for i.i.d. errors is in the paper and Johansen and Nielsen (2016b) for IIS; Scott and Smith (1974) and Tiller (1992) model rotating-panel sampling error as ARMA, but SIS gauge calibration under such errors is not worked out."
+  },
+  {
+   "id": "Q2",
+   "text": "Closed-form limiting gauge of split-half SIS when the true errors are Student t_nu or a normal mixture but the normal cut-off is used, and a data-driven cut-off that estimates the convolution density h of differenced residuals from the first block with a proof that the realised gauge is consistent for the nominal value",
+   "structure": [
+    "S.robustness",
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "TEST.specification"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "Theorem 2.3 shows h equals f only for the normal, so the claim that the gauge is chosen from c=2.58 for gamma=1% fails under heavy tails; the answer fixes how far the realised gauge departs from 1% and whether a plug-in cut-off restores it.",
+   "known": "Theorem 2.3(b) and Johansen and Nielsen (2016b) give h for known f; estimating f from first-half residuals and its effect on the gauge is not covered, and the normality test after finite cut-off needs adjustment (Berenguer-Rico and Nielsen 2023)."
+  },
+  {
+   "id": "Q3",
+   "text": "Closed-form asymptotic bias of the AR(1) coefficient re-estimated with retained step indicators as in equation (55), treating segment lengths as geometric with mean 1/gamma (Nickell-type within-segment bias with random length), together with a bias-corrected estimator, verified against the simulated bias at n=1,000",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.panel",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The advice to use a small gauge such as 1% for n=100 rests on simulated bias that is larger at gauge 10% than at 1% (CL3); a formula would show whether the bias is removable by correction rather than by shrinking the gauge, changing the recommendation.",
+   "known": "The paper conjectures an incidental parameter problem (Lancaster 2002) and Arellano-Bond (1991) correlation; Nickell (1981) gives the fixed-T within bias for dynamic panels, but with data-dependent random segment boundaries it has not been derived."
+  },
+  {
+   "id": "Q4",
+   "text": "Transfer to survey series: a decision rule and simulation for flagging level shifts caused by a mode or questionnaire change at the end of a monthly survey estimate series, comparing the split-half SIS gauge and power with an Andrews sup-F test when the break is placed at lambda=0.9, 0.95 and 0.99 of the sample, with sampling error entering through known design variances that vary across months",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.mode",
+    "MEAS.instrument.order"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.timeseries"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [
+    "A.ts_stationary"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L5"
+   ],
+   "stakes": "CL4 says SIS keeps power for breaks near the sample end where the Andrews test has 3.4% power at delta=4, lambda=0.99 (versus 58.1% for SIS); survey redesign breaks arrive at the series end and have heteroskedastic known sampling variance, so the ranking of the two tools for survey series monitoring may change.",
+   "known": "Structural-time-series treatment of survey breaks exists (van den Brakel and Roels 2010; Bollineni-Balabay et al. 2017); the end-of-sample power of indicator saturation under design-based variances has not been studied."
+  }
+ ]
+}

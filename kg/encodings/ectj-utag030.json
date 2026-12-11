@@ -1,0 +1,288 @@
+{
+ "paper_id": "ectj-utag030",
+ "doi": "10.1093/ectj/utag030",
+ "short": "Shows TWFE equals pooled first differences across all horizons, so TWFE needs common trends at every horizon, and proposes horizon-by-horizon diagnostics",
+ "reading_record": "claude/reading_records/ectj-utag030.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "TWFE regression equals pooled k-period first-difference regression; TWFE coefficient is a weighted average of FD coefficients (plus a covariate adjustment) for arbitrary treatment paths",
+   "error_source": [],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.panel",
+    "EST.decomposition"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "state-year panel from CPS, BDS and Vaghul-Zipperer minimum wage (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Causal reading of TWFE needs common trends at all horizons simultaneously and linearity with time homogeneity, whereas FD at horizon k needs them only at k",
+   "error_source": [],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.did",
+    "EST.panel"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.parallel_trends",
+    "A.unconfounded"
+   ],
+   "datasets": [
+    "state-year panel from CPS, BDS and Vaghul-Zipperer minimum wage (public)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Horizon-specific lead/lag diagnostic regressions for common trends under general treatment paths, applied to minimum wage effects on employment",
+   "error_source": [],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "TEST.specification",
+    "EST.did"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.parallel_trends",
+    "A.homogeneous"
+   ],
+   "datasets": [
+    "state-year panel from CPS, BDS and Vaghul-Zipperer minimum wage (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "TWFE and pooled FD regressions give identical coefficients, and TWFE is a weighted average of k-period FD coefficients up to a covariate adjustment",
+   "properties": [
+    "P.characterization"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "TWFE has a weighted-average-of-effects interpretation only if common trends holds at every horizon, while FD needs it only at its own horizon",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Lead/lag regressions flag violations of common trends horizon by horizon",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL4",
+   "text": "In the minimum wage panel common trends is credible only at short horizons, and FD estimates differ across horizons",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Diagnostics rely on sufficient but not necessary conditions and on constant effects; heterogeneity or dynamic effects can produce nonzero lead/lag coefficients, so a rejection is not attributable to a common trends violation (vocab proposal: constant treatment effects, nearest A.homogeneous)",
+   "concerns": [
+    "A.homogeneous",
+    "A.parallel_trends"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L2",
+   "text": "No size or multiplicity analysis of the diagnostics: ten Wald tests with 51 state clusters, no small-cluster correction, and an equality test of FD coefficients whose construction is not described",
+   "concerns": [
+    "P.test_validity",
+    "P.reporting"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L3",
+   "text": "Outcome is a survey-based state-year estimate analysed without design variances or weights; Theorem 2 weights ignore outcome noise",
+   "concerns": [
+    "P.efficiency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Unbalanced panels: exact convex-combination property fails and causal result requires exogenous observation pattern; not analysed beyond algebra",
+   "concerns": [
+    "A.ignorable",
+    "P.characterization"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Static potential outcomes; dynamics only under constant effects, and no robust estimator proposed for general treatment paths",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Null distribution of the horizon-k lead/lag Wald statistics from equations (9) and (10) under a DGP in which common trends holds exactly: simulation with cluster-robust versus wild cluster bootstrap inference, varying number of clusters G in {20, 51, 100}, T, AR(1) persistence in outcome changes and treatment, and horizons k=2..10, measuring rejection rate per horizon and the probability that at least one of the five horizons rejects",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance.robust",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The conclusion that common trends is credible only at short horizons rests on p-values of 0.019, 0.288, 0.936, 0.048 and 0.002 for teen employment; if the size at G=51 exceeds 5% or horizons are strongly dependent, the k=8 rejection (0.048) and the pattern across k change.",
+   "known": "Cluster-robust Wald tests over-reject with few clusters and wild cluster bootstrap helps (Cameron, Gelbach and Miller 2008); the joint behaviour across overlapping horizons of these specific diagnostics is not examined in the paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Probability limit of the lead/lag coefficient beta1 in regressions (9) and (10) when common trends holds exactly but per-unit effects tau_it are heterogeneous and correlated with treatment history: closed form in a linear DGP with two-point effect heterogeneity, and a decision rule (or additional regression) that separates this from feedback, with simulation of power against a feedback DGP",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.specification",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.homogeneous"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "Table 1 reads the k=2 future change coefficient 0.101 and past change coefficient -0.128 as feedback or dynamic effects; if heterogeneity alone yields such values, that reading and the claim that diagnostics flag common trends violations (CL3) weaken.",
+   "known": "The paper states only that beta1 nonzero indicates either a violation or heterogeneity; weights under heterogeneity are studied for TWFE (de Chaisemartin and D'Haultfoeuille 2020) but not for these lead/lag regressions."
+  },
+  {
+   "id": "Q3",
+   "text": "Transfer to survey-based area panels: when Y_it is a design-based estimate with known sampling variances v_it (unequal across states, serially correlated through rotation-group overlap), derive the minimum-variance combination of the k-period FD coefficients and compare its variance with the TWFE (Theorem 2) weights, with a simulation using a state-size and rotation-overlap design",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.panel",
+    "EST.variance.robust"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.known_sampling_variance"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The paper argues FD coefficients differ and TWFE efficiency gains are lost (equality rejected at 0.01%); under unequal and correlated CPS sampling error the optimal combination could place weight on different horizons than the Theorem 2 weights, changing which of -0.266 or -0.001 is closer to the best estimate.",
+   "known": "Generalised least squares weighting for heteroskedastic and correlated errors is standard; survey-based panel regressions with known design variances are treated in small-area work (Fay and Herriot 1979), but not in the TWFE-as-pooled-FD form."
+  },
+  {
+   "id": "Q4",
+   "text": "Transfer to panel attrition: bias of the unbalanced TWFE coefficient (equivalently pooled FD with weights B_it B_i,t+k / B_i from Theorem C1) when retention depends on past outcome and treatment changes (missing at random given observed history), closed form in a linear DGP with common trends holding in the full panel, and the inverse-probability-weighted pairwise FD estimator that removes it, with simulation over attrition strength",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse.attrition"
+   ],
+   "uses": [
+    "EST.weight",
+    "EST.panel"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.causal"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "Theorem C2 needs the observation pattern B_i exogenous or in C_i; for a longitudinal survey where drop-out follows outcomes, the weighted-average reading of the TWFE coefficient in CL2 would fail, a case the balanced state panel with 50 states and DC cannot reveal.",
+   "known": "Inverse-probability weighting for attrition in panels is established (Hirano, Imbens, Ridder and Rubin 2001; Wooldridge 2002), but not for the pooled-FD form with pairwise observation weights and horizon-specific common trends."
+  }
+ ]
+}

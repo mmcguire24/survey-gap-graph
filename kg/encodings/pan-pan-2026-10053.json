@@ -1,0 +1,289 @@
+{
+ "paper_id": "pan-pan-2026-10053",
+ "doi": "10.1017/pan.2026.10053",
+ "short": "Two Dutch party field experiments: calls raise volunteer sign-up, especially among younger members; emails do not",
+ "reading_record": "claude/reading_records/pan-pan-2026-10053.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Two pre-registered, household-clustered, blocked field experiments showing that personal phone calls raise party volunteer sign-up while emails do not, with age and gender heterogeneity",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.independent_units",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Dutch party membership experiments, Study 1 and Study 2 (replication package on Dataverse, subset)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "A 2x2 framework (voice opportunity by scope for effects) reconciling mixed evidence on party volunteer mobilization",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Published RCTs on party activism (Table 1)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Phone calls to party members increase volunteer sign-up (ITT)",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Emails have no effect on volunteer sign-up and the study is sufficiently powered for this null",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Calls are especially effective among younger members and work equally for women and men",
+   "properties": [
+    "P.causal",
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "The voice opportunity, not mere engagement, explains why calls work and emails do not, and reconciles the mixed literature",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Voice opportunity is confounded with reach, salience and effort of the channel; calls versus emails cannot isolate voice",
+   "concerns": [
+    "P.causal",
+    "A.unconfounded"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Callers (25 volunteers) induce possible dependence among treated members that household-level clustered standard errors ignore",
+   "concerns": [
+    "A.independent_units",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Age heterogeneity is an ITT contrast that mixes contact rate with effect among those reached, with unadjusted subgroup tests and deviations from the pre-analysis plan",
+   "concerns": [
+    "P.test_validity",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "The email null has a minimum detectable effect of 0.047, larger than the Study 1 call effect of 0.037",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Sample sizes and the CACE interpretation are reported inconsistently across abstract, text and results",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L6",
+   "text": "Single party and country; generalization to other parties untested",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L7",
+   "text": "Relative increases of 83% and 361% are given without intervals despite very low control rates",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of the coverage of household-clustered OLS standard errors for the call-vs-control ITT when treated members are also clustered within callers. Design: data-generating process with 35,000 households, call arm assigned by blocks, 25 callers each handling an equal share of treated members, caller random effect on sign-up probability with intraclass correlation varied from 0 to 0.05, control rare (0.22%); measure rejection rate at the null and coverage for three estimators: household-clustered, caller-by-household two-way clustered, and a randomization-inference variance. Carry the result to interviewer effects in survey experiments where only the treated arm is interviewer-delivered.",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.mode"
+   ],
+   "uses": [
+    "EST.variance.robust",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The reported p<0.001 for calls (beta=0.037 and beta=0.074) rests on standard errors that ignore caller clustering in treated arms only; the answer shows whether inference on calls stays valid or the intervals are too narrow.",
+   "known": "Interviewer variance inflates variance by 1+(m-1)rho (Kish 1962; West and Blom 2017) and arm-specific clustering needs partially clustered variance estimators (Candlish et al. 2018 on partially clustered trials); not applied to this experiment. (vocab proposal: interviewer or caller effects, nearest MEAS.mode)"
+  },
+  {
+   "id": "Q2",
+   "text": "Identification result decomposing the ITT age gradient in Study 1 into contact rate by age and complier effect by age: under one-sided noncompliance and exclusion, the Wald estimand in each age bin equals ITT divided by the answer rate in that bin; derive its delta-method variance and give a closed-form condition (answer rate varies with age) under which the ITT ordering across age bins and the CACE ordering disagree, with a simulation over the answer-rate gradient.",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "EST.iv",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.exclusion"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The claim that calls are especially effective among younger members (p-values 0.011 and 0.002 in Study 1) is an ITT statement; if younger members answer less often, their effect among those reached is larger still, and if they answer more often the age gradient is partly contact, changing the substantive conclusion about who to call.",
+   "known": "Wald/LATE estimation under one-sided noncompliance is standard (Angrist, Imbens and Rubin 1996) and survey contact-rate adjustment for subgroup effects is akin to nonresponse-adjusted domain estimates; the paper reports only a pooled CACE with 995 compliers of 2,390 called."
+  },
+  {
+   "id": "Q3",
+   "text": "Sharp bounds on the effect of voice among members who would engage under either channel, using principal stratification of engagement (answering the call, clicking the email) with monotonicity: derive bounds for the call-minus-email difference among always-engagers from the Study 1 call answer rate, the Study 2 email click rate of about 5% and the arm means, and show how the bounds widen as the exclusion restriction (engagement is the only path) is relaxed.",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.exclusion"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The paper argues that voice, not engagement, explains why calls beat emails (calls beta=0.074 vs email beta minus 0.009 in Study 2); the bounds say whether any positive voice effect among engaged members is guaranteed or only a reach difference is identified.",
+   "known": "Principal stratification and bounds (Zhang and Rubin 2003; Frangakis and Rubin 2002) and mediation bounds exist; the paper itself says its design cannot fully separate the channels and offers only indirect patterns."
+  },
+  {
+   "id": "Q4",
+   "text": "Interval estimation for the relative lift (treated rate over control rate minus 1) with rare binary outcomes: compare delta-method, log-ratio, Fieller and block-bootstrap intervals for the reported lifts of 83% (control rate 0.89%) and 361% (control rate 0.22%) in a simulation with household clustering, blocks with unequal assignment probabilities, and control-arm sizes spanning those in Studies 1 and 2; measure coverage and length.",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L7"
+   ],
+   "stakes": "The headline numbers (83% in Study 1 and 361% in Study 2) are used to compare with other voice-and-scope studies; with a control rate of 0.22% the ratio can have a very wide or unbounded interval, so the comparison 'upper end' of other studies may not be supportable.",
+   "known": "Ratio interval methods for rare events are known (Fieller 1954; Newcombe 1998 for relative risk), but coverage with blocked cluster randomization and varying assignment probabilities is not examined here."
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "paper_id": "et-s0266466625100236",
+ "doi": "10.1017/s0266466625100236",
+ "short": "Huber-lasso local regressions with winsorized debiasing and thresholding for sparse time-varying betas in high-frequency data with heavy tails",
+ "reading_record": "claude/reading_records/et-s0266466625100236.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "RED-LASSO: robust thresholded debiased lasso for integrated sparse time-varying coefficients under (2+zeta) moments, with rates",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.timeseries",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.dr",
+    "EST.model.timeseries",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.ts_stationary",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Five US stocks, 54 futures and 6 factors at 5-minute frequency, 2013-2019 (proprietary)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Debiased integrated beta attains a near-optimal rate and beats naive integration of local estimators",
+   "properties": [
+    "P.consistency",
+    "P.efficiency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Cost of handling heavy tails relative to sub-Gaussian TED estimator is at most a log p factor",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "RED-LASSO has lower errors than ED-LASSO, LASSO and SVR in simulation and higher R2 in the application",
+   "properties": [
+    "P.efficiency",
+    "P.validity"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Tuning selection (CV and 2013 MSPE with an unregularized comparison) has no theoretical guarantee",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Microstructure noise and infinite-activity jumps excluded",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "No inference: integrated-beta bias can dominate the rate, so no CLT or intervals",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Empirical R2 comparisons lack standard errors or predictive-accuracy tests; heavy-tailed simulation with df = 2 does not satisfy the finite (2+zeta) moment assumption formally",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Transfer: design-consistent high-dimensional model-assisted estimator of a finite-population total in a skewed business survey, replacing the local Huber-lasso plus winsorized debiasing by a design-weighted Huber-lasso fit and a winsorized debiased residual correction under unequal-probability (Poisson) sampling with outcomes having only (2+zeta) moments; deliver a consistency rate for the total, with the weighted analogue of the next-window martingale argument replaced by Horvitz-Thompson independence, and a simulation (skewed lognormal/t outcomes, p sparse auxiliaries, varied inclusion probabilities) against lasso-GREG and winsorized GREG",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.dr",
+    "EST.weight.calibration"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.srs",
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [],
+   "stakes": "The paper claims the heavy-tail cost is at most a log p factor (CL2) in an i.i.d.-increment diffusion setting; with unequal weights the winsorization level and Huber tau must scale with weights, which could change the stated rate.",
+   "known": "Lasso-assisted GREG (McConville, Breidt, Lee, Moisen 2017) and winsorized/robust model-assisted estimators (Beaumont, Haziza, Ruiz-Gazen 2013) exist; a debiased Huber-lasso with heavy-tail rate guarantees for survey totals is not established."
+  },
+  {
+   "id": "Q2",
+   "text": "Transfer: nowcasting from survey indicators with time-varying sparse coefficients: local-window Huber-lasso with debiasing on the next non-overlapping window, applied to monthly survey estimates whose sampling errors are serially correlated through rotation-panel overlap; prove or bound how the martingale step and the rate in Theorem 2 degrade as a function of the overlap fraction, and check by simulation (varying overlap, window length, heavy-tailed shocks)",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.nonresponse.attrition"
+   ],
+   "uses": [
+    "EST.model.timeseries",
+    "EST.dr"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.independent_units",
+    "A.ts_stationary"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [],
+   "stakes": "CL1 relies on the debiasing step enjoying a martingale law of large numbers on non-overlapping windows; with correlated sampling errors the bias-correction no longer averages out and the n^(-1/2) rate in b_n may not hold.",
+   "known": "Rotation-group correlated errors are handled by signal-extraction models (Scott and Smith 1974; Tiller 1992) and time-varying nowcast regressions are standard, but debiased sparse local regressions with heavy-tailed shocks have not been analysed with correlated sampling error."
+  },
+  {
+   "id": "Q3",
+   "text": "Bias of RED-LASSO integrated beta under microstructure noise as a function of sampling interval and noise-to-signal ratio, by simulation and a closed-form leading bias term for the local Huber-lasso with i.i.d. additive noise on log prices (p = 100, n varied, 5-minute versus 1-minute sampling, t-distributed shocks), with a pre-averaging correction as comparison",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EVAL.simulation"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The empirical R2 gains (0.233 versus 0.197 for LASSO) are obtained at 5-minute data chosen to avoid noise; if noise bias at that frequency is non-negligible the ranking of estimators could change.",
+   "known": "Noise-robust realized covariance and regression (pre-averaging, Jacod et al. 2009; Christensen, Kinnebrock, Podolskij 2010) exist in low dimension; the paper itself notes noise breaks the regression structure in high dimension."
+  },
+  {
+   "id": "Q4",
+   "text": "Asymptotic normality or a valid confidence interval for a single integrated beta via undersmoothed window length k_n and sample splitting across windows, deriving the choice of k_n at which the bias term of the integrated estimator is o(n^(-1/2)), or a lower bound showing it cannot be",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "Without inference, selection of non-zero integrated betas (e.g. Table 2 share 0.18 for AAPL) cannot be accompanied by uncertainty statements.",
+   "known": "Debiased-lasso normality is standard for constant coefficients (Javanmard and Montanari 2014; Zhang and Zhang 2014); the paper states the integrated bias term can dominate and leaves it open."
+  }
+ ]
+}

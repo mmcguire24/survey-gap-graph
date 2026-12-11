@@ -1,0 +1,290 @@
+{
+ "paper_id": "pan-pan-2026-10056",
+ "doi": "10.1017/pan.2026.10056",
+ "short": "Case-level decomposition of Cox and other linear-predictor model coefficients, with a bootstrap for case contributions and a link to DFBETA",
+ "reading_record": "claude/reading_records/pan-pan-2026-10056.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Generalize RIO coefficient decomposition and model visualization to any model with linear predictors, via regression of the linear predictor on the predictors",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.decomposition",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Kadivar (2022) democratic durability data (public replication)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Bootstrap over cases to put intervals on case and subset contributions to coefficients, including repeated country-year observations",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.variance"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Kadivar (2022) democratic durability data (public replication)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Show DFBETA is a leverage-normalized difference of two RIO decompositions",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.decomposition"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Kadivar (2022) democratic durability data (public replication)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Any model with a linear predictor can be decomposed into case contributions that recover the original coefficients",
+   "properties": [
+    "P.characterization"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The bootstrap distinguishes signal from noise in case contributions",
+   "properties": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "DFBETA is derived from RIO and the two can disagree about which cases matter",
+   "properties": [
+    "P.characterization"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL4",
+   "text": "South Africa drives the non-violent campaign effect yet is a paradigmatic case rather than an outlier in model space",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Generality claim has no stated condition for linear predictors containing extra terms (frailty, offsets, strata)",
+   "concerns": [
+    "A.correct_spec",
+    "P.characterization"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Bootstrap flags zero-exclusion rather than excess over the average contribution; no coverage or size evidence; iid case resampling",
+   "concerns": [
+    "A.independent_units",
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Text and tables disagree in places (DFBETA ranking of Poland, Guatemala attributed to non-violent duration, figure reference)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "Decomposition ignores risk-set structure and censoring, so it is not an influence measure for the Cox likelihood",
+   "concerns": [
+    "A.correct_spec",
+    "P.validity"
+   ],
+   "contribution": "C3"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Characterize when regressing the full linear predictor on X recovers the coefficient vector: give the exact bias (X'X)^-1 X'(Zu + offset) for models with random effects, offsets or strata, the condition under which it vanishes, and a corrected decomposition; check by simulation on a Cox frailty model with a cluster effect correlated with X",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.model.multilevel",
+    "EST.decomposition"
+   ],
+   "proves": [
+    "P.characterization"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL1 says any model with linear predictors can be decomposed; if the decomposition returns the wrong coefficients for frailty or offset models, the case contributions in such models (for example the -0.080 South Africa share of -0.217) are not shares of the fitted coefficient.",
+   "known": "The OLS omitted-term bias formula is standard (Greene), and Cox frailty models are in Therneau and Grambsch 2000; the effect on the RIO identity is not in the paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Compare RIO country contributions with exact leave-one-country-out Cox influence (score-residual dfbeta) in simulated Cox data with censoring and a few high-leverage countries; derive the relation between the two as a function of leverage and risk-set weights, with the design stated (n countries, years per country, censoring rate, heterogeneity in beta) and rank agreement measured",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.decomposition",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.characterization"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "The paper reports South Africa at -0.080 under RIO but -0.001 under DFBETA for non-violent duration; whether this gap reflects RIO ignoring risk sets or real information decides which diagnosis to trust.",
+   "known": "The OLS link between DFBETA and leverage is shown in the paper's appendix; Cox dfbeta from score residuals is established (Cain and Lange 1984; Reid and Crepeau 1985); a RIO-to-Cox-dfbeta relation is not."
+  },
+  {
+   "id": "Q3",
+   "text": "Size and coverage of the bootstrap flag for a case or case subset contribution: simulate homogeneous Cox data (same beta for all cases) with the contribution of a case of share f of observations, vary n, events per case and leverage, and measure the rate at which the interval excludes zero versus excludes the baseline coefficient/N; propose a pivot that tests excess over baseline",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.variance"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL2 and Table 2 treat flagged contributions such as South Africa -0.080 [-0.288, -0.031] as drivers; if zero-exclusion occurs for any high-leverage case under homogeneity, the flags do not show excess influence.",
+   "known": "Case-resampling bootstrap for regression is standard (Efron and Tibshirani 1993) and the null here is not stated; no size study of the flag exists in the paper."
+  },
+  {
+   "id": "Q4",
+   "text": "Transfer to survey regression: define the weighted decomposition of a coefficient into unit, PSU and domain contributions, (X'WX)^-1 w_i x_i y_i, derive its linearization variance and the relation to design-based influence functions, and compare in simulation (stratified two-stage sample, informative weights, intracluster correlation varied) the coverage of iid case bootstrap versus Rao-Wu rescaled bootstrap for domain contributions",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.variance",
+    "EST.weight"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units",
+    "A.srs"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The bootstrap resamples cases with replacement (10,000 iterations) with no weights or clusters; in a complex-design survey the same intervals would be too narrow and would flag too many contributions, so the method is unusable there until corrected.",
+   "known": "Design-based variance for regression coefficients is standard (Binder 1983; Rao and Wu 1988); a domain-contribution decomposition of weighted coefficients with design-valid intervals is not in the paper."
+  }
+ ]
+}

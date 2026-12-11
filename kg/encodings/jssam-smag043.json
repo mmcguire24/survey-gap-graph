@@ -1,0 +1,251 @@
+{
+ "paper_id": "jssam-smag043",
+ "doi": "10.1093/jssam/smag043",
+ "short": "Uniform-within-interval calibration of point-coded frequency categories, applied to church attendance in the EVS",
+ "reading_record": "claude/reading_records/jssam-smag043.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Defines a structural bias component for point-valued frequency categories and a uniform-interval calibration that estimates and removes the resulting overstatement of retrocumulative shares",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.meas_error",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.distribution",
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.cardinal_scale",
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "European Values Study Trend File, waves 1, 3 and 5, eight countries (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Point-valued categories create a structural bias that inflates retrocumulative frequencies, equal to a category-specific share SBC times the category share",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The uniform calibration identifies the bias and gives more accurate estimates of cumulative quantities",
+   "properties": [
+    "P.validity",
+    "P.identifiability"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The bias is large at the weekly threshold (5.6 percentage points, 36 percent relative in wave 1) but leaves comparative and explanatory conclusions largely unchanged",
+   "properties": [
+    "P.validity",
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "SBC is invariant to reporting behavior and category frequencies and can be computed before fielding to assess a scale",
+   "properties": [
+    "P.characterization"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Within-category uniformity and nearest-category reporting are assumed, with no allowance for heaping at the anchors (vocab proposal: within-interval uniformity assumption, nearest A.correct_spec)",
+   "concerns": [
+    "A.correct_spec",
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No ground-truth or external validation (diary or exact-count data) that the calibrated shares are closer to actual behavior",
+   "concerns": [
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "No sampling variance or design-based uncertainty for observed, calibrated or bias quantities despite weighted multi-stage EVS samples",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Anchor values are judgmental and the uniform model implies within-category means that differ from them, especially in the open top category",
+   "concerns": [
+    "A.cardinal_scale"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Calibration is aggregate only, so the claim that the bias does not matter for explanatory models is not tested",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of the calibrated and uncalibrated retrocumulative shares at the monthly and weekly thresholds when latent annual attendance is a mixture of exact reporters at the anchor (point mass at 12 or 52) and a continuous remainder (log-normal or decreasing-density), reported through nearest-anchor rounding. Vary the point-mass share, the within-interval density shape (uniform, decreasing, log-uniform) and the top-category anchor; measure bias and RMSE of the uniform calibration against the raw shares and against a monotone-density nonparametric estimator for grouped data",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.model.mixture"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.distribution"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The weekly-threshold correction from 20.9 percent to 15.3 percent (5.6 percentage points) holds only if behavior is spread uniformly; with exact weekly attenders the calibrated value can be below the truth and the raw value closer, which would reverse CL2.",
+   "known": "Heaping and coarsening of frequency reports are established (Heitjan and Rubin 1990; Wright and Bray 2003) and grouped-data estimation by Turnbull-type nonparametric maximum likelihood exists, but the sign and size of the error of uniform-midpoint calibration under heaping is not given in the paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Identification of the latent share at or above a threshold from coded category reports under a family of reporting rules (nearest anchor, lower bound, heaped on anchor) using a validation subsample with exact counts (such as diary data): a latent-to-category misclassification matrix, a closed-form corrected estimator of the retrocumulative share, and the conditions under which uniform calibration equals it",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.distribution"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The 15.3 percent calibrated weekly share, and the statement that secularization is more advanced than uncorrected statistics show, depend on which reporting rule respondents follow; the validation-based estimator shows whether the correction direction is supported.",
+   "known": "Misclassification correction with validation data is standard (Buonaccorsi 2010; Carroll et al. 2006); whether the uniform midpoint model is a special case of it for point-coded frequency items is not shown in the paper."
+  },
+  {
+   "id": "Q3",
+   "text": "Design-based variance for the calibrated retrocumulative shares, the Bias and the error index with weights and stratified multi-stage design: since calibrated values are linear in weighted category shares, give the linearization variance, the delta-method variance for EI as a ratio, and the added variance from uncertainty in the anchor values; check coverage by Monte Carlo with replicate weights on EVS-like clustered samples with design effects",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.srs"
+   ],
+   "targets": [
+    "E.distribution"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3",
+    "L4"
+   ],
+   "stakes": "CL3 says differences in bias across waves (5.6 against 3.5 percentage points at the weekly threshold) and countries (0.9 in Denmark, 10.0 in Spain) do not change interpretation; without standard errors it is not known which of these differences exceed sampling noise.",
+   "known": "Linearization for ratios and functions of weighted proportions is standard (Sarndal, Swensson and Wretman 1992; Wolter 2007); applying it to the EI and to anchor uncertainty for point-coded frequency items is not in the paper."
+  },
+  {
+   "id": "Q4",
+   "text": "Consequence of point-coded versus calibrated frequency items as a covariate in regression: derive the bias of the OLS slope when the true attendance is replaced by its anchor under nearest-anchor rounding (neither classical nor Berkson error), the regression-calibration fix using category-conditional means, and simulate the size of the slope bias across the paper's anchors and a skewed latent attendance distribution",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L5"
+   ],
+   "stakes": "CL3 claims that explanatory conclusions are not changed by the bias, yet the calibration cannot be used at the unit level; if slope bias from anchor coding is large for skewed attendance, this conclusion fails for association studies with the item.",
+   "known": "Regression calibration for covariate measurement error is standard (Carroll et al. 2006) and rounding error in covariates is analysed in the grouped-data literature (Heitjan 1989); the case of non-equally spaced anchors with open top category is not treated in the paper."
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "paper_id": "smr-00491241261467930",
+ "doi": "10.1177/00491241261467930",
+ "short": "Parallelism of anchor-pair offsets as a reliability metric for word-embedding semantic axes, validated against survey ratings",
+ "reading_record": "claude/reading_records/smr-00491241261467930.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Parallelism, synonymy and antonymy as three embedding-based reliability metrics for anchor sets, derived from the analogy decomposition",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.latent"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "TEST.reliability",
+    "EST.text"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.unidimensional",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Google News word2vec embedding (public)",
+    "HathiTrust novels embedding (authors')"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Validation of the metrics against 39 dimensions of human semantic ratings, including a new N=1750 survey, over 39,000 simulated anchor sets",
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.cardinal_scale",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "New semantic differential survey N=1750 (restricted until release)",
+    "Smith-Lovin et al. 2019 Affect Control Theory ratings (public)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Practical uses: pair-level parallelism to debug anchors, vocabulary search for antonyms, interpretive bands and construction recommendations",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.text"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.unidimensional"
+   ],
+   "datasets": [
+    "Google News word2vec embedding (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Parallelism predicts axis accuracy better than synonymy or antonymy, and the latter add nothing after parallelism",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Parallelism outperforms 3CosAdd, 3CosMul, PC0 ratio and rank separation as predictor of accuracy",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Parallelism is an internal reliability measure analogous to Cronbach's alpha",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Parallelism bands (weak below 0.08, strong from 0.20) are usable interpretive heuristics",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "Parallelism-guided edits improve scale accuracy (colorfulness r = 0.368 to r = .496)",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Clustered standard errors with 39 clusters and heavily overlapping subsample draws; Model 5 SE = 0.004 conflicts with Models 1-4 SE and no test for differences in R2 between metrics",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Interpretive bands and the repaired colorfulness scale are tuned and checked on the same data, with no holdout",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L3",
+   "text": "Metrics assume a unidimensional axis; composite axes lower parallelism for reasons unrelated to unreliability",
+   "concerns": [
+    "A.unidimensional"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Human ratings used as gold standard are noisy means treated as interval-scaled, so accuracy mixes rating error with axis quality",
+   "concerns": [
+    "A.cardinal_scale"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Only two embeddings and one embedding algorithm; reliability across retrained embeddings not measured",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L6",
+   "text": "Inconsistent reported figures (anchor list minimum length 35 versus 36; SE of the same coefficient 0.067 versus 0.004)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Closed-form link between parallelism and the reliability of the mean-offset axis: under an offsets-equal-signal-plus-noise model in d dimensions, derive the expected cosine between the estimated axis and the latent axis as a function of parallelism p and number of pairs n (Spearman-Brown form), then check by simulation against the reported length effect and the choice of when adding pairs stops helping",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "TEST.reliability",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "CL3 asserts that parallelism is alpha-like only by analogy; a derived formula would show whether the length effect (beta = 0.274) and the bands (strong at 0.20 and above) follow from reliability theory or from something else.",
+   "known": "Spearman-Brown and alpha theory is standard (Lord and Novick 1968) and offset concentration was defined by Fournier et al. 2020, but the link to the accuracy of an averaged offset axis is not derived in the paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Parallelism of a composite axis: for an anchor set mixing k subdimensions with offset angles theta and mixture shares, derive expected parallelism and a rule (eigenvalue gap of the offset matrix, as in parallel analysis) that separates a low-parallelism composite from an unreliable single-dimension set; simulate with controlled subdimension angles, noise level and unequal pair counts, measuring misclassification of 'revise' versus 'split'",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "TEST.reliability",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.unidimensional"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The weak band (parallelism below 0.08) is read as grounds to revise anchors, but a valid composite such as old-new mixed with adult-child would also fall there; the rule decides when CL4 misleads.",
+   "known": "Alpha does not test unidimensionality (Sijtsma 2009) and PCA of offsets is used by Bolukbasi et al. 2016; no rule distinguishing composite from noisy sets is given in the paper."
+  },
+  {
+   "id": "Q3",
+   "text": "Small-cluster inference for the metric comparison: simulate anchor-set draws with the paper's structure (39 source lists, 250 overlapping subsets per strategy, strategy-specific lengths) under a null of equal predictive power, and compare coverage and size of CR1 clustered SEs, CR2 with Satterthwaite degrees of freedom and wild cluster bootstrap for the difference in R2 or standardized beta between parallelism and synonymy",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance.robust",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL1 rests on parallelism explaining over 25% of variance (R2 = 0.256 in Model 1) against 16% and 9% for synonymy and antonymy, reported without any interval; if clustered SEs with G = 39 are too small, the ranking could be less certain than reported.",
+   "known": "Cluster-robust inference with few clusters is studied by Cameron, Gelbach and Miller 2008 and Pustejovsky and Tipton 2018, but not for overlapping subsample designs of this kind."
+  },
+  {
+   "id": "Q4",
+   "text": "Disattenuation of accuracy for rating noise: simulate respondent-level semantic-differential ratings with dimension-specific rater variance and respondents per word (N=1750 split over 360 words), compute accuracy as correlation with sample mean ratings versus true means, and show how metric-accuracy correlations at the axis level change when accuracy is corrected using split-half reliability of the ratings",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "The N=39 correlation of parallelism with accuracy (r = 0.573 with Google News, r = 0.668 with HathiTrust) uses accuracies that include rating error that varies by dimension; correction could raise or lower the gap over synonymy (r = 0.363).",
+   "known": "Disattenuation for correlations with noisy criteria is classical (Spearman 1904; Lord and Novick 1968); it is not applied in semantic-axis validation studies, including this one."
+  }
+ ]
+}
