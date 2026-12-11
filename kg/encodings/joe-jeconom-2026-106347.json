@@ -1,0 +1,310 @@
+{
+ "paper_id": "joe-jeconom-2026-106347",
+ "doi": "10.1016/j.jeconom.2026.106347",
+ "short": "Double IVX estimator giving standard t-inference for panel predictive regressions with persistent regressors under large n and T",
+ "reading_record": "claude/reading_records/joe-jeconom-2026-106347.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Double IVX (DIVX): IVX estimation of the slope plus IVX estimation of the regressor's AR coefficient for analytical Nickell-Stambaugh bias correction, with N(0,1) inference across stationary to local-to-unity regressors",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.timeseries",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.panel",
+    "EST.iv",
+    "COMP.asymptotic",
+    "EST.variance.robust"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.ts_stationary",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Synthetic panels (self-generated)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Negative results: WG or IVX-WG based bias corrections cannot give unified inference when n/T tends to a positive constant",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "EST.panel"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.independent_units"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C3",
+   "text": "Application to predictability of global stock returns by valuation ratios with univariate and multivariate DIVX and a joint Wald test",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "EST.panel",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Wind composite indices and valuation ratios, 16 developed economies, monthly (vendor, proprietary)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "DIVX t-statistic is asymptotically standard normal in all five persistence modes when n/T tends to a constant in [0, infinity)",
+   "properties": [
+    "P.coverage",
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "DIVX inference is uniformly valid over the persistence parameter in a compact local-to-unity set",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "No unified inference is possible if either regression is estimated by WG when n/T tends to a positive constant",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "DIVX coverage is close to nominal 95% and power high in all simulated scenarios",
+   "properties": [
+    "P.coverage",
+    "P.power"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Valuation ratios have no individual predictive power for global returns once bias is removed, with joint marginal significance (Wald p-value 0.0522)",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Units are independent across i; cross-sectional dependence and interactive effects are not covered, yet the application uses 16 correlated national markets",
+   "concerns": [
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Tuning constants (c_z, theta, theta_1, bandwidth) are fixed and no sensitivity is shown; simulation grid has n/T^{3/2} at most 0.2",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Regressors are assumed observed without error and, in the multivariate extension, with diagonal own-lag dynamics, which leaves out measurement error and cointegrated regressors",
+   "concerns": [
+    "A.correct_spec",
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Condition on the relative growth of n and T is stated differently in Theorem 1, Remark 3 and Remark 8",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Empirical conclusion about spurious WG significance rests on theory, with no formal test and only one short 16-economy sample; Wald p-value 0.0522 reported without specification-search control",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C3"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Transfer to survey-based panels of areas: asymptotic bias and size of DIVX when both the regressor and the outcome are direct survey estimates, x_obs = x + u and y_obs = y + w, with sampling errors u, w serially correlated through rotation-group overlap (MA of order equal to the number of overlapping waves) and cross-correlated; derive the bias terms in the DIVX expansion and a corrected estimator that uses design-based variance and covariance of the sampling errors, with a simulation varying rotation overlap, sampling-error-to-signal ratio, and persistence",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.panel"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.known_sampling_variance",
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "DIVX is shown to give correct size only when x is observed exactly; for state-level or country-level survey indicators used to predict next-period outcomes (nowcasting from survey series) sampling error is attenuating and contaminates the IVX instrument, so the claimed unified N(0,1) inference (CL1) may not hold in survey panels.",
+   "known": "Errors-in-variables and attenuation in dynamic panels are studied (Griliches and Hausman 1986) and design-based small-area models use sampling-error covariances (Fay and Herriot 1979; Rao and Molina 2015); the interaction with persistent or near-unit-root regressors and IVX instruments is not covered in the paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Size of the DIVX t-test and Wald test when a common factor with heterogeneous loadings drives both x_{i,t} and e_{i,t+1}: simulation with n = 16 and T about 120, factor strength and persistence varied, comparing DIVX with a version using cross-section-robust (Driscoll-Kraay type) standard errors and with cross-sectionally demeaned data, plus a bound on the distortion in terms of factor loading variance",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.panel",
+    "EST.variance.robust"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The application reports univariate t-statistics from -0.0572 to -0.3142 in absolute size and a joint Wald = 7.7175 (p-value = 0.0522); if cross-sectional dependence among the 16 markets inflates the Wald statistic, the marginal joint significance claim (CL5) changes.",
+   "known": "Interactive-effects estimators for dynamic panels are in Moon and Weidner (2015, 2017) and Westerlund et al. (2017) handle some nonstationary factor structures; the behaviour of IVX-based bias-corrected inference under common factors is explicitly left out by the paper."
+  },
+  {
+   "id": "Q3",
+   "text": "Residual bias order and coverage of DIVX when n grows faster than T (n/T tends to infinity, for example n proportional to T^2 or T^3), as in household panels with thousands of units and 10 to 20 waves: expand the DIVX bias beyond the terms retained in Theorem 1, give the largest admissible growth of n for each persistence mode, and verify by simulation with n in a grid up to several thousand and T from 20 to 100, including the effect of the factor lambda that truncates at zero",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.panel"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.ts_stationary"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL1 is stated for n/T tending to a constant in [0, infinity) and is checked only up to n = 200 with T from 100 to 500, while Remark 8 mentions n/T^{3/2} tending to 0 for local unit roots; the answer fixes where the unified inference claim stops and whether survey panels with large n and short T are covered.",
+   "known": "Large-n-large-T bias orders for the WG autoregression are in Hahn and Kuersteiner (2002) and Hahn and Newey (2004) with n/T tending to a constant; the paper itself does not give the DIVX residual-bias order beyond that."
+  },
+  {
+   "id": "Q4",
+   "text": "Size of the multivariate DIVX Wald test when the regressors share a common stochastic trend (log EP, log DP, log SP all contain log price): characterise when the diagonal-R and nonsingular innovation covariance assumption fails under near-cointegration, give the limit of the Wald statistic under a singular long-run covariance, and a simulation with one common near-unit-root component and idiosyncratic stationary parts",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.model.timeseries"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.characterization"
+   ],
+   "relaxes": [
+    "A.strong_id"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The finding that the three ratios jointly predict returns at the 10% level (Wald = 7.7175, p-value = 0.0522) while each univariate t-statistic is small (maximum absolute 1.3676 in the multivariate fit) is exactly the pattern produced by near-collinear regressors, so the Wald p-value may be unreliable.",
+   "known": "IVX with cointegrated and mixed-root regressors is treated in time series by Phillips and Lee (2013) and Magdalinos and Phillips (2009); the panel DIVX extension with diagonal AR matrix has not been shown to cover near-cointegrated regressors."
+  }
+ ]
+}

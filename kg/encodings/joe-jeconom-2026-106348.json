@@ -1,0 +1,384 @@
+{
+ "paper_id": "joe-jeconom-2026-106348",
+ "doi": "10.1016/j.jeconom.2026.106348",
+ "short": "Jackknife K test for IV coefficients that is chi-square under weak identification and any number of instruments, combined with a sup-score test",
+ "reading_record": "claude/reading_records/joe-jeconom-2026-106348.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Jackknife K-statistic test for the structural parameter in a heteroskedastic IV model, valid under arbitrary identification strength and with the number of instruments fixed, proportional to n or much larger than n, given a consistently estimated nuisance slope rho(z)",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.timeseries"
+   ],
+   "methods": [
+    "EST.iv",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.exclusion",
+    "A.independent_units",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Gilchrist and Sands (2016) movie sales (public)",
+    "Angrist and Krueger (1991) (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Direct Gaussian approximation by a modified Lindeberg interpolation with a data-dependent smoothing parameter, giving chi-square limits without a CLT and an explicit rate for the infeasible statistic",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.independent_units"
+   ],
+   "datasets": [
+    "simulated Laplace DGP"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Thresholding combination of the JK test with the sup-score test, valid for any cutoff, to repair power loss against alternatives where the first-stage estimate has mean zero",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.decision",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.iv",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.exclusion",
+    "A.strong_id"
+   ],
+   "datasets": [
+    "simulated Laplace DGP"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Demonstration that first-stage F statistics on LASSO-selected instruments overstate identification strength and that post-selection t-inference can badly undercover",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.iv",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.strong_id"
+   ],
+   "datasets": [
+    "simulated weak first stage with 10 relevant and 55 technical instruments"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "JK(beta0) converges to a chi-square distribution under H0 uniformly over identification strength and number of instruments",
+   "properties": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The jackknife K test has nearly exact size in finite samples in all simulated regimes",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The test is consistent when the local power index diverges (d_x = 1, under Assumption 5.3(ii))",
+   "properties": [
+    "P.consistency",
+    "P.power"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "The thresholding test has asymptotic size alpha for any cutoff tau",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "JK and combination tests have higher power than jackknife AR, jackknife LM and sup-score tests near the null",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL6",
+   "text": "First-stage F statistics on LASSO-selected variables are misleading indicators of identification strength",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C4"
+  },
+  {
+   "id": "CL7",
+   "text": "Confidence intervals from inverting JK are narrower than sup-score and many-instrument intervals in two real datasets, and the gain comes from better first-stage estimates and uncorrelated scores",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Validity needs a consistent estimate of rho(z), shown only under approximate sparsity and sub-exponential tails; no simulation with a misspecified or inconsistent rho_hat",
+   "concerns": [
+    "A.correct_spec",
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "JK has trivial power when the expected first-stage estimate is zero; the sup-score combination only partly repairs this and consistency without Assumption 5.3(ii) is open",
+   "concerns": [
+    "P.power",
+    "P.consistency"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L3",
+   "text": "Observations are independent given instruments; clustering, weights and complex designs are not covered",
+   "concerns": [
+    "A.independent_units",
+    "A.srs"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Text-table inconsistencies: d_z values in the simulation text (10, 150) vs Table 4.1 (15, 45, 150), 'weak and strong identification' vs a table with weak identification only, a printed interval [0.936, 0.167] that is not an interval, and a row with 0.4 where 0.3 is expected",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Simulation evidence rests on one DGP family (Laplace errors, dense first stage); F-statistic demonstration uses a single design with 10 relevant instruments",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C4"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Cluster-robust jackknife K test for survey IV: with a hat matrix whose entries are zero within PSUs (leave-cluster-out ridge), prove that JK keeps its chi-square limit when scores are independent across PSUs but correlated within, with Horvitz-Thompson weights in eps and r, and give the Lindeberg-interpolation conditions (balanced design in effective clusters); verify by simulation with randomized mode assignment as instrument interacted with many covariates (d_z = 50 to 500), varying the number of PSUs, intraclass correlation, and weight dispersion, and measure size and power against the naive version",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.mode"
+   ],
+   "uses": [
+    "EST.iv",
+    "EST.variance",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units",
+    "A.srs"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "CL1 and the near-exact size in Table 4.1 hold only with independent observations given z; in a clustered weighted survey the denominator sum of eps^2*Pi_hat^2 ignores within-cluster score covariance, so size could exceed 0.05 by an amount that grows with intraclass correlation.",
+   "known": "Cluster-robust Anderson-Rubin and K tests exist for fixed d_z (Finlay and Magnusson 2009; Kleibergen 2005); a many-instrument cluster version with leave-cluster-out jackknife first stage is not in the paper and weights are not treated in Mikusheva and Sun (2021)."
+  },
+  {
+   "id": "Q2",
+   "text": "Post-selection first-stage F distribution: simulate the null (zero first stage) and weak first-stage laws of the F statistic computed on LASSO-selected instruments, varying d_z (10 to 500), n, number selected, and instrument correlation, and report the rejection rate of the F > 10 rule and a selection-adjusted critical value (or a data-splitting F) with its size",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.iv"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.strong_id"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL6"
+   ],
+   "resolves": [
+    "L5"
+   ],
+   "stakes": "CL6 rests on a single design with n = 1000; in the Gilchrist-Sands data the selected-instrument F statistics are 38.80, 25.86 and 20.95 while the full-set F is only 3.80, so whether F > 10 after selection carries any information depends on how the selected-F law varies with d_z.",
+   "known": "Post-selection inference shows selected-model statistics are inflated (Berk et al. 2013), and weak-instrument effective F rules exist (Montiel Olea and Pflueger 2013; Andrews, Stock and Sun 2019); a selected-F critical value for LASSO first stages is not tabulated in the paper."
+  },
+  {
+   "id": "Q3",
+   "text": "Theorem on fixed-alternative consistency of the jackknife K test without Assumption 5.3(ii) (E[Pi_hat] may be zero): characterize the set of beta for which asymptotic power equals size under heteroskedastic nonconstant rho(z), show when this set is a single point versus a manifold, and give the power of the thresholding test along that set as a function of the cutoff tau",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.iv"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.power"
+   ],
+   "relaxes": [
+    "A.strong_id"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL3 needs Assumption 5.3(ii), and the paper itself notes that against certain alternatives E[Pi_hat] is zero even under strong identification; the answer decides whether the 75th-quantile cutoff in the thresholding test can recover the power lost there.",
+   "known": "Constant-rho zero-power point is known for the K statistic (Kleibergen 2005; Andrews 2016) and Andrews, Moreira and Stock (2004) show consistency under strong identification; the heteroskedastic many-instrument case is left open in Remark 5.5."
+  },
+  {
+   "id": "Q4",
+   "text": "Power-optimal jackknife hat matrix: from the local noncentrality mu_infinity^2, derive the zero-diagonal H maximizing it for given Pi and Var(eta_i) under heteroskedasticity, compare with the jackknife ridge rule (degrees of freedom at most n/5), and evaluate by simulation the power loss of the n/5 rule with d_z = 150 and n = 200 and 500 as the first stage becomes denser or sparser",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.design",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.efficiency",
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [],
+   "stakes": "The power ranking in Figures 4.1 and 4.2 (JK above JAR, JLM and sup-score near the null) is produced with the ad hoc n/5 degrees-of-freedom ridge; the size of the margin that is due to this choice rather than to the JK construction is unknown.",
+   "known": "Chamberlain (1987) gives the efficient instrument under homoskedasticity and the paper notes that mu_infinity^2 is maximized at Pi_tilde = Pi then; the heteroskedastic zero-diagonal optimum and the cost of the n/5 rule are not derived."
+  },
+  {
+   "id": "Q5",
+   "text": "Weak-instrument-robust analysis of survey response mechanisms: show how the JK test can test the coefficient of a possibly mismeasured self-reported covariate when the many instruments are replicate measurements, administrative linkage variables or paradata interactions, by proving which of Assumptions 5.1 to 5.3 fail with classical versus differential misreporting and simulating size when the exclusion restriction E[eps|z] = 0 is violated by a small amount",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.sensitive"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.iv",
+    "TEST.sensitivity"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.truthful_reports",
+    "A.exclusion"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [],
+   "stakes": "The paper's intervals come from linear IV with exact measurement of x; in survey regressions with misreported covariates the instruments are many and weak, so the narrow JK intervals in Tables 3.2 and 3.3 could fail to cover once the exclusion restriction is mildly violated.",
+   "known": "Instrumental variable correction for measurement error with replicates is standard (Buonaccorsi 2010; Carroll et al. 2006); identification-robust tests that remain valid under many weak replicate-type instruments with small exclusion violations are not covered, though sensitivity methods for IV exist (Conley, Hansen and Rossi 2012)."
+  }
+ ]
+}

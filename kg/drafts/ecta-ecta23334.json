@@ -1,0 +1,184 @@
+{
+ "meta": {
+  "paper_id": "ecta-ecta23334",
+  "doi": "10.3982/ecta23334",
+  "title": "The Inference-Forecast Gap in Belief Updating",
+  "authors": ["Tony Q. Fan", "Yucheng Liang", "Cameron Peng"],
+  "journal": "Econometrica",
+  "date": "2026-07",
+  "source_url": "https://researchonline.lse.ac.uk/id/eprint/131071/4/ecta70054.pdf",
+  "source_version": "LSE Research Online repository copy, CC BY 4.0 (file header says published version, the fulltext index lists it as a submitted version); main text only, supplemental appendix not included; published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "Supplemental Appendix (Sections A to F and Tables A4, A7, A8, A11, A12, B1, B3, B4): regressions, robustness cuts, proof of Prediction 1, Less Similar treatment results not seen",
+   "Figures 1 to 4 (only captions in the text)",
+   "Table X layout: the 'No inference-forecast gap' row has a single printed value, so which column it belongs to is not clear from the extraction",
+   "Equation typesetting partly garbled in extraction (checked against surrounding text)"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "Do people react differently to the same signal when asked to infer an underlying state than when asked to revise a forecast of a future outcome, and what mechanism produces the difference?",
+  "Setup and estimand": "Within-participant online experiment. A 'firm' has a fixed unknown state (Good or Bad), signals (monthly stock price growth) are i.i.d. discretized normals with mean 100 under Good and 0 under Bad, with common SD sigma. In Inference people report Pr(G|s0); in Forecast Revision they report E(s1|s0). By the law of iterated expectations the forecast answer should equal the inference answer times 100 (the 'no inference-forecast gap' condition). Outcomes: classification of answers as under-, near-rational or overreaction relative to the Bayesian benchmark, and the average 'update' (movement from the prior in the signal direction). A second part develops a similarity-based attribute-substitution model of which nontarget statistic a person reports.",
+  "Data": "Prolific online participants, US only, with more than 100 prior tasks and 99% approval or better. Baseline N=279, 2144 observations (signal of 50 excluded); Deterministic Outcome N=100 (777 obs.); Binary Signal N=140 (1120 obs.); Nudge N=100 (750 obs.); More Similar N=86 (655 obs.). Eight DGPs per part (six symmetric priors with SD from 50 to 100, two asymmetric priors 80% and 20%). Average earnings $7.08 including a $5 base. Pre-registered (AEARCTR-0007006). Access level for the microdata not stated in the text (screenshots cited as Fan, Liang and Peng 2026a).",
+  "Methods": "Randomized order of DGPs and of parts (three feasible part orders); within-person comparison of Inference and Forecast Revision answers for the same DGP and same signal; classification into Underreaction, Near-rational (within 2.5 of benchmark) and Overreaction; participant-clustered standard errors; regression of absolute update on signal SD with signal-value and participant fixed effects; detection of modal answers (Nonupdate, Exact Representativeness, Naive Extrapolation); treatments Deterministic Outcome, Binary Signal, Nudge, More Similar, Less Similar; logit-type choice model over candidate statistics with a three-dimensional similarity measure (statistical measure, essential variable, conditioning event).",
+  "Assumptions (as stated or clearly required)": "- Participants understand the DGP (comprehension questions must be answered correctly, formulas given)\n- Signals are i.i.d. conditional on state and participants do not perceive autocorrelation (addressed by Deterministic Outcome)\n- Answers reflect belief-updating procedures, with incentives paid by distance to the Bayesian benchmark\n- Similarity aggregator is increasing and each dimension peaks at identity (Conditions 1 and 2)\n- Perceived precision of each candidate statistic is Gumbel distributed with location log of the similarity (Condition 3)\n- Participants cannot combine the candidate statistics into a better estimate",
+  "Evaluation design": "Same-DGP, same-signal comparison within person; robustness across eight DGPs, subsamples (answers inside [0, 100], correct-direction updates, correct reported priors), frames (stock price vs revenue), part orders; three diagnostics against 'implementation error' (Nudge treatment, correlation of biases across tasks, reaction to signal SD); mode frequencies compared across tasks and across the similarity-manipulating treatments.",
+  "Key results (with numbers)": "Baseline (Table IV): Inference 60.8% Underreaction, 15.2% Near-rational, 24.1% Overreaction, mean update 14.3 (0.7); Forecast Revision 39.7%, 6.4%, 53.9%, mean update 32.7 (2.0); rational update 23.3 (0.3). Deterministic Outcome: Inference mean update 13.4 (1.3), Forecast Revision 34.1 (3.5), rational 23.1 (0.4). Binary Signal: Inference 11.0 (0.9), Forecast Revision 14.2 (2.2), rational 18.7 (0.0); gap significant only at the 10% level. Nudge: Inference 10.1 (1.3), Forecast Revision 29.8 (3.0), Expectation Formation 14.7 (2.3); expectation-formation mistakes explain 23% of the gap. Correlation of overreaction between tasks is 0.07 at the round level and 0.12 at the participant level (0.27 and 0.25 in Nudge). Table IX: the coefficient on signal SD is -0.434 for the Bayesian benchmark, -0.163 (0.024) for Inference and -0.016 (0.056) for Forecast Revision. Modes (Table X): Nonupdate 29.7% in Inference vs 21.9% in Forecast Revision; Exact Representativeness 2.6% vs 20.3%; Naive Extrapolation 3.2% vs 11.9%; only 3.3% of answers fit no gap and no mode. Excluding observations with an Exact Representativeness or Naive Extrapolation answer shrinks the gap by 36%. More Similar: Inference modes Exact Representativeness 15.3% and Naive Extrapolation 18.3%; mean update 31.0 (4.0) in Inference vs 38.0 (3.7) in Forecast Revision, remaining gap p = 0.079.",
+  "Stated limitations": "- The experimental mapping from states to outcomes is deliberately simple; external validity to field settings is untested and discussed only suggestively\n- Bound salience and representational complexity plausibly contribute to the gap\n- A residual gap remains in More Similar, possibly from the temporal nature of the elicited statistic\n- The framework needs extending to substitute one component inside a known formula (Aina and Schneider case)\n- Additional decision rules beyond the three modes are not identified",
+  "Stated future work": "- Test external validity of the heuristics in field data\n- Identify further decision rules\n- Extend the similarity framework to other statistics (median, variance) and to formula-component substitution",
+  "Claims and support": "An inference-forecast gap exists: underreaction in Inference, overreaction in Forecast Revision | application | Tables IV, V, VII, VIII\nThe gap is not due to misperceived autocorrelation (hot hand) | application | Deterministic Outcome treatment, Table V\nThe gap is not due to implementation errors of infer-then-LoIE | application | Nudge (Table VIII), weak correlation 0.07 and 0.12, Table IX\nThe gap is largely driven by Exact Representativeness and Naive Extrapolation | application | Table X, 36% shrinkage\nSimilarity between target and nontarget statistics governs heuristic choice | argument for the logit result, application for the treatments | Result 1, Predictions 1 and 2 (proof in unseen appendix), Tables XII and XIII\nThe gap helps reconcile field under- and overreaction | argument | Section 6.3",
+  "Reader notes": "[reader note] Incentives pay by distance to the Bayesian or LoIE benchmark (quadratic loss, bonus probability), not by a proper scoring rule on realized outcomes. Reports are therefore tests of computing the benchmark, and a risk-neutral person who believes the benchmark is the 'correct' answer will report it; this is not an elicitation of subjective beliefs, which weakens the reading of mode answers as beliefs rather than answers to a puzzle.\n[reader note] The key statistic is a difference between two task-specific updates measured on the same persons. Standard errors are clustered by participant, which is right, but the paper runs many treatments, subsamples and regressions with no multiplicity control; the Binary Signal gap is only significant at the 10% level.\n[reader note] Classification into Near-rational uses a band of 2.5 chosen to cover a multiple of five, because answers heap on multiples of five and signals are discretized to multiples of 10. Category shares are therefore sensitive to rounding and noise in answers. Heaping in expectation questions is a known issue in survey data (Manski and Molinari 2010; Giustinelli, Manski and Molinari 2022).\n[reader note] Mode definitions are criteria on exact values and answers may fall in several modes. Nonupdate is defined as answer equal to the prior; a Bayesian answer coincides with the prior for signals near 50, so true Bayesians contaminate the Nonupdate mode. The mode shares are not estimates of a mixture with identified weights.\n[reader note] The similarity model leaves the aggregator and the dimension similarities unspecified. Shares in Result 1 identify only ratios of similarity to the baseline computation weight, so Prediction 1 conditions (tolerance ratios) involve unobservables and are hard to test directly; the empirical support is directional (modes rise or fall), which many models also predict (for example Ba, Bohren and Imas 2025; the attention model of BCGK+ 2025).\n[reader note] Text and tables: the exact reading of Table X's 'no inference-forecast gap' row is ambiguous (single number). Percentages in Table X are internally plausible only if that row counts in both tasks, which is not stated.\n[reader note] Part orders are not fully randomized (only three orders), and in most orders Inference precedes Forecast Revision; learning or carryover is possible although the order check is reported as having no qualitative effect.\n[reader note] Survey relevance: the same split between a state probability and a point expectation exists in household expectation surveys (probability bins and a point forecast on the same variable). The paper's design suggests elicitation format alone can move the reported expectation; the experiment uses an opt-in online panel with no weights, so it gives no population estimate."
+ },
+ "enc": {
+  "short": "Within-person online experiment showing underreaction in inference but overreaction in forecast revision on the same signals, explained by heuristics chosen via similarity to the target statistic",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Within-person experimental evidence that belief updating differs between inferring a state and revising a forecast under the same information environment, with robustness treatments and tests against implementation error",
+    "error_source": ["MEAS.instrument"],
+    "structure": ["S.experiment"],
+    "regime": ["R.nonprobability"],
+    "methods": ["EVAL.experiment", "EST.panel", "EST.variance.robust"],
+    "estimands": ["E.effect"],
+    "assumptions": ["A.random_assignment", "A.truthful_reports", "A.no_carryover"],
+    "datasets": ["Prolific online experiment, Baseline N=279 and four further treatments (access not stated)"]
+   },
+   {
+    "id": "C2",
+    "text": "Similarity-based attribute-substitution framework with a logit choice rule that predicts the frequency of modal heuristic answers and how it changes with framing",
+    "error_source": ["MEAS.instrument"],
+    "structure": ["S.latent"],
+    "regime": ["R.nonprobability"],
+    "methods": ["EST.model.mixture", "THEORY"],
+    "estimands": ["E.parameter"],
+    "assumptions": ["A.homogeneous", "A.proxy_valid"],
+    "datasets": ["Prolific online experiment, More Similar treatment N=86 (access not stated)"]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "Participants underreact in Inference but overreact in Forecast Revision to the same signals",
+    "properties": ["P.validity"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "The gap is not explained by misperceived autocorrelation, complexity-induced errors in applying infer-then-LoIE, or bound salience alone",
+    "properties": ["P.causal"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL3",
+    "text": "The gap is largely driven by Exact Representativeness and Naive Extrapolation answers in Forecast Revision",
+    "properties": ["P.validity"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL4",
+    "text": "Greater similarity between a nontarget statistic and the target statistic raises the frequency of using it as the answer",
+    "properties": ["P.causal"],
+    "evidence": "proof",
+    "status": "asserted",
+    "contribution": "C2"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Opt-in online panel with simple state-to-outcome mapping; no weights and no field validation",
+    "concerns": ["P.generalizability"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "Modal heuristics are defined by exact-value criteria, may overlap, and can be contaminated by true Bayesian answers and by rounding, so mode shares are not identified mixture weights",
+    "concerns": ["P.classification_error", "A.no_classification_error"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "Similarity aggregator and dimension similarities are unspecified, so the tolerance-ratio conditions of Predictions 1 and 2 involve unobservables and the framework is not shown to be identified from mode frequencies",
+    "concerns": ["P.identifiability"],
+    "contribution": "C2"
+   },
+   {
+    "id": "L4",
+    "text": "Incentives reward closeness to the benchmark rather than a proper scoring rule, so reports may measure benchmark computation rather than beliefs",
+    "concerns": ["A.truthful_reports"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L5",
+    "text": "Evidence that biases in the two tasks are unrelated rests on correlations of 0.07 and 0.12 without a benchmark for what noise alone would produce; many treatments and subsamples are reported without multiplicity control",
+    "concerns": ["P.test_validity", "P.reporting"],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Identification and estimation of a finite-mixture model of response types (Bayesian-with-noise, Nonupdate at the prior, Exact Representativeness at 0 or 100, Naive Extrapolation at the signal) from paired Inference and Forecast Revision answers by the same respondent, using the LoIE restriction as an over-identifying cross-item moment and allowing heaping on multiples of 5. Deliver an identification theorem (conditions on the noise distribution and on variation in the signal that separate the Bayesian component from the point masses) and a Monte Carlo study of the bias of the exact-match mode shares against the mixture-weight MLE when the true Bayesian answer coincides with the prior near the signal 50 and answers are rounded.",
+    "structure": ["S.identification"],
+    "error_source": ["MEAS.instrument"],
+    "uses": ["EST.model.mixture", "EVAL.simulation"],
+    "proves": ["P.identifiability", "P.classification_error"],
+    "relaxes": ["A.no_classification_error"],
+    "targets": ["E.parameter"],
+    "tests": ["CL3"],
+    "resolves": ["L2"],
+    "stakes": "CL3 says the gap shrinks by 36% when observations with Exact Representativeness or Naive Extrapolation answers are excluded and that Nonupdate is 29.7% of Inference answers; if exact-match shares are biased by Bayesian answers coinciding with the prior and by rounding, the share of the gap attributed to each heuristic changes.",
+    "known": "Mixture and heaping models for focal expectation answers exist (Manski and Molinari 2010; Giustinelli, Manski and Molinari 2022; Bruine de Bruin et al. 2000 on 50 percent answers); the paper reports only exact-criterion shares and a relaxed-criterion table (Table B3, unseen), not a mixture with identified weights."
+   },
+   {
+    "id": "Q2",
+    "text": "Transfer to household expectation surveys: for a respondent who answers both a probability item on a state (for example high versus low inflation regime) and a point-forecast item on a variable whose conditional mean is known given the state, state the conditions under which the LoIE cross-item restriction identifies and corrects focal-answer contamination (copying the prior or previous wave, boundary answers, repeating the last observed value) in the mean point forecast, and show by simulation how much a population-weighted mean forecast and an excess-sensitivity regression coefficient are biased when such contamination depends on question format and on survey weights.",
+    "structure": ["S.estimation"],
+    "error_source": ["MEAS.instrument", "MEAS.mode"],
+    "uses": ["EST.meas_error", "EST.model.mixture", "EST.weight"],
+    "proves": ["P.consistency", "P.identifiability"],
+    "relaxes": ["A.truthful_reports", "A.independent_units"],
+    "targets": ["E.prediction"],
+    "tests": [],
+    "resolves": ["L1", "L4"],
+    "stakes": "The paper's suggestion that elicitation framing moves overreaction in survey expectations (mean updates 14.3 versus 32.7 in Baseline) is shown on an unweighted opt-in sample; a corrected, weighted estimator would show whether the format effect survives in probability samples of households.",
+    "known": "Probabilistic expectations with rounding are handled in survey economics (Manski and Molinari 2010; Delavande 2014 review) and measurement error in expectations by validation or replicate items (Buonaccorsi 2010); using a cross-item iterated-expectations restriction as an identifying moment under a complex design has not been worked out."
+   },
+   {
+    "id": "Q3",
+    "text": "Null distribution of the paper's two diagnostic statistics under an infer-then-LoIE agent with noise: simulate Forecast Revision answers as 100 times the observed Inference answer plus noise calibrated to the dispersion of standalone Expectation Formation errors (Figure 3), using the paper's eight DGPs, signal draws, heaping at multiples of 5 and the 2.5 classification band; record the round-level and participant-level correlation of overreaction indicators and the coefficient on signal SD in equation (8) with signal and participant fixed effects.",
+    "structure": ["S.uncertainty"],
+    "error_source": ["MEAS.instrument"],
+    "uses": ["EVAL.simulation", "EST.variance.robust"],
+    "proves": ["P.test_validity"],
+    "relaxes": [],
+    "targets": ["E.effect"],
+    "tests": ["CL2"],
+    "resolves": ["L5"],
+    "stakes": "CL2 rests on correlations of 0.07 and 0.12 and a Forecast Revision SD coefficient of -0.016 (0.056) versus -0.163 for Inference; if a noisy infer-then-LoIE agent already yields correlations near 0.07 and an SD coefficient indistinguishable from -0.016, these diagnostics do not rule out implementation error.",
+    "known": "The authors show in an appendix quantitative exercise that expectation-formation errors cannot match average overreaction (unseen), but the paper gives no benchmark distribution for the correlation or SD-coefficient diagnostics; attenuation of correlations of binary classifications by noise is general knowledge (Spearman 1904 on attenuation)."
+   },
+   {
+    "id": "Q4",
+    "text": "Identification content of the similarity model: derive which functions of the similarity values and the baseline computation weight are identified from the answer shares in two or more tasks under Result 1 (shares are similarity over weight plus the sum of similarities), state whether the tolerance-ratio condition of Prediction 1 is testable from observed mode frequencies alone, and give a counterexample in which a rival attention model (Bayes applied to attended features) produces the same directional predictions for Predictions 1 and 2.",
+    "structure": ["S.identification"],
+    "error_source": [],
+    "uses": ["THEORY", "EST.model.mixture"],
+    "proves": ["P.identifiability", "P.characterization"],
+    "relaxes": ["A.homogeneous"],
+    "targets": ["E.parameter"],
+    "tests": ["CL4"],
+    "resolves": ["L3"],
+    "stakes": "CL4 rests on mode frequencies rising in More Similar (Exact Representativeness 15.3%, Naive Extrapolation 18.3% in Inference); if shares identify only ratios and rival models predict the same direction, the treatment cannot distinguish similarity-based substitution from attention-based explanations.",
+    "known": "Logit shares identify only ratios relative to a normalization (McFadden 1974); the paper compares its model to Ba, Bohren and Imas (2025) and BCGK+ (2025) verbally, with no formal observational-equivalence result."
+   }
+  ]
+}
+}

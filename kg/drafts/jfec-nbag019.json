@@ -1,0 +1,351 @@
+{
+ "meta": {
+  "paper_id": "jfec-nbag019",
+  "doi": "10.1093/jjfinec/nbag019",
+  "title": "Neural-Network Volatility Forecasting",
+  "authors": [
+   "Chen Liu",
+   "Minh-Ngoc Tran",
+   "Chao Wang",
+   "Richard Gerlach",
+   "Robert Kohn"
+  ],
+  "journal": "Journal of Financial Econometrics",
+  "date": "2026-07-07",
+  "source_url": "https://arxiv.org/pdf/2309.02072",
+  "source_version": "arXiv preprint v6 (submitted version, 20 Feb 2025); published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "figures 1-7 not visible in text (scaling curves, news impact curve, ES forecast plots)",
+   "appendices A.1-A.6 (summary statistics, GARCH parameter Table A.3, residual analysis, training configuration) not in the text file",
+   "several citations are empty in the extracted text"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "Does training one neural volatility model on a large pool of stock return series (global training) beat per-stock (local) training of neural nets and of GARCH-type models, and how do pool size and diversity matter?",
+  "Setup and estimand": "Daily demeaned returns y_t = sigma_t eps_t with Gaussian errors; sigma_t is a function of past returns only. Local training fits parameters per series; global training fits one parameter set by minimising the pooled Gaussian negative log-likelihood over N series. Targets are one-day-ahead volatility, VaR and ES forecasts, judged out of sample by NLL, quantile loss, an asymmetric-Laplace joint VaR/ES loss and the Model Confidence Set.",
+  "Data": "Daily closing prices of more than 12000 stocks from 10 exchanges, Reuters Refinitiv Workspace, 1 January 2014 to 1 January 2024; 11,771 stocks kept after requiring at least 1,260 training observations. Split 60/20/20: training 2014-2019, validation 2020-2021, test 2022-2023; 10,240 series for training and supervised evaluation, 1,531 held out as unseen (zero-shot), plus 10,000 random artificial portfolios. Access: proprietary vendor data; a pre-trained model is on GitHub.",
+  "Methods": [
+   "Basic RNN, LSTM and GRU volatility networks with ReLU output, about 500 parameters each (21, 12 and 10 hidden units)",
+   "GARCH(1,1), GJR and EGARCH baselines, local and global",
+   "Data scaling: training set size doubled from 10 to 10,240 series, other settings fixed",
+   "Group-specific versus size-matched random diverse training sets by country and industry",
+   "Temporal importance by shortening the input window and measuring NLL change",
+   "News impact curve by simulation, outlier injection experiment, 10,000 random portfolios"
+  ],
+  "Assumptions (as stated or clearly required)": [
+   "Series share common volatility patterns but are modelled as independent; the likelihood treats stocks as independent",
+   "Gaussian conditional errors in the training loss",
+   "Test-period behaviour resembles training-period behaviour well enough for a fixed network (no retraining)",
+   "Stocks with at least five years of training data represent the stocks of interest, including newly listed ones",
+   "Stylised volatility facts are learned from pooled data rather than imposed"
+  ],
+  "Evaluation design": "Out-of-sample one-day-ahead forecasts for 2022-2023. Supervised evaluation uses only the 10 series of the smallest training set; zero-shot uses the 1,531 unseen series. Local econometric baselines are re-estimated daily on an expanding window from 2014; the universal LSTM uses a rolling 252-day window and no retraining. Model Confidence Set at the 5% level per stock or portfolio. A single run per training-set size is reported; no repetition over random draws or seeds is shown.",
+  "Key results (with numbers)": [
+   "Local models (Table 1, average NLL): GARCH 2.261, RNN 2.273, GRU 2.269, LSTM 2.266; win rates against GARCH 17%, 29% and 32%. The text says the best NN beats GARCH in only 34% of stocks.",
+   "Global GARCH is worse than local GARCH even when trained on 10 series and parameters stabilise beyond 160 series; global NNs overtake local ones once the training set reaches 40 series.",
+   "Table 2: size-matched diverse global model beats group-specific model for most groups, e.g. China 2.291 vs 2.287 with 3469 stocks, Financials 2.215 vs 2.169 with 1202 stocks; Japan is reversed, 1.950 vs 1.951.",
+   "Table 3 (average over 11,771 stocks): NLL GARCH 2.259, GJR 2.253, EGARCH 2.247, local LSTM 2.278, universal LSTM 2.229; QLoss 1% 0.102, 0.096, 0.094, 0.113 and 0.082; JointLoss 2.5% 3.002, 2.987, 2.973, 3.083 and 2.795.",
+   "Table 4 (MCS inclusion counts): universal LSTM NLL 8794 with mean p-value 0.685, against GARCH 2023 (0.106) and local LSTM 2773 (0.170).",
+   "Training 10,240 local LSTMs takes 1382.4 minutes versus 5.3 minutes for one universal model.",
+   "Table 6 (portfolios): NLL GARCH 1.631, EGARCH 1.622, universal LSTM 1.614; Table 7 universal LSTM NLL inclusion 9151 of 10,000 with mean p-value 0.807.",
+   "Table 5: universal NLL improvement over GARCH 2.362 in 2020 (average std 3.266), 1.546 in 2021, 1.698 in 2022 and 1.030 in 2023 (2.149).",
+   "Temporal importance concentrates in the past four months; observations older than twelve months matter little."
+  ],
+  "Stated limitations": [
+   "A random-effects GARCH that would allow stock-specific variation is mentioned but not pursued",
+   "Future work suggested on mixing asset classes"
+  ],
+  "Stated future work": [
+   "Combine financial series across asset classes",
+   "Random-effects or partially pooled GARCH coupled with global training"
+  ],
+  "Claims and support": [
+   "Local NNs underperform GARCH on average | application | Table 1, Table 3",
+   "Global GARCH degrades as more series are pooled while global NNs improve | application | Figures 2 and 3, Table A.3",
+   "Diverse training sets beat homogeneous groups of the same size | application | Table 2",
+   "Universal LSTM with 12 months of input beats local baselines for stocks and portfolios, significantly | application | Tables 3, 4, 6, 7",
+   "Global NN learns leverage effect and is robust to outliers | application | news impact curve, one artificial outlier in one stock",
+   "Stocks can be treated as homogeneous for NN modelling | argument | inferred from zero-shot gains",
+   "Global NNs forecast newly listed stocks well | argument | inferred from unseen stocks with long histories"
+  ],
+  "Reader notes": [
+   "[reader note] Text says the LSTM beats GARCH in 34% of stocks; Table 1 prints 32%. Table 1 NLL for local GARCH is 2.261 and local LSTM 2.266 but Table 3 gives 2.259 and 2.278 for the same 11,771 stocks (expanding windows versus a fixed fit), and the paper does not say why they differ.",
+   "[reader note] Claims of 'statistically significant' improvements rest on average losses and per-stock Model Confidence Set counts; no standard error of the average loss difference is given. All stocks share the same test dates, so cross-sectional dependence from common market shocks makes the effective sample far below 11,771 (Driscoll and Kraay 1998; Diebold and Mariano 1995 is single series).",
+   "[reader note] 11,771 stocks times five losses are tested at 5% in the MCS with no multiplicity control, and inclusion counts are not independent across stocks.",
+   "[reader note] The comparison is not like for like: econometric baselines are refit daily on all history, the universal LSTM is fixed with 252 days of input, and the Gaussian NLL training loss is also the headline metric. The GARCH baseline is not allowed any partial pooling or stock-specific correction, so the heterogeneity explanation for global GARCH failure is not separated from the lack of a hierarchical benchmark (cf. Hansen and Lunde 2005 who find GARCH(1,1) hard to beat).",
+   "[reader note] Data scaling curves use one training draw per size and one seed (no spread shown); differences such as Japan 1.950 vs 1.951 in Table 2 cannot be read without variability.",
+   "[reader note] The claim for newly listed stocks is inferred from stocks that satisfy the 1,260-observation training requirement; real IPOs and delistings are excluded (survivorship and selection).",
+   "[reader note] Table 5 mixes validation years 2020 and 2021 with test years, and the column called percentage NLL improvement shows values of the same order as the levels; the definition is unclear. The outlier analysis is a single injected shock in one stock.",
+   "[reader note] Survey use: the method is a pooled recurrent predictor trained on many related short series, close to the small-area time-series forecasting and nowcasting setting, but the target series there are direct estimates with sampling error, not exact returns."
+  ]
+ },
+ "enc": {
+  "short": "Global (pooled) training of neural volatility models on 10,000+ stocks outperforms local GARCH and local NNs, including zero-shot on unseen stocks and portfolios",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Global training of RNN/LSTM/GRU volatility models and a data-scaling and diversity study against local and global GARCH, GJR and EGARCH",
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.robustness"
+    ],
+    "regime": [
+     "R.timeseries"
+    ],
+    "methods": [
+     "EST.model.ml",
+     "EST.model.timeseries",
+     "EVAL.forecast"
+    ],
+    "estimands": [
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.ts_stationary",
+     "A.gaussian"
+    ],
+    "datasets": [
+     "Refinitiv daily closing prices, 11,771 stocks, 2014-2024 (proprietary)"
+    ]
+   },
+   {
+    "id": "C2",
+    "text": "Universal LSTM: zero-shot forecasts with 12 months of input for unseen stocks and random portfolios, with model-interpretation checks",
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.timeseries"
+    ],
+    "methods": [
+     "EST.model.ml",
+     "EVAL.forecast"
+    ],
+    "estimands": [
+     "E.prediction",
+     "E.distribution"
+    ],
+    "assumptions": [
+     "A.ts_stationary"
+    ],
+    "datasets": [
+     "Refinitiv daily closing prices, 11,771 stocks, 2014-2024 (proprietary)"
+    ]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "Globally trained NNs beat local NNs and econometric baselines, while local NNs do not beat GARCH",
+    "properties": [
+     "P.generalizability"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "Global GARCH worsens with pool size while global NNs improve; diverse pools beat homogeneous groups",
+    "properties": [
+     "P.generalizability"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL3",
+    "text": "Universal LSTM gives statistically significant improvements in VaR/ES for stocks and portfolios with only 12 months of data, including unseen stocks",
+    "properties": [
+     "P.test_validity",
+     "P.generalizability"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "Global NN captures leverage and is robust to outliers with fast recovery",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "No standard errors or dependence-robust tests for average loss differences; all stocks share the same test dates and the Model Confidence Set is run on 11,771 stocks without multiplicity control",
+    "concerns": [
+     "P.test_validity",
+     "A.independent_units"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L2",
+    "text": "Stocks need at least 1,260 training observations, so the claim for newly listed stocks is untested on real short histories (selection)",
+    "concerns": [
+     "A.ignorable"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L3",
+    "text": "Global GARCH is the only pooled econometric benchmark; no partially pooled or random-effects volatility model, so heterogeneity explanation is not isolated",
+    "concerns": [
+     "A.correct_spec"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L4",
+    "text": "Reporting inconsistencies: 34% in text against 32% in Table 1; local GARCH and LSTM NLL differ between Tables 1 and 3; unclear definition of Table 5 improvement",
+    "concerns": [
+     "P.reporting"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L5",
+    "text": "Scaling curves come from a single training draw and seed per size; no variability across draws shown",
+    "concerns": [
+     "P.stability"
+    ],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Coverage of the cross-stock average loss-difference interval used to declare the universal LSTM better than GARCH, simulated with a one-factor DGP: returns with common market volatility shocks and idiosyncratic GARCH noise, N from 100 to 10,000 series, T=500 test days, varying the factor loading; compare naive across-stock standard errors, date-clustered and Driscoll-Kraay standard errors, measuring coverage and size of the test that mean loss difference is zero",
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [],
+    "uses": [
+     "EST.variance.robust",
+     "EVAL.forecast"
+    ],
+    "proves": [
+     "P.coverage",
+     "P.test_validity"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L1"
+    ],
+    "stakes": "The paper calls the gain significant on the basis of average NLL 2.229 for the universal LSTM against 2.247 for EGARCH over 11,771 stocks with no standard error; if effective sample size is the number of days not stocks, the claim may not hold.",
+    "known": "Diebold-Mariano (1995) handles one series and Driscoll-Kraay (1998) handles panels with common shocks; neither has been applied to cross-stock pooled forecast comparisons with the Model Confidence Set, and the paper gives no such check."
+   },
+   {
+    "id": "Q2",
+    "text": "Out-of-sample loss of pooled GARCH(1,1) versus local and partially pooled (hierarchical shrinkage) GARCH when parameters (alpha_n, beta_n, omega_n) are drawn from a population with dispersion tau and series length T; derive the pseudo-true parameter of the pooled QMLE and a simulation locating the (tau, T) region in which each of local, pooled and shrinkage forecasts wins",
+    "structure": [
+     "S.estimation"
+    ],
+    "error_source": [],
+    "uses": [
+     "EST.model.multilevel",
+     "EST.model.timeseries"
+    ],
+    "proves": [
+     "P.efficiency"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L3"
+    ],
+    "stakes": "The paper reads global GARCH deterioration with pool size as proof that series are too heterogeneous for parsimonious models and says a random-effects GARCH is not pursued; a shrinkage benchmark that beats both local and pooled GARCH would change the stated gap between NNs and econometric models in CL1.",
+    "known": "Pooled QMLE converges to a pseudo-true value under misspecification (White 1982) and shrinkage beats both extremes for exchangeable parameters (James and Stein 1961; Efron and Morris 1973); this exact volatility comparison is not in the paper."
+   },
+   {
+    "id": "Q3",
+    "text": "Transfer to small-area time series: a global recurrent forecaster trained across D domains of monthly direct survey estimates versus Rao-Yu (1994) area-level time-series model, simulated with a latent AR(1) domain signal with heterogeneous coefficients, heteroskedastic sampling errors with serial correlation from a rotating panel, D from 20 to 2000 and series length from 24 to 120 months; measure MSE for the latent domain value, with and without the estimated sampling variance as an input",
+    "structure": [
+     "S.estimation"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "EST.sae",
+     "EST.model.ml"
+    ],
+    "proves": [
+     "P.efficiency"
+    ],
+    "relaxes": [
+     "A.known_sampling_variance",
+     "A.ts_stationary"
+    ],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [],
+    "resolves": [],
+    "stakes": "If the data-scaling effect found for returns, where global NNs beat local ones once 40 series are pooled, carries over, short domain series from national surveys could be forecast without model-specific fitting; if sampling error breaks it, direct-estimate based nowcasts would be biased towards noise.",
+    "known": "Time-series area-level models borrow strength across domains (Rao and Yu 1994; Pfeffermann and Burck 1990) with known sampling variances; pooled neural predictors trained on noisy direct estimates are not established in survey statistics."
+   },
+   {
+    "id": "Q4",
+    "text": "Selection bias of the zero-shot claim for newly listed stocks: simulate a universe in which volatility depends on listing age (elevated, decaying after IPO) and delisting is related to volatility, train the universal LSTM only on series with at least 1,260 observations, and measure NLL against local GARCH for series with 252 to 504 days of history as the share of young stocks varies",
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [
+     "REP.selection.frame"
+    ],
+    "uses": [
+     "EVAL.forecast",
+     "EST.model.ml"
+    ],
+    "proves": [
+     "P.generalizability"
+    ],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L2"
+    ],
+    "stakes": "The paper concludes that the universal model suits newly listed stocks with 12 months of data, yet training and unseen stocks all had at least 1,260 training observations; the 2.229 versus 2.247 gain may reverse in an age-dependent universe.",
+    "known": "Survivorship and left truncation are known in asset-pricing samples (Brown, Goetzmann, Ibbotson and Ross 1992); their effect on pooled NN transfer to short histories is not tested in the paper."
+   }
+  ]
+ }
+}

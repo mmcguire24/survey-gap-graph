@@ -1,0 +1,296 @@
+{
+ "paper_id": "srm-v20i2-excellent-very-good-fair-the-inf",
+ "doi": "10.18148/srm/2026.v20i2.8472",
+ "short": "Randomized web-probing experiment comparing four German SRH five-point scales: unbalanced ISSP scale gives better mean health; themes are alike, tone differs by position",
+ "reading_record": "claude/reading_records/srm-v20i2-excellent-very-good-fair-the-inf.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Randomized comparison of four existing German SRH response scales (one unbalanced, three balanced) on answer distribution, mean, top and midpoint responding",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.effect",
+    "E.distribution"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.cardinal_scale"
+   ],
+   "datasets": [
+    "GESIS web probing SRH experiment 2019, Respondi panel (access not stated)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Web probing with coded open-ended answers to compare the health aspects and tone respondents associate with the same labels in different scale positions",
+   "error_source": [
+    "MEAS.instrument.evaluation",
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.cognitive",
+    "EVAL.qualitative",
+    "TEST.reliability"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.proxy_valid",
+    "A.invariance"
+   ],
+   "datasets": [
+    "GESIS web probing SRH experiment 2019, Respondi panel (access not stated)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Answer distributions differ significantly between the unbalanced ISSP scale and the three balanced scales (chi2 (12) = 89.21)",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The unbalanced scale with three good-health options yields a more positive self-assessment, a comparative bias (ISSP mean 2.83 versus 2.43, 2.29, 2.46)",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The balanced scales also differ from one another (H1a rejected: ESS vs ALLBUS p = 0.027, GESIS Panel vs ALLBUS p < 0.044)",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Respondents consider similar health aspects whichever scale they answer (chi2 (42) = 44.02, p = 0.386)",
+   "properties": [
+    "P.validity",
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Respondents use both verbal label and scale position to map health to a category, as very good has a negative tone for 16% of ISSP respondents but none as top option",
+   "properties": [
+    "P.validity",
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Category means compared across scales with different numbers of positive categories and no health anchor, so comparative bias is not identified as a latent shift",
+   "concerns": [
+    "A.cardinal_scale",
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Tone and theme comparisons conditional on the chosen category compare different respondent subsets across arms, a post-treatment conditioning",
+   "concerns": [
+    "A.random_assignment"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Opt-in panel without weights, younger than the population; label effects may be heterogeneous by age and sex, so population transport is untested",
+   "concerns": [
+    "A.ignorable",
+    "A.homogeneous"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "13% probe item nonresponse and analysis of the first code only; non-significant theme differences are read as equivalence with low power in sparse cells",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Reporting inconsistencies: 11 core themes versus 14 codes, p-value wording differing between text and Table 3, uncorrected pairwise chi-square tests, raw-agreement reliability",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L6",
+   "text": "Single German-language context; translation of excellent and fair not equivalent across languages",
+   "concerns": [
+    "A.invariance"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Identification result for the arm contrast in latent health when each scale is a monotone threshold map of one common latent health distribution under randomization: show that arms identify the latent distribution only up to the unknown thresholds, derive sharp bounds on the difference in mean latent health (and on the equated ISSP-to-balanced score map) as a function of an assumed range for category spacing, and state when the sign of the mean difference is robust (first-order dominance of category distributions)",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.partialid",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.distribution"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The claim of comparative bias rests on ISSP mean 2.83 versus 2.43, 2.29 and 2.46; if category spacing can differ across scales the bound could contain zero, so the bias claim and the harmonization advice would not follow from the arm contrast.",
+   "known": "Ordinal comparisons can reverse under monotone transformations (Bond and Lang 2019; Schroeder and Yitzhaki 2017) and observed-score equating for SRH is proposed in Singh 2022; sharp bounds with randomized scale arms and arm-specific thresholds are not worked out in the paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Closed-form comparison of the share of negative-tone probe answers among respondents choosing very good as second option (ISSP) versus top option, in a threshold model where tone depends only on latent health and the label has no interpretive effect; show how large a composition-only gap can be as a function of the threshold shift and of the density of latent health, and give a test that separates it from a true interpretive effect using randomization",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "uses": [
+    "EST.model.latent",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.random_assignment"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL5 and the conclusion that labels are not independent of position rest on 16% negative tone for very good on ISSP versus none on the other scales; if composition alone can produce such a gap the paper's rejection of a label-only reading is not shown.",
+   "known": "Conditioning on a post-treatment variable is known to bias contrasts (Frangakis and Rubin 2002; Rosenbaum 1984), but the specific composition gap for scale-position effects in web probing has not been derived."
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of the power of the chi-square test of theme distributions by scale (15 categories, arms of about 400, first code only) against realistic alternatives where a label shifts theme frequencies for some categories, versus a multinomial-regression or permutation test using all codes per respondent; design: vary effect size, number of themes, use of multiple codes; measure power and type I error",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.permutation"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "CL4 (no differences in aspects, chi2 (42) = 44.02, p = 0.386) is the paper's main finding on comparability; if power against modest shifts is low then the finding is not evidence of comparability.",
+   "known": "Low power of omnibus chi-square tests with sparse multinomial cells is standard (Cohen 1988; Agresti 2013); the power of this particular coded-probe design has not been evaluated."
+  },
+  {
+   "id": "Q4",
+   "text": "Variance estimator and coverage simulation for an equipercentile or ordered-probit equating map from one SRH scale to another when the split-ballot arms are drawn from a complex design (stratified clustered sample with nonresponse weights): derive a linearization or replicate-weight variance of the equated score at each category, and compare coverage with the SRS bootstrap used in equating practice",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.instrument",
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "EST.variance",
+    "EST.weight"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.srs",
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.distribution"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The paper recommends equating to harmonize SRH across surveys but its mean gaps (0.39, 0.54, 0.37) come from an unweighted opt-in sample; without a design-valid variance, an equated score from a national survey would carry unstated uncertainty.",
+   "known": "Equating standard errors are derived for simple random or independent samples (Kolen and Brennan 2014; von Davier et al. 2004); design-based variance for equating with survey weights is not established in the paper."
+  }
+ ]
+}

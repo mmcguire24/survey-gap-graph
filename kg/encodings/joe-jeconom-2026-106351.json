@@ -1,0 +1,278 @@
+{
+ "paper_id": "joe-jeconom-2026-106351",
+ "doi": "10.1016/j.jeconom.2026.106351",
+ "short": "Exact Gaussian ML and optimal discrete-sample forecasts for the fractional OU process, with long-span asymptotics continuous in the Hurst parameter",
+ "reading_record": "claude/reading_records/joe-jeconom-2026-106351.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Closed-form autocovariance of discretely sampled fOU and the exact ML estimator with a unified long-span Gaussian asymptotic theory for H in (0,1)",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.computation"
+   ],
+   "regime": [
+    "R.timeseries",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.timeseries",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.ts_stationary"
+   ],
+   "datasets": [
+    "Simulated fOU paths (synthetic)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Optimal forecast of fOU from a discrete sample as a Gaussian conditional mean, applied to log realized volatility and log volume of ten ETFs",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "EST.model.timeseries",
+    "EVAL.forecast"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.ts_stationary",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Daily realized volatility and trading volume of SPY and nine sector ETFs, 2016-2022 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The closed-form autocovariance is exact and more accurate than numerical integration, which distorts the log-likelihood",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Exact ML is consistent and asymptotically Gaussian for all H in (0,1) with rate and variance continuous in H",
+   "properties": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "In finite samples exact ML is more accurate than MM, MCL and approximate Whittle ML, especially for large H and small n",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "ML estimates with the discrete-sample optimal forecast give the most accurate RV forecasts and are always in the model confidence set",
+   "properties": [
+    "P.efficiency",
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Log RV and log trading volume are rough with H below 0.5",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Series is assumed observed exactly; log RV is a noisy proxy of integrated variance, which can bias H downward",
+   "concerns": [
+    "A.no_classification_error",
+    "A.gaussian"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Finite-sample bias of ML (visible for kappa at large H in Table 5) is not analysed and coverage of Gaussian intervals is not reported",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Several table entries are inconsistent with the text or each other (simulated RMSE below theoretical minimum, sign and duplicated values in Table 9, MCS statements)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Gaussian, univariate, stationary and equally spaced observations only; no comparison with debiased or tapered Whittle",
+   "concerns": [
+    "A.gaussian",
+    "P.scalability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Exact Gaussian likelihood for a fOU latent series observed through an additive error with known covariance (for survey estimates, sampling-error covariance from the design including rotation-group overlap): prove identifiability of (kappa, H, sigma) when the error covariance is known, derive the asymptotic bias of naive fOU ML that ignores the error as a function of the noise-to-signal ratio, and show by simulation (latent fOU with H = 0.1 to 0.4, Delta = 1/12, n = 120 to 500, error variance 0.1 to 1 times the process variance, with and without AR(1) sampling-error autocorrelation) how much the estimated H is biased toward zero and whether the corrected likelihood restores it",
+   "structure": [
+    "S.estimation",
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.model.timeseries"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The finding that all ten log RV series are rough (H from 0.203121 to 0.260573) is the paper's empirical headline; if measurement error in RV lowers the estimated H, the roughness claim and the forecasts built on it change, and the same bias would affect any survey indicator series fitted with the method.",
+   "known": "Noise biases roughness estimates (Cont and Das 2024) and composite-likelihood with noise is treated in Bennedsen et al.; survey-series state-space models with known sampling-error covariance are standard for short memory (Binder and Dick 1990; Pfeffermann 1991), but an exact long-memory or rough latent process with known design-based error covariance is not worked out."
+  },
+  {
+   "id": "Q2",
+   "text": "Second-order bias of the exact ML estimator of kappa and H under long-span asymptotics, with a parametric-bootstrap or analytic bias correction, and a simulation of the coverage of Wald intervals from Theorem 4.1 before and after correction (fOU with kappa = 4.446145, sigma = 1.172012, H from 0.1 to 0.8, n = 500 and 2500, Delta = 1/250, 5000 replications)",
+   "structure": [
+    "S.uncertainty",
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "Table 5 shows an ML mean for kappa of 5.813537 against truth 4.446145 at H = 0.8 with SD 0.470220; if Gaussian intervals from Theorem 4.1 undercover at such biases, the claim that the unified theory facilitates inference (CL2) holds only asymptotically.",
+   "known": "Bias of OU mean-reversion estimates is O(1/T) and known in closed form for H = 0.5 (Tang and Chen 2009), and bootstrap bias correction is standard (Hall 1992); for fractional H and the exact likelihood no bias expansion or coverage evidence is given in the paper."
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation comparing exact ML with debiased Whittle (Sykulski et al. 2019) and tapered Whittle on fOU: design with H in 0.1, 0.3, 0.5, 0.7, 0.8, n = 250, 500, 2500, Delta = 1/250 and 1/12, measuring RMSE of (kappa, H, sigma), Wald coverage and computing time of ML with Levinson O(n^2) against FFT-based Whittle variants",
+   "structure": [
+    "S.computation",
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.timeseries",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.efficiency",
+    "P.scalability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "The recommendation to use exact ML rests on approximate Whittle failing for large H and small n (relative gap 111.10 at n = 504, H = 0.7); if debiased Whittle closes most of the gap at much lower cost, the case for exact ML on long samples weakens.",
+   "known": "Debiased and tapered Whittle are known to remove finite-sample Whittle bias for continuous-time processes sampled discretely (Sykulski et al. 2019; Velasco and Robinson 2000); they are not compared with the exact fOU likelihood in the paper."
+  },
+  {
+   "id": "Q4",
+   "text": "Exact fOU likelihood and conditional-mean forecast when a sub-set of equally spaced waves is missing (nonresponse or skipped survey rounds): show that Gaussian likelihood on the observed sub-vector remains valid under ignorable missingness (Rubin 1976), that the Whittle approximation has no direct analogue, and quantify by simulation the bias of kappa and H and forecast RMSE when the probability of a missing wave depends on the lagged level of the series (missingness 10 to 40 percent, H = 0.2 and 0.6)",
+   "structure": [
+    "S.robustness",
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.nonresponse.item"
+   ],
+   "uses": [
+    "EST.model.timeseries",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [],
+   "stakes": "The finite-sample advantage of exact ML over approximate Whittle (Table 6, n = 500, H = 0.7: ML mean H 0.691695 against AWML 0.625256) matters most in short or incomplete series such as survey waves with gaps; if outcome-dependent gaps bias ML, the advantage for such survey series does not carry over.",
+   "known": "Likelihood-based inference with MAR gaps in Gaussian time series is standard (Jones 1980 for ARMA via Kalman filter); outcome-dependent gaps in rough long-memory series and the resulting loss of the optimal-forecast property are not covered in the paper."
+  }
+ ]
+}

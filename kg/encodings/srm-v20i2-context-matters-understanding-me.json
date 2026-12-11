@@ -1,0 +1,281 @@
+{
+ "paper_id": "srm-v20i2-context-matters-understanding-me",
+ "doi": "10.18148/srm/2026.v20i2.8485",
+ "short": "Multilevel SEM explaining cross-national intercept noninvariance of global solidarity items in the EVS 2017 by country-level cultural and demographic context",
+ "reading_record": "claude/reading_records/srm-v20i2-context-matters-understanding-me.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Diagnosis of where scalar invariance fails for solidarity items in 22 EU countries (MGCFA with modification indices)",
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.latent"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "TEST.specification"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.invariance",
+    "A.cardinal_scale"
+   ],
+   "datasets": [
+    "European Values Study 2017 (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Explaining between-country item intercept differences with country-level predictors in a two-level CFA, one predictor at a time and combined",
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.latent"
+   ],
+   "regime": [
+    "R.probability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "EST.model.multilevel"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.invariance",
+    "A.identifying_constraint",
+    "A.cardinal_scale",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "European Values Study 2017 (public)",
+    "Eurostat migration and GDP series (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Scalar invariance of the solidarity battery does not hold across 22 EU countries (scalar CFI 0.896, RMSEA 0.104)",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Noninvariance is concentrated in the items on Europeans, all humans and immigrants",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Cultural values and demographic exposure explain intercept differences of V215 and V219, whereas economic and political context do not",
+   "properties": [
+    "P.validity",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The noninvariance reflects culturally driven interpretation of 'Europeans' and 'immigrants', not methodological bias",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Only 22 level-2 units; seven predictors tested at p < 0.10 with no small-sample or multiplicity control; sign flips between single and combined models",
+   "concerns": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Only V216 remains as invariant anchor and its residual variance is fixed near zero; covariate effects on V215 and V219 depend on this anchor",
+   "concerns": [
+    "A.identifying_constraint",
+    "A.invariance"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Interpretation mechanism is inferred from coefficient signs without cognitive or probing evidence; mean differences and composition not separated",
+   "concerns": [
+    "P.causal",
+    "A.invariance"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Five-point ordinal items with low means are modelled as continuous",
+   "concerns": [
+    "A.cardinal_scale"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Text and tables disagree: 21 versus 22 countries, three sample sizes, asylum-seeker effect claimed but not in Table 6, egalitarianism effect on V219 called significant but not in the final model",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of a two-level CFA with a between-level measurement model and country predictors regressed on item intercepts, with J = 22 countries, individual n per country matching the EVS, 3 indicators, true between-level intercept variance of 0.08 to 0.15 and either no true predictor effects or one; vary J (10, 22, 50), the number of correlated country predictors (1 to 7) and the selection rule (p < 0.10 single-predictor screening followed by a combined model). Measure false positive rate, bias and sign-flip frequency of standardized level-2 coefficients, and coverage of robust ML intervals, against Bayesian estimation with weakly informative priors.",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.multilevel"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL3 rests on p < 0.10 effects such as 0.263 (SE 0.148) for internal EU migrants on V215 in 22 countries; if the false positive rate of the screening-then-combine procedure is high, the stated split between cultural and economic/political explanations changes.",
+   "known": "Level-2 sample size problems in multilevel SEM are documented (Maas and Hox 2005; Meuleman and Billiet 2009 for cross-national MLSEM); the specific procedure with one-at-a-time predictors on intercepts and a combined model is not evaluated in the paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Identification result for country-level covariate effects on item intercepts versus on the latent between-level mean when only one item (V216) is an invariant anchor: state the conditions (number of anchors, zero direct effect) under which gamma on V215 and V219 and gamma on the factor are separately identified, and show by a closed-form example that choosing V215 or V219 as anchor changes the sign or size of the other coefficients; add a sensitivity analysis over the anchor choice on the public EVS 2017 data.",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "uses": [
+    "EST.model.latent",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The negative egalitarianism effect on V215 (-0.284 in the final model, against -0.067 alone) and the positive effect on the global factor (0.382) are only meaningful relative to V216 as an anchor whose between-level residual variance is fixed at 0.001.",
+   "known": "Anchor and DIF identification in MIMIC models is known (Woods 2009; Kopf, Zeileis and Strobl 2015), but the result for between-level country covariates in two-level CFA with one anchor is not given in the paper."
+  },
+  {
+   "id": "Q3",
+   "text": "Decomposition of between-country intercept variance of V215 and V219 into composition (distribution of age, education, gender and, if available, immigrant background within countries) and country-level interpretation effects, by adding within-level covariates to the two-level CFA and by reweighting to a common composition; deliver the change in the between-level residual variances 0.035 and 0.037 and a simulation in which differential unit nonresponse by education alone produces intercept variance.",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "REP.nonresponse",
+    "MEAS.instrument.crosscultural"
+   ],
+   "uses": [
+    "EST.model.latent",
+    "EST.decomposition"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "CL4 attributes the between-level residual variances (0.035 for V215, 0.037 for V219) to culturally driven interpretation rather than methodological bias; if nonresponse and composition differences absorb a substantial share, the interpretation story changes.",
+   "known": "Intercept differences from composition are handled by conditioning on covariates in MIMIC models (Muthen 1989), and MI-type approaches with nonresponse adjustment exist in survey weighting, but the paper uses neither weights nor individual covariates."
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation comparing continuous robust-ML two-level CFA with an ordinal (threshold) two-level model for 5-point items with skew like Table 1 (means 1.83 to 2.98): data generated with identical thresholds across countries but different latent means and variances, and with threshold shifts in one item; measure the false detection of intercept variance (between-level variances near 0.080) and bias of covariate effects on the intercept.",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "CL1 and the localisation in CL2 use a scalar model on 5-point items (scalar CFI 0.896); if floor effects and unequal spacing alone produce intercept misfit, part of the reported scalar failure and the between-level variances would be artefacts of treating categories as interval.",
+   "known": "Ordinal-indicator invariance with thresholds is established (Millsap and Yun-Tein 2004; Wu and Estabrook 2016); the size of the distortion for skewed EVS-type items in two-level models is not reported in the paper."
+  }
+ ]
+}

@@ -1,0 +1,305 @@
+{
+ "paper_id": "srm-v20i2-ai-assisted-conversational-inter",
+ "doi": "10.18148/srm/2026.v20i2.8624",
+ "short": "Randomized web experiment of LLM chatbot live coding and probing of open-ended answers: coding accuracy, response quality and respondent experience",
+ "reading_record": "claude/reading_records/srm-v20i2-ai-assisted-conversational-inter.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Framework and typology for AI-assisted conversational interviewing (live coding; confirmation, elaboration and relevance probes) applied in a three-arm randomized web experiment across four question types",
+   "error_source": [
+    "MEAS.instrument",
+    "MEAS.mode"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm",
+    "EST.text"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.no_classification_error"
+   ],
+   "datasets": [
+    "NORC/Inca chatbot experiment, Prodege opt-in panel, n=1800 completes (replication data stated public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Evaluation of zero-shot LLM live coding against respondent confirmation and human coders, with evidence of acquiescence-inflated precision",
+   "error_source": [
+    "MEAS.instrument",
+    "MEAS.validity"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.process"
+   ],
+   "methods": [
+    "TEST.reliability",
+    "DETECT.quality_indicators"
+   ],
+   "estimands": [
+    "E.detector_rates"
+   ],
+   "assumptions": [
+    "A.truthful_reports",
+    "A.no_classification_error"
+   ],
+   "datasets": [
+    "NORC/Inca chatbot experiment, Prodege opt-in panel, n=1800 completes (replication data stated public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Zero-shot chatbot live coding is moderately accurate across questions, with lower accuracy and recall for preferred news source",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Respondent acquiescence inflates precision of confirmed codes relative to human coders",
+   "properties": [
+    "P.classification_error"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Elaboration/relevance probing raises specificity and explanation of open-ended answers without lowering concision",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Elaboration/relevance probing carries a small cost to respondent experience and first-question attrition",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Confirmation probing has no effect on attrition or experience",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Confirmation by respondents is used as reference although acquiescence and anchoring on the displayed label bias it; no model of rater error",
+   "concerns": [
+    "A.truthful_reports",
+    "A.no_classification_error"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Experience ratings and quality are observed only among respondents who stay; differential dropout is not modelled",
+   "concerns": [
+    "A.ignorable",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Single model, prompt and platform; no variation of configuration, so effects describe one fixed bot",
+   "concerns": [
+    "A.agent_representative",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Opt-in quota sample matched on three margins only; no weighting or transport of effects to a population",
+   "concerns": [
+    "A.ignorable",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Treatment labels and attrition statements are inconsistent in the text (Treatment 1/2 for confirmation probing; dropouts n= 88 vs n = 43 versus no attrition effect)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L6",
+   "text": "Elaboration and relevance probes bundled; control format differs from treatments for some questions; BH family set per figure",
+   "concerns": [
+    "P.test_validity",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Identification and estimation of the true-category precision and recall of LLM live coding when respondent confirmation is acquiescent: a latent-class model with chatbot code, respondent yes/no, and three human coders as imperfect raters, with a respondent-level yes-bias parameter. Deliver the identification conditions (number of raters, conditional independence or anchoring term), a closed form for corrected precision, and a simulation varying acquiescence rate and anchoring strength measuring bias of naive confirmation precision versus corrected precision",
+   "structure": [
+    "S.identification",
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument",
+    "MEAS.validity"
+   ],
+   "uses": [
+    "EST.model.latent",
+    "EST.meas_error"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.classification_error"
+   ],
+   "relaxes": [
+    "A.truthful_reports",
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "Precision against respondent confirmation is 96, 96, 96, 93, 92 percent but against human coders 80, 91, 67, 61, 78; which number is closer to the truth determines whether live coding is usable without human review.",
+   "known": "Latent class estimation with several imperfect raters is standard (Dawid and Skene 1979; Hui and Walter 1980), and yes-saying bias is documented (Krosnick 1999); the anchoring of the confirmation answer on a displayed machine label has not been modelled for chat live coding."
+  },
+  {
+   "id": "Q2",
+   "text": "Tipping-point sensitivity analysis for the effect of elaboration/relevance probing on end-of-survey experience ratings under differential dropout: a selection model with a dropout-type mixture (never-droppers, droppers induced by probing) and a sensitivity parameter for the rating the induced droppers would have given. Deliver the minimal parameter value at which the reported effects on ease, frustration and satisfaction change sign or become significant, with a simulation using dropout rates of the stated size",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.nonresponse.attrition"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.selection"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL4",
+    "CL5"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The paper states that effects on experience are below 0.05 on a normalized 0-1 scale and likely biased positive, while Treatment 2 raised first-question dropout by 2-3%; the tipping point shows whether the small-cost conclusion in CL4 survives or whether the true cost is larger.",
+   "known": "Trimming bounds (Lee 2009) and pattern-mixture sensitivity analyses (Little and Rubin 2002) exist; a tipping-point analysis tied to chat probing dropout and ordinal experience items is not in the paper."
+  },
+  {
+   "id": "Q3",
+   "text": "Transport of the probing effects on response quality from the opt-in quota sample to the adult US population: derive the bias of the sample-average effect as a function of effect heterogeneity by device and age and the selection mechanism, and evaluate poststratified (MRP or calibration to ACS margins plus device) estimators in a simulation in which the effect differs between mobile and desktop and device mix differs between panel and population",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "EST.model.rp",
+    "EST.weight.calibration"
+   ],
+   "proves": [
+    "P.generalizability"
+   ],
+   "relaxes": [
+    "A.homogeneous",
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "Mobile respondents report lower ease and frustration under probing and 65% of completes were smartphone; if the population device mix differs, the pooled small experience cost in CL4 shifts.",
+   "known": "Generalizing experiment effects with poststratification is established (Hartman et al. 2015; Egami and Hartman 2023); applied to AI chat-interview experiments with device-dependent effects it has not been done."
+  },
+  {
+   "id": "Q4",
+   "text": "Variance component due to model configuration in AI probing experiments: treat prompt, temperature and model version as a random factor in a two-way model for the treatment effect on a quality indicator, derive the design effect of the pooled effect relative to the fixed-bot standard error as a function of the intraclass correlation across configurations and the number of configurations, and simulate how many configurations are needed to cover an interval for the effect on specificity",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.model.multilevel",
+    "EST.variance.robust"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.agent_representative",
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The reported probing effects on specificity (Fig. 2 prints +72.1% and +70.0%) use one fixed bot; confidence intervals ignore configuration variance, so coverage for the effect of AI probing generally is unknown.",
+   "known": "Interviewer variance and its design effect are classical (Kish 1962; West and Blom 2017); treating the LLM configuration as the interviewer in survey experiments is not in the paper."
+  }
+ ]
+}

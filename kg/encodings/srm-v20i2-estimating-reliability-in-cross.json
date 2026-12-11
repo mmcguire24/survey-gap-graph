@@ -1,0 +1,304 @@
+{
+ "paper_id": "srm-v20i2-estimating-reliability-in-cross",
+ "doi": "10.18148/srm/2026.v20i2.8525",
+ "short": "Quasi-simplex reliability of 14 items in seven national household panels, by content, country, time, scale length and wording",
+ "reading_record": "claude/reading_records/srm-v20i2-estimating-reliability-in-cross.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Large-scale quasi-simplex reliability estimates for 14 harmonized panel items across seven countries over 2001 to 2020, compared by content, country, time, scale length and SRH reference period",
+   "error_source": [
+    "MEAS.instrument",
+    "MEAS.instrument.crosscultural",
+    "REP.nonresponse.attrition"
+   ],
+   "structure": [
+    "S.latent"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "TEST.reliability",
+    "EST.model.latent",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.parameter",
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.invariance",
+    "A.no_carryover",
+    "A.cardinal_scale",
+    "A.ignorable",
+    "A.gaussian"
+   ],
+   "datasets": [
+    "Comparative Panel File (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Self-assessment items are about 18 percent less reliable than factual items",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Reliability differs across countries, with Russia and South Korea lowest, so equal reliability cannot be assumed",
+   "properties": [
+    "P.generalizability",
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Reliability did not increase over time except in South Korea",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Satisfaction items with original 10-point scales are more reliable than those with 5- or 7-point scales",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "SRH worded as health in general is more reliable than current health",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Second-stage regressions treat estimated reliabilities as known, ignoring their sampling error, window overlap and ML/Bayesian mixing",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Equal error variance and no correlated error are assumed in the quasi-simplex model and not tested, although panel conditioning is a motivating hypothesis",
+   "concerns": [
+    "A.no_carryover"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Scale length and SRH reference period vary by country, so wording effects are confounded with country, mode and sample design",
+   "concerns": [
+    "P.causal",
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Unweighted FIML under MAR with panel attrition and differing proxy rules; ordinal items modeled as continuous after recoding to 10 points",
+   "concerns": [
+    "A.ignorable",
+    "A.cardinal_scale"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Text and tables disagree in places (highest-reliability countries, table numbers, n counts); appendix tables not seen",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Identification of the scale-length and reference-period contrasts: show which linear functions of scale type and country effects are estimable when scale length (5, 7, 10 points) and SRH wording are constant within country, derive the aliasing structure and the bounds on the scale effect under a bounded country-by-item interaction, and apply it to the paper's published design cells",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument",
+    "MEAS.instrument.crosscultural"
+   ],
+   "uses": [
+    "EST.partialid",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL4",
+    "CL5"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "CL4 (about 0.81 versus about 0.75) and CL5 (0.85 versus 0.81) are read as wording effects; if they are aliased with country, the data cannot support them without an extra assumption.",
+   "known": "Aliasing of design factors with a blocking factor is standard linear-model theory and bounds under restricted interaction are in the sensitivity literature; the paper does not address it and no analysis for panel reliability exists."
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation of quasi-simplex reliability bias when the true data have ordinal categorization of a latent continuous trait (5, 7, 10 categories with thresholds) and are recoded to 10 points: DGP with AR(1) trait, fixed true reliability, error variance constant, number of categories and threshold asymmetry varied; measure bias and RMSE of estimated reliability under linear ML",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.cardinal_scale",
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "If coarser categorization alone lowers estimated reliability, the gap between about 0.81 and about 0.75 for short and long scales (CL4) can arise with identical true reliability.",
+   "known": "Attenuation of correlations by categorization is known (Bollen and Barb 1981; Olsson 1979) and polychoric methods exist; its size inside the quasi-simplex with five waves has not been shown for these items."
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of bias in quasi-simplex reliability from (a) error variance that drifts over waves as panel conditioning and (b) lag-one correlated measurement error (memory), at five waves: DGP with AR(1) trait, vary the drift and correlation size, record bias in per-wave reliability and in the estimated trend slope, with a diagnostic (wave-restricted fit or fit-based test) to flag them",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.no_carryover"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL3 (no rise over time except South Korea, and the UK decrease after 2009) depends on estimated trends being unbiased under the equal-error-variance restriction.",
+   "known": "Identification limits of the quasi-simplex under violations are discussed in Wiley and Wiley 1970 and Coenders et al. 1999; sizes of trend bias with five-wave windows are not given here."
+  },
+  {
+   "id": "Q4",
+   "text": "Transfer to survey data: design of a weighted and attrition-adjusted quasi-simplex reliability estimator for panel items; show by simulation (selective attrition depending on the error-prone reported value, unequal selection probabilities) the bias of the unweighted FIML estimator, and the bias reduction of inverse-probability-weighted or pseudo-likelihood estimation with a design-based variance",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.nonresponse.attrition",
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.weight",
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.ignorable",
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1",
+    "CL2"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "Country reliabilities (Table 3, USA 0.936 to South Korea 0.853) come from unweighted MAR fits, so country rankings could shift if attrition correlates with answer error.",
+   "known": "Weighted pseudo-ML for structural equation models under complex designs exists (Asparouhov 2005; Oberski 2014 on survey SEM) but has not been applied to quasi-simplex reliability with attrition."
+  },
+  {
+   "id": "Q5",
+   "text": "Second-stage inference for estimated reliabilities: a meta-regression or multilevel model that carries the sampling variance of each quasi-simplex estimate (with window overlap and variable clustering), compared with the paper's regression by simulation on coverage of the content and country contrasts",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "uses": [
+    "EST.model.multilevel",
+    "EST.variance.robust"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1",
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The 0.17 difference between content types (CL1) and the significance of Russia and South Korea (CL2) are reported without the first-stage uncertainty.",
+   "known": "Errors-in-outcome meta-regression is standard (Higgins and Thompson 2002); the paper itself says treating estimates as fixed may understate uncertainty, but does not quantify it."
+  }
+ ]
+}

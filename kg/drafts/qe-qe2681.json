@@ -1,0 +1,338 @@
+{
+ "meta": {
+  "paper_id": "qe-qe2681",
+  "doi": "10.3982/qe2681",
+  "title": "Three reasons to price carbon under uncertainty: Accuracy of simple rules",
+  "authors": [
+   "Ton S. van den Bremer",
+   "Christoph Hambel",
+   "Frederick van der Ploeg"
+  ],
+  "journal": "Quantitative Economics",
+  "date": "2026",
+  "source_url": "https://repository.tudelft.nl/file/File_01b513a8-84d6-431f-9b50-e656a908bdc3",
+  "source_version": "repository copy (TU Delft, final published version per its cover page, indexed as submittedVersion); published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "Supplemental Appendix (derivations S.1, calibration S.3, Solow-Swan test S.7, tables S.8.x)",
+   "Figures 1 and 2 not visible",
+   "Some equations garbled in extraction"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "Can a simple closed-form rule, obtained by perturbation analysis, approximate the optimal risk-adjusted social cost of carbon (SCC) when global warming lowers productivity, raises the frequency of recurring climate disasters and raises the hazard of irreversible gradual climate tipping, and how accurate is it against full numerical optimisation?",
+  "Setup and estimand": "Continuous-time stochastic AK economy with Epstein-Zin preferences, Brownian capital shocks, exogenous macro disasters and temperature-dependent climate disasters (compound Poisson, power-distributed recovery rates), temperature linear in cumulative emissions via the TCRE, and a six-state Markov chain of tipping that raises the TCRE. Estimand: the optimal SCC P = -J_E / f_C from the HJB equation, in $/tCO2. Result 1 is a leading-order rule without tipping; Result 2 adds a marginal-hazard term and a repricing term, computed recursively from the post-tipping state.",
+  "Data": "No new data. Calibration inputs are taken from published sources: Barro and Jin (2011) consumption disasters, Karydas and Xepapadeas (2022) EM-DAT disaster intensity and loss, Howard and Sterner (2025) damage meta-study, Cai and Lontzek (2019) tipping calibration, Pindyck and Wang (2013) asset-pricing moments. Initial world GDP $115 trillion/year (2021), capital stock $1,150 trillion. Benchmark is a finite-difference solution of the HJB (100 nodes for E, 4 time steps per year). Access: public inputs, model code not stated as released; supplemental appendix not in the text.",
+  "Methods": [
+   "Regular perturbation of the HJB operator and value function in one small parameter epsilon around a zeroth-order solution (Pindyck-Wang type closed form) that holds climate states frozen",
+   "Five nondimensional small parameters (damage ratio, disaster-intensity slope, three tipping hazard parameters)",
+   "Closed forms for the risk- and growth-adjusted discount rate r*, equity premium and risk-free rate",
+   "Comparison of rule against finite-difference numerical optimum in six settings, three discount rates, plus road tests outside the derivation model"
+  ],
+  "Assumptions (as stated or clearly required)": [
+   "Damage ratio and disaster hazard are linear in cumulative emissions, so the first-order value function vanishes without tipping",
+   "Small nondimensional parameters, all treated as the same order in epsilon",
+   "AK production (no recovery of capital after disasters); disasters permanent in effect on capital",
+   "Climate parameters (TCRE, damage and hazard coefficients, tipping rates) are known and not stochastic",
+   "Risk premium and precaution premium evaluated at today's temperature; tipping does not change the discount rate",
+   "No ambiguity or model misspecification"
+  ],
+  "Evaluation design": "Deterministic comparison of rule versus numerical optimum, not a sampling experiment: market-based calibration (Table 1) and two lower-discount-rate calibrations (r* of 3%/year and 2%/year, with rho adjusted); decomposition into TFP damages, disasters, tipping; road tests with technical progress in fossil fuel, a two-sector model, exponential disaster intensity, stochastic temperature and a more general tipping chain; Solow-Swan test in the supplement only. One calibration per setting, no parameter draws, no uncertainty bands on the SCC.",
+  "Key results (with numbers)": [
+   "Small parameters in the benchmark: D1 hat 0.011, lambda1 hat 0.060, h0pre hat 0.018, h1 hat 0.14, h0post hat 4.0 (not small)",
+   "Table 2(a), no tipping: rule 13.92 vs numerical 13.94 (TFP only), 23.91 vs 23.95 (disasters only), 37.96 vs 38.05 (both); errors -0.08%, -0.18%, -0.24%",
+   "Table 2(b), with tipping: 39.11 vs 38.86 for all three externalities, error 0.64%; r* is 5.23% against 5.30% without climate change",
+   "Table 3(a), r* = 5.3%/year: total 39.11 rule vs 38.86 numerical; shares 35.9% TFP, 62.0% disasters, 2.1% tipping; tipping component 1.15 vs 0.81 with relative error 41.98%",
+   "Table 3(b), r* = 3%/year: total 89.67 vs 90.55, error -0.97%",
+   "Table 3(c), r* = 2%/year: total 168.17 vs 172.41, error -2.46%; shares 21.6% TFP, 69.6% disasters, 8.8% tipping",
+   "Table 4(b), r* = 2%/year road tests: technical progress -4.65%, two-sector 6.32%, exponential disaster intensity -5.09%, stochastic climate -2.65%, general tipping -2.78%",
+   "Solow-Swan model (supplement): rule fails with disaster and tipping risk; numerical shares 49%, 38% and 13%",
+   "Abstract and conclusion: SCC of $172/tCO2 at 2%/year, with 70% disasters and 9% tipping; the market-based SCC is $39/tCO2"
+  ],
+  "Stated limitations": [
+   "Rules are formally valid only when several parameters are small; subsequent tipping rate is not small so Result 2 is likely invalid once tipping has started",
+   "Rule is local: marginal dependencies of damages and disaster arrival on temperature are held constant; nonlinear hazard needs a convexity correction",
+   "Tipping calibration is speculative (Cai and Lontzek 2019)",
+   "Does not work well in an exogenous-growth model with sluggish capital recovery",
+   "No ambiguity or misspecification; single disaster type and single tipping point"
+  ],
+  "Stated future work": [
+   "Multiple climate disasters and multiple tipping points",
+   "More general carbon cycle and temperature dynamics, uncertain and convex damages, correlated shocks",
+   "Nonlinear climate feedbacks and tail risks",
+   "Higher-order perturbation terms",
+   "Symbolic regression or deep-learning surrogates for the SCC rule"
+  ],
+  "Claims and support": [
+   "Rule matches numerical SCC within 0.25% without tipping and 0.65% with tipping, market calibration | simulation | Table 2",
+   "Disasters are the dominant driver, 62% of SCC at market rates and 70% at 2%/year; tipping 2% to 9% | application | Table 3",
+   "Rule is robust outside the derivation model (technical progress, two sectors, exponential intensity, stochastic climate) | simulation | Table 4",
+   "Error rises as discount rate falls | simulation | Table 3",
+   "Rule is not accurate in a Solow-Swan model with sluggish recovery | simulation | supplement only, not read",
+   "Perturbation form of Results 1 and 2 | proof | text sketch, derivation in supplement (not read)"
+  ],
+  "Reader notes": [
+   "[reader note] Table 2 reports an error of -0.08% for TFP damages only (13.92 vs 13.94), while Table 3(a) reports -0.14% for the same pair; the error convention (rule minus numerical over numerical) cannot give both. Likely unrounded values, but it is not stated.",
+   "[reader note] Text says the absolute errors with lower discount rates are at most 1.0% or 2.5%, whereas Table 4(b) shows 6.32% for the two-sector model and -5.09% for exponential disaster intensity; the 'remarkably well' summary needs qualification at r* = 2%/year.",
+   "[reader note] The headline 70% and 9% in the abstract are the numerical-optimum shares from Table 3(c) (69.6%, 8.8% rounded), while the $172 is the numerical SCC, not the rule's 168.17. The introduction says disasters contribute 'at least 70%', but Table 3(a) gives 62.0%.",
+   "[reader note] h0post hat = 4.0 violates the small-parameter condition for Result 2 and the tipping component has a relative error of 41.98% in Table 3(a). The authors argue the total is insensitive, but the accuracy of the tipping term is not covered by the asymptotic argument; no error bound is derived (only order-of-magnitude claims like O(6e-5) to O(4e-3)).",
+   "[reader note] The O(epsilon^2) claim is asserted by setting five different parameters to the same order; errors in Table 4 for exponential intensity show O(epsilon) terms matter when linearity fails. A regular perturbation gives no a priori radius of convergence, so accuracy is checked only at a few calibration points.",
+   "[reader note] The benchmark is one deterministic calibration: no uncertainty in Karydas-Xepapadeas intensity estimates, Howard-Sterner damages or tipping hazards is propagated, although these drive the disaster share. The disaster term in (22) is proportional to lambda1T times a risk-adjusted loss, so the share is a closed-form function of gamma and beta_c that can be examined directly. Parametric uncertainty is the main driver in Jensen and Traeger (2014)-type analyses.",
+   "[reader note] Calibrating gamma = 5.347 to match equity premium in a model where equity is a claim on consumption is the Pindyck-Wang strategy; the same moments could be matched by other (gamma, eta) pairs, so the disaster share is conditional on eta = 1.5 fixed a priori.",
+   "[reader note] Survey-methods relevance is limited: the method is deterministic perturbation of an HJB equation, with no sampling, weights or measurement error. The only loose analogy (a local expansion around a solvable benchmark, with plug-in parameters treated as known) does not map to a concrete survey estimator, so the questions below stay in the paper's setting."
+  ]
+ },
+ "enc": {
+  "short": "First-order perturbation rule for the optimal social cost of carbon with climate disasters and gradual tipping, checked against finite-difference optimisation",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Closed-form leading-order SCC rules (Results 1 and 2) internalising TFP damages, temperature-dependent recurring disasters and gradual tipping in a stochastic AK model",
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.computation",
+     "S.robustness"
+    ],
+    "regime": [
+     "R.synthetic",
+     "R.aggregate"
+    ],
+    "methods": [
+     "COMP.asymptotic",
+     "THEORY"
+    ],
+    "estimands": [
+     "E.parameter"
+    ],
+    "assumptions": [
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "Published calibration inputs (Karydas-Xepapadeas 2022 EM-DAT, Howard-Sterner 2025, Cai-Lontzek 2019; public)"
+    ]
+   },
+   {
+    "id": "C2",
+    "text": "Accuracy and robustness study of the rule against a finite-difference numerical optimum, three discount rates and six model variants",
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.robustness"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "EVAL.simulation"
+    ],
+    "estimands": [
+     "E.parameter"
+    ],
+    "assumptions": [
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "Table 1 calibration (public inputs)"
+    ]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "Rule is within 0.25% of the numerical SCC without tipping and 0.65% with tipping under the market-based calibration",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "simulation",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL2",
+    "text": "At a growth-adjusted discount rate of 2%/year the SCC is $172/tCO2, 70% from disasters and 9% from tipping",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "simulation",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL3",
+    "text": "The rule remains accurate outside the derivation model (fossil-fuel technical progress, two sectors, exponential disaster intensity, stochastic climate)",
+    "properties": [
+     "P.generalizability",
+     "P.stability"
+    ],
+    "evidence": "simulation",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "The rule is accurate when the small parameters are small and the discount rate is not too small",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "simulation",
+    "status": "asserted",
+    "contribution": "C1"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Result 2 relies on small tipping parameters but the subsequent tipping rate parameter is 4.0; tipping component has relative error 41.98% at r* of 5.3%/year and no error bound is derived",
+    "concerns": [
+     "P.validity"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "Rule is local and linear in emissions; convex disaster hazard (exponential intensity) and exogenous-growth models give larger errors, with no correction derived",
+    "concerns": [
+     "P.generalizability",
+     "A.correct_spec"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "Calibration inputs treated as known; no propagation of estimation uncertainty from disaster, damage and tipping parameters to the SCC and its component shares",
+    "concerns": [
+     "P.coverage"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L4",
+    "text": "Reported errors and summary text disagree in places (Table 2 vs Table 3 error for the same entry; 'at most 1.0% or 2.5%' vs 6.32% in Table 4; 70% vs 62% disaster share)",
+    "concerns": [
+     "P.reporting"
+    ],
+    "contribution": "C2"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Second-order perturbation correction to Result 1 for a convex temperature-dependent disaster intensity lambda(T) (exponential and quadratic cases): derive the added term in closed form, state its error order, and show by finite-difference HJB solution at r* of 5.3% and 2%/year whether it removes the errors of the linear rule",
+    "structure": [
+     "S.computation"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "COMP.asymptotic",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.validity"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L2"
+    ],
+    "stakes": "With exponential disaster intensity the rule error grows to -5.09% at r* = 2%/year (Table 4(b)); a correction term would show whether the stated robustness of CL3 reflects the rule or the calibration.",
+    "known": "Footnote 36 states that a convexity correction would help, and van den Bremer and van der Ploeg (2021) give such terms for convex damages but not for disaster hazard or tipping; Taylor projection (Levintal 2018) is a numerical alternative."
+   },
+   {
+    "id": "Q2",
+    "text": "Error map of Results 1 and 2 against the finite-difference optimum over a grid of the five small parameters and r*, varying the subsequent tipping rate h2T well beyond the benchmark, with a fitted bound or decision rule giving the region where relative error stays below a stated tolerance",
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "EVAL.simulation",
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L1"
+    ],
+    "stakes": "CL4 and the claim that the rule is accurate hold only for small parameters, yet h0post hat is 4.0 and the tipping component carries 41.98% relative error in Table 3(a); the map shows when the 2.5% error claim and the 8.8% tipping share are reliable.",
+    "known": "The paper reports errors only at the benchmark and a few variants and gives order-of-magnitude arguments; regular perturbation theory gives no radius of convergence (Bender and Orszag 1999)."
+   },
+   {
+    "id": "Q3",
+    "text": "Closed-form sensitivity of the disaster share of the SCC in Result 1 to relative risk aversion gamma, the power parameter beta_c, the hazard slope lambda1T and the damage slope D1T, with the region of parameter space where disasters contribute less than TFP damages, and re-matching of the asset-pricing moments under alternative (gamma, eta) pairs",
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "TEST.sensitivity",
+     "THEORY"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [],
+    "stakes": "The headline that disasters give 70% of the $172/tCO2 SCC (62.0% at r* = 5.3%) rests on one calibration with gamma = 5.347, eta = 1.5 and beta_c = 62.29; the answer determines whether TFP damages or disasters dominate.",
+    "known": "The paper varies only r* and the model variant; Pindyck and Wang (2013) show that moment matching does not pin down (gamma, eta) uniquely, but no sensitivity of the SCC components to them is reported here."
+   },
+   {
+    "id": "Q4",
+    "text": "Delta-method and Monte Carlo variance of the rule-based SCC from sampling uncertainty in the calibrated inputs (Karydas-Xepapadeas lambda0, lambda1T and mean loss; Howard-Sterner damage coefficients; tipping hazard), using the closed form (22) and (28), with a comparison of the delta-method interval against the interval from repeated numerical solves",
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [
+     "NA"
+    ],
+    "uses": [
+     "EST.variance",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [],
+    "resolves": [
+     "L3"
+    ],
+    "stakes": "The SCC of 168.17 (rule) and 172.41 (numerical) at r* = 2%/year are reported as point values; an interval shows whether differences between the rule and numerical optimum of -2.46% are small relative to input uncertainty.",
+    "known": "The paper states parameters are known and not stochastic; parametric uncertainty in SCC is studied by Monte Carlo and surrogate models (Jensen and Traeger 2014; Friedl et al. 2023), but not via a delta-method on a perturbation rule."
+   }
+  ]
+ }
+}
