@@ -1,0 +1,224 @@
+{
+ "paper_id": "et-s0266466625100170",
+ "doi": "10.1017/s0266466625100170",
+ "short": "Plug-in estimator of integrated volatility functionals with a general two-sided kernel spot volatility estimator: biased and bias-corrected CLTs and simulations against jackknife estimators",
+ "reading_record": "claude/reading_records/et-s0266466625100170.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Stable CLT for the plug-in integrated volatility functional with a general kernel at the optimal bandwidth, with explicit kernel-dependent bias terms, plus bias-corrected and undersmoothed asymptotically centered versions",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.timeseries",
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "EST.model.timeseries"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "Simulated stochastic volatility model of Li et al. 2019 (synthetic)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "With bandwidth of order sqrt(step), the plug-in with a general kernel has a stable CLT at rate sqrt(step) with bias terms A1, A2, A3",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The bias-corrected estimator and the undersmoothed estimator are asymptotically centered with the same conditional variance",
+   "properties": [
+    "P.consistency",
+    "P.efficiency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Using a general kernel instead of the uniform kernel significantly reduces the estimator's bias",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "The bias-corrected kernel estimator is robust to bandwidth selection across sampling frequencies and functions, more than jackknife and Jacod-Rosenbaum estimators",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Simulations cover only continuous paths and the untruncated estimator, one DGP, and no Monte Carlo standard errors; jump and truncation results are untested numerically",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Observations assumed exact; market microstructure noise at high frequency is not covered",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "No feasible variance estimator or confidence interval is built or checked for coverage",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Reporting problems: Table 2 shows a relative RMSE (17.148) below the relative bias (17.397); Var(Z) in Section 3.2 uses g'' where (2.14) implies g'; the bias-reduction claim for general kernels is not supported against the right-sided uniform kernel in Table 1",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Transfer to survey series. For a latent smooth trajectory theta_t observed monthly through direct survey estimates y_t = theta_t + e_t from a rotating panel (known design variances, sampling errors serially correlated through panel overlap), derive the bias expansion of the plug-in estimator of the integral of g(theta_t) built on a two-sided kernel smooth of y, show the leading bias is one half of g'' times the kernel-weighted quadratic form of the sampling-error autocovariance, give the corrected estimator using design-based variance and autocovariance estimates, and check by a simulation with AR sampling errors and rotation overlap (vary overlap, bandwidth and g; measure bias and RMSE)",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.variance",
+    "EST.model.timeseries"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [],
+   "resolves": [],
+   "stakes": "The paper's bias term A2 uses the squared L2 norm of the kernel because increments are independent martingale differences; in a survey series this term changes with the error autocovariance, so the paper's correction would be wrong in a way that determines whether nonlinear functionals of smoothed survey estimates (for example a threshold-exceedance measure) are biased or not. (vocab proposal: serial correlation of sampling error in rotating panels, nearest REP.nonresponse.attrition)",
+   "known": "Time-series models for survey errors in repeated surveys are standard (Bell and Hillmer 1990; Tiller 1992) and plug-in bias of nonlinear functions of direct estimates is known in small area work (Ghosh 1992); the kernel-specific correction under overlapping-panel errors is not worked out."
+  },
+  {
+   "id": "Q2",
+   "text": "Second-order (Edgeworth-type) expansion of the bias and MSE of the bias-corrected estimator (2.25) as a function of the kernel and theta, to identify which kernel and theta minimise the next-order term, with a simulation checking the expansion against Table 1 designs (vary kernel, theta, sampling frequency)",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [],
+   "stakes": "Corollary 2.1 gives the same limit variance for every kernel, so the differences between kernels in Table 1 (for example corrected RMSE 8.214 for the exponential kernel against 8.334 for the right-sided uniform kernel) are not explained by the paper's theory; a second-order term would say whether CL3 has any asymptotic basis.",
+   "known": "First-order variance is kernel-free by Corollary 2.1; kernel optimality is known only for the MSE of the spot volatility estimator (Figueroa-Lopez and Li 2020), not for the integrated functional."
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation with a stated design: simulate the Ito semimartingale with finite-activity and infinite-activity (r<1) jumps, leverage, and several mean-reversion and volatility-of-volatility settings; run the truncated estimators (2.6) with varying truncation level, compare corrected exponential, right-sided uniform and Jacod-Rosenbaum estimators across bandwidth grids, and measure bias, RMSE with Monte Carlo standard errors, and coverage of confidence intervals built with a plug-in estimate of the variance of Z",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance.robust"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L1",
+    "L3"
+   ],
+   "stakes": "The claim of remarkable robustness against bandwidth selection (CL4) rests on 1000 continuous paths from one model; with jumps or different volatility dynamics the ordering of the corrected exponential estimator against the Jacod-Rosenbaum estimator in Figure 7 could change, and without coverage there is no feasible inference.",
+   "known": "The paper proves Theorem 2.1(b) and the truncation conditions but simulates only the continuous case; Li et al. (2019) report jackknife behaviour in the same single model."
+  },
+  {
+   "id": "Q4",
+   "text": "Central limit theorem and rate for the general-kernel plug-in estimator when observations contain additive i.i.d. noise, via a pre-averaged kernel spot volatility estimator, giving the bias terms, the optimal bandwidth rate and the efficiency loss relative to the noise-free case",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS"
+   ],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "All results, and the 1-minute and 1-second simulations that motivate them, treat prices as exact; with noise the sqrt(step) rate and the bias terms in (2.15) would change and the practical comparison with the jackknife in Tables 1 and 2 may not hold.",
+   "known": "Pre-averaging for integrated volatility is known (Jacod, Li, Mykland, Podolskij and Vetter 2009) and Chen (2019) treats a forward finite difference of pre-averaged volatility; a general two-sided kernel version is not in the paper."
+  }
+ ]
+}

@@ -1,0 +1,269 @@
+{
+ "paper_id": "jos-0282423x261487530",
+ "doi": "10.1177/0282423x261487530",
+ "short": "Six multivariate risk-utility displays with blockwise and joint PCA and Pareto identification, illustrated on synthetic EU-SILC",
+ "reading_record": "claude/reading_records/jos-0282423x261487530.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Blockwise PCA composite scatterplot and joint PCA biplot of multiple risk and utility measures with PC1-composite alignment",
+   "error_source": [
+    "MEAS.sensitive"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.probability"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "TEST.reliability"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.unidimensional",
+    "A.cardinal_scale"
+   ],
+   "datasets": [
+    "Austrian EU-SILC 2013 public-use file (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Pareto-optimal identification across six displays on min-max scaled composite scores, with knee point and trade-off slopes, and a scaling sensitivity illustration",
+   "error_source": [
+    "MEAS.sensitive"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "DETECT.ranking",
+    "TEST.sensitivity"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.unidimensional"
+   ],
+   "datasets": [
+    "Austrian EU-SILC 2013 public-use file (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Averaged risk and utility composites are coherent constructs and equal weighting is empirically justified",
+   "properties": [
+    "P.unidimensionality"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "PCA biplots best reveal multivariate structure while composite scatterplots are most accessible; no display dominates",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Composite Pareto-optimal set identifies efficient anonymization approaches",
+   "properties": [
+    "P.validity",
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The composite Pareto set depends on the scaling transformation",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No uncertainty quantification for Pareto membership: means of 10 replicates, no bootstrap or probabilistic dominance",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Reliability of composites assessed with alpha and omega on very few approaches, with unexplained different values in Figures 3 and 4; PC1-composite R2 is partly structural",
+   "concerns": [
+    "P.unidimensionality",
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Composite Pareto set depends on scaling and equal weights; only a four-approach numerical example is given",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Utility and risk measures ignore survey weights and household clustering of EU-SILC",
+   "concerns": [
+    "A.srs",
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Estimator of the probability that each approach is Pareto-optimal, by a two-level bootstrap over the m synthetic replicates and over measures, with a probabilistic dominance rule; simulation design: generators with known mean risk-utility vectors, replicate noise variance and number of replicates (m = 3 to 30) varied, measuring Pareto-membership misclassification and stability of the knee point",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.sensitive"
+   ],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.stability",
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL3 names MostlyAI, synthpop, SDV_VAE and simPop as Pareto-optimal on means of 10 syntheses; without uncertainty the membership and the simPop knee point may be noise.",
+   "known": "Frontier estimation and stochastic dominance tests exist (Daouia and Simar 2005; Davidson and Duclos 2000); Pareto membership with replicate synthetic data and multiple utility measures is not covered by the paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Characterization of the composite Pareto set under all monotone rescalings and all positive weightings: prove it is contained in the full-vector Pareto set, identify when it equals the convex-hull-supported subset, and compute for the paper's nine approaches the share of random weights or scalings for which each approach stays non-dominated",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.characterization",
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3",
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "CL4 is shown on four constructed approaches only; the 4 starred generators in Figure 1 may or may not survive other scalings or weights.",
+   "known": "Weighted-sum scalarization finds only supported Pareto points (Miettinen 1998); the exact relation between mean-composite and vector Pareto sets for scaled measures is not worked out in the paper."
+  },
+  {
+   "id": "Q3",
+   "text": "Design-consistent versions of weighted pMSE and CIProx for synthetic survey microdata with unequal weights and household clusters: show by simulation (population with known weights and household effects, unweighted vs weighted propensity model, household-level cluster-aware holdout split for DCR and MIA) the bias of unweighted utility and risk measures and its effect on Pareto classification",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.selection",
+    "MEAS.sensitive"
+   ],
+   "uses": [
+    "EST.weight",
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.srs",
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "The Pareto-optimal set in Figure 1 is built from utility and risk measures computed on n = 13 513 persons ignoring rb050 weights and household nesting, so rankings may not describe the target population.",
+   "known": "Weighted utility measures for synthetic data are discussed in the synthetic-data literature (Snoke et al. 2018; Drechsler 2022 on survey data) but design-weighted pMSE with clustered holdouts has not been formalized in this paper."
+  },
+  {
+   "id": "Q4",
+   "text": "Sampling distribution of Cronbach alpha and McDonald omega of mean composites when only 9 approaches are scored, under a data-generating process with one common quality factor versus separate risk and utility factors; measure coverage of bootstrap intervals and false 'coherent' rates, and show how a shared quality factor inflates alpha without implying one construct",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.reliability",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.unidimensionality",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.unidimensional"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL1 relies on alpha = 0.85 and 0.93 (and 0.79 in Figure 4) over nine approaches to justify equal-weight composites; if these are inflated or unstable, the blockwise-PCA validation of averaging is weakened.",
+   "known": "Intervals for alpha at small n are known (Feldt 1965; Padilla and Divers 2013); the case of block scores driven by one generator-quality factor is not examined."
+  }
+ ]
+}

@@ -1,0 +1,301 @@
+{
+ "meta": {
+  "paper_id": "jos-0282423x261487530",
+  "doi": "10.1177/0282423x261487530",
+  "title": "Beyond the Trade-Off Curve: Multivariate and Advanced Risk-Utility Maps for Evaluating Anonymized Data",
+  "authors": [
+   "Oscar Thees",
+   "Roman Müller",
+   "Matthias Templ"
+  ],
+  "journal": "Journal of Official Statistics",
+  "date": "2026-10-01",
+  "source_url": "https://arxiv.org/pdf/2510.23500",
+  "source_version": "arXiv preprint v3 (submitted version, CC BY); published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "Figures are only partly legible in the text extraction (axis labels and numbers, not the graphics)",
+   "Table 5 check marks may be misaligned in extraction",
+   "Supplementary code and the R package footnote were not available"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "How can several disclosure-risk measures and several utility measures of anonymized or synthetic microdata be assessed jointly, instead of through one risk against one utility map, and which visualization suits which purpose?",
+  "Setup and estimand": "No inferential estimand. Each anonymization approach (here a synthetic data generator, SDG) has vectors of utility and risk measures. Approach i dominates j if all utility measures are at least as high, all risk measures at least as low, with one strict inequality. Pareto-optimal approaches are non-dominated; in practice dominance is judged on mean-composite utility and mean-composite risk after min-max scaling.",
+  "Data": "Austrian EU-SILC 2013 public-use file (individuals nested in households), n = 13 513 records; synthesized by 8 generators (synthpop, SDV GaussianCopula and VAE, simPop, MostlyAI, Gretel ACTGAN, arf, synthcity), each run 10 times (m = 10) plus the original data as reference. Public data; generator outputs are produced by the authors (synthetic).",
+  "Methods": "Six displays: clustered heatmap, dot plot with boxplots over replications, composite R-U scatterplot with Pareto front, knee point and slopes, parallel coordinates, radial/origami plots, and PCA biplots. New: blockwise PCA (PC1 of risk block vs PC1 of utility block), joint PCA biplot of all measures, alignment of PC1 with composites by correlation and regression R2, Cronbach alpha and McDonald omega of each composite, robust PCA outlier map. Risk measures: RepU, DCR, MIA, TCAP, RAPID. Utility measures: pMSE, CIProx, Wasserstein, CMD, NoAdultHH. Measures are min-max scaled for bounded plots and z-scored for PCA.",
+  "Assumptions (as stated or clearly required)": "- Measures are oriented consistently and are comparable across approaches\n- Equal-weight mean of scaled measures is an acceptable composite\n- The set of approaches is fixed, so min-max extremes are meaningful anchors\n- Linear structure for PCA; all approaches share the same measure set for a biplot",
+  "Evaluation design": "Single illustrative application on EU-SILC with 10 replicate syntheses per generator; qualitative comparison of the six displays on twelve capability criteria (Table 5), explicitly not a user study. Scaling choice was checked informally against z-score and the Dierkes et al. optimization; a four-approach numerical example (Appendix B) shows that the composite Pareto set depends on scaling.",
+  "Key results (with numbers)": "- Mean-based Pareto-optimal generators in the heatmap: MostlyAI, synthpop, SDV_VAE and simPop (the original data are also starred)\n- Composite reliability in Figure 3: utility omega = 0.85, alpha = 0.85; risk omega = 0.94, alpha = 0.93; in Figure 4 risk omega = 0.84, alpha = 0.79\n- simPop is the knee point; origami polygon areas: simPop 0.79, MostlyAI 0.75, SDV_VAE 0.73, synthpop 0.73, original 0.51\n- Joint PCA: PC1 explains 61.5% and PC2 17.1%; PC1 correlates 0.86 with utility composite and 0.95 with risk composite, joint regression R2 = 0.97\n- Blockwise PCA: utility PC1 explains 62.2%, risk PC1 explains 79.2%\n- Appendix B: Pareto set of four constructed approaches differs between raw, min-max and z-score composites\n- Conclusion: no single display dominates; PCA biplots best show multivariate structure, composite scatterplots are most accessible",
+  "Stated limitations": "- Composite averaging loses information, assumes equal weights and ignores metric correlation and uncertainty\n- Pareto optimality on composites depends on scaling\n- Pareto optimality is not preserved under PCA projection\n- Alpha and omega are unreliable with few approaches\n- Biplots need the same measures for all approaches\n- Table 5 ratings are the authors' judgment, not tested with users\n- Generators and metrics chosen subjectively; not a benchmark of SDGs",
+  "Stated future work": "- Pareto identification under uncertainty (bootstrap Pareto fronts, probabilistic dominance)\n- Median-based or stakeholder-weighted composites\n- Frameworks for incomplete measure coverage\n- Formal user evaluation\n- Interactive preference elicitation",
+  "Claims and support": "No single visualization dominates across criteria | argument | Table 5, judgment-based\nPCA biplots best reveal multivariate structure | application | Figure 7, Table 4\nComposites are coherent constructs (alpha, omega) | application | Figures 3 and 4\nBlockwise PCA validates equal-weight averaging | application | Figure 8, uniform loadings\nComposite Pareto set depends on scaling | proof | Appendix B numerical example\nPareto-optimal set identifies efficient generators | application | Figures 1, 3, 5\nMin-max and z-score give similar biplots | application | informal comparison, no figures shown",
+  "Reader notes": "[reader note] Composite dominance is weaker than vector dominance: if j dominates i on every measure then j dominates i on any monotone-scaled mean composite, so the composite Pareto set is a subset of the full-vector Pareto set. The paper states the opposite worry only informally; the relation could be made exact.\n[reader note] Pareto status is computed from means of 10 replicates with no uncertainty; with 10 replicates and nine approaches, near-ties can flip. The paper lists this as future work.\n[reader note] Table 4 reports rho = 0.95 for risk but squared value 0.89; derived: 0.95 squared is 0.9025, so the table rounds inconsistently or the correlation is a rounded figure. Minor reporting point.\n[reader note] Figure 3 gives risk omega = 0.94 and alpha = 0.93, while Figure 4, for the same SDG means and apparently the same composites, gives risk omega = 0.84 and alpha = 0.79; the text does not explain the difference.\n[reader note] The R2 = 0.97 of PC1 on composites is largely structural, as the authors admit: the composites are averages of the very variables entering PC1. It is not independent evidence of a one-dimensional trade-off.\n[reader note] Alpha and omega computed over 9 approaches (or 90 iterations that are not independent within generator) are poorly estimated (Feldt 1965 intervals for alpha are wide at small n); high alpha can arise simply because all measures track generator quality, not because they measure one construct.\n[reader note] Risk measures (DCR, MIA with 25% holdout) split records, but EU-SILC persons are nested in households; unweighted pMSE and CIProx ignore the survey weight rb050 outside simPop, so utility is defined for the sample, not the target population. Household clustering and weights are not considered.\n[reader note] The original data are starred as Pareto-optimal and the mean-based list in the text omits them; this is consistent with the definition but worth stating.\n[reader note] The visual comparison (Table 5) is subjective; no inter-rater or user evidence."
+ },
+ "enc": {
+  "short": "Six multivariate risk-utility displays with blockwise and joint PCA and Pareto identification, illustrated on synthetic EU-SILC",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Blockwise PCA composite scatterplot and joint PCA biplot of multiple risk and utility measures with PC1-composite alignment",
+    "error_source": [
+     "MEAS.sensitive"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.synthetic",
+     "R.probability"
+    ],
+    "methods": [
+     "EVAL.descriptive",
+     "TEST.reliability"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.unidimensional",
+     "A.cardinal_scale"
+    ],
+    "datasets": [
+     "Austrian EU-SILC 2013 public-use file (public)"
+    ]
+   },
+   {
+    "id": "C2",
+    "text": "Pareto-optimal identification across six displays on min-max scaled composite scores, with knee point and trade-off slopes, and a scaling sensitivity illustration",
+    "error_source": [
+     "MEAS.sensitive"
+    ],
+    "structure": [
+     "S.decision"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "DETECT.ranking",
+     "TEST.sensitivity"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.unidimensional"
+    ],
+    "datasets": [
+     "Austrian EU-SILC 2013 public-use file (public)"
+    ]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "Averaged risk and utility composites are coherent constructs and equal weighting is empirically justified",
+    "properties": [
+     "P.unidimensionality"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "PCA biplots best reveal multivariate structure while composite scatterplots are most accessible; no display dominates",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "argument",
+    "status": "asserted",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL3",
+    "text": "Composite Pareto-optimal set identifies efficient anonymization approaches",
+    "properties": [
+     "P.validity",
+     "P.stability"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "The composite Pareto set depends on the scaling transformation",
+    "properties": [
+     "P.stability"
+    ],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C2"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "No uncertainty quantification for Pareto membership: means of 10 replicates, no bootstrap or probabilistic dominance",
+    "concerns": [
+     "P.coverage"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L2",
+    "text": "Reliability of composites assessed with alpha and omega on very few approaches, with unexplained different values in Figures 3 and 4; PC1-composite R2 is partly structural",
+    "concerns": [
+     "P.unidimensionality",
+     "P.reporting"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "Composite Pareto set depends on scaling and equal weights; only a four-approach numerical example is given",
+    "concerns": [
+     "P.stability"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L4",
+    "text": "Utility and risk measures ignore survey weights and household clustering of EU-SILC",
+    "concerns": [
+     "A.srs",
+     "A.independent_units"
+    ],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Estimator of the probability that each approach is Pareto-optimal, by a two-level bootstrap over the m synthetic replicates and over measures, with a probabilistic dominance rule; simulation design: generators with known mean risk-utility vectors, replicate noise variance and number of replicates (m = 3 to 30) varied, measuring Pareto-membership misclassification and stability of the knee point",
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [
+     "MEAS.sensitive"
+    ],
+    "uses": [
+     "EST.variance",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.stability",
+     "P.coverage"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L1"
+    ],
+    "stakes": "CL3 names MostlyAI, synthpop, SDV_VAE and simPop as Pareto-optimal on means of 10 syntheses; without uncertainty the membership and the simPop knee point may be noise.",
+    "known": "Frontier estimation and stochastic dominance tests exist (Daouia and Simar 2005; Davidson and Duclos 2000); Pareto membership with replicate synthetic data and multiple utility measures is not covered by the paper."
+   },
+   {
+    "id": "Q2",
+    "text": "Characterization of the composite Pareto set under all monotone rescalings and all positive weightings: prove it is contained in the full-vector Pareto set, identify when it equals the convex-hull-supported subset, and compute for the paper's nine approaches the share of random weights or scalings for which each approach stays non-dominated",
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [],
+    "uses": [
+     "TEST.sensitivity",
+     "THEORY.decision"
+    ],
+    "proves": [
+     "P.characterization",
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.identifying_constraint"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3",
+     "CL4"
+    ],
+    "resolves": [
+     "L3"
+    ],
+    "stakes": "CL4 is shown on four constructed approaches only; the 4 starred generators in Figure 1 may or may not survive other scalings or weights.",
+    "known": "Weighted-sum scalarization finds only supported Pareto points (Miettinen 1998); the exact relation between mean-composite and vector Pareto sets for scaled measures is not worked out in the paper."
+   },
+   {
+    "id": "Q3",
+    "text": "Design-consistent versions of weighted pMSE and CIProx for synthetic survey microdata with unequal weights and household clusters: show by simulation (population with known weights and household effects, unweighted vs weighted propensity model, household-level cluster-aware holdout split for DCR and MIA) the bias of unweighted utility and risk measures and its effect on Pareto classification",
+    "structure": [
+     "S.estimation"
+    ],
+    "error_source": [
+     "REP.selection",
+     "MEAS.sensitive"
+    ],
+    "uses": [
+     "EST.weight",
+     "EST.variance",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.srs",
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L4"
+    ],
+    "stakes": "The Pareto-optimal set in Figure 1 is built from utility and risk measures computed on n = 13 513 persons ignoring rb050 weights and household nesting, so rankings may not describe the target population.",
+    "known": "Weighted utility measures for synthetic data are discussed in the synthetic-data literature (Snoke et al. 2018; Drechsler 2022 on survey data) but design-weighted pMSE with clustered holdouts has not been formalized in this paper."
+   },
+   {
+    "id": "Q4",
+    "text": "Sampling distribution of Cronbach alpha and McDonald omega of mean composites when only 9 approaches are scored, under a data-generating process with one common quality factor versus separate risk and utility factors; measure coverage of bootstrap intervals and false 'coherent' rates, and show how a shared quality factor inflates alpha without implying one construct",
+    "structure": [
+     "S.latent"
+    ],
+    "error_source": [],
+    "uses": [
+     "TEST.reliability",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.unidimensionality",
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.unidimensional"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L2"
+    ],
+    "stakes": "CL1 relies on alpha = 0.85 and 0.93 (and 0.79 in Figure 4) over nine approaches to justify equal-weight composites; if these are inflated or unstable, the blockwise-PCA validation of averaging is weakened.",
+    "known": "Intervals for alpha at small n are known (Feldt 1965; Padilla and Divers 2013); the case of block scores driven by one generator-quality factor is not examined."
+   }
+  ]
+ }
+}

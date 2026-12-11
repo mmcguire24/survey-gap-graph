@@ -1,0 +1,295 @@
+{
+ "paper_id": "srm-v20i3-effectiveness-of-using-quick-res",
+ "doi": "10.18148/srm/2026.v20i3.8522",
+ "short": "Randomized test of QR code plus URL versus URL-only in UK GGS letters: response, device, composition, data quality",
+ "reading_record": "claude/reading_records/srm-v20i3-effectiveness-of-using-quick-res.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Randomized experiment of including a QR code in invitation and reminder letters in a long online-only probability survey",
+   "error_source": [
+    "REP.nonresponse",
+    "MEAS.mode"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.probability",
+    "R.process"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "TEST.classical",
+    "DETECT.quality_indicators"
+   ],
+   "estimands": [
+    "E.response_rate",
+    "E.effect",
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "UK Generations and Gender Survey wave 1 (restricted, registered users)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "QR-with-URL letters give a higher response rate than URL-only letters",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "QR-with-URL letters raise the share of respondents completing on smartphones",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "QR codes do not change sample composition toward younger, minority or lower-educated respondents",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "No difference in data quality between letter conditions",
+   "properties": [
+    "P.validity",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "QR codes are a viable way to increase participation and smartphone use without harming data quality",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Access route (QR or URL) not recorded, so effects of using the code are not identified",
+   "concerns": [
+    "A.exclusion"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Respondent-level chi-square tests ignore design features and unit-level selection after randomization; composition and quality tests are conditional on responding",
+   "concerns": [
+    "A.random_assignment",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Sample limited to ages 18 to 59",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Text and Table 1 disagree on smartphone shares, analytic sample (3258) differs from productive sample (3740) without a missing-data rule, and no test or interval is given for the response-rate difference",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Many unadjusted tests; the consent-to-future-waves result is unexplained",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Principal-stratification identification of what the QR letter does to response and device: under randomized letters and monotonicity (the code never discourages response), derive the shares of would-be respondents who switch device and of newly recruited respondents, with sharp bounds when access route is unobserved. Use arm counts by device (desktop, smartphone, tablet) as a three-category post-treatment outcome; show by simulation (varying switcher share and recruit share) which are point-identified and which are bounded.",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.mode",
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "EST.partialid",
+    "EST.iv"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.exclusion"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The paper reads 59% versus 46% smartphone use as QR codes encouraging smartphone completion; the desktop count falling from 813 to 658 while smartphone rises from 699 to 984 means the contrast mixes switching and new respondents, and the bounds say how much of it is device steering.",
+   "known": "Principal stratification and monotone-compliance bounds are established (Angrist, Imbens & Rubin 1996; Frangakis & Rubin 2002; Zhang & Rubin 2003), but have not been applied to device choice with unobserved access route in a mail-to-web survey."
+  },
+  {
+   "id": "Q2",
+   "text": "Bias and sensitivity of an instrumental-variable estimate of the device effect on data quality (completion time, straightlining) using the randomized letter as instrument: derive the bias when QR also recruits marginal respondents (exclusion violated through selection), as a function of the recruit share and the recruit-versus-always-responder difference in the outcome, and give a sensitivity region with a simulation over those two parameters.",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.mode"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.iv"
+   ],
+   "proves": [
+    "P.causal"
+   ],
+   "relaxes": [
+    "A.exclusion",
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The conclusion of no data quality difference (for example straightlining 9 versus 19 respondents in Block 1 and median time 39 min) is an intention-to-treat result diluted by the small share of newly recruited respondents; the sensitivity region shows what device effect on quality is compatible with it.",
+   "known": "Mode-effect studies separate selection from measurement with instruments or sensitivity analysis (Vannieuwenhuyze & Loosveldt 2013; Jackle, Roberts & Lynn 2010); the dilution formula for letter-assigned device effects is not given in this paper."
+  },
+  {
+   "id": "Q3",
+   "text": "Design-based variance and test for the AAPOR RR3 difference between arms under a stratified address sample with estimated eligibility: derive a linearization (or randomization-inference) variance for the ratio estimator including eligibility-estimate uncertainty, and a simulation varying the number of strata, eligibility rate and true difference to compare its size and coverage with the unweighted two-proportion test.",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.srs"
+   ],
+   "targets": [
+    "E.response_rate"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "CL1 rests on RR3 of 14% versus 13% being significant, yet no statistic or interval is printed; whether the one-point difference survives eligibility and stratification variance decides if H1 is supported.",
+   "known": "RR3 follows AAPOR (2023) and ratio-estimator variance is standard (Sarndal, Swensson & Wretman 1992); propagating eligibility uncertainty into a two-arm contrast test is not shown in the paper."
+  },
+  {
+   "id": "Q4",
+   "text": "Valid composition test under post-randomization selection: show that comparing respondent distributions (chi-square on respondents) answers a different question from the arm effect on subgroup response rates, derive the estimator of subgroup response-rate differences that uses frame-level (Postcode Address File strata and area) covariates for all sampled cases, and simulate with differential selection by age and education to show when the respondent-level test misses or invents composition shifts.",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "EST.weight",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL3 concludes that QR codes did not attract young people, minorities or the less educated because respondent shares barely moved (for example 21% aged 18-29 in both arms); with a response rate difference, equal shares can hide larger response in those groups.",
+   "known": "Respondent composition versus subgroup response propensity is the standard R-indicator and subgroup-response logic (Schouten, Cobben & Bethlehem 2009); its use for letter experiments with a one-point response difference has not been worked out."
+  },
+  {
+   "id": "Q5",
+   "text": "Transporting the QR effect on smartphone completion beyond age 18-59: build a transport estimator that reweights age-specific arm contrasts to a general-population age and device-ownership distribution (public ownership margins), and a simulation in which QR uptake depends on age and smartphone ownership, showing when the 18-59 estimate over- or understates the effect in a full-population survey.",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.weight.calibration"
+   ],
+   "proves": [
+    "P.generalizability"
+   ],
+   "relaxes": [
+    "A.homogeneous"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "CL5 and the Discussion recommend QR codes for smartphone tasks while admitting that GGS respondents are below 60; the transport estimate gives the expected response and smartphone effects for older populations.",
+   "known": "Transporting experimental effects to a target population by reweighting is established (Stuart et al. 2011; Dahabreh et al. 2020); it has not been done for letter-design effects in mixed-age surveys."
+  }
+ ]
+}

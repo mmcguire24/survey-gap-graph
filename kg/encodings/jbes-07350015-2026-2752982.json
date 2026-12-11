@@ -1,0 +1,343 @@
+{
+ "paper_id": "jbes-07350015-2026-2752982",
+ "doi": "10.1080/07350015.2026.2752982",
+ "short": "Projected gradient MLE of a latent space network model from one individual's two-step local view, with a neighbourhood imbalance bias term",
+ "reading_record": "claude/reading_records/jbes-07350015-2026-2752982.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Projected gradient descent MLE of a latent space model with covariates from the L=2 partial information network, with separate neighbour and non-neighbour step sizes and block centring",
+   "error_source": [
+    "REP.selection"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.computation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "EST.model.latent"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.identifying_constraint"
+   ],
+   "datasets": [
+    "Simulated latent space networks (synthetic)",
+    "Zachary karate club (public)",
+    "U.S. House co-sponsorship, Fowler (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Convergence and error bounds conditional on the neighbourhood and under the full likelihood, including a neighbourhood imbalance measure U_S as a bias term",
+   "error_source": [
+    "REP.selection"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "THEORY"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.correct_spec"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C3",
+   "text": "Application to Congress co-sponsorship showing local views with low imbalance and moderate degree give estimates closer to the full-network fit",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "U.S. House co-sponsorship, Fowler (public)",
+    "Zachary karate club (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "For a strictly balanced neighbourhood the algorithm converges linearly to a statistical error that matches the full-network order when the neighbourhood ratio is of constant order",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Neighbourhood imbalance adds a bias term to the error bound that can dominate the statistical precision",
+   "properties": [
+    "P.consistency",
+    "P.stability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Imbalance is strongly associated with estimation error and is more informative than degree or centrality",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL4",
+   "text": "The error ratio of partial versus full network estimation grows roughly linearly in 1/p_S^4",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "The partial information setting needs a roughly square-root more stringent sparsity level than the full network",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Imbalance measure requires full-network latent positions and is not computable from a local view; only a same-party share proxy is shown on two legislators",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Edges seen by the individual are assumed observed without error and all edges at neighbours are visible; perception error and random missingness are excluded",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Empirical support for imbalance as driver rests on 6 karate nodes and 8 legislators with no uncertainty quantification or control for degree; Table 1 has relative errors of 1.370 and 1.140",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "No standard errors or intervals for the estimated latent positions from a single local view; edges assumed independent given latent positions",
+   "concerns": [
+    "P.coverage",
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Remark 6 compares sparsity requirements across different problems and the stated direction of the comparison with Han et al. (2024) is inconsistent; tightness of rho_n >= n^{-1/7} unknown",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Design-based combination of local views: sample m respondents by simple random sampling of nodes, estimate rotation-invariant G from each L=2 view, and combine with weights decreasing in estimated imbalance; derive the mean squared error bound of the weighted average and a jackknife over respondents for variance, then check by simulation (latent mixture, n=1000, k=4, vary m, degree-biased versus uniform seed selection)",
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.variance",
+    "EST.weight"
+   ],
+   "proves": [
+    "P.efficiency",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "The paper recommends low-imbalance, moderate-degree respondents (Furse imbalance 0.133 versus Armey 0.185) but gives no way to combine views or quantify uncertainty; the answer says whether weighting by imbalance beats equal weights under a node-sampling design.",
+   "known": "Aggregation of subgraph estimates is sketched for SBM by Mukherjee et al. (2021) and egocentric sampling inference by Handcock and Gile (2010); design-based variance for combined latent-space local views under probability node sampling is not available."
+  },
+  {
+   "id": "Q2",
+   "text": "Observable proxy for imbalance: prove that, when latent positions satisfy z_i = gamma' w_i + noise for observed covariates w, the neighbour covariate mean estimates U_S consistently and bound the error of the proxy; test by simulation with party-like binary covariates of varying homophily strength",
+   "structure": [
+    "S.identification",
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "Imbalance is computed from full-network fits for Figure 4 and Table 1 and only proxied by same-party shares of 0.83 and 0.79 for two legislators; a proved proxy decides whether the diagnostic can be used by an actual local viewer.",
+   "known": "Covariate-assisted latent space and network embedding theory exists (Ma et al. 2020 for the full network), but no result links neighbour covariate means to U_S under partial information."
+  },
+  {
+   "id": "Q3",
+   "text": "Perception error in second-step edges: model friends-of-friends edges as observed with false-negative probability q while direct ties are exact; derive the asymptotic bias of the Algorithm 1 MLE in alpha and Theta, and a corrected likelihood that is consistent given known or replicate-estimated q, with a simulation (n=500, k=4, q from 0 to 0.4)",
+   "structure": [
+    "S.estimation",
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "All results assume the observed view is exact; with misreported second-step edges the degree parameters of non-neighbours and hence the claimed convergence in CL1 could be biased by an amount that does not vanish with n.",
+   "known": "Misclassified-edge correction exists for network summary statistics (Newman 2018 reconstruction; Balachandran et al. 2017) and 1-bit completion with noise (Davenport et al. 2014); not for the neighbour-restricted likelihood with block centring."
+  },
+  {
+   "id": "Q4",
+   "text": "Transfer to survey ego-network data: a respondent in a probability sample reports friends and friends-of-friends (L=2) for a hidden or sensitive population; show how to weight each respondent's partial likelihood by inverse inclusion probability and the imbalance of its neighbourhood to estimate population latent structure and group composition, proving consistency under degree-proportional reporting and simulating with unequal-probability node sampling and nonresponse of alters",
+   "structure": [
+    "S.estimation",
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.selection",
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "EST.weight",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.srs",
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The paper's single-viewer guarantees (rate p_S^-3 for G) assume the viewer is given; in a survey the viewers are sampled, with unequal probabilities and ego-reported alters, so the paper's recommendation to pick low-imbalance respondents changes the design and its weights.",
+   "known": "Respondent-driven sampling estimators (Heckathorn 1997; Gile and Handcock 2010) and network scale-up weights exist; none use a latent space likelihood with an imbalance bias diagnostic."
+  },
+  {
+   "id": "Q5",
+   "text": "Minimax lower bound for estimating G from one L=2 view over the parameter class, showing whether the sparsity requirement rho_n >= n^{-1/7} and the p_S^{-3} rate are necessary or an artefact of the gradient descent analysis",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.characterization"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L5"
+   ],
+   "stakes": "CL5 asserts a roughly square-root stricter sparsity requirement than the full network n^{-1/3}; a lower bound would show whether n^{-1/7} is a real cost of local views or only a proof artefact.",
+   "known": "Minimax rates for full-network latent positions are in Yan and Levin (2023) and Ma et al. (2020); no lower bound exists for the L=2 partial information problem."
+  }
+ ]
+}

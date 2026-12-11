@@ -1,0 +1,293 @@
+{
+ "paper_id": "srm-v20i3-unveiling-the-truth-lessons-from",
+ "doi": "10.18148/srm/2026.v20i3.8546",
+ "short": "Failed list experiment on wartime sexual violence in Kosovo, with unplanned interviewer-assisted completion linked to higher counts",
+ "reading_record": "claude/reading_records/srm-v20i3-unveiling-the-truth-lessons-from.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "List experiment plus direct question on household wartime sexual violence, returning a negative insignificant prevalence estimate, with design diagnostics",
+   "error_source": [
+    "MEAS.sensitive",
+    "REP.nonresponse.item.pnr"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.rr",
+    "EVAL.experiment"
+   ],
+   "estimands": [
+    "E.composition",
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "Kosovo war victimisation survey 2023, n=1573 (authors' own, access not stated)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Documentation that interviewers, not respondents, chose completion mode for sensitive items (43% interviewer-completed) and that this mode is associated with higher item counts",
+   "error_source": [
+    "MEAS.mode",
+    "MEAS.sensitive"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Kosovo war victimisation survey 2023, n=1573 (authors' own, access not stated)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The list experiment did not detect wartime sexual violence; long-list counts were lower than short-list counts",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Randomisation and no-design-effect assumptions hold",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Interviewer-assisted completion is associated with higher item counts, not explained by respondent characteristics",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Interviewer fixed effects, more than respondent traits, explain the choice of interviewer-assisted mode",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Results reflect fleeing from the stigmatised item or recognition-seeking among assisted respondents",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Interview mode was not randomised and its selection mechanism is unidentified; sample too small for mode-specific list estimates",
+   "concerns": [
+    "A.ignorable",
+    "P.power"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Truthful reporting cannot be tested; fleeing versus noise is not separable with an se of 0.059 on the treatment effect",
+   "concerns": [
+    "A.truthful_reports",
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Standard errors not clustered by interviewer or PSU despite 30 interviewers working in clusters",
+   "concerns": [
+    "A.independent_units",
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Sample count and table-versus-text inconsistencies (1574 versus 1573; interaction wording versus Table 1)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Household-level wording makes the estimand different from the person-level benchmark and adds cognitive load",
+   "concerns": [
+    "A.proxy_valid",
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Partial identification of the list-experiment prevalence when respondents in the treated arm may misreport differentially by completion mode: derive sharp bounds on the prevalence in each mode stratum, and on the pooled prevalence, allowing a mode-specific design effect (fleeing in one mode, uniform shift in the other) while treatment is randomised within mode; show which parameter combinations rationalise a negative long-minus-short difference together with a positive direct-question rate.",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.sensitive",
+    "MEAS.mode"
+   ],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.truthful_reports",
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L1",
+    "L2"
+   ],
+   "stakes": "The paper reads the treatment estimate of -0.055 as evidence of fleeing or interviewer interference; bounds would show whether a prevalence consistent with 35 direct yes answers out of 1573 valid responses is or is not compatible with the observed counts.",
+   "known": "Bounds for list experiments under violations of no liars and no design effect exist (Blair and Imai 2012; Li 2019 on bounds with design effect), but not with mode-dependent misreporting and a direct-question benchmark."
+  },
+  {
+   "id": "Q2",
+   "text": "Test of the joint null that list-experiment prevalence is at least the direct-question yes rate: derive a closed-form one-sided statistic using the full-sample direct answers and the treated and control counts, its size under the no-liars, no-design-effect null, and its power as a function of prevalence and arm sizes (765 treated); apply to the published means and se.",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.sensitive"
+   ],
+   "uses": [
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The conclusion that the experiment failed rests on a negative but insignificant difference of -0.055 (se 0.059); a formal test of list below direct says whether this is a detectable contradiction or consistent with a prevalence of about 2%.",
+   "known": "Tests for the presence of respondents who deny in the list but not the direct question are in Blair, Chou and Imai 2019 and Aronow et al. 2015 combined estimators; their power at prevalence near 2% with n near 1500 is not reported for this design."
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of interviewer-clustered list experiments: data-generating process with 30 interviewers, interviewer random effects on counts and on the probability of taking over the tablet, additive mode shift, treatment randomised across respondents (individual versus interviewer-level assignment); vary the intraclass correlation and assist rate (0.43); measure bias of the difference in means and coverage of the robust unclustered, interviewer-cluster-robust and wild-cluster bootstrap intervals.",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.mode"
+   ],
+   "uses": [
+    "EST.variance.robust",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "Table 1 reports the interviewer-mode coefficient 0.180 with robust se 0.059 and no interviewer clustering; with interviewer fixed effects the R2 rises from 0.007 to 0.503, so the significance of the mode effect may be overstated if interviewer variation is mis-modelled.",
+   "known": "Interviewer variance inflates standard errors by 1+(m-1)rho (Kish 1962; Biemer and Trewin 1997) and few-cluster corrections exist (Cameron, Gelbach and Miller 2008); their joint behaviour in list experiments with endogenous interviewer-driven mode is not documented."
+  },
+  {
+   "id": "Q4",
+   "text": "Identification of the effect of interviewer-assisted completion on counts separately from the interviewer's own effect: prove which interpenetrated assignment of interviewers to respondents (random assignment within PSUs, with interviewer assist rate as instrument) identifies the mode effect, and show that without interpenetration the exclusion restriction fails because the interviewer fixed effect enters both mode and count equations; give the bias formula.",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.mode"
+   ],
+   "uses": [
+    "EST.iv",
+    "EST.model.multilevel"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.causal"
+   ],
+   "relaxes": [
+    "A.exclusion",
+    "A.unconfounded"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3",
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL3 interprets the 0.175 coefficient on interviewer assistance in model 3 as a mode effect, but interviewers choose both mode and, possibly, how they record counts, so the coefficient may be an interviewer effect.",
+   "known": "Interpenetrated designs separate interviewer from area effects (Mahalanobis 1946; O'Muircheartaigh and Campanelli 1998); using interviewer assist rates as instruments for mode of sensitive items with list experiments has not been formalised."
+  }
+ ]
+}

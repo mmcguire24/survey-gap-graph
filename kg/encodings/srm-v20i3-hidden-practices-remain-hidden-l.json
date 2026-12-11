@@ -1,0 +1,261 @@
+{
+ "paper_id": "srm-v20i3-hidden-practices-remain-hidden-l",
+ "doi": "10.18148/srm/2026.v20i3.8532",
+ "short": "Failed list experiment on purchasing sexual services in a Spanish opt-in panel: ICT shows zero or negative prevalence versus 10% by direct question, with design-effect and partial-disclosure diagnostics",
+ "reading_record": "claude/reading_records/srm-v20i3-hidden-practices-remain-hidden-l.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Documented unsuccessful ICT application for a stigmatised low-prevalence behaviour, with design-effect test and DQ-split placebo diagnostics",
+   "error_source": [
+    "MEAS.sensitive",
+    "MEAS.instrument",
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.rr",
+    "TEST.classical",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.composition",
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.truthful_reports",
+    "A.no_carryover"
+   ],
+   "datasets": [
+    "Netquest Spain opt-in panel ICT survey, February 2022, N = 1603 (access not stated)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The ICT failed to produce a plausible prevalence of purchasing sexual services: treatment means were below control means and the combined estimate was negative",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Including the sensitive item altered answers to control items (design effect), invalidating ICT estimates",
+   "properties": [
+    "P.validity",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Even respondents who admitted the behaviour in the direct question only partly included it in the list count",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "The failure is attributable to short low-variability control list, low efficiency, question order, satisficing, unfamiliar format and opt-in sampling",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No experimental variation in list length, question order, placement or instructions, so the proposed causes of failure are not separated",
+   "concerns": [
+    "A.no_carryover",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "DQ always preceded the ICT; order effects cannot be separated from design effects",
+   "concerns": [
+    "A.no_carryover"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Opt-in quota panel, unweighted; results may not generalise to probability samples",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Combined list-direct estimate of -0.012 is reported although the placebo checks violate its assumptions; handling of prefer-not-to-answer and missing DQ answers and of imputation in the analysis model is unclear",
+   "concerns": [
+    "P.reporting",
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Power and size of the design-effect test and the precision of ICT for a behaviour at DQ prevalence are not quantified",
+   "concerns": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Sharp bounds on the ICT prevalence among DQ-yes and DQ-no respondents in a two-arm three-item list experiment when design effects (shifts in control-item counts caused by the sensitive item) are allowed up to a sensitivity parameter, together with the minimal design-effect size and misreporting share consistent with the observed placebo differences; deliverable is a closed-form identified set and a decision rule for when the combined list-direct estimator is interpretable",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.sensitive"
+   ],
+   "uses": [
+    "EST.partialid",
+    "EST.rr"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.truthful_reports",
+    "A.random_assignment"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL2",
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "The paper reports -0.012 (SE = 0.04) as the combined estimate while the placebo differences are 0.52 among DQ-yes and -0.12 among DQ-no; the bounds show whether any prevalence is consistent with these, and whether the design-effect (CL2) and partial-disclosure (CL3) explanations can be told apart.",
+   "known": "Imai 2011 and Blair and Imai 2012 give identification and the design-effect test under no-liar and no-design-effect assumptions, and Aronow et al. 2015 the combined estimator; sensitivity bounds that allow both a design effect and partial disclosure by DQ answer group have not been derived."
+  },
+  {
+   "id": "Q2",
+   "text": "Bias and variance of the combined list-direct estimator (Aronow et al. 2015) when a share of true purchasers choose 'prefer not to answer' or leave the direct question missing and are dropped or coded as 'no', as a function of that share, the ICT disclosure rate and the design effect in the DQ-no group; closed form plus a simulation with three-item control list, 776 and 827 per arm, prevalence 10%, varying the share of purchasers choosing prefer-not-to-answer",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.nonresponse.item.pnr",
+    "MEAS.sensitive"
+   ],
+   "uses": [
+    "EST.rr",
+    "EST.meas_error"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.ignorable",
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "CL1 rests on the combined estimate of -0.012 (SE = 0.04) and on 3% of men versus 1% of women choosing 'prefer not to answer'; if those respondents are disproportionately purchasers, the combined estimate is biased and the 'impossible' negative value could be partly an artefact of the DQ-missing handling.",
+   "known": "The combined estimator is derived assuming no DQ false positives and a complete direct answer (Aronow et al. 2015); the effect of a prefer-not-to-answer option on it is not worked out, though nonresponse to sensitive items is studied for direct questions (Tourangeau and Yan 2007)."
+  },
+  {
+   "id": "Q3",
+   "text": "Size and power of the Blair-Imai design-effect test (ict.test with Bonferroni correction) in a simulation: three binary control items with prevalences in a high/medium/low pattern, control-item prevalence differing by gender, arms of 776 and 827 with unequal gender mix, true prevalence 10%, design effects of size zero up to about 0.12 on the mean count and ceiling avoidance; measure rejection rates unadjusted and gender-stratified",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "TEST.specification",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "relaxes": [
+    "A.random_assignment"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L5"
+   ],
+   "stakes": "CL2 rests on a single Bonferroni-corrected p of 0.013 with gender the only imbalanced covariate (p = 0.011); if the test over-rejects under covariate imbalance or when control items are rare, the design-effect explanation of the failure loses its main support.",
+   "known": "The test and its null are introduced in Blair and Imai 2012 under randomisation and monotone responses; its finite-sample size under covariate imbalance with correlated control items and a three-item list is not reported."
+  },
+  {
+   "id": "Q4",
+   "text": "Variance of the difference-in-means ICT estimator versus the combined list-direct and double-list estimators as a function of the number of control items (three, four, five), control-item variance and covariance, sensitive prevalence near 10% and a Kish design effect from quota or weighted opt-in panels; deliverable is closed-form variances and the sample size per arm needed for a given standard error under each design",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.sensitive",
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "THEORY.design",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.efficiency",
+    "P.power"
+   ],
+   "relaxes": [
+    "A.srs"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [
+    "L5",
+    "L3"
+   ],
+   "stakes": "The paper recommends four or five control items, a double-list design and notes the low efficiency of ICT; the closed forms show whether its observed standard error of 0.04 for the combined estimate could ever separate a prevalence near the 10% direct figure from zero with arms of 776 and 827, and what quota-panel weighting adds.",
+   "known": "Variance trade-offs in list length and negative control-item correlation are given by Glynn 2013 and Neal 2024, and the combined estimator by Aronow et al. 2015; versions with unequal weights or design effects from nonprobability panels and for rare behaviours are not available."
+  }
+ ]
+}

@@ -1,0 +1,223 @@
+{
+ "paper_id": "jae-jae-70092",
+ "doi": "10.1002/jae.70092",
+ "short": "Non-Gaussian (PML) SVAR recovers a shock correlated 0.911 with Kanzig's proxy-identified oil supply news shock",
+ "reading_record": "claude/reading_records/jae-jae-70092.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Replication of Kanzig's oil supply news SVAR using statistical identification by non-Gaussianity instead of the OPEC-futures proxy; one of six shocks matches",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "EST.model.timeseries",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.parameter",
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.ts_stationary",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Kanzig (2021) monthly oil market VAR data 1984M1-2017M12 (public replication data)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "A non-Gaussian shock has correlation 0.911 with Kanzig's shock and similar impulse responses and historical decomposition",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "All six shocks are non-Gaussian, so the model is fully identified by non-Gaussianity",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Kanzig's identification is robust across methods and extended models",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "The match is judged by a maximum correlation and visual overlap with no sampling distribution or chance benchmark",
+   "concerns": [
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Independence of shocks and the at-most-one-Gaussian condition are supported only by marginal JB tests and df estimates",
+   "concerns": [
+    "A.correct_spec",
+    "A.ts_stationary"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Statistical shock labeled 'supply news' only by resemblance to a contested proxy shock; inventory impact response is near zero",
+   "concerns": [
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Bootstrap bands and label matching across draws under non-Gaussian identification are not described or validated",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Null distribution of the maximum absolute correlation between the six PML-t identified shocks and an external series, as a function of sample size T=408, number of variables and df of the true shocks: simulation of a six-variable VAR(12) with independent t shocks, and an external series independent of all shocks versus one equal to shock 1 plus noise, reporting the sampling distribution of the matched correlation and the probability that the wrong column is chosen",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.timeseries"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL1 rests on a correlation of 0.911 against 0.171 to 0.238 in absolute value for the others; without a chance benchmark it is unclear how much of the gap is label selection, and the 0.573 and 0.632 results for extensions cannot be read.",
+   "known": "Sampling error of ICA-type mixing estimates is studied in Lanne et al. 2017 and Gourieroux et al. 2017 for B, but not the distribution of the maximum correlation with an external instrument."
+  },
+  {
+   "id": "Q2",
+   "text": "Consistency and bias of the PML-t estimate of B when shocks are independent in levels but have GARCH-type volatility clustering or skewness (so the t pseudo-likelihood is misspecified in both marginals and dependence): simulation of a six-variable VAR with GARCH shocks, varying persistence and df, measuring the angle between estimated and true column 1 and the JB rejection rate that would nonetheless be read as full identification",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.specification"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.ts_stationary"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL2 treats JB rejections and df estimates of 7.414, 3.274, 6.781, 7.576, 6.589, 6.769 as evidence of full identification; if volatility clustering biases B, the match to Kanzig's shock could reflect shared variance structure.",
+   "known": "PML consistency under the t pseudo-likelihood needs independence and finite moments (Gourieroux, Monfort and Renne 2017); behaviour under conditional heteroskedasticity is not shown in the paper and is the subject of identification-by-heteroskedasticity work (Lanne and Lutkepohl 2008)."
+  },
+  {
+   "id": "Q3",
+   "text": "Coverage of 68% and 90% impulse-response bands from a moving block bootstrap (block 24) when B is estimated by PML-t, with and without matching bootstrap columns to the original by sign and permutation: simulation with a known six-variable non-Gaussian SVAR, varying df and sample size, measuring pointwise coverage and band width",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.variance.robust",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "The claim that responses are 'rather similar' to Kanzig's rests on overlapping 68% and 90% bands; if label switching or block bootstrap distortion misstates width, the overlap and the near-zero inventory response conclusion change.",
+   "known": "Moving block bootstrap for proxy SVARs is in Jentsch and Lunsford 2019; its behaviour with non-Gaussian identification and label ambiguity is not established in the paper."
+  },
+  {
+   "id": "Q4",
+   "text": "Transfer to repeated surveys: identification theorem and simulation for separating a non-Gaussian latent signal from approximately Gaussian, serially correlated sampling-error components in a vector of survey estimates (for example rotating-panel labour force series with known design autocorrelation), by independence-based identification with a Gaussian subspace; state when the signal mixing matrix is identified, how many Gaussian components are allowed, and how design covariance of the sampling error enters",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.model.timeseries",
+    "THEORY"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [],
+   "resolves": [],
+   "stakes": "The paper's identification needs at most one Gaussian shock among six; survey series have several correlated Gaussian sampling errors, so the paper's condition fails there, and the answer says whether non-Gaussianity could still identify signals in survey-based indicators (vocab proposal: sampling error in repeated survey series, nearest NA).",
+   "known": "Non-Gaussian component analysis and ICA with a Gaussian subspace identify the non-Gaussian part only up to rotation within the Gaussian block (Blanchard et al. 2006; Comon 1994); survey time-series signal extraction uses Gaussian state-space models with design covariance (Pfeffermann 1991; Bell and Hillmer 1990), so non-Gaussian identification has not been used there."
+  }
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "paper_id": "obes-obes-70050",
+ "doi": "10.1111/obes.70050",
+ "short": "Kernel and local linear estimation of the sample selection intercept via identification at the boundary of the CDF-transformed selection index, with plug-in bandwidth",
+ "reading_record": "claude/reading_records/obes-obes-70050.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Reinterpretation of identification at infinity as identification at the boundary through a CDF transformation of the selection index, yielding kernel and local linear estimators that nest Heckman 1990 and Andrews-Schafgans 1998",
+   "error_source": [
+    "REP.nonresponse.unit_mnar"
+   ],
+   "structure": [
+    "S.identification",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.selection",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.overlap",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Simulated data only (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Explicit asymptotic bias and variance with empirical CDF transformation and a regularized plug-in MSE-optimal bandwidth with pilot-bandwidth rules",
+   "error_source": [
+    "REP.nonresponse.unit_mnar"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "EST.selection"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.overlap",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Simulated data only (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Kernel and local linear boundary estimators with empirical CDF transformation are consistent and asymptotically normal with explicit bias and variance",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The regularized plug-in bandwidth yields t tests with rejection rates close to nominal 0.05",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "The local linear Epanechnikov estimator is superior to the parametric two-step estimator under nonnormal disturbances and to identification-at-infinity estimators in most cases",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The plug-in bandwidth algorithm is robust to the choice of pilot bandwidths",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "The MSE-optimal bandwidth leaves a first-order bias, but inference ignores it, so valid confidence intervals are not established",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Identification needs unbounded index support with response probability tending to one and a tail condition on the index; failure of this overlap condition is not treated",
+   "concerns": [
+    "A.overlap"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Simulation has no outcome regressors, no weights, iid data, and no Monte Carlo error reported; the pilot-bandwidth robustness claim is not shown",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Superiority conclusion over identification-at-infinity estimators is not supported by RMSE in several tables",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Design-weighted version of the boundary local linear intercept estimator (weighted empirical CDF of the estimated index, weighted local least squares) for the population mean of an outcome under outcome-dependent unit nonresponse in a stratified clustered probability sample, with a linearization or replicate-weight variance. Deliverable: consistency and asymptotic normality conditions when selection probabilities and clustering replace iid, plus a simulation (stratified cluster design with unequal inclusion probabilities correlated with X; vary design effect and censoring level; measure bias, RMSE and 95% interval coverage against a Heckman two-step with weights)",
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.nonresponse.unit_mnar"
+   ],
+   "uses": [
+    "EST.selection",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units",
+    "A.srs"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The paper's near-nominal rejection rates (for example 0.045 for local linear Epanechnikov at n=4000 in Table 2) are for iid data; under a complex design the effective sample size near the boundary shrinks and the stated variance would understate uncertainty.",
+   "known": "Survey statistics handles nonresponse by weighting, propensity models and parametric selection models (Little and Rubin 2019; Heckman-type models in Sarndal and Lundstrom 2005 style calibration); a design-based semiparametric boundary estimator with a variance estimator has not been given."
+  },
+  {
+   "id": "Q2",
+   "text": "Local linear boundary intercept estimator with robust bias-corrected confidence intervals (bias estimated by a higher-order local fit with matching variance adjustment, or undersmoothed bandwidth), comparing coverage of 95% intervals under the plug-in MSE bandwidth. Deliverable: a theorem on the limit of the studentized statistic at hopt (nonzero asymptotic bias) and a Monte Carlo design repeating the paper's DGPs (normal, t(3), chi-square(3) disturbances, 20/50/80% zeros, n of 250, 1000, 4000) that reports coverage and interval length",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.variance.robust"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL2 reads off near-nominal rejection rates (0.045 to 0.102 across kernels at n=4000 in Table 2) as validity of the plug-in bandwidth, but at the MSE-optimal bandwidth the bias is of the same order as the SD and the t test ignores it; the claim may hold only by luck of the design.",
+   "known": "Bias-corrected robust inference at a boundary point is established for regression discontinuity (Calonico, Cattaneo and Titiunik 2014) and for local polynomial estimators (Fan and Gijbels 1996); it has not been applied to the identification-at-infinity intercept."
+  },
+  {
+   "id": "Q3",
+   "text": "Behaviour of the boundary intercept estimator when the selection index has bounded support or only discrete covariates, so the maximal response probability p_max is below one. Deliverable: closed-form asymptotic limit of the estimator as the mean at p_max (bias equal to the selection term E[U | e < w_max]) for jointly normal and nonnormal disturbances, a diagnostic based on the estimated g(1) and the empirical CDF tail, and a simulation varying p_max from 0.8 to 1 (and number of covariate categories) that reports bias and coverage",
+   "structure": [
+    "S.identification",
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.nonresponse.unit_mnar"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.overlap"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL1 requires unbounded index support and response probability tending to one (Assumption 5); in survey nonresponse with categorical covariates this fails and the estimator would converge to a different quantity than mu0, changing every use of the intercept as a population mean.",
+   "known": "Identification at infinity is known to fail with bounded support (Chamberlain 1986; Heckman 1990; Andrews and Schafgans 1998 discuss tail conditions); the size of the resulting bias for the kernel boundary estimator and a diagnostic are not given."
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation of the plug-in bandwidth chain (local quadratic fit for g(1), g'(1), pilot bandwidths n^(-1/7) and n^(-1/3), regularization term) varying pilot exponents, the DGP in which g(1) is near zero, and the heavy-tail index of X2; measure the distribution of the selected bandwidth, the MSE and the rejection rate",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "CL4 asserts pilot robustness without any table; if the selected bandwidth or rejection rate moves with the pilot exponents, the near-nominal sizes reported in Tables 2-6 depend on the particular pilot choice.",
+   "known": "Regularized plug-in bandwidths are examined for regression discontinuity by Imbens and Kalyanaraman (2012); their stability for the identification-at-infinity intercept is not shown in the paper."
+  }
+ ]
+}

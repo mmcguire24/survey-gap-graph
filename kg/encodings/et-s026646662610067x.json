@@ -1,0 +1,304 @@
+{
+ "paper_id": "et-s026646662610067x",
+ "doi": "10.1017/s026646662610067x",
+ "short": "Time-localized treatment effect for a single treated panel unit via diversified-projection factors and local linear time-varying loadings",
+ "reading_record": "claude/reading_records/et-s026646662610067x.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "ATEL estimand and asymptotically normal estimator for a single treated unit, combining diversified projection factor estimation with local linear time-varying loadings",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.timeseries",
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.factor",
+    "EST.did",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.strong_id",
+    "A.correct_spec",
+    "A.ts_stationary"
+   ],
+   "datasets": [
+    "FBI Uniform Crime Reports state-level violent crime rates 1977-2006 (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Nonparametric time-varying model of untreated outcomes with observed and unobserved covariates, represented as a sieve-based factor model",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "EST.model.factor",
+    "EST.model.ml"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.ts_stationary"
+   ],
+   "datasets": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "ATEL estimator is asymptotically normal with a consistently estimable variance (Theorem 1)",
+   "properties": [
+    "P.coverage",
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "DP is consistent without requiring the treated unit's loading to lie in the convex hull of controls' loadings, unlike SCM",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "DP has smaller localized MSE than iterated local PCA in partially linear designs",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Confidence intervals have near-nominal coverage and are insensitive to the sieve basis and the rank J",
+   "properties": [
+    "P.coverage",
+    "P.stability"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "The Arizona right-to-carry law has a positive short-term effect on violent crime that is significant at 5% for J from 2 to 5",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL6",
+   "text": "The method does not rely on accurate estimation of the number of factors (over-estimation is harmless)",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Theory takes the rank J (diversified weight dimension) as known and exactly identified; over-estimation is left to simulation",
+   "concerns": [
+    "A.strong_id",
+    "P.stability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Asymptotics require N, T0 and T1 large with sqrt(N) dominating J, but the application has 14 control states and J up to 5",
+   "concerns": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Pointwise counterfactual intervals rest on an ad hoc normal i.i.d. loading assumption estimated from extrapolated loadings",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Smoothness of loadings in t/T at T0 is assumed and cannot be tested; a jump or anticipation at T0 is read as treatment effect",
+   "concerns": [
+    "A.correct_spec",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Reported robustness across J is judged by sign and significance although ATEL estimates range widely (49.7665 to 99.0401), and the claimed agreement with SCM is not tabulated",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Limiting behaviour of the ATEL estimator when the diversified weight has dimension J_W larger than the true factor rank K: characterise the rank deficiency of the local linear design built from the estimated factors, show whether a generalized-inverse or ridge version of the local linear step keeps the Theorem 1 limit and variance, and give the conditions on J_W/sqrt(N) under which it does; confirm by simulation with DGPs having K = 2 and J_W in 2 to 6",
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.model.factor"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.strong_id"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL6"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL6 and the Arizona robustness claim across J rest on simulation and application only, while Table 4 shows ATEL moving from 49.7665 to 99.0401 as J grows; a theorem would say which J values are safe.",
+   "known": "Fan and Liao (2022) show diversified projection is robust to over-estimating the number of factors in the pure factor model; the paper leaves the over-identified IV theory for time-varying loadings to future work."
+  },
+  {
+   "id": "Q2",
+   "text": "Coverage and size of the ATEL test with a small number of controls (N = 14, T0 = 17, T1 = 13, J = 2 to 5) under DGPs calibrated to the Arizona design: compare the asymptotic t-interval with a conformal or permutation-based (placebo-in-time and placebo-in-space) interval, and derive the bias in the standard error when the rate condition sqrt(N) much larger than J fails",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "TEST.permutation",
+    "EST.variance.robust"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL5 states significance at 5% for every J, with p-values 0.0069, 0.0001, 0.0012 and 0.0000, but Assumption 6(ii) is not met with 14 controls and J = 5, so the significance may be an artefact of the asymptotic standard error.",
+   "known": "Chernozhukov, Wuthrich and Zhu (2021) give conformal inference for synthetic control and related single-treated-unit panels valid with fixed N; Table 2 only tests coverage down to N = 30."
+  },
+  {
+   "id": "Q3",
+   "text": "Bias of the ATEL estimator when the true loadings jump at T0 (anticipation or concurrent shock) by a magnitude delta, as a closed form in delta, the bandwidth and the kernel, together with a sensitivity bound that reports the delta needed to nullify the estimate",
+   "structure": [
+    "S.robustness",
+    "S.identification"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.causal"
+   ],
+   "relaxes": [
+    "A.parallel_trends"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "Smoothness at 1994 is what lets a positive ATEL of 49.7665 with standard error 15.0055 be read as the effect of the Arizona law; a closed-form bias in the jump size tells how large a hidden shock must be to explain it.",
+   "known": "Sensitivity of difference-in-differences to violations of parallel trends is developed by Rambachan and Roth (2023); no analogue for localized effects under time-varying factor loadings is in the paper."
+  },
+  {
+   "id": "Q4",
+   "text": "Transfer to survey series breaks: variance estimator and coverage of ATEL when the controls are direct survey estimates with heteroskedastic, rotation-induced moving-average sampling errors (known design variances, overlap ratio between waves) and the treated series is one survey that changes mode or questionnaire at T0; show what replaces the stationary alpha-mixing homoskedastic error assumption, and whether the Theorem 1 variance estimator with Newey-West weights is consistent when error variances differ by wave. Design: simulate a factor-driven population series, add sampling errors with known design variances and 50% sample overlap between adjacent waves, vary N in {5, 10, 30} surveys and the size of the break",
+   "structure": [
+    "S.uncertainty",
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.mode",
+    "MEAS.instrument.order"
+   ],
+   "uses": [
+    "EST.variance.robust",
+    "EST.model.factor"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.ts_stationary",
+    "A.independent_units",
+    "A.known_sampling_variance"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "Estimating the mode or redesign effect on a single survey series is a standard break-in-series problem; if ATEL intervals undercover with survey-type errors, practitioners would over-state precision of immediate effects, which is the quantity ATEL is built for.",
+   "known": "Break-in-series adjustments use structural time series models for rotating panels (Pfeffermann 1991; van den Brakel and Roels 2010) and treat sampling errors with known design variance; synthetic-control-type inference with such errors is not in the paper or, to my knowledge, standard."
+  }
+ ]
+}

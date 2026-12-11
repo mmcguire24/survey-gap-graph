@@ -1,0 +1,297 @@
+{
+ "paper_id": "jae-jae-70095",
+ "doi": "10.1002/jae.70095",
+ "short": "Regression discontinuity on German social-security records: later school start leaves men's lifetime earnings unchanged, raises women's, narrowing the gender gap; delayed first birth proposed as mechanism",
+ "reading_record": "claude/reading_records/jae-jae-70095.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Replication and extension of life-cycle school-starting-age effects on earnings with German register data, including the gender gap and mechanism tables",
+   "error_source": [
+    "MEAS",
+    "REP.integration"
+   ],
+   "structure": [
+    "S.identification",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.admin",
+    "R.multisource",
+    "R.probability"
+   ],
+   "methods": [
+    "EST.iv",
+    "EST.variance.robust",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.treatment_effect",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.exclusion",
+    "A.correct_spec",
+    "A.no_classification_error"
+   ],
+   "datasets": [
+    "SIAB 1975-2019 (restricted, FDZ-IAB)",
+    "NEPS Starting Cohort 6 Adults (restricted, FDZ-LIfBi)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "A later school start has negligible effects on men's earnings over the career",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Women born after the cutoff earn more over the career than men do, compressing the lifetime gender earnings gap (After x female 1.816 lifetime, 1.559 prime age)",
+   "properties": [
+    "P.causal",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The gender difference is not explained by compliance, education effects or sorting into jobs and firms",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Postponed first childbirth, with more early-career experience, is a plausible mechanism for the female earnings gain",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "The effect on women's prime-age earnings is larger in Germany than in Sweden despite similar schooling effects",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL6",
+   "text": "Measurement error from the state-of-schooling proxy can at most attenuate the estimates",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "State of schooling, hence the cutoff, is proxied by the first observed state of residence; misassignment affects the treatment and the running variable and the attenuation claim is not derived",
+   "concerns": [
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Mechanism evidence is correlational: the cutoff moves labor-market entry age, education and age at first birth together, and fertility is inferred from maternity-leave spells",
+   "concerns": [
+    "A.exclusion",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Inference uses robust SEs with a 12-point discrete running variable and pointwise bands for 50 age estimates; estimates move under donut and bandwidth changes",
+   "concerns": [
+    "P.coverage",
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "First-stage value used for scaling and several column references and sample sizes are inconsistent across text and tables",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Lifetime sums over ages 15-64 are built from cohorts observed over different age ranges (unbalanced panel)",
+   "concerns": [
+    "A.stationary",
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L6",
+   "text": "The cross-country comparison with Sweden relies on rescaling by first stages without standard errors; complier populations differ",
+   "concerns": [
+    "A.exclusion",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Transfer question: bias of the reduced-form RD jump when the cutoff for each unit is assigned from a proxy (first state of residence) that matches the true state of schooling with probability near 0.85, derived in closed form for the jump and for the After x female interaction, together with a correction that uses a survey validation subsample (misclassification matrix of proxy versus true state) to adjust register-based estimates. Simulation design: three cutoff types (March 31, June 30, December 31), mismatch rate varied from 0 to 0.3, movers' outcome level varied from equal to higher or lower than stayers, mobility correlated or not with the running variable; measure bias, RMSE and coverage of the naive and corrected jump",
+   "structure": [
+    "S.identification",
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS",
+    "REP.integration"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.linkage",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.classification_error"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL6"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The paper argues the proxy can only attenuate, 'if anything'; if mismatched units with different outcome levels bias the jump upward or downward, the interaction of 1.816 (lifetime) and 1.559 (prime age) could change, and so could CL2.",
+   "known": "Measurement error in the running variable of RD is studied (Hullegie and Klein 2010; Davezies and Le Barbanchon 2017; Pei and Shen 2017), and correction with validation data is standard in survey statistics (Buonaccorsi 2010); misassigned state-specific cutoffs with survey validation of a register proxy are not covered."
+  },
+  {
+   "id": "Q2",
+   "text": "Transfer question: confidence interval for the two-sample ratio estimator (register reduced form over survey first stage) when the first stage comes from a weighted, clustered panel survey with self-reported dates (NEPS-like) and the reduced form from a register sample; Fieller and delta-method intervals compared with a design-based variance, plus a test that the German scaled effect equals the Swedish one. Simulation design: reduced-form and first-stage standard errors set from the paper (reduced form 1.865, se 1.030; first stage 0.36 to 0.375, se 0.028), first-stage weak to strong, survey design effect 1 to 3, covariance between samples zero, and measurement error in self-reported entry dates; measure coverage and length of the intervals",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.integration",
+    "MEAS"
+   ],
+   "uses": [
+    "EST.iv",
+    "EST.variance",
+    "EST.synthesis"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.srs",
+    "A.strong_id"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L6",
+    "L4"
+   ],
+   "stakes": "The statement that a one-year increase in school starting age raises German women's prime-age earnings by 5.1 percentage points versus 1 for Swedish women (CL5) is given without any standard error; with a reduced form of 1.865 (se 1.030) the interval may include the Swedish value.",
+   "known": "Two-sample IV inference is established (Inoue and Solon 2010; Fieller 1954) and survey-design variance for ratio estimators is textbook (Sarndal, Swensson and Wretman 1992); the combination of register reduced forms with design-based survey first stages for school-entry effects has not been worked out."
+  },
+  {
+   "id": "Q3",
+   "text": "Coverage of heteroskedasticity-robust and honest (Kolesar-Rothe) confidence intervals for the After x female interaction in an RD with a 12-point discrete running variable (months -5 to 6), cohort fixed effects, state-varying cutoffs and different slopes by gender: simulation with curvature bound K varied, number of support points, and sample size fixed at about 306,145 with equal gender split; report coverage, length, and the smallest curvature bound at which the interval for the interaction contains zero when calibrated to the estimates 1.816 and 1.559 and their standard errors",
+   "structure": [
+    "S.uncertainty",
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance.robust",
+    "TEST.sensitivity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "CL2 rests on robust-SE significance of 1.816*** and 1.559** while the donut estimate is 2.350*** and the 5-month bandwidth estimate 2.135***; if honest intervals widen under plausible curvature, the 1.559** result may no longer be significant.",
+   "known": "Honest CIs for discrete running variables are in Kolesar and Rothe (2018), which the paper cites, but the interaction (gender difference) case with many state-specific cutoffs is not examined there."
+  },
+  {
+   "id": "Q4",
+   "text": "Identification and bounds for the share of the female earnings effect mediated through delayed first birth when a single instrument (the cutoff) shifts several mediators at once (labor-market entry age by 0.237, age at first birth by 0.244, education); derive sharp bounds on the mediated share under monotonicity and a measurement model for maternity-leave-based birth classification (sensitivity to false-negative rate of detected births), and show a data-generating process where the same reduced-form numbers are consistent with zero fertility mediation",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS"
+   ],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.exclusion",
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL4 attributes the female gain to delayed motherhood on the basis of an age at first birth effect of 0.244 and a labor-market entry effect of 0.237; if the mediated share is not identified, the mechanism claim and the conclusion about child penalties are not supported by these estimates.",
+   "known": "Multiple mediators with one instrument are not point identified (Heckman and Pinto 2015; Frolich and Huber 2017); bounds for this fertility-timing application with register-derived birth classification are not provided."
+  }
+ ]
+}
