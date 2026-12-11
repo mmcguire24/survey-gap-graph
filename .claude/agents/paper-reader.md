@@ -57,7 +57,16 @@ Do not propose:
 
 Before writing the file, review each question against these rules, then rewrite or drop any that fail.
 
-For econometrics, finance or other papers outside survey methodology: the question that matters most is the survey-adjacent one. For example: what happens to the method under sampling weights, nonresponse, measurement or recall error, rounding or heaping in survey answers, or data linked across survey and administrative sources.
+**Econometrics, finance and other papers outside survey methodology.** These are read for methods that could be carried into survey work. At least one question must be a **transfer question**:
+- It names a concrete survey problem the paper's method could solve. Examples: variance estimation under complex designs, nonresponse or attrition adjustment, measurement or recall error, rounding or heaping in answers, mode or interviewer effects, panel conditioning, weighting and calibration, small areas, nowcasting from survey indicators, survey experiments with many outcomes, linkage with administrative data.
+- It states what has to be proved or shown for the method to work there. Usually this is which of the paper's assumptions fail in survey data (independence, no weights, exact measurement, full response) and what replaces them.
+- `stakes` says which survey estimator, test or practice would improve, and how.
+- `known` says whether survey statistics already has this method or an equivalent. Name it if you know it (author year).
+- Tag the survey problem in `targets` or `relaxes`, and the error source in `error_source`, so the question links to survey papers in the graph.
+
+Other questions on these papers can stay in the paper's own setting, under the same rules as above.
+
+If the method has no plausible survey use, say so in one reader note, and write the questions in the paper's own setting.
 
 ## Before you finish
 Run `python kg/check_draft.py kg/drafts/<paper_id>.json`. Fix every ERROR. For each "numbers not found" warning, open the text and either correct the number or remove it. Rerun until it reports no errors, then stop.

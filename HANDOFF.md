@@ -16,13 +16,12 @@ The full procedure is in `PROCESS.md`. Read it first. This file adds the rules f
 - 69 gap cards (GC01-GC74, GCX1-GCX7, merged cards counted once). Batch A8 (100 papers) added no card: its 94 leads were rejected (see `kg/cards_a8.py`).
 - Shortlist rule: every tier A or B card with value 9 or more, no size or per-kind cap, merged cards excluded (`shortlist_policy` in `cards.json`).
 - Vocabulary review last run at 222 papers. Overdue (next was due at 247); Agent A runs it before batch A9.
-- Queue (`data/queue.json`, 2026-12-11): 322 done, 205 skipped (no legal full text), 2,221 excluded (non-research, duplicates, and 2,042 out-of-scope econometrics papers; see Scope below), 1,867 open.
+- Queue (`data/queue.json`, 2026-12-11): 322 done, 205 skipped (no legal full text), 179 excluded (non-research, duplicates, front matter), 3,909 open.
 - Experimental, not yet kept: medium and wide gap lists (`kg/hierarchy_test.py`, `kg/gapcards/hierarchy_test.json`). Agent B can ignore them.
 
 ## Scope
 
-- Survey-methodology, survey-statistics, political and social science methods journals: all research papers are in scope.
-- The 12 econometrics and finance journals (Econometrica, J. Econometrics, JBES, Econometric Theory, Econometric Reviews, Econometrics Journal, JAE, J. Financial Econometrics, Quantitative Economics, OBES, REStat, Empirical Economics): only **survey-adjacent** papers stay open: survey or census data, sampling designs and weights, nonresponse, attrition, missing data and imputation, measurement or classification error, misreporting, linkage with administrative data, small areas, subjective expectations. The rest were excluded on 2026-12-11 by a title filter, each with a note. If an abstract shows survey relevance, reopen the paper with a note in the commit message.
+All 24 journals are in scope, including the 12 econometrics and finance journals. Econometrics papers are read for **methods that could be carried into survey work**. Each one needs at least one transfer question: it names a concrete survey problem, says which of the paper's assumptions fail in survey data, and states what would have to be proved (see the reader prompt). Until the vocabulary has econometrics terms, readers tag these papers with nearest-fit terms and add vocab proposals. Agent A adds the terms at the next review.
 
 ## Ingestion pipeline (since batch A5)
 
@@ -89,7 +88,7 @@ git add -A && git commit -m "B: ingest jssam-smaf039, jssam-smaf038" && git push
 
 ## Lessons from batch A8 (100 papers, first batch from the 24-journal queue)
 
-- 48 of the 100 papers were econometrics. In 42 of them, every contribution had error source `NA`, and readers tagged them with nearest-fit terms. The 94 leads gave no card: 67 were G4 method-transfer artifacts and 25 were G1 restatements of performance claims. Hence the scope filter above. The batch-A5 lesson below, that papers without a survey error source yield cards at the same rate, held only for papers in survey journals.
+- 48 of the 100 papers were econometrics. In 42 of them, every contribution had error source `NA`, and readers tagged them with nearest-fit terms. The 94 leads gave no card: 67 were G4 method-transfer artifacts and 25 were G1 restatements of performance claims. The methods are often transferable (randomized-regressor standard errors, MinP multiple testing, changes-in-changes with underreporting, tighter Lee bounds), but questions stayed in each paper's own setting and the vocabulary has no terms for the methods. Hence the transfer-question rule in Scope and the econometrics terms planned for the next vocabulary review.
 - About half of the questions on applied papers were generic audits (multiplicity, TOST, power, bounds). On theory papers, questions mostly asked for the paper's own proofs to be checked.
 - From batch A9 on, every question needs `stakes` (which conclusion of the paper changes, and how) and `known` (what is already established). `check_draft.py` errors without them and warns when more than one question is a generic audit. The rules are in the Questions section of `.claude/agents/paper-reader.md`. When reviewing a wave, read the questions first: rewrite or drop any whose stakes are vague or whose `known` shows the answer already exists.
 - Reader notes again found reporting errors that held up against the text (e.g. a statistic printed as 78.73 where the paper's own numbers give 74.73). One note of 40 spot-checked was wrong and was removed.
