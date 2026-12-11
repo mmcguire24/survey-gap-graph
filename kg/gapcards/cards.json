@@ -6257,6 +6257,68 @@
     "G4|Measurement-error and misclassification correction for Instrument exclusion and monotonicity",
     "G4|Panel-data estimators (fixed effects, dynamic panels, interactive effects) for Gaussian i.i.d. errors"
    ]
+  },
+  {
+   "reason": "textbook",
+   "note": "IV consistency under classical measurement error in the endogenous regressor is standard (Durbin 1954; Wooldridge 2010 ch. 5); non-classical retrospective error is outside a narrow card",
+   "leads": [
+    "G1|Instrumental-variable estimation is immune to measurement error in retrospectively reported preschool duration"
+   ]
+  },
+  {
+   "reason": "solved",
+   "note": "Stationary distributions of biased periodic walks are derived in the source paper itself",
+   "leads": [
+    "G1|Biased walks with periodicity yield non-trivial stationary distributions"
+   ]
+  },
+  {
+   "reason": "empirical",
+   "note": "Performance, design and meta-research claims of single papers (ROBART and ARROBART forecasting, RB interval coverage, as-good-as-random phase-in, power in published studies, stability-restriction MSE, VAR bootstrap coverage)",
+   "leads": [
+    "G1|ARROBART forecasts rankings better than ARROLinear and static models in simulated nonlinear dynamics and in the ECI and AP poll data",
+    "G1|In simulations with n = 95 the recommended interval RB covers closer to 90% than the normal-theory intervals for designs 1 and 2",
+    "G1|Phase-in of preschool supply across county-cohort cells is as good as randomly assigned given controls and does not proxy for later school supply",
+    "G1|ROBART predicts rankings better than linear rank-order models under nonlinear covariate effects, with gains of 10% to 27% in Scenario 3",
+    "G1|Small samples and absence of power discussion go with more distortion; most studies are under-powered",
+    "G1|Stability restrictions improve MSE over volatility-only identification and the overidentifying test has controlled size and power against wrongly imposed exogeneity",
+    "G1|The VAR version of the bootstrap improves coverage over first-order theory"
+   ]
+  },
+  {
+   "reason": "method cluster only",
+   "note": "Papers share Bayesian tree ensembles but no common narrow gap",
+   "leads": [
+    "G6|Bayesian tree ensembles (BART, SBART)"
+   ]
+  },
+  {
+   "reason": "direction-level",
+   "note": "Characterization or equivalence results as an uncovered property across new papers; no single statement to prove",
+   "leads": [
+    "G5|Characterization or equivalence result"
+   ]
+  },
+  {
+   "reason": "method-transfer artifact",
+   "note": "Method and property co-occur in a source question and unrelated target papers; no anchor states a gap for the targets (propensity scores, time-series models, specification tests, design-based variance, latent and ML models, sensitivity analysis)",
+   "leads": [
+    "G4|Propensity score methods for Nominal interval coverage",
+    "G4|Time-series models (VAR, ARMA, state space, GARCH, cointegration) for Nominal interval coverage",
+    "G4|Propensity score methods for Independent observations (no interviewer/cluster effects)",
+    "G4|Specification and goodness-of-fit tests for Categorical codes, flags or judgments classify units correctly",
+    "G4|Time-series models (VAR, ARMA, state space, GARCH, cointegration) for Efficiency (MSE) advantage",
+    "G4|Specification and goodness-of-fit tests for Respondents report accurately (no misreporting or response error in answers)",
+    "G4|Propensity score methods for Consistency / posterior concentration",
+    "G4|Propensity score methods for Simple random sampling design",
+    "G4|Measurement-error and misclassification correction for Gaussian i.i.d. errors",
+    "G4|Sensitivity analysis for Characterization or equivalence result",
+    "G4|Design-based variance estimation and resampling (bootstrap, jackknife, linearization) for Gaussian i.i.d. errors",
+    "G4|Latent variable models (IRT, latent class) for Characterization or equivalence result",
+    "G4|Machine-learning prediction (boosting, forests, neural networks) for Characterization or equivalence result",
+    "G4|Time-series models (VAR, ARMA, state space, GARCH, cointegration) for Instrument exclusion and monotonicity",
+    "G4|Time-series models (VAR, ARMA, state space, GARCH, cointegration) for Sampling variances of direct estimates treated as known"
+   ]
   }
  ],
  "value_rubric": {
