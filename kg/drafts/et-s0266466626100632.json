@@ -1,0 +1,187 @@
+{
+ "meta": {
+  "paper_id": "et-s0266466626100632",
+  "doi": "10.1017/s0266466626100632",
+  "title": "OLS limit theory for drifting sequences of parameters on the explosive side of unity",
+  "authors": ["Tassos Magdalinos", "Katerina Petrova"],
+  "journal": "Econometric Theory",
+  "date": "2026-11-23 (online)",
+  "source_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/E70A372D33181715065FBC34DABA0775/S0266466626100632a.pdf/div-class-title-ols-limit-theory-for-drifting-sequences-of-parameters-on-the-explosive-side-of-unity-div.pdf",
+  "source_version": "publisher version (Cambridge University Press, open access CC BY)",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "Supplementary Material (proofs of several auxiliary results) is not in the text file",
+   "Proofs in Section 4 were skimmed for structure rather than verified line by line; equations are partly garbled by extraction"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "What is the limit distribution of the OLS estimator, and of a studentized t-statistic, in a first-order autoregression whose root, innovations and initial condition all drift with the sample size, when the root lies on the explosive side (mildly or purely explosive, positive or negative)?",
+  "Setup and estimand": "Model x_{n,t} = mu + X_{n,t}, X_{n,t} = rho_n X_{n,t-1} + u_{n,t}, with u_{n,t} a linear process with array weights c_{n,j} driven by a conditionally heteroskedastic martingale difference array e_{n,t}. Target: the limit law of the OLS estimator of rho_n (intercept-invariant) after normalization, and of a t-statistic using a long-run variance estimator that downweights autocovariances by powers of the estimated root.",
+  "Data": "No data. Purely theoretical paper; no simulations or empirical application in the text. Access level: not applicable.",
+  "Methods": "Martingale approximation for the mildly explosive case via weak convergence (extends to arrays); for pure explosiveness a modified Lai-Wei martingale convergence argument (Lemma 3) with an L1-mixingale condition on the conditional variance; a mirror-image transformation (-1)^(-t) for negative roots; a kernel long-run variance estimator with the estimated root raised to the power -s (equation 25).",
+  "Assumptions (as stated or clearly required)": [
+   "Root: rho_n tends to rho in (-inf,-1] or [1,inf) and n(|rho_n|-1) tends to infinity (no polynomial rate needed)",
+   "Innovations: stationary short memory linear process with summable array weights, c_{n,0}=1, and non-vanishing long-run weight C(rho) (no antipersistence)",
+   "Martingale difference array with uniformly integrable squares, variance converging to a positive limit, conditional variance strictly stationary and L1-mixingale",
+   "Summability strengthening (12) or dominance condition (14) for the weights; autocovariances converge (22); bounded covariance of squared innovations (16)",
+   "Initial condition negligible in the mild case; in the pure case measurable with respect to the innovation past and converging in distribution jointly",
+   "Gaussian innovations for any distributional limit in the purely explosive case",
+   "Kernel bandwidth M_n tends to infinity with M_n/n^(1/2) tending to 0"
+  ],
+  "Evaluation design": "Theorems and lemmas with proofs; no numerical evaluation. A worked example of a root drifting as 1 plus loglog n over n illustrates the new rate range. Proposition 1 verifies the mixingale condition for ARCH(infinity) innovations.",
+  "Key results (with numbers)": [
+   "Theorem 1(i): for |rho_n| tending to 1, (rho_n^2-1)^(-1)|rho_n|^n(rho_hat_n - rho_n) converges in distribution to a standard Cauchy variate",
+   "Theorem 1(ii): for |rho_n| tending to |rho|>1, rho_hat_n - rho_n is O_p(|rho_n|^(-n)) under general array innovations; the limit law (23) exists only with Gaussian innovations and joint convergence, and is Cauchy only if X0=0 almost surely",
+   "Theorem 2: the t-statistic T_n with the root-weighted long-run variance (25) converges to N(0,1) for mildly explosive roots under Assumption 2, and for purely explosive roots under Gaussian innovations",
+   "Example: with rho_n = 1 + (loglog n)/n, n log n/(2 loglog n) times (rho_hat_n - rho_n) converges to a Cauchy variate",
+   "Standard bandwidth rates n^(1/5) and n^(1/3) fall within the permitted range of M_n"
+  ],
+  "Stated limitations": [
+   "Martingale convergence does not extend to arrays, so purely explosive results hold in distribution only under Gaussian innovations",
+   "Long memory innovation arrays are left for future work",
+   "Intercepts are not allowed to drift"
+  ],
+  "Stated future work": [
+   "Generalization of the mildly explosive theory to long memory arrays with sum of j^delta c^2 bounded"
+  ],
+  "Claims and support": [
+   "Cauchy limit for OLS under mildly explosive drifting roots, array innovations | proof | Theorem 1(i), Lemmas 2 and 4",
+   "Rate |rho_n|^(-n) preserved in purely explosive arrays | proof | Theorem 1(ii), Lemma 3",
+   "Cauchy limit in pure case needs Gaussianity and zero initial condition | citation | Anderson (1959), discussed in Remark 3",
+   "N(0,1) t-statistic with long-run variance (25) in both regimes | proof | Theorem 2",
+   "ARCH(infinity) innovations satisfy the mixingale condition | proof | Proposition 1",
+   "Results give a building block for uniform-size inference on bubble tests | argument | Introduction"
+  ],
+  "Reader notes": [
+   "[reader note] No Monte Carlo evidence is given. Finite-sample quality of the Cauchy and N(0,1) approximations when n(|rho_n|-1) grows very slowly (loglog-type rates) is untested; the approximation is essentially local-to-unity there.",
+   "[reader note] The t-statistic in the pure explosive case rests on Gaussian innovations, which is exactly the case where heteroskedasticity (the paper's headline generalization) is incompatible with conditionally Gaussian innovations unless the standardized shocks are Gaussian; the interplay is not discussed.",
+   "[reader note] Studentization with the estimated root inside the kernel (equation 25) means ratios of powers of a random root; the effect of root estimation error on higher-order accuracy is not examined.",
+   "[reader note] The result is pointwise along sequences; claims of uniform size over the parameter space need the subsequence argument of Andrews, Cheng and Guggenberger (2020) plus a continuity of the limit across regimes, deferred to Magdalinos and Petrova (2026).",
+   "[reader note] Relevance to survey statistics is nil; the paper is time-series asymptotics with no sampling-design component."
+  ]
+ },
+ "enc": {
+  "short": "OLS and t-statistic limit theory for explosive AR(1) with drifting roots and array innovations",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Cauchy limit for OLS and N(0,1) limit for a root-weighted long-run-variance t-statistic in mildly explosive autoregressions with drifting roots and martingale difference array innovations",
+    "error_source": ["NA"],
+    "structure": ["S.uncertainty"],
+    "regime": ["R.synthetic"],
+    "methods": ["COMP.asymptotic", "THEORY"],
+    "estimands": ["E.association"],
+    "assumptions": ["A.stationary", "A.correct_spec"],
+    "datasets": []
+   },
+   {
+    "id": "C2",
+    "text": "Convergence rate of OLS in purely explosive arrays and Gaussian-innovation limit law, including negative roots, via a modified Lai-Wei martingale convergence lemma",
+    "error_source": ["NA"],
+    "structure": ["S.identification"],
+    "regime": ["R.synthetic"],
+    "methods": ["COMP.asymptotic", "THEORY"],
+    "estimands": ["E.association"],
+    "assumptions": ["A.gaussian", "A.correct_spec"],
+    "datasets": []
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "OLS normalized by (rho_n^2-1)^(-1)|rho_n|^n converges to a standard Cauchy under mildly explosive drifting roots and array innovations",
+    "properties": ["P.consistency"],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "The t-statistic with long-run variance (25) is asymptotically N(0,1) in the mild case and, under Gaussian innovations, in the purely explosive case",
+    "properties": ["P.coverage"],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL3",
+    "text": "OLS is |rho_n|^n-consistent in purely explosive arrays under general innovations",
+    "properties": ["P.consistency"],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C2"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Purely explosive limit law requires Gaussian innovations and, for Cauchy, zero initial condition; no result for non-Gaussian innovations",
+    "concerns": ["A.gaussian"],
+    "contribution": "C2"
+   },
+   {
+    "id": "L2",
+    "text": "No finite-sample or simulation evidence for the approximations, especially for roots approaching unity at very slow rates",
+    "concerns": ["P.coverage"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "Short memory innovations only; intercept not allowed to drift",
+    "concerns": ["A.stationary"],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Monte Carlo study of the size of the T_n test at nominal 5 percent for roots 1+(loglog n)/n, 1+n^(-0.5) and fixed 1.05, n from 100 to 5000, with Gaussian and heavy-tailed GARCH innovations, using bandwidths n^(1/5) and n^(1/3)",
+    "structure": ["S.uncertainty"],
+    "error_source": [],
+    "uses": ["EVAL.simulation", "COMP.asymptotic"],
+    "proves": ["P.coverage"],
+    "relaxes": [],
+    "targets": ["E.association"],
+    "tests": ["CL2"],
+    "resolves": ["L2"]
+  },
+   {
+    "id": "Q2",
+    "text": "Show by simulation and a short proof for i.i.d. non-Gaussian (e.g. centered exponential) innovations and fixed root >1 that the normalized OLS error is not Cauchy and that its limit depends on the innovation law, quantifying the departure in Kolmogorov distance",
+    "structure": ["S.identification"],
+    "error_source": [],
+    "uses": ["EVAL.simulation", "THEORY"],
+    "proves": ["P.consistency"],
+    "relaxes": ["A.gaussian"],
+    "targets": ["E.association"],
+    "tests": ["CL3"],
+    "resolves": ["L1"]
+   },
+   {
+    "id": "Q3",
+    "text": "Simulation of the distribution of the normalized OLS error along rho_n = 1 + (loglog n)/n versus the standard Cauchy at large n, measuring the n needed for a Kolmogorov distance below a stated tolerance",
+    "structure": ["S.uncertainty"],
+    "error_source": [],
+    "uses": ["EVAL.simulation"],
+    "proves": ["P.consistency"],
+    "relaxes": [],
+    "targets": ["E.association"],
+    "tests": ["CL1"],
+    "resolves": ["L2"]
+   },
+   {
+    "id": "Q4",
+    "text": "Derive the limit law of the OLS estimator in the purely explosive case with non-zero initial condition X0 and Gaussian errors, characterizing the mixture-of-normals tail and the coverage loss of Cauchy-based intervals when X0 is nonzero",
+    "structure": ["S.uncertainty"],
+    "error_source": [],
+    "uses": ["COMP.asymptotic", "THEORY"],
+    "proves": ["P.coverage"],
+    "relaxes": [],
+    "targets": ["E.association"],
+    "tests": ["CL3"],
+    "resolves": ["L1"]
+   }
+  ]
+ }
+}

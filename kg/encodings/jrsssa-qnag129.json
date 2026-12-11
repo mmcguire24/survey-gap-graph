@@ -1,0 +1,279 @@
+{
+ "paper_id": "jrsssa-qnag129",
+ "doi": "10.1093/jrsssa/qnag129",
+ "short": "Elicit expert point estimates of posterior means under hypothetical datasets and infer a normal prior by least squares, with coherence feedback; pilot with 10 stroke-rehabilitation experts",
+ "reading_record": "claude/reading_records/jrsssa-qnag129.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Prior-from-posteriors elicitation: infer a conjugate normal prior by minimising RMSD between elicited and model posterior means over hypothetical scenarios, giving a built-in coherence measure",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.identification"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model",
+    "THEORY"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.correct_spec",
+    "A.truthful_reports"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C2",
+   "text": "Feedback and revision process applied to 10 experts in the Walk 'n Watch trial, with coherence before and after",
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "WnW expert elicitation responses (aggregate only)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The method assesses prior-posterior coherence and lets experts improve it",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "After feedback and revision, coherency improved substantially with only modest changes in priors",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Eliciting only point estimates reduces cognitive burden",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Tables 2 and 3 report consistent RMSD values for experts who did not revise",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Prior precision and the data variance s2 enter only as a product, and s2 per scenario is unspecified, so prior SD may not be identified",
+   "concerns": [
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No uncertainty quantification for the inferred prior parameters or the RMSD",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Coherence can be achieved by a degenerate prior; low RMSD does not validate the belief",
+   "concerns": [
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Improvement after revision is not separated from effects of feedback format; no control and no comparison with other elicitation methods",
+   "concerns": [
+    "P.causal"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Reported RMSD values differ between Tables 2 and 3 for non-revising experts, and figure referencing errors",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L6",
+   "text": "Conjugate normal prior only; sensitivity to misspecified prior family untested",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Prove that with known s2 the pair (mu0,tau0) is identified by the least-squares criterion if and only if the design contains at least two distinct sample sizes with ybar differing from mu0, and that only tau0*s2 is identified when s2 is unspecified; give the Fisher information for tau0 as a function of the design (n,ybar) in Table 1",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "THEORY",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation of the nonlinear least squares estimator of (mu0,tau0) under additive response noise of known SD, reporting bias, MSE and coverage of delta-method and bootstrap intervals for the prior SD with K=16 scenarios as in Table 1",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Show that an expert who always reports the prior mean (SD 0.0) attains RMSD 0.0 and derive the RMSD lower-bound region as a function of data-weight; propose and evaluate by simulation a complementary dogmatism check, such as the minimum shrinkage weight implied at n=100",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "THEORY",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Recompute Tables 2 and 3 for the non-revising experts and show whether the printed differences (5.6 vs 5.5, 6.6 vs 6.7) are rounding or errors by bounding the rounding discrepancy given the printed means and SDs",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Simulate responses from experts with a non-normal (Student t or two-component mixture) true prior and measure the bias in the inferred normal prior mean and SD and the misleading RMSD under the same 16 scenarios",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [],
+   "resolves": [
+    "L6"
+   ]
+  }
+ ]
+}

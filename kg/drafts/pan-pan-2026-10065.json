@@ -1,0 +1,210 @@
+{
+ "meta": {
+  "paper_id": "pan-pan-2026-10065",
+  "doi": "10.1017/pan.2026.10065",
+  "title": "Uncertain Performance: How to Quantify Uncertainty and Draw Test Sets When Evaluating Classifiers",
+  "authors": ["Francisco Tomas-Valiente"],
+  "journal": "Political Analysis",
+  "date": "2026-11-24",
+  "source_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/DE187FBB9A3EC9792465DAAE85E952DE/S1047198726100655a.pdf/div-class-title-uncertain-performance-how-to-quantify-uncertainty-and-draw-test-sets-when-evaluating-classifiers-div.pdf",
+  "source_version": "publisher version of record (Cambridge University Press), CC BY",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "all figures (1-6) not visible, only captions and in-text numbers",
+   "Supplementary Material (Appendices A.1-A.6: proofs, optimal allocation formula, robustness simulations) not in text file",
+   "equations 4-6 partly garbled by extraction",
+   "Table 1 and Table 3 read from extracted text only"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "How noisy are classifier performance metrics (precision, recall, F1) estimated on typical test sets, and can drawing the test set by stratifying on the classifier's predicted class, with a variance-minimizing allocation, give more precise estimates at lower annotation cost?",
+  "Setup and estimand": "A classifier labels a large unlabeled population. A test set is annotated by humans and used to estimate precision, recall and F1 (binary, and macro-F1 for multi-class) of the classifier on the population. Under SRS the metrics are ratios of sample counts. Under stratified sampling by predicted class (predicted positive or negative, optionally finer probability bins), metrics are estimated with inverse-probability weights. The design problem is how many predicted positives and negatives to sample.",
+  "Data": "(1) Synthetic data with known properties, used to compare SRS, proportional and efficient stratification (public via replication archive). (2) Comparative Manifesto Project English manifestos: 237,155 quasi-sentences with topic annotations, classifier of Wang (2023); the topic 'democracy' has prevalence 1.9%. (3) 590,917 online comments from Blick, annotated test set for a BERT toxicity classifier; raw text not shareable, predicted probabilities and annotations are public. (4) Hand-collected test-set sizes from 86 classification papers in APSR and Political Analysis since 2020 (76 usable SRS test sets).",
+  "Methods": "Analytical variances of SRS precision, recall and F1 (Equations 1-3) with Wilson intervals. Stratified estimators with inverse-probability weights; delta-method variances for stratified F1 (Equations 4-6), extending Shang et al. (2023). Variance-minimizing oversampling of predicted positives given guesses of precision and recall or false omission rate, taken from earlier validations, substantive knowledge or cross-validation folds. Extensions to multiple bins, multi-class macro-F1 and several classifiers. Logit or arcsine confidence intervals; bootstrap for multi-bin. Simulations measuring mean absolute error (MAE) of F1. R package testsampleR.",
+  "Assumptions (as stated or clearly required)": "- Consistency of stratified estimators requires inverse-probability weighting, positivity (every observation has non-zero sampling probability) and no overlap between training data and the sampled population (no leakage)\n- Efficient allocation needs guesses of classifier performance before annotation\n- Stratification variables (predictions) must be available before annotation, so sampling follows training\n- Human labels are treated as the ground truth for sampling-variance purposes\n- Delta-method variances are large-sample approximations",
+  "Evaluation design": "Analytical width of 95% Wilson CIs for F1 across sample sizes and imbalance levels. Synthetic-data Monte Carlo of MAE of F1 for SRS, two-bin proportional and two-bin efficient stratification, with an adjusted MAE that imputes 1 when F1 is not estimable. Fixed-width bins 4, 10 and 20. Real-data simulation by repeated test-set draws from a fully annotated population. Worked example of sample-size calculation, drawing and estimation for a toxicity classifier.",
+  "Key results (with numbers)": "- Median size of hand-labeled SRS test sets in APSR and Political Analysis: 500; for any SRS test sets the median is 1,859\n- With 0.5% predicted and 0.5% actual positives and F1=0.5, the 95% CI is 23.3 pp wide even with 10,000 observations\n- With 10% positives and F1=0.5, over 2,800 observations are needed for CIs below 10 pp and almost 11,500 for below 5 pp\n- At n=500 and F1 of 0.5, CIs are 10.7 pp wide when balanced and 16.7 pp with 20% predicted and 20% actual positives\n- Hate-speech example, 2,000 tweets, precision=recall=0.7: efficient stratification reduces SD of F1 from 0.083 to 0.049\n- Efficient stratification halves SD of F1 when 1% predicted positive, 1% actually positive and F1=0.5, with gains of up to 27% on balanced data\n- Synthetic simulation: adjusted MAE falls by 67% (efficient) and 58% (proportional); MAE falls by 38% (efficient) and 22% (proportional) among iterations with an estimate\n- Going from 2 to 20 bins reduces MAE by 17% (proportional) and 9% (optimal)\n- CMP democracy topic: MAE of F1 is around 8 pp at 1,000 observations under SRS; efficient stratification halves it, sampling 24.8% classified as democracy versus 2.1% under SRS\n- Toxicity example: 18.4% of 590,917 comments classified toxic; guesses 0.476 and 0.076; minimum size 2,756 under SRS versus 1,394 under efficient stratification (758 predicted toxic, 636 non-toxic)\n- Table 3 results: F1 0.369 (SE 0.020, analytical CI [0.330,0.409], bootstrap CI [0.330,0.408]); precision 0.256 (SE 0.016); recall 0.658 (SE 0.053, analytical CI [0.552,0.757], bootstrap CI [0.564,0.769])",
+  "Stated limitations": "- Efficient allocation depends on guesses of performance that are unknown before annotation; poor guesses can hurt, especially for balanced, easy tasks\n- Not applicable to fixed pre-annotated test sets (for sampling, only for uncertainty estimation)\n- Multi-bin allocation is only near-optimal\n- Many bins or many classifiers create many strata, each needing at least one observation\n- Model selection on the test set induces optimism bias, smaller but present under efficient stratification\n- Human annotation error is not addressed\n- Review of past practice cannot prove existing studies are underpowered because imbalance and confusion matrices are rarely reported",
+  "Stated future work": "- Extensions to regression, span detection and multi-label tasks, and subgroup performance (referred to Supplementary Appendix A.6)",
+  "Claims and support": "- SRS test sets of typical size give very noisy F1 estimates under imbalance | application | Figure 1 from analytical variances, Table 1\n- Wilson CIs have appropriate coverage and beat the bootstrap in small samples | simulation | Supplementary A.2.2 (not read)\n- Unweighted stratified test sets give optimistic F1 | proof | Supplementary A.1.5 (not read)\n- Stratified weighted estimators are consistent under weighting, positivity and no leakage | proof | Supplementary A.1.3-A.1.4 (not read)\n- Efficient stratification reduces the variance of F1 relative to SRS | proof | Equations 4-6, Figure 3, Supplementary A.1.6\n- Efficient stratification reduces MAE on synthetic and real data | simulation | Figures 4-6\n- Gains survive poor guesses, miscalibration and weak classifiers | simulation | Supplementary A.4.2-A.4.5 (not read)\n- Efficient stratification halves the needed test size in the toxicity example | application | Section 4.2",
+  "Reader notes": "[reader note] The method is a direct case of optimal (Neyman-type) allocation with ratio estimators and a delta-method variance. The central practical issue is that the optimal allocation depends on unknown parameters, as in two-phase or adaptive sampling; the variance should be studied under allocation based on estimated guesses, not fixed ones, and the paper reports this only in the appendix.\n[reader note] In the toxicity example the planning guesses were precision 0.476 and false omission rate 0.076, but the realized precision is 0.256, a large miss from a different-domain validation. The realized SE of F1 in Table 3 is 0.020, right at the 2 pp target, and the text does not discuss how the guess error affected this. The 2,756 versus 1,394 comparison is conditional on the wrong guesses for both designs.\n[reader note] Variances (Equations 4-6) are plug-in delta-method approximations; with few positives in a stratum (the setting that motivates the paper) the normal approximation is poor. Coverage is claimed through logit or arcsine intervals in the appendix. In Table 3 the analytical and bootstrap recall intervals differ at both ends, which hints at finite-sample skewness.\n[reader note] The reported MAE reductions (38% and 22% versus 67% and 58%) mix two different conditioning rules, and the adjusted MAE imputes 1 for non-estimable F1, an arbitrary penalty that favors designs that guarantee positives. A coverage and bias comparison at fixed n, or a mean-squared error with a defined fallback, would be cleaner. Averages over parameter grids depend on the chosen grid.\n[reader note] The survey of 86 papers rests on one author's classification of papers; the claim that practice is underpowered is stated cautiously, but the CIs quoted at n=500 assume equal predicted and actual positive shares and equal precision and recall.\n[reader note] Model selection on the same stratified test set creates winner's-curse bias (Cawley and Talbot 2010); multiplicity across classifiers is not controlled in the intervals. Stratifying on one classifier's scores and then evaluating another is design-unbiased with weights but efficiency is not guaranteed.\n[reader note] The framework treats human labels as error-free for sampling variance. Labels with misclassification bias precision and recall; this relates to the literature on prediction-powered inference and to measurement-error corrections in capture of rare events. Ratio estimators of precision with weights also relate to finite-population corrections that are not used here: the population is finite (237,155 sentences) and sampling is without replacement, but SRS variances (Equations 1-3) are binomial."
+ },
+ "enc": {
+  "short": "Efficient stratified sampling of test sets by predicted class, with delta-method variances for F1, to evaluate classifiers precisely",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Analytical sampling variance and Wilson intervals for precision, recall and F1 under SRS test sets, showing typical test sets are too small under imbalance",
+    "error_source": ["NA"],
+    "structure": ["S.uncertainty"],
+    "regime": ["R.synthetic"],
+    "methods": ["EST.variance", "COMP.asymptotic"],
+    "estimands": ["E.detector_rates"],
+    "assumptions": ["A.srs"],
+    "datasets": ["Test-set sizes from 86 APSR and Political Analysis papers (public, hand-collected)"]
+   },
+   {
+    "id": "C2",
+    "text": "Efficient stratified sampling of test sets by predicted class, with stratified weighted estimators and delta-method variance for binary and macro-F1, extending Shang et al. (2023)",
+    "error_source": ["NA"],
+    "structure": ["S.estimation", "S.uncertainty"],
+    "regime": ["R.synthetic", "R.probability"],
+    "methods": ["THEORY.design", "EST.weight", "EST.variance"],
+    "estimands": ["E.detector_rates"],
+    "assumptions": ["A.no_classification_error"],
+    "datasets": [
+     "Comparative Manifesto Project English quasi-sentences (public)",
+     "Blick comments toxicity annotations (aggregate: predictions and labels public, raw text restricted)"
+    ]
+   },
+   {
+    "id": "C3",
+    "text": "Sample size calculation for a target SE of F1, plus R package testsampleR",
+    "error_source": ["NA"],
+    "structure": ["S.decision"],
+    "regime": ["R.probability"],
+    "methods": ["THEORY.design", "EVAL.simulation"],
+    "estimands": ["E.detector_rates"],
+    "assumptions": ["A.no_classification_error"],
+    "datasets": ["Blick comments toxicity annotations (aggregate: predictions and labels public, raw text restricted)"]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "SRS test sets of typical size give very wide F1 intervals under class imbalance, for example 23.3 pp with 10,000 observations at 0.5% positives",
+    "properties": ["P.power"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "Stratified weighted estimators of performance metrics are consistent given inverse-probability weighting, positivity and no leakage; unweighted balanced test sets overstate F1",
+    "properties": ["P.consistency"],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL3",
+    "text": "Efficient stratification lowers the variance and MAE of F1 versus SRS and proportional stratification, halving SD in imbalanced cases",
+    "properties": ["P.efficiency"],
+    "evidence": "simulation",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "Analytical logit or arcsine intervals from the stratified variances have appropriate coverage",
+    "properties": ["P.coverage"],
+    "evidence": "simulation",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL5",
+    "text": "Efficient stratification roughly halves the required test set size in the toxicity example (1,394 versus 2,756)",
+    "properties": ["P.efficiency"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C3"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Optimal allocation depends on guesses of precision and recall unknown before annotation; the variance of the resulting design with estimated guesses is shown only by simulation",
+    "concerns": ["P.stability"],
+    "contribution": "C2"
+   },
+   {
+    "id": "L2",
+    "text": "Human labels treated as error-free; annotator disagreement adds uncertainty not captured by the intervals",
+    "concerns": ["A.no_classification_error"],
+    "contribution": "C2"
+   },
+   {
+    "id": "L3",
+    "text": "Delta-method variances and intervals rely on large-sample approximations, yet the motivating case has few positives per stratum",
+    "concerns": ["P.coverage"],
+    "contribution": "C2"
+   },
+   {
+    "id": "L4",
+    "text": "Selecting the best of several classifiers on the same test set gives optimism bias and no multiplicity control",
+    "concerns": ["P.test_validity"],
+    "contribution": "C2"
+   },
+   {
+    "id": "L5",
+    "text": "Evidence that political science test sets are underpowered rests on test-set sizes under assumed equal imbalance and performance, not on observed confusion matrices",
+    "concerns": ["P.power"],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Derive the design variance and mean-squared error of the two-bin stratified F1 estimator when the allocation uses estimated guesses of precision and false omission rate with a stated error, and give the guess error under which efficient stratification is no better than SRS",
+    "structure": ["S.robustness"],
+    "error_source": [],
+    "uses": ["COMP.asymptotic", "THEORY.design"],
+    "proves": ["P.stability", "P.efficiency"],
+    "relaxes": [],
+    "targets": ["E.detector_rates"],
+    "tests": ["CL3"],
+    "resolves": ["L1"]
+   },
+   {
+    "id": "Q2",
+    "text": "Simulate coverage of the logit, arcsine and bootstrap intervals for stratified F1, precision and recall as a function of the expected number of positives per stratum, to find the minimum counts at which nominal 95% coverage holds",
+    "structure": ["S.uncertainty"],
+    "error_source": [],
+    "uses": ["EVAL.simulation", "EST.variance"],
+    "proves": ["P.coverage"],
+    "relaxes": [],
+    "targets": ["E.detector_rates"],
+    "tests": ["CL4"],
+    "resolves": ["L3"]
+   },
+   {
+    "id": "Q3",
+    "text": "Bound the true precision and recall of a classifier when human labels have known misclassification rates within an interval, and derive how this widens the stratified confidence interval",
+    "structure": ["S.identification"],
+    "error_source": [],
+    "uses": ["EST.partialid"],
+    "proves": ["P.identifiability"],
+    "relaxes": ["A.no_classification_error"],
+    "targets": ["E.detector_rates"],
+    "tests": [],
+    "resolves": ["L2"]
+   },
+   {
+    "id": "Q4",
+    "text": "Quantify the optimism bias of the best-of-K classifier's estimated F1 on a shared stratified test set versus SRS, and provide a Holm or Bonferroni adjusted family of intervals for the K classifiers",
+    "structure": ["S.decision"],
+    "error_source": [],
+    "uses": ["TEST.multiplicity", "EVAL.simulation"],
+    "proves": ["P.test_validity"],
+    "relaxes": [],
+    "targets": ["E.detector_rates"],
+    "tests": [],
+    "resolves": ["L4"]
+   },
+   {
+    "id": "Q5",
+    "text": "Using the quartile sizes in Table 1 and Equation 3, compute for a grid of imbalance and F1 values the 95% CI width of F1 at the median, Q1 and Q3 test-set sizes",
+    "structure": ["S.descriptive"],
+    "error_source": [],
+    "uses": ["EVAL.descriptive", "EST.variance"],
+    "proves": ["P.power"],
+    "relaxes": [],
+    "targets": ["E.detector_rates"],
+    "tests": ["CL1"],
+    "resolves": ["L5"]
+   }
+  ]
+ }
+}

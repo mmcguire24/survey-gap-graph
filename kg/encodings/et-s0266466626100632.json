@@ -1,0 +1,220 @@
+{
+ "paper_id": "et-s0266466626100632",
+ "doi": "10.1017/s0266466626100632",
+ "short": "OLS and t-statistic limit theory for explosive AR(1) with drifting roots and array innovations",
+ "reading_record": "claude/reading_records/et-s0266466626100632.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Cauchy limit for OLS and N(0,1) limit for a root-weighted long-run-variance t-statistic in mildly explosive autoregressions with drifting roots and martingale difference array innovations",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "THEORY"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.stationary",
+    "A.correct_spec"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C2",
+   "text": "Convergence rate of OLS in purely explosive arrays and Gaussian-innovation limit law, including negative roots, via a modified Lai-Wei martingale convergence lemma",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "THEORY"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.correct_spec"
+   ],
+   "datasets": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "OLS normalized by (rho_n^2-1)^(-1)|rho_n|^n converges to a standard Cauchy under mildly explosive drifting roots and array innovations",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The t-statistic with long-run variance (25) is asymptotically N(0,1) in the mild case and, under Gaussian innovations, in the purely explosive case",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "OLS is |rho_n|^n-consistent in purely explosive arrays under general innovations",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Purely explosive limit law requires Gaussian innovations and, for Cauchy, zero initial condition; no result for non-Gaussian innovations",
+   "concerns": [
+    "A.gaussian"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "No finite-sample or simulation evidence for the approximations, especially for roots approaching unity at very slow rates",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Short memory innovations only; intercept not allowed to drift",
+   "concerns": [
+    "A.stationary"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Monte Carlo study of the size of the T_n test at nominal 5 percent for roots 1+(loglog n)/n, 1+n^(-0.5) and fixed 1.05, n from 100 to 5000, with Gaussian and heavy-tailed GARCH innovations, using bandwidths n^(1/5) and n^(1/3)",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Show by simulation and a short proof for i.i.d. non-Gaussian (e.g. centered exponential) innovations and fixed root >1 that the normalized OLS error is not Cauchy and that its limit depends on the innovation law, quantifying the departure in Kolmogorov distance",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "THEORY"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of the distribution of the normalized OLS error along rho_n = 1 + (loglog n)/n versus the standard Cauchy at large n, measuring the n needed for a Kolmogorov distance below a stated tolerance",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Derive the limit law of the OLS estimator in the purely explosive case with non-zero initial condition X0 and Gaussian errors, characterizing the mixture-of-normals tail and the coverage loss of Cauchy-based intervals when X0 is nonzero",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "THEORY"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  }
+ ]
+}

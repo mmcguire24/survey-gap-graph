@@ -1,0 +1,283 @@
+{
+ "paper_id": "pan-pan-2026-10062",
+ "doi": "10.1017/pan.2026.10062",
+ "short": "Structural topic model on continuous pretrained image embeddings with covariate-dependent mixed membership, fitted by variational inference",
+ "reading_record": "claude/reading_records/pan-pan-2026-10062.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Visual structural topic model: Gaussian mixed-membership model on pretrained image embeddings with logistic-normal covariate-dependent topic proportions, scalable VI implementation and post hoc interpretation tools",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.latent",
+    "S.computation"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.text",
+    "EST.model.mixture",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.composition",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "COP21-27 Twitter/X images (public posts)",
+    "Zhang and Peng climate images with expert pair annotations"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Semantic-validity comparison of continuous-embedding vSTM against BoVW, object-label and description-based STM using expert pair similarity",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "EST.text"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Zhang and Peng climate images with expert pair annotations"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "vSTM with CLIP or GPT4o embeddings gives higher semantic validity than BoVW+STM and YOLOE+STM across K",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "vSTM topics are coherent and interpretable (intruder found around 65% of the time)",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Using L2-normalized embeddings with noise scale 1/sqrt(D) is robust across embeddings",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Mean-field VI posterior means suffice for topic-covariate analysis",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "The ILR (K-1)-dimensional logistic-normal construction makes the model identified",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "VI understates uncertainty; no valid intervals for covariate-topic coefficients or expected topic proportions",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Gaussian likelihood on directional (unit-norm) embeddings is misspecified",
+   "concerns": [
+    "A.correct_spec",
+    "A.gaussian"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Quality score uses dominant topic only, ignores mixed membership; baselines and metric tuned on same annotations; intervals over fits not pairs",
+   "concerns": [
+    "A.proxy_valid",
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Images clustered within accounts, treated as independent given covariates; covariates hand-coded with few 'against' accounts",
+   "concerns": [
+    "A.independent_units",
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of mean-field VI versus HMC for the vSTM: coverage of nominal 95% intervals for Gamma and for E[theta|x] under data generated from the model, as a function of D, K and N",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Theorem on identifiability of beta and theta: conditions (beta_k affinely independent, K<=D+1, known Sigma_z) under which topic vectors and proportions are identified up to permutation, and the posterior concentration rate of theta_i as D grows with one observation per image",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.model.mixture"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation with embeddings drawn from a von Mises-Fisher mixture on the sphere: bias in recovered topic proportions and topic vectors from the Gaussian vSTM with and without L2 normalization and the 1/sqrt(D) scaling",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Reanalysis design for the quality score Q: pair-level bootstrap (resampling the 500 annotated pairs) versus seed-only intervals, and permutation test of Q differences between configurations, with Holm correction across K values",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.permutation",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Cluster-robust inference for covariate effects on topic proportions: simulation of account-level random effects in images and the resulting undercoverage of independence-based intervals, compared with a cluster bootstrap over accounts",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

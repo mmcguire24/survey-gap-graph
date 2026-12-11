@@ -1,0 +1,313 @@
+{
+ "paper_id": "pan-pan-2026-10068",
+ "doi": "10.1017/pan.2026.10068",
+ "short": "Split-indicator correlation correction for attenuation when a standardized latent trait is used as a regressor; shows IV and method of composition mis-correct",
+ "reading_record": "claude/reading_records/pan-pan-2026-10068.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Derivation that identified latent predictors are attenuated by 1/sqrt(1+sigma2_U) and that unadjusted IV over-corrects by sqrt(1+sigma2_U)",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.latent",
+    "S.identification"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.iv",
+    "THEORY"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.identifying_constraint",
+    "A.unidimensional"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C2",
+   "text": "Consistent, modular split-indicator correlation-corrected estimator for latent regressors with median-over-partitions aggregation and row bootstrap",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.latent"
+   ],
+   "regime": [
+    "R.probability",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "EST.iv",
+    "TEST.reliability"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.unidimensional",
+    "A.identifying_constraint"
+   ],
+   "datasets": [
+    "ANES 2024 (public)",
+    "CCES 2016 (public)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Simulation and application showing method of composition worsens attenuation relative to ignoring error",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.latent",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.probability"
+   ],
+   "methods": [
+    "EVAL.simulation",
+    "EST.model.latent"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.identifying_constraint"
+   ],
+   "datasets": [
+    "ANES 2024 (public)",
+    "CCES 2016 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Identified latent-predictor OLS slope converges to bX divided by sqrt(1+sigma2_U), and unadjusted IV to bX times sqrt(1+sigma2_U)",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The split-indicator correlation-corrected estimator is consistent for bX (Proposition 1)",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "The corrected estimator performs similarly to full joint estimation across N and M",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Method of composition typically makes bias worse than ignoring measurement error",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "The corrected estimator reaches nominal coverage for large N and M but undercovers for small M",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Needs independent split errors with equal variances; violation only partly mitigated by averaging",
+   "concerns": [
+    "A.unidimensional",
+    "A.independent_units"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Undercoverage for small numbers of indicators; bootstrap for the nonsmooth median over partitions has no validity proof",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Linear model only; weak split-half correlation makes the correction unstable",
+   "concerns": [
+    "A.correct_spec",
+    "P.consistency"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "MOC critique rests on a stylized additive-noise model and one application, not on a general proof",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C3"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Derive the asymptotic variance of the split-half corrected slope by the delta method (ratio of OLS slope to square root of split correlation) and prove or disprove that the row-bootstrap percentile interval has nominal coverage as N grows, with a simulation at M=6 showing the finite-sample undercoverage",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Bias of the split-half corrected slope when split errors have correlation r and unequal variances: closed-form probability limit as a multiple of bX, and the range of r for which the correction is still closer to bX than uncorrected OLS",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "THEORY"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.unidimensional"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Closed-form probability limit of the method-of-composition slope under a Gaussian one-factor model with outcome slope bX, comparing it with the OLS limit 1/sqrt(1+sigma2_U), to establish exactly when MOC is worse than ignoring error",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "EST.model.latent",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Efficiency comparison by simulation and asymptotics of the corrected half-score estimator against a reliability-corrected full-score estimator (Spearman-Brown adjusted), as a function of M and sigma2_U",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.reliability",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q5",
+   "text": "Extension of the correction to a probit or logit outcome (the simulation outcome is binary vote): probability limit of the corrected slope under latent-scale attenuation in a nonlinear link, and the size of the residual bias",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "EST.model.glm",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,276 @@
+{
+ "paper_id": "ectj-utag035",
+ "doi": "10.1093/ectj/utag035",
+ "short": "Assemblage VAR: jointly estimate simplex aggregation weights and VAR dynamics by system likelihood gain, applied to U.S. climate indices",
+ "reading_record": "claude/reading_records/ectj-utag035.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Assemblage VAR estimator with component-space and rank-space simplex weights chosen by VAR likelihood gain over a mean-only benchmark, with ridge or fused penalty and block cross-validation",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.stationary",
+    "A.identifying_constraint"
+   ],
+   "datasets": [
+    "Actuaries Climate Index (public)",
+    "NOAA climate divisions panel (public)",
+    "FRED-MD (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Application to U.S. data: macro-relevant climate indices that load on wind extremes and distributional tails and give larger industrial production contractions than an equal-weight benchmark",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.unconfounded",
+    "A.stationary"
+   ],
+   "datasets": [
+    "Actuaries Climate Index (public)",
+    "NOAA climate divisions panel (public)",
+    "FRED-MD (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Regional and NOAA component-space assembled indices yield significant industrial production contractions from 0.24% to 0.32%, up to about twice the 0.16% benchmark peak",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Estimated weights emphasize high winds and distributional tails over sea level and are stable to random starts and weight re-estimation",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "The sample likelihood-gain criterion converges to a population criterion equal to half the log generalized variance ratio, and a solution exists on the simplex",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Assembled-index impulse responses carry causal-type interpretation as responses to a climate innovation under recursive identification",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Main-text bands hold weights and penalty fixed, ignoring estimation and selection of w from many candidates; no joint-inference result on w and impulse responses",
+   "concerns": [
+    "P.coverage",
+    "A.identifying_constraint"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No asymptotic distribution or consistency proof for the constrained, non-convex, boundary-prone weight estimator",
+   "concerns": [
+    "P.consistency",
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "No simulation study; the benefit over a fixed-weight benchmark and the size of the selection effect on impulse responses are not calibrated against a known data-generating process",
+   "concerns": [
+    "P.validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Pointwise 68% bands across many variables, horizons and specifications without multiplicity control; responses are to differently scaled shocks, so magnitudes are not comparable",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Monte Carlo with a known data-generating process in which the macro block depends on a known simplex-weighted climate index plus noise components: size and coverage of 68% and 90% impulse-response bands from the fixed-weights residual bootstrap versus the weight-reestimating pairs bootstrap, as T and d vary",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1",
+    "L3"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Null simulation with a panel that has no macro relevance (pure noise constituents): distribution of the peak industrial production response to the assembled shock versus the equal-weight shock, quantifying the optimization-induced upward bias of response magnitude",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Consistency and limiting distribution of the simplex-constrained penalized likelihood-gain estimator of w at fixed d, including the nonstandard limit when true weights lie on the boundary, and conditions for identifiability of w up to the ridge reference",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Reanalysis of public ACI, NOAA and FRED-MD data with Holm or Benjamini-Hochberg control across the family of variable-horizon-specification responses and rescaling the shocks to a common index standard deviation, to see which reported significant responses survive",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Sensitivity of the estimated weights to heavy tails: refit with winsorized or rank-transformed constituents and report whether high-wind dominance and the 0.24% to 0.32% response persist, and how the weights change if climate is not ordered first",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.unconfounded"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2",
+    "CL4"
+   ],
+   "resolves": []
+  }
+ ]
+}
