@@ -6215,6 +6215,48 @@
     "G4|Multiple imputation for Consistency / posterior concentration",
     "G4|Panel-data estimators (fixed effects, dynamic panels, interactive effects) for Characterization or equivalence result"
    ]
+  },
+  {
+   "reason": "empirical",
+   "note": "Performance and application claims of single papers (JK interval width, DIVX coverage, RV forecast accuracy, scale differences across ESS, ALLBUS and GESIS Panel, JK test size)",
+   "leads": [
+    "G1|Confidence intervals from inverting JK are narrower than sup-score and many-instrument intervals in two real datasets, and the gain comes from better first-stage estimates and uncorrelated scores",
+    "G1|DIVX coverage is close to nominal 95% and power high in all simulated scenarios",
+    "G1|ML estimates with the discrete-sample optimal forecast give the most accurate RV forecasts and are always in the model confidence set",
+    "G1|The balanced scales also differ from one another (H1a rejected: ESS vs ALLBUS p = 0.027, GESIS Panel vs ALLBUS p < 0.044)",
+    "G1|The jackknife K test has nearly exact size in finite samples in all simulated regimes"
+   ]
+  },
+  {
+   "reason": "not provable",
+   "note": "Whether a tested LLM interviewer configuration represents future model versions is an empirical drift question, not a provable result",
+   "leads": [
+    "G3|Tested agent represents future agents"
+   ]
+  },
+  {
+   "reason": "method cluster only",
+   "note": "Papers share machine-learning prediction but no common narrow gap",
+   "leads": [
+    "G6|Machine-learning prediction (boosting, forests, neural networks)"
+   ]
+  },
+  {
+   "reason": "method-transfer artifact",
+   "note": "Method and property co-occur in a source question and unrelated target papers; no anchor states a gap for the targets (MRP, forecast evaluation and time-series models against MAR or generalizability, latent and mixture models against misreporting or coding, panel and measurement-error methods)",
+   "leads": [
+    "G4|Forecast evaluation (out-of-sample loss, Diebold-Mariano, model confidence set) for Ignorable selection / MAR given covariates",
+    "G4|Time-series models (VAR, ARMA, state space, GARCH, cointegration) for Ignorable selection / MAR given covariates",
+    "G4|Regression poststratification / MRP for Ignorable selection / MAR given covariates",
+    "G4|Forecast evaluation (out-of-sample loss, Diebold-Mariano, model confidence set) for Generalizability beyond the tested setting",
+    "G4|Mixture / contamination models for Categorical codes, flags or judgments classify units correctly",
+    "G4|Latent variable models (IRT, latent class) for Respondents report accurately (no misreporting or response error in answers)",
+    "G4|Regression poststratification / MRP for Generalizability beyond the tested setting",
+    "G4|Latent variable models (IRT, latent class) for Valid random assignment (comparable arms)",
+    "G4|Regression poststratification / MRP for Homogeneous response within groups",
+    "G4|Measurement-error and misclassification correction for Instrument exclusion and monotonicity",
+    "G4|Panel-data estimators (fixed effects, dynamic panels, interactive effects) for Gaussian i.i.d. errors"
+   ]
   }
  ],
  "value_rubric": {
