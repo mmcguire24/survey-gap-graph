@@ -1,0 +1,324 @@
+{
+ "paper_id": "ecta-ecta24284",
+ "doi": "10.3982/ecta24284",
+ "short": "Identification and estimation of implicit-tax adverse selection from polygenic indexes in critical illness insurance, UK Biobank",
+ "reading_record": "claude/reading_records/ecta-ecta24284.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Identification theorem and two-step estimator for the distribution of private disease risk under future PGIs, using current-PGI data plus heritability",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "THEORY",
+    "EST.model.latent"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.correct_spec",
+    "A.stationary"
+   ],
+   "datasets": [
+    "UK Biobank genotype and NHS linked records (restricted)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Empirical measurement of selection (minimum implicit tax up to the 80th percentile) for seven single-disease and two multiple-disease contracts under four information scenarios",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.no_classification_error",
+    "A.stationary"
+   ],
+   "datasets": [
+    "UK Biobank genotype and NHS linked records (restricted)",
+    "Health and Retirement Study (restricted)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Robustness through a calibrated equilibrium model and partial take-up scenarios",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "TEST.sensitivity",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.stationary"
+   ],
+   "datasets": [
+    "Health and Retirement Study (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The model for future-PGI risk is identified under Assumptions 1 to 5",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "With current PGIs and full adoption, selection is noticeable and sometimes above the range of unraveled segments",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "With heritability-level future PGIs, t80 is within or above the unraveled range for all contracts, including multiple-disease contracts",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Selection across single-disease contracts is driven mainly by the PGI's incremental predictive power over nongenetic covariates",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Future PGIs would produce a complete market unraveling in a calibrated equilibrium model",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Future PGI accuracy is set equal to published SNP or twin heritability, not estimated; uncertainty in those inputs is not propagated",
+   "concerns": [
+    "P.coverage",
+    "A.external_known"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Gaussian Gf and linear probit assumptions may fail for diseases with large-effect variants such as APOE",
+   "concerns": [
+    "A.gaussian",
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "UK Biobank is a volunteer European-ancestry cohort, and cross-sectional ages substitute for a cohort followed from 35 to 65",
+   "concerns": [
+    "A.ignorable",
+    "A.stationary",
+    "P.generalizability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "t80 is unstable when the marginal risk is near zero, and the bootstrap does not cover heritability uncertainty",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Some sample sizes and prevalence figures are inconsistent between text and tables",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L6",
+   "text": "Take-up of genetic testing is exogenous and random in the partial take-up scenarios",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C3"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulate the model under Assumptions 1 to 5 and check the identification formula for the noise variance under the footnote-11 definition of the liability-scale pseudo-R2, where each probit has its own reduced-form liability variance; derive the corrected formula or show the two agree",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "THEORY"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q2",
+   "text": "Propagate uncertainty in the future-PGI R2 over the interval between SNP and twin heritability to obtain bounds on t80 and a monotonicity result for t80 in R2, then compare with the bootstrap interval",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Monte Carlo study of bootstrap coverage for t80 as the disease prevalence in the risk class goes toward zero, with a delta-method or smoothed alternative",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Bias of t80 when Gf is a mixture of a Gaussian and a rare large-effect variant (APOE-like) but the Gaussian model is fitted, by simulation across mixture weights",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Derive t80 and its bounds when take-up of genetic testing depends on risk (take-up probability monotone in private risk) rather than being random, extending the 10% and 50% scenarios",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "THEORY"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L6"
+   ]
+  }
+ ]
+}

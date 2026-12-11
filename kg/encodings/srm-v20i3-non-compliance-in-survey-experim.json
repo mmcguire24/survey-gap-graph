@@ -1,0 +1,276 @@
+{
+ "paper_id": "srm-v20i3-non-compliance-in-survey-experim",
+ "doi": "10.18148/srm/2026.v20i3.8511",
+ "short": "Differential non-compliance in placebo-controlled video survey experiment; pure control arm needed for IV-based complier effects",
+ "reading_record": "claude/reading_records/srm-v20i3-non-compliance-in-survey-experim.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Shows with an application that attention (manipulation-check passage) differs across placebo and treatment arms and that conditioning on passage unbalances covariates",
+   "error_source": [
+    "MEAS.validity",
+    "MEAS.instrument.order"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.process"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "UK Dynata football-video experiment, 3018 respondents (public per authors, OSF)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Argues that placebo-only designs identify a complier effect only if compliance profiles are balanced across arms, and that a pure control arm enables arm-specific Wald/IV CACEs",
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "structure": [
+    "S.identification",
+    "S.experiment"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.iv",
+    "THEORY"
+   ],
+   "estimands": [
+    "E.effect",
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.exclusion",
+    "A.random_assignment",
+    "A.homogeneous"
+   ],
+   "datasets": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Compliance rates differ substantially across the four video arms",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Subsetting to manipulation-check passers produces larger covariate imbalance than the full sample",
+   "properties": [
+    "P.causal",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Without a pure control, the effect among treatment-takers versus placebo-takers is not identified unless compliance profiles are equal across arms",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "With a pure control, assignment-as-instrument recovers separate CACEs for treatment and placebo",
+   "properties": [
+    "P.identifiability",
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No formal test or null reference distribution for differential compliance or for standardized-difference imbalance",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Manipulation check difficulty differs by video, so pass-rate differences may reflect the check rather than compliance; compliance is a single binary proxy",
+   "concerns": [
+    "A.proxy_valid",
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "IV argument is verbal; exclusion, monotonicity and how compliance is defined in a no-stimulus arm are not stated; no alternative when no pure control exists",
+   "concerns": [
+    "A.exclusion"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "No variance, power or sample-size guidance for adding a pure control arm",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Sharp bounds on the isolated effect alpha in a placebo-only design when the difference between treatment-arm and placebo-arm compliance profiles is limited by a sensitivity parameter, with their width as a function of the pass-rate gap (60% vs 40%)",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.homogeneous"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Monte Carlo study of bias and coverage of the complier-only placebo-versus-treatment contrast against the pure-control Wald estimator as the compliance-profile imbalance and the compliance-rate gap vary",
+   "structure": [
+    "S.experiment"
+   ],
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.iv"
+   ],
+   "proves": [
+    "P.causal"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3",
+    "CL4"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q3",
+   "text": "Permutation reference distribution for the maximum standardized mean difference across covariates and arm pairs at the sample sizes of the full sample and of passers, giving the chance that the 0.1 threshold is exceeded under perfect randomization",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.permutation",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Variance of the Wald CACE as a function of compliance rate and allocation share to the pure control; optimal allocation of a fixed sample across pure control, placebo and treatment arms",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.design",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.power",
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Test of equal pass rates across arms that accounts for different manipulation-check difficulty, and bound on how much check difficulty alone can generate a pass-rate gap of 20 percentage points",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "TEST.classical",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}

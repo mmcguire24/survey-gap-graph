@@ -1,0 +1,293 @@
+{
+ "paper_id": "srm-v20i3-corruption-partisanship-and-voti",
+ "doi": "10.18148/srm/2026.v20i3.8548",
+ "short": "Preregistered three-arm survey experiment in Brazil (2022 runoff) finds no corruption penalty and no heterogeneity by partisan type, with diagnostic analysis of null results",
+ "reading_record": "claude/reading_records/srm-v20i3-corruption-partisanship-and-voti.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Preregistered randomised survey experiment testing heterogeneity of corruption voting across positive, negative and non-partisans using real candidates and real news excerpts",
+   "error_source": [
+    "MEAS.instrument.order"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.truthful_reports",
+    "A.no_classification_error"
+   ],
+   "datasets": [
+    "Netquest online survey of 1500 likely voters, Brazil, 2022 (opt-in panel; data access not stated)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Diagnostic framework for null results in survey experiments using pre-treatment items (ceiling effects, decided voters, salience, polarised perceptions)",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.proxy_valid",
+    "A.cardinal_scale"
+   ],
+   "datasets": [
+    "Netquest online survey of 1500 likely voters, Brazil, 2022 (opt-in panel; data access not stated)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Corruption information did not lower vote intention for Lula or Bolsonaro",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The effect of corruption information does not differ across positive, negative and non-partisans",
+   "properties": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Ceiling effects, decided second-round voters and low issue salience do not explain the null",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The null arises because candidate corruption perceptions are entrenched and tied to partisanship",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "The sample of 1500 gives at least 80% power for subgroup effects of about 0.25-0.35 points",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No equivalence test or interval bound supports the null; power for interaction contrasts is not computed",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Ten preregistered hypotheses and many exploratory models without multiplicity control",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Manipulation-check subgroup (63% pass) is a post-treatment selection; treatment dilution by prior knowledge is not quantified",
+   "concerns": [
+    "A.random_assignment"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Mechanism explanation rests on correlations of pre-treatment variables, not on randomised variation in prior strength",
+   "concerns": [
+    "P.causal",
+    "A.unconfounded"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Table 1 cell counts and stated subgroup sizes and shares do not reconcile",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L6",
+   "text": "Opt-in quota sample and stated vote intentions limit generalisation",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Equivalence test and minimum detectable difference for the treatment-by-partisan-type interaction: given subgroup sizes 263 and 516 and a 1-4 outcome with plausible SD, derive the power curve for the difference between subgroup effects and the TOST bound that the reported null could support",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL2",
+    "CL5"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation of familywise error and false-discovery rate for the ten preregistered hypotheses and the follow-up subgroup models under a global null with correlated outcomes (Lula and Bolsonaro items), comparing unadjusted, Holm and Benjamini-Hochberg decisions",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Lee-type trimming bounds on the corruption effect among respondents who pass the manipulation check, as a function of the difference in pass rates by arm, together with the ITT-to-reader rescaling implied by the 63% pass rate",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.random_assignment"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Bound on the effect of corruption information under prior-belief saturation: model the posterior shift as proportional to the gap between prior perceived corruption and the prime, and show what true effect size among the not-yet-convinced is compatible with an observed overall null",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.unconfounded"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Recompute the cross-tabulation margins of Table 1 and the subgroup sizes in footnotes 2 and 3 from the published counts and report the implied item nonresponse needed to reconcile them",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

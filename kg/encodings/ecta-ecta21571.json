@@ -1,0 +1,325 @@
+{
+ "paper_id": "ecta-ecta21571",
+ "doi": "10.3982/ecta21571",
+ "short": "Design-based IPW estimation and inference for effects of located treatments, with CNN-found counterfactual locations and a grocery store application",
+ "reading_record": "claude/reading_records/ecta-ecta21571.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Ideal experiment for spatial treatments, IPW estimator comparing units near realized vs counterfactual locations, with finite-population design-based unbiasedness, variance and asymptotic normality",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.prop",
+    "EST.variance",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.independent_units"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C2",
+   "text": "Design-based double machine learning result for spatial treatments with cross-fitting and LASSO rate under many approximate clusters, plus CNN method for finding counterfactual locations",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.dr",
+    "EST.prop",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.unconfounded",
+    "A.overlap"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C3",
+   "text": "Application to grocery stores and restaurant foot traffic in the Bay Area in April 2020 with comparison to inner vs outer ring estimators",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.prop",
+    "EST.dr",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.unconfounded",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "SafeGraph weekly patterns, San Francisco Bay Area (proprietary, academic access)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "IPW estimator is unbiased for the ATT under independent assignment and additive separability, and for the marginal ATT under independent assignment alone",
+   "properties": [
+    "P.causal",
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Design-based variance has a closed form and dropping three unobservable terms gives a conservative estimator",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Double ML estimator has the same asymptotic distribution as the infeasible one under cross-fitting and rate conditions",
+   "properties": [
+    "P.consistency",
+    "P.double_robust"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Inner vs outer ring comparison is not justified by the ideal experiment and is sensitive to outer ring choice",
+   "properties": [
+    "P.stability",
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "Restaurants within the closest distance bin have a large positive effect from grocery stores with no effect at longer distances",
+   "properties": [
+    "P.causal",
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL6",
+   "text": "CNN-selected counterfactual locations yield balanced neighborhoods",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Conservative variance estimator is not checked by simulation; conservativeness grows with the number of candidate locations",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Independent assignment and no effect beyond d0 are assumed; omitted spatially correlated characteristics break both bias and standard errors",
+   "concerns": [
+    "A.independent_units",
+    "A.unconfounded"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Null effects at longer distances are inferred from insignificant estimates with large standard errors, without power or multiplicity analysis across distance bins",
+   "concerns": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "Uncertainty from CNN selection of counterfactual locations and estimated treatment probabilities is ignored in the hypothetical-experiment variance",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "IPW and DML estimates in Table 1 differ at several distances although described as similar; IHS percent interpretation is fragile",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C3"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Monte Carlo study of coverage and conservativeness of the design-based variance estimator as the number of candidate locations grows within a fixed area and as it grows with area, under heterogeneous effects and additive separability",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Closed-form bias of the inner vs outer ring estimator under the ideal experiment with independent assignment, as a function of ring distances, location density and effect decay",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "EST.did"
+   ],
+   "proves": [
+    "P.causal"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q3",
+   "text": "Sensitivity bounds for the ATT when assignment probabilities deviate from the estimated ones by a bounded log-odds factor (Rosenbaum-type) or when effects extend beyond d0",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.unconfounded"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Reanalysis of Table 1 estimates and standard errors with Holm or simultaneous max-t bands over the eight distance bins, and minimum detectable effects at the longer bins to judge whether the null at long distance is informative",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L3",
+    "L5"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Simulation of the variance of the IPW estimator when matched counterfactual locations and treatment probabilities are estimated from the same assignment draw, comparing hypothetical-experiment and cross-fitted double ML standard errors",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.dr"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,278 @@
+{
+ "paper_id": "qe-qe2933",
+ "doi": "10.3982/qe2933",
+ "short": "With a randomly assigned i.i.d. regressor, OLS standard errors for its coefficient simplify, and the textbook formula stays valid under arbitrary error dependence when effects are constant",
+ "reading_record": "claude/reading_records/qe-qe2933.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Asymptotic normality and validity of the textbook OLS variance for the coefficient of an i.i.d. independently assigned regressor under strong exogeneity, with arbitrary weak dependence in errors and controls",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.correct_spec",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "none (theory only)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Variance formula under conditional heteroscedasticity (heterogeneous treatment effects): adjustment for correlation of treatment effects only, not of potential outcomes within arms",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "EST.variance"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.unconfounded"
+   ],
+   "datasets": [
+    "none (theory only)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Extension to group-level randomization: clustering at the assignment level suffices under strong exogeneity; conditions for validity of clustered estimators under heterogeneous effects",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "EST.variance"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "none (theory only)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The classic standard error s2 (X'X)^-1 is asymptotically valid for the coefficient of a strongly exogenous i.i.d. regressor despite general dependence in the error term",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Under heterogeneous treatment effects the homoskedastic formula is invalid and the variance depends only on correlation of treatment effects",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Heteroscedasticity-robust variance is valid when treatment effects are independent across units even if errors are correlated",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "With group-level assignment, clustering at the assignment level is sufficient under strong exogeneity",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Results rely on high-level weak dependence conditions (laws of large numbers and a CLT imposed on the error terms); strong dependence is excluded",
+   "concerns": [
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Superpopulation asymptotics with i.i.d. assignment; no finite-population correction and no fixed-fraction randomization",
+   "concerns": [
+    "A.random_assignment",
+    "A.srs"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "No simulation or empirical evidence on finite-sample coverage, in particular with few clusters",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "No estimator given for the variance under heterogeneous effects with network or spatial dependence of treatment effects",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Monte Carlo study of coverage of the homoskedastic, HC, and cluster-robust standard errors for beta with few assignment groups and dependent errors (spatial, network, AR), under constant and heterogeneous effects",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1",
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Finite-population version: derive the exact variance of OLS under complete randomization with a fixed treated share and heterogeneous effects, with errors correlated across units, and show when robust variance is conservative",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.random_assignment"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Consistent variance estimator for the term sigma_e2 when treatment effects follow spatial or network dependence, with proof of consistency under bounded-degree dependence",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Counterexample or bound showing coverage distortion of the textbook formula when the weak-dependence LLN of Assumption 3 fails (long-memory or strongly clustered errors)",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  }
+ ]
+}

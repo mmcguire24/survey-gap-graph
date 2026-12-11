@@ -1,0 +1,278 @@
+{
+ "paper_id": "srm-v20i3-gender-inclusive-language-in-lab",
+ "doi": "10.18148/srm/2026.v20i3.8554",
+ "short": "Prolific field experiment: gender-star job advertisement does not shift women's sign-up or maths performance",
+ "reading_record": "claude/reading_records/srm-v20i3-gender-inclusive-language-in-lab.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Behavioural field test of gender-star inclusive language in a job-style advertisement: women's share of sign-ups and performance",
+   "error_source": [
+    "REP.selection",
+    "MEAS.instrument.order"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.effect",
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.no_carryover"
+   ],
+   "datasets": [
+    "Prolific field experiment Germany and Italy, June 2023 (n = 1300; replication package stated)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Design-feature reflection linking a null to tight market, low stakes, self-selection and power",
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.ignorable"
+   ],
+   "datasets": [
+    "Prolific field experiment Germany and Italy, June 2023 (n = 1300; replication package stated)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Inclusive language in the advertisement does not change the share of women who sign up",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Inclusive language in advertisement or description does not change women's or men's performance",
+   "properties": [
+    "P.causal",
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Tight labour market and self-selection explain the null",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The German women subgroup difference is unreliable because confidence intervals overlap",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Achieved sample 1300 below the 2000 target; nulls lack stated power or equivalence bounds",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Advertisement assigned by alternating time blocks; tests ignore block clustering",
+   "concerns": [
+    "A.random_assignment",
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Performance observed only after self-selection, which may differ by advertisement arm",
+   "concerns": [
+    "A.ignorable",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Subgroup tests by country and gender without multiplicity control",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Sign-up outcome is a share among participants; exposure denominators by arm not reported",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Equivalence bounds: derive the smallest effect on women's share of sign-ups and on performance (SDs near 1.55) that the reported samples (569 women, 731 men) can exclude with 80 percent power, and run TOST on the printed means and SDs",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation of the alternating-block assignment with block-level day/time shocks: size and power of individual-level t-tests versus block-level randomisation inference",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.permutation"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Lee-type trimming bounds on the advertisement effect on performance when the arm shifts the composition of sign-ups, as a function of the possible difference in sign-up share",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Probability that at least one of the reported subgroup tests (two countries, two genders, two treatments) reaches p below 0.05 under the global null, and Holm-adjusted p for the German women result (p = 0.02)",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Bounds on the share of women among those exposed to each arm, given observed participant counts and a stated range of availability imbalance across blocks",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.random_assignment"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}
