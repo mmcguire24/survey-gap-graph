@@ -6119,6 +6119,46 @@
     "G4|Mixture / contamination models for Respondents report accurately (no misreporting or response error in answers)",
     "G4|Forecast evaluation (out-of-sample loss, Diebold-Mariano, model confidence set) for Consistency / posterior concentration"
    ]
+  },
+  {
+   "reason": "empirical",
+   "note": "Performance and application claims of single papers (BJME speed, a powered null for email recruitment, power carrying over to Bai-Perron, sources of the SDID-type RMSE gain)",
+   "leads": [
+    "G1|BJME is substantially faster than MCMC and MMLE in moderate and large settings",
+    "G1|Emails have no effect on volunteer sign-up and the study is sufficiently powered for this null",
+    "G1|The power conclusions carry over to the Bai-Perron procedure",
+    "G1|Time weights and the regression adjustment drive most of the RMSE gain; unit weights matter less"
+   ]
+  },
+  {
+   "reason": "textbook",
+   "note": "Coarsened, heaped or interval-reported answers treated as interval scale: coarsening at random and grouped-data likelihoods are standard (Heitjan and Rubin 1991; Heitjan 1989)",
+   "leads": [
+    "G4|Measurement-error and misclassification correction for Ordinal responses treated as an interval scale"
+   ]
+  },
+  {
+   "reason": "textbook",
+   "note": "Time-series models under stationarity, consistency and power: standard limit theory (Hamilton 1994; Brockwell and Davis 1991)",
+   "leads": [
+    "G4|Time-series models (VAR, ARMA, state space, GARCH, cointegration) for Adequate statistical power",
+    "G4|Time-series models (VAR, ARMA, state space, GARCH, cointegration) for Consistency / posterior concentration",
+    "G4|Time-series models (VAR, ARMA, state space, GARCH, cointegration) for Stationary, weakly dependent time series"
+   ]
+  },
+  {
+   "reason": "method-transfer artifact",
+   "note": "Method and property co-occur in a source question and unrelated target papers; no anchor states a gap for the targets (time-series and latent models against independence, unidimensionality, weighting for causal claims, reliability identifiability, panel efficiency, theoretical characterizations)",
+   "leads": [
+    "G4|Measurement-error and misclassification correction for Correctly specified regression model",
+    "G4|Weighting for Causal interpretation",
+    "G4|Time-series models (VAR, ARMA, state space, GARCH, cointegration) for Independent observations (no interviewer/cluster effects)",
+    "G4|Latent variable models (IRT, latent class) for Independent observations (no interviewer/cluster effects)",
+    "G4|Latent variable models (IRT, latent class) for Item sum measures one construct",
+    "G4|Theoretical analysis for Characterization or equivalence result",
+    "G4|Reliability estimation (alpha, omega, intercoder agreement) for Identifiability",
+    "G4|Panel-data estimators (fixed effects, dynamic panels, interactive effects) for Efficiency (MSE) advantage"
+   ]
   }
  ],
  "value_rubric": {
