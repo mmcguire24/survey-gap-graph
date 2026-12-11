@@ -1,0 +1,307 @@
+{
+ "paper_id": "joe-jeconom-2026-106342",
+ "doi": "10.1016/j.jeconom.2026.106342",
+ "short": "Debiased LASSO inference with thresholded HAC for high-dimensional panels with heavy-tailed, serially and cross-sectionally dependent errors, plus interactive-effects extension",
+ "reading_record": "claude/reading_records/joe-jeconom-2026-106342.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Two Nagaev-type concentration inequalities (partial sum and quadratic form) under a panel functional-dependence condition, giving a non-asymptotic LASSO bound",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "EST.model.ml"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.ts_stationary"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C2",
+   "text": "Debiased LASSO with node-wise precision estimate and thresholded HAC long-run covariance for valid inference with d larger than NT",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.timeseries"
+   ],
+   "methods": [
+    "EST.variance.robust",
+    "EST.panel",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.parameter",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.ts_stationary"
+   ],
+   "datasets": [
+    "CRSP monthly stock returns (proprietary)",
+    "Open Source Asset Pricing firm characteristics (public)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Extension to interactive fixed effects with nuclear-norm first step, iterated weighted LASSO and bias-corrected inference",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.timeseries"
+   ],
+   "methods": [
+    "EST.panel",
+    "EST.model.factor"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.strong_id"
+   ],
+   "datasets": [
+    "CRSP monthly stock returns (proprietary)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Debiased LASSO is asymptotically normal under heavy tails, serial and cross-sectional dependence, and heteroskedasticity",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Thresholded HAC attains a sharp spectral-norm rate when d is much larger than T",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Proposed intervals approach nominal coverage while the pooled HAC of Babii et al. 2023 undercovers under cross-sectional dependence",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Interactive-effects procedure recovers the factor number and gives valid bias-corrected inference",
+   "properties": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "Ignoring cross-sectional dependence overstates the number of significant firm characteristics (21 versus four)",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Coverage is below nominal at small T with strong error persistence (rho_e = 0.5) and improves only with T; the bandwidth rule is borrowed from fixed-dimension HAC",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Simulations use only t-5 innovations; the moment-dimension tradeoff behind the polynomial growth of d is not probed",
+   "concerns": [
+    "P.coverage",
+    "A.gaussian"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Regressors treated as exactly measured, errors strictly exogenous, no weights, no lagged dependent variable",
+   "concerns": [
+    "A.correct_spec",
+    "A.no_classification_error"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Selection by screening unadjusted debiased intervals over 60 characteristics has no stated post-selection guarantee",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Table and text inconsistencies: duplicated rows in Tables A.1 and A.2, a CI excluding its own estimate in Table 3, mislabeled column in Table A.5",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Debiased-LASSO inference for regression coefficients on many auxiliary variables in a clustered, weighted repeated survey: derive the asymptotic distribution of the weighted debiased LASSO with node-wise precision estimate and a design-based cluster (linearization) or thresholded cluster-HAC variance replacing the HAC term, under unequal inclusion probabilities and finite-population fixed effects, and verify by simulation from a finite population with PSU effects, weights varying by a factor of 10, d above the number of PSUs, comparing coverage of design-based, cluster-robust and the paper's HAC intervals",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.variance",
+    "EST.weight",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.srs",
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The paper's normality and thresholded-HAC results (CL1, Theorem 2.2) assume equal-weight units and superpopulation dependence; survey regressions with many auxiliary variables (model-assisted LASSO) would gain valid intervals only if the covariance step is redone under the design.",
+   "known": "Model-assisted LASSO and GREG with design-based variance exist (McConville et al. 2017) and debiased LASSO for iid data is standard (Van de Geer et al. 2014), but debiased inference with thresholded cluster covariance under complex designs has not been worked out."
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation of the coverage of the debiased intervals with the Bartlett thresholded HAC against fixed-b critical values and a bias-corrected bandwidth, over rho_e in {0.2, 0.5, 0.8}, T in {20, 40, 100}, N in {20, 100}, d in {50, 500}, DGP1 with t(5) errors, measuring empirical coverage and interval length and fitting the coverage shortfall as a function of rho_e and bandwidth over T",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance.robust",
+    "EVAL.simulation"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The reported ECR is 0.892 at N = 20, T = 20 and 0.867 under delta = 0.5 when rho_e = 0.5, so the claim of near-nominal coverage depends on whether a better bandwidth or reference distribution removes the distortion.",
+   "known": "Fixed-b asymptotics and bandwidth choice for HAC (Kiefer and Vogelsang 2005; Andrews 1991) are known for fixed dimension; their behaviour for thresholded high-dimensional HAC is not studied in the paper."
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of coverage and selection accuracy of the debiased LASSO under heavy-tailed innovations (Student t with 3, 4, 5 and 8 degrees of freedom) and growing d (50, 500, 2000) at N = T = 50, DGP1, locating where the moment condition q>4 and d T^(1-q/2)/(log d)^(q/2) -> 0 breaks down and whether a winsorised or Huber-loss first step restores coverage",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.ml",
+    "EVAL.simulation"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1",
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The claim of robustness to heavy tails (CL1, CL2) is supported only by t(5) errors with ECR 0.943 at N = 50, T = 50 for rho_e = 0.2; if coverage collapses at 3 or 4 degrees of freedom the stated moment trade-off is binding in practice.",
+   "known": "Heavy-tail robust LASSO via Huber loss or truncation is known (Fan, Li and Wang 2017); its use inside debiased inference with temporal and cross-sectional dependence is not shown here."
+  },
+  {
+   "id": "Q4",
+   "text": "Bias and corrected estimator for the debiased LASSO when regressors carry classical or misclassification measurement error, as in survey covariates: derive the attenuation and precision-matrix bias with node-wise LASSO on noisy X, a corrected-Gram debiased estimator using a known or validation-sample error covariance, and its normal limit, then simulate with a panel survey in which some covariates are recalled with error",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "Theorem 2.1 treats X as exact; in survey panels with recalled covariates the debiased estimate would be biased toward zero and the intervals would miss, so selection of characteristics such as the four in Table 2 could change.",
+   "known": "Corrected LASSO and matrix-uncertainty selectors for errors in variables exist (Loh and Wainwright 2012; Rosenbaum and Tsybakov 2010) but not with debiased inference under panel dependence."
+  }
+ ]
+}

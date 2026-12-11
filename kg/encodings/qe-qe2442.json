@@ -1,0 +1,277 @@
+{
+ "paper_id": "qe-qe2442",
+ "doi": "10.3982/qe2442",
+ "short": "Heterogeneous-agent model with splurge consumption, calibrated to Norwegian lottery spending and US SCF wealth, ranking UI extension, stimulus check and payroll tax cut by multiplier and welfare",
+ "reading_record": "claude/reading_records/qe-qe2442.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Heterogeneous-agent model with a fixed income-share splurge and education-specific discount factor distributions, jointly matching the lottery-win spending profile and within-group liquid wealth distributions",
+   "error_source": [
+    "REP.integration"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.aggregate",
+    "R.probability",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model",
+    "EST.synthesis"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.homogeneous",
+    "A.external_known"
+   ],
+   "datasets": [
+    "Survey of Consumer Finances 2004 (public)",
+    "Fagereng, Holm and Natvik (2021) lottery spending profile (published aggregate)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Ranking of UI extension, means-tested check and payroll tax cut by cumulative multiplier and a consumption-equivalent welfare measure that nets out normal-time redistribution",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model",
+    "TEST.sensitivity"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.stationary",
+    "A.homogeneous"
+   ],
+   "datasets": [
+    "Simulated model economy calibrated to SCF 2004"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Extended UI has the largest welfare gain per dollar, 1.266 basis points with aggregate demand effects versus 0.171 for the check and 0.065 for the tax cut",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "The stimulus check and UI extension have similar multipliers (1.339 and 1.275) and the tax cut is lowest (1.079)",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "The ranking of the three policies is unchanged under all robustness exercises",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The splurge model fits the spending path after income shocks and the liquid wealth distribution and avoids the missing middle problem",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Calibration targets (SCF moments, published lottery profile) are treated as known; no sampling or estimation uncertainty is propagated to multipliers, welfare or the ranking",
+   "concerns": [
+    "A.external_known",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "One common splurge factor for all households, estimated from lottery winners and pooled across employment states, while the UI ranking depends on the MPC of the unemployed",
+   "concerns": [
+    "A.homogeneous",
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Text and tables disagree on the splurge (0.314 versus 0.307), the check multiplier (1.343 versus 1.339) and a table cross-reference",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Dropout group fit requires very wide discount-factor range and overstates its wealth share (12.4 versus 0.8 in data); gamma = 1 fit fails one target",
+   "concerns": [
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Recession-only mechanical aggregate demand effect, no monetary response, recession length as a single Bernoulli process",
+   "concerns": [
+    "A.stationary",
+    "P.generalizability"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Propagate design-based sampling variance of the calibration targets (weighted median liquid-wealth-to-income ratio and Lorenz points by education group in the SCF 2004, with replicate weights and multiple-imputation implicates) through the minimum-distance estimate of (beta_e, nabla_e) to the multipliers and welfare gains. Deliverable: a simulation with a known synthetic population from which dual-frame samples with wealth oversampling are drawn, varying sample size and oversampling, measuring coverage of intervals for the welfare gain and the probability that the UI-over-check welfare ordering flips, with the delta-method and a replicate-weight bootstrap compared.",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.variance",
+    "EST.synthesis"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.external_known"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL3 states the ranking is unchanged under every robustness exercise, but all comparisons are point estimates; the check gain of 0.171 against UI 1.266 and the Dropout fit with nabla 0.542 may be inside target-estimation error.",
+   "known": "Asymptotics of minimum-distance and indirect-inference estimators with estimated moments are standard (Gourieroux, Monfort and Renault 1993), and SCF replicate weights and multiple imputation are documented (Kennickell 1998); propagating them into structural policy rankings is not done in the paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Partial identification of the policy welfare ranking when the splurge differs by employment status and wealth, subject to the pooled lottery-win spending profile (years 0 to 4) and the Lorenz targets. Deliverable: the set of splurge pairs (employed, unemployed) consistent with the pooled profile and a closed-form or numerically computed bound on C(policy) for UI extension versus stimulus check, with a decision rule stating when the ordering is identified.",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.partialid",
+    "EST.model"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.homogeneous"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL1 gives UI 1.266 against 0.171 for the check with a single splurge of 0.307; if the unemployed splurge less than the pooled average, the gap that drives the ordering may narrow or reverse.",
+   "known": "The paper's section 5.2 shows the estimated splurge is insensitive to risk aversion (0.314, 0.307, 0.304) but does not vary it by group; heterogeneous MPC by liquidity and employment is documented empirically (Ganong and Noel 2019; Crawley and Kuchler forthcoming) without a bound on welfare ranking."
+  },
+  {
+   "id": "Q3",
+   "text": "Transfer question: use the paper's minimum-distance approach to survey nonresponse and attrition. Specifically, show whether the Lorenz and median wealth moments used for calibration are identified when wealthy households are underrepresented through nonresponse (outcome-dependent nonresponse on wealth), and derive a calibration-weighted version of the target moments using external totals, then measure by simulation how the estimated beta_e and nabla_e, and hence the UI multiplier 1.275, shift as the nonresponse rate at the top varies.",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.nonresponse.unit_mnar",
+    "REP.integration"
+   ],
+   "uses": [
+    "EST.weight.calibration",
+    "EST.model"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.ignorable",
+    "A.external_known"
+   ],
+   "targets": [
+    "E.distribution"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "Dropout and Highschool discount factors are pinned by wealth targets, with the bottom 80 percent of Dropout holding 3.6 percent of wealth, so nonresponse at the top or bottom of the wealth distribution would move beta and nabla and hence the multipliers in Table 3.",
+   "known": "Wealth surveys correct top nonresponse by oversampling and external rich lists (Vermeulen 2018) and Pareto tail adjustment; effects of such corrections on structural calibration targets are not studied in the paper."
+  },
+  {
+   "id": "Q4",
+   "text": "Closed-form or simulation-based crossing condition for the cumulative multiplier of UI extension versus stimulus check as a function of the recession-length distribution (Bernoulli mean, hazard shape, truncation at 20 quarters) and kappa. Deliverable: the region of (mean length, kappa) where the UI multiplier exceeds the check, with the design stated: vary hazard rate, keep the paper's policy-induced consumption paths fixed.",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.model"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.stationary"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L5"
+   ],
+   "stakes": "CL2 treats 1.339 and 1.275 as similar, while the UI share of spending during recession is 80.6% against 100.0 % for the check; shorter recessions lower both (1.255 versus 1.314), so the sign of the gap may change for longer or non-geometric recessions.",
+   "known": "Table 12 varies mean length and kappa one at a time at two values; Auclert, Rognlie and Straub (2018) give the IMPC representation of multipliers but no crossing condition for these policies."
+  }
+ ]
+}

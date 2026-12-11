@@ -1,0 +1,225 @@
+{
+ "paper_id": "sp-sp-2026-0013",
+ "doi": "10.29115/sp-2026-0013",
+ "short": "Three-phase mixed-methods design (interviews, panel pretest, planned national survey) for youth career and military propensity",
+ "reading_record": "claude/reading_records/sp-sp-2026-0013.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Phased mixed-methods design combining interviews, cognitive testing and a probability-panel pretest to build a youth career-planning questionnaire",
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EVAL.cognitive",
+    "EVAL.qualitative",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.fp_mean",
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.truthful_reports",
+    "A.homogeneous"
+   ],
+   "datasets": [
+    "NORC AmeriSpeak youth pretest, 1,424 respondents (aggregate only)",
+    "Phase 1 and 2 interviews, 40 and 59 participants (restricted)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Planned use of subjective probability (percent chance) elicitation for career and military expectations in a national web-push address-based survey",
+   "error_source": [
+    "MEAS.instrument",
+    "REP.selection.frame"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.fp_mean",
+    "E.distribution"
+   ],
+   "assumptions": [
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "Planned Phase 3 national survey, 3,000 adults aged 18-30 (not fielded)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Iterative qualitative input reduced measurement error and improved item clarity",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Youth rarely anticipate military service (average likelihood 13%, 66% under a 10% chance)",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Integrated mixed-method designs address nonresponse and improve representation of hard-to-reach groups",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Percentages are reported without weights, standard errors or subgroup tests; precision of the age-group comparisons is unknown",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Percent-chance answers are summarized by mean and share under 10% with no treatment of rounding or heaping",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "No metric or comparison shows that qualitative pretesting reduced measurement error or nonresponse; the number of interviews is not tied to problem coverage",
+   "concerns": [
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "The Phase 3 design for including people less likely to pursue higher education is not specified; that group is defined by a survey answer, not by a frame variable",
+   "concerns": [
+    "A.no_classification_error"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Bounds and a rounding-corrected estimator for the mean and for the share below 10% of a percent-chance item when answers are heaped on 0, 5, 10, 50 and 100: derive identification regions under a Manski-Molinari rounding model and simulate (true beliefs from Beta mixtures, heaping probability varied, 3,000 respondents) the bias of the naive mean and share",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.distribution"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL2 rests on an average likelihood of service of 13% and 66% reporting under a 10% chance; heaping at 0 or 5 could move the share under 10% by an amount that changes how rare service is judged to be.",
+   "known": "Rounding of subjective probabilities and its correction are developed in Manski and Molinari (2010) and Giustinelli, Manski and Molinari (2022); application to a military-propensity item among youth is not worked out."
+  },
+  {
+   "id": "Q2",
+   "text": "Optimal two-phase or screener allocation for estimating means in the subgroup defined by a low self-reported percent chance of a four-year degree, when the subgroup is not on the address frame and its indicator is a noisy survey answer: derive the variance and design effect of post-stratified, screened oversample and two-phase designs for n=3,000, and simulate misclassification of subgroup membership",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.selection.frame"
+   ],
+   "uses": [
+    "THEORY.design",
+    "EST.weight"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "The Discussion says the sampling design for the national survey will ensure inclusion of populations less likely to pursue higher education within 3,000 adults; the achievable precision for that group depends on how it is sampled and on classification error.",
+   "known": "Domain sampling with screening and two-phase allocation is standard (Kalton and Anderson 1986; Sarndal, Swensson and Wretman 1992); the effect of a subjective-probability-defined, error-prone domain indicator on allocation is not covered in the paper."
+  },
+  {
+   "id": "Q3",
+   "text": "Capture-recapture estimator of the number of undetected item problems from overlap between problems found in the 40 Phase 1 and 59 Phase 2 interviews: derive a heterogeneity-robust estimator (Chao-type lower bound) and simulate problem detection probabilities varying by item and by interview, to give the sample size at which 90 percent of problems are found",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "uses": [
+    "EST.capture_recapture",
+    "EVAL.cognitive"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.homogeneous"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "CL1 says iterative qualitative input reduced measurement error, yet with interviews of 40 and 59 participants there is no estimate of how many problems remain; the estimator would put a number on residual problems.",
+   "known": "Sample-size effects in cognitive interviewing are studied by Blair and Conrad (2011), and capture-recapture is used in usability testing; a bound for problems across two interview phases of different size and protocol is not given."
+  }
+ ]
+}

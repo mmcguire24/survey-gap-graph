@@ -1,0 +1,262 @@
+{
+ "paper_id": "joe-jeconom-2026-106345",
+ "doi": "10.1016/j.jeconom.2026.106345",
+ "short": "Winning bids alone identify the distribution of unobserved bidder counts and the value distribution in first-price auctions, using jumps in the winning-bid density",
+ "reading_record": "claude/reading_records/joe-jeconom-2026-106345.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Identification of the distribution of the number of bidders N and the private value distribution from winning bids, using density discontinuities in a symmetric IPV first-price auction",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.mixture",
+    "THEORY"
+   ],
+   "estimands": [
+    "E.distribution",
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "none (theoretical paper; numerical example only)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Extensions to bidders participating with unknown probability and to additive unobserved auction heterogeneity, identified from jumps in the pdf and its derivatives under testable rank conditions (vocab proposal: unobserved heterogeneity assumption, nearest A.strong_id)",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.mixture",
+    "THEORY"
+   ],
+   "estimands": [
+    "E.distribution",
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.strong_id",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "none (theoretical paper)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The distribution of N and F are identified from the winning bid when buyers observe N",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Under buyer uncertainty with participation probability d, the model is identified if a six-by-six determinant is non-zero",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "With additive unobserved heterogeneity the participation distribution is identified from derivative jumps, and the value distribution follows after deconvolution",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Model misspecification is detectable from inequality constraints on jump sizes and locations",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No estimator or finite-sample analysis; the iterative identification amplifies errors from estimated jumps",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Covariates must be independent of the number of bidders; dependence blurs the discontinuities",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Rank conditions for identification under buyer uncertainty and heterogeneity need many support points and a possibly ill-conditioned linear system",
+   "concerns": [
+    "A.strong_id"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Exact compact support and exactly recorded winning bids are required; rounding, increments or measurement error in prices are not treated",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Assumption label inconsistency (UAH versus AUH) and garbled definitions of support endpoints in the text",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of a plug-in estimator of the jump locations, jump sizes and probabilities p_n from the winning-bid sample, with one-sided local-linear pdf estimates and the iterative quantile construction. DGP: F(v)=v^2 on [0,1], N in {2,3} with equal probability, then N in {2,...,6} with unequal probabilities. Vary the sample size and bandwidth. Measure bias and RMSE of p_n and of V at several quantile levels as the iteration depth grows, and report how error grows over iterations.",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.model.mixture"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.distribution"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL1 is a population result; the authors state that the iterative procedure amplifies errors and that no available methodology tackles estimation, so whether the identification is usable at realistic sample sizes is unknown.",
+   "known": "Boundary and jump estimation in nonregular models is covered by Chu and Cheng (1996) and Ibragimov and Has'minskii (1981), and Chernozhukov and Hong (2004) cover single-jump likelihood problems; the error propagation through the iterative quantile inversion is not studied."
+  },
+  {
+   "id": "Q2",
+   "text": "Conditioning analysis of the six-by-six matrix in Proposition 3.1: for power-family value quantile functions V(alpha)=v_low+(v_up-v_low)*alpha^k with participation probability d and N supported on 6 to 10 consecutive integers, compute the determinant and condition number over (k, d) and over choices of the subset M, and show for which parameter regions the determinant is zero or the condition number makes the estimated d unstable to small perturbations of the jump ratios (a numerical map plus a closed form where possible).",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.strong_id"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "CL2 holds only when the determinant is non-zero for some six-element subset and the gap between largest and smallest N is at least 5; if natural value families make the determinant vanish or near-vanish, the identification claim has little reach.",
+   "known": "The paper only states the rank condition as testable; weak-identification diagnostics for linear systems with estimated entries are standard (Stock and Wright 2000) but have not been applied to this system."
+  },
+  {
+   "id": "Q3",
+   "text": "Identification when the distribution of N depends on a discrete covariate X: with value shift X'theta, show that the jump locations in cell x equal b_n + x'theta, so that theta differences are identified from matched jump points across cells with overlapping support of N, and give the conditions on the overlap of supports, with a counterexample where supports are disjoint across cells and theta is not identified.",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "EST.model.mixture"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The covariate extension of Section 2.6 requires N independent of X; where the number of bidders rises with auction size this is violated, and the paper says that the discontinuity method then does not apply.",
+   "known": "Regression of the winning bid on covariates under dependence gives a biased theta, as the paper notes; identification of theta through jump locations across covariate cells is not in the paper."
+  },
+  {
+   "id": "Q4",
+   "text": "Transfer to household surveys: a household has an unknown number N of eligible members, each answers independently with probability d, and the record keeps only the maximum reported value (for example highest education or income in the household). Show that the probability generating function of N is not identified from the distribution of the maximum when members draw from a common F, because G = H(F) with H the pgf, so that only the composition is identified; then state the minimal auxiliary information (a validation subsample with known N, or a known participation probability d) that restores identification, with a closed-form estimator of the household size distribution and its design-based variance under household-clustered sampling.",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse",
+    "REP.selection.frame"
+   ],
+   "uses": [
+    "EST.model.mixture",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [],
+   "stakes": "The paper identifies the distribution of N from the shift of the bid support with N; in a survey with a maximum-only record this shift mechanism is absent, so household size and within-household nonresponse could not be recovered from the maximum unless auxiliary information is available, which would settle whether the method transfers.",
+   "known": "Identification of a random number of draws from the maximum is shown to fail in the ascending-auction analogue by Song (2004) as cited in the paper; survey statistics treats within-household nonresponse by weighting or by roster information (Kish 1949), not by maxima, so the equivalent result for this survey record is not available."
+  }
+ ]
+}

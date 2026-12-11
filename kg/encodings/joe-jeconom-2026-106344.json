@@ -1,0 +1,359 @@
+{
+ "paper_id": "joe-jeconom-2026-106344",
+ "doi": "10.1016/j.jeconom.2026.106344",
+ "short": "Bounds and debiased ML inference for treatment effects under sample selection with conditional monotonicity, including units unaffected in selection, via smooth outer identification regions",
+ "reading_record": "claude/reading_records/joe-jeconom-2026-106344.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Sharp bounds for all principal strata (intensive and extensive margin) under conditional monotonicity and stratum covariate densities",
+   "error_source": [
+    "REP.nonresponse.item",
+    "REP.nonresponse.attrition"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.partialid"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.unconfounded",
+    "A.overlap",
+    "A.exclusion"
+   ],
+   "datasets": [
+    "National Job Corps Study public use files (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Characterisation that the bounds are pathwise differentiable if and only if there is no mass of units unaffected in selection, with efficient influence functions and an efficiency gap under known propensity scores",
+   "error_source": [
+    "REP.nonresponse.item"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.dr",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.overlap",
+    "A.independent_units"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C3",
+   "text": "Smooth outer identification regions with debiased machine learning estimators that are root-n normal and efficient for fixed smoothing, and conservative for the sharp bounds",
+   "error_source": [
+    "REP.nonresponse.item"
+   ],
+   "structure": [
+    "S.uncertainty",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.probability",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.dr",
+    "EST.model.ml",
+    "EST.partialid"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.unconfounded",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "National Job Corps Study public use files (public)"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Diagnostic test for absence of point mass in the estimated selection effect and its empirical use in Job Corps",
+   "error_source": [],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "TEST.specification",
+    "EST.model.ml"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.overlap"
+   ],
+   "datasets": [
+    "National Job Corps Study public use files (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Conditional monotonicity yields sharp trimming bounds for every principal stratum",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Sharp bounds are pathwise differentiable if and only if P(X0)=0, so naive inference is invalid with units unaffected by treatment",
+   "properties": [
+    "P.coverage",
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Smooth outer bounds are efficient, asymptotically normal and give valid but conservative inference, with smoothing bias of order h",
+   "properties": [
+    "P.coverage",
+    "P.efficiency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL4",
+   "text": "The near-zero-mass test is conservative under no point mass and consistent otherwise; point mass is empirically prevalent in Job Corps (502/624 rejections)",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C4"
+  },
+  {
+   "id": "CL5",
+   "text": "Smooth bounds with h = 1 rule out large negative earnings effects and are close to Lee bounds, supporting earlier results under weaker assumptions",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL6",
+   "text": "In simulation smooth and shift bounds are about correctly sized in irregular designs while trimming is not",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Monte Carlo uses true nuisance functions and one homogeneous design favouring shifting; no test of cross-fitted ML nuisances",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L2",
+   "text": "Theory assumes iid data but the application uses national design weights; no weighted or clustered variance theory",
+   "concerns": [
+    "A.independent_units",
+    "P.coverage"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L3",
+   "text": "Admissible smoothing rate (h much larger than n^-1/8) conflicts with the h used in the application; no data-driven choice of h",
+   "concerns": [
+    "P.stability",
+    "P.coverage"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "Continuous outcomes with bounded density are required; earnings with ties or heaping are not covered",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Text on size as h grows contradicts Table E.1",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L6",
+   "text": "Extensive-margin bounds are very wide (small complier-defier share) and diagnostic test results across periods and learners are dependent and not multiplicity-controlled",
+   "concerns": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "contribution": "C4"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Smooth-bound debiased estimator and variance estimator for stratum effect bounds under a complex survey design (unequal design weights, clustering, stratification) when the outcome is observed only for responders: derive the weighted influence function, show consistency and asymptotic normality with a linearization or replicate-weight variance, and check coverage by simulation with a clustered, weighted DGP while varying the weight dispersion and the share of units unaffected in selection",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.nonresponse.attrition",
+    "REP.nonresponse.item"
+   ],
+   "uses": [
+    "EST.variance",
+    "EST.dr"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The Job Corps results, such as the smooth bound [-0.005,0.113] with CI (-0.040,0.148), use design weights that the iid theory does not cover; weighted trimming quantiles and weight-dependent variance could change the interval.",
+   "known": "Lee-type bounds with weights are used in practice (Lee 2009) and survey linearization for estimating equations is standard (Binder 1983); a weighted, clustered theory for DML smooth trimming bounds is not given in the paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Trimming bounds for principal-stratum effects when the observed outcome has ties or heaped (rounded) reports: derive the sharp bounds with atoms by fractional trimming, show how the influence function and the pathwise differentiability result change, and run a simulation with rounded earnings (rounding grid and share of heaped values varied) measuring bound bias and interval coverage of the smooth estimator",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.partialid",
+    "EST.meas_error"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "Continuity of the outcome (Assumptions 4.1 and 5.1) is used to define the quantile trimming thresholds behind CL1; self-reported hourly earnings in surveys are heaped, so the reported bounds such as [-0.019,0.093] for Lee could be shifted.",
+   "known": "Lee (2009) and Imai (2008) treat ties by randomly trimming the atom for the sharp bounds, but the influence functions and the regularity theory with atoms under conditional monotonicity are not in the paper. (vocab proposal: heaping and rounding in numeric answers, nearest MEAS.instrument)"
+  },
+  {
+   "id": "Q3",
+   "text": "Finite-sample coverage of the smooth-bound confidence intervals with cross-fitted machine learning nuisances: Monte Carlo with a DGP having a point mass of units unaffected in selection (shares 0, 1/3, 95/100), learners (logit, boosted trees, random forest) estimated with cross-fitting, and h varied between n^-1/4/log n and n^-1/8 and above, measuring bias, size and interval length against the sufficient condition on h",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.dr",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3",
+    "CL6"
+   ],
+   "resolves": [
+    "L1",
+    "L3"
+   ],
+   "stakes": "The preferred specification h = 1 in Table 9.2 gives [-0.005,0.113] with CI (-0.040,0.148) and lies below the stated sufficient rate for h; coverage with learned nuisances decides whether the claim of valid conservative inference holds for the headline result.",
+   "known": "Appendix B states sufficient conditions and the paper's Monte Carlo uses true nuisances; Chernozhukov et al. 2018 give general DML rates but not for smoothed trimming bounds with kinked p0."
+  },
+  {
+   "id": "Q4",
+   "text": "Closed-form or sharp bound on the extra width of the smooth identified set relative to the sharp set as a function of h, the outcome support and the distribution of the selection effect near zero (using the relaxation measure phi_h(x) of Section 7.2), and a rule to choose h so that the width inflation is at most a stated tolerance",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.exclusion"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The claim that smooth bounds with h = 1 are close to Lee bounds ([-0.005,0.113] versus [-0.019,0.093]) is judged only by eye; a width bound would show how much of the gap is due to smoothing and how much to relaxing monotonicity.",
+   "known": "Theorem 4.1 gives only an order-h bound divided by the squared infimum of g1,h(p0); explicit constants and an h-selection rule are not given (Pakel and Weidner 2023 and Lee and Weidner 2026 discuss tightness versus precision for outer bounds)."
+  }
+ ]
+}

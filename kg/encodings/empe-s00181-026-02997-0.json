@@ -1,0 +1,304 @@
+{
+ "paper_id": "empe-s00181-026-02997-0",
+ "doi": "10.1007/s00181-026-02997-0",
+ "short": "Panel local projection with split-panel jackknife for tariff pass-through to 115 BLS retail price series",
+ "reading_record": "claude/reading_records/empe-s00181-026-02997-0.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Merged monthly panel of BLS item-level average retail prices with USITC 8-digit effective tariff rates for 115 items, 1995 to 2025",
+   "error_source": [
+    "REP.integration"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.multisource",
+    "R.admin"
+   ],
+   "methods": [
+    "EST.linkage"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "BLS average price data (public)",
+    "USITC tariff data by 8-digit HTS (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Application of panel local projections with two-way fixed effects and split-panel jackknife bias correction to cumulative tariff pass-through up to 60 months, with subsample, size and sign splits",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.identification"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "EST.panel",
+    "EST.model.timeseries"
+   ],
+   "estimands": [
+    "E.treatment_effect",
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.unconfounded",
+    "A.ts_stationary",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "BLS average price data (public)",
+    "USITC tariff data by 8-digit HTS (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "A tariff increase raises item retail prices on impact (0.044 with s.e. 0.019)",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Cumulative response reverses to a significant negative value after five years (-0.321, s.e. 0.100), read as general equilibrium adjustment",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "The within-group estimator understates the long-run reversal and persistence relative to the split-panel jackknife (-0.209 versus -0.321 at h = 60)",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Pass-through was negligible before 2010 and large after 2010 (0.085 on impact, 0.245 after one quarter)",
+   "properties": [
+    "P.generalizability",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Large tariff changes induce more sustained price adjustments than small ones, consistent with menu costs",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Exogeneity of item tariff changes after item and time fixed effects and 12 lags is argued, not tested; effective duty rates may respond to retail prices or import mix",
+   "concerns": [
+    "A.unconfounded"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Tariff variable is duties over dutiable value at 8-digit HTS matched to retail items, an effective rate that may measure the policy tariff with error",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Standard error construction not stated; cross-item dependence from simultaneous tariff events and overlapping LP residuals may make inference too narrow; no simultaneous inference across horizons",
+   "concerns": [
+    "P.coverage",
+    "A.independent_units"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Differences between SPJ and WG, pre- and post-2010, and large and small shocks are judged by stars of separate estimates, with no test of the differences",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Abstract and Section 5.4 say fixed effects underestimate persistence, the conclusion says they overestimate it; the pooled reversal appears in the cuts row, not the hikes row",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L6",
+   "text": "Split-panel jackknife correction targets 1/T bias; no simulation shows it is the relevant bias with 115 items, 371 months, an unbalanced panel and two-way fixed effects",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L7",
+   "text": "BLS average prices are survey estimates, treated as exact; their sampling error and rotation are not considered",
+   "concerns": [
+    "A.known_sampling_variance"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Monte Carlo design for the panel local projection with item and time fixed effects and 12 lags: data-generating process with N = 115 items, unbalanced T up to 371 months, a tariff-change series with a large mass at zero and rare large jumps, AR price changes and a known beta_h path; vary N, T, share of zero changes and the true pass-through persistence; measure bias, standard error and 95 percent coverage of within-group, split-panel jackknife and a jackknife over items at h = 0, 12, 60, and whether the gap between SPJ and WG at h = 60 is of the paper's size",
+   "structure": [
+    "S.uncertainty",
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.panel",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L6",
+    "L4"
+   ],
+   "stakes": "CL3 and the central methodological claim rest on WG -0.209 versus SPJ -0.321 at h = 60 (s.e. 0.075 and 0.100); if the 1/T bias at T = 371 is small and the gap is noise or an item-dimension bias, the reversal's size and the claim that fixed effects underestimate it change.",
+   "known": "Mei et al. (2026) give the SPJ theory for panel local projections and Fernandez-Val and Weidner (2016) treat bias correction in two-way models, but the behaviour for sparse tariff-change regressors and unbalanced panels with this N and T is not shown."
+  },
+  {
+   "id": "Q2",
+   "text": "Closed-form probability limit of the pooled two-way fixed effects local-projection coefficient when hikes and cuts have different true responses, expressed as a weighted combination of the hike and cut responses with weights from their variances and covariance with the lag controls, and conditions under which the pooled long-run coefficient is negative while the response to hikes is zero",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.decomposition",
+    "EST.panel"
+   ],
+   "proves": [
+    "P.characterization",
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L5"
+   ],
+   "stakes": "CL2 reads -0.321 at h = 60 as a reversal after a tariff hike, but the sign-split rows show -0.011 for hikes and -0.349 for cuts, so the pooled long-run value may come from cuts and not from a post-hike price decline.",
+   "known": "Weighting of heterogeneous effects in linear two-way fixed effects is known (Goodman-Bacon 2021; de Chaisemartin and D'Haultfoeuille 2020) and local projections with asymmetric responses are covered by Kolesar and Plagborg-Nielsen-type analyses of misspecified LPs; the decomposition for continuous, non-absorbing tariff changes with zero-heavy support is not in the paper."
+  },
+  {
+   "id": "Q3",
+   "text": "Closed-form attenuation and sign-distortion of beta_h in the first-differenced local projection when the observed effective duty rate equals the policy tariff plus transitory mixed-in noise from import composition, so that the observed change has MA(1) error correlated with its own lags; derive plim of beta_h with 12 lags and show whether a spurious negative long-run cumulative response can arise with true pass-through held at zero beyond some horizon, and the correction using a second tariff measure as instrument",
+   "structure": [
+    "S.identification",
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.meas_error",
+    "EST.iv"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1",
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The impact value 0.044 and the five-year value -0.321 are read as economic pass-through and general equilibrium reversal; if composition noise in duties over dutiable value is large, the impact value is attenuated and the sign of the long-run value can be an artefact.",
+   "known": "Attenuation under first differencing is known from Griliches and Hausman (1986) and Hausman (2001) for static models; the cumulative-horizon case with MA(1) error and 12 lagged controls in a local projection has not been worked out."
+  },
+  {
+   "id": "Q4",
+   "text": "Transfer question: variance of the panel local-projection coefficient when the dependent variable is a survey-estimated item average (sampled outlets and quotes, rotating sample so that estimation errors are positively correlated across adjacent months and across items sharing outlets); derive the sandwich variance with item clustering, show when item-clustered and time-clustered standard errors undercover at h = 60, and propose a design-based variance estimator using replicate weights from the price survey",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.integration"
+   ],
+   "uses": [
+    "EST.variance",
+    "EST.variance.robust"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units",
+    "A.known_sampling_variance"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3",
+    "L7"
+   ],
+   "stakes": "The five-year estimate -0.321 (s.e. 0.100) is called significant at 1 percent and the one-year large-shock estimate 0.223 (s.e. 0.135) is used as support for menu costs; survey sampling error with rotation overlap in the BLS averages is ignored in these standard errors.",
+   "known": "Time-series models for survey errors in repeated surveys are standard (Scott and Smith 1974; Pfeffermann 1991) and cluster-robust and Driscoll-Kraay variances exist for panels, but their joint use for local-projection coefficients with survey-estimated outcomes is not established."
+  }
+ ]
+}

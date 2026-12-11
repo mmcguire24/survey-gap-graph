@@ -1,0 +1,260 @@
+{
+ "paper_id": "qe-qe2529",
+ "doi": "10.3982/qe2529",
+ "short": "Fast accept-reject sampler for large sign- and ranking-restricted structural VARs using column permutation and sign flips of Haar rotations",
+ "reading_record": "claude/reading_records/qe-qe2529.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Algorithm drawing uniformly from the admissible set of rotations under many impact sign and ranking restrictions by searching 2^n n! equivalent matrices per Haar draw",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.computation",
+    "S.identification"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "COMP.mcmc",
+    "EST.model.timeseries"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.identifying_constraint",
+    "A.ts_stationary"
+   ],
+   "datasets": [
+    "US macroeconomic VAR series (public)",
+    "Simulated VAR data (synthetic)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Application to a 35-variable VAR with over 100 restrictions and 8 shocks, with comparison of impulse responses to RWZ and Read algorithms",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.computation"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "EST.model.timeseries",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.identifying_constraint"
+   ],
+   "datasets": [
+    "US macroeconomic VAR series (public)",
+    "S&P GSCI index via S&P Capital IQ (proprietary)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Output is a uniform draw from the admissible set satisfying all impact restrictions",
+   "properties": [
+    "P.characterization"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The algorithm is several orders of magnitude faster than RWZ, reducing days to seconds",
+   "properties": [
+    "P.scalability"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Impulse responses are identical to those from RWZ and Read",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The 35-variable model gives narrower credible bands than the 15-variable model",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Assumption 1 or 2 required; shocks with identical impact patterns cannot be handled directly",
+   "concerns": [
+    "A.identifying_constraint"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Haar prior over rotations is implicitly informative and its influence grows with dimension; narrower bands may reflect the prior",
+   "concerns": [
+    "A.identifying_constraint",
+    "P.stability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Equality of impulse responses across algorithms shown only graphically; timing comparisons use one dataset per cell",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Zero restrictions and longer-horizon restrictions are not handled efficiently",
+   "concerns": [
+    "P.scalability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Closed-form approximation of the acceptance probability of Algorithm 1 as a function of n, m and the number of restrictions per shock, assuming near-independent column sign patterns of LQ, with a Monte Carlo check over a grid of n, m, restriction counts and Sigma structures (diagonal, strongly correlated), measuring the ratio of predicted to simulated acceptance rate",
+   "structure": [
+    "S.computation"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.scalability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [],
+   "stakes": "CL2 reports about 31,000 draws against approximately 3.6 billion for 1,000 admissible draws in one 15-variable case; a formula would show whether the speed-up holds for other restriction patterns, for example n = 50, m = 8, where only 2,460 admissible draws are reached.",
+   "known": "The orbit size 2^n n! is stated by the paper, but no formula for acceptance probability is given; Rubio-Ramirez et al. (2010) give none for the original sampler either."
+  },
+  {
+   "id": "Q2",
+   "text": "Exact uniform sampling from E(Sigma, Q, S0) when Assumption 1 fails: show that the set equals the perfect matchings of the bipartite shock-column graph T, show that sequential uniform picking is biased by a counterexample, and give a sampler (rejection or Jerrum-Sinclair-Vigoda style) with its cost",
+   "structure": [
+    "S.computation"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.characterization"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL1 and Proposition 1 hold only under Assumption 1; for shocks with equal impact signs, as in Example 3, the claim to uniformity in the paper is by enumeration only, so identification schemes such as TFP surprise versus news are excluded. (vocab proposal: restrictions-distinguish-shocks assumption, nearest A.identifying_constraint)",
+   "known": "Counting perfect matchings is the permanent (Valiant 1979) with an approximate sampler by Jerrum, Sinclair and Vigoda (2004); its use for restricted rotations is not in the paper."
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation separating prior from data in credible-band width: for n = 15 and n = 35 VARs with the paper's restriction tables, compare 68% band widths from the Haar-uniform prior alone (likelihood removed or T tiny) with posterior widths on simulated data of known true impulse responses, reporting the share of the band narrowing attributable to the prior and frequentist coverage",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL4 and Figure 15 present narrower 35-variable bands as a benefit of larger systems (GDP, GDP deflator and investment narrower at all horizons); if prior-only bands also shrink with n, the claim is partly an artefact of the uniform rotation prior.",
+   "known": "Baumeister and Hamilton (2015) show that uniform priors over rotations are informative about impulse responses; Giacomini and Kitagawa (2021) give robust-Bayes bounds; the dependence on n has not been quantified for these restriction sets."
+  },
+  {
+   "id": "Q4",
+   "text": "Transfer to survey latent-variable models: for a Bayesian factor model of n survey indicators (Sigma = Lambda Lambda' + Psi) with sign and ranking restrictions on loadings, derive the orbit of equivalent loadings (m! 2^m, not 2^n n!) under Haar rotation of the factor space, state the analogue of Assumption 1 for loadings, and measure by simulation the gain in admissible draws per second against plain rejection for n in 10 to 40 indicators and m in 2 to 5 factors",
+   "structure": [
+    "S.latent",
+    "S.computation"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.model.factor",
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.scalability",
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [],
+   "resolves": [],
+   "stakes": "The paper's speed-up rests on an orbit of size 2^n n!; for factor models of survey indicators the orbit is far smaller, so it decides whether sign-restricted rotation identification of survey scales (for example nowcasting from survey indicators) becomes feasible at 30 or more items.",
+   "known": "Sign-restricted rotations in factor models are used in macro (Korobilis 2022; Chan, Eisenstat and Yu 2022 place restrictions on loadings), but survey statistics mostly uses fixed anchors (Geweke and Zhou 1996) and no orbit-based sampler for survey item loadings is known."
+  }
+ ]
+}

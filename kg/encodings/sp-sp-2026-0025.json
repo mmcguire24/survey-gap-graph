@@ -1,0 +1,284 @@
+{
+ "paper_id": "sp-sp-2026-0025",
+ "doi": "10.29115/sp-2026-0025",
+ "short": "Mixed-method pretest of consent and assent forms for a new youth longitudinal survey cohort using a web survey, family interviews and intercept testing",
+ "reading_record": "claude/reading_records/sp-sp-2026-0025.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Three-method pretest of NLSY caregiver consent and youth assent forms, with comprehension and willingness results and practical recommendations",
+   "error_source": [
+    "MEAS.instrument.evaluation",
+    "REP.nonresponse.attrition"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.cognitive",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.truthful_reports",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "NLSY consent pretest web survey, N=395 (aggregate only)",
+    "Intercept testing, 31 youth (aggregate only)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Argument that using several pretesting methods uncovers findings that one method alone would miss",
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.qualitative",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment"
+   ],
+   "datasets": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Consent materials are lengthy and complex and the longitudinal nature, survey mode and data sharing are poorly understood",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Each of the three methods yielded unique findings that would not have been uncovered with one method",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Having an interviewer present improves comprehension and willingness to participate",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Web respondents who spent above the median time on the consent page recalled incentives and data access better",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Older youth are more willing to participate than younger youth",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Methods differ in sample, mode and setting, so method effects are confounded with population and mode",
+   "concerns": [
+    "A.random_assignment",
+    "P.generalizability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Hypothetical willingness from convenience, nonprobability and snowball samples may not predict real consent or attrition",
+   "concerns": [
+    "A.truthful_reports",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Correct-answer rates on the select-all-that-apply data access item are not corrected for guessing, despite 29.5% choosing a fictitious agency",
+   "concerns": [
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Time on page is a proxy for reading and the median-split comparison is not randomized; many tests with no multiplicity control",
+   "concerns": [
+    "A.proxy_valid",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Text and Table 6 disagree on family-interview comprehension, and the willingness F test lacks df and ignores parents who answered for both age groups",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Guessing-corrected knowledge rates for a select-all-that-apply item that includes a fictitious option: derive the estimator of the true share who know each agency has access, using the fictitious-option selection rate as a negative control, state conditions (equal guess rate across options, no true knowledge of the fictitious agency), and give its bias and variance when the guess rate differs by agency prominence; evaluate by simulation varying guess rate and knowledge",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The paper reports 64.9% selecting BLS and 29.5% selecting the fictitious Bureau of National Workforce Development as privacy comprehension results; if guessing is of the order of the fictitious rate, the BLS comprehension level and the Department of Labor 43.4% change substantially.",
+   "known": "Correction for guessing exists in test theory (Lord and Novick 1968) and misclassification adjustment for proportions in survey statistics (Buonaccorsi 2010); use of an included false option as a negative control in multi-select items is not worked out."
+  },
+  {
+   "id": "Q2",
+   "text": "Estimator and lower bound for the total number of distinct comprehension problems in a form given problem lists from several pretest methods, using the overlap pattern across methods (Chao-type capture-recapture with method heterogeneity and problem heterogeneity); derive the bound, and show by simulation when three small pretests (395, 23 and 31 participants) can and cannot support the claim that no single method suffices",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "uses": [
+    "EST.capture_recapture",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL2 says each method uncovered findings that one method would have missed; Table 6 lists poor-comprehension items overlapping heavily across methods, so whether unseen problems remain, and whether methods differ in detection probability, changes how strong that claim is.",
+   "known": "Capture-recapture for unseen problems in usability and cognitive testing is used (Virzi 1992; Chao 1987 estimator), but not applied to compare pretesting methods with differing detection rates or to consent forms."
+  },
+  {
+   "id": "Q3",
+   "text": "Sensitivity analysis for the effect of reading time on recall under self-selected time on page: model latent attentiveness driving both time and correct answers, derive the bias of the above-median versus below-median contrast, and give a bound or tipping-point parameter (partial R-squared of attentiveness) at which the reported association vanishes; explore by simulation with weighted survey-style nonprobability panel data",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.meas_error"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.proxy_valid",
+    "A.unconfounded"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "CL4 and the recommendation that interviewers walk respondents through the forms rest on above-median time having better recall (X2(2,395)= 11.3, p = .004; X2(2,393)= 16.6, p < .001), but time is self-selected and the median is 90.1 seconds with a range of 3.2 to 1652.7.",
+   "known": "Sensitivity bounds for omitted-variable bias are known (Cinelli and Hazlett 2020; Imbens 2003); for page-time paradata as an attention proxy there is work on satisficing and multitasking (Sendelbah et al. 2016), but no tipping-point analysis for consent comprehension."
+  },
+  {
+   "id": "Q4",
+   "text": "Size and power of the independent-groups F test for willingness by youth age group when 18% of parents answer for both age groups and the data are a partly paired design: derive the variance of the mean difference as a function of the within-parent correlation and overlap share, and show by simulation how much the independent-sample test misstates the p-value; give the correct mixed-model or paired-plus-independent estimator",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "uses": [
+    "EST.variance.robust",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L5"
+   ],
+   "stakes": "The age difference in parental willingness (M=3.6 versus M=3.3, F(1) = 11.9, p < .001) is the paper's only web inference on willingness, and the F test df and handling of the 18% answering for both groups are not stated.",
+   "known": "Partly overlapping samples are handled by Looney and Jones 2003 type corrected z tests and by mixed models; whether the paper's test follows any of them is not stated."
+  }
+ ]
+}

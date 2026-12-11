@@ -1,0 +1,261 @@
+{
+ "paper_id": "sp-sp-2026-0012",
+ "doi": "10.29115/sp-2026-0012",
+ "short": "Mixed methods (interviews then parallel parent and teen surveys) for national estimates of reasons for school absence",
+ "reading_record": "claude/reading_records/sp-sp-2026-0012.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Sequential design: purposively stratified interviews drawn from prior panel data to build the reasons list and analysis plan for a national survey",
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EVAL.qualitative",
+    "EVAL.cognitive"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "Understanding America Study (public with registration)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Parallel parent and teen reports of absence days by reason, summarized as means over all students and among students with any such absence",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.truthful_reports",
+    "A.no_classification_error"
+   ],
+   "datasets": [
+    "Understanding America Study (public with registration)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Interviews uncovered reasons that improved the survey instrument (illness split, period-related, just didn't want to go)",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Reasons for high absence differ qualitatively from those for low absence",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Teens report more absence days than parents in almost every reason category",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Means among students with any absence for a reason show the importance of low-incidence reasons",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Self-reported annual absence days by reason with no validation against administrative records",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Text and Table 2 disagree on the direction of the teen-parent gap by category; no variances reported",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Parent-teen differences cannot be separated into recall, attribution and social desirability components",
+   "concerns": [
+    "A.no_classification_error"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Interview selection stratified on prior-wave outcome and reports; contrasts not population estimates",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Decompose the parent-teen difference in mean days among those who ever missed for a reason into an extensive part (who reports the reason) and an intensive part (days given the reason), with a design-based linearization variance for the ratio-estimated domain means with household clustering of linked teen-parent pairs; give the closed form and show by simulation (DGP: linked pairs, correlated reporting, domain sizes like 68 to 320, varied reporting overlap) when the naive difference of conditional means has the wrong sign relative to the unconditional difference",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.decomposition",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL3",
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The paper compares teen and parent conditional means (disengagement 10 versus 6, feeling unsafe 3 versus 5) as if they were the same domain; if the domains differ the direction of the gap can change, and CL3 would not follow from Table 2.",
+   "known": "Domain-mean ratio estimation and linearization are standard (Cochran 1977; Sarndal, Swensson and Wretman 1992), and Oaxaca-Blinder style two-part decompositions are known, but the paired reporter setting with unequal domains is not worked out in the paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Partial identification bounds on the true annual absence days and on the sign of teen minus parent bias when only two reports (parent, teen) of the same absences exist and each reporter's error may be under-, over- or non-reporting, with bounds tightened by a monotone ordering assumption; then the point-identified estimator when an administrative attendance subsample is linked, with its variance",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.partialid",
+    "EST.meas_error"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1",
+    "L3"
+   ],
+   "stakes": "The paper reports 32 days according to teens against 11 days according to parents but cannot say which is closer to truth; bounds show whether any assumption-free statement about the gap is possible.",
+   "known": "Two measures with independent classical errors identify reliability only with a third (Bound, Brown and Mathiowetz 2001; multitrait approaches in Saris and Gallhofer 2014); applying this to parent-teen absence reports with administrative validation is not done in the paper."
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of an annual recall model (rounding to multiples of 5 and 10, telescoping, proportional under- and overreporting) for reason-specific days, with multi-reason absences allowed, to measure the bias in the mean among those who ever missed and in the sum over reasons compared with total days; varied: overlap of reasons, heaping probability, recall error variance",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EVAL.simulation"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "Conditional means such as 10 days for \"just didn't want to go\" and 7 days for serious mental health symptoms are the paper's evidence for low-incidence reasons; heaping and overlapping reasons can inflate these means and change the reason ranking.",
+   "known": "Recall error and heaping in retrospective counts are well documented (Tourangeau, Rips and Rasinski 2000; Wright, Gfroerer and Epstein 1997), but their effect on conditional-on-positive domain means by reason is not examined here."
+  },
+  {
+   "id": "Q4",
+   "text": "Estimate how many reason categories 40 interviews could miss using a species-richness estimator (Chao lower bound, Good-Turing coverage) applied to the reasons mentioned per interview, with a simulation (DGP: heavy-tailed reason popularity, strata like the 18 high-absence and 22 low-absence interviews, varied number of interviews) giving the probability that a reason of population prevalence p is absent from the instrument",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "uses": [
+    "EST.capture_recapture",
+    "EVAL.simulation"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.homogeneous"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "CL1 credits the interviews with finding missing reasons; a coverage bound shows how many low-incidence reasons likely remain missing from the survey after 40 interviews, and whether purposive stratification on prior absence helped.",
+   "known": "Species-richness and coverage estimators are established (Chao 1984; Good 1953) and used for qualitative saturation (Guest, Bunce and Johnson 2006); stratified, purposive interview designs feeding survey item lists are not covered."
+  }
+ ]
+}
