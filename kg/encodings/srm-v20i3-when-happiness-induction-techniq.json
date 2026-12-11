@@ -1,0 +1,314 @@
+{
+ "paper_id": "srm-v20i3-when-happiness-induction-techniq",
+ "doi": "10.18148/srm/2026.v20i3.8503",
+ "short": "Four randomized survey experiments in a Ukrainian war-time panel show happiness recall lowers reported happiness while image and imaginary primes show no gain",
+ "reading_record": "claude/reading_records/srm-v20i3-when-happiness-induction-techniq.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Randomized evidence that standard happiness-induction primes do not raise, and recall primes lower, self-reported happiness in a war context",
+   "error_source": [
+    "MEAS.instrument",
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.cardinal_scale",
+    "A.proxy_valid",
+    "A.no_carryover"
+   ],
+   "datasets": [
+    "Resettlement of Ukrainians Panel Study (ReUP), waves 2-4 (replication materials public on OSF)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Qualitative and lexicon analysis of open answers linking the backfire to wartime associations, plus attrition checks and bounds",
+   "error_source": [
+    "REP.nonresponse.attrition",
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.qualitative",
+    "EST.text",
+    "EST.partialid"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.ignorable"
+   ],
+   "datasets": [
+    "ReUP open-ended responses (replication materials public on OSF)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Recall of a happy situation reduced reported happiness in Study 1 and Study 3",
+   "properties": [
+    "P.validity",
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Image and imaginary prompts did not significantly increase happiness",
+   "properties": [
+    "P.power",
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The age-16 control in Study 4 shows the backfire is due to recall itself rather than the breakfast control",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Conclusions are robust to differential attrition and worst-case bounds",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Affect-induction techniques validated in Western contexts do not transfer to crisis settings",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Bipolar happy-sad item cannot separate lower happiness from higher sadness",
+   "concerns": [
+    "A.proxy_valid",
+    "A.cardinal_scale"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Null results in Studies 2 and 4 reported without equivalence tests or minimum detectable effects; four tests with no multiplicity control",
+   "concerns": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Differential dropout and item nonresponse by arm, non-random high-attrition panel; bounds reported only in supplement",
+   "concerns": [
+    "A.ignorable",
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Study 4 contains no recall arm, so the control-prompt explanation is not tested within one randomization; sign and N conventions in Table 1 unclear",
+   "concerns": [
+    "A.random_assignment",
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Same panel members across waves, carryover assumed away by a memory argument",
+   "concerns": [
+    "A.no_carryover",
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Equivalence test and minimum detectable effect for Studies 2 and 4 from the printed means, SDs and arm sizes: what true effect sizes on the 7-point scale can be ruled out at 80% power",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "TEST.equivalence",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Holm and Welch-corrected re-analysis of the four Table 1 contrasts, and a Lee trimming and Manski bounds recomputation using the printed dropout shares to show how wide the worst-case interval on the mean difference is",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.nonresponse.attrition"
+   ],
+   "uses": [
+    "EST.partialid",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3",
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of a two-arm design where a recall prime shifts a latent happiness and a latent sadness separately: bias of the difference in a bipolar 7-point item mean versus unipolar pairs, as a function of mixed-emotion probability",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.proxy_valid",
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Bias of the cross-study comparison of control means (breakfast vs age 16) as a test of the control-prompt explanation: derive the variance and the assumptions under which a between-wave comparison identifies the recall effect under the age-16 control, and bound the effect using Studies 1, 3 and 4 together",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.partialid",
+    "EST.synthesis"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.stationary"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Design-based randomization-inference check of the unequal 0.80/0.20 allocation in Study 1 and repeated-wave exposure: permutation test and a variance comparison with equal allocation, including a carryover bound for repeat participants",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.instrument.order"
+   ],
+   "uses": [
+    "TEST.permutation",
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.no_carryover"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

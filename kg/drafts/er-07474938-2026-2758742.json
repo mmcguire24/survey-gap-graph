@@ -1,0 +1,294 @@
+{
+ "meta": {
+  "paper_id": "er-07474938-2026-2758742",
+  "doi": "10.1080/07474938.2026.2758742",
+  "title": "Bayesian inference for multidimensional welfare comparisons",
+  "authors": [
+   "David Gunawan",
+   "William E. Griffiths",
+   "Duangkamon Chotikapanich"
+  ],
+  "journal": "Econometric Reviews",
+  "date": "2026-12-02",
+  "source_url": "https://arxiv.org/pdf/2406.13395",
+  "source_version": "arXiv preprint (submitted version); published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "online supplementary appendices A-G (priors, MCMC scheme, choice of mixture components, predictive density plots, proofs of dominance conditions, computation details) are not in the text file",
+   "some equations are garbled by extraction (gamma and beta mixture densities, likelihood, dominance conditions)",
+   "sample sizes per HILDA wave are not stated in the text",
+   "no figures present"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "Can Bayesian MCMC output from a flexible four-attribute welfare model (income, mental health, education, happiness) be used to report posterior probabilities of multidimensional stochastic dominance and posterior means of welfare and poverty indices, and what do they say about Australian well-being between 2001 and 2019?",
+  "Setup and estimand": "Estimands are changes between pairs of years (2001 vs 2010, 2010 vs 2015, 2015 vs 2019) in: attribute means, multivariate welfare index (MWI), headcount and Alkire-Foster poverty measures, and three-state posterior probabilities (A dominates B, B dominates A, no dominance) of first- and second-order stochastic dominance for one, two and four attributes. Three classes of utility function U1, U2, U3 are defined by signs of derivatives up to fourth order, extending Muller and Trannoy to four attributes. The dominance probability is the share of MCMC draws satisfying the dominance conditions on a grid.",
+  "Data": "Household, Income and Labour Dynamics in Australia (HILDA) survey, unit records from waves 2001, 2010, 2015 and 2019; individuals aged 15 and above; household disposable income equivalised by the square root of household size, CPI-deflated with 2000/2001 base, non-positive incomes dropped; SF-36 mental health score rescaled to [0,1]; education (EDHIGH1) and happiness (LOSAT) condensed from 10 to 5 ordered categories. Cross-sectional weights supplied. Sample sizes not reported in the text. Access: unit record data restricted (application to the data custodian).",
+  "Methods": "Marginals: gamma mixture for income, beta mixture (mean-precision parameterisation) for mental health, ordinal probit threshold models for education and happiness. Joint law by Gaussian copula with latent normal variables for the ordinal margins (Pitt et al. data augmentation). Each year estimated independently. Weights handled by a Bayesian bootstrap. Number of mixture components chosen by minimum mean absolute error against hold-out empirical distribution functions. Dominance checked per MCMC draw on a grid of 99 income points (equal steps in log income between 5,495 and 150,000), 99 mental health points (0.01 to 0.99) and the 5 categories; 10,000 MCMC draws. Second-order dominance for U3 is checked through poverty-gap equivalences (Foster and Shorrocks; Duclos et al.).",
+  "Assumptions (as stated or clearly required)": "- Latent continuous variables behind education and happiness give them cardinal meaning, and utility is the same function of the latent and observed values\n- Utility differentiable to fourth order with sign restrictions (U1, U2, U3)\n- Gaussian copula describes dependence across the four attributes\n- Mixture and ordinal marginals are adequately specified (relatively uninformative priors)\n- Years are estimated independently\n- Observations are independent within a wave, weights handled via Bayesian bootstrap\n- Grid points suffice to check dominance on continuous supports\n- SF-36 treated as a quasi-interval scale",
+  "Evaluation design": "Application only: posterior probabilities of dominance, posterior means of indices and headcounts for three time intervals, for single attributes (Tables 3, 5), income paired with each other attribute (Tables 4, 6) and all four attributes (Table 7). No simulation study, no frequentist comparison, no calibration of the dominance probabilities.",
+  "Key results (with numbers)": "- Income: Pr(2010 FSD 2001) is 0.9961; Pr(2015 FSD 2010) is 0.3452 and Pr(2019 FSD 2015) is 0.1621.\n- Education: FSD probabilities 0.9997, 1.0000 and 0.8712 across the three intervals.\n- Mental health: no dominance has probability 0.9983 for 2001-2010; Pr(2010 FSD 2015) is 0.3941; for 2001-2010 SSD the probability is 0.7273.\n- Happiness: Pr(2015 FSD 2010) is 0.2818 and Pr(2019 FSD 2015) is 0.3467; SSD 0.6010 for 2019 over 2015.\n- Four-attribute dominance under U1: the proportion of draws satisfying the conditions is zero in all three comparisons; likewise zero under U2.\n- Under U3 one case gives Pr(2010 SD 2001) 0.0084.\n- Bivariate (Table 4): income and education 2010 vs 2001 FSD 0.9960; later intervals 0.3446 and 0.1366. Other pairs mostly no dominance (e.g. 0.9864 and 1.0000).\n- Four-dimensional MWI changes are all positive: 0.0035, 0.0112, 0.0071.\n- Poverty (Table 5), poverty lines $20,164 (income), 0.5 (mental health), category 2 (education, happiness): income restricted FSD 0.9997 for 2001-2010; mental health 0.5198; happiness 0.9353.\n- Four-dimensional restricted dominance (Table 7), 2001-2010: B dom A is 0.3347 (U1), 0.8574 (U2), 0.8108 (U3); later intervals no dominance 0.9974 and above.",
+  "Stated limitations": "- Cardinal meaning of education and happiness is obtained only by assuming a latent continuous variable\n- Claims for the SF-36 quasi-interval scale are described as debatable\n- Four-dimensional dominance cannot be established because attributes move in different directions\n- Dominance on continuous supports can only be checked on a finite grid",
+  "Stated future work": "None stated beyond the conclusions.",
+  "Claims and support": "Bayesian posterior proportion of draws satisfying conditions estimates the probability of dominance | argument | citation of Lander et al. (2020) and Gunawan et al. (2023)\nSufficient conditions for welfare dominance under U1, U2, U3 in four dimensions | proof | supplementary Appendix E (not seen)\nIncome and education improved up to 2010 (and education beyond) | application | Tables 3 and 4\nMental health declined after 2010 | application | Tables 3 and 5\nFour-dimensional dominance cannot be established | application | Tables 4 and 7, zero draws\nPosterior probabilities are more informative than frequentist tests | argument | introduction, cites Lander et al. (2020)",
+  "Reader notes": "[reader note] The three-state posterior probability is a posterior functional of the model, not a test with controlled error; there is no simulation showing its frequentist behaviour (calibration against a known data-generating process) or how it varies with the prior and with the number of mixture components.\n[reader note] Each year is estimated independently, yet HILDA is a longitudinal panel, so the same people appear in several waves. The joint posterior of two years ignores this positive dependence, and probabilities of dominance across years are therefore likely to be misstated.\n[reader note] The Bayesian bootstrap handles unequal weights but not stratification and clustering of the HILDA design, so uncertainty could be understated; Section 4 does not state the design variables.\n[reader note] First-order dominance is invariant to monotone recoding of ordinal categories, but second-order dominance and the MWI averages are not (compare the debate on ordinal welfare dominance by Allison and Foster 2004). Results for education and happiness under U3 and the MWI therefore depend on the 5-category collapse and on the code values; no sensitivity analysis is given.\n[reader note] A Gaussian copula has no tail dependence, which matters for the joint poverty (left tail) results of Tables 6 and 7; also a zero proportion of 10,000 draws is only a Monte Carlo upper bound for the dominance probability (about 3/10,000 by the rule of three), not exact zero.\n[reader note] Text and tables are mostly consistent, but small slips occur: the text quotes 0.346 for happiness 2019 vs 2015 where Table 3 prints 0.3467, and Table 5 reports a restricted FSD probability for mental health 2001-2010 of 0.5198 while the text describes this as evidence of improvement. Table 6 headcount change for income and health is positive in 2001-2010 while the Table 4 MWI change is negative; these are different quantities and the contrast is not discussed.\n[reader note] The grid check can only give an upper bound on the dominance probability (a violation between grid points is missed); with 99 points and the discrete categories, no error bound is given.\n[reader note] The multiplicity of many posterior probabilities (three intervals, many attributes and classes) is not an issue for a Bayesian summary per se, but the paper draws qualitative conclusions at unstated probability thresholds."
+ },
+ "enc": {
+  "short": "Bayesian copula model of four welfare attributes in HILDA with posterior probabilities of multidimensional stochastic dominance",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Posterior probabilities of multivariate first- and second-order stochastic dominance and posterior index changes from a Bayesian mixture-marginal Gaussian copula model, with four-variate dominance conditions for three utility classes",
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.uncertainty",
+     "S.decision"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "COMP.mcmc",
+     "EST.model.mixture"
+    ],
+    "estimands": [
+     "E.inequality",
+     "E.fp_mean"
+    ],
+    "assumptions": [
+     "A.cardinal_scale",
+     "A.gaussian",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "HILDA survey 2001, 2010, 2015, 2019 (restricted)"
+    ]
+   },
+   {
+    "id": "C2",
+    "text": "Application to Australian well-being and multidimensional poverty, 2001 to 2019",
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "EST.model.mixture",
+     "COMP.mcmc"
+    ],
+    "estimands": [
+     "E.inequality"
+    ],
+    "assumptions": [
+     "A.cardinal_scale"
+    ],
+    "datasets": [
+     "HILDA survey 2001, 2010, 2015, 2019 (restricted)"
+    ]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "Posterior proportion of MCMC draws satisfying grid-based dominance conditions measures the probability of dominance and is more informative than frequentist tests",
+    "properties": [
+     "P.coverage"
+    ],
+    "evidence": "argument",
+    "status": "asserted",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "Dominance conditions for welfare in four attributes under classes U1, U2 and U3 are sufficient for welfare ordering",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "proof",
+    "status": "asserted",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL3",
+    "text": "Education and income improved strongly 2001 to 2010 while mental health declined after 2010, and four-dimensional dominance cannot be established",
+    "properties": [
+     "P.generalizability"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Ordinal education and happiness are given cardinal meaning through a latent normal variable and category collapse; second-order results and the index depend on this scale",
+    "concerns": [
+     "A.cardinal_scale"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "Each year is estimated independently and design features other than weights (clustering, panel overlap) are ignored",
+    "concerns": [
+     "A.independent_units"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "No calibration or simulation shows that posterior dominance probabilities behave well; priors, mixture size and grid are untested",
+    "concerns": [
+     "P.stability"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L4",
+    "text": "Gaussian copula implies no tail dependence, relevant for joint poverty results",
+    "concerns": [
+     "A.gaussian"
+    ],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Show by theorem that first-order dominance of ordinal margins is invariant to monotone recoding of categories while second-order dominance and the average-of-normalised-codes index can reverse; quantify with a simulation how often the education and happiness SSD ordering flips across admissible category scores",
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [],
+    "uses": [
+     "THEORY",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.cardinal_scale"
+    ],
+    "targets": [
+     "E.inequality"
+    ],
+    "tests": [],
+    "resolves": [
+     "L1"
+    ]
+   },
+   {
+    "id": "Q2",
+    "text": "Simulate dependent panel waves from a known model and compare dominance probabilities obtained by independent per-year posteriors with those from a joint model that includes within-person dependence; report distortion of the three-state probabilities",
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [],
+    "uses": [
+     "EVAL.simulation",
+     "COMP.mcmc"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.inequality"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L2"
+    ]
+   },
+   {
+    "id": "Q3",
+    "text": "Monte Carlo study with known data-generating process measuring frequentist behaviour of the posterior dominance decision rule (probability threshold) under true dominance, true crossing and near-boundary cases, and its sensitivity to prior scale and number of mixture components",
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.stability",
+     "P.coverage"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.inequality"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L3"
+    ]
+   },
+   {
+    "id": "Q4",
+    "text": "Bound the error from checking dominance on a finite grid (Lipschitz or monotone-envelope bound for mixture cdfs) and give a Clopper-Pearson style bound for a zero proportion of draws satisfying joint four-attribute dominance",
+    "structure": [
+     "S.computation"
+    ],
+    "error_source": [],
+    "uses": [
+     "THEORY",
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.inequality"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": []
+   },
+   {
+    "id": "Q5",
+    "text": "Compare joint left-tail poverty dominance probabilities under a Gaussian copula versus a t or Clayton copula fitted to the same simulated data to measure the effect of absent tail dependence",
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [],
+    "uses": [
+     "EVAL.simulation",
+     "EST.model.mixture"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.gaussian"
+    ],
+    "targets": [
+     "E.inequality"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L4"
+    ]
+   }
+  ]
+ }
+}

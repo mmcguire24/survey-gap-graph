@@ -1,0 +1,304 @@
+{
+ "paper_id": "jfec-nbag018",
+ "doi": "10.1093/jjfinec/nbag018",
+ "short": "BART prior on climate-news exposures of 433 US stocks as functions of sector and carbon intensity",
+ "reading_record": "claude/reading_records/jfec-nbag018.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Bayesian factor model with a sum-of-trees hierarchical prior on firm exposures to a news shock as functions of effect modifiers, with horseshoe shrinkage and a Gibbs-MH sampler",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.computation"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.model.trees",
+    "COMP.mcmc",
+    "EST.model.multilevel"
+   ],
+   "estimands": [
+    "E.association",
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.gaussian",
+    "A.unconfounded"
+   ],
+   "datasets": [
+    "US newspaper climate sentiment indicators (proprietary Factiva)",
+    "433 US stock monthly returns, LSEG Datastream (proprietary)",
+    "Fama-French factors (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Application finding negative, nonlinear and asymmetric exposures of high-carbon manufacturing and sectors such as insurance and transportation to natural-disaster news, and a minimum-variance portfolio built from the model",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.model.trees",
+    "EST.text",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.association",
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.unconfounded",
+    "A.stationary",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "US newspaper climate sentiment indicators (proprietary Factiva)",
+    "433 US stock monthly returns, LSEG Datastream (proprietary)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Climate news shocks have a nonlinear and asymmetric impact on stock returns, with a threshold in carbon intensity in manufacturing",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Effects are economically and statistically significant, with about 40 and about 60 firms significantly negative for climate change and natural disasters",
+   "properties": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Evidence supports the investor overreaction hypothesis more than the ESG preference shift hypothesis",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The BART-based minimum-variance portfolio outperforms OLS and equal-weighted portfolios on Sharpe and Sortino ratios",
+   "properties": [
+    "P.efficiency",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "The estimated exposures identify the effect of news shocks on returns (exposure phi is the effect of x_t)",
+   "properties": [
+    "P.identifiability",
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Intervals are 68% posterior credible intervals with no multiplicity control across 433 firms and two indicators; significance statements are loose",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "News shock is an estimated AR(1) residual of a sentiment series; generated-regressor and sentiment measurement uncertainty is not propagated, and orthogonality to latent factors is assumed",
+   "concerns": [
+    "A.unconfounded",
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Portfolio comparison gives no sampling uncertainty for Sharpe or Sortino differences and the out-of-sample design is unclear",
+   "concerns": [
+    "P.test_validity",
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "No sensitivity of results to tree-prior hyperparameters or comparison with a linear-interaction exposure model; extrapolation beyond observed carbon ranges relies on the prior",
+   "concerns": [
+    "P.stability",
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Text claims homogeneous significant sector effects for natural disasters that Table 1 intervals do not support for several sectors",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of the BART-hierarchical factor model at M=433, T=85 comparing frequentist coverage of the 68% credible intervals for phi_i and sector means, and the rate of intervals excluding zero under a global null, with and without horseshoe shrinkage toward mu(z)",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.trees",
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Apply a Benjamini-Hochberg or Bayesian local-FDR rule to the posterior of phi_i and show how many of the firms flagged at the 68% level survive, using a simulated null calibrated to the published interval widths",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Bounds on phi when the latent factors may be correlated with x_t with correlation up to a stated level (omitted-factor sensitivity of the exposure), including the bias formula for a unit-variance latent factor that absorbs part of the shock, and the added variance from using an estimated AR(1) residual as regressor",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.unconfounded"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Using the published Table 2 means and S.D. and sample length of about 85 months, compute the Jobson-Korkie/Memmel and Ledoit-Wolf standard errors for the Sharpe differences and a bootstrap-based test for Sortino differences, to show whether BART versus OLS is distinguishable",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.classical",
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Simulation of BART with default prior (S=250, f=2) versus a linear-interaction exposure model: recovery of a true threshold in carbon intensity, bias of tree-count variable importance for a categorical sector variable versus a continuous variable, and sensitivity to S and f",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.trees",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

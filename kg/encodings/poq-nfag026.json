@@ -1,0 +1,319 @@
+{
+ "paper_id": "poq-nfag026",
+ "doi": "10.1093/poq/nfag026",
+ "short": "Conjoint and vignette experiments on US partisan differences in Ukraine-support trade-offs (YouGov quota panel, N 2334)",
+ "reading_record": "claude/reading_records/poq-nfag026.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Subgroup AMCE and MM comparison of how Democrat- and Republican-leaning voters trade off Ukraine policy outcomes using a conjoint experiment with attribute-by-attribute tie-excluded estimation",
+   "error_source": [
+    "REP.selection.nonprob",
+    "MEAS.instrument.order"
+   ],
+   "structure": [
+    "S.experiment",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm",
+    "EST.weight.calibration"
+   ],
+   "estimands": [
+    "E.effect",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.no_carryover",
+    "A.ignorable",
+    "A.no_classification_error",
+    "A.cardinal_scale"
+   ],
+   "datasets": [
+    "YouGov US survey June-August 2023, N 2334 (public replication data)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Multiple-testing adjusted comparison of strong vs moderate Republicans and vignette-based account of perceived consequences of aid types",
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.experiment",
+    "S.decision"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "TEST.multiplicity",
+    "EVAL.experiment",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.cardinal_scale"
+   ],
+   "datasets": [
+    "YouGov US survey June-August 2023, N 2334 (public replication data)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Citizens of both parties resolve the Ukraine trade-offs similarly",
+   "properties": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Republican-leaning respondents support Ukraine strategies less in absolute terms (0.36 rating points lower)",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Differences in sovereignty and economic-aid trade-offs between parties survive multiple-testing correction",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Strong and moderate Republicans solve trade-offs in similar structural ways",
+   "properties": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Willingness to pay for sovereignty is 1% of GDP for Democrats and 0.24% for Republicans",
+   "properties": [
+    "P.reporting",
+    "P.coverage"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL6",
+   "text": "Reported tie shares (1/9 and 1/16 of cases) and strong-Republican coding agree with the design and tables",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Equal trade-offs concluded from non-significant interactions without equivalence testing or power calculation; strong vs moderate comparison acknowledged as low power",
+   "concerns": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Quota-based opt-in panel with raking; extrapolation to the population not warranted by design",
+   "concerns": [
+    "A.ignorable",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Partisan subgroup defined from recalled vote with possible misreporting; partisanship not randomized",
+   "concerns": [
+    "A.no_classification_error",
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Willingness-to-pay ratios have no uncertainty interval and rest on linearity and additivity of aid",
+   "concerns": [
+    "P.coverage",
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Tie-excluded attribute-by-attribute estimation changes the estimand and tie frequencies and strong-Republican cutoffs are misstated or inconsistent",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L6",
+   "text": "Multiplicity control covers only the 19 interactions per comparison, not the F-tests, vignette or consequence outcomes",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Equivalence (TOST) tests and minimum detectable differences for the 19 subgroup AMCE differences between Democrats and Republicans, recovering standard errors from the published coefficients and p-values in Table SM.2, to show which attribute trade-offs can be declared similar within a stated margin",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Monte Carlo study of paired-profile conjoint with uniform independent levels: derive the tie probability (1/L for L levels), and show bias and variance of the tie-excluded attribute-by-attribute AMCE against the standard forced-choice AMCE under preference heterogeneity",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL6"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Recompute Benjamini-Hochberg and Holm adjusted p-values from Tables SM.8 and SM.9 and simulate FWER and FDR of the 19-interaction family under positive dependence induced by shared respondents, extending the family to the nine F-tests and vignette outcomes",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3",
+    "CL4"
+   ],
+   "resolves": [
+    "L6"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Bounds on the true subgroup difference in AMCE when partisan classification from recalled vote has misclassification rates within a known interval, using the randomization of attributes so that observed difference is the true difference attenuated by the sum of error rates",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Delta-method and Fieller confidence intervals for the willingness-to-pay ratio of AMCEs from Table SM.4 (coefficients and p-values give standard errors), and a test of the Democrat-minus-Republican difference; recompute the quoted ratios and check labels",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

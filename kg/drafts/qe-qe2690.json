@@ -1,0 +1,319 @@
+{
+ "meta": {
+  "paper_id": "qe-qe2690",
+  "doi": "10.3982/qe2690",
+  "title": "A nonparametric test for diurnal variation in spot correlation processes",
+  "authors": [
+   "Kim Christensen",
+   "Ulrich Hounyo",
+   "Zhi Liu"
+  ],
+  "journal": "Quantitative Economics",
+  "date": "2026 (online)",
+  "source_url": "https://arxiv.org/pdf/2408.02757",
+  "source_version": "arXiv preprint v3 (authors' version of the Quantitative Economics article, CC BY); published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "figures 1-4 are only available as axis labels and captions",
+   "equations extracted with garbled layout (matrices, hats and subscripts); read by reconstruction",
+   "proofs in Appendix A (lemmas A.1 onward) were skimmed by headings and statements, not verified line by line",
+   "Appendix B tables 5-9 (alpha 0.05 and 0.10) only partly read",
+   "results marked unreported or available upon request are not in the text"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "Is there a systematic time-of-day pattern in the spot correlation between two equity log-price processes, and can it be tested from high-frequency data with a statistic that has a known null law and diverges under the alternative?",
+  "Setup and estimand": "Bivariate Ito semimartingale with jumps. The spot correlation factors as a stochastic stationary part times a deterministic one-periodic diurnal factor k_u,t (Assumption C1), normalised by the integrated diurnal covariance condition (C2). The null is k_u,t = 1 for all t, equivalently the integral of (k_u,t - 1)^2 over the day is zero. Asymptotics are infill (n to infinity) and long span (T to infinity) at once.",
+  "Data": "Simulation: bivariate jump-diffusion with Heston-type volatility, V-shaped diurnal volatility, Fisher-transformed stochastic correlation, compound Poisson jumps, Euler step 1/23,400, 10,000 replications, T of 5, 22 and 66 days, equidistant and irregular sampling. Application: NYSE TAQ trades and quotes for the Dow Jones Industrial Average members (as of the August 31, 2020 recomposition) plus the SPY ETF, January 4, 2010 to April 28, 2023, 60-second previous-tick returns (n = 390), T = 3,325 days after dropping half days and the Flash Crash day. Announcement dates from the Federal Reserve website and CRSP. Access: proprietary (TAQ licence); the dates are public.",
+  "Methods": "Blockwise jump-truncated realized covariance (bipower-variation threshold), averaged across days at each time-of-day block and normalised by the daily mean to give the diurnal covariance, then the diurnal correlation estimator k-hat. Test statistic N is the scaled mean squared deviation of k-hat from one. A functional CLT in L2 with a delta-method step (Hadamard differentiability restricted to covariance-constrained sequences, with a nondegeneracy condition ND) gives the null law ||H||^2. A HAC (Parzen) estimate of the long-run covariance feeds a weighted sum of chi-square(1) variables, keeping positive eigenvalues only. Extensions: random diurnal correlation (test of constancy, not of equality to one) and conditioning on an adapted event set (FOMC days, earnings days). Application tests are run monthly per pair with a Bonferroni correction over the number of monthly tests.",
+  "Assumptions (as stated or clearly required)": "- Multiplicative factorisation of spot correlation into a stochastic stationary part and a deterministic periodic part (C1), with a normalisation (C2) and nonzero components (C3)\n- The diurnal curves are exactly recurrent across days\n- Finite-activity or finite-variation jumps, no rough volatility\n- Exponential and eighth moment bounds, stationarity, ergodicity and alpha-mixing of the Markov driver (C5, with q up to 4)\n- Rate conditions linking T, block length and truncation exponent\n- Nondegeneracy condition ND for the delta method\n- Noise-free prices at 60-second sampling\n- Synchronous observation after previous-tick interpolation",
+  "Evaluation design": "Rejection rates over 10,000 replications at alpha 0.01 (main text) and 0.05 and 0.10 (Appendix B), for ends of the grid a from 1.000 to 0.800 with b = 2(1 - a), three mean correlation levels, seven sampling sizes n. Empirical per-stock monthly tests, 160 months, against SPY and against the other stocks, Bonferroni at overall 0.01 over 160 hypotheses. Descriptive conditional curves for FOMC and earnings days. A hedging exercise comparing a time-of-day hedge ratio with a day-average one.",
+  "Key results (with numbers)": "- Under the null with T = 5 the test is oversized, for example 0.080 at n = 26 and 0.066 at n = 390 (rho 0.60, level 0.01, equidistant).\n- At T = 22 the null rejection rates are nearer nominal: 0.023 at n = 26, 0.015 at n = 78 and 0.020 at n = 390; slight overrejection remains.\n- Power rises with n, T and with smaller a: at T = 22, n = 390, rho 0.60 the rate is 0.536 for a = 0.950 and 0.988 for a = 0.800; at rho 0.20 the same cell is 0.047 and 0.446.\n- Weak correlation hurts both size and power; irregular sampling lowers power, for example 0.745 versus 0.076 at T = 5, n = 4,680, a = 0.950.\n- Application: OLS fit k = a + b t with b = 2(1 - a) gives a-hat = 0.5969 and b-hat = 0.8062; average correlation with SPY around 0.556; average rejection rate roughly two out of three versus SPY, lower for stock pairs.\n- Hausman noise test rejection rates are near the nominal level for most stocks; the SPY entry is 0.010.\n- Hedging: ratio of ex post portfolio variances is 0.824, read as a drop in risk close to 20%.",
+  "Stated limitations": "- Recurrence of the diurnal curves is a strong assumption; the intraday volatility curve may itself be time-varying\n- Test size is high for very short samples (T = 5) and weak correlation\n- Tuning (block length, HAC lag) is not optimised\n- 60-second sampling is the finest noise-free grid; higher frequencies need noise-robust methods (pre-averaging left to future work)\n- Rough volatility and infinite-variation jumps are excluded though extensions are sketched\n- Conditional analysis (FOMC, earnings) has small subsamples and considerable estimation error and no formal proof",
+  "Stated future work": "- Pre-averaging for noise-robust, higher-frequency testing\n- Optimal tuning parameters\n- Adapting the volatility-curve stability test of Andersen, Thyrsgaard and Todorov to devolatilised returns\n- Extensions to rough volatility and infinite-variation jumps",
+  "Claims and support": "Test statistic has known null law and diverges under the alternative | proof | Theorems 4.1-4.3, Appendix A\nHAC-based critical values are consistent | proof | Proposition 4.1, Theorem 4.3\nFinite-sample size and power close to asymptotic predictions | simulation | Tables 1-3 and 5-9\nDiurnal correlation variation is pervasive in US large-cap equities | application | Table 4, Figure 2\nFOMC and earnings announcements shift the intraday correlation curve | application | Figure 3 (descriptive)\nAccounting for diurnal correlation cuts hedged portfolio variance by close to 20% | application | Section 7.4, ratio 0.824 (in-sample)",
+  "Reader notes": [
+   "[reader note] Section 6 states the test is somewhat oversized at T = 5, but the size is far from nominal, for example 0.080 and 0.066 against 0.01, and at T = 22 still above nominal for small n; at n = 26 and 39 only two or three blocks are used, so the L2 functional is approximated by two or three points and a finite-dimensional chi-square mixture would be more apt than a functional limit.",
+   "[reader note] The empirical test runs on T_m of about 21 days per month with n/k_n = 3 blocks, whereas the theory needs T growing with n (T of order n^c) and the simulations show rejection is oversized at T = 22 for small n; the monthly rejection frequencies in Table 4 are therefore not calibrated by the reported simulations beyond T = 22.",
+   "[reader note] The Bonferroni correction is over the 160 months per pair, not over the 30 stocks or the pairs; there is no multiplicity control across assets, and months within a pair are dependent via persistent correlation. A Holm or Benjamini-Yekutieli adjustment would be more powerful or valid under dependence; the reported fraction exceeding the corrected quantile is a descriptive frequency, not an error-controlled count.",
+   "[reader note] The simulation DGP uses a linear k_u,t with k at one half equal to one, while the data show jumps at 10:00 and 2:00 p.m.; because the same discrete-block averaging estimates k, the test is a test of any time-of-day deviation of the correlation from its daily mean, and the effect of scheduled-announcement jumps on size (a jump could occur in the stochastic part rather than the deterministic part) is not explored.",
+   "[reader note] The negative-eigenvalue truncation of the estimated kernel (keeping only positive eigenvalues) shifts the simulated null law downwards and so may inflate rejection; its effect on size is not isolated in the tables.",
+   "[reader note] The hedge-ratio comparison in Section 7.4 uses the realized 5-minute correlation in the same window to define the hedge ratio, so it is an ex post oracle; the variance ratio of 0.824 is mechanically below one even if k_u,t = 1 because the time-varying ratio is fit to the interval it evaluates, and the day-average ratio uses the whole day. It does not demonstrate gains from a feasible, predictable diurnal adjustment, and the reduction claim needs an out-of-sample or null benchmark.",
+   "[reader note] Noise: the Hausman test rejects more than the 1% nominal level for several stocks (for example CSCO 0.057, INTC 0.051, TRV 0.061); time-of-day variation in the noise-to-signal ratio and in the Epps effect (trade intensity) varies over the day and could create a spurious diurnal pattern in estimated correlation, but the paper only checks the Epps effect through random-time simulation where the null is equidistant.",
+   "[reader note] Table 4 columns a-hat and b-hat satisfy b = 2(1 - a) by construction (for example PG 0.636 and 0.728), so they are not independent evidence; the text sentence on the lowest simulated a = 0.8 giving a conservative design is consistent with a-hat = 0.5969.",
+   "[reader note] The FOMC and earnings curves in Figure 3 are shown without confidence bands or formal conditional test statistics, although Section 5.2 supplies the conditional test machinery and omits a proof; the language that conditioning information explains the curve is descriptive.",
+   "[reader note] Estimation in Theorem 3.1 requires q = 1 and in Theorem 4.3 q = 4 for the mixing decay, which the application does not check; correlation near zero (as for rho 0.20 in Table 3) strains assumption C3 and the nondegeneracy condition ND, consistent with the loss of power observed."
+  ]
+ },
+ "enc": {
+  "short": "Functional-CLT test for time-of-day variation in spot correlation of high-frequency returns, with simulation and Dow Jones application",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Nonparametric test of no diurnal correlation variation, with a functional CLT for the diurnal covariance and correlation estimators and a simulated null law",
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.decision"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "COMP.asymptotic",
+     "TEST",
+     "EST.variance"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.stationary",
+     "A.identifying_constraint",
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "Simulated bivariate jump-diffusion"
+    ]
+   },
+   {
+    "id": "C2",
+    "text": "Application to Dow Jones members and SPY showing pervasive upward-sloping intraday correlation, conditioning on FOMC and earnings days, and a hedging illustration (vocab proposal: high-frequency transaction data regime, nearest R.process)",
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.process"
+    ],
+    "methods": [
+     "TEST.multiplicity",
+     "EVAL.descriptive"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.stationary"
+    ],
+    "datasets": [
+     "NYSE TAQ, Dow Jones Industrial Average members and SPY, 2010-2023 (proprietary)"
+    ]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "The statistic has a known null limit and diverges under diurnal variation, so the test is consistent",
+    "properties": [
+     "P.test_validity",
+     "P.consistency"
+    ],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "Finite-sample size and power are close to the large-sample predictions even for small samples",
+    "properties": [
+     "P.test_validity",
+     "P.power"
+    ],
+    "evidence": "simulation",
+    "status": "simulated",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL3",
+    "text": "Diurnal correlation variation is present in most months for large-cap US equities",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "A hedge using time-of-day correlation reduces portfolio variance by close to 20%",
+    "properties": [
+     "P.generalizability"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Test is oversized for short samples (T = 5) and weak correlation; the empirical monthly tests use about 21 days and three blocks, outside the simulated calibration",
+    "concerns": [
+     "P.test_validity"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "Diurnal curves are assumed exactly recurrent across days and the stochastic part stationary and mixing, untested in the application",
+    "concerns": [
+     "A.stationary"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "Bonferroni is applied over months only; no multiplicity control across stocks or pairs, and monthly tests are dependent",
+    "concerns": [
+     "P.test_validity"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L4",
+    "text": "The hedging variance ratio uses ex post realized correlations in the same window, so it is not a feasible out-of-sample gain",
+    "concerns": [
+     "P.reporting",
+     "P.generalizability"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L5",
+    "text": "Noise-free pricing is assumed at 60-second sampling although the Hausman test rejects more than the nominal level for some stocks; noise and asynchronous trading can produce time-of-day correlation attenuation",
+    "concerns": [
+     "A.correct_spec"
+    ],
+    "contribution": "C2"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Under the paper's own simulated null (k = 1), compute the expected variance ratio of the oracle same-window hedge ratio to the day-average hedge ratio; show it is below one without any diurnal variation and compare with 0.824",
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [],
+    "uses": [
+     "EVAL.simulation",
+     "THEORY.decision"
+    ],
+    "proves": [
+     "P.reporting"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L4"
+    ]
+   },
+   {
+    "id": "Q2",
+    "text": "Monte Carlo of null size with T near 21 and three blocks, for alpha 0.01, comparing the paper's positive-eigenvalue chi-square mixture with an exact finite-dimensional Gaussian-quadratic-form critical value and a small-sample (T-based) correction",
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [],
+    "uses": [
+     "EVAL.simulation",
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
+   },
+   {
+    "id": "Q3",
+    "text": "Replace the 160-month Bonferroni threshold by Holm and Benjamini-Yekutieli over months and stocks, and simulate the family-wise error and false discovery rate of the dependent monthly tests under the null with persistent stochastic correlation",
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [],
+    "uses": [
+     "TEST.multiplicity",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
+    "relaxes": [],
+    "targets": [],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L3"
+    ]
+   },
+   {
+    "id": "Q4",
+    "text": "Derive the local-alternative limit of N for k = 1 + h/sqrt(T) (noncentral weighted chi-square) and a closed-form power for the linear alternative a + b t, then compare with Tables 1-3",
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [],
+    "uses": [
+     "COMP.asymptotic",
+     "THEORY.decision"
+    ],
+    "proves": [
+     "P.power"
+    ],
+    "relaxes": [],
+    "targets": [],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
+   },
+   {
+    "id": "Q5",
+    "text": "Bound the bias of the estimated diurnal correlation under additive microstructure noise whose variance varies by time of day, and the size distortion that results under the null k = 1",
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [],
+    "uses": [
+     "COMP.asymptotic",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [],
+    "resolves": [
+     "L5"
+    ]
+   }
+  ]
+ }
+}

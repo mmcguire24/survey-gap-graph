@@ -1,0 +1,171 @@
+{
+ "meta": {
+  "paper_id": "jebs-10769986251397558",
+  "doi": "10.3102/10769986251397558",
+  "title": "Propensity Score Methods for Local Test Score Equating: Stratification and Inverse Probability Weighting",
+  "authors": ["Gabriel Wallin", "Marie Wiberg"],
+  "journal": "Journal of Educational and Behavioral Statistics",
+  "date": "2026-12",
+  "source_url": "https://arxiv.org/pdf/2410.22989",
+  "source_version": "arXiv preprint (v2, submitted version); published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": ["figures 1-9 are only axis text, so curves and boxplots were not seen", "appendix figures for N = 5000 not in the text", "simulation code only available on request"],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "Can local test score equating, which conditions on a proxy for latent ability to approach Lord's equity, be done without an anchor test by using a propensity score built from examinee covariates as the proxy?",
+  "Setup and estimand": "Two test forms X and Y are taken by non-equivalent groups. Target: the ability-specific linear equating function phi*(y) = sigma_X|theta / sigma_Y|theta (y - mu_Y|theta) + mu_X|theta. Since theta is unobserved, a proxy (anchor score, or estimated propensity score stratum) replaces it, under a surrogate assumption that scores are independent of form assignment given the proxy.",
+  "Data": "Empirical: two consecutive forms of the quantitative section of the Swedish Scholastic Assessment Test (SweSAT), 14,644 examinees who took both forms, split into two halves of 7,322 each; covariates gender, age, verbal section score; 24-item anchor built from 12 items per form (used only as benchmark). Access: data not stated as public (likely restricted). Simulation: 2PL item responses, 60 items with 20 common, N = 1000 and 5000, 500 replications, synthetic.",
+  "Methods": "Propensity score estimated by logistic regression on covariates. (1) Stratification: K quantile strata, linear equating within each stratum using stratum means and SDs. (2) IPW: within each stratum, stabilized weights p_k,Y / pi for form Y and (1 - p_k,Y)/(1 - pi) for form X, truncated at alpha/2 and 1 - alpha/2 quantiles, weighted means and SDs, linear equating per stratum. Extension sketches to equipercentile equating (weighted CDFs, kernel smoothing with linear equating as the limit when bandwidth grows) and mixed-format tests.",
+  "Assumptions (as stated or clearly required)": "- Positivity and adequate overlap within strata\n- Unconfoundedness of form assignment given covariates\n- Correctly specified propensity model\n- Surrogate assumption: proxy captures all information linking form assignment to scores\n- True equating relation linear\n- Covariates sufficiently related to latent ability",
+  "Evaluation design": "SweSAT illustration with 20 strata chosen by absolute standardized mean difference (ASMD) below 0.1, compared with anchor-based local equating at five percentiles; comparison within three anchor tertiles against the Difference That Matters (DTM) of 0.5. Simulation with covariates built from binary 2PL indicators at weak and medium correlation with ability, true propensity from anchor and three covariates, 8 strata, bias and RMSE by ability bin against the true equating function, scores with probability below 10^-4 dropped.",
+  "Key results (with numbers)": "Empirical: ASMD ranged from 0.008 to 0.276 for verbal ability, 0.001 to 0.282 for age and 0.002 to 0.386 for gender; satisfactory balance (ASMD < 0.1) reported in 30%, 75%, and 45% of strata for these covariates. Stratified and IPW equating functions are nearly identical; in the High anchor tertile they fall within DTM bounds for most scores, while in Low and Medium tertiles differences from anchor-based equating exceed DTM across much of the scale. Simulation (N = 1000): stratification and IPW nearly indistinguishable, average absolute difference 0.08 for both bias and RMSE; anchor method has higher bias and RMSE at the low end of the score range under weak correlation; under medium correlation all are slightly smaller. N = 5000 results said to be mostly similar (Appendix).",
+  "Stated limitations": "- Depends on quality and relevance of covariates; weak covariate-ability link may bias equating\n- Unconfoundedness is strong and may fail\n- Covariate methods are a supplement, not a replacement, for anchors\n- Combining covariates and anchors not developed",
+  "Stated future work": "- Robustness (sensitivity) studies\n- Optimal stratification, propensity matching\n- Effect of type and number of covariates\n- Generalization across formats and populations\n- Equipercentile extension\n- Using covariates and anchor together",
+  "Claims and support": "Both methods adjust for group differences without an anchor | simulation, application | Sections 5 and 6\nStratified estimator converges to the true stratum-specific equating function | argument | Section 3.1.1 (continuous mapping, no proof given)\nIPW-stratified estimator converges to the true stratum-specific function | argument | Section 3.2.2\nLinear equating is the limit of smoothed equipercentile equating as bandwidth tends to infinity | argument | Section 4.1\nIPW has smaller bias than anchor and stratification when covariate-ability correlation is weak | simulation | Discussion (the Results section describes the two PS methods as nearly indistinguishable)\nCovariate methods can perform almost as well as anchor methods | application, simulation | Discussion",
+  "Reader notes": "[reader note] Table 2 does not match the text. Counting entries below 0.1 in Table 2, verbal is satisfied in 14 of 20 strata (70%) and age in 6 of 20 (30%), against the printed 30% and 75%; gender gives 8 of 20 (40%) versus 45%. The verbal and age percentages appear swapped or wrong. (Derived by the reader.)\n[reader note] Balance is poor: many strata have ASMD well above 0.1 for age and gender, so the balance condition behind the consistency argument is not met, yet 20 strata were declared best. Balance within a stratum of a quantile-based partition is not guaranteed; sensitivity to K is asserted but not shown.\n[reader note] Conditioning on the propensity score balances covariates, not theta. Local equating given theta needs (X,Y) independent of T given theta; covariates being balanced does not make strata ability-homogeneous unless covariates are sufficient for theta. In the simulation the true assignment uses the anchor score, which the PS methods never see, so unconfoundedness given covariates is violated by construction; the results then measure robustness, not the stated theory.\n[reader note] Within a stratum the estimated propensity is nearly constant, so stabilized weights p_k,Y/pi are close to 1 (Figure 5 medians near 1). IPW-within-strata therefore reduces to stratification, which explains the near-identical curves and the 0.08 difference. Comparing them as two distinct methods overstates novelty; the Discussion claim that IPW has smaller bias under weak correlation contradicts the Results text.\n[reader note] The reported 'bias' is a mean absolute deviation over examinees and replications, so it mixes bias and variance and cannot be negative; it is not signed bias. No Monte Carlo standard errors, no confidence bands for equating functions, and no standard errors in the empirical study (only five percentiles plotted).\n[reader note] Empirical design: the same 14,644 examinees took both forms and were split at random into halves, so groups are equivalent by construction and the non-equivalence the method targets is absent. The anchor was built from items of both forms. Figure 4 and 6 captions label propensity percentiles with anchor scores, which is unclear. Anchor-based discrepancies are interpreted as method differences without a truth.\n[reader note] Consistency claims are asserted via continuous mapping with no proof of regularity, K fixed versus growing, or estimated-propensity effects; Cochran's result that five strata remove most bias applies to a single covariate with linear effects, and residual bias with 20 strata and 7,322 per group is not quantified. For IPW with estimated propensity, Hirano-Imbens-Ridder (2003) gives the asymptotic variance, which would have to be adapted for the ratio of weighted moments.\n[reader note] Dropping scores with probability below 10^-4 removes exactly the regions where methods differ, and the kernel-limit result for equipercentile equating needs checking: letting bandwidth go to infinity with this K_h(u)=K(u/h) form is delicate (the variance is not preserved without the usual a_X rescaling of von Davier et al.)."
+ },
+ "enc": {
+  "short": "Propensity score stratification and stratified IPW as proxies for latent ability in local linear test equating without an anchor",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Local linear equating within propensity score strata (stratification) and with stabilized truncated IPW weights within strata, using covariates in place of an anchor test",
+    "error_source": ["REP.selection"],
+    "structure": ["S.identification", "S.estimation"],
+    "regime": ["R.synthetic"],
+    "methods": ["EST.prop", "EST.weight"],
+    "estimands": ["E.fp_mean"],
+    "assumptions": ["A.ignorable", "A.overlap", "A.correct_spec"],
+    "datasets": ["SweSAT quantitative forms, 14,644 examinees (access not stated)"]
+   },
+   {
+    "id": "C2",
+    "text": "Simulation comparison of anchor, stratification and IPW equating under weak and medium covariate-ability correlation (500 replications)",
+    "error_source": ["REP.selection"],
+    "structure": ["S.robustness"],
+    "regime": ["R.synthetic"],
+    "methods": ["EVAL.simulation"],
+    "estimands": ["E.fp_mean"],
+    "assumptions": ["A.ignorable"],
+    "datasets": ["Simulated 2PL data, 60 items, N = 1000 and 5000"]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "Estimated stratum-specific equating functions converge in probability to the true stratum-specific functions under positivity, unconfoundedness and correct propensity model",
+    "properties": ["P.consistency"],
+    "evidence": "argument",
+    "status": "asserted",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "Both propensity score methods adjust for group differences and perform comparably to anchor-based equating, with IPW having smaller bias under weak covariate-ability correlation",
+    "properties": ["P.efficiency", "P.validity"],
+    "evidence": "simulation",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL3",
+    "text": "Stratification and IPW give nearly identical equating functions",
+    "properties": ["P.stability"],
+    "evidence": "simulation",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "Covariate-balance diagnostics support 20 strata in the SweSAT application",
+    "properties": ["P.reporting"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Unconfoundedness given covariates is strong and untested; covariates may not capture latent ability, and the simulation assignment depends on the anchor which the methods do not use",
+    "concerns": ["A.ignorable"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "No variance or interval estimates for equating functions, and the bias measure is a mean absolute deviation without Monte Carlo error",
+    "concerns": ["P.coverage"],
+    "contribution": "C2"
+   },
+   {
+    "id": "L3",
+    "text": "Number of strata chosen by ad hoc balance rule; stated balance percentages disagree with Table 2",
+    "concerns": ["P.reporting"],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Show analytically that within-stratum stabilized IPW weights converge to 1 as the number of propensity strata grows, bound the difference between stratified and IPW linear equating functions in terms of within-stratum propensity range, and check by simulation against the reported 0.08 gap",
+    "structure": ["S.estimation"],
+    "error_source": [],
+    "uses": ["THEORY", "EST.prop"],
+    "proves": ["P.efficiency"],
+    "relaxes": [],
+    "targets": ["E.fp_mean"],
+    "tests": ["CL3"],
+    "resolves": []
+   },
+   {
+    "id": "Q2",
+    "text": "Bound the bias of the propensity-stratum equating function relative to the theta-conditional function as a function of the reliability of covariates for theta, with the number of strata K, and find the K minimizing bias plus variance",
+    "structure": ["S.identification"],
+    "error_source": [],
+    "uses": ["COMP.asymptotic", "EST.prop"],
+    "proves": ["P.consistency"],
+    "relaxes": ["A.ignorable"],
+    "targets": ["E.fp_mean"],
+    "tests": ["CL1"],
+    "resolves": ["L1", "L3"]
+   },
+   {
+    "id": "Q3",
+    "text": "Delta-method and bootstrap standard errors for stratum-specific linear equating functions with estimated propensity scores, with simulated coverage by stratum and score",
+    "structure": ["S.uncertainty"],
+    "error_source": [],
+    "uses": ["EST.variance", "EVAL.simulation"],
+    "proves": ["P.coverage"],
+    "relaxes": [],
+    "targets": ["E.fp_mean"],
+    "tests": [],
+    "resolves": ["L2"]
+   },
+   {
+    "id": "Q4",
+    "text": "Sensitivity analysis on the equating function when an unmeasured component of ability, partly captured by the anchor, drives form assignment: report the range of equated scores as the confounding strength varies, using the simulation design with the anchor in the assignment model",
+    "structure": ["S.robustness"],
+    "error_source": [],
+    "uses": ["TEST.sensitivity", "EVAL.simulation"],
+    "proves": ["P.stability"],
+    "relaxes": ["A.ignorable"],
+    "targets": ["E.fp_mean"],
+    "tests": ["CL2"],
+    "resolves": ["L1"]
+   },
+   {
+    "id": "Q5",
+    "text": "Recompute the ASMD balance shares from the printed Table 2 and recheck the stated percentages; rerun the stratification with K varied to show how balance and the equated scores change",
+    "structure": ["S.descriptive"],
+    "error_source": [],
+    "uses": ["EVAL.descriptive"],
+    "proves": ["P.reporting"],
+    "relaxes": [],
+    "targets": [],
+    "tests": ["CL4"],
+    "resolves": ["L3"]
+   }
+  ]
+ }
+}

@@ -1,0 +1,300 @@
+{
+ "paper_id": "jfec-nbag021",
+ "doi": "10.1093/jjfinec/nbag021",
+ "short": "Riemannian neural network (SPDNet for regression) with block-diagonal lag inputs and a geometric HAR for forecasting realized covariance matrices of 50 stocks",
+ "reading_record": "claude/reading_records/jfec-nbag021.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "ReSPDNet: SPDNet adapted to regression with multiple lagged SPD matrices as block-diagonal input, forecasting realized covariance matrices without arbitrary parametrisation",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.stationary"
+   ],
+   "datasets": [
+    "Lobster intraday prices, 50 largest US stocks, 2007-2021 (proprietary)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "GeoHAR: matrix-variate HAR using Frechet means (log-Euclidean or Procrustes) over 5 and 22 days as blocks of the network input (vocab proposal: manifold-valued time series forecasting, nearest EST.model)",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.computation"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.stationary",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Lobster intraday prices, 50 largest US stocks, 2007-2021 (proprietary)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Out-of-sample comparison by Frobenius, Euclidean and Procrustes losses with Model Confidence Set, regime split, and GMV portfolio evaluation",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "TEST.equivalence",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.stationary"
+   ],
+   "datasets": [
+    "Lobster intraday prices, 50 largest US stocks, 2007-2021 (proprietary)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Geometry-aware networks forecast realized covariance matrices more accurately than Cholesky FAVAR, GO-GARCH and random walk",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL2",
+   "text": "Training with a log-Euclidean loss gives better forecasts than training with MSE",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Block-diagonal lag input captures volatility long memory without parameter explosion",
+   "properties": [
+    "P.scalability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "GeoHAR trains much faster than the 10-lag network with similar accuracy",
+   "properties": [
+    "P.scalability"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Geometric methods deliver low-risk, low-turnover minimum variance portfolios",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL6",
+   "text": "Reported MCS p-values and text are internally consistent with the average losses",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No standard errors or paired tests for portfolio standard deviations and turnover",
+   "concerns": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L2",
+   "text": "MCS p-values do not line up with average losses and the inclusion cut-off is unclear; no multiplicity control across 15 models and 3 losses",
+   "concerns": [
+    "P.reporting",
+    "P.test_validity"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L3",
+   "text": "No theory for how block-diagonal input and BiMap layers represent lag dependence or long memory",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Training loss (log-Euclidean) differs from evaluation loss (Frobenius) while the target is a noisy proxy, confounding the loss comparison",
+   "concerns": [
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Single dataset of 50 large caps, one-step horizon, no timing results, no transaction costs",
+   "concerns": [
+    "P.generalizability",
+    "P.scalability"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L6",
+   "text": "Log-Euclidean Frechet mean cannot handle rank-deficient matrices without projection",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Prove that the first BiMap layer on a block-diagonal input equals the sum over lags of W_j R_{t-j} W_j', so layer 1 has no cross-lag interaction, and characterise the class of lag-dependence functions the full ReSPDNet can represent versus a matrix HAR",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Under a Wishart noise model for realized covariance around a latent spot covariance, derive the bias factor between the conditional mean (Frobenius-optimal) and expm of the conditional mean of logm (log-Euclidean-optimal) forecast as a function of intraday sample size and dimension, and simulate Frobenius, Euclidean and log-Euclidean losses",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulate the Model Confidence Set range-statistic procedure with 15 models and heavy-tailed, strongly correlated loss differences to show whether pMCS can be non-monotone in average loss, and quantify size under the bold 0.75 cut-off versus the standard level",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL6"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Derive the asymptotic variance of the annualised out-of-sample standard deviation and of the difference between two GMV strategies with 1023 daily returns and HAC dependence, and give a paired test for the Table 4 differences",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  }
+ ]
+}

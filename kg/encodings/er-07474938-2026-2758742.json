@@ -1,0 +1,261 @@
+{
+ "paper_id": "er-07474938-2026-2758742",
+ "doi": "10.1080/07474938.2026.2758742",
+ "short": "Bayesian copula model of four welfare attributes in HILDA with posterior probabilities of multidimensional stochastic dominance",
+ "reading_record": "claude/reading_records/er-07474938-2026-2758742.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Posterior probabilities of multivariate first- and second-order stochastic dominance and posterior index changes from a Bayesian mixture-marginal Gaussian copula model, with four-variate dominance conditions for three utility classes",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty",
+    "S.decision"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "COMP.mcmc",
+    "EST.model.mixture"
+   ],
+   "estimands": [
+    "E.inequality",
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.cardinal_scale",
+    "A.gaussian",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "HILDA survey 2001, 2010, 2015, 2019 (restricted)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Application to Australian well-being and multidimensional poverty, 2001 to 2019",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.mixture",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.inequality"
+   ],
+   "assumptions": [
+    "A.cardinal_scale"
+   ],
+   "datasets": [
+    "HILDA survey 2001, 2010, 2015, 2019 (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Posterior proportion of MCMC draws satisfying grid-based dominance conditions measures the probability of dominance and is more informative than frequentist tests",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Dominance conditions for welfare in four attributes under classes U1, U2 and U3 are sufficient for welfare ordering",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "proof",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Education and income improved strongly 2001 to 2010 while mental health declined after 2010, and four-dimensional dominance cannot be established",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Ordinal education and happiness are given cardinal meaning through a latent normal variable and category collapse; second-order results and the index depend on this scale",
+   "concerns": [
+    "A.cardinal_scale"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Each year is estimated independently and design features other than weights (clustering, panel overlap) are ignored",
+   "concerns": [
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "No calibration or simulation shows that posterior dominance probabilities behave well; priors, mixture size and grid are untested",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Gaussian copula implies no tail dependence, relevant for joint poverty results",
+   "concerns": [
+    "A.gaussian"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Show by theorem that first-order dominance of ordinal margins is invariant to monotone recoding of categories while second-order dominance and the average-of-normalised-codes index can reverse; quantify with a simulation how often the education and happiness SSD ordering flips across admissible category scores",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.inequality"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulate dependent panel waves from a known model and compare dominance probabilities obtained by independent per-year posteriors with those from a joint model that includes within-person dependence; report distortion of the three-state probabilities",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.inequality"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Monte Carlo study with known data-generating process measuring frequentist behaviour of the posterior dominance decision rule (probability threshold) under true dominance, true crossing and near-boundary cases, and its sensitivity to prior scale and number of mixture components",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.stability",
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.inequality"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Bound the error from checking dominance on a finite grid (Lipschitz or monotone-envelope bound for mixture cdfs) and give a Clopper-Pearson style bound for a zero proportion of draws satisfying joint four-attribute dominance",
+   "structure": [
+    "S.computation"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.inequality"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q5",
+   "text": "Compare joint left-tail poverty dominance probabilities under a Gaussian copula versus a t or Clayton copula fitted to the same simulated data to measure the effect of absent tail dependence",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.mixture"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.inequality"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

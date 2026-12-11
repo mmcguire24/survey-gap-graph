@@ -1,0 +1,313 @@
+{
+ "paper_id": "jbes-07350015-2026-2736042",
+ "doi": "10.1080/07350015.2026.2736042",
+ "short": "Autocovariance-based approximate factor model for functional time series with consistent selection of the number of factors and lags",
+ "reading_record": "claude/reading_records/jbes-07350015-2026-2736042.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Identification of loadings, factor dynamics and one-step population predictor of a functional time series from the cumulative autocovariance operator, with estimators at parametric rate (Theorem 1)",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.identifying_constraint",
+    "A.stationary"
+   ],
+   "datasets": [
+    "Human Mortality Database U.S. male log mortality curves (public)",
+    "Liu and Wu (2021) U.S. Treasury yield curves (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "MSE-based BIC-type and HQC-type information criteria that consistently select the number of factors and VAR lags jointly (Theorems 2 and 3)",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.stationary"
+   ],
+   "datasets": [
+    "Monte Carlo designs M1-M5 (simulated)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Forecasting applications to mortality and yield curves comparing the factor model with functional PCA, dynamic Nelson-Siegel and a random walk",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "EST.model.latent"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.stationary"
+   ],
+   "datasets": [
+    "Human Mortality Database U.S. male log mortality curves (public)",
+    "Liu and Wu (2021) U.S. Treasury yield curves (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Loadings, mean, autocovariance operators and eigenvalues are estimated at rate T^(-1/2)",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Penalised MSE criteria with penalty vanishing slower than 1/T select the true number of factors and lags with probability tending to one",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "BIC and HQC criteria select K and p well in finite samples",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Factor-based forecasts outperform PCA-based and Nelson-Siegel forecasts, and beat the random walk for short yield maturities",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "The number of factors needed for yield curve dynamics rises in periods of economic uncertainty",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Only consistency is established; no limiting distributions, confidence bands or tests for loadings and factors",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Factors are identified only up to projected noise and by a normalisation of loadings and eigenvalue ordering",
+   "concerns": [
+    "A.identifying_constraint",
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Selection results are asymptotic; finite-sample false selection is large for weak factors (M3, M4) and the dependence on the smallest eigenvalue is not quantified",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Forecast comparisons are point MSFE ratios with no equal-predictive-ability tests or multiplicity control, and the text claim about short maturities is not matched by every Table 3 entry",
+   "concerns": [
+    "P.test_validity",
+    "P.reporting"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L5",
+   "text": "Stationary VAR scores and a small q0 are assumed; sensitivity to q0, seasonality or persistent factors is not examined",
+   "concerns": [
+    "A.stationary"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Finite-sample bound on the probability of misselecting K under the BIC-type and HQC-type criteria as a function of T, the smallest eigenvalue lambda_K of D and the penalty rate; check against the M3 and M4 false-selection rates in Table 2",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Asymptotic normality of the sign-adjusted eigenfunction estimators and a pointwise confidence band for the loadings, via the perturbation expansion of the sample cumulative operator, with a simulation of its coverage",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Monte Carlo of K-hat and p-hat when the data have seasonal or persistent factors and q0=1 versus larger q0, showing when the cumulative operator misses factors",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.stationary"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Reanalysis of the public Liu-Wu yield data and HMD mortality data with the paper's rolling designs: Diebold-Mariano style equal-accuracy tests of factor versus PCA and random walk forecasts with Holm correction across horizon and maturity cells, and a recomputation of Table 3 entries against the text claim about short maturities",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Bound on the gap between the identified score F* and the true factor F when the error has a component in the factor space of variance sigma^2, and its effect on the one-step prediction error and on K selection",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}

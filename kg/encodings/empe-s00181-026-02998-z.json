@@ -1,0 +1,245 @@
+{
+ "paper_id": "empe-s00181-026-02998-z",
+ "doi": "10.1007/s00181-026-02998-z",
+ "short": "Single-indicator MIDAS and mixed-frequency VAR nowcasts of Swedish GDP growth with 36 monthly indicators, ranked by relative MSFE before and after the pandemic",
+ "reading_record": "claude/reading_records/empe-s00181-026-02998-z.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Pseudo real-time ranking of 36 monthly indicators for nowcasting Swedish GDP by pooled single-indicator MIDAS and MF-VAR forecasts, with subperiod comparison",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.stationary",
+    "A.gaussian",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "SCB and NIER Swedish monthly indicators and quarterly GDP, 1993-2026 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "24 of 36 indicators improve on the AR benchmark at all nowcast horizons in the pooled setup",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The set of strongly informative indicators differs between the pre-pandemic and the pandemic and post-pandemic periods",
+   "properties": [
+    "P.stability",
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Pooling forecasts across three models makes indicator assessment robust to model misspecification",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Reported relative MSFE tables are internally consistent across full-sample, subperiod and per-model tables",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No forecast-accuracy tests, standard errors or multiplicity control for screening 36 indicators across horizons and periods",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Final-vintage data and full-sample seasonal adjustment used instead of real-time vintages; ragged edge fixed at the latest vintage",
+   "concerns": [
+    "A.stationary",
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Top-five indicators are chosen on the evaluation sample itself, and pandemic-period ratios rest on 28 quarters",
+   "concerns": [
+    "P.generalizability",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Table 2 and Table 6 report different values for the same indicator, period and horizon, and backcast and nowcast columns look duplicated (vocab proposal: forecast evaluation, nearest EVAL.descriptive)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Recompute the pooled relative MSFE of each indicator from the public SCB/NIER series and apply Diebold-Mariano/Clark-West tests with a Romano-Wolf or SPA step-down over the 36 indicators, to count how many of the 24 remain significant at 5% family-wise",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Monte Carlo study of the sampling distribution of relative MSFE for a pure-noise indicator with 92 evaluation quarters (and 28 in the later subperiod): probability that at least one of 36 noise indicators beats the AR benchmark by 5% at all three nowcast horizons",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL1",
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Sensitivity of subperiod rankings to the pandemic: recompute relative MSFE leaving out 2020Q1 to 2020Q3 and with a trimmed squared-error loss, and test whether the change of the informative set between periods is larger than expected from rank reshuffling under the null",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "TEST.permutation"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.stationary"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Recursive top-five selection using only information available at each forecast date, compared with the fixed ex-post top-five of Table 3, to measure the selection bias in the reported 0.54 to 0.60 ratios",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.generalizability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Reconstruct Tables 2 and 6 from the same forecast error series and show which table is wrong or whether the column labels are shifted, checking that the horizon -1 and 3 columns in Tables 1, 2 and 5 are not duplicates",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}
