@@ -1,0 +1,299 @@
+{
+ "paper_id": "joe-jeconom-2026-106317",
+ "doi": "10.1016/j.jeconom.2026.106317",
+ "short": "PCA on h-step-ahead OLS forecast residuals of levels, giving common cyclical factors from mixed I(0)/I(1) panels without per-series transformation",
+ "reading_record": "claude/reading_records/joe-jeconom-2026-106317.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Method and consistency theory for PCA on estimated h-step forecast residuals of a mixed stationary and nonstationary panel",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.identifying_constraint"
+   ],
+   "datasets": [
+    "Simulated panels N=100 (synthetic)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Monte Carlo evidence on spurious factors and the IC_p2 factor count for different horizons h and sample sizes",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Simulated panels N=100 (synthetic)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Application to FRED-MD: business-cycle dating, outlier robustness including 2020, and pseudo-out-of-sample forecasts of inflation and industrial production",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.stationary"
+   ],
+   "datasets": [
+    "FRED-MD 2015:4 and 2024:12 vintages (public)",
+    "Chicago Fed National Activity Index (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "PCA on estimated h-step residuals consistently estimates the factors of the true cyclical components for stationary and I(1) series when N log^12(N)/T goes to 0",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The consistency result extends to I(d) with d of 2 or more and local-to-unity series",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "With about 50 years of data, h=24 residuals avoid spurious factors and give a reliable factor count",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The first PC of cyclical components agrees with NBER recessions better than McCracken-Ng and CFNAI, 99 percent at h=25",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "Cyclical PCs do significantly better than CFNAI at forecasting inflation and industrial production in 2015-2024",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Serial correlation induced by large h causes spurious factors and unreliable IC_p2 in samples under about 50 years",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Theorem 3 covers only d_i of 0 or 1 and requires N log^12(N)/T going to 0, far from the simulated N=100 and T of 100 to 1000",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Horizon h chosen to maximise agreement with NBER dates in-sample, no multiplicity control; forecast comparisons given without tests or standard errors",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "Possible typo in Table C2 PANIC stationary column and reliability statements stronger than the table supports",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulate the false-positive rate of IC_p2 on pure-noise and random-walk panels with h in {1,8,12,24} and T from 100 to 1000, and test whether replacing T by an effective sample size T/h (or using a variance correction for MA(h-1) residuals) restores the nominal zero-factor rate at T=400",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Prove that Assumption 4(ii) (small-ball tail of the minimum eigenvalue of Q_i) holds with c4 equal to 2 times the maximum d_i for I(2) series, extending Theorem 3 to d_i of 2, and state the resulting rate on N relative to T",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulate the factor-space error of the cyclical-component PCA as N grows with T fixed, and compare its decay with the N log^12(N)/T condition to check whether a weaker rate such as N/T suffices",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Recompute Table 3 from the public FRED-MD and CFNAI series with Clark-West tests for nested models and a Holm correction across the 36 horizon-sample cells, to check whether the improvement over CFNAI in 2015-2024 is statistically supported",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.classical",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Select h by rolling-origin out-of-sample NBER agreement, or by a permutation null for the maximum agreement over h from 1 to 36, to measure how much of the 99 percent at h=25 is selection of the best horizon",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.permutation",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

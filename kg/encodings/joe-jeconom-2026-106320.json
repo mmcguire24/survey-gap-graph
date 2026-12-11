@@ -1,0 +1,333 @@
+{
+ "paper_id": "joe-jeconom-2026-106320",
+ "doi": "10.1016/j.jeconom.2026.106320",
+ "short": "Sieve-IVX Wald tests and bootstrap uniform bands for time-varying predictive regression with persistent predictors",
+ "reading_record": "claude/reading_records/joe-jeconom-2026-106320.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Sieve-IVX estimator and pointwise Wald and specification tests with pivotal chi-square limits for time-varying slopes with mixed-root predictors",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty",
+    "S.decision"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.aggregate"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.association",
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.stationary"
+   ],
+   "datasets": [
+    "Welch and Goyal (2008) S&P 500 predictors 1952-2019 (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Sieve score bootstrap sup-t uniform test and bands for time-varying predictability through the IVX-g model",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty",
+    "S.decision"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.gaussian"
+   ],
+   "datasets": [
+    "Simulated predictive regressions, T = 200 (synthetic)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Asymptotic power deficiency of OLS-Wald and IVX-Wald against mean-zero time-varying slopes",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Simulated predictive regressions (synthetic)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Pointwise Sieve-IVX-Wald statistic has a pivotal chi-square null limit regardless of predictor persistence",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Sieve-IVX tests control size and retain power in finite samples",
+   "properties": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Bootstrap Sieve-IVX sup-t band has asymptotically exact uniform size and coverage over [0,1]",
+   "properties": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "OLS-Wald and IVX-Wald have negligible power against mean-zero time-varying slopes",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "Uniform bands reduce false findings of predictability in S&P 500 returns and show episodic predictability",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL6",
+   "text": "Reported empirical tables and text agree on which predictors are significant",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Pointwise Sieve-IVX-Wald over many grid points is oversized and no multiplicity control is applied across predictors and grid points",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Uniform theory assumes homoskedastic errors and the null b=0, with bands not valid as confidence bands for b under alternatives",
+   "concerns": [
+    "P.coverage",
+    "A.correct_spec"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Data-dependent basis dimension k and rate conditions (k squared over root T small) are not covered by the theory at T = 200",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Text, significance stars and table columns disagree in several empirical tables",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Finite-sample power of IVX-Wald against mean-zero slopes is far above the asymptotic value, with no finite-T characterisation",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C3"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Holm and Bonferroni corrections, and the max-type bootstrap over the same grid, applied to the pointwise Sieve-IVX-Wald p-values: simulate familywise size against the number of grid points d (from 5 to 160) at T = 200",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Reanalysis of the published Table 4 to 9 statistics: recompute chi-square p-values and star levels for each degree of freedom, then apply Benjamini-Hochberg across 11 predictors and 5 grid points to list findings that survive",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.reporting",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL6",
+    "CL5"
+   ],
+   "resolves": [
+    "L4",
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Monte Carlo of the bootstrap sup-t size under GARCH(1,1) errors (violating Assumption 7), T in 100, 200, 800, varying k and gamma, and with cross-validated k",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2",
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Closed-form finite-T noncentrality of the IVX-Wald statistic under b(t/T) = delta cos(2 pi t/T)/sqrt(T), with an expansion in 1/T showing why power is 0.258 rather than 0.05 and how it scales with delta",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Coverage of the IVX-g sup-t band for the true b(r) under non-null time-varying slopes: simulate and, if undercovering, derive a bias-corrected band with an explicit bound on the coverage gap",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}

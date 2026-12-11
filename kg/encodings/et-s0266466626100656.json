@@ -1,0 +1,264 @@
+{
+ "paper_id": "et-s0266466626100656",
+ "doi": "10.1017/s0266466626100656",
+ "short": "Bayesian decision analysis of pseudo-true values in misspecified linear minimum-distance models, with a rotation-invariance class of priors and an interval with exact ex-ante coverage",
+ "reading_record": "claude/reading_records/et-s0266466626100656.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Characterise priors (rotation invariance on the misspecification vector) under which the minimum-distance objective is a sufficient statistic, and prior sequences under which posteriors concentrate on the pseudo-true value; show the concentration is fragile",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "THEORY.decision",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C2",
+   "text": "Confidence interval centred at the pseudo-true value with width proportional to the square root of the population J-statistic and exact ex-ante coverage under every rotation-invariant prior, with finite-sample and local-misspecification extensions",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.variance",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.correct_spec"
+   ],
+   "datasets": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The minimum-distance objective is sufficient for decisions if and only if the prior on misspecification is rotation invariant",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Posteriors concentrate on the pseudo-true value only for thin-tailed priors with vanishing misspecification, and concentration fails under arbitrarily small contamination when J is positive",
+   "properties": [
+    "P.consistency",
+    "P.stability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The J-scaled t interval has correct average coverage under every prior satisfying the assumptions, with no bound on the size of misspecification",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The norm-bound identified set narrows as the J-statistic grows whereas the proposed interval widens",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Coverage is ex-ante under the prior; for fixed true parameter and distribution coverage is zero or one, and no frequentist guarantee is given",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Independence of the misspecification from X(P), conditional mean zero and rotation invariance relative to the weighting matrix are untested modelling assumptions",
+   "concerns": [
+    "A.correct_spec",
+    "A.gaussian"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Finite-sample and local-misspecification extensions need sampling noise plus misspecification to be rotation invariant, which excludes general heteroskedastic or design-weighted sampling error",
+   "concerns": [
+    "A.independent_units",
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Interval is degenerate when J is zero and undefined in the just-identified case, and no simulation or application is reported",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Closed-form frequentist coverage of the J-scaled t interval at a fixed (P, theta) as a function of the ratio of the undetectable to the detectable misspecification component, with its supremum and infimum over directions of eta at fixed norm",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.decision",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Monte Carlo check of exact ex-ante coverage under normal, multivariate t and power-law priors on eta, and of the limiting t posterior for small scale c, across degrees of over-identification",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2",
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Coverage of the finite-sample interval when sampling noise has covariance not proportional to the inverse weighting matrix (design effects, clustering), and a corrected width or weighting matrix restoring ex-ante coverage",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Quantitative bound on how small the contamination weight phi and the scale c can be before concentration on the pseudo-true value fails, as a function of J and the tail index of the prior",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q5",
+   "text": "Sensitivity of interval length and coverage to the choice of weighting matrix (TSLS versus efficient) in the linear IV example when eta depends on the first stage, violating independence from X(P)",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}

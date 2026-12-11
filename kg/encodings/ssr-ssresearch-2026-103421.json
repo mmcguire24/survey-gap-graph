@@ -1,0 +1,260 @@
+{
+ "paper_id": "ssr-ssresearch-2026-103421",
+ "doi": "10.1016/j.ssresearch.2026.103421",
+ "short": "Observational CILS4EU analysis of gender gaps in leisure association participation by origin-country, parental and peer gender values, with mediation",
+ "reading_record": "claude/reading_records/ssr-ssresearch-2026-103421.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Estimates gender gaps in association participation by origin-country gender traditionalism, parental values and peer values using CILS4EU linked to V-Dem",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.impute"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.correct_spec",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "CILS4EU wave 1 (registered access)",
+    "V-Dem women civil society participation index (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Mediation decomposition of the origin-country effect on girls' participation through parental gender values",
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.probability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.decomposition",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.unconfounded",
+    "A.truthful_reports",
+    "A.invariance"
+   ],
+   "datasets": [
+    "CILS4EU wave 1 (registered access)",
+    "V-Dem women civil society participation index (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Gender gap in participation is 31 percentage points for girls from high-traditionalism origins versus around 10 percentage points from low-traditionalism origins",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "About 35 percent of the high-versus-low origin-country difference in girls' participation is mediated by parents' gender values, with the rest direct",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Peer-environment gender values do not moderate the effect of parental gender values, so influences are additive",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Traditional peer environments lower girls' participation net of parental values",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Mediation relies on unverified sequential ignorability for parental gender values; no sensitivity analysis",
+   "concerns": [
+    "A.unconfounded"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Parental gender values are a noisy scale and the peer mean rests on high parental nonresponse; measurement error and imputation not assessed",
+   "concerns": [
+    "A.truthful_reports",
+    "A.ignorable"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Interaction null for parents x peers has no power or equivalence assessment and no multiplicity control across hypotheses",
+   "concerns": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Clustering and weighting for a school-based oversampled design are not matched to the origin-country clustering of standard errors",
+   "concerns": [
+    "A.independent_units",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation and closed-form bounds of the mediated share when parental gender values contain classical measurement error of reliability near 0.78 and a confounder of mediator and outcome of varying strength; derive the attenuation of the indirect share and a sensitivity curve around the reported 35 percent",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.unconfounded",
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1",
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Minimum detectable interaction and TOST equivalence bounds for the parents x peer-environment coefficient with N = 3,540, intra-school correlation and country-level clustering, using the reported standard errors of about 0.9 to 1.0",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of coverage of origin-country-clustered standard errors versus school-clustered, two-way clustered and wild cluster bootstrap intervals in a school-based oversampled design with a tercile country exposure and 144 origin countries with highly unequal cluster sizes",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Bias of a school-track mean of parent reports used as a peer-norm proxy under parental unit nonresponse MAR versus MNAR, including mechanical inclusion of the own parent; derive the bias of the peer-by-gender interaction",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "EST.partialid",
+    "EST.impute"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}
