@@ -6079,6 +6079,46 @@
     "G4|Factor models for panels and time series for Arbitrary identifying constraint or normalisation",
     "G4|Panel-data estimators (fixed effects, dynamic panels, interactive effects) for Consistency / posterior concentration"
    ]
+  },
+  {
+   "reason": "solved",
+   "note": "Non-identification of the matrix square root of H_t for non-spherical shocks is shown in the source paper itself; the CoVaR ambiguity follows directly",
+   "leads": [
+    "G1|DCC-GARCH CoVaR forecasts are ambiguous because the square root of H_t is not identified for non-spherical shocks"
+   ]
+  },
+  {
+   "reason": "empirical",
+   "note": "Performance, robustness and design claims of single papers (ECP robustness to n, MIO versus fused LASSO, LLM association persistence, hyperparameter stability, as-good-as-random line of contact)",
+   "leads": [
+    "G1|The ECP is robust to sample size, unlike tests",
+    "G1|The MIO estimator needs weaker assumptions than the fused LASSO of Qian and Su (2016) and avoids shrinkage bias and multi-step selection",
+    "G1|The associations persist across temperature, label order and a debiasing instruction",
+    "G1|The automated hyperparameter procedure is stable across the DGPs tried",
+    "G1|The line of contact is as good as random and divides otherwise smooth pre-war outcomes"
+   ]
+  },
+  {
+   "reason": "textbook",
+   "note": "HAC inference and specification tests under nonstationarity or dependence, and spatial random-effects models against independence, are standard (Newey-West 1987; Andrews 1991; Conley 1999; Cressie 1993)",
+   "leads": [
+    "G4|Spatial and spatio-temporal random-effects or smoothing models for Independent observations (no interviewer/cluster effects)",
+    "G4|Robust model-based standard errors (HAC, cluster-robust, wild bootstrap) for Stationary, weakly dependent time series",
+    "G4|Specification and goodness-of-fit tests for Stationary, weakly dependent time series"
+   ]
+  },
+  {
+   "reason": "method-transfer artifact",
+   "note": "Method and property co-occur in a source question and unrelated target papers; no anchor states a gap for the targets (spatial smoothing against overlap or SRS, robust SEs against ground truth, mixture models for misreporting, optimal design, forecast evaluation, specification tests)",
+   "leads": [
+    "G4|Specification and goodness-of-fit tests for Independent observations (no interviewer/cluster effects)",
+    "G4|Robust model-based standard errors (HAC, cluster-robust, wild bootstrap) for Validity against ground truth",
+    "G4|Optimal design for Selection mechanism stable over time",
+    "G4|Spatial and spatio-temporal random-effects or smoothing models for Overlap / positivity",
+    "G4|Spatial and spatio-temporal random-effects or smoothing models for Simple random sampling design",
+    "G4|Mixture / contamination models for Respondents report accurately (no misreporting or response error in answers)",
+    "G4|Forecast evaluation (out-of-sample loss, Diebold-Mariano, model confidence set) for Consistency / posterior concentration"
+   ]
   }
  ],
  "value_rubric": {
