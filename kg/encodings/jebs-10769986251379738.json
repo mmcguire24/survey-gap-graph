@@ -1,0 +1,298 @@
+{
+ "paper_id": "jebs-10769986251379738",
+ "doi": "10.3102/10769986251379738",
+ "short": "Infinitesimal jackknife standard errors for AL-based Bayesian quantile regression, with a cluster version, evaluated by simulation and on Engel and Project STAR data",
+ "reading_record": "claude/reading_records/jebs-10769986251379738.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Single-MCMC-run IJ standard errors for AL-likelihood Bayesian quantile regression with independent data, robust to the arbitrary scale parameter sigma",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.quantile",
+    "COMP.mcmc",
+    "EST.variance.robust"
+   ],
+   "estimands": [
+    "E.distribution",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Engel food expenditure data, 235 households (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Cluster-level IJ standard errors for marginal quantile regression, compared with Hagemann's cluster gradient bootstrap",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.quantile",
+    "EST.variance.robust",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.distribution",
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Project STAR (public)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Evidence that Yang et al. adjusted SEs depend on sigma in finite samples and that the posterior mean of the intercept is biased at extreme quantiles with large sigma",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EVAL.simulation",
+    "EST.quantile"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.gaussian"
+   ],
+   "datasets": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Model-based posterior SDs with an arbitrary fixed sigma give invalid uncertainty, as much as 300% too large in the simulated range",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "IJ standard errors have relative error near zero regardless of sigma and near-nominal coverage except at extreme quantiles with large sigma",
+   "properties": [
+    "P.coverage",
+    "P.stability"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Cluster IJ standard errors perform like the clustered gradient bootstrap for J = 50 and J = 100",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Undercoverage at extreme quantiles with large sigma is caused by skewness of the posterior and bias of the posterior mean",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No theoretical result for IJ validity under the AL working likelihood; justification is by citation to the general Bayesian IJ and by simulation",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "With J = 10 clusters no method gives reliable coverage at extreme quantiles; no small-sample correction for the cluster IJ is offered",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Independence of units or clusters is assumed; no survey weights, strata or unequal selection probabilities are handled",
+   "concerns": [
+    "A.independent_units",
+    "A.srs"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Posterior-mean bias at extreme quantiles with large sigma is shown only empirically; no analytic characterisation",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L5",
+   "text": "Only 100 replications per condition and no summary of Monte Carlo uncertainty across the many cells",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Design-consistent version of the cluster IJ variance for a survey-weighted AL (check-loss) Bayesian quantile regression under a stratified two-stage design: define weighted influence scores for PSUs, show it coincides asymptotically with the with-replacement linearization variance of the weighted Koenker-Bassett estimator (sparsity-based sandwich), and run a simulation (finite population with strata, PSU clustering, unequal weights; vary number of PSUs per stratum and weight variability; measure relative error and 90% coverage)",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EST.quantile",
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.independent_units",
+    "A.srs"
+   ],
+   "targets": [
+    "E.distribution"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "CL3 and the claim that cluster IJ matches the clustered bootstrap are shown only for unweighted iid clusters; student growth percentiles and assessment quantile regressions come from weighted stratified cluster samples, where an unweighted IJ would misstate uncertainty.",
+   "known": "Weighted quantile regression linearization and replicate-weight variances exist (Binder 1983; Shao 1994 for jackknife with strata) and Bayesian pseudo-posterior with survey weights is developed by Williams and Savitsky (2021); the IJ with weights and stratification for AL posteriors is not covered."
+  },
+  {
+   "id": "Q2",
+   "text": "Asymptotic equivalence theorem: for the AL working posterior with fixed sigma and flat or proper prior, show that n times the IJ variance converges to the Koenker-Bassett sandwich tau(1-tau) D1^{-1} D0 D1^{-1} (iid and cluster-sum versions) under the usual conditional-density conditions, and give the rate and the first-order correction that explains dependence on sigma",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.quantile"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.coverage",
+    "P.characterization"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.distribution"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL2 (relative error near zero at every sigma) is supported only by 100-replication simulations; a theorem would show whether it holds for all sigma and n or fails for particular combinations such as tau = 0.9 with sigma = 10.",
+   "known": "Sriram (2015) and Yang et al. (2016) give the asymptotic normality of the AL posterior and the sandwich form; Giordano and Broderick (2024) give IJ consistency under smoothness conditions that the nonsmooth check loss does not obviously meet."
+  },
+  {
+   "id": "Q3",
+   "text": "Small-sample correction of the cluster IJ variance: simulation and derivation of a degrees-of-freedom or bias-reduced (CR2-type) adjustment and t reference for J in {10, 20, 50}, using the paper's Hagemann design, measuring coverage of 90% intervals and the relative error of the variance by tau",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance.robust",
+    "EST.quantile"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.distribution"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The authors recommend against all methods at extreme quantiles when J = 10; a corrected IJ could restore coverage for the few-cluster designs common in school-based and area-clustered surveys, changing CL3 from J of 50 and above to small J.",
+   "known": "Cluster-robust small-sample fixes are standard for linear models (Bell and McCaffrey 2002; Imbens and Kolesar 2016) and for quantile regression by wild gradient bootstrap (Hagemann 2017); not applied to Bayesian IJ."
+  },
+  {
+   "id": "Q4",
+   "text": "Closed-form or expansion for the posterior mean minus posterior mode of the intercept under the AL likelihood with fixed sigma as a function of tau, sigma and sample size (Laplace expansion with third derivative), and a decision rule for choosing sigma or using the posterior median so that bias is below a fraction of the IJ SE",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.stability",
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "CL4 explains the undercoverage of IJf at tau 0.1 or 0.9 with sigma 5 or 10 (bias for beta of 0.2 against an IJf SE of 0.09) only by an informal skewness argument; a bound would show when the posterior mean can be trusted and whether reporting the mode removes the problem.",
+   "known": "Sriram et al. (2013) prove posterior consistency of the AL point estimate and Lee (2020) reports the bias numerically; no expansion of the mean-mode gap is given."
+  }
+ ]
+}

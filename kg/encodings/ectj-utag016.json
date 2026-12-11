@@ -1,0 +1,261 @@
+{
+ "paper_id": "ectj-utag016",
+ "doi": "10.1093/ectj/utag016",
+ "short": "Closed-form CDF-based estimator for panels with attrition and a refreshment sample under a separable cumulative-selection assumption",
+ "reading_record": "claude/reading_records/ectj-utag016.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Identification of the joint distribution in closed form under separability of the cumulative selection probability, and a tuning-free plug-in estimator with bootstrap inference",
+   "error_source": [
+    "REP.nonresponse.attrition",
+    "REP.integration"
+   ],
+   "structure": [
+    "S.identification",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.multisource",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.selection",
+    "EST.panel",
+    "COMP.asymptotic",
+    "EST.variance"
+   ],
+   "estimands": [
+    "E.parameter",
+    "E.distribution"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.srs"
+   ],
+   "datasets": [
+    "Understanding America Study waves 14 and 15 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Under Assumption 1 the joint CDF is identified in closed form from the stayers, wave-1 sample and refreshment sample",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The estimator is consistent, root-n asymptotically normal and the nonparametric bootstrap is valid",
+   "properties": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The estimator performs well in simulations with near-nominal bootstrap coverage",
+   "properties": [
+    "P.efficiency",
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Estimation is tuning-free and scalable to high-dimensional covariates",
+   "properties": [
+    "P.scalability",
+    "P.stability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Link function G is assumed known and the effect of misspecification is not analysed in the main text",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Assumption 1 is on the cumulative selection probability, is hard to interpret and has no stated specification test",
+   "concerns": [
+    "A.identifying_constraint"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Simple random sampling assumed: no survey weights, clustering or stratification, and the UAS application does not discuss weights",
+   "concerns": [
+    "A.srs",
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "In sparse cells at the smaller sample size the estimator has larger RMSE than the naive one, and interval coverage departs from nominal in both directions, while the text summarises performance as good",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Refreshment sample assumed a random draw from the wave-2 population; two-wave design only; age term collinear with time effect in the application",
+   "concerns": [
+    "A.stationary"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Survey-weighted version of the closed-form estimator: replace the empirical CDFs by Hajek-weighted CDFs from a stratified clustered panel and a separately designed refreshment sample, derive consistency and the linearized variance of theta-hat, and show validity of the Rao-Wu rescaled bootstrap; verify by simulation with clustered attrition, varying design effect and the weight variability of the refreshment sample, and measuring bias and coverage",
+   "structure": [
+    "S.uncertainty",
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.nonresponse.attrition",
+    "REP.integration"
+   ],
+   "uses": [
+    "EST.variance",
+    "EST.weight"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.srs",
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The bootstrap validity result (CL2) and the near-nominal coverage in Tables 1 and 2 are shown only for i.i.d. sampling, while the application uses the UAS, a weighted probability panel; with design effects the reported standard errors 0.209 and 0.002 may be too small.",
+   "known": "Weighted ECDFs and Rao-Wu bootstrap are standard for design-based inference (Rao and Wu 1988; Sarndal et al. 1992), and attrition weighting with refreshment samples exists in panel practice (Deng et al. 2013), but the closed-form identification map under complex designs has not been analysed."
+  },
+  {
+   "id": "Q2",
+   "text": "Asymptotic bias of theta-hat when the true selection link G0 differs from the assumed G, as a closed-form functional of (G0,G,k1,k2), with the class of selection mechanisms for which the bias is zero, and a simulation in the discrete DGP varying G0 among logit, probit and cloglog at fixed attrition rate",
+   "structure": [
+    "S.robustness",
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse.attrition"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The paper treats the choice of link as not critical (a footnote) and fixes the logistic link in both simulations and the application, so the estimates 0.347 and -0.003 and the 70% attrition simulation inherit whatever bias a wrong link produces.",
+   "known": "Insensitivity to link choice is argued informally (Little and Wu 1991; Hirano et al. 2001); the paper states a formal comparison of selection classes is outside its scope."
+  },
+  {
+   "id": "Q3",
+   "text": "Characterize the testable implications of Assumption 1 given the three observable CDFs (stayer joint CDF and the two marginals): show whether the model is just-identified or imposes restrictions (nonnegativity of implied jumps, monotonicity of F-hat), and derive a bootstrap test based on the minimum estimated jump size with its size and power in the discrete DGP when selection depends on an interaction of Z1 and Z2",
+   "structure": [
+    "S.identification",
+    "S.decision"
+   ],
+   "error_source": [
+    "REP.nonresponse.attrition"
+   ],
+   "uses": [
+    "TEST.specification",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "If Assumption 1 has no testable implication, CL1 identification cannot be checked by users, and the estimates in Table 3 rest on an untestable restriction; if negative jumps are informative, the finite-sample negativity the paper dismisses becomes a diagnostic.",
+   "known": "Hirano et al. (2001) discuss that additive nonignorability is just-identifying with refreshment samples; no test for the cumulative-link assumption of this paper is given."
+  },
+  {
+   "id": "Q4",
+   "text": "Transfer question: a delta-method expansion of the MSE of theta-hat in the discrete DGP showing how variance scales with the number of support points m, the attrition rate and the ratio nr/n1, together with a decision rule (coarsening of Z or shrinking toward the naive estimator) that guarantees MSE no larger than the naive estimator; evaluated by simulation over m, n and attrition rate for a categorical survey panel with refreshment cohort",
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.nonresponse.attrition"
+   ],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "Table 1 reports rmse 0.494 for the proposed estimator against 0.428 for the naive one at m=10 and n1=nr=1000, so the claim of good performance (CL3) holds only when the sample is large relative to the number of cells; a rule would tell survey users with categorical panel outcomes when to use it.",
+   "known": "Variance inflation from cell sparsity under raking and calibration is known (Deville and Sarndal 1992; Little and Wu 1991), and a debiased raking estimator exists for the same setting (Franguridi et al. 2026), but no MSE comparison with this closed-form estimator is given."
+  }
+ ]
+}

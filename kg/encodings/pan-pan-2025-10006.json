@@ -1,0 +1,190 @@
+{
+ "paper_id": "pan-pan-2025-10006",
+ "doi": "10.1017/pan.2025.10006",
+ "short": "Annotated page images, an object detector and OCR extract agenda items from city council minutes",
+ "reading_record": "claude/reading_records/pan-pan-2025-10006.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Workflow for structured text extraction with Label Studio, a Fast R-CNN detector and Tesseract OCR, validated on agenda items from five city councils",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.admin"
+   ],
+   "methods": [
+    "EST.model.ml",
+    "EST.text"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.no_classification_error"
+   ],
+   "datasets": [
+    "City council meeting minutes, five California cities (public)",
+    "Legistar agenda items (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The method accurately identifies agenda items and captures their text",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The method is over 30 times faster than hand coding",
+   "properties": [
+    "P.scalability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Annotating more than two meetings per year brings no benefit",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Only precision of detection is reported; missed items (recall) and the effect of extraction error on item totals are not assessed, and no uncertainty is given",
+   "concerns": [
+    "P.classification_error",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Text similarity is computed only for matched items and ground truths (Legistar, hand coding) are treated as error-free",
+   "concerns": [
+    "A.no_classification_error",
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "A model is trained per city and formatting is assumed stable over time; no check of format drift",
+   "concerns": [
+    "A.stationary",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Estimator of the total number of items in a corpus of meetings, correcting detector error (false detections and misses) with a random validation sample of meetings hand-coded; give a difference estimator with a cluster (meeting-level) variance estimator and show by simulation (items per meeting varying, detection and miss rates varying by meeting) that it is unbiased and covers nominally while the raw extracted count is biased",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL1 rests on precision between 0.77 and 0.98 across cities with no recall or intervals; the answer shows how far extracted counts can be from true totals and with what uncertainty.",
+   "known": "Design-based supervised learning with a random validation sample corrects annotation error in downstream estimates (Egami et al. 2023), and difference estimators are standard (Sarndal, Swensson & Wretman 1992); it has not been worked out for detector-based extraction counts clustered in documents."
+  },
+  {
+   "id": "Q2",
+   "text": "Transfer to survey data capture: for scanned paper questionnaires or administrative forms read by a detection-plus-OCR pipeline, derive the bias of estimated category prevalences when field-level extraction errors are misclassification, and a correction from a double-keyed random subsample (misclassification matrix with its variance under a clustered design with weights)",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.mode"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.weight"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.no_classification_error",
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The paper's text similarity scores (for example Levenshtein 0.64 for Santa Rosa and 0.96 for Visalia) are computed on matched items only; a survey using this pipeline needs to know how errors of this size move published shares.",
+   "known": "Misclassification-adjusted proportions from validation data are known (Buonaccorsi 2010; Forman 2008 for classify-and-count), but not for detector-OCR output with errors clustered by form and weighted samples."
+  },
+  {
+   "id": "Q3",
+   "text": "Acceptance-sampling rule for monitoring extraction quality over time: the number of documents per period to hand-audit so that a drop in precision from a baseline to a lower level is detected with stated error rates, with a sequential or CUSUM variant, evaluated by simulation of format drift (a change in layout at a random date) with items clustered in documents",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.design",
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.stationary"
+   ],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "CL3 says two annotated meetings per year suffice; if layouts drift, precision could fall to the Santa Rosa level of 0.77 undetected without an audit rule.",
+   "known": "Acceptance sampling and CUSUM quality control are classical (Wald 1945; Page 1954), but not tied to document extraction with clustering by meeting or to survey data-capture verification."
+  }
+ ]
+}

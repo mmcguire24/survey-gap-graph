@@ -1,0 +1,220 @@
+{
+ "paper_id": "pan-pan-2026-10037",
+ "doi": "10.1017/pan.2026.10037",
+ "short": "Mixture IRT roll-call model with member-specific protest-vote probability, giving adjusted ideal points for the U.S. House 1887-2022",
+ "reading_record": "claude/reading_records/pan-pan-2026-10037.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Roll-call spatial model with member-specific protest-voting probability for majority members on near-unanimous-majority votes, fitted by weighted EM",
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "structure": [
+    "S.latent"
+   ],
+   "regime": [
+    "R.admin"
+   ],
+   "methods": [
+    "EST.model.mixture",
+    "EST.model.latent"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.unidimensional",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "U.S. House roll-call votes 1887-2022 (public)",
+    "CF campaign-finance ideology scores (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Adjusted ideal points match qualitative knowledge and correlate more with campaign-finance scores than standard IRT scores in 20 of the 21 Congresses",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Protest voting is not another ideological dimension and cannot be recovered by higher-dimensional models",
+   "properties": [
+    "P.unidimensionality"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Results do not depend on the 90% cohesion threshold between 70% and 95%",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Protest-eligibility depends on the realised votes (90% of the caucus voting yea), an outcome-dependent condition not analysed formally",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No uncertainty is reported for ideal points, protest propensities or the correlation differences used as validation",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Identification of protest propensity separately from ideal point relies on functional form and is not examined",
+   "concerns": [
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Supplementary Material holding the downstream and robustness results was not available in the text",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Identification of the protest-mixture model: conditions on discrimination parameters, number of eligible roll calls and the logistic link under which (x_i, rho_i) are point identified, and a simulation design (DGP with known rho_i and extreme members; vary discrimination, number of eligible votes, true rho) measuring bias and rank error of x_i against the standard model",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "uses": [
+    "EST.model.mixture",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The adjusted placement of the Squad as 6 of the 7 most liberal members versus the 56th to the 187th rank under the standard model depends on rho_i being separable from x_i rather than a functional form artefact.",
+   "known": "The three-parameter IRT model with guessing is known to be weakly identified without strong data (Birnbaum 1968; San Martin et al. 2006); the member-level, eligibility-restricted version here has not been analysed."
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation of selection bias from defining protest eligibility by realised caucus cohesion: DGP with sincere voting plus known protest at rate rho, majority sizes around 250, vary the cohesion threshold, rho and ideological spread; measure bias of x_i, rho_i and spurious protest detection",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.sensitivity"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The claim of no substantial difference for thresholds between 70% and 95% and the figure of 27.4% of bills with possible protest votes both depend on this outcome-dependent condition being harmless.",
+   "known": "The authors argue weak conditioning for caucuses above 200 members and show empirical robustness to threshold; no formal or simulated bias analysis is given (the Supplementary Material was not seen)."
+  },
+  {
+   "id": "Q3",
+   "text": "Variance estimation for adjusted ideal points and protest propensities from the weighted EM (observed-information or parametric bootstrap by Congress), with a simulation of coverage and a paired-bootstrap test that the correlation with CF scores differs between adjusted and standard scores",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EST.model.mixture"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The headline validation, higher correlation with CF scores in 20 of the 21 Congresses, and the Squad ranking have no stated uncertainty, so small gaps cannot be separated from noise.",
+   "known": "Ideal-point uncertainty is standard in Bayesian IRT (Clinton, Jackman and Rivers 2004) and bootstrap for NOMINATE exists (Lewis and Poole 2004); not done for this mixture or for the dependent correlation comparison."
+  },
+  {
+   "id": "Q4",
+   "text": "Transfer to survey scales: show that a respondent-specific contamination rate, applied to items where the majority answer is near-unanimous, is identified in a 2PL scale score, and use simulation (DGP with careless or protest responding correlated with the trait; vary contamination share and correlation with trait) to compare bias of trait scores and of scale-regression coefficients from standard 2PL versus the mixture-adjusted model",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "uses": [
+    "EST.model.mixture",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.unidimensional",
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [],
+   "stakes": "The paper finds the standard model biased when contamination correlates with extremity (the 0.80 correlation in the 58th Congress); the same bias would affect survey scale scores whose low-quality responding is related to the trait.",
+   "known": "Mixture and person-fit approaches to careless responding exist (Ulitzsch et al. 2022; Meade and Craig 2012); a member-level contamination rate triggered only on near-consensus items has not been examined for survey scales."
+  }
+ ]
+}

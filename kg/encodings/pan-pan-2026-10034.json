@@ -1,0 +1,330 @@
+{
+ "paper_id": "pan-pan-2026-10034",
+ "doi": "10.1017/pan.2026.10034",
+ "short": "Dynamic ordered probit with correlated shocks and person factors for stability and constraint among ordinal political attitudes in BESIP and GSS panels",
+ "reading_record": "claude/reading_records/pan-pan-2026-10034.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Joint dynamic ordered-choice model for multiple attitudes with exponentially decaying shock correlations that handle unequal interview gaps, two person factors, and variance decomposition and influence measures",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.latent",
+    "S.identification"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.panel",
+    "EST.model.latent",
+    "EST.model.timeseries"
+   ],
+   "estimands": [
+    "E.parameter",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.identifying_constraint",
+    "A.independent_units",
+    "A.invariance"
+   ],
+   "datasets": [
+    "British Election Study Internet Panel 2014-2019 (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Application to GSS rotating panels: party and ideological identification are stable, issue attitudes unstable, party identification most influential",
+   "error_source": [
+    "MEAS.instrument",
+    "REP.nonresponse.attrition"
+   ],
+   "structure": [
+    "S.descriptive",
+    "S.latent"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.panel",
+    "EST.model.latent"
+   ],
+   "estimands": [
+    "E.parameter",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "General Social Survey rotating panels (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "All BESIP attitudes are stable: own shocks have half-lives below five weeks and most variance comes from observables and wave effects",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Zero contemporaneous shock correlation identifies the direction of causation between attitudes; internal efficacy is more influential on civic duty than the reverse",
+   "properties": [
+    "P.identifiability",
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Own shocks reflect measurement error, consideration-pool change and differential item functioning, so GSS issue attitudes may not be truly held",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Time-specific effects (about a third of variance in BESIP) reflect real events such as referendums and scandals",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Party identification is the most influential attitude in the GSS system, mainly through ideological identification",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Identification of spillover direction relies on an untestable zero contemporaneous shock correlation; alternatives not estimated",
+   "concerns": [
+    "A.identifying_constraint"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No weights, clustering, panel attrition or opt-in selection in the likelihood or standard errors",
+   "concerns": [
+    "A.ignorable",
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Thresholds constant over waves, so wave-level response-behaviour shifts are confounded with time-specific effects; measurement error not separated from transitory shocks",
+   "concerns": [
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Reporting inconsistencies: table notes cite a COVID footnote for half-life details; GSS volatile-share range differs between text and Table 7; table column orders differ",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Normal random factors independent of covariates, with party affiliation treated as exogenous regressor",
+   "concerns": [
+    "A.gaussian"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Identification and bias when the shock process is latent persistent AR plus an i.i.d. measurement-error nugget: derive the correlation function of latent errors observed at irregular gaps, state when nugget and persistence are separately identified when the model imposes unit-variance with no nugget, and simulate (ordinal items, gaps of 1 to 6 months, nugget share varied from 0 to 50%) the bias of rho, half-lives and own-shock variance shares",
+   "structure": [
+    "S.identification",
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.panel"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1",
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "Half-lives such as 0.424 and 1.076 months and the reading that transitory shocks hint at measurement error change if a nugget is absorbed into the decaying shock correlation; stability and instability conclusions for the GSS issue attitudes (63.2% to 86.1% of variance from shocks and spillovers) depend on it.",
+   "known": "Measurement error versus true change in panel data is classically separated by quasi-simplex models (Heise 1969; Wiley and Wiley 1970), which need three waves and are not combined with ordinal probit and cross-attitude spillovers in the paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Characterization result: when wave-specific threshold shifts are allowed, which components of the attitude-by-wave fixed effects are identified in a multivariate ordered probit with common loadings; simulation with a wave-level mode or context shift in thresholds of known size, measuring how much of the time-specific variance share is wrongly attributed to true attitude change",
+   "structure": [
+    "S.identification",
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument.order",
+    "MEAS.mode"
+   ],
+   "uses": [
+    "EST.model.latent",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.characterization",
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "Time-specific effects account for 38.6% of internal efficacy variance and 39.8% of external efficacy variance in BESIP; if uniform threshold shifts are not distinguishable from them, the event-driven reading in CL4 is untestable.",
+   "known": "Uniform shifts of all thresholds are equivalent to a location shift in ordered response models, and measurement invariance of ordinal items over time is studied in IRT (Millsap 2011), but its effect on dynamic multi-attitude variance decomposition has not been worked out."
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of the maximum simulated likelihood estimator when attrition in a panel depends on the previous-wave attitude (MAR) or on the current latent shock (MNAR), with opt-in-style selection; vary attrition strength and the shock persistence, and measure bias in rho, half-lives, spillover coefficients and the influence shares, plus a weighted pseudo-likelihood with inverse-attrition-probability weights as a repair",
+   "structure": [
+    "S.robustness",
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.nonresponse.attrition",
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "EST.selection",
+    "EST.weight"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "BESIP uses 12 to 15 of 19 waves per attitude because of attrition; stability claims such as half-lives below five weeks and the 62.86% influence share of internal efficacy on civic duty could shift if leaving the panel depends on the current shock.",
+   "known": "Likelihood inference is valid under MAR given observed history (Rubin 1976) and inverse probability weighting for attrition is standard (Robins, Rotnitzky and Zhao 1995; Hausman and Wise 1979 for nonrandom attrition), but behaviour for dynamic ordered probit with correlated shocks has not been shown."
+  },
+  {
+   "id": "Q4",
+   "text": "Design-based sandwich or replication variance estimator for the weighted pseudo-likelihood of the GSS rotating-panel analysis with clustered sampling, and a coverage simulation for spillover coefficients, half-lives (delta method) and influence shares comparing model-based, cluster-robust and design-based standard errors",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.variance",
+    "EST.variance.robust"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units",
+    "A.srs"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "Several GSS spillover coefficients are only just significant, for example 0.034 with standard error 0.017 and 0.032 with standard error 0.016 in the ideological identification row of Table 6, so a design-based variance could remove the significance stars that support the single weakly constrained system.",
+   "known": "Pseudo-likelihood with design weights and linearization variance for complex-survey likelihoods is known (Binder 1983; Skinner 1989), but not applied to this dynamic multivariate ordered model or to its half-life and variance-share functionals."
+  },
+  {
+   "id": "Q5",
+   "text": "Closed-form mapping between lagged cross-correlations of a continuous-time latent bivariate process with contemporaneous shock correlation c and discretely sampled lag-one spillover coefficients under the paper's c=0 restriction; show whether the asymmetry in spillovers can be reproduced by a symmetric c and different own persistence, and give a decision rule for when direction of influence is identified from irregularly spaced waves",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.timeseries",
+    "THEORY"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.causal"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The claim that internal efficacy is far more influential than civic duty (0.254 s.d. against 0.09 s.d.; 62.86% of spillover variance) depends on c=0; if own persistence differs (0.450 against 0.195) and c is nonzero, the asymmetry may not indicate direction.",
+   "known": "SVAR identification schemes and the dependence of Cholesky ordering on results are established (Kilian and Lütkepohl 2017), and aliasing in discretely sampled continuous-time VARs is known (Phillips 1973; Bergstrom 1984), but not for correlation-based ordinal models with irregular gaps."
+  }
+ ]
+}

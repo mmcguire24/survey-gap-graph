@@ -1,0 +1,126 @@
+{
+ "meta": {
+  "paper_id": "sp-sp-2026-0032",
+  "doi": "10.29115/sp-2026-0032",
+  "title": "Mixed Methods Research: Deepening Our Knowledge Through Integrated Designs",
+  "authors": ["Margaret R. Roller", "Doug Currivan"],
+  "journal": "Survey Practice",
+  "date": "2026-08-23",
+  "source_url": "https://www.surveypractice.org/article/165902.pdf",
+  "source_version": "publisher version (Survey Practice, open access, CC BY-NC-ND)",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": ["Figure 1 (typology diagram) is not in the text file", "the 15 articles of the special issue were not read; only the editors' summaries"],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "Editorial introduction to a special issue: how do integrated qualitative and quantitative designs (sequential-exploratory, sequential-explanatory, convergent) improve understanding relative to single-method designs, and what do the 15 articles show?",
+  "Setup and estimand": "No estimand. The editorial defines mixed methods as collecting and analyzing both data types and drawing insight from their connection, and sorts designs into sequential (qualitative first = exploratory; qualitative after = explanatory) and convergent (simultaneous, then merged). Four purposes are named: triangulation, clarification, development, expansion.",
+  "Data": "No data. The editorial describes studies in the issue, for example 40 in-depth interviews with parents drawn from the Understanding America Study, and 1,958 self-identified Jewish adults with 175 follow-up interviews. Access: summaries only; underlying data belong to the individual articles.",
+  "Methods": "Narrative classification of 15 articles (14 full papers and one in-brief note) into youth and families, health and healthcare, hard-to-reach and vulnerable groups, survey development, and two other topics. Description of the editorial screening process.",
+  "Assumptions (as stated or clearly required)": "- A mixed design informs the research question better than a single-method design (taken as a selection criterion, not tested)\n- Qualitative and quantitative components are each methodologically sound\n- Integration of the two data sources is feasible and meaningful",
+  "Evaluation design": "None. Acceptance rested on editorial confirmation that each article used sound methods, showed the mixed design added understanding, was of interest to readers, and addressed reviewer comments. All acceptance decisions were unanimous.",
+  "Key results (with numbers)": "- 15 articles: 14 full papers and one in-brief note\n- Four youth and family articles: two sequential-exploratory and two convergent\n- Three health articles, one per design type\n- Three hard-to-reach articles, one per design type\n- Three survey development articles, all sequential-exploratory\n- Two other articles (artificial intelligence, social media engagement), both sequential-exploratory\n- Example sizes: 40 in-depth interviews (school absenteeism), 1,958 survey respondents and 175 interviews (economic vulnerability among American Jews)",
+  "Stated limitations": "None stated.",
+  "Stated future work": "None stated; the editors hope the articles inspire readers' own research.",
+  "Claims and support": "Mixed methods strengthens triangulation, clarification, development and expansion | argument | introduction\nEach accepted article showed that the mixed design better informed understanding than a single-method design | none | editorial process section, no criterion or evidence shown\nThe issue covers all three basic design types | citation | article summaries",
+  "Reader notes": "[reader note] Papers were selected by the criterion that mixed designs add value, so the issue cannot serve as evidence that they do; this is selection on the conclusion.\n[reader note] No definition of 'better informed' is given, so the criterion cannot be checked or reproduced.\n[reader note] Several summaries describe purposive selection of interviewees from probability samples (for example the Hear Her campaign study). Inference from such subsamples to the population needs a selection model or two-phase weights, which the editorial does not mention.\n[reader note] Several designs rely on a small qualitative phase to set survey content (for example 40 interviews). Whether such a phase reveals the relevant themes is a coverage problem, as in species-richness estimation (Chao 1984).\n[reader note] Counts such as 'four youth articles, two exploratory and two convergent' are consistent with the text. This is an editorial with no methods of its own to carry into survey work, so questions stay in the paper's setting."
+ },
+ "enc": {
+  "short": "Editorial overview of a special issue on sequential and convergent mixed methods designs in survey research",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Typology and overview of mixed methods designs (sequential-exploratory, sequential-explanatory, convergent) with 15 illustrative survey studies",
+    "error_source": ["MEAS.instrument.evaluation"],
+    "structure": ["S.descriptive"],
+    "regime": ["R.probability"],
+    "methods": ["EVAL.qualitative", "EVAL.cognitive"],
+    "estimands": ["E.effect"],
+    "assumptions": ["A.proxy_valid"],
+    "datasets": []
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "Mixed methods designs strengthen triangulation, clarification, development and expansion compared with single-method designs",
+    "properties": ["P.validity"],
+    "evidence": "argument",
+    "status": "asserted",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "Every accepted article showed that the mixed design better informed understanding than a quantitative-only or qualitative-only design",
+    "properties": ["P.generalizability"],
+    "evidence": "argument",
+    "status": "asserted",
+    "contribution": "C1"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "No criterion for when a qualitative phase is large enough to inform survey development",
+    "concerns": ["P.validity"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "Purposive follow-up samples drawn from probability surveys are not tied to any inference to the population",
+    "concerns": ["A.ignorable"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "Added value of mixed designs is a selection criterion, not an outcome measured; 'better informed' is undefined",
+    "concerns": ["P.reporting"],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Estimator of the number of unobserved themes after n qualitative interviews, using theme-frequency counts (Chao1-type lower bound and a coverage estimator), with a simulation: themes with heterogeneous prevalences, clustered respondents (interviewer or recruitment-site effects), a range of n; measure bias of the estimated count of missed themes and the probability that a theme of prevalence p is missed",
+    "structure": ["S.estimation"],
+    "error_source": ["MEAS.instrument.evaluation"],
+    "uses": ["EST.capture_recapture", "EVAL.simulation"],
+    "proves": ["P.consistency"],
+    "relaxes": ["A.independent_units"],
+    "targets": ["E.composition"],
+    "tests": ["CL1"],
+    "resolves": ["L1"],
+    "stakes": "Sequential-exploratory studies such as the school absenteeism study use 40 in-depth interviews to set survey content; if rare themes are missed at that size, the development claim (CL1) is weaker than stated.",
+    "known": "With independent draws, a theme of prevalence p is missed with probability the n-th power of (1 minus p), and richness estimators exist (Chao 1984; Good 1953); behavior under clustered interviewee recruitment and for judging interview-count adequacy in survey pretesting is not worked out."
+   },
+   {
+    "id": "Q2",
+    "text": "Bias and two-phase variance of estimates from a purposively selected follow-up interview subsample of a probability survey: derive the bias of the subsample mean when selection depends on the survey answer, the inverse-selection-probability estimator when the selection rule is known, and the sensitivity bound when it is not; simulate with a population of 1,958 respondents and 175 interviewees under selection on the outcome",
+    "structure": ["S.estimation"],
+    "error_source": ["REP.selection"],
+    "uses": ["EST.weight", "EST.selection", "EST.variance"],
+    "proves": ["P.consistency", "P.coverage"],
+    "relaxes": ["A.ignorable"],
+    "targets": ["E.fp_mean"],
+    "tests": [],
+    "resolves": ["L2"],
+    "stakes": "Explanatory designs such as the study with 1,958 survey respondents and 175 follow-up interviews generalize interview themes to the surveyed population; if selection depends on survey answers, the themes are biased by an amount this derivation quantifies.",
+    "known": "Two-phase sampling with known selection probabilities is standard (Sarndal, Swensson and Wretman 1992; Neyman 1938); its use to quantify bias of qualitative-subsample inference in explanatory mixed designs is not given in the editorial."
+   },
+   {
+    "id": "Q3",
+    "text": "Triangulation test for a convergent design: compare the prevalence of a coded theme in the survey and in the qualitative strand when coding has error, deriving the misclassification-corrected difference estimator with validation from double coding and its variance, and the bias of the naive comparison as a function of coder sensitivity and specificity",
+    "structure": ["S.estimation"],
+    "error_source": ["MEAS.instrument"],
+    "uses": ["EST.meas_error", "TEST.reliability"],
+    "proves": ["P.classification_error"],
+    "relaxes": ["A.no_classification_error"],
+    "targets": ["E.composition"],
+    "tests": ["CL1", "CL2"],
+    "resolves": ["L3"],
+    "stakes": "Agreement between strands is the evidence for triangulation (CL1) and for the claim that each article gained understanding (CL2); if coding error is ignored, apparent agreement or disagreement can be an artifact of coder sensitivity and specificity.",
+    "known": "Misclassification correction of proportions with validation data is established (Buonaccorsi 2010; Rogan and Gladen 1978); its application to comparing survey and qualitative theme prevalences in convergent designs is not covered in the editorial."
+   }
+  ]
+ }
+}

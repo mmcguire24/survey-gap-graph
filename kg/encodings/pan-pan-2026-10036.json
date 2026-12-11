@@ -1,0 +1,313 @@
+{
+ "paper_id": "pan-pan-2026-10036",
+ "doi": "10.1017/pan.2026.10036",
+ "short": "ILR transformation with a multilevel model for compositional outcomes whose parts vary across units, applied to seat-portfolio proportionality",
+ "reading_record": "claude/reading_records/pan-pan-2026-10036.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Introduces ILR coordinates with sequential binary partitions built within each unit as a regression framework for compositions with varying number and identity of parts, replacing ALR+SUR",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.multilevel",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.gaussian"
+   ],
+   "datasets": [
+    "Simulated three-party governments (public by construction)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Monte Carlo comparison of ILR-ML with OLS variants across boundary proximity of the allocation, for slope and slope variance",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.gaussian"
+   ],
+   "datasets": [
+    "Simulated three-party governments (public by construction)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Reanalysis of 308 coalition governments finding weaker average seat-portfolio proportionality and heterogeneity across governments",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.multilevel"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Martin and Vanberg 2020 coalition data, 910 parties in 308 governments (public replication deposit)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "ILR-ML has near-zero bias, near-nominal coverage and high power across the simplex, while OLS variants are biased, undercover and have low power",
+   "properties": [
+    "P.coverage",
+    "P.power"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "ILR handles varying number and identity of components where ALR+SUR is infeasible",
+   "properties": [
+    "P.characterization"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Seat-portfolio proportionality is weaker than the 5:4 OLS figure, about 0.75",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL4",
+   "text": "The effect of seat share varies across governments, which OLS multilevel models fail to detect",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "ILR is a general solution for compositional outcomes beyond portfolio allocation",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Simulation data are generated linear in ILR space, so the ILR model is correctly specified by design and OLS is misspecified by design; no share-linear or other DGP is tested",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Zero shares (parties with no ministries) are not discussed although logs require positive shares",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L3",
+   "text": "Unweighted balances with homoskedastic errors and no residual covariance across balances within a government; heterogeneity test ignores boundary distribution",
+   "concerns": [
+    "A.gaussian",
+    "A.independent_units"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "Slope back-transformation exp(slope)/exp(1) is approximate and the comparison to the OLS slope at p<0.001 compares different scales without a stated test",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L5",
+   "text": "No weights, clustering, or measurement error; no variance treatment for survey-type data",
+   "concerns": [
+    "A.srs"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of the ILR-ML estimator under share-linear and zero-heavy data-generating processes: portfolios allocated as integer ministry counts (Dirichlet-multinomial with mean linear in seat share, true share-scale slope fixed, cabinet sizes K=2 to 6, total ministries N varied); vary the zero fraction and the replacement rule (multiplicative, additive delta); measure bias of exp(slope)/exp(1) and of the share-scale slope, and 95% coverage, against OLS-LOO",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1",
+    "L2"
+   ],
+   "stakes": "The headline revision from OLS 0.790 to an ILR slope of 0.712 (about 0.75) would be an artifact if the ILR estimator is biased downward when the true relation is linear in shares or when zeros are replaced.",
+   "known": "Zero replacement for log-ratio methods is studied by Martin-Fernandez, Barcelo-Vidal and Pawlowsky-Glahn (2003) and Aitchison (1986) discusses logistic-normal misspecification, but the effect on a multilevel ILR proportionality slope against a share-linear truth is not shown."
+  },
+  {
+   "id": "Q2",
+   "text": "Derivation plus simulation of the error covariance of unweighted versus orthonormal ILR balances within a government when part-level log errors are exchangeable; show size of the likelihood-ratio test of tau=0 (chi-bar-square mixture) and its power for the unweighted random-slope-only model, with and without balance-specific residual variance, cluster-robust errors by government and orthonormal scaling",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "TEST.specification",
+    "EST.variance.robust"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units",
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The finding of heterogeneity (slope variance 0.017 (0.005), LR chi2=21.82, and 148 of 308 government slopes significantly below the OLS estimate) would not hold if balance-specific error variances inflate the random-slope variance.",
+   "known": "Orthonormal ILR coordinates (Egozcue et al. 2003) have isotropic covariance under the simplex normal, and LR tests of variance components follow chi-bar-square mixtures (Self and Liang 1987; Stram and Lee 1994); the paper omits the orthonormal scaling and shows no check of its effect."
+  },
+  {
+   "id": "Q3",
+   "text": "Pseudo-maximum-likelihood multilevel ILR regression for compositional survey outcomes such as household expenditure or time-use shares with a varying set of components, under a complex design: derive design-consistency of the weighted estimator and a linearization or jackknife variance by PSU, and simulate informative sampling (selection probability related to the outcome balance), unequal weights and clustering, comparing unweighted ILR-ML and weighted ILR pseudo-ML for bias and 95% coverage",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.variance",
+    "EST.model.multilevel"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.srs",
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L5"
+   ],
+   "stakes": "The claim that ILR is a general solution for compositional outcomes (CL5) is argued only for unweighted independent governments; in a household budget survey with weights, ignoring the design would bias slopes and invalidate the intervals that make ILR-ML's coverage advantage.",
+   "known": "Weighted pseudo-likelihood for multilevel models is standard (Pfeffermann, Skinner, Holmes, Goldstein and Rasbash 1998; Rabe-Hesketh and Skrondal 2006) and compositional regression is used in survey analysis, but a design-based treatment of ILR regression with varying components is not available."
+  },
+  {
+   "id": "Q4",
+   "text": "Identification of the sequential-binary-partition choice for hypothesis tests: show whether the share-scale proportionality benchmark exp(slope)/exp(1) and the BLUP-based government slopes are invariant under alternative partitions (size ordering versus random ordering) when the random slope is the only random effect, by proof for the fixed effect and simulation for the random-slope variance",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "THEORY",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.characterization"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [],
+   "stakes": "The paper states that alternative partitions give identical fit and predictions (rotation argument), but the government-specific slopes reported as 148 of 308 below OLS depend on a size-ordered partition; if the random-slope structure is not rotation-invariant, those counts change with the partition.",
+   "known": "Fixed-effect rotation invariance follows from z*=Rz (Egozcue et al. 2003) and the paper's appendix; invariance of a random slope on one coordinate under rotation (it is not invariant because a rotation mixes coordinates) is not examined."
+  }
+ ]
+}

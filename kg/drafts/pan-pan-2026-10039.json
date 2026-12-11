@@ -1,0 +1,315 @@
+{
+ "meta": {
+  "paper_id": "pan-pan-2026-10039",
+  "doi": "10.1017/pan.2026.10039",
+  "title": "A Multilevel Model for Coalition Governments: Uncovering Party-Level Dependencies Within and Between Governments",
+  "authors": [
+   "Benjamin Rosche"
+  ],
+  "journal": "Political Analysis",
+  "date": "2026-10",
+  "source_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0EEA44F37F6D1F159FFBB101FF24C99C/S1047198726100394a.pdf/div-class-title-a-multilevel-model-for-coalition-governments-uncovering-party-level-dependencies-within-and-between-governments-div.pdf",
+  "source_version": "publisher version of record (Cambridge University Press), CC BY",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "Supplementary Material (Sections A1-A5: R package, simulation details, misspecification, data, extensions) not in the text file",
+   "Figures 1-7 are images; only captions and axis labels were read, so simulation coverage curves are known only from the prose",
+   "Some equations are garbled by extraction (Equations 4, 5, 10 reconstructed from context)"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "Coalition governments contain several parties, and parties recur across governments. Does ignoring this crossed, multiple-membership structure distort estimates and uncertainty, and can a multilevel model that aggregates party effects to the government level, with modeled party weights, repair it?",
+  "Setup and estimand": "Government outcome y_i is a sum of a government effect, a country effect and an aggregated party effect: a weighted sum over member parties of (beta times party covariates plus a party random effect). Weights come from a logistic-type function centred at 1/n_i (mean aggregation) and depend on party-in-government covariates, optionally normalised to sum to one. Targets are the regression coefficients at each level, the variance components, and the weight coefficients. Illustrated for a Weibull accelerated-failure-time model of government duration.",
+  "Data": "Simulation: synthetic outcomes built on the real covariate structure, 312 parties, 628 governments, 29 countries. Application: Woldendorp-Keman-Budge coalition dataset (updated by Seki and Williams), Comparative Manifestos Project positions, Political Party Database (economic dependence on members); 628 coalition governments, 312 parties, 29 countries, 1944 to 2014. Public data; replication code on Harvard Dataverse.",
+  "Methods": "Extended multiple-membership multilevel model (MMMM) with party random effects shared across governments, weight function regression, Bayesian MCMC in JAGS (3 chains, 10,000 iterations, 5,000 burn-in; Normal(0, SD=10) priors on coefficients, half-t on SDs, uniform shape prior). Comparators: single-level models (SLM) with naive, heteroskedasticity-consistent and country-clustered standard errors, estimated on aggregated or on disaggregated (party-government) data. R package bml.",
+  "Assumptions (as stated or clearly required)": "- Random components (government, country, party) independent of each other and of modeled covariates\n- Party random effects constant across a party's participations (relaxation in supplement)\n- Same weights aggregate systematic and random components (relaxation in supplement)\n- Weight function correctly specified; covariates assigned correctly to the structural or measurement role by theory\n- Multilevel structure (country, party, government) correctly specified\n- Gaussian or Gumbel government-level errors; no omitted variable bias for the claim that endogenous weights are at least as accurate as the SLM",
+  "Evaluation design": "Simulation 1: Gaussian outcome, one covariate per level, all coefficients equal to 1, mean aggregation, party SD varied over 0, 0.1, 1, 2, 4, 8; 1,000 replications per condition; measures: mean estimate, mean estimated SD, 95% coverage. Further runs (supplement) vary number of governments, countries, participations, and use Weibull outcomes. Simulation 2: weight coefficient shrunk from its true value toward zero to mimic measurement error in the weight covariate. Application: three Weibull AFT models (SLM with mean-aggregated covariate, MMMM with mean weights, MMMM with covariate-dependent weights), compared by DIC.",
+  "Key results (with numbers)": "- Simulation, aggregation strategy: SLM point estimates unbiased but the true SD is more than twice that of the MMMM; SE biased downward under naive, HCSE and CRSE.\n- Coverage of SLM with naive SE or HCSE: about 40% for party and country covariates, about 60% for government covariates; CRSE about 90%; CRSE bias disappears at nc≥200.\n- Disaggregation strategy: biased point estimates at all levels; coverage near zero for party-level covariates, 20%–40% for government and country levels with naive SE or HCSE, 90% with CRSE.\n- Even at modest party clustering, false positive rates range from 10% to 60%.\n- With beta(p)=10 and beta(w)=5, an SLM using mean weights gives beta(p) of 9.1 while the MMMM recovers it.\n- Table 1 variance shares: party 13.8, government 73.8, country 12.4 (percent of total); party variance 0.26 (0.13), country 0.24 (0.14).\n- Table 2, economic dependency: M1 −0.25 (0.07), M2 −0.37 (0.13), M3 −0.37 (0.13); intra-party cohesion in weight function −0.93 (0.47); DIC 3,844, 3,878, 3,869 for M1, M2, M3.\n- Credible intervals (95%) for M1 [−0.39,−0.11], M2 [−0.62,−0.13], M3 [−0.60,−0.12]; cohesion CI [−1.92,−0.12].\n- Example weights w≈(0.46,0.27,0.27) for a three-party coalition with one less cohesive party.\n- A 10-percentage-point increase in member funding shortens duration by about 154 days.",
+  "Stated limitations": "- Needs enough data to model complex aggregation processes\n- Requires a correctly specified weight function to avoid nonidentification or degeneracy\n- Requires a correctly specified multilevel structure to avoid biased random-effect estimates\n- Independence of random components and of random effects from covariates is assumed\n- Advantage over the SLM is not guaranteed under omitted variable bias",
+  "Stated future work": "- Application to other multiple-membership settings (multiparty conflicts, treaties, party competition, federal systems)\n- Richer covariance structures such as autocorrelated party effects (implemented in the package)",
+  "Claims and support": "Ignoring party-level dependencies gives downward-biased SEs at all levels | simulation | Section 3, Figure 5\nCRSE does not fully correct the problem with 29 countries | simulation | Section 3.1\nMMMM recovers parameters more efficiently than SLM | simulation | Section 3\nEndogenous weights are at least as accurate as the SLM absent omitted variable bias | simulation, argument | Section 3.4, supplement A3\nSurvival depends more on party than on country characteristics | application | Table 1\nParties more dependent on members shorten coalition survival | application | Table 2\nLess cohesive parties carry more weight in that effect | application | Table 2, Figure 7\nModeling weights costs no precision and improves fit | application | DIC and MAD, Table 2",
+  "Reader notes": "[reader note] Text and Table 2 disagree on DIC: the text states DIC M2=3869 > DIC M1=3844 and DIC M3=3869 < DIC M2=3878; Table 2 gives 3,878 for M2 and 3,869 for M3. The first statement mislabels M3 as M2.\n[reader note] Text says Table 1 party share is 14% while the table prints 13.8; also the example mean-aggregation weights are printed as (0.3,0.3,0.3), which do not sum to one (1/3 each).\n[reader note] The paper calls MAD both 'mean absolute deviation' and 'median absolute deviation'; the table note says median. The cohesion CI [−1.92,−0.12] is far from symmetric about −0.93 and is a posterior summary; no multiplicity or prior sensitivity numbers are given in the main text.\n[reader note] 'Measurement error' in the weight covariate is mimicked by shrinking the estimated weight coefficient toward zero, which is not classical error in x(w) entering a nonlinear weight function; the claim 'at least as accurate as SLM' is not shown under true noise.\n[reader note] The CRSE comparison uses plain country clusters with 29 clusters. Known small-cluster fixes (CR2 bias-reduced linearization with Satterthwaite degrees of freedom, Pustejovsky and Tipton 2018; wild cluster bootstrap, Cameron, Gelbach and Miller 2008) and multiway or multiple-membership-robust inference (Menzel 2021) are not compared, so 'CRSE fails' is a statement about the plain HC1-type CRSE.\n[reader note] With party random effects constant over time, long spans (1944 to 2014) and party reshuffles being treated as new coalitions (footnote 1), the 628 governments are not independent even within a party-by-election; autocorrelation is only offered as an extension.\n[reader note] Identification of beta(w): when the weight covariate is constant within a government, or when x(p) and x(w) coincide, beta(p) and beta(w) are separated only through functional form; with n_i=1 governments carry no weight information. The paper flags nonidentification but gives no conditions.\n[reader note] The model is unweighted and treats governments as a complete census of a finite set, so inference targets a superpopulation; in survey settings with unequal selection probabilities, pseudo-likelihood weighting for multilevel models (Pfeffermann et al. 1998; Rabe-Hesketh and Skrondal 2006) would be needed.\n[reader note] Survey relevance: multiple-membership structure arises with interviewers reassigned across cases, respondents moving between areas in panels, and households contacted by several interviewers; the weight-regression idea resembles estimating contact shares."
+ },
+ "enc": {
+  "short": "Multiple-membership multilevel model with modeled party weights for coalition government outcomes; simulation and Weibull survival application",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Extended multiple-membership multilevel model aggregating party systematic and random effects to the government level with covariate-dependent weights",
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.latent"
+    ],
+    "regime": [
+     "R.admin"
+    ],
+    "methods": [
+     "EST.model.multilevel",
+     "COMP.mcmc"
+    ],
+    "estimands": [
+     "E.association",
+     "E.parameter"
+    ],
+    "assumptions": [
+     "A.independent_units",
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "Woldendorp-Keman-Budge coalition dataset (public)",
+     "Comparative Manifestos Project (public)",
+     "Political Party Database (public)"
+    ]
+   },
+   {
+    "id": "C2",
+    "text": "Simulation evidence that ignoring party-level clustering gives downward-biased SEs and that cluster-robust SEs with few countries do not fully correct",
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.uncertainty"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "EVAL.simulation",
+     "EST.variance.robust"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.independent_units"
+    ],
+    "datasets": [
+     "Synthetic outcomes on WKB covariate structure (public)"
+    ]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "With party-level clustering, SLM standard errors are downward biased and coverage falls to about 40% to 60% (naive, HCSE) or about 90% (CRSE) for the aggregation strategy",
+    "properties": [
+     "P.coverage"
+    ],
+    "evidence": "simulation",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL2",
+    "text": "The MMMM recovers true coefficients more efficiently than any SLM variant",
+    "properties": [
+     "P.efficiency",
+     "P.consistency"
+    ],
+    "evidence": "simulation",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL3",
+    "text": "Endogenous weights yield party-level estimates at least as accurate as the SLM absent omitted variable bias, including when the weight covariate is mismeasured",
+    "properties": [
+     "P.stability"
+    ],
+    "evidence": "simulation",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL4",
+    "text": "Coalition survival depends more on party than on country characteristics (13.8 vs 12.4 percent of variance)",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL5",
+    "text": "Ignoring the multiple-membership structure understates the uncertainty of the effect of economic dependency on survival (M1 vs M2)",
+    "properties": [
+     "P.coverage"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Weight function must be correctly specified; no identification conditions for the weight and structural coefficients are given",
+    "concerns": [
+     "A.correct_spec",
+     "A.identifying_constraint"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "Measurement error in the weight covariate is mimicked by shrinking the weight coefficient, not simulated as noise in the covariate",
+    "concerns": [
+     "A.no_classification_error"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "CRSE benchmark is the plain country-clustered estimator with 29 clusters; small-cluster corrections and multiway methods are not compared",
+    "concerns": [
+     "A.independent_units"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L4",
+    "text": "Text and Table 2 disagree on DIC values, and weights printed as (0.3,0.3,0.3) do not sum to one",
+    "concerns": [
+     "P.reporting"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L5",
+    "text": "Random effects assumed independent of covariates and constant over time; unweighted, no design weights",
+    "concerns": [
+     "A.independent_units",
+     "A.stationary"
+    ],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Coverage simulation comparing the paper's MMMM with CR2 bias-reduced cluster-robust SEs plus Satterthwaite degrees of freedom, wild cluster bootstrap, and multiway-cluster SEs, in a multiple-membership design with 29 country clusters, 312 parties and 628 governments built from the paper's incidence matrix; vary party SD over 0, 0.1, 1, 2, 4, 8 and number of countries; measure coverage and SE bias at party, government and country levels",
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [],
+    "uses": [
+     "EST.variance.robust",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L3"
+    ],
+    "stakes": "The claim that CRSE fail to fully correct (coverage about 90% against 95%) may reflect only the uncorrected CRSE; if small-sample-corrected CRSE reach nominal coverage the case for the heavier MMMM at 29 countries weakens.",
+    "known": "CR2 with Satterthwaite degrees of freedom (Pustejovsky and Tipton 2018) and wild cluster bootstrap (Cameron, Gelbach and Miller 2008) restore coverage with few clusters for nested clustering; their behaviour under multiple-membership dependence, where no cluster nests the party overlap, is not established."
+   },
+   {
+    "id": "Q2",
+    "text": "Identification theorem for the weight-function regression: give necessary and sufficient conditions on the design (party-in-government weight covariate variation within governments, coalition sizes n_i, overlap of party covariate and weight covariate) for beta(p), beta(w) and the variance components to be identified, and show the observationally equivalent set when x(p) equals x(w) or x(w) is constant within governments",
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [],
+    "uses": [
+     "EST.model.multilevel",
+     "THEORY"
+    ],
+    "proves": [
+     "P.identifiability",
+     "P.characterization"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [],
+    "resolves": [
+     "L1"
+    ],
+    "stakes": "The finding that cohesion enters the weights with −0.93 (0.47) and shifts weights to (0.46,0.27,0.27) rests on beta(w) being identified; if identification comes only from functional form the weight result is fragile.",
+    "known": "The paper only warns of nonidentification or degeneracy; related nonlinear-weight models (Albarello 2024) and multiple-membership models (Goldstein 2011) give no general identification conditions for a modeled weight function."
+   },
+   {
+    "id": "Q3",
+    "text": "Transfer to interviewer effects in surveys: simulate a survey where cases are reassigned across interviewers during nonresponse follow-up, so each respondent is a multiple member of several interviewers with weights proportional to contact attempts; compare MMMM with modeled attempt weights, a single-interviewer (last or first) assignment multilevel model, and design-based cluster-robust variance of weighted means, varying the share of reassigned cases, interviewer variance and unequal selection weights",
+    "structure": [
+     "S.estimation",
+     "S.uncertainty"
+    ],
+    "error_source": [
+     "MEAS.mode"
+    ],
+    "uses": [
+     "EST.model.multilevel",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.coverage",
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.independent_units",
+     "A.srs"
+    ],
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [],
+    "resolves": [
+     "L5"
+    ],
+    "stakes": "Survey interviewer-variance estimates and the SEs of weighted means currently assign each case to one interviewer; if the paper's finding that ignoring multiple membership gives downward-biased SEs and misattributes variance carries over, reported interviewer effects and design effects would be too small.",
+    "known": "Multiple-membership models for mobile students are standard (Goldstein 2011) and interviewer variance is estimated with nested multilevel models (Hox 1994); the pseudo-likelihood handling of design weights in multilevel models (Rabe-Hesketh and Skrondal 2006) has not been combined with modeled multiple-membership weights."
+   },
+   {
+    "id": "Q4",
+    "text": "Simulation with classical measurement error in the weight covariate x(w) (reliability varied) entering the paper's nonlinear weight function, comparing the MMMM, an SLM with mean weights, and a regression-calibration or SIMEX corrected MMMM; measure bias of beta(p) and beta(w), and coverage",
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "uses": [
+     "EST.meas_error",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.no_classification_error"
+    ],
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L2"
+    ],
+    "stakes": "The claim that the MMMM is at least as accurate as the SLM (beta(p)=9.1 for SLM against the true 10) was shown only by shrinking the weight coefficient; the party cohesion proxy built from manifesto codings is noisy, so the cohesion weight estimate of −0.93 could be attenuated or spuriously inflated.",
+    "known": "Attenuation from covariate error in linear and logistic regression is classical (Carroll et al. 2006); its effect when the noisy covariate drives a normalised logistic aggregation weight is not worked out."
+   }
+  ]
+ }
+}

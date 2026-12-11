@@ -1,0 +1,268 @@
+{
+ "paper_id": "sp-sp-2026-0018",
+ "doi": "10.29115/sp-2026-0018",
+ "short": "Questionnaire design paper: qualitative interviews inform a survey capturing multi-parent, multi-household queer families",
+ "reading_record": "claude/reading_records/sp-sp-2026-0018.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Sandwich mixed-methods procedure for turning qualitative family cases into survey items for complex family constellations",
+   "error_source": [
+    "MEAS.instrument",
+    "MEAS.instrument.evaluation"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.qualitative"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "Queer Families in Switzerland survey W1 2025/2026 (not released)",
+    "Narrative interviews with 43 queer parents (not released)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Item designs for parenthood beyond biogenetics: parental role count, separate biogenetic, legal and social relations, up to six parents per child, time share and distance between households, two-step gender question",
+   "error_source": [
+    "MEAS.instrument",
+    "MEAS.sensitive"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.qualitative"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.no_classification_error"
+   ],
+   "datasets": [
+    "Queer Families in Switzerland survey W1 2025/2026 (not released)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Household-based family surveys systematically fail to capture complex family constellations",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "The new questionnaire records complex constellations meaningfully and completely",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "The sandwich method enables triangulation and targeted survey design",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Detailed questions about only the oldest and youngest child keep burden low while preserving the key information",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No pretest, cognitive-interview, nonresponse or timing evidence for the instrument is reported",
+   "concerns": [
+    "P.validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Sampling frame, recruitment and response of the survey are not described; coverage of the target population is unaddressed",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Detailed items only for oldest and youngest child leave other children unmeasured, with no stated assumption about them",
+   "concerns": [
+    "A.homogeneous"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Perspective-dependent family membership means one constellation can be reported by several respondents; counting and weighting is not discussed",
+   "concerns": [
+    "A.independent_units"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Question wording tables (Tables 2 to 4) are only partly informative in the extracted text and the example family is a single case (P.reporting: claims of completeness rest on one family)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Unbiased estimator of the number of children (and of parenting arrangements) in a population when units are reached through any of their up to six parents or their households: a generalized weight-share (indirect sampling) estimator using the reported time share the child lives in each household, with its unbiasedness proof, variance under a stratified cluster design, and a simulation in which family size, number of parents (1 to 6) and reporting disagreement between parents are varied and bias of naive respondent-count totals is measured",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.selection.frame"
+   ],
+   "uses": [
+    "EST.weight",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "The survey lets a child be linked to up to six parents and records the percentage of time in the respondent's household; without multiplicity weights, counts of children and arrangements are biased toward children with many parents, so the paper's claim to capture constellations (CL2) does not yield valid population totals.",
+   "known": "Indirect sampling and the generalized weight share method handle links between frame units and target units (Lavallee 2007); its use with fractional time-share links and perspective-dependent parent lists in family surveys is not worked out in the paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Bias and identification of estimates for all children of a respondent when detailed items are asked only for the oldest and youngest child: derive the selection probabilities by number of children, an inverse-probability weighted estimator, the bias when middle children differ (for example in social parenthood entering later in life), and partial-identification bounds for the middle-child share; simulation varying number of children per parent (1 to 6) and an age-order gradient in parental-role type",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.partialid",
+    "EST.weight"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.homogeneous"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "CL4 says restricting detail to the oldest and youngest child keeps burden low without losing the key information; if social parenthood is more common among later children (stepparent entry), shares of social parenthood computed from the two children are biased, so the burden saving has a measurable price.",
+   "known": "Selection of units within clusters with unequal probabilities is handled by Horvitz-Thompson weighting (Sarndal, Swensson and Wretman 1992); the oldest-and-youngest rule has probability zero for middle children when there are three or more, so weighting alone cannot remove bias without a model or bounds."
+  },
+  {
+   "id": "Q3",
+   "text": "Calibration of a survey with a two-step gender question (current identity, then match with gender assigned at birth) to binary register totals: closed-form bias of raking on current identity recoded to binary versus raking on gender assigned at birth, with a decision rule on which margin to use; simulation varying the share of non-binary and trans respondents, differential nonresponse by identity, and misclassification of the recoding",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.integration",
+    "MEAS.sensitive"
+   ],
+   "uses": [
+    "EST.weight.calibration"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.external_known"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [],
+   "stakes": "The two-step gender question is introduced to keep comparability with studies using binary register data of assigned gender at birth; whether weighting to those registers is unbiased for the identity composition depends on which margin is used, and the paper gives no weighting guidance.",
+   "known": "Calibration and raking to register margins is standard (Deville and Sarndal 1992); its use when the survey variable (identity) differs from the register variable (sex at birth) and nonresponse depends on identity is not covered in the paper."
+  },
+  {
+   "id": "Q4",
+   "text": "Identifiability of respondent-reported parent status when several members of one constellation report on the same child: a latent-class model with perspective-specific reporting probabilities, showing when the three-reporter Hui-Walter style conditions fail because disagreement reflects real differences in definition rather than independent error, and a characterization of the estimable set-valued estimand (union, intersection and any-reporter parent counts); simulation with 2 to 4 reporters per child and correlated reporting",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument",
+    "MEAS.validity"
+   ],
+   "uses": [
+    "EST.model.latent",
+    "EST.meas_error"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.no_classification_error",
+    "A.detector_indep"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "In the example Ingrid regards Guus alone as Lynn's father while Richard also identifies as her father, so what counts as a parent depends on who is asked; whether the instrument records the constellation completely (CL2) depends on whether this disagreement can be separated from error.",
+   "known": "Latent class models for misclassified binary status with several imperfect reporters are known (Hui and Walter 1980), and they require conditionally independent errors; the setting where disagreement is a genuine difference in definition is not covered."
+  }
+ ]
+}

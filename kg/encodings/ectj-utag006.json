@@ -1,0 +1,258 @@
+{
+ "paper_id": "ectj-utag006",
+ "doi": "10.1093/ectj/utag006",
+ "short": "Synthetic control with SAR spillovers: closed-form identification of treatment and spillover effects and two-step horseshoe Bayesian inference",
+ "reading_record": "claude/reading_records/ectj-utag006.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Identification of treatment and spillover effects in synthetic control by adding a spatial autoregressive panel model for the controls, with closed forms given alpha and rho",
+   "error_source": [],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "EST.did",
+    "EST.model.spatial"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.parallel_trends"
+   ],
+   "datasets": [
+    "US state cigarette sales 1970-2000 (public)",
+    "World Bank African GDP per capita 2000-2015 (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Two-step Bayesian inference with horseshoe priors for synthetic weights and a Metropolis step for rho, with simulation and two applications",
+   "error_source": [],
+   "structure": [
+    "S.computation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.aggregate"
+   ],
+   "methods": [
+    "COMP.mcmc",
+    "EST.model.multilevel"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Simulated rook-network panels",
+    "US state cigarette sales 1970-2000 (public)",
+    "World Bank African GDP per capita 2000-2015 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Treatment and spillover effects are identified without SUTVA given alpha and rho under Assumptions 1 to 3",
+   "properties": [
+    "P.identifiability",
+    "P.causal"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The proposed estimator keeps small bias and RMSE as the spatial coefficient grows, unlike SCM and BSCM",
+   "properties": [
+    "P.efficiency",
+    "P.stability"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "The 95% credible interval has close to nominal coverage in every simulated scenario",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Sudan's 2011 split reduced GDP per capita in the Sudans (cumulative loss 34% from 2011 to 2015) and caused negative spillovers on trade partners such as Egypt and Kenya",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Identification results are conditional on known alpha and rho; joint identification of (alpha, rho) from pre-treatment data, and uniqueness of alpha when N exceeds T0, are not shown",
+   "concerns": [
+    "P.identifiability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Exact perfect fit and correct a priori spatial weights are assumed; imperfect fit and misspecified W are not examined and the simulation DGP is correctly specified",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Two-step sampling of rho conditional on estimated alpha ignores uncertainty in alpha; coverage is checked only for a sparse alpha",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Cumulative loss is defined as a sum of annual percentages although 2011 is missing for the Sudans, and the 9.5% figure is described inconsistently between introduction and results; simulation tables are not in the text",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Characterise the set of treatment effects xi_0t in equation (5) that is consistent with pre-treatment data when the least-squares weights are non-unique (more controls than pre-periods), and show whether (5) is invariant to the choice of alpha in the null space of the pre-period control matrix; closed form for the identified set given rho, w, W, with a simulation over N and T0 showing how wide it is",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "EST.panel"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "Theorem 1 is stated given alpha, but the Sudan application has N=29 controls and a pre-period of 2000-2010; if (5) varies across weight vectors that fit equally well, the 34% cumulative loss and the 9.5% figure are not point identified.",
+   "known": "Non-uniqueness of synthetic weights when the number of donors exceeds pre-periods is known for SCM (Abadie, Diamond and Hainmueller 2010; Abadie and L'hour 2021 penalisation); its propagation through the SAR inverse (I - rho w alpha' - rho W)^{-1} is not worked out."
+  },
+  {
+   "id": "Q2",
+   "text": "Closed-form bias of the estimators in (5) and (6) when pre-treatment fit is imperfect, Y_0t = alpha' Y^c_t + eps_t with eps a stationary factor-driven error, as a function of rho, w, W and the misfit variance, together with a bias-corrected (augmented) version, checked by a simulation that varies misfit variance and rho",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL2 says the proposed estimator stays accurate as rho grows; this rests on exact perfect fit (Assumption 1), and if the SAR inverse amplifies fit error with |rho| up to 0.8 the advantage over SCM could reverse.",
+   "known": "Imperfect-fit bias of standard SCM is established (Ferman and Pinto 2021) and augmented SCM corrects it (Ben-Michael, Feller and Rothstein 2021); neither covers the SAR spillover case."
+  },
+  {
+   "id": "Q3",
+   "text": "Sensitivity of treatment and spillover estimates to the choice of spatial weight matrix and to violation of Assumption 2, via a simulation in which controls follow a SAR model with a true W (trade-based) but the analyst uses contiguity or distance weights, and errors contain a common factor loading on the treated unit; measure bias, RMSE and credible-interval coverage",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3",
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The Sudan result of 34% cumulative loss and the Egypt and Kenya spillovers rest on a trade-based W chosen a priori, and the reported coverage close to 95% comes from a DGP with the correct W; wrong W or factor spillovers could produce coverage well below nominal.",
+   "known": "Spatial econometrics shows SAR estimates depend on W and are fragile to its misspecification (LeSage and Pace 2009); no result exists for synthetic control with SAR spillovers."
+  },
+  {
+   "id": "Q4",
+   "text": "Transfer to survey settings: effect of design-based sampling error in the outcome (direct state or area estimates from a complex survey with known design variances) on alpha-hat, rho-hat and the effects in (5) and (6); derive the errors-in-variables bias, and a correction that uses an area-level smoothing model (Fay-Herriot) before synthetic control, evaluated by simulation varying sample size per area, number of areas N and T0",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.sae"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The paper treats outcomes as exactly observed; for survey-based area outcomes the posterior intervals (95% coverage in the simulation, 90% in Application I) would ignore sampling noise in the donor pool and the treated series, so policy evaluations from survey estimates would be too confident.",
+   "known": "Survey statistics smooths direct estimates with area-level models (Fay and Herriot 1979; Rao and Molina 2015), and SCM with noisy outcomes is discussed in the factor-model literature (Arkhangelsky et al. 2021); the combination with SAR spillovers is not covered. (vocab proposal: sampling error in area-level outcomes, nearest MEAS)"
+  }
+ ]
+}
