@@ -5919,6 +5919,76 @@
     "G8|Measurement error x Latent measurement models",
     "G8|Measurement error x Randomized design experiments"
    ]
+  },
+  {
+   "reason": "empirical",
+   "note": "Performance, robustness and application claims of single papers (finite-sample MSE or coverage comparisons, robustness across models, a bargaining-power threshold, assumptions said to hold in one study)",
+   "leads": [
+    "G1|Confidence intervals have near-nominal coverage and are insensitive to the sieve basis and the rank J",
+    "G1|DP has smaller localized MSE than iterated local PCA in partially linear designs",
+    "G1|DP is consistent without requiring the treated unit's loading to lie in the convex hull of controls' loadings, unlike SCM",
+    "G1|Kanzig's identification is robust across methods and extended models",
+    "G1|Randomisation and no-design-effect assumptions hold",
+    "G1|The error ratio of partial versus full network estimation grows roughly linearly in 1/p_S^4",
+    "G1|The local linear Epanechnikov estimator is superior to the parametric two-step estimator under nonnormal disturbances and to identification-at-infinity estimators in most cases",
+    "G1|There is a North bargaining-power threshold above which FDI does not narrow the relative income gap"
+   ]
+  },
+  {
+   "reason": "method cluster only",
+   "note": "Papers share specification tests or panel estimators but no common narrow gap",
+   "leads": [
+    "G6|Specification and goodness-of-fit tests",
+    "G6|Panel-data estimators (fixed effects, dynamic panels, interactive effects)"
+   ]
+  },
+  {
+   "reason": "direction-level",
+   "note": "Indirect-questioning, specification-test and IV leads from the Survey Research Methods 20(3) failed list experiments: a shared design-effect and evasion problem, not yet one provable result (see docstring)",
+   "leads": [
+    "G4|Specification and goodness-of-fit tests for Valid hypothesis tests and multiplicity control",
+    "G4|Specification and goodness-of-fit tests for Adequate statistical power",
+    "G4|Randomized response and indirect questioning estimators for Ignorable selection / MAR given covariates",
+    "G4|Randomized response and indirect questioning estimators for Respondents report accurately (no misreporting or response error in answers)",
+    "G4|Specification and goodness-of-fit tests for Valid random assignment (comparable arms)",
+    "G4|Randomized response and indirect questioning estimators for Consistency / posterior concentration",
+    "G4|Instrumental variables and natural experiments for No unmeasured confounding (treatment, exposure or mediator)"
+   ]
+  },
+  {
+   "reason": "direction-level",
+   "note": "Sample-selection, measurement-error and panel methods from the econometrics papers pointed at survey targets (selection on observables, proxies, misclassified flags); transfer questions are recorded per paper, but no single result covers the targets",
+   "leads": [
+    "G4|Sample selection models (Heckman, control function) for Nominal interval coverage",
+    "G4|Sample selection models (Heckman, control function) for Ignorable selection / MAR given covariates",
+    "G4|Measurement-error and misclassification correction for Indicator is a valid proxy for the target construct",
+    "G4|Panel-data estimators (fixed effects, dynamic panels, interactive effects) for Causal interpretation",
+    "G4|Sample selection models (Heckman, control function) for Independent observations (no interviewer/cluster effects)",
+    "G4|Measurement-error and misclassification correction for Validity against ground truth",
+    "G4|Panel-data estimators (fixed effects, dynamic panels, interactive effects) for No unmeasured confounding (treatment, exposure or mediator)",
+    "G4|Measurement-error and misclassification correction for Item sum measures one construct",
+    "G4|Sample selection models (Heckman, control function) for Consistency / posterior concentration",
+    "G4|Sample selection models (Heckman, control function) for Simple random sampling design",
+    "G4|Measurement-error and misclassification correction for Classification error of flags, matches and detectors",
+    "G4|Measurement-error and misclassification correction for Valid hypothesis tests and multiplicity control"
+   ]
+  },
+  {
+   "reason": "method-transfer artifact",
+   "note": "Method and property co-occur in a source question and unrelated target papers; no anchor states a gap for the targets (robust SEs, weighting, calibration, reliability, latent models, DiD, forecast evaluation, IV against SRS)",
+   "leads": [
+    "G4|Robust model-based standard errors (HAC, cluster-robust, wild bootstrap) for Valid hypothesis tests and multiplicity control",
+    "G4|Robust model-based standard errors (HAC, cluster-robust, wild bootstrap) for Independent observations (no interviewer/cluster effects)",
+    "G4|Difference-in-differences, event-study and before-after designs for Identifiability",
+    "G4|Robust model-based standard errors (HAC, cluster-robust, wild bootstrap) for Correctly specified regression model",
+    "G4|Weighting for Simple random sampling design",
+    "G4|Latent variable models (IRT, latent class) for Unidimensionality of a score",
+    "G4|Calibration weighting to benchmarks for Homogeneous response within groups",
+    "G4|Forecast evaluation (out-of-sample loss, Diebold-Mariano, model confidence set) for Correctly specified regression model",
+    "G4|Robust model-based standard errors (HAC, cluster-robust, wild bootstrap) for Sampling variances of direct estimates treated as known",
+    "G4|Instrumental variables and natural experiments for Simple random sampling design",
+    "G4|Reliability estimation (alpha, omega, intercoder agreement) for Item sum measures one construct"
+   ]
   }
  ],
  "value_rubric": {
