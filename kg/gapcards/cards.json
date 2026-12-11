@@ -5675,6 +5675,136 @@
    "leads": [
     "G4|Calibration weighting to benchmarks for No unmeasured confounding (treatment, exposure or mediator)"
    ]
+  },
+  {
+   "reason": "empirical",
+   "note": "Performance, application and simulation claims of single papers (forecast accuracy, MSE or AUC rankings, power curves, training speed, finite-sample size in reported designs, robustness of an applied finding); checking them is reanalysis or rerunning the paper's own study, not a provable result",
+   "leads": [
+    "G1|Bias correction makes the bootstrap test size stable across bandwidth constants C",
+    "G1|Bitcoin annualized Sharpe ratio (about 0.8) is nearly twice that of the S&P 500",
+    "G1|CSM outperforms simple matching, balancing and basic modelling and is close to machine-learning estimators on canonical benchmarks",
+    "G1|Combined test beats closed testing in multiple-testing power while sharing MinP step-down",
+    "G1|Component tests act as experts for mean, variance, skewness and kurtosis departures",
+    "G1|EB estimator has lower MSE than the sample mean and the regression-only estimator in every reported area",
+    "G1|Efficient stratification roughly halves the required test set size in the toxicity example (1,394 versus 2,756)",
+    "G1|Following OTRs does not reduce the Black-White math disparity even if U is as strong as or twice as strong as childhood SES",
+    "G1|GeoHAR trains much faster than the 10-lag network with similar accuracy",
+    "G1|Geometry-aware networks forecast realized covariance matrices more accurately than Cholesky FAVAR, GO-GARCH and random walk",
+    "G1|IDC attains much smaller MSE than SGD and Adam",
+    "G1|In the national exam example sequential GKE gives equated scores close to GKE with slightly higher SEE and slightly lower TVD",
+    "G1|Indicator predicts death, ER access, hip fracture, disability and dementia with AUC 0.760 to 0.858 and is stable over time",
+    "G1|Pooling forecasts across three models makes indicator assessment robust to model misspecification",
+    "G1|Predictive RMSE is competitive with Siler and better than Heligman-Pollard, Carriere and Martinelle",
+    "G1|The g-test power is within 0.00614 of the near-similar envelope and uniformly above LR and Sobel tests",
+    "G1|The number of factors needed for yield curve dynamics rises in periods of economic uncertainty",
+    "G1|The test retains power against location, dispersion, polarization and conjoint preference shifts"
+   ]
+  },
+  {
+   "reason": "not provable",
+   "note": "Text-versus-table inconsistencies are single-paper reporting audits, recorded as P.reporting reader notes (e.g. smr-00491241251376509 prints a Bartlett statistic of 78.73 where its own log-likelihoods give 74.73)",
+   "leads": [
+    "G1|Reported counts of ICCs and explained variance are consistent across title, abstract and text",
+    "G1|Reported text and tables agree on the SGD settings and the Yelp coefficient arithmetic"
+   ]
+  },
+  {
+   "reason": "solved",
+   "note": "Results proved in the anchor paper itself (non-analogy of canonical affine classes, observational equivalence of common period effects and double differences, degenerate coverage of limiting-law break-date intervals) or settled earlier: bootstrap mediation test size (Fritz, Taylor & MacKinnon 2012); stepwise latent-class estimation keeping state definitions fixed (Bakk & Vermunt 2016; Vermunt 2010)",
+   "leads": [
+    "G1|Bootstrap mediation tests are oversized",
+    "G1|Canonical affine classes in discrete and continuous time are not analogous",
+    "G1|Common period effects and common period double differences are observationally equivalent hypotheses with P - 2 degrees of freedom",
+    "G1|The interval from the limiting law of the break estimator has coverage essentially one and covers all permissible dates",
+    "G1|Three-step estimation is imperative so the latent states keep the same definition across all structural models, unlike one-step LMMs"
+   ]
+  },
+  {
+   "reason": "solved",
+   "note": "Dependence between detectors or coders: latent class models with conditional dependence (Hagenaars 1988; Vermunt & Magidson) and the Fellegi-Sunter dependence literature",
+   "leads": [
+    "G5|Detectors' errors independent"
+   ]
+  },
+  {
+   "reason": "method cluster only",
+   "note": "Papers share double robustness as a property but no common narrow gap",
+   "leads": [
+    "G6|Double robustness"
+   ]
+  },
+  {
+   "reason": "method-transfer artifact",
+   "note": "Method and property co-occur across new papers but no anchor states a provable gap for the target papers; batch A8 adds many econometrics papers whose survey-vocabulary tags are nearest fits, and most survey-experiment questions are template audits (multiplicity, TOST, sensitivity bounds)",
+   "leads": [
+    "G4|Testing and assessment for Valid hypothesis tests and multiplicity control",
+    "G4|Reliability estimation (alpha, omega, intercoder agreement) for Nominal interval coverage",
+    "G4|Bayesian tree ensembles (BART, SBART) for Nominal interval coverage",
+    "G4|Doubly robust / debiased estimators for Nominal interval coverage",
+    "G4|Theoretical analysis for Valid hypothesis tests and multiplicity control",
+    "G4|Bayes decision theory (PPV, error rates) for Internal consistency and reproducibility of reported results",
+    "G4|Evidence synthesis across individual and aggregate sources for Valid hypothesis tests and multiplicity control",
+    "G4|Permutation / exact tests for Internal consistency and reproducibility of reported results",
+    "G4|Latent variable models (IRT, latent class) for Valid hypothesis tests and multiplicity control",
+    "G4|Game theory / adversarial models for Generalizability beyond the tested setting",
+    "G4|Optimal design for Independent observations (no interviewer/cluster effects)",
+    "G4|Bayesian tree ensembles (BART, SBART) for Correctly specified regression model",
+    "G4|Sensitivity analysis for Valid hypothesis tests and multiplicity control",
+    "G4|Bayes decision theory (PPV, error rates) for Ignorable selection / MAR given covariates",
+    "G4|Doubly robust / debiased estimators for Independent observations (no interviewer/cluster effects)",
+    "G4|MCMC for Independent observations (no interviewer/cluster effects)",
+    "G4|Optimal design for Generalizability beyond the tested setting",
+    "G4|Latent variable models (IRT, latent class) for Correctly specified regression model",
+    "G4|Doubly robust / debiased estimators for Correctly specified regression model",
+    "G4|Game theory / adversarial models for Stability / robustness to tuning and priors",
+    "G4|Instrumental variables and natural experiments for Categorical codes, flags or judgments classify units correctly",
+    "G4|Bayesian tree ensembles (BART, SBART) for Stability / robustness to tuning and priors",
+    "G4|Game theory / adversarial models for Identifiability",
+    "G4|Instrumental variables and natural experiments for Indicator is a valid proxy for the target construct",
+    "G4|Weighting for Identifiability",
+    "G4|Theoretical analysis for Independent observations (no interviewer/cluster effects)",
+    "G4|Multiple-testing correction (FWER, FDR) for Stability / robustness to tuning and priors",
+    "G4|Asymptotic / saddlepoint approximation for Measures comparable across languages/groups",
+    "G4|Permutation / exact tests for No unmeasured confounding (treatment, exposure or mediator)",
+    "G4|Weighting for Valid random assignment (comparable arms)",
+    "G4|Text-as-data models for Validity against ground truth",
+    "G4|Capture-recapture and unseen-species estimation for Selection mechanism stable over time",
+    "G4|Difference-in-differences, event-study and before-after designs for Consistency / posterior concentration",
+    "G4|Small area estimation (area-level Fay-Herriot, unit-level, M-quantile) for Indicator is a valid proxy for the target construct",
+    "G4|Theoretical analysis for Generalizability beyond the tested setting",
+    "G4|Reliability estimation (alpha, omega, intercoder agreement) for Efficiency (MSE) advantage",
+    "G4|Instrumental variables and natural experiments for Respondents report accurately (no misreporting or response error in answers)",
+    "G4|Mixture / contamination models for Gaussian i.i.d. errors",
+    "G4|Optimal design for Indicator is a valid proxy for the target construct",
+    "G4|Optimal design for Valid random assignment (comparable arms)",
+    "G4|Theoretical analysis for No unmeasured confounding (treatment, exposure or mediator)",
+    "G4|Permutation / exact tests for Gaussian i.i.d. errors",
+    "G4|Difference-in-differences, event-study and before-after designs for Arbitrary identifying constraint or normalisation",
+    "G4|Partial identification / bounds for Efficiency (MSE) advantage",
+    "G4|Testing and assessment for Gaussian i.i.d. errors",
+    "G4|Partial identification / bounds for No unmeasured confounding (treatment, exposure or mediator)",
+    "G4|Theoretical analysis for Gaussian i.i.d. errors",
+    "G4|Small area estimation (area-level Fay-Herriot, unit-level, M-quantile) for External population totals known exactly",
+    "G4|Asymptotic / saddlepoint approximation for Overlap / positivity",
+    "G4|Partial identification / bounds for Causal interpretation",
+    "G4|Propensity score methods for Overlap / positivity",
+    "G4|Equivalence testing (TOST) for Valid random assignment (comparable arms)",
+    "G4|Design-based variance estimation and resampling (bootstrap, jackknife, linearization) for Valid random assignment (comparable arms)",
+    "G4|Permutation / exact tests for No carryover or learning between repeated measurements",
+    "G4|Asymptotic / saddlepoint approximation for Instrument exclusion and monotonicity",
+    "G4|Instrumental variables and natural experiments for Instrument exclusion and monotonicity",
+    "G4|Hierarchical / multilevel models for Sampling variances of direct estimates treated as known",
+    "G4|MCMC for Computational scalability",
+    "G4|Multiple-testing correction (FWER, FDR) for Consistency / posterior concentration",
+    "G4|Design-based variance estimation and resampling (bootstrap, jackknife, linearization) for Efficiency (MSE) advantage",
+    "G4|Latent variable models (IRT, latent class) for Adequate statistical power",
+    "G4|Theoretical analysis for Computational scalability",
+    "G4|Bayes decision theory (PPV, error rates) for Detectors' errors independent",
+    "G4|Design-based variance estimation and resampling (bootstrap, jackknife, linearization) for Simple random sampling design",
+    "G4|Sensitivity analysis for Efficiency (MSE) advantage",
+    "G4|Sensitivity analysis for Item sum measures one construct",
+    "G4|Theoretical analysis for Detectors' errors independent"
+   ]
   }
  ],
  "value_rubric": {
