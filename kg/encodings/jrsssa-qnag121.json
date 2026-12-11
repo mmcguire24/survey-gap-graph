@@ -1,0 +1,300 @@
+{
+ "paper_id": "jrsssa-qnag121",
+ "doi": "10.1093/jrsssa/qnag121",
+ "short": "Frailty score from six outcome-specific logistic classifiers combined by sensitivity and specificity weights, built on Padova administrative health data",
+ "reading_record": "claude/reading_records/jrsssa-qnag121.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Aggregation of outcome-specific classifiers into a continuous frailty score using Dawid-Skene style log-odds weights from sensitivity and specificity",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.latent"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.prediction",
+    "E.detector_rates"
+   ],
+   "assumptions": [
+    "A.detector_indep",
+    "A.proxy_valid",
+    "A.unidimensional"
+   ],
+   "datasets": [
+    "ULSS6 Euganea administrative health data, 2016-2019 cohorts (restricted)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Outcome-specific determinant selection by an exact binomial test on boosting stump split counts, combined with protective-factor screening",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.model.trees",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "ULSS6 Euganea administrative health data, 2016-2019 cohorts (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Indicator predicts death, ER access, hip fracture, disability and dementia with AUC 0.760 to 0.858 and is stable over time",
+   "properties": [
+    "P.validity",
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Performance is comparable to or better than FI-POS and age-only benchmark",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Classifier errors are conditionally independent so the likelihood combination is valid",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "The combination classifies with greater accuracy than an individual classifier",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Binomial test on stump split counts selects informative determinants",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Sensitivity and specificity are computed against each observed outcome but used as if against one latent frailty state; no joint latent model is estimated",
+   "concerns": [
+    "A.proxy_valid",
+    "A.unidimensional"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Conditional independence checked only by clustering of residuals, not by a test conditional on latent state; classifiers share covariates",
+   "concerns": [
+    "A.detector_indep"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Undersampling to 20 percent positives makes probabilities uncalibrated, and the cut-offs and linear score depend on this prior shift",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Binomial selection test assumes stumps but Table S3 reports depth 2; no multiplicity control; selection on effect sign gives invalid post-selection inference",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "No uncertainty (confidence intervals, DeLong tests) for AUCs; validation cohorts overlap and come from one health authority",
+   "concerns": [
+    "P.generalizability",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L6",
+   "text": "Reporting inconsistencies: F1 defined incorrectly, text calls FNR low while Table 4 gives 0.585 and 0.628, sex effect for dementia described inconsistently with Table 1",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Latent class model with a binary state, conditionally independent classifiers and outcome-specific operating characteristics: derive the bias of log alpha_j when sensitivity and specificity are estimated against the observed outcome instead of the latent state, and simulate how the ranking of the score differs from the EM latent-class posterior",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Show analytically that undersampling to a fixed positive share shifts each logit by a constant, so cut-offs c_j track the sampling fraction, and quantify by simulation how prior-corrected probabilities change rank correlation and AUC of the combined score",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulate the false selection rate of the exact binomial split-count test under a null for boosted depth-2 trees with correlated predictors and column subsampling, with and without Benjamini-Hochberg correction",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation comparing AUC of the Eq 14 combination with the best single classifier and with a stacked logistic composite when classifier errors are conditionally independent versus correlated, to test whether the combination can exceed individual accuracy",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.detector_indep"
+   ],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Variance of the difference between two AUCs computed on the same test set (DeLong) as a function of prevalence and sample size, to decide when differences like 0.858 versus 0.854 for death are distinguishable",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

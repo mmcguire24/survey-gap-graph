@@ -1,0 +1,298 @@
+{
+ "paper_id": "rest-rest-a-01465",
+ "doi": "10.1162/rest_a_01465",
+ "short": "Nearly similar, near-envelope-power test for mediation (theta1*theta2 = 0) based on ordered absolute t-statistics, with existence theorem for exact similar test",
+ "reading_record": "claude/reading_records/rest-rest-a-01465.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Theorem that an exact similar invariant test of H0: theta1*theta2 = 0 exists iff 1/alpha is an integer, unique and with an objectionable critical region",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "THEORY.decision",
+    "TEST"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.unconfounded"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C2",
+   "text": "Varying g-method and a practical near-similar mediation test (table or R function of two t-statistics) with power close to a computed envelope; three-dimensional extension",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.probability"
+   ],
+   "methods": [
+    "TEST",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.unconfounded",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Alan et al. (2018) Turkish teacher-student data (public)",
+    "Bollen-Stine union sentiment data (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "A similar boundary exists iff 1/alpha is an integer and is then unique",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The optimal g-test has null rejection probability within 10^-5 of 5% for all noncentrality values",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "The g-test power is within 0.00614 of the near-similar envelope and uniformly above LR and Sobel tests",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Sobel/Wald and LR tests are inadmissible",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "The test is justified asymptotically under weak conditions and other estimation methods",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL6",
+   "text": "Bootstrap mediation tests are oversized",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Size and power derived with known-covariance normal t-statistics; finite-sample Student t and non-normal errors not examined",
+   "concerns": [
+    "A.gaussian",
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Size checked on a finite grid of noncentrality values, not certified as a supremum",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Mediator exogeneity (independent errors) assumed; confounding of M and Y not addressed",
+   "concerns": [
+    "A.unconfounded",
+    "P.causal"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Only alpha = 0.05 tabulated; three-dimensional test approximate and no higher-dimensional solution",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Typographical inconsistencies in Lemma 2 and Table 2 labels; multiple channels tested without multiplicity control",
+   "concerns": [
+    "P.reporting",
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Monte Carlo of the exact finite-sample null rejection probability of the tabulated g-test when T1, T2 are Student t with n-k degrees of freedom (n from 10 to 200) and under skewed errors; find the smallest n at which size stays below 0.05 plus a stated tolerance",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2",
+    "CL5"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Certified bound on the supremum of the null rejection probability of the published g over all mu using monotonicity and Lipschitz bounds of the one-dimensional integral between grid points",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.decision",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Lower bound on the minimal epsilon for which a near-similar invariant boundary exists when 1/alpha is not an integer (for example alpha = 0.03 or 0.07), as a function of alpha",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Familywise error and power of testing the three channels i1, i2, i3 jointly with the g-tests under Holm or Bonferroni, simulated from the reported estimates and t-statistics of Table 3",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Simulation of the sensitivity of the g-test rejection rate to correlation rho between u and v (violating mediator exogeneity), giving the size inflation as a function of rho",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.causal"
+   ],
+   "relaxes": [
+    "A.unconfounded"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}

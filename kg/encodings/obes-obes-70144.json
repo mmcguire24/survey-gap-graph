@@ -1,0 +1,333 @@
+{
+ "paper_id": "obes-obes-70144",
+ "doi": "10.1111/obes.70144",
+ "short": "Genetic distance as predictor of state capacity gaps and of tax-compliance attitude gaps among second-generation immigrants",
+ "reading_record": "claude/reading_records/obes-obes-70144.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Cross-country and dyadic regressions linking genetic distance to state capacity levels and differences, 1900-2018",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.iv"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.independent_units",
+    "A.exclusion"
+   ],
+   "datasets": [
+    "V-Dem state capacity index (public)",
+    "Spolaore-Wacziarg genetic distance (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Immigrant-origin dyadic design with destination fixed effects relating genetic distance to differences in mean self-reported tax compliance attitudes (Integrated Values Survey)",
+   "error_source": [
+    "MEAS.instrument.crosscultural",
+    "MEAS.sensitive"
+   ],
+   "structure": [
+    "S.identification",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.iv",
+    "TEST.sensitivity"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.invariance",
+    "A.cardinal_scale",
+    "A.truthful_reports",
+    "A.independent_units",
+    "A.unconfounded"
+   ],
+   "datasets": [
+    "Integrated Values Survey 2017-2022 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Countries with greater genetic distance from Denmark have lower state capacity; a one-standard-deviation increase is associated with a 0.631 standard deviation decline",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Country pairs with larger genetic distance differ more in state capacity, with unchanged sign under Old World restriction and 2SLS",
+   "properties": [
+    "P.causal",
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Among second-generation immigrants in the same country, larger genetic distance between origins goes with larger gaps in mean tax-compliance attitudes",
+   "properties": [
+    "P.validity",
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Oster delta of 71.024 shows omitted variables are unlikely to explain away the immigrant result",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Divergence in intergenerationally transmitted civic norms is a channel through which ancestral distance shapes state capacity",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL6",
+   "text": "Reported standard errors, clustered by destination country or two-way by country, are valid for dyadic regressions",
+   "properties": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Absolute difference of origin-specific means, some from only three respondents, with no survey weights, design effects or cell-size treatment; noise inflates the outcome",
+   "concerns": [
+    "A.srs",
+    "A.independent_units"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Self-reported 1-10 tax item treated as cardinal and comparable across origin cultures; social desirability acknowledged but not modelled",
+   "concerns": [
+    "A.cardinal_scale",
+    "A.invariance",
+    "A.truthful_reports"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Dyadic observations share countries; clustering by destination or two-way by country may not capture all cross-pair dependence",
+   "concerns": [
+    "A.independent_units",
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Causal interpretation limited: pair-level confounding, an instrument that may violate exclusion, and delta from Oster rests on a chosen R-squared max",
+   "concerns": [
+    "A.exclusion",
+    "A.unconfounded"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Many specifications and alternative frontier countries reported without multiplicity control; Norway frontier not significant",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L6",
+   "text": "Text states 63.1% and 0.631 for the same effect and gives raw slopes without the mapping; appendix tables carry key robustness results unavailable in main text",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulate dyadic regression of |mean_i - mean_j| on a distance variable with true zero effect, origin cells of size three to ten and heterogeneous variances, and quantify bias in the coefficient from noise in cell means and its dependence on cell size correlated with distance",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.srs"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Derive and simulate the coverage of destination-clustered and two-way clustered standard errors versus dyadic-robust variance for regressions of pair outcomes with shared country membership, at the dimensions in Table 3 (106 origins, 60 destinations)",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL6"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Bound the sensitivity of the Oster delta (71.024) to the assumed maximum R-squared and show how the identified set for the distance coefficient changes when the proportionality and R-max assumptions vary, using only reported R-squared values",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.unconfounded"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Show analytically when the 2SLS with genetic distance in 1500 CE as instrument is consistent for a causal effect, and give the bias if the instrument loads on a persistent pair-level factor correlated with the outcome gap; compare to OLS attenuation from measurement error alone",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.iv",
+    "THEORY"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.exclusion"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Quantify the effect of treating the 1-10 item as cardinal: derive when the ranking of mean gaps is invariant to monotone transformations, and simulate how differential endpoint use across origin groups alters the dyadic coefficient",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.cardinal_scale",
+    "A.invariance"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}

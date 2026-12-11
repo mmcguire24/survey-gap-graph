@@ -1,0 +1,297 @@
+{
+ "paper_id": "jebs-10769986261485375",
+ "doi": "10.3102/10769986261485375",
+ "short": "Equate a covariate measured on different forms before using it in kernel equating under the nonequivalent groups with covariates design",
+ "reading_record": "claude/reading_records/jebs-10769986261485375.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Sequential generalized kernel equating: equate the covariate across groups first, then apply GKE under the NEC design to the primary scores",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.latent",
+    "S.identification"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.weight",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.invariance",
+    "A.unconfounded",
+    "A.overlap"
+   ],
+   "datasets": [
+    "Czech national school leaving exam English and Native Language tests 2017-2019 (restricted)",
+    "Simulated NEC scenarios 1-12 (synthetic)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Simulation evidence of bias in standard GKE when a covariate is measured on shifted-difficulty forms, and of RMSE gains from equating the covariate (vocab proposal: equating function / test score equating, nearest E.association)",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.invariance"
+   ],
+   "datasets": [
+    "Simulated NEC scenarios 1-12 (synthetic)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Standard GKE with NEC design has minimal bias when covariate measurement is equivalent, but bias is large when covariate form difficulty differs",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Sequential GKE substantially reduces bias in equated scores compared with GKE under covariate shift, more so with strong covariate-score correlation",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Equating the covariate increases SEE but improves RMSE, especially at larger sample sizes",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Equating the covariate makes the population-invariant conditional distribution assumption more likely to hold",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "In the national exam example sequential GKE gives equated scores close to GKE with slightly higher SEE and slightly lower TVD",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Simulation uses simple linear structure with a pure location shift in the covariate and 100 replications; no numeric tables of bias",
+   "concerns": [
+    "A.correct_spec",
+    "A.invariance"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Covariate equating step itself relies on invariance or equivalent-groups assumptions that are untested; no proof it restores conditional invariance",
+   "concerns": [
+    "A.invariance",
+    "A.unconfounded"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "SEE for sequential GKE may ignore uncertainty from the first equating step",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Real data example has no ground truth and shows little difference; figure labels inconsistent (KCE/RKCE vs GKE)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Derive the closed-form asymptotic bias of the GKE equating function under a Gaussian linear score model when the covariate scale differs by a location shift delta and slope ratio, and show conditions under which marginal equating of the covariate removes it (pure shift) and when it does not (slope or interaction)",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "COMP.asymptotic",
+    "THEORY"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4",
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Delta-method or bootstrap standard error of equating for the two-step estimator that propagates the sampling error of the covariate equating function, and check coverage in a simulation",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation with nonlinear covariate-score relation, slope differences in covariate form difficulty, and 1000 replications with Monte Carlo errors, reporting bias and RMSE tables for GKE versus sequential GKE",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2",
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Bounds or sensitivity curves for the equating function when the conditional invariance assumption is violated by at most a stated total variation distance, applied to the published Table 2 summaries",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Quantify how sparse covariate cells (marginals 0.05 and 0.005 in group Q) inflate the variance of the mixture weights in equation 18 and the SEE, as a function of cell probability and sample size",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.overlap"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  }
+ ]
+}

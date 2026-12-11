@@ -1,0 +1,182 @@
+{
+ "meta": {
+  "paper_id": "er-07474938-2026-2700653",
+  "doi": "10.1080/07474938.2026.2700653",
+  "title": "Confidence sets for the emergence, collapse, and recovery dates of a bubble",
+  "authors": ["Eiji Kurozumi", "Anton Skrobotov"],
+  "journal": "Econometric Reviews",
+  "date": "2026-11-26",
+  "source_url": "https://arxiv.org/pdf/2511.16172",
+  "source_version": "arXiv preprint v2 (submitted version, CC BY); published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "Tables 1-7 and Figures 1-3 are not in the text file (only their discussion)",
+   "appendix proofs and online appendix (Cases 2-4 results) not available",
+   "equations partly garbled by extraction; read against surrounding text",
+   "one figure reference in Section 5 is broken in the source"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "Can valid confidence sets be built for the emergence, collapse and recovery dates of a rational bubble (a random walk, then mildly explosive, then mean-reverting, then random walk again) when the limiting distribution of the break-date estimator is unusable?",
+  "Setup and estimand": "Time series with three AR(1) breaks at Te, Tc, Tr; the explosive root is 1 + a/T^alpha and the collapse root is 1 - b/T^beta. Estimands are the three break dates, each with its own confidence set built by inverting tests of H0: break = T1 against break = T2 over a trimmed range, given point estimates of the other breaks. Not a survey problem.",
+  "Data": "Simulated series from the model with Gaussian errors, T = 200, initial value 100, 2,000 replications (5,000 for one check); four break-location cases. Empirical illustration: daily log Nikkei 225, September 2012 to August 2013 (available from the corresponding author on request, so restricted).",
+  "Methods": "Tests inverted for each date: likelihood-ratio (LR) type, Elliott-Muller (EM) type average, min or max of squared or one-sided t-statistics, with left or right tails for T2 > T1 and T2 < T1 (each one-sided at level 0.05 for a 0.9 set). A finite-sample shifted LR statistic (LRb) is added. Combined procedures LEe, LEc, LEr pair the best one-sided components. Null limits are chi-square or Brownian functionals; critical values for nonstandard ones come from simulation with response-surface regressions in the break fraction. Consistency of each one-sided test in exactly one direction is shown under the alternative.",
+  "Assumptions (as stated or clearly required)": "- Errors are a martingale difference sequence with FCLT and LLN (conditional heteroskedasticity allowed)\n- Normality used only to derive statistics\n- Drift mu set to zero\n- Three breaks distinct, regimes known up to point estimates (true regimes used in the theory)\n- Break fractions consistently estimated; confidence sets built separately, not jointly\n- Recovery-date null limit depends on whether alpha < beta or alpha > beta",
+  "Evaluation design": "Monte Carlo of empirical coverage and relative length of the sets at nominal 0.9, for small, medium and large bubbles (a = 2, 4, 6), with correctly specified regime endpoints and with endpoints based on point estimates trimmed by 5 percent. Application to Nikkei 225 comparing with the breakpoint-distribution interval.",
+  "Key results (with numbers)": "- The interval based on the limiting law of the break estimator has coverage essentially one and covers all permissible dates.\n- Emergence, a = 2: coverage of LRea, LRea,12, LRea,21 is 0.19, 0.39 and 0.56; LEe is the only method controlling coverage, with a set of about 61% of the sample.\n- LEe12 left-hand length is 0.48, 0.39, 0.29 for a = 2, 4, 6; LEe21 right-hand length is 0.29, 0.20, 0.14.\n- With estimated endpoints and a = 2 all methods are liberal; the estimated collapse date precedes the true emergence date in 16% of replications (6% and 2% for medium and large).\n- Collapse date: small bubble best coverage 0.76 (EMca); medium LRca and EMcb 0.82, EMca and LEc 0.95 and 0.91; all conservative for large bubbles. With estimated ends Tc lies outside the estimated interval in 27% of replications; coverage 0.85 and 0.84 (medium), 0.94 (large).\n- Recovery date: LEr coverage about 0.93-0.95 with true ends; with estimated ends Tr is outside the range in 19% of replications for the small bubble.\n- Nikkei: point dates November 14, 2012; May 22, 2013; June 13, 2013. LEe set has 61 sample points, LEc set 10, LEr set has 49 points later than the point estimate. Breakpoint-law interval covers about 81% of permissible dates versus about 37% for LEe, a reduction of 44 percentage points.",
+  "Stated limitations": "- Confidence sets are separate, not joint (joint test is hard: eight combinations of break orderings; Bonferroni would use delta/3)\n- Under-coverage for weak explosiveness\n- Results rely on a specific collapse model; other collapse models need new constructions\n- Some tests are inconsistent in one direction, which can inflate sets",
+  "Stated future work": "- Joint confidence set for the three dates\n- Alternative models of the collapsing regime with new constructions for collapse and recovery dates",
+  "Claims and support": "- Breakpoint-law interval is uselessly wide | simulation | Section 3.1.1 and footnote 4\n- Null limits and one-directional consistency of the tests | proof | Theorems 1-6 (appendix, not read)\n- LEe and LEr control coverage with reasonable length for medium and large bubbles | simulation | Section 4, Tables 2-7\n- Collapse-date coverage is not controlled best by any single test | simulation | Section 4\n- Combined one-sided rule is asymptotically conservative, at least 1 - delta | argument | Section 3.1.2\n- Method gives informative sets on Nikkei data | application | Section 5",
+  "Reader notes": "[reader note] The theory uses true regimes while the practice conditions on estimated break dates; the simulations show this matters (coverage falls when the estimated interval misses the true date in 27 percent of cases). No post-selection or two-step argument is given.\n[reader note] Reported coverage for LEe is attained by combining two one-sided components picked after seeing simulation results (a form of tuning on the same design); no out-of-design check is reported in the text.\n[reader note] The union bound gives at least 1 - delta, but the critical values are at 0.05 per tail with 2,000 replications, so the Monte Carlo standard error of a coverage near 0.9 is about 0.007 (own calculation); differences such as 0.85 versus 0.84 are within noise and no standard errors are reported.\n[reader note] Under alpha > beta the recovery-date LR test has asymptotic size tending to zero and the min-type EM critical values are chosen by simulation, so uniformity over (alpha, beta) is not established and the knife-edge case is skipped.\n[reader note] The Gaussian i.i.d. DGP does not exercise the conditional heteroskedasticity allowed by Assumption 1; the standard bubble literature (Harvey et al. 2016) shows size distortions from volatility shifts, so robustness is untested.\n[reader note] Inverting tests over a grid with an included point estimate (the simulation always adds it) slightly inflates coverage relative to the pure test inversion."
+ },
+ "enc": {
+  "short": "Confidence sets for bubble emergence, collapse and recovery dates by inverting LR and Elliott-Muller break-location tests",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Confidence sets for emergence, collapse and recovery dates built by inverting break-location tests, with null limits and one-directional consistency",
+    "error_source": ["NA"],
+    "structure": ["S.uncertainty"],
+    "regime": ["R.synthetic"],
+    "methods": ["COMP.asymptotic", "TEST.classical"],
+    "estimands": ["E.prediction"],
+    "assumptions": ["A.gaussian", "A.stationary"],
+    "datasets": ["Nikkei 225 daily log prices 2012-2013 (on request)"]
+   },
+   {
+    "id": "C2",
+    "text": "Finite-sample modified LR statistic and combined LE procedures with simulated coverage and length",
+    "error_source": ["NA"],
+    "structure": ["S.uncertainty"],
+    "regime": ["R.synthetic"],
+    "methods": ["EVAL.simulation"],
+    "estimands": ["E.prediction"],
+    "assumptions": ["A.gaussian"],
+    "datasets": ["Simulated AR bubble series, T = 200"]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "The interval from the limiting law of the break estimator has coverage essentially one and covers all permissible dates",
+    "properties": ["P.coverage"],
+    "evidence": "simulation",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "Each proposed one-sided test is consistent in exactly one direction and has stated null limits",
+    "properties": ["P.consistency"],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL3",
+    "text": "LEe and LEr deliver well-controlled coverage with reasonable length for medium and large bubbles",
+    "properties": ["P.coverage"],
+    "evidence": "simulation",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "Combining left and right one-sided tests gives asymptotic coverage of at least 1 - delta",
+    "properties": ["P.coverage"],
+    "evidence": "argument",
+    "status": "asserted",
+    "contribution": "C1"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Theory treats regime endpoints as known; with estimated breakpoints coverage falls, notably for small bubbles",
+    "concerns": ["P.coverage"],
+    "contribution": "C1"
+  },
+   {
+    "id": "L2",
+    "text": "Sets for the three dates are separate, with no joint confidence set",
+    "concerns": ["P.coverage"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "Recovery-date tests are conservative or inconsistent depending on alpha versus beta; uniform validity not established",
+    "concerns": ["P.test_validity"],
+    "contribution": "C1"
+   },
+   {
+    "id": "L4",
+    "text": "Simulations use Gaussian i.i.d. errors and a single sample size; no coverage standard errors reported",
+    "concerns": ["A.gaussian", "P.reporting"],
+    "contribution": "C2"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Simulate coverage of LEe, LEc, LEr when the regime endpoints come from the estimated breaks, and bound the coverage loss by the probability that the estimated interval misses the true date, for a = 2, 4, 6 and T = 200, 400, 800",
+    "structure": ["S.uncertainty"],
+    "error_source": [],
+    "uses": ["EVAL.simulation", "COMP.asymptotic"],
+    "proves": ["P.coverage"],
+    "relaxes": [],
+    "targets": ["E.prediction"],
+    "tests": ["CL3"],
+    "resolves": ["L1"]
+   },
+   {
+    "id": "Q2",
+    "text": "Joint confidence set for the three dates by Bonferroni with level delta/3 per test: prove coverage at least 1 - delta and simulate the length loss relative to the separate sets",
+    "structure": ["S.uncertainty"],
+    "error_source": [],
+    "uses": ["TEST.multiplicity", "EVAL.simulation"],
+    "proves": ["P.coverage", "P.test_validity"],
+    "relaxes": [],
+    "targets": ["E.prediction"],
+    "tests": [],
+    "resolves": ["L2"]
+   },
+   {
+    "id": "Q3",
+    "text": "Derive the exact asymptotic size of the recovery-date LR and EM tests as a function of alpha and beta, including the knife-edge alpha = beta, and show whether any critical value is uniformly valid",
+    "structure": ["S.uncertainty"],
+    "error_source": [],
+    "uses": ["COMP.asymptotic"],
+    "proves": ["P.test_validity", "P.coverage"],
+    "relaxes": [],
+    "targets": ["E.prediction"],
+    "tests": ["CL2"],
+    "resolves": ["L3"]
+   },
+   {
+    "id": "Q4",
+    "text": "Monte Carlo with conditionally heteroskedastic and volatility-shift errors and with Monte Carlo standard errors for coverage, to check whether LE sets stay valid under Assumption 1",
+    "structure": ["S.robustness"],
+    "error_source": [],
+    "uses": ["EVAL.simulation", "TEST.sensitivity"],
+    "proves": ["P.coverage", "P.stability"],
+    "relaxes": ["A.gaussian"],
+    "targets": ["E.prediction"],
+    "tests": ["CL3"],
+    "resolves": ["L4"]
+   },
+   {
+    "id": "Q5",
+    "text": "Prove that the union-of-rejections rule for left and right one-sided tests has asymptotic size at most delta and find when it is exactly delta, given the dependence of the two statistics under the null",
+    "structure": ["S.uncertainty"],
+    "error_source": [],
+    "uses": ["COMP.asymptotic"],
+    "proves": ["P.coverage"],
+    "relaxes": [],
+    "targets": ["E.prediction"],
+    "tests": ["CL4"],
+    "resolves": []
+   }
+  ]
+ }
+}

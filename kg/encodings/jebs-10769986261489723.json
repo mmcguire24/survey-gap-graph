@@ -1,0 +1,282 @@
+{
+ "paper_id": "jebs-10769986261489723",
+ "doi": "10.3102/10769986261489723",
+ "short": "Elo ranking mapped through per-iteration normal ability distributions to track changing ability, tested on FIDE chess ratings",
+ "reading_record": "claude/reading_records/jebs-10769986261489723.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Elo-informed growth model: rank respondents with Elo at each iteration, then map ranks through fitted per-iteration normal distributions to estimate time-varying ability without assuming a growth curve",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.latent",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "DETECT.rank_aggregation"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.unidimensional",
+    "A.gaussian",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "FIDE chess game results and ratings, 919 players (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Comparison with Elo and GLMM on accuracy, fitting speed and training size in two measurement-spacing scenarios",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.computation"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "EST.model.multilevel"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "FIDE chess game results and ratings, 919 players (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The Elo-informed growth model beats standard Elo when measurements are far apart or ability change is rapid, and is similar otherwise",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Accuracy equals the GLMM with random effects while fitting is far faster (11s versus 23m 16s) and needs about 50 rather than 600 training observations",
+   "properties": [
+    "P.scalability",
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "The method works without assuming a growth-curve shape and is robust to the Elo step size",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Chess ratings are a valid stand-in for student ability growth",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Ground truth is itself an Elo-based FIDE rating, so the benchmark is circular and favours Elo-type methods",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "No standard errors or intervals for ability estimates, and a single random train/test split without repetition",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Normality of abilities at each iteration is assumed and not tested; the rank-to-quantile map ignores Elo ranking noise",
+   "concerns": [
+    "A.gaussian"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Reporting inconsistencies: 644 versus 643 training observations, ambiguous 'observations' versus players, typo in equations 12 and 14, no numeric accuracy table",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Item difficulties assumed known and a single dimension assumed; chess does not test adaptive item selection",
+   "concerns": [
+    "A.unidimensional"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Closed-form mean squared error of the rank-to-normal-quantile ability estimate as a function of the correlation between the Elo score and true ability under bivariate normality, compared with the shrinkage (posterior mean) estimator",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Monte Carlo study with synthetic abilities that follow known growth curves (linear, saturating, step) generated outside an Elo model, comparing Elo, the Elo-informed model and GLMM with repeated train/test splits and Monte Carlo standard errors across measurement spacing",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.efficiency",
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL1",
+    "CL3"
+   ],
+   "resolves": [
+    "L1",
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Bootstrap and asymptotic variance for the estimated ability from the Elo-informed model (training-fit uncertainty in mu_t and sigma_t plus ranking noise), with coverage simulation of the resulting intervals",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Identification of mu_t and sigma_t from the weighted Bernoulli likelihood when ranks come from noisy Elo scores: derive the attenuation or inflation bias of sigma_t and show when it vanishes as the number of respondents grows",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Reanalysis of the public FIDE data with the published selection rule to recompute split sizes and report a numeric RMSE table, and check sensitivity to dropping draws and to the choice of first game per month",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

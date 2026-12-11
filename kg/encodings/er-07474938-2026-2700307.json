@@ -1,0 +1,310 @@
+{
+ "paper_id": "er-07474938-2026-2700307",
+ "doi": "10.1080/07474938.2026.2700307",
+ "short": "Tippett-type combination of a quadratic global test and a MinP test with adjusted p-values and step-down multiple testing",
+ "reading_record": "claude/reading_records/er-07474938-2026-2700307.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Combined test taking the minimum of adjusted global-test and MinP p-values, with resampling and Bonferroni implementations and a step-down extension",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "TEST.multiplicity",
+    "TEST.permutation",
+    "EST.variance"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Simulated multivariate normal location models (synthetic)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Theory: size control, d- and alpha-admissibility, necessary and sufficient condition for global power gain, and FWER inheritance from MinP",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "THEORY.decision",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.independent_units"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C3",
+   "text": "Re-analysis of a charitable matching-grant experiment and an exercise incentive experiment with corrected p-values",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "TEST.multiplicity",
+    "TEST.permutation"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.random_assignment"
+   ],
+   "datasets": [
+    "List et al. (2019) charitable giving data (public)",
+    "Charness and Gneezy (2009) exercise data (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Reporting the smaller p-value of two tests inflates size; the adjusted combined test controls size asymptotically",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Combined test is asymptotically d-admissible, and alpha-admissible when its size equals alpha",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Global power of the combined test lies between those of the two constituent tests in most cases",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Combined test controls FWER whenever the MinP test being combined does",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Combined test beats closed testing in multiple-testing power while sharing MinP step-down",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL6",
+   "text": "List et al. (2019) published p-values contain small errors from a coding mistake",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Only pointwise asymptotic size and FWER control; no uniform or finite-sample guarantee, and Table 1 size reaches 6.00 in one design",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Power ordering claim (between constituents) rests on a condition not verified in general and on simulation",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Text and tables disagree on significance of one outcome in the matching-grant application, and proof display of FWER step is garbled",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "Resampling validity (independence, equal-size or studentised permutation) is assumed rather than checked",
+   "concerns": [
+    "A.independent_units",
+    "A.gaussian"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Closed-form size inflation of reporting the smaller of the LR and MinP p-values for k=2 equicorrelated normals as a function of rho, checking the stated values near 0.07 and the sum-test case near 0.095",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.decision",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q2",
+   "text": "Finite-sample proof that the exact-resampling combined test has FWER no larger than the MinP step-down, writing out the monotonicity step omitted in the proof of Theorem 3.6",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.decision",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Search for a counterexample or sufficient condition to the claim that combined power lies between the constituents, using closed-form noncentral chi-square and orthant probabilities in the equicorrelated model",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation of finite-sample size of the bootstrap combined test over k up to 20, n from 50 to 200, with Monte Carlo standard errors, to see whether the 6.00 size at rho=0.9 is bootstrap error",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1",
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Recompute the Bonferroni version of the combined adjusted p-values from the published Table 2 and Table 3 entries and compare with the resampling values, quantifying conservatism and the reporting mismatch on dollars given",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL6"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}
