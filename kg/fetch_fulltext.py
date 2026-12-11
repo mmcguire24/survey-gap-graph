@@ -27,7 +27,8 @@ OUT = os.path.join(ROOT, "fulltext")
 INDEX = os.path.join(OUT, "index.json")
 UA = {"User-Agent": "Mozilla/5.0 (compatible; survey-gap-graph fulltext fetcher)"}
 BLOCKED_HOSTS = ("academic.oup.com", "watermark.silverchair.com")
-MIN_CHARS = 15000          # shorter than this is treated as abstract / landing page
+SUPP = re.compile(r"supplementary material|supplement to|online appendix|supplemental appendix|online supplement", re.I)
+MIN_CHARS = 15000         # shorter than this is treated as abstract / landing page
 VERSION_RANK = {"publishedVersion": 0, "acceptedVersion": 1, "submittedVersion": 2, None: 3}
 
 
@@ -188,6 +189,8 @@ def fetch_one(paper):
             rec["tried"].append([url, f"parse error: {type(e).__name__}"]); continue
         if not text or len(text) < MIN_CHARS:
             rec["tried"].append([url, f"too short ({len(text or '')} chars)"]); continue
+        if "/supp" in url.lower() or SUPP.search(text.lstrip()[:200]):   # online supplement carries the title but is not the paper
+            rec["tried"].append([url, "supplement only"]); continue
         if not title_match(title, text):
             rec["tried"].append([url, "title mismatch"]); continue
         body = strip_refs(text.replace("\x00", ""))
