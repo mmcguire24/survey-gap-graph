@@ -1,0 +1,313 @@
+{
+ "meta": {
+  "paper_id": "rest-rest-a-1882",
+  "doi": "10.1162/rest.a.1882",
+  "title": "How Credible Are the Findings from Online Experiments?",
+  "authors": [
+   "Abel Brodeur",
+   "Nikolai Cook",
+   "Anthony Heyes",
+   "Lamis Kattan"
+  ],
+  "journal": "Review of Economics and Statistics",
+  "date": "2026-10-16 (online)",
+  "source_url": "https://pure-oai.bham.ac.uk/ws/files/321517405/accepted_version_MTurk_P_Hacking.pdf",
+  "source_version": "peer reviewed (accepted) version from the University of Birmingham repository; published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "all figures (z-curves, p-curves) and tables (Tables 1-3) are not in the text file, only their descriptions",
+   "appendix tables and figures (A1-A35)",
+   "footnote and table numbers for Table 1 and 2 not seen"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "How far can a reader trust a randomly picked MTurk experiment published in a top business-school journal, given p-hacking, publication bias and under-powered samples among researchers?",
+  "Setup and estimand": "Unit is a main-effect test statistic converted to a z-statistic. Target is the shape of the z-curve and p-curve versus the shape expected without selective reporting (non-increasing p-curve, no discontinuity at 1.96), the relative publication probability of significant versus insignificant results (Andrews-Kasy), and correlations of distortion with field, journal rank, time, sample size, cost and power discussion. Not a causal design.",
+  "Data": "Hand-collected: 22,989 test statistics from 1,031 articles in 55 journals rated 4 or 4* in the 2018 ABS Academic Journal Guide, 2010 to 2021, MTurk samples only, main results from text and tables. Article-level covariates: journal, year, authors, power or sample-size rationale, pay per participant, task time. Comparison set: 3,523 tests from 156 offline laboratory-experiment articles in the same journals and years. Author economist flag from two RePEc lists (2,241 names, Jaccard matching at 0.8). Access: collected by authors; public availability not stated in text.",
+  "Methods": "Kernel density of z-statistics (Epanechnikov, boundary correction); Elliott, Kudrin and Wuthrich (2022) battery on the p-curve (binomial, Fisher, CS1, CS2B, least concave majorant, Cattaneo-Jansson-Ma discontinuity); probit caliper tests around 1.96 with article-clustered errors; Andrews and Kasy (2019) relative publication probability with Kranz and Putz (2022) specification test; de-rounding by uniform redraw and Kranz-Putz significand cut; article weights; Kolmogorov-Smirnov comparisons of splits by sample size, power discussion and cost.",
+  "Assumptions (as stated or clearly required)": "- Test statistics are the correct two-sided z equivalents; coefficient over SE treated as asymptotically standard normal\n- Hand-coded set of main-effect tests is the relevant universe\n- No-selection p-curve is non-increasing (Elliott et al. Theorem 1); Andrews-Kasy requires effect size independent of SE\n- Within-article dependence handled by clustering, weights or one test per article\n- Lab comparison set is comparable after matching field composition",
+  "Evaluation design": "Visual z-curve comparisons by field, journal rank, period (2010-2015 versus 2016-2021), economist authorship, part- versus all-MTurk, lab versus MTurk, below versus above median sample size, with versus without sample-size rationale, below versus above median cost. Formal tests on each subsample. Robustness to de-rounding, weights and dropping F, Wald, chi-squared tests.",
+  "Key results (with numbers)": "- Distribution has a peak just above z=1.96 and a local minimum around 1.75\n- Andrews-Kasy: a significant result is 4.60 times more likely to be published (intro prints 4.61)\n- Median participants 249; mean 450 (SD 814, range 20 to 15,166); a two-sided mean comparison at 249 is powered at 80% only for effects of at least 0.175 SD\n- Only 12 percent provide any sample-size rationale; 39% (Economics & Finance), 23% (Management & Accounting), 13% (Sector & Social Studies), 8% (Marketing)\n- Mean participants 1,908 (Economics & Finance), 517 (Management), 382 (Marketing), 390 (Sector & Social Studies)\n- Mean pay per participant 1.30 USD; median experiment cost about $260, median participant about $0.80\n- Elliott tests: all reject except Fisher in the full sample; with one test per article the binomial test gives p=0.126; across 1,000 random subsets binomial rejects 24%, discontinuity 67%, CS1 22%, CS2B 98%, LCM and Fisher never\n- Caliper: Marketing about 15 percentage points more likely to be just significant than Economics & Finance; 4* and post-2015 coefficients small and insignificant; power discussion lowers the probability by about 4 to 7 percentage points\n- Lab comparator has a similar valley and peak; MTurk peak density above 0.4",
+  "Stated limitations": "- Elliott tests are joint tests of p-hacking and publication bias, cannot be separated\n- Andrews-Kasy specification test rejects in the full sample and in every field\n- Cannot separate online experimentation from disciplinary norms; field, journal choice are endogenous\n- Only MTurk; no external validity to Prolific etc.\n- No formal model of researcher behaviour; correlations with sample size and cost are not causal\n- Economics result rests on a smaller sample",
+  "Stated future work": "- Explain why part-MTurk articles show more distortion than all-MTurk\n- Other platforms such as Prolific",
+  "Claims and support": "Widespread p-hacking and publication bias in MTurk articles | application | Figure 2, Section 4, Elliott battery and caliper tests\nSignificant result 4.60 times more likely to be published | application | Appendix Table A6, with failed specification test A7-A8\nMarketing worst, Economics & Finance little distortion | application | Figure 3, Table 3, Table A2\nNo improvement over time and no 4* versus 4 difference | application | Figures 4-5, Table 3\nSmaller samples and no power discussion go with more distortion | application | Figures 9-10, Table 3, KS tests\nMTurk is no worse than offline lab experiments | application | Figure 7, Appendix Figure A17\nLow data cost drives distortion via sequential experimentation | argument | cost-split Figure 11 correlation only; lab comparator cuts against it\nLarger samples are the remedy | argument | conclusion, no analysis",
+  "Reader notes": "[reader note] The Andrews-Kasy specification test rejects everywhere, yet 4.60 is carried into the abstract-level narrative; no sensitivity of the ratio to the violation is given.\n[reader note] Tests are not independent: 22,989 tests come from 1,031 articles, often sharing one sample. The one-per-article rerun gives binomial p=0.126 and rejection in only 24% of 1,000 subsets, so the full-sample rejection partly reflects pseudo-replication. Elliott et al. design the battery for one test per study.\n[reader note] Inconsistency: footnote 11 says 58% of articles rely solely on MTurk, while Section 5.1 says around 30 percent do (and Section 2 says 70% include non-MTurk results, consistent with 30%).\n[reader note] Inconsistency: the lab comparison set is stated as 3,523 tests, but the field counts 507, 1,584, 920 and 121 sum to 3,132 (derived by reader).\n[reader note] Economics & Finance mean sample size is 1,908, yet the text calls the distribution relatively unskewed and centred around 500; mean and centre disagree unless a few very large studies drive the mean.\n[reader note] The 4.61 in the introduction versus 4.60 in Section 4.2 are the same estimate printed twice differently.\n[reader note] Sample size, field, cost and power discussion are strongly collinear; marginal splits by median (KS tests with p<0.000) are not conditional comparisons and ignore field. The caliper probit does condition, but only for power discussion, not for sample size.\n[reader note] Many sub-battery tests across fields and subsamples (Table A2) are counted by rejections with no multiplicity control; the authors acknowledge counting does not measure extent.\n[reader note] Converting F, chi-squared and coefficient/SE tests to z with no degrees-of-freedom correction can bias small-sample statistics (t with few df) toward the right; the paper checks robustness only by dropping F, Wald, chi-squared.\n[reader note] Method has survey uses: caliper and p-curve tests could audit published survey experiments; MTurk itself is a nonprobability sample (REP.selection.nonprob) but the paper explicitly says nothing about respondent validity."
+ },
+ "enc": {
+  "short": "Meta-science audit of 22,989 MTurk test statistics from top business journals: excess just above z=1.96, publication bias, small samples, similar to lab experiments",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Systematic collection of main-effect tests from MTurk experiments in 4 and 4* business-school journals (2010-2021) and a battery of p-hacking and publication-bias tests (Elliott et al., caliper, Andrews-Kasy) by field, rank, time, sample size, power discussion and cost",
+    "error_source": [
+     "REP.selection.nonprob"
+    ],
+    "structure": [
+     "S.decision"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "TEST.specification",
+     "EST.variance.robust",
+     "EST.selection"
+    ],
+    "estimands": [
+     "E.distribution"
+    ],
+    "assumptions": [
+     "A.independent_units",
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "Hand-collected 22,989 MTurk test statistics from 1,031 articles (author-collected)"
+    ]
+   },
+   {
+    "id": "C2",
+    "text": "Matched comparison with 3,523 offline laboratory-experiment tests from the same journals showing similar distortion",
+    "error_source": [
+     "REP.selection.nonprob"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EVAL.descriptive",
+     "TEST.classical"
+    ],
+    "estimands": [
+     "E.distribution"
+    ],
+    "assumptions": [
+     "A.homogeneous"
+    ],
+    "datasets": [
+     "Hand-collected 3,523 laboratory-experiment test statistics from 156 articles (author-collected)"
+    ]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "Published MTurk results show widespread p-hacking and publication bias (peak above z=1.96, rejection by the Elliott battery and caliper tests)",
+    "properties": [
+     "P.test_validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "A significant result is 4.60 times more likely to be published than an insignificant one",
+    "properties": [
+     "P.identifiability"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL3",
+    "text": "Distortion differs by field (Marketing worst, Economics & Finance little) and not by journal rank or period",
+    "properties": [
+     "P.generalizability"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL4",
+    "text": "Small samples and absence of power discussion go with more distortion; most studies are under-powered",
+    "properties": [
+     "P.power"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL5",
+    "text": "Online MTurk experiments show about the same distortion as offline lab experiments",
+    "properties": [
+     "P.generalizability"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Many tests per article treated as informative; within-article dependence handled only by clustering, weights or one-per-article subsampling, which changes conclusions",
+    "concerns": [
+     "A.independent_units"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "Andrews-Kasy specification test fails in full sample and every field yet the 4.60 ratio is reported",
+    "concerns": [
+     "A.correct_spec"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "Field, sample size, cost and power discussion are confounded; no causal reading of why distortion varies",
+    "concerns": [
+     "A.unconfounded"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L4",
+    "text": "Reported test statistics are rounded, mixed in format and converted to z without df correction",
+    "concerns": [
+     "A.truthful_reports"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L5",
+    "text": "Text and footnote counts disagree (58% versus 30% all-MTurk; lab field counts do not sum to 3,523; 4.61 versus 4.60)",
+    "concerns": [
+     "P.reporting"
+    ],
+    "contribution": "C2"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Size of the Elliott et al. battery (binomial, CS1, CS2B, discontinuity) and the caliper test when many tests per article are positively dependent through shared samples and shared specifications. Design: simulate articles with k tests each, true effects from a continuous prior, no selection, exchangeable within-article correlation rho of the z-statistics, vary k, rho and number of articles; measure the rejection rate of each test on all tests, on one test per article, and on article-cluster-bootstrap versions; derive a corrected critical value or an article-level resampling test",
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [],
+    "uses": [
+     "EST.variance.robust",
+     "TEST.specification"
+    ],
+    "proves": [
+     "P.test_validity",
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.distribution"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L1"
+    ],
+    "stakes": "CL1 rests on rejections in all 22,989 tests, but with one test per article the binomial test is only marginally insignificant at p=0.126 and rejects in 24% of 1,000 random subsets; the size under dependence decides how much of the headline p-hacking evidence survives.",
+    "known": "Elliott, Kudrin and Wuthrich (2022) assume independent studies and recommend one test per paper; cluster-robust size of the joint battery with many dependent tests per article is not derived there or in this paper."
+   },
+   {
+    "id": "Q2",
+    "text": "Sensitivity of the Andrews-Kasy relative publication probability to violation of its assumption that effect size is independent of the standard error. Design: simulate effects whose mean absolute size is correlated with SE at strength gamma (as a specification test would flag), apply selection with a known ratio of 4.60, estimate the ratio by Andrews-Kasy with step at 1.96, and trace bias in the estimate as a function of gamma; provide an identified set for the ratio given a bound on gamma",
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [],
+    "uses": [
+     "TEST.sensitivity",
+     "EST.partialid"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.parameter"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L2"
+    ],
+    "stakes": "CL2 reports that a significant result is 4.60 times more likely to be published, but the specification test rejects in the full sample and in each field, so the size of this ratio, and the comparison with the 1.52 and 4.72 benchmarks from other work, depends on the bias from the violation.",
+    "known": "Andrews and Kasy (2019) and Kranz and Putz (2022) give the model and the specification test; the direction and size of bias in the publication ratio when the test fails is not quantified in either."
+   },
+   {
+    "id": "Q3",
+    "text": "Distortion of the p-curve and discontinuity tests when z is built from survey-experiment estimates with design-based standard errors and few degrees of freedom. Transfer to survey experiments (split-ballot, mailing arms): derive whether the no-selection p-curve remains non-increasing when p-values come from t statistics with df equal to PSUs minus strata but are converted to z with the normal, and whether unequal weights and clustering change the distribution of the ratio; simulate complex-design experiments with 10 to 200 PSUs, no selection, and report rejection rates of the Elliott battery and caliper test, then a df-corrected conversion that restores nominal size",
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [
+     "REP.selection.nonprob",
+     "MEAS.instrument.order"
+    ],
+    "uses": [
+     "EST.variance",
+     "TEST.specification"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
+    "relaxes": [
+     "A.srs",
+     "A.gaussian"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [],
+    "resolves": [
+     "L4"
+    ],
+    "stakes": "The paper converts F, Wald, t and coefficient/SE results to z as asymptotically normal; a survey-methods audit of published split-ballot results with a few PSUs would give false evidence of bunching unless the conversion is corrected, so any such audit using the paper's recipe could mislead.",
+    "known": "Elliott, Kudrin and Wuthrich (2022) prove monotonicity for tests with continuous true-effect distributions and normal or t statistics with known df; design-based df and weights in survey experiments are not covered, and no survey-experiment publication-bias audit uses it."
+   },
+   {
+    "id": "Q4",
+    "text": "Bias in caliper and kernel z-curve inference from rounded and coarsely reported statistics in a corpus with mixed reporting formats (p-value, t, F, CI, coefficient and SE). Design: simulate true z-statistics without selection, apply format-specific rounding (two or three digits, p-value thresholds such as p<0.05), then compare false-positive rates of the Elliott battery and caliper test with no de-rounding, uniform-redraw de-rounding, and a likelihood-based correction that treats each report as an interval; vary the share of each format to match 28%, 28%, 18%, 7% and 1%",
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "uses": [
+     "EST.meas_error",
+     "TEST.specification"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
+    "relaxes": [
+     "A.truthful_reports"
+    ],
+    "targets": [
+     "E.distribution"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L4"
+    ],
+    "stakes": "CL1 relies on a narrow band around 1.96 where rounding matters most; the authors say de-rounding has no meaningful impact, but their uniform redraw ignores rounding of p-values that is correlated with the test threshold and dropped coarse p-values (e.g. p<0.05).",
+    "known": "Brodeur, Le, Sangnier and Zylberberg (2016) and Kranz and Putz (2022) address rounding of coefficient and SE; mixed formats and omitted coarse p-values are not handled there."
+   }
+  ]
+ }
+}

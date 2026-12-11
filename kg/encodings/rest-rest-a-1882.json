@@ -1,0 +1,280 @@
+{
+ "paper_id": "rest-rest-a-1882",
+ "doi": "10.1162/rest.a.1882",
+ "short": "Meta-science audit of 22,989 MTurk test statistics from top business journals: excess just above z=1.96, publication bias, small samples, similar to lab experiments",
+ "reading_record": "claude/reading_records/rest-rest-a-1882.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Systematic collection of main-effect tests from MTurk experiments in 4 and 4* business-school journals (2010-2021) and a battery of p-hacking and publication-bias tests (Elliott et al., caliper, Andrews-Kasy) by field, rank, time, sample size, power discussion and cost",
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "TEST.specification",
+    "EST.variance.robust",
+    "EST.selection"
+   ],
+   "estimands": [
+    "E.distribution"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Hand-collected 22,989 MTurk test statistics from 1,031 articles (author-collected)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Matched comparison with 3,523 offline laboratory-experiment tests from the same journals showing similar distortion",
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.distribution"
+   ],
+   "assumptions": [
+    "A.homogeneous"
+   ],
+   "datasets": [
+    "Hand-collected 3,523 laboratory-experiment test statistics from 156 articles (author-collected)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Published MTurk results show widespread p-hacking and publication bias (peak above z=1.96, rejection by the Elliott battery and caliper tests)",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "A significant result is 4.60 times more likely to be published than an insignificant one",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Distortion differs by field (Marketing worst, Economics & Finance little) and not by journal rank or period",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Small samples and absence of power discussion go with more distortion; most studies are under-powered",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Online MTurk experiments show about the same distortion as offline lab experiments",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Many tests per article treated as informative; within-article dependence handled only by clustering, weights or one-per-article subsampling, which changes conclusions",
+   "concerns": [
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Andrews-Kasy specification test fails in full sample and every field yet the 4.60 ratio is reported",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Field, sample size, cost and power discussion are confounded; no causal reading of why distortion varies",
+   "concerns": [
+    "A.unconfounded"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Reported test statistics are rounded, mixed in format and converted to z without df correction",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Text and footnote counts disagree (58% versus 30% all-MTurk; lab field counts do not sum to 3,523; 4.61 versus 4.60)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Size of the Elliott et al. battery (binomial, CS1, CS2B, discontinuity) and the caliper test when many tests per article are positively dependent through shared samples and shared specifications. Design: simulate articles with k tests each, true effects from a continuous prior, no selection, exchangeable within-article correlation rho of the z-statistics, vary k, rho and number of articles; measure the rejection rate of each test on all tests, on one test per article, and on article-cluster-bootstrap versions; derive a corrected critical value or an article-level resampling test",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance.robust",
+    "TEST.specification"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.distribution"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL1 rests on rejections in all 22,989 tests, but with one test per article the binomial test is only marginally insignificant at p=0.126 and rejects in 24% of 1,000 random subsets; the size under dependence decides how much of the headline p-hacking evidence survives.",
+   "known": "Elliott, Kudrin and Wuthrich (2022) assume independent studies and recommend one test per paper; cluster-robust size of the joint battery with many dependent tests per article is not derived there or in this paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Sensitivity of the Andrews-Kasy relative publication probability to violation of its assumption that effect size is independent of the standard error. Design: simulate effects whose mean absolute size is correlated with SE at strength gamma (as a specification test would flag), apply selection with a known ratio of 4.60, estimate the ratio by Andrews-Kasy with step at 1.96, and trace bias in the estimate as a function of gamma; provide an identified set for the ratio given a bound on gamma",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL2 reports that a significant result is 4.60 times more likely to be published, but the specification test rejects in the full sample and in each field, so the size of this ratio, and the comparison with the 1.52 and 4.72 benchmarks from other work, depends on the bias from the violation.",
+   "known": "Andrews and Kasy (2019) and Kranz and Putz (2022) give the model and the specification test; the direction and size of bias in the publication ratio when the test fails is not quantified in either."
+  },
+  {
+   "id": "Q3",
+   "text": "Distortion of the p-curve and discontinuity tests when z is built from survey-experiment estimates with design-based standard errors and few degrees of freedom. Transfer to survey experiments (split-ballot, mailing arms): derive whether the no-selection p-curve remains non-increasing when p-values come from t statistics with df equal to PSUs minus strata but are converted to z with the normal, and whether unequal weights and clustering change the distribution of the ratio; simulate complex-design experiments with 10 to 200 PSUs, no selection, and report rejection rates of the Elliott battery and caliper test, then a df-corrected conversion that restores nominal size",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "REP.selection.nonprob",
+    "MEAS.instrument.order"
+   ],
+   "uses": [
+    "EST.variance",
+    "TEST.specification"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.srs",
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "The paper converts F, Wald, t and coefficient/SE results to z as asymptotically normal; a survey-methods audit of published split-ballot results with a few PSUs would give false evidence of bunching unless the conversion is corrected, so any such audit using the paper's recipe could mislead.",
+   "known": "Elliott, Kudrin and Wuthrich (2022) prove monotonicity for tests with continuous true-effect distributions and normal or t statistics with known df; design-based df and weights in survey experiments are not covered, and no survey-experiment publication-bias audit uses it."
+  },
+  {
+   "id": "Q4",
+   "text": "Bias in caliper and kernel z-curve inference from rounded and coarsely reported statistics in a corpus with mixed reporting formats (p-value, t, F, CI, coefficient and SE). Design: simulate true z-statistics without selection, apply format-specific rounding (two or three digits, p-value thresholds such as p<0.05), then compare false-positive rates of the Elliott battery and caliper test with no de-rounding, uniform-redraw de-rounding, and a likelihood-based correction that treats each report as an interval; vary the share of each format to match 28%, 28%, 18%, 7% and 1%",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "TEST.specification"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.distribution"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "CL1 relies on a narrow band around 1.96 where rounding matters most; the authors say de-rounding has no meaningful impact, but their uniform redraw ignores rounding of p-values that is correlated with the test threshold and dropped coarse p-values (e.g. p<0.05).",
+   "known": "Brodeur, Le, Sangnier and Zylberberg (2016) and Kranz and Putz (2022) address rounding of coefficient and SE; mixed formats and omitted coarse p-values are not handled there."
+  }
+ ]
+}

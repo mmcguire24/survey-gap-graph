@@ -1,0 +1,304 @@
+{
+ "paper_id": "et-s0266466625100248",
+ "doi": "10.1017/s0266466625100248",
+ "short": "Residual bootstrap around lag-augmented local projections: uniform validity for AR(1) impulse responses incl. unit root, and an Edgeworth refinement in the stationary iid case",
+ "reading_record": "claude/reading_records/et-s0266466625100248.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "LP-residual bootstrap confidence interval (symmetric percentile-t) for AR(1) impulse responses at short and intermediate horizons",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.timeseries",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.variance",
+    "EST.model.timeseries"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.ts_stationary",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Simulated AR(1) with GARCH and t shocks (synthetic)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Uniform consistency of the bootstrap and uniform asymptotic validity of the interval over rho in [-1,1] with unit root and martingale-difference conditionally heteroskedastic shocks",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.ts_stationary",
+    "A.strong_id"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C3",
+   "text": "Edgeworth-based asymptotic refinement: coverage error o(n^-(1+epsilon)) for the stationary iid case against O(n^-1) for the normal interval",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.ts_stationary",
+    "A.gaussian"
+   ],
+   "datasets": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "LP-residual bootstrap is uniformly consistent over |rho| <= 1 and horizons h <= h_n = o(n)",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Bootstrap interval has asymptotic coverage equal to nominal uniformly over rho and h",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Bootstrap interval has coverage error o(n^-(1+epsilon)) in the stationary iid case, a refinement over the O(n^-1) normal interval",
+   "properties": [
+    "P.coverage",
+    "P.efficiency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL4",
+   "text": "In simulations with n = 95 the recommended interval RB covers closer to 90% than the normal-theory intervals for designs 1 and 2",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "The VAR version of the bootstrap improves coverage over first-order theory",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Theory covers AR(1) only; VAR extension has no proof and its simulations are in the supplement",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Refinement result excludes unit root and local-to-unity, where the normal interval fails most, and needs iid shocks with strong moment conditions and fixed h",
+   "concerns": [
+    "A.ts_stationary",
+    "A.gaussian"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L3",
+   "text": "Validity needs shocks with E[u_t^2 u_{t-s} u_{t-r}] = 0; with a Design 4 style violation the bootstrap interval undercovers (84.14 at rho = 0.95, h = 12) and no remedy is given",
+   "concerns": [
+    "A.independent_units"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Correct AR(1) specification and exact observation of the series are assumed; misspecification and measurement error are not treated",
+   "concerns": [
+    "A.correct_spec",
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Simulation reports no Monte Carlo standard errors and one sample size in the main tables; residual undercoverage remains at rho = 1, h = 18 (86.22)",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Transfer to repeated-survey time series: let a latent AR(1) population quantity x_t be observed as y_t = x_t + e_t, where e_t is design sampling error with MA(q) autocorrelation induced by rotation-group overlap and known design-based variance. Derive the probability limit of the lag-augmented LP coefficient on y_t (no longer rho^h), the resulting coverage failure of the LP-residual bootstrap interval as n grows, and a corrected estimator and bootstrap that uses design-based sampling-error variance and autocovariance estimates; report coverage in a simulation varying overlap fraction, signal-to-noise ratio, rho in {0.95, 1}, and h",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.model.timeseries",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.truthful_reports",
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "CL2 gives uniform coverage equal to nominal, but only for an exactly observed AR(1); with survey sampling error the interval's centre is biased and coverage can fall far below the 90% nominal level used in the paper's tables.",
+   "known": "Errors-in-variables attenuation in AR models and signal-extraction models for survey series are known (Scott and Smith 1974; Pfeffermann 1991; Bell and Hillmer 1990); a bootstrap interval for LP impulse responses under rotation-induced sampling error has not been worked out."
+  },
+  {
+   "id": "Q2",
+   "text": "Closed-form asymptotic variance mismatch of the HC standard error and of the LP-residual bootstrap root when E[u_t^2 u_{t-s} u_{t-r}] is not zero (for example asymmetric GARCH with skewed innovations, as in Design 4), and a score-based block wild bootstrap that restores validity, compared by simulation against the residual bootstrap with rho in {0.95, 1}, h in {1, 6, 12, 18}, n in {95, 240}",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance.robust",
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.ts_stationary"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "CL2 requires Assumption 4.1(ii); in Design 4 RB covers 84.14 at rho = 0.95, h = 12 and 82.30 at rho = 1, h = 18 against 90 nominal, so the claim of validity for conditionally heteroskedastic shocks is conditional on a condition the paper cannot check in practice.",
+   "known": "The paper notes (Remark 2.1, after Xu 2023) that serially uncorrelated scores are necessary and sufficient for HC validity and that Xu proposes alternative standard errors; whether a bootstrap that reproduces score dependence is uniformly valid at a unit root is not shown (Goncalves and Kilian 2004 treat the stationary wild bootstrap)."
+  },
+  {
+   "id": "Q3",
+   "text": "Local-to-unity coverage error of the symmetric LP-residual bootstrap interval: with rho = 1 - c/n and h = h_n proportional to n^zeta, derive or simulate the leading term of the coverage error as a function of c and zeta, and determine whether it is o(n^-1/2) as in the grid-bootstrap result, using n in a grid from 95 to several thousand and Gaussian iid shocks",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.ts_stationary"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL3 is proved only for |rho| <= 1 - a, yet the simulations that favour RB are at rho = 0.95 and 1 where the interval still covers 86.22 (rho = 1, h = 18); the refinement claim says nothing about the region where the improvement matters.",
+   "known": "Mikusheva (2015) shows the grid bootstrap approximates the t-statistic distribution to o(n^-1/2) under local-to-unity; the paper lists the unit-root refinement for the LP-residual bootstrap as an open question (Remark 5.6)."
+  },
+  {
+   "id": "Q4",
+   "text": "Transfer to survey-experiment or panel time series with many horizons: show whether the uniform-in-h guarantee for the LP-residual bootstrap extends to simultaneous (sup-t) bands over h = 1,...,H with H proportional to n^zeta, by proving a joint bootstrap consistency result or a counterexample, and report simultaneous coverage by simulation at n = 95 and n = 240",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L5"
+   ],
+   "stakes": "CL2 is pointwise in h inside a sup over h, so a plotted impulse response curve with many horizons has no stated joint coverage; with pointwise RB coverage already 86.22 at the longest horizon the joint coverage may be much lower than 90%.",
+   "known": "Simultaneous bands for impulse responses are discussed in Montiel Olea and Plagborg-Moller (2019); the paper gives no joint result for the LP-residual bootstrap."
+  }
+ ]
+}

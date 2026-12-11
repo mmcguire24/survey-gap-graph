@@ -1,0 +1,327 @@
+{
+ "paper_id": "obes-obes-70038",
+ "doi": "10.1111/obes.70038",
+ "short": "Two-sample IV estimate of long-term effects of preschool duration by family background, using the 1960s ecole maternelle expansion across French counties and cohorts",
+ "reading_record": "claude/reading_records/obes-obes-70038.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Estimates of the effect of preschool duration on education, employment and earnings, and its gradient by father's SES, from county-cohort preschool supply and TSTSLS across two surveys",
+   "error_source": [
+    "REP.integration"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.multisource",
+    "R.probability",
+    "R.admin"
+   ],
+   "methods": [
+    "EST.iv",
+    "EST.panel",
+    "EST.variance.robust",
+    "EST.selection"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.exclusion",
+    "A.unconfounded",
+    "A.strong_id",
+    "A.no_classification_error",
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "French Labour Force Survey 2003-2018 (public microdata under INSEE rules)",
+    "FQP Education and Training survey 1993 (public microdata under INSEE rules)",
+    "French National School Register (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Reduced-form and balance evidence that the 1960s expansion shifted duration along the intensive margin and was unrelated to later-stage school supply",
+   "error_source": [
+    "REP.selection.frame"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.admin",
+    "R.probability"
+   ],
+   "methods": [
+    "EST.did",
+    "EST.panel"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.parallel_trends",
+    "A.exclusion"
+   ],
+   "datasets": [
+    "French National School Register (public)",
+    "French Labour Force Survey 2003-2018 (public microdata under INSEE rules)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Each extra preschool facility per 100 children raised preschool duration by 0.69 years, similarly for high- and low-SES children and for both genders",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "On average the expansion had small and non-significant long-term effects on employment and earnings, with positive effects on educational attainment",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "One more preschool year widens the high- versus low-SES gap: Bac or more by 8.3 pp, Bac+2 by 13.7 pp, employment by 13.3 pp, unemployment by -6.4 pp, monthly earnings by 5.4%",
+   "properties": [
+    "P.causal",
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Phase-in of preschool supply across county-cohort cells is as good as randomly assigned given controls and does not proxy for later school supply",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "A weak first stage does not cause inconsistency in TSTSLS because the stages use two independent samples",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL6",
+   "text": "Instrumental-variable estimation is immune to measurement error in retrospectively reported preschool duration",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "First stage is weak (joint F of 2.542 for the two instruments in the duration equation, FQP N of 2405) and second-stage variance relies on a Murphy-Topel adjustment with 58 county clusters",
+   "concerns": [
+    "A.strong_id",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Duration is recalled retrospectively as an integer 0 to 3, with sub-one-year attendance pooled with no attendance and no validation data; father's occupation at school leaving defines binary SES in both surveys",
+   "concerns": [
+    "A.truthful_reports",
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Instrument moves attendance and duration jointly, so the per-year effect assumes linearity that the authors say cannot be tested",
+   "concerns": [
+    "A.exclusion"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "No survey weights, design variance, or rotating-panel overlap are considered for LFS and FQP, though effects are heterogeneous by SES",
+   "concerns": [
+    "A.srs",
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Balance evidence is overstated: joint test of all controls has p 0.0005, and LFS and FQP differ on several covariates beyond the one the text mentions",
+   "concerns": [
+    "A.unconfounded",
+    "A.ignorable"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L6",
+   "text": "Text and table inconsistencies: introduction mislabels the Bac+2 estimates as high-school, Table 5 difference row mislabelled, unequal Ns across Tables 3 and 4, abstract unit 'per school created'",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L7",
+   "text": "32 of 96 counties dropped for missing register data and 6 more for missing drivers; generalisation to excluded counties not examined",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Finite-sample bias and coverage of 95% intervals for the SES gradient beta2 and the low-SES effect beta1 in two-sample 2SLS with an interacted endogenous regressor, comparing Murphy-Topel, Pacini-Windmeijer robust variance, a county-cluster wild bootstrap and a weak-instrument-robust two-sample Anderson-Rubin interval. Simulation design: two independent samples drawn from a county-by-cohort population with 58 counties and 10 cohorts, first sample size 2405 and second 65,125, duration in {0,1,2,3}, instrument supply and supply x SES, first-stage strength varied from a joint F near 2.5 to near 40, correlated county-cohort shocks across the two samples; measured: median bias, coverage, interval length",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.integration"
+   ],
+   "uses": [
+    "EST.variance.robust",
+    "EST.iv"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.strong_id"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL5",
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The paper reports the gradient on Bac+2 as 13.7 pp [8.4,19.0] and on employment as 13.3 pp [8.6,18.0] and treats the first-stage F of 2.542 as harmless (CL5); if Murphy-Topel intervals under-cover at this first-stage strength, the reported intervals and the claimed significance of the gradients change.",
+   "known": "TSTSLS bias toward zero and variance formulas are known (Angrist and Krueger 1992; Inoue and Solon 2010; Pacini and Windmeijer 2016) and weak-instrument-robust two-sample inference exists (Choi, Gu and Shen 2018); their performance with an interacted endogenous regressor, 58 clusters and a county-cohort instrument is not established. Survey use: linking a small survey that has a key item with a large survey that has the outcome."
+  },
+  {
+   "id": "Q2",
+   "text": "Closed-form probability limit of the TSTSLS gradient beta2 when the binary SES moderator is misclassified with different false-positive and false-negative rates in the first-stage survey and in the outcome survey, and a misclassification-corrected estimator using a validation margin or repeated report; derive when the sign and the ratio beta2 over beta1 survive, and check by simulation with the paper's SES shares",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.instrument",
+    "REP.integration"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.iv"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The central finding that advantaged children gain more (for example Bac+2 by 13.7 pp and monthly earnings by 5.4%) rests on a binary indicator built from recalled father's occupation in two different surveys; if misclassification differs across the surveys the gradient can be attenuated, inflated or sign-reversed, changing the equalising versus disequalising conclusion.",
+   "known": "Bias from a misclassified binary regressor is known (Aigner 1973; Mahajan 2006; Hu 2008) and the paper itself only argues IV removes error in duration (Griliches 1974); differential error rates across two linked samples in a two-sample IV with an interaction term have not been worked out. (vocab proposal: recall and classification error in a moderator, nearest MEAS.instrument)"
+  },
+  {
+   "id": "Q3",
+   "text": "Decomposition of the 2SLS estimand for an ordered treatment (duration 0 to 3) with a continuous county-cohort instrument and a binary moderator into weights on per-year marginal effects, expressed through the ordered-logit marginal effects of Table 8 for each SES group; derive sharp bounds on the extensive-margin effect (0 versus at least 1 year) and on the intensive-margin effect when only the weighted average is identified, under monotone treatment response",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.iv",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.characterization"
+   ],
+   "relaxes": [
+    "A.exclusion"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The paper reads its estimates as the effect of 'one additional year' and says non-linearity cannot be tested, while Table 8 shows supply moves probability out of every duration category (-0.135, -0.171, -0.100 versus 0.407 for full duration); the weights show whether the gradient of 13.3 pp on employment is an extensive-margin or an intensive-margin effect and whether it can be read per year.",
+   "known": "2SLS with an ordered treatment identifies a weighted average of unit-increment effects (Angrist and Imbens 1995) and bounds under monotone response are known (Manski and Pepper 2000); the weights with an interacted moderator and the bounds for this French application are not given in the paper."
+  },
+  {
+   "id": "Q4",
+   "text": "Bias and variance-estimator performance of unweighted versus design-weighted TSTSLS for an SES gradient when both samples are complex surveys: simulation with a finite population of county-cohort cells, stratified clustered sampling in the large survey with rotating-group overlap, small unequal-probability sampling in the first-stage survey, and design weights correlated with the effect heterogeneity; compare unweighted estimates with cluster-robust errors, weighted estimates with design-based linearization and delete-a-group jackknife; measure bias for the population gradient and coverage",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.integration",
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.variance",
+    "EST.weight"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.srs",
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "Table 7 gives the gradients (for example 0.133 on employment and 0.137 on Bac+2) from unweighted regressions on 64,900 LFS observations pooled across waves with county clustering only; if design weights correlate with the SES-specific effect, the reported gradients estimate a sample-specific quantity and their standard errors ignore design clustering and rotation overlap.",
+   "known": "Weighted versus unweighted regression with heterogeneous effects (Solon, Haider and Wooldridge 2015) and design-based variance for regression (Binder 1983) are established; combining them with a two-sample IV across two independent complex surveys has not been addressed."
+  }
+ ]
+}

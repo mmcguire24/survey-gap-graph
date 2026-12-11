@@ -1,0 +1,255 @@
+{
+ "paper_id": "jbes-07350015-2025-2602857",
+ "doi": "10.1080/07350015.2025.2602857",
+ "short": "Proxy-SVAR with a permanent volatility break: stability restrictions restore identification and consistent IRFs even with weak or contaminated proxies",
+ "reading_record": "claude/reading_records/jbes-07350015-2025-2602857.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Stability-restriction identification and CMD estimation of proxy-SVAR IRFs under permanent volatility breaks, valid with weak or contaminated proxies",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.timeseries",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.timeseries",
+    "EST.iv",
+    "COMP.asymptotic",
+    "EST.variance.robust",
+    "TEST.specification"
+   ],
+   "estimands": [
+    "E.treatment_effect",
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.strong_id",
+    "A.exclusion",
+    "A.identifying_constraint",
+    "A.ts_stationary"
+   ],
+   "datasets": [
+    "Mertens-Ravn US fiscal VAR data 1950Q1-2006Q4 with narrative tax and spending proxies (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Ignoring a volatility break that changes IRFs makes proxy-SVAR IRF estimates inconsistent even with strong exogenous proxies",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Under stability restrictions and a Jacobian rank condition the target IRFs are point-identified regardless of proxy relevance and exogeneity",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "CMD estimator is consistent and asymptotically normal so standard inference is valid even with local-to-zero and contaminated proxies",
+   "properties": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Stability restrictions improve MSE over volatility-only identification and the overidentifying test has controlled size and power against wrongly imposed exogeneity",
+   "properties": [
+    "P.efficiency",
+    "P.test_validity"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "US tax multiplier differs sharply between Great Inflation and Great Moderation and full-sample estimates are biased upward",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Single permanent break with known or consistently estimated date; regime-specific restrictions are judgemental and only overidentified by a few restrictions",
+   "concerns": [
+    "A.identifying_constraint"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Weak or shrinking volatility shifts are handled only in the supplement; main-text inference assumes an informative break",
+   "concerns": [
+    "A.strong_id",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "No formal test that multipliers differ across regimes; 68% intervals only and the proxy correlation in the Great Inflation includes zero",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Cross-references inconsistent: rank condition cited as Proposition 2.(ii), Corollary 1 not in main text",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Asymptotic distribution of the CMD estimator of regime-specific IRFs and coverage of moving-block-bootstrap intervals when the covariance shift is local to zero (Sigma_eta,2 - Sigma_eta,1 = T^(-1/2) times a fixed matrix), in the stability-restriction proxy-SVAR; simulation with a bivariate VAR(1), one proxy, break at mid-sample, varying shift size, proxy strength and contamination, measuring coverage of 68% and 95% intervals and the J-test size",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.strong_id"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL3 claims standard inference with local-to-zero proxies; this holds only if the break is informative, and the 68% intervals around the multiplier of about 1.7 and about 0.5 would be misleading if the Great Moderation break is only weakly informative.",
+   "known": "Weak identification through heteroskedasticity is treated by Lewis (2022) in SVARs without proxies; the interaction with weak proxies and stability restrictions is only sketched in the paper's supplement."
+  },
+  {
+   "id": "Q2",
+   "text": "Bias of the regime-specific tax multipliers and power of the overidentifying test when the stability restriction Delta h3,1 = 0 is violated by a small amount; analytic asymptotic bias formula from the CMD first-order conditions and a simulation calibrated to the paper's 3-variable, 2-proxy design (27 free parameters, 30 moments)",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.model.timeseries"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The contrast between a Great Inflation peak multiplier of about 1.7 and about 0.5 in the Great Moderation rests on one zero restriction justified by a stable TR/GDP ratio and a J-test with 3 degrees of freedom (p-value 0.86).",
+   "known": "Misspecification of identifying restrictions in SVARs is analysed by Magnusson and Mavroeidis (2014) and Kilian and Luetkepohl (2017) style sensitivity; the effect on regime-specific proxy-SVAR multipliers is not provided."
+  },
+  {
+   "id": "Q3",
+   "text": "Pre-break and post-break IRF difference test: Wald test of equality of regime-specific relative tax multipliers under the stability-restriction CMD, with its size under a break-date estimated by Bai (2000) and under a gradual (smooth-transition) rather than abrupt volatility change; simulation design varying transition speed and break-date error",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "TEST.classical",
+    "EST.variance.robust"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.ts_stationary"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The abstract's 'sharp change in the size of the tax multiplier' is supported only by non-overlapping 68% intervals; a formal test with correct size under a misspecified break shape decides whether the change is significant.",
+   "known": "Break-date superconsistency (Bai 2000) justifies ignoring date uncertainty for abrupt breaks; for smooth volatility change it fails and is not treated in the paper."
+  },
+  {
+   "id": "Q4",
+   "text": "Transfer to repeated survey series: identification of true-change shocks in a VAR of published survey estimates (for example monthly labour force indicators) when a redesign or mode change shifts the sampling-error and measurement-error covariance at a known date, with an external administrative proxy contaminated by the same measurement error; derive the Jacobian rank condition and which stability restrictions (known design-based sampling-error covariance, design variance estimates as calibrated Psi entries) replace the paper's i.i.d. innovation assumption, then simulate the CMD estimator with rotating-panel autocorrelated sampling error",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.mode"
+   ],
+   "uses": [
+    "EST.model.timeseries",
+    "EST.meas_error"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.exclusion",
+    "A.ts_stationary"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [],
+   "resolves": [],
+   "stakes": "Survey indicators published as time series (as in the paper's use of exogenous volatility shifts) would gain an identification route for separating true change from design breaks, instead of splitting the sample at the break where the effective sample falls, as the paper notes for split-sampling.",
+   "known": "State-space models with rotating-panel sampling error (Tiller 1992; Pfeffermann 1991) and structural time-series break correction (van den Brakel and Roels 2010) exist; identification by a variance shift plus contaminated external proxy is not used there."
+  }
+ ]
+}

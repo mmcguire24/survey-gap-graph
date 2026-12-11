@@ -1,0 +1,299 @@
+{
+ "paper_id": "jbes-07350015-2025-2604128",
+ "doi": "10.1080/07350015.2025.2604128",
+ "short": "BART latent scores for Thurstone rank-order models, static and autoregressive, with closed-form mixture filtering",
+ "reading_record": "claude/reading_records/jbes-07350015-2025-2604128.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "ROBART: nonparametric Thurstone model with BART mean for latent scores, item-, ranker- and pair-specific covariates and partial rankings",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.latent",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.trees",
+    "DETECT.rank_aggregation"
+   ],
+   "estimands": [
+    "E.prediction",
+    "E.item_rank"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.independent_units",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "Sushi preference (public)",
+    "Top-7 Movies, MovieLens subset (public)",
+    "German election 2009 (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "ARROBART: autoregressive rank-order BART with closed-form filtering, predictive and smoothing mixtures (Theorem 1) and a Gibbs sampler with data augmentation",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.latent",
+    "S.computation"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "EST.model.trees",
+    "EST.model.timeseries",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.independent_units",
+    "A.ts_stationary"
+   ],
+   "datasets": [
+    "Economic Complexity Index rankings (public)",
+    "AP football poll 2022 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "ROBART predicts rankings better than linear rank-order models under nonlinear covariate effects, with gains of 10% to 27% in Scenario 3",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "ARROBART forecasts rankings better than ARROLinear and static models in simulated nonlinear dynamics and in the ECI and AP poll data",
+   "properties": [
+    "P.efficiency",
+    "P.generalizability"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Filtering, predictive and smoothing distributions of the latent scores are finite mixtures of rank-truncated Gaussians",
+   "properties": [
+    "P.characterization"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Sparsity-adapting variants (RODART, SoftROBART) are needed when default BART does not beat linear models, as on ECI and German 2009",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Posterior predictive rank distributions give horizon-specific uncertainty of forecasts",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Rankers are independent given latent scores; pollsters in the NCAA application share information",
+   "concerns": [
+    "A.independent_units"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Exact mixture filtering has K to the power N components; the sampler uses an element-wise Gibbs approximation whose error is not studied",
+   "concerns": [
+    "P.scalability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Missing ranks in partial rankings are assumed ignorable",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "No standard errors for tau-distance ratios and no calibration check of posterior predictive rank distributions",
+   "concerns": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Text-versus-table inconsistencies: leaf-combination count as product vs sum, Table S.6 identical to Table S.5, Table S.14 against its text on tree counts, 'correlations' vs distance ratios in Table S.1",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L6",
+   "text": "No sampling weights or design; rankers treated as exchangeable draws",
+   "concerns": [
+    "A.srs"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Design-weighted pseudo-posterior ROBART for ranking questions in a probability survey with unequal weights and clusters: show the weighted pseudo-likelihood gives consistent estimates of the finite-population item ranking, and compare posterior intervals with replicate-weight bootstrap intervals in a simulation (clustered population with informative selection on the latent score noise, vary design effect and number of clusters, measure bias of the item ranking and coverage of rank intervals)",
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.weight",
+    "EST.variance",
+    "EST.model.trees"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.srs",
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.item_rank"
+   ],
+   "tests": [],
+   "resolves": [
+    "L6"
+   ],
+   "stakes": "The paper's ROBART gains (10% to 27% in Scenario 3) are shown for iid rankers; for a survey ranking item, an unweighted fit would give biased finite-population rankings and intervals with unknown coverage.",
+   "known": "Pseudo-likelihood for informative sampling (Pfeffermann et al. 1998) and weighted pseudo-posteriors (Savitsky and Toth 2016) exist for regression models; they have not been applied to rank-order Thurstone models or BART latent scores."
+  },
+  {
+   "id": "Q2",
+   "text": "Sensitivity of ROBART item rankings to informative missing ranks: a model in which an item is left unranked with probability depending on its latent score (top-q cut-off or unfamiliarity), a derivation of the bias of the ignorable partial-ranking likelihood, and a sensitivity curve in a simulation with N=80 items in K groups (vary the strength of the dependence of ranking on the score and K; measure Kendall tau distance and bias of estimated item scores)",
+   "structure": [
+    "S.robustness",
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse.item"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.model.trees"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.item_rank"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The partial-ranking results (Table 2, tau-distance ratios as low as 0.21 with SoftROBART) and Top-7 Movies ties assume ranks are missing without information; if missingness depends on the score, these gains and the Table 6 values of 0.79 and 0.78 may reflect bias.",
+   "known": "Ignorable top-q likelihoods for Thurstone and Plackett-Luce are standard (Alvo and Philip 2014); informative item nonresponse in ranking data, as in selection models for ratings (Marlin and Zemel 2009), has not been treated for BART rank-order models."
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of posterior predictive rank calibration of ARROBART when rankers share a common latent factor: generate M rankers whose latent scores load on a common time-varying factor with loading from 0 to 1, fit the independent-rankers model with M pooled, and measure empirical coverage of 50% and 90% posterior predictive rank sets and Kendall loss relative to a factor-augmented model",
+   "structure": [
+    "S.uncertainty",
+    "S.robustness"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "TEST.ppc",
+    "EST.model.trees",
+    "EST.model.timeseries"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L1",
+    "L4"
+   ],
+   "stakes": "Section 5.3 reads the posterior predictive distribution for one pollster as horizon-specific uncertainty (CL5) and pools 15 pollsters over T=16 weeks; if rankers are dependent, predictive sets are overconfident and pooled tau averages overstate evidence.",
+   "known": "Posterior predictive calibration under dependent units is a standard concern in hierarchical models (Gelman et al. 2013); no calibration check exists for rank-order BART."
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation of when default ROBART loses to a linear rank-order model and sparsity priors recover the loss: generate scores with p from 10 to 128 predictors, a few relevant ones with nonlinear effects (as in the sushi and movie datasets), vary sigma and the number of relevant variables, and compare ROBART, RODART, SoftROBART and BARC by Kendall tau distance, with a decision rule on the Dirichlet sparsity hyperparameter",
+   "structure": [
+    "S.estimation",
+    "S.robustness"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.trees"
+   ],
+   "proves": [],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [],
+   "stakes": "The claim that sparse variants fix the weak ECI result (ROBART 0.99 vs RODART 0.93, ARRODART 0.81) and the German 2009 result (1.09 vs 0.76) rests on two real datasets with no simulation of high-dimensional sparse designs.",
+   "known": "Dirichlet sparse BART improves high-dimensional regression (Linero 2018); its behaviour with a fixed unit noise variance and rank-only observations has not been studied."
+  }
+ ]
+}

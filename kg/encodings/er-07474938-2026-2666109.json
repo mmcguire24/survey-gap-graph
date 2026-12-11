@@ -1,0 +1,298 @@
+{
+ "paper_id": "er-07474938-2026-2666109",
+ "doi": "10.1080/07474938.2026.2666109",
+ "short": "Sharp testable equalities for Tobit and IV-Tobit models, an intersection-bounds specification test, and a monotone-selection lower bound used after rejection",
+ "reading_record": "claude/reading_records/er-07474938-2026-2666109.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Sharp testable equalities for classic Tobit and IV-Tobit, including non-verifiability",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "TEST.specification",
+    "EST.iv"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.correct_spec",
+    "A.exclusion"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C2",
+   "text": "Specification test by converting equalities to conditional moment inequalities on a grid and applying intersection-bounds inference",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "TEST.specification",
+    "EST.variance.robust"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.correct_spec"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C3",
+   "text": "Partial identification of the slope under monotone treatment selection after rejection, applied to Lee (1995)",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.partialid"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "PSID 1987 cross-section used by Lee (1995) (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The equalities are sharp for Tobit and IV-Tobit",
+   "properties": [
+    "P.characterization"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Tobit models are refutable but not verifiable",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The test has adequate size when samples exceed 5,000 and detects exogeneity and error-structure violations",
+   "properties": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The IV-Tobit model is rejected for married women's labor supply data and the MTS lower bound is -0.419",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Test assumes iid data and unweighted MLE; no treatment of survey weights, clustering or attrition",
+   "concerns": [
+    "A.independent_units",
+    "A.srs"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Size is above nominal for N below 5,000 (Tables 1 and 4), yet the application has 3,277 observations and is rejected",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Text and tables disagree on sample size (3,277 vs 3,377) and on units of the effect and bound (9.7 and 4.19 vs 0.973 and 0.419); text calls over-rejection conservative",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "MTS bound conditions on Y>0 and fixes a direction not implied by the Tobit model",
+   "concerns": [
+    "A.correct_spec",
+    "P.identifiability"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L5",
+   "text": "Zeros are assumed to be true censoring, with no allowance for misreported or heaped outcomes",
+   "concerns": [
+    "A.no_classification_error",
+    "A.truthful_reports"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Size and power of the intersection-bounds Tobit/IV-Tobit specification test when data come from a stratified clustered sample with unequal selection probabilities that depend on the outcome. Simulation: finite population generated from the paper's DGP (Y*=D+U, D=2Z-V), informative PPS cluster sampling, vary design effect and informativeness, compare the unweighted MLE plug-in test with a pseudo-MLE and weighted-moment version with a design-based (cluster bootstrap) critical value; measure rejection rate under the true model and under rho violations.",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.variance",
+    "TEST.specification"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.srs",
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The size claim (10.82% at N=5000 at the 10% level) is for iid data; with PSID-type survey data the rejection of the IV-Tobit model (theta_0.90 = 0.1385) may reflect the design instead of the model.",
+   "known": "Unweighted MLE is inconsistent under informative sampling (Pfeffermann 1993; Solon, Haider and Wooldridge 2015) and CLR is derived for iid data (Chernozhukov, Lee and Rosen 2013); the combination has not been studied."
+  },
+  {
+   "id": "Q2",
+   "text": "Rejection rate of the Tobit/IV-Tobit specification test when the model is true for the latent hours but the observed outcome is heaped (rounding to 40-hour multiples) or a share of true positives is reported as zero. Simulation with the paper's grid partition, varying heaping share and misclassification rate at N=3000 to 10000; derive the sign of the distortion in the zero-cell and quartile-cell moments.",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "TEST.specification",
+    "EST.meas_error"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.truthful_reports",
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L5"
+   ],
+   "stakes": "The IV-Tobit rejection for the hours-worked data (theta_0.99 = 0.1335) is read as model failure; if self-reported hours are heaped the same rejection arises with a valid structural model, which changes the use of the MTS bound of -0.419.",
+   "known": "Tobit estimators under misreported or heaped outcomes are biased (Hausman, Abrevaya and Scott-Morton 1998 for misclassified binary outcomes; Wright and Bray 2003 on heaping), but the effect on a sharp-equality specification test is not known."
+  },
+  {
+   "id": "Q3",
+   "text": "Calibrated finite-sample critical values for the Tobit specification test: parametric bootstrap that re-estimates the MLE inside each draw, compared with the plug-in CLR rule, on a DGP matched to the application (n 3,277, 26 percent censoring, binary instrument, 11 covariates). Measure size at nominal 10, 5 and 1 percent.",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "Size is 16.00% at N=2000 and 10.82% at N=5000 for the nominal 10% level, so the rejection at all three levels (0.1335, 0.1368, 0.1385) in the application with 3,277 observations may be a size artefact.",
+   "known": "Plug-in validity is argued asymptotically by reference to Acerenza, Bartalotti and Kedagni (2023); parametric bootstrap calibration of specification tests is standard (Andrews 1997) but not worked out for the grid-based CLR statistic."
+  },
+  {
+   "id": "Q4",
+   "text": "Closed-form check of when the MTS lower bound (7.2)-(7.3) is valid when the true model is classic Tobit: derive the sign of the slope of E(Y|D,Y>0) minus alpha_1 as a function of sign(alpha_1), sigma and the censoring rate, and give the corrected one-sided bound for each sign; add a design-based version for a survey with nonresponse correlated with Y>0.",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "The reported lower bound of -0.419 and the statement that reductions of more than 4.2 hours are ruled out depend on the direction of Gamma(d), which holds only for one sign of the slope.",
+   "known": "Monotone treatment selection is defined for potential-outcome means (Manski and Pepper 2000), not for the post-selection mean E(U|D,Y>0); the Tobit inverse Mills ratio is monotone in the index with direction set by the sign of the slope."
+  }
+ ]
+}
