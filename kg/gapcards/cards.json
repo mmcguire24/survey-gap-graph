@@ -6159,6 +6159,62 @@
     "G4|Reliability estimation (alpha, omega, intercoder agreement) for Identifiability",
     "G4|Panel-data estimators (fixed effects, dynamic panels, interactive effects) for Efficiency (MSE) advantage"
    ]
+  },
+  {
+   "reason": "textbook",
+   "note": "Approximate unbiasedness of the Chapman estimator is classical (Chapman 1951; Wittes 1972)",
+   "leads": [
+    "G1|The Chapman estimator is essentially unbiased and shrinkage in the mixed model gives an alternative bias remedy"
+   ]
+  },
+  {
+   "reason": "solved",
+   "note": "Proved or derived in the source papers themselves (MSE extension of the mixed loglinear model; the proxy-strength and selection-severity relation for the nonignorable-selection index phi)",
+   "leads": [
+    "G1|The mixed model extends to multiple system estimation",
+    "G1|Weaker proxies imply more severe selection mechanisms at the same phi"
+   ]
+  },
+  {
+   "reason": "empirical",
+   "note": "Simulation and application claims of single papers (mixed versus fixed DSE, late-arriving surveys after October 7)",
+   "leads": [
+    "G1|Mixed effects DSE has lower mean absolute relative bias, cv and mse than fixed effects DSE with or without a Chapman-type correction when there are many small regions",
+    "G1|The 44 of 1,958 surveys received on or after October 7 did not significantly affect overall survey results"
+   ]
+  },
+  {
+   "reason": "direction-level",
+   "note": "Capture-recapture, record linkage and misclassification methods pointed at survey targets (interval coverage of shrinkage DSE, unseen alters in name generators, coded flags); transfer questions are recorded per paper, but no single result covers the targets",
+   "leads": [
+    "G4|Capture-recapture and unseen-species estimation for Nominal interval coverage",
+    "G4|Capture-recapture and unseen-species estimation for Ignorable selection / MAR given covariates",
+    "G4|Record linkage and entity matching for Categorical codes, flags or judgments classify units correctly",
+    "G4|Record linkage and entity matching for Consistency / posterior concentration"
+   ]
+  },
+  {
+   "reason": "method-transfer artifact",
+   "note": "Method and property co-occur in a source question and unrelated target papers; no anchor states a gap for the targets (ML prediction, robust SEs, optimal design, multiple imputation, DiD, panel, calibration and selection models against unrelated assumptions)",
+   "leads": [
+    "G4|Robust model-based standard errors (HAC, cluster-robust, wild bootstrap) for Ignorable selection / MAR given covariates",
+    "G4|Optimal design for Ignorable selection / MAR given covariates",
+    "G4|Machine-learning prediction (boosting, forests, neural networks) for Nominal interval coverage",
+    "G4|Measurement-error and misclassification correction for Generalizability beyond the tested setting",
+    "G4|Machine-learning prediction (boosting, forests, neural networks) for Generalizability beyond the tested setting",
+    "G4|Difference-in-differences, event-study and before-after designs for Indicator is a valid proxy for the target construct",
+    "G4|Machine-learning prediction (boosting, forests, neural networks) for Correctly specified regression model",
+    "G4|Machine-learning prediction (boosting, forests, neural networks) for Independent observations (no interviewer/cluster effects)",
+    "G4|Multiple imputation for Categorical codes, flags or judgments classify units correctly",
+    "G4|Panel-data estimators (fixed effects, dynamic panels, interactive effects) for Correctly specified regression model",
+    "G4|Difference-in-differences, event-study and before-after designs for Selection mechanism stable over time",
+    "G4|Calibration weighting to benchmarks for Validity against ground truth",
+    "G4|Sample selection models (Heckman, control function) for Gaussian i.i.d. errors",
+    "G4|Measurement-error and misclassification correction for Efficiency (MSE) advantage",
+    "G4|Measurement-error and misclassification correction for Sampling variances of direct estimates treated as known",
+    "G4|Multiple imputation for Consistency / posterior concentration",
+    "G4|Panel-data estimators (fixed effects, dynamic panels, interactive effects) for Characterization or equivalence result"
+   ]
   }
  ],
  "value_rubric": {
