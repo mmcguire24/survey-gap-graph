@@ -5989,6 +5989,57 @@
     "G4|Instrumental variables and natural experiments for Simple random sampling design",
     "G4|Reliability estimation (alpha, omega, intercoder agreement) for Item sum measures one construct"
    ]
+  },
+  {
+   "reason": "solved",
+   "note": "Bayesian quantile regression with a working asymmetric-Laplace likelihood: the posterior SD is invalid and a sandwich adjustment is known (Yang, Wang and He 2016); the clustered extension is the JEBS paper itself",
+   "leads": [
+    "G1|Model-based posterior SDs with an arbitrary fixed sigma give invalid uncertainty, as much as 300% too large in the simulated range"
+   ]
+  },
+  {
+   "reason": "empirical",
+   "note": "Performance, speed and robustness claims of single papers (ILR versus ALR+SUR, MMMM versus SLM efficiency, protest voting versus extra dimensions, computer-vision speed, tuning-free estimation)",
+   "leads": [
+    "G1|Estimation is tuning-free and scalable to high-dimensional covariates",
+    "G1|ILR handles varying number and identity of components where ALR+SUR is infeasible",
+    "G1|ILR-ML has near-zero bias, near-nominal coverage and high power across the simplex, while OLS variants are biased, undercover and have low power",
+    "G1|Ignoring the multiple-membership structure understates the uncertainty of the effect of economic dependency on survival (M1 vs M2)",
+    "G1|Protest voting is not another ideological dimension and cannot be recovered by higher-dimensional models",
+    "G1|The MMMM recovers true coefficients more efficiently than any SLM variant",
+    "G1|The method is over 30 times faster than hand coding"
+   ]
+  },
+  {
+   "reason": "method cluster only",
+   "note": "Papers share sample-selection models but no common narrow gap",
+   "leads": [
+    "G6|Sample selection models (Heckman, control function)"
+   ]
+  },
+  {
+   "reason": "direction-level",
+   "note": "Measurement-error, mixture and capture-recapture methods pointed at survey targets (data capture, IRT contamination, qualitative-theme coverage); transfer questions are recorded per paper, but no single result covers the targets",
+   "leads": [
+    "G4|Measurement-error and misclassification correction for Nominal interval coverage",
+    "G4|Measurement-error and misclassification correction for Stability / robustness to tuning and priors",
+    "G4|Capture-recapture and unseen-species estimation for Consistency / posterior concentration",
+    "G4|Measurement-error and misclassification correction for Independent observations (no interviewer/cluster effects)",
+    "G4|Mixture / contamination models for Correctly specified regression model"
+   ]
+  },
+  {
+   "reason": "method-transfer artifact",
+   "note": "Method and property co-occur in a source question and unrelated target papers; no anchor states a gap for the targets (time-series identification, weighting and calibration coverage, specification tests, multilevel against SRS)",
+   "leads": [
+    "G4|Time-series models (VAR, ARMA, state space, GARCH, cointegration) for Causal interpretation",
+    "G4|Weighting for Nominal interval coverage",
+    "G4|Time-series models (VAR, ARMA, state space, GARCH, cointegration) for Identifiability",
+    "G4|Time-series models (VAR, ARMA, state space, GARCH, cointegration) for Arbitrary identifying constraint or normalisation",
+    "G4|Calibration weighting to benchmarks for External population totals known exactly",
+    "G4|Specification and goodness-of-fit tests for Arbitrary identifying constraint or normalisation",
+    "G4|Hierarchical / multilevel models for Simple random sampling design"
+   ]
   }
  ],
  "value_rubric": {
