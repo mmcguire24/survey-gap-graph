@@ -1,0 +1,279 @@
+{
+ "paper_id": "ectj-utag024",
+ "doi": "10.1093/ectj/utag024",
+ "short": "Cointegrated VAR for the Global Carbon Budget with emissions as the sole stochastic trend and a tested physical restriction set",
+ "reading_record": "claude/reading_records/ectj-utag024.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Cointegration analysis of the four GCB series: rank three, emissions as common trend, and an LR test not rejecting the physically restricted structural model",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification",
+    "S.decision"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.correct_spec",
+    "A.stationary"
+   ],
+   "datasets": [
+    "Global Carbon Budget 2023 global file (public)",
+    "NOAA ENSO3.4 and PDO indices (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Scenario projections of sinks and concentrations to 2100 from the restricted model with SSP emissions and an exponential feedback weakening, compared with MAGICC",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.aggregate",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EVAL.simulation",
+    "TEST.sensitivity"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.stationary",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "SSP emissions pathways via MAGICC (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The four series are cointegrated with rank three",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Restricted physical model is not rejected against the unrestricted model (LR 33.188, p 0.60)",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Projections under high feedback are consistent with MAGICC and established climate science",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The restricted model gives more accurate conditional forecasts of concentrations and land sink than benchmarks",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "LR and trace tests use asymptotic chi-square or Johansen distributions with 63 observations and 50 free parameters",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Projection quantiles exclude parameter, scenario and feedback uncertainty",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Feedback strength is set by matching MAGICC, so agreement is not independent validation",
+   "concerns": [
+    "P.validity",
+    "P.stability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Forecast comparisons use 23 overlapping errors with many GW tests and no multiplicity control; Table 2 labelled CVAR(4) while k=1 (vocab proposal: none, nearest P.reporting)",
+   "concerns": [
+    "P.test_validity",
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Linear sink relation and constant parameters assumed out of sample",
+   "concerns": [
+    "A.correct_spec",
+    "A.stationary"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Monte Carlo from the estimated restricted DGP with T=63: size of the asymptotic chi-square LR test with 36 df against the unrestricted rank-3 VECM, compared with a residual-bootstrap and Bartlett-corrected LR",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Finite-sample size and rank-selection frequencies of the Johansen trace test (asymptotic and bootstrap) under the estimated structural DGP, including the near-I(2) case as b1+b2 approaches zero",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulate projections that also draw parameters from the asymptotic normal of the ML estimator and compare band width and empirical coverage with the innovation-only bands, using a held-out 2008-2022 emissions path",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Profile the squared distance between model-implied and MAGICC concentrations over the (p1,p2) feedback grid for the five SSPs and report the set of feedbacks within a tolerance, to show how sharply the data and MAGICC pin down feedback",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3",
+    "L5"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Recompute Giacomini-White tests from the public GCB data with a HAC or small-sample correction for overlapping h-step errors and Holm adjustment across the 30 variable-horizon cells, and simulate the size of the unadjusted tests with 23 errors",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

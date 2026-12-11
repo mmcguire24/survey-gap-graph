@@ -1,0 +1,312 @@
+{
+ "paper_id": "smr-00491241251377068",
+ "doi": "10.1177/00491241251377068",
+ "short": "Latent Markov models (bias-adjusted three-step) inside the parametric g-formula to estimate effects of time-varying exposure on latent states, illustrated with unemployment and mental health in the LISS panel",
+ "reading_record": "claude/reading_records/smr-00491241251377068.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Analysis strategy that replaces the regression models of the parametric g-formula with structural models of a bias-adjusted three-step latent Markov model, defining causal estimands as latent state membership probabilities under treatment regimes",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.latent",
+    "S.identification"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "EST.model.mixture"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.unconfounded",
+    "A.overlap",
+    "A.correct_spec",
+    "A.invariance",
+    "A.no_classification_error"
+   ],
+   "datasets": [
+    "LISS panel waves 2017-2021 (public on application)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Application estimating the effect of always versus never being employed on three latent mental health states",
+   "error_source": [
+    "REP.nonresponse.attrition"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "EST.impute"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.unconfounded",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "LISS panel waves 2017-2021 (public on application)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Substituting LMM structural models for the generalized linear models leaves the g-formula microsimulation unchanged and yields the g-formula ATE for latent states",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Three-step estimation is imperative so the latent states keep the same definition across all structural models, unlike one-step LMMs",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The LMM g-formula should give smaller standard errors than IPW-based causal LMM approaches",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Being unemployed throughout raises the probability of poor mental health by at least 3 percentage points compared with employed throughout",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Agreement of simulated natural course with observed data shows no gross model misspecification and so low risk of the g-null paradox",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL6",
+   "text": "Reported ATE values and interval text for state 3 are consistent between Table 2 and the narrative",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Measurement non-invariance across exposure groups or confounder levels not tested; unclear how to include direct effects in the g-formula",
+   "concerns": [
+    "A.invariance"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Parametric structural models can be misspecified; g-null paradox and bias from parsimonious models",
+   "concerns": [
+    "A.correct_spec",
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Intervals ignore uncertainty from the measurement model, classification errors and single imputation; coverage of the quasi-Bayesian procedure not assessed",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "No simulation study or comparison with IPW methods; efficiency claim untested",
+   "concerns": [
+    "P.efficiency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Single imputation and missing at random assumptions for indicators, exposure and confounders; attrition across waves not weighted",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L6",
+   "text": "Sign and interval of the reported state 3 ATE differ between text and Table 2; 2021 interval reaches zero while text says significant in all years",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Monte Carlo study with a known latent Markov data-generating process and treatment-confounder feedback: bias, RMSE and 95% coverage of the three-step LMM g-formula ATE under correct models, with the quasi-Bayesian interval versus nonparametric bootstrap that re-estimates steps 1 to 3",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3",
+    "L4"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Derive the asymptotic bias of the three-step structural estimates and the g-formula ATE when the indicator has differential item functioning with respect to exposure, and give bounds on the ATE as the DIF magnitude varies over a known range",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Compare variance of the LMM g-formula ATE with an IPW estimator of the same latent-state contrast in simulation under varying confounding strength and positivity violations for always versus never regimes",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.prop"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.overlap"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Reanalyse the published Table 2 values: recompute the ATE and its interval sign convention from the scenario probabilities, check which of the four state 3 intervals exclude zero, and report which text statements follow from the table",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4",
+    "CL6"
+   ],
+   "resolves": [
+    "L6"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Proof or counterexample: under the sharp null with treatment-confounder feedback, a parametric LMM structural model with fixed measurement parameters cannot be correct for all confounder laws unless saturated, and simulation of the size of the resulting null bias in the ATE for latent states",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  }
+ ]
+}

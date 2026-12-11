@@ -1,0 +1,323 @@
+{
+ "paper_id": "jssam-smag046",
+ "doi": "10.1093/jssam/smag046",
+ "short": "Benchmarked small area posteriors by entropic tilting (KL-closest posterior meeting a mean constraint), with closed form for EB Fay-Herriot and Poisson-gamma",
+ "reading_record": "claude/reading_records/jssam-smag046.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Entropic tilting formulation of Bayesian benchmarking that gives a benchmarked posterior and credible intervals, with importance-sampling algorithm for hierarchical Bayes and closed forms for empirical Bayes Fay-Herriot and Poisson-gamma models",
+   "error_source": [
+    "REP.integration"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.multisource",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.sae",
+    "EST.model.multilevel",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.external_known",
+    "A.known_sampling_variance",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Japanese prefecture SMR for cerebrovascular disease, 47 prefectures (restricted)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Theorem bounding the KL divergence between tilted and original posterior at order 1/m",
+   "error_source": [
+    "REP.integration"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "THEORY",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.external_known"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C3",
+   "text": "Simulation comparison with projection, constrained Bayes and normal-approximation MDI under Fay-Herriot and Poisson-gamma models, with misspecified means and random effects",
+   "error_source": [
+    "REP.integration"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EVAL.simulation",
+    "EST.sae"
+   ],
+   "estimands": [
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.correct_spec"
+   ],
+   "datasets": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Tilted posterior is within KL divergence of order 1/m of the unconstrained posterior",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "HET attains lowest or tied-lowest MSE in nearly all Fay-Herriot settings",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL3",
+   "text": "HET preserves the uncertainty of the HB posterior while posterior projection gives intervals that are too narrow",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL4",
+   "text": "HET is robust to misspecification of the mean structure in the Poisson-gamma model",
+   "properties": [
+    "P.stability",
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "The method is computationally comparable to posterior projection",
+   "properties": [
+    "P.scalability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Benchmark C treated as a known fixed constant, although in practice it is a direct estimate with sampling error; simulations use the true mean as benchmark",
+   "concerns": [
+    "A.external_known"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Theorem 1 gives O(1/m) KL without stating how it depends on the size of the gap between the benchmark and the unconstrained weighted mean",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "No Monte Carlo standard errors for MSE, coverage or length comparisons; several differences are in the third decimal",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "Sampling variances treated as known in the Fay-Herriot model and approximated by y_i/n_i in the Poisson-gamma model",
+   "concerns": [
+    "A.known_sampling_variance"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Text and tables or captions disagree in places (section reference, MID/MDI, Figure 1 labels, claims about largest or lowest MSE)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L6",
+   "text": "Single restricted-data application; no frequentist MSE or coverage of benchmarked intervals in design-based terms",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Derive the exact KL divergence between the EB tilted and untilted Fay-Herriot posteriors as a function of the benchmark gap and show the conditions on the gap under which Theorem 1's O(1/m) rate holds, and the rate when the gap is O(m^-1/2)",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.sae"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulate coverage and MSE of HET, EET and PP intervals when the benchmark C is a direct estimate with sampling variance, and derive a variance inflation for the tilted posterior that restores nominal coverage",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.integration"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.sae"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.external_known"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1",
+    "L6"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Prove that the Gaussian EB tilted posterior mean equals the constrained Bayes estimator with inverse posterior variance weights and that the tilted posterior of the weighted sum keeps its original variance; quantify the difference from posterior projection in posterior variance of the benchmarked total",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "EST.sae"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL2",
+    "CL3"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q4",
+   "text": "Repeat Simulation 1 and 2 with Monte Carlo standard errors and paired differences between HET and WL2 or PP to determine which MSE and coverage rankings are statistically distinguishable at 2000 replications",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL2",
+    "CL4"
+   ],
+   "resolves": [
+    "L3",
+    "L5"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Bound the effective sample size of the importance-reweighted MCMC draws as a function of the tilting parameter, m and weights, and give the largest benchmark gap for which HET remains reliable with S draws",
+   "structure": [
+    "S.computation"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.scalability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": []
+  }
+ ]
+}

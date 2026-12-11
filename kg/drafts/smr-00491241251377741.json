@@ -1,0 +1,313 @@
+{
+ "meta": {
+  "paper_id": "smr-00491241251377741",
+  "doi": "10.1177/00491241251377741",
+  "title": "Simulation-Based Sensitivity Analysis in Optimal Treatment Regimes and Causal Decomposition With Individualized Interventions",
+  "authors": [
+   "Soojin Park",
+   "Suyeon Kang",
+   "Chioun Lee"
+  ],
+  "journal": "Sociological Methods & Research",
+  "date": "2026-11",
+  "source_url": "https://arxiv.org/pdf/2506.19010",
+  "source_version": "arXiv preprint (submitted version, CC BY-NC-SA); published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "figures 2 and 3 (boxplots) are only axis text; values read from prose",
+   "online supplement Appendices A, B, C (IIE delta results, skewed U, benchmark proof) not in text",
+   "some equations garbled by extraction (eq. 15 eta function, eq. 8)"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "How robust are optimal treatment regimes (OTRs) and the individualized disparity-reduction and disparity-remaining effects of causal decomposition to an omitted confounder, and how can the strength of that confounder be benchmarked against an observed covariate when the risk factor is binary?",
+  "Setup and estimand": "Groups R (Black=1, White=0), binary risk factor M (Algebra I by 9th grade), continuous outcome Y (11th grade math IRT score), confounders X, C. Estimands: initial disparity tau_c, individualized controlled direct effect disparity remaining zeta^ICDE_c(d_opt) when everyone follows the optimal rule, and individualized interventional effects delta^IIE_c(1) (reduction) and zeta^IIE_c(0) (remaining) when Black students comply with the OTR at the White students' compliance rate. Identification needs A1 conditional independence, A2 positivity, A3 consistency.",
+  "Data": "Simulation: population of 106 units (as printed), samples n of 500, 1000, 2000, 500 iterations. Application: High School Longitudinal Study 2009 (HSLS:09), restricted-use base-year file, students without Algebra I before 9th grade, 11,050 students (8,920 White, 2,130 Black) from 14,530; missing data by single predictive mean matching imputation. Access: restricted (NCES license). Code on GitHub and Zenodo; R package causal.decomp.",
+  "Methods": "OTRs by Q-learning (linear Q-function with interactions) and by the weighting/classification method (propensity contrast, CART). Effects estimated by marginal structural model (ICDE) and by regression or weighting estimators (IIE), bootstrap standard errors. Sensitivity analysis extends Carnegie, Harada and Hill (2016): specify complete-data likelihood P(Y|R,X,U,M,C)P(M|R,X,U,C)P(U|R,X,C), draw U from its conditional distribution by a stochastic EM algorithm, re-derive OTR and effects given U and sensitivity parameters beta^y_u, beta^m_u, repeat (for example 30 times) and combine by Rubin's rule. Benchmarking: odds-ratio ratio k_m and outcome-coefficient ratio k_y of U relative to observed covariate X_j (childhood SES), under B1 (U independent of R, X, C) and B2 (constant effect of U across strata), with a logistic approximation to the normal CDF.",
+  "Assumptions (as stated or clearly required)": "- A1 no omitted confounding, A2 positivity, A3 consistency\n- U independent of R, X, C (B1)\n- Effect of U on Y and on logit of M constant across strata, no interaction with M (B2)\n- Normal outcome, binary risk factor, continuous U for benchmarking\n- Outcome model of eq. (12) correctly specified for simulating U\n- Equal residual variance of U and X_j\n- No multilevel (school) structure; single imputation adequate",
+  "Evaluation design": "Monte Carlo study with constant versus heterogeneous (U by M) effects of U, sensitivity parameters (0.5, 0.5), (1, 1), (1.5, 1.5), comparing unadjusted and U-adjusted estimators on OTR accuracy, bias and 95% interval coverage; extra runs with skewed U. Illustration on HSLS:09 over k_m, k_y in {2, 1} with signs.",
+  "Key results (with numbers)": "- Table 1: weighting method recommends Algebra I to 98.1% overall (Black 90.9, White 100); Q-learning 95.6%. Compliance 79.6% (Q-learning) and 81.3% (weighting); White 83.0 vs Black 74.0 under weighting.\n- Initial disparity -0.413 (0.010).\n- ICDE disparity remaining -0.477 (0.059), reported as -15.5%; IIE disparity remaining -0.395 (0.035), reduction -0.017 (0.013), 4.36%.\n- Simulation, constant U: with sensitivity parameter 1.5 and n=500 median OTR accuracy rises from 0.74 to 0.78 after adjustment; heterogeneous U: from 0.69 to 0.81 at n=2000 and 1.5. Accuracy about 0.8 even at n=2000 under heterogeneous U; regression IIE estimator stays biased.\n- Coverage near nominal for ICDE, above nominal (conservative) for IIE.\n- Table 3: % recommended 99.1%, 98.6%, 98.1%, 49.5% for (k_m,k_y) = (2,-2), (1,-1), (1,1), (2,2). ICDE remaining ranges from -0.436 (0.075) to -0.454; IIE remaining -0.385 to -0.413; IIE reduction -0.028 (0.017), -0.018 (0.014), -0.016 (0.013), 0.001 (0.007).",
+  "Stated limitations": "- Simulation-based method performs poorly when U interacts with M, so only the no-interaction case is recommended\n- IIE standard errors conservative; m-out-of-n bootstrap gave larger errors still\n- Benchmark relies on logistic approximation, normal outcome, binary M, continuous U and constant effect of U\n- No multilevel structure (students in schools)\n- Consistency and positivity may fail in the example",
+  "Stated future work": "- Valid standard errors for IIE\n- Machine learning outcome models for the sensitivity algorithm\n- Benchmark without logistic approximation\n- Multilevel extension",
+  "Claims and support": "Simulation-based sensitivity analysis corrects OTR and effect bias when U has constant effects | simulation | Section 4.2, Figures 2-3\nAdjusted ICDE intervals have near-nominal coverage | simulation | Section 4.2 (Appendix B)\nIIE intervals are conservative but acceptable | simulation | Section 4.2, argued in Section 6\nWeighting estimator preferred to regression for IIE under misspecification | simulation | Section 4.2\nInformal benchmarking of beta^y_u is biased by collider bias; k_m and k_y benchmark fixes it | argument | Section 5.1 and Appendix C\nFollowing OTRs would not reduce the Black-White disparity, robust to U as strong as SES | application | Tables 2-3",
+  "Reader notes": "[reader note] Text says IIE disparity reduction is 4.4% and Table 2 prints 4.36% but the point estimate is -0.017 (negative sign), and the ICDE row prints -15.5% while the text calls it a 15.5% increase; sign conventions for % reduction are inconsistent and Table 3 mixes signs the same way.\n[reader note] Table 1 prints Black recommendation 90.9% for weighting but the text says 90.0%.\n[reader note] The data availability statement names MIDUS, whereas the application uses HSLS:09; the Table 2 note mentions native language centering although only gender is used. Reporting errors.\n[reader note] Table 3 note calls ICDE individualized conditional direct effects while the text says controlled direct effects.\n[reader note] Application used one imputed dataset (predictive mean matching) so imputation variance is ignored; the Rubin's rule combination covers only U draws. Bootstrap does not reflect OTR non-smoothness; the nonregularity of OTR estimators (Laber et al.) means standard bootstrap can fail, consistent with the observed IIE conservatism.\n[reader note] The simulation DGP uses beta^m_u in the quadratic penalty of Y, tying the two sensitivity parameters; only three diagonal parameter pairs are tried, and no off-diagonal or opposite-sign cases, though the application uses negative k_y.\n[reader note] Only continuous U with closed-form conditionals is benchmarked; B1 (U independent of R, X, C) conflicts with the paper's own argument that U is affected by group status in disparities research.\n[reader note] Table 3 recommended share of 49.5% at (2,2) shows the OTR is itself highly sensitive; the headline robustness claim concerns the disparity only. Sampling weights of HSLS:09 are not mentioned, so design-based inference is unaddressed. Rosenbaum-type or Cinelli-Hazlett bounds could give design-free comparators."
+ },
+ "enc": {
+  "short": "Simulation-based sensitivity analysis for OTRs and individualized causal decomposition effects, with a covariate benchmark for binary risk factors",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Extension of simulation-based sensitivity analysis (stochastic EM draws of omitted U) to OTRs and individualized disparity reduction and remaining effects",
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.robustness",
+     "S.identification"
+    ],
+    "regime": [
+     "R.synthetic",
+     "R.probability"
+    ],
+    "methods": [
+     "TEST.sensitivity",
+     "EST.hte",
+     "EST.decomposition",
+     "EVAL.simulation"
+    ],
+    "estimands": [
+     "E.treatment_effect"
+    ],
+    "assumptions": [
+     "A.unconfounded",
+     "A.overlap",
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "High School Longitudinal Study 2009 (restricted)"
+    ]
+   },
+   {
+    "id": "C2",
+    "text": "Formal benchmarking of omitted confounding against an observed covariate on original scales (k_m, k_y) for binary risk factors",
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.robustness"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "TEST.sensitivity",
+     "EST.model.glm"
+    ],
+    "estimands": [
+     "E.treatment_effect"
+    ],
+    "assumptions": [
+     "A.unconfounded",
+     "A.homogeneous",
+     "A.gaussian"
+    ],
+    "datasets": [
+     "High School Longitudinal Study 2009 (restricted)"
+    ]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "Adjusting for simulated U removes bias in OTR accuracy and in ICDE and IIE estimates when U has constant effects",
+    "properties": [
+     "P.consistency"
+    ],
+    "evidence": "simulation",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "Confidence intervals after adjustment have near-nominal (ICDE) or conservative (IIE) coverage",
+    "properties": [
+     "P.coverage"
+    ],
+    "evidence": "simulation",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL3",
+    "text": "Informal benchmarking of the outcome coefficient of U against an observed covariate is biased by collider bias; the k_m, k_y benchmark corrects it",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "argument",
+    "status": "asserted",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "Following OTRs does not reduce the Black-White math disparity even if U is as strong as or twice as strong as childhood SES",
+    "properties": [
+     "P.stability",
+     "P.causal"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Method performs poorly when U interacts with the risk factor; regression IIE estimator biased",
+    "concerns": [
+     "A.correct_spec"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "IIE standard errors are conservative and no valid variance estimator is available",
+    "concerns": [
+     "P.coverage"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "Benchmark needs constant effect of U, U independent of covariates, normal outcome and logistic approximation",
+    "concerns": [
+     "A.homogeneous",
+     "A.gaussian"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L4",
+    "text": "Reporting inconsistencies in percentages, signs and the data statement",
+    "concerns": [
+     "P.reporting"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L5",
+    "text": "Single imputation and no clustering of students in schools",
+    "concerns": [
+     "A.independent_units"
+    ],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Simulation of the nonparametric and m-out-of-n bootstrap coverage of IIE estimates under OTR non-regularity, locating where over-coverage arises and a variance estimator that attains nominal coverage",
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [],
+    "uses": [
+     "EST.variance",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L2"
+    ]
+   },
+   {
+    "id": "Q2",
+    "text": "Derive the closed-form bias of the plug-in outcome coefficient benchmark under B1 and B2 and show how k_y corrects collider bias, with a numerical check of the logistic approximation error",
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [],
+    "uses": [
+     "TEST.sensitivity",
+     "EST.model.glm"
+    ],
+    "proves": [
+     "P.validity"
+    ],
+    "relaxes": [
+     "A.homogeneous"
+    ],
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L3"
+    ]
+   },
+   {
+    "id": "Q3",
+    "text": "Sharp partial-identification bounds on disparity remaining under an outcome-and-propensity strength restriction on U allowing U by M interaction, compared with the simulated sensitivity range",
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [],
+    "uses": [
+     "EST.partialid",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.unconfounded"
+    ],
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [],
+    "resolves": [
+     "L1"
+    ]
+   },
+   {
+    "id": "Q4",
+    "text": "Simulation grid extending sensitivity pairs to off-diagonal and opposite-sign values and a doubly robust IIE estimator, to see whether bias under heterogeneous U is removed",
+    "structure": [
+     "S.estimation"
+    ],
+    "error_source": [],
+    "uses": [
+     "EST.dr",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.double_robust"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.treatment_effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L1"
+    ]
+   },
+   {
+    "id": "Q5",
+    "text": "Recompute percentage changes and signs in Tables 1-3 from the printed estimates and identify the stated definition that reconciles text and tables",
+    "structure": [
+     "S.descriptive"
+    ],
+    "error_source": [],
+    "uses": [
+     "EVAL.descriptive"
+    ],
+    "proves": [
+     "P.reporting"
+    ],
+    "relaxes": [],
+    "targets": [],
+    "tests": [],
+    "resolves": [
+     "L4"
+    ]
+   }
+  ]
+ }
+}

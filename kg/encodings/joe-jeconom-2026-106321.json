@@ -1,0 +1,311 @@
+{
+ "paper_id": "joe-jeconom-2026-106321",
+ "doi": "10.1016/j.jeconom.2026.106321",
+ "short": "Design-based (finite-population) justification of one-way and two-way clustered standard errors for M-estimators, with a covariate-shrinkage variance estimator that is conservative but tighter than CGM2",
+ "reading_record": "claude/reading_records/joe-jeconom-2026-106321.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Asymptotic theory and finite-population variance for M-estimators under multiway cluster sampling and cluster assignment; rules for when one-way or two-way clustering is needed",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.variance",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.treatment_effect",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.random_assignment"
+   ],
+   "datasets": [
+    "Synthetic populations of 2,500 and 10,000 units (simulated)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Covariate-projection shrinkage of CGM and CGM2 variance estimators, valid and conservative, with Monte Carlo and empirical illustration",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.random_assignment"
+   ],
+   "datasets": [
+    "Antecol, Bedard and Stearns (2018) tenure clock stopping data, 1,392 observations (access not stated)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Interpretation of fixed-effects estimands, triple differences and two assignment variables in the design-based multiway setting",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.did",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.parallel_trends",
+    "A.random_assignment"
+   ],
+   "datasets": [
+    "Synthetic triple-difference populations of 10,000 units (simulated)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Usual one-way CRVE is conservative for the finite-population variance; clustering is needed only under cluster sampling or assignment",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "CGM two-way estimator can be anticonservative while CGM2 is conservative",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Shrinkage-adjusted variance estimators are asymptotically conservative, smaller than CGM2, and keep correct finite-sample coverage",
+   "properties": [
+    "P.coverage",
+    "P.efficiency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "One-way fixed-effects estimand is a positively weighted average of treatment effects, equal to the ATE only with balanced clusters; TWFE equals the ATE under balanced intersections",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "Gender-neutral tenure clock stopping benefits men and harms women, with significance changing under adjusted standard errors",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Asymptotics needs many clusters in both dimensions; few or very unbalanced clusters not handled",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Adjusted estimators are still conservative and the bound on the unidentified extra terms is not sharp",
+   "concerns": [
+    "P.efficiency"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Two-way adjustment is proved only when the whole population is observed; within-cluster sampling and fixed effects are excluded",
+   "concerns": [
+    "A.random_assignment"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Counterexample for CGM anticonservativeness has an arithmetic inconsistency in the stated sums",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Eight treatment effects tested with no multiplicity control; claim about men and women rests on a change of significance level",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Quantify the in-sample bias of the projected second moment (order k over G) in the shrinkage estimator and derive a leave-one-cluster-out or degrees-of-freedom corrected version; simulate coverage with G equal to 49 and eight regressors",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Re-derive Example B.1 and give necessary and sufficient conditions on the signs of within-cluster correlations of the expected scores under which the CGM estimand falls below the finite-population variance",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Sharp (Aronow-Green-Lee type) upper bound on the finite-population variance of the clustered difference in means from the observed marginal outcome distributions, compared with the regression-based shrinkage bound",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Finite-population wild cluster bootstrap with the shrinkage adjustment: simulate coverage with 10 to 50 unbalanced clusters in each dimension against the asymptotic adjusted estimators",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1",
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Holm or Benjamini-Hochberg adjusted significance for the eight tenure clock stopping effects using the published estimates and standard errors in Table 6",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

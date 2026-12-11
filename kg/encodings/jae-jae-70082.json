@@ -1,0 +1,293 @@
+{
+ "paper_id": "jae-jae-70082",
+ "doi": "10.1002/jae.70082",
+ "short": "Narrative-identified macroprudential shocks in panel quantile local projections: effects on GDP growth tails and a credit-at-risk channel",
+ "reading_record": "claude/reading_records/jae-jae-70082.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Causal effects of narratively identified macroprudential policy on quantiles of future GDP growth in 12 European economies, using one-step quantile local projections",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.did"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.unconfounded",
+    "A.no_classification_error",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "MaPPED macroprudential policy database 1990Q1-2017Q4 (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Credit-at-risk channel: policy lowers the right tail of credit growth, and credit booms drive GDP tail risk; composition and house-price checks",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.treatment_effect",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.unconfounded",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "MaPPED macroprudential policy database 1990Q1-2017Q4 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Tighter macroprudential policy raises the left tail and lowers the right tail of future GDP growth with no effect on the centre",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The narrative index is exogenous: unpredictable from lagged conditions, no pre-trends, surprise on the CRD-IV date",
+   "properties": [
+    "P.causal",
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Policy acts through credit-at-risk: it lowers the right tail of credit growth and credit booms drive GDP tail outcomes",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Policy is equally effective at preventing household and business credit booms",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Two-step residual-shock quantile regression suffers omitted-variable bias; one-step with controls identifies causal effects under selection on observables",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Exogeneity evidence is non-rejection of a predictability F-test (p-value 0.1736) with unknown power, plus one event study",
+   "concerns": [
+    "A.unconfounded",
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Inference by block bootstrap with 8 blocks, 12 countries and overlapping horizons; validity not demonstrated",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Many quantile-horizon-outcome tests read without multiplicity control",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Exclusion of countercyclical actions relies on database classification, assumed error-free",
+   "concerns": [
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Channel claim combines two associations without a mediation identification argument",
+   "concerns": [
+    "A.unconfounded",
+    "P.causal"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Monte Carlo study of coverage of the Kapetanios block bootstrap (8 blocks, 12 units, T about 112) for panel quantile local-projection coefficients at horizons up to 16 with overlapping outcomes and cross-country dependence",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Power curve of the 8-quarter-average predictability F-test against reaction-function coefficients of varying size, and an equivalence (TOST) bound on how strongly the index could respond to lagged conditions",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Recompute significance of Table 2 and Table 3 coefficients from the published estimates and standard errors with Holm and Benjamini-Hochberg adjustment over quantile-horizon cells, and report which tail effects survive",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Bounds on the quantile effect beta_h(tau) when a known fraction of retained actions are in fact cyclically motivated (misclassified), via a contamination or sensitivity parameter",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.no_classification_error",
+    "A.unconfounded"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Conditions under which the product of the policy-to-credit-tail effect and the credit-to-GDP-tail effect equals the quantile-mediated effect, with a sensitivity parameter for confounding of the credit-GDP step",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.causal"
+   ],
+   "relaxes": [
+    "A.unconfounded"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}
