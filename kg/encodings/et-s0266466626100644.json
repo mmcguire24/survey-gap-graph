@@ -1,0 +1,320 @@
+{
+ "paper_id": "et-s0266466626100644",
+ "doi": "10.1017/s0266466626100644",
+ "short": "Bayes factor test for regressor endogeneity using exponentially tilted empirical likelihood, with frequentist consistency via a BIC-type penalty in the log marginal ETEL",
+ "reading_record": "claude/reading_records/et-s0266466626100644.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Bayes factor endogeneity test comparing base (exogeneity imposed) and extended (inactive moment) ETEL models, with almost sure selection consistency",
+   "error_source": [],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "TEST.specification",
+    "EST.iv",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.strong_id",
+    "A.independent_units",
+    "A.srs"
+   ],
+   "datasets": [
+    "Berry-Levinsohn-Pakes automobile data (public)",
+    "Wooldridge airfare panel (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Asymptotic representation of the log marginal ETEL as KL divergence plus BIC-type penalty, via local LAN and Bernstein-von Mises for the ETEL",
+   "error_source": [],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.strong_id",
+    "A.independent_units"
+   ],
+   "datasets": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Bayes factor selects the base model iff the regressor is exogenous and the extended model iff it is endogenous, as n grows",
+   "properties": [
+    "P.consistency",
+    "P.test_validity"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Log marginal ETEL equals a KL term plus a BIC-type penalty, giving the test its asymptotic behaviour",
+   "properties": [
+    "P.characterization"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "The test detects endogeneity even for small correlation rho and keeps false selections of the extended model at 2 or fewer of 100 at rho=0",
+   "properties": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "The test outperforms GMM-BIC, AIC and HQIC in finite samples",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Price is endogenous in the BLP automobile demand data and the price effect is larger in absolute value after accounting for it",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL6",
+   "text": "Airfare can be viewed as exogenous in the passenger traffic panel",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Theory assumes i.i.d. data and exact exogeneity moments; no weights, clustering, informative selection or measurement error in x",
+   "concerns": [
+    "A.independent_units",
+    "A.srs",
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Strong identification with a fixed number of relevant instruments; weak and many instruments not covered",
+   "concerns": [
+    "A.strong_id"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Built-in penalty implies no nontrivial local power; no comparison with the Hausman test, no Bayes factor calibration, no size or power curve with Monte Carlo error",
+   "concerns": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Marginal likelihood depends on training-sample priors built from the same data; sensitivity not studied",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Reporting inconsistencies: example cross-references, identical BETEL tables despite stated seed difference, sign typo in residual, BF rule stated two ways; single-sample Appendix C",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Local power of the BIC-penalised Bayes factor endogeneity test: derive the limit of P(log m(M_e) > log m(M_b)) under local alternatives v = h/sqrt(n) with strong instruments (linear IV, i.i.d., dx fixed), showing the selection probability tends to 0 for every h and that detection requires v of order sqrt(log n / n); compare with the Durbin-Wu-Hausman test via simulation over rho and n",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.power",
+    "P.characterization"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3",
+    "CL6"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The airfare conclusion that price can be viewed as exogenous rests on log marginal likelihoods -7190.222 versus -7191.06, and Table 1 detects rho=-0.1 only 80 times of 100 at n=2000; if the rule has vanishing local power, 'exogenous' means 'not detected at fixed-alternative scale'.",
+   "known": "BIC-type selectors are consistent but have no local power (Nishii 1988; Shao 1997) and the Hausman test has nontrivial local power; the paper's own theorems are for fixed alternatives only."
+  },
+  {
+   "id": "Q2",
+   "text": "Transfer to survey microdata: show that under unequal-probability or informative sampling the unweighted ETEL Bayes factor selects the endogenous model with probability tending to one even when the population regressor is exogenous, and construct a design-weighted (pseudo-)ETEL with cluster-robust tilting whose log marginal likelihood restores consistency; design: stratified cluster sample from a finite population with selection probability depending on the error, varying informativeness, weights and cluster size, measuring selection frequencies",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.weight",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.srs",
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "Theorems 4.4 and 4.5 give selection of the base model iff exogeneity holds under i.i.d. sampling; under informative selection CL1 would fail for survey-based IV regressions, so endogeneity findings like the BLP result would be design artefacts.",
+   "known": "Pseudo-likelihood under informative sampling (Pfeffermann and Sverchkov 1999; Binder 1983) and weighted empirical likelihood for surveys (Chen and Sitter 1999; Wu and Rao 2006) exist; a weighted ETEL Bayes factor for exogeneity is not in the paper."
+  },
+  {
+   "id": "Q3",
+   "text": "Measurement error in the regressor: prove that with classical error in x the base moment E[eps x]=0 fails even if the true regressor is exogenous, so the Bayes factor selects the extended model with probability tending to one, and characterise when a second independent measurement used as instrument (survey reinterview or repeated measure) makes the exogeneity of the true x testable; verify by simulation over reliability ratios and sample size",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.iv"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.characterization"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The BLP conclusion that price is endogenous (log marginal likelihoods -14386.81 versus -14364.59) would not separate simultaneity from error in recorded prices; the interpretation of the test as a causal-exogeneity test changes.",
+   "known": "Classical measurement error induces correlation between regressor and error and IV with repeated measures corrects it (Hausman 2001; Buonaccorsi 2010); its implication for moment-based Bayes factor exogeneity tests is not in the paper."
+  },
+  {
+   "id": "Q4",
+   "text": "Weak instruments: simulate the ETEL Bayes factor endogeneity test with first-stage coefficient delta2 = c/sqrt(n) and with many instruments, over c, rho and n, measuring probability of selecting M_e and coverage of the extended-model posterior for beta, against the Hausman test and an Anderson-Rubin-based pretest",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.specification"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.strong_id"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1",
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "Theorems 4.4 and 4.5 and the false-selection counts in Table 1 (2, 1, 1, 1 of 100 at rho=0) hold under strong identification; if the Bayes factor over-selects M_e or M_b under weak instruments, the BLP finding with ten instruments and the 53-moment augmented model is not guaranteed.",
+   "known": "The Hausman test and pretest-based inference are unreliable under weak instruments (Staiger and Stock 1997; Hahn, Ham and Moon 2011); behaviour of ETEL Bayes factors is listed by the authors as future work and not studied."
+  },
+  {
+   "id": "Q5",
+   "text": "Prior sensitivity of the Bayes factor: show analytically and by simulation how the log BF for the training-sample prior (prior sd set to twice the standard error from a 15% subsample) varies with prior scale on v, and whether the selection frequencies in Table 1 are stable when scale is changed by orders of magnitude",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL5",
+    "CL6"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "The BLP gap (-14386.81 against -14364.59) is large but the airfare gap (-7190.222 against -7191.06) is below one, so a different prior scale on v could flip the airfare decision.",
+   "known": "Bayes factors are sensitive to prior scale on the tested parameter (Lindley 1957; Kass and Raftery 1995); sensitivity of the ETEL Bayes factor is not examined in the paper."
+  }
+ ]
+}

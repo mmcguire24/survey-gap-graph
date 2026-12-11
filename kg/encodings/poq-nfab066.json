@@ -1,0 +1,283 @@
+{
+ "paper_id": "poq-nfab066",
+ "doi": "10.1093/poq/nfab066",
+ "short": "Comparison of cluster analysis and a summed-z meta-indicator for detecting interviewer falsification in a refugee survey with three known falsifiers",
+ "reading_record": "claude/reading_records/poq-nfab066.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Empirical comparison of Ward clustering, single-linkage clustering and a meta-indicator for flagging falsifying interviewers, on real data with verified falsifiers",
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.process",
+    "R.probability"
+   ],
+   "methods": [
+    "DETECT.quality_indicators",
+    "DETECT.paradata",
+    "DETECT.ranking"
+   ],
+   "estimands": [
+    "E.detector_rates"
+   ],
+   "assumptions": [
+    "A.proxy_valid",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "IAB-BAMF-SOEP Survey of Refugees in Germany (restricted)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Meta-indicator (sum of standardized falsification indicators with SD thresholds) and four new indicators (email, relative duration, linkage consent, interviewer evaluation); discriminant-analysis ranking of 32 indicators",
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.process"
+   ],
+   "methods": [
+    "DETECT.quality_indicators",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.detector_rates"
+   ],
+   "assumptions": [
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "IAB-BAMF-SOEP Survey of Refugees in Germany (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Multivariate detection methods identify all three confirmed falsifiers",
+   "properties": [
+    "P.classification_error"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Ward linkage and the meta-indicator at 1.75 or 2 SDs perform equally and slightly better than single linkage",
+   "properties": [
+    "P.classification_error"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The meta-indicator is simpler and less ambiguous than cluster analysis and suitable for first screening",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "27 of 32 indicators, including all new ones, point in the assumed direction of falsification; time-related indicators matter most",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Removing suspected interviews without nonstatistical confirmation can seriously bias estimates",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Single survey with three falsifiers among 98 interviewers; no uncertainty on accuracy or kappa, thresholds and cluster count judged against known labels",
+   "concerns": [
+    "P.generalizability",
+    "P.stability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Interviewer means with very different workloads (one to 289 interviews) are standardized as equally precise; false positives are interviewers with few interviews",
+   "concerns": [
+    "A.independent_units",
+    "P.classification_error"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Text and tables disagree: false-negative rate 40.0% at 2.25 SDs versus two of three falsifiers missed; interviewers versus interviews; table references; 217 versus 218 household interviews",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Discriminant analysis with 32 predictors, 98 units and 3 positives; collinear coefficients, one-tailed p-value, and no sampling distribution for the direction test",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Mostly complete falsification and end-of-field application only; partial falsification and real-time use untested",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Precision-aware meta-indicator: replace the common SD by an interviewer-specific null variance (sigma^2 (1+(n_i-1) rho)/n_i with estimated intra-interviewer correlation rho) or an empirical-Bayes shrinkage, and derive the false-positive rate of a fixed threshold as a function of the workload distribution; simulate honest interviewers with workloads from one to 289 interviews, 32 correlated indicators, and falsifiers who fabricate a share pi of their interviews, varying pi, rho and workload, measuring false-positive rate and power against the unweighted rule",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "uses": [
+    "EST.model.multilevel",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.classification_error"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The paper's false positives (I62, I70, I88) all had few interviews, and the 2.25 SD rule gives a false-negative rate of 40.0% and kappa 0.31; a workload-aware standardization would change which interviewers are flagged and what threshold is needed.",
+   "known": "Funnel-plot control limits for small-count units are established (Spiegelhalter 2005) and shrinkage ranking is standard in multilevel models (Goldstein and Spiegelhalter 1996); they have not been applied to falsification indicators with partial falsification."
+  },
+  {
+   "id": "Q2",
+   "text": "Masking in the summed-z meta-indicator: derive the expected mean and SD inflation and the resulting detection probability of a k-SD rule when a fraction of interviewers falsify, as a function of falsifier share, effect size per indicator and inter-indicator correlation, and compare with median/MAD standardization; closed form plus simulation over falsifier share from 1 to 40 percent",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "uses": [
+    "THEORY.decision",
+    "DETECT.ranking"
+   ],
+   "proves": [
+    "P.classification_error"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "Meta-indicator is recommended for first screening (CL3) but at 2.25 SDs it misses F1 and F2 (false-negative rate 40.0%, kappa 0.31); a masking bound tells practitioners when the SD rule is unsafe and when the paper's own caution about many falsifiers applies.",
+   "known": "Masking and swamping are known for outlier rules based on mean and SD (Barnett and Lewis 1994) and median/MAD remedies exist (Rousseeuw and Croux 1993); their effect on a sum of correlated z-scores with a few falsifying interviewers is not worked out."
+  },
+  {
+   "id": "Q3",
+   "text": "Bias and MSE of survey estimates after removing flagged interviewers: for a detector with false-positive rate and false-negative rate as in Table 6, derive bias of a mean and a regression coefficient as a function of sensitivity, specificity, falsifier share, the shift between fabricated and genuine answers and the dependence of honest interviewers' workload on region, with a decision rule on when to drop flagged data versus keep it; simulation with interviewer assignment by region",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.validity",
+    "REP.nonresponse"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The paper warns that premature removal can bias estimates (CL5) but gives no quantification; with a false-positive rate of 2.1% and a false-negative rate of 0.0% the trade between retained fabricated data and discarded honest data is unquantified.",
+   "known": "Effects of undetected falsified data on estimates are shown by simulation (Schräpler and Wagner 2005; Landrock 2017); bias of dropping flagged units under imperfect detection as a function of both error rates is not given."
+  },
+  {
+   "id": "Q4",
+   "text": "Exact permutation test of the directional assumptions: permute falsifier labels over interviewers keeping workload strata, and compute the null distribution of the count of indicators in the assumed direction (27 of 32 observed) and of each structure coefficient, given indicator correlation; also leave-one-falsifier-out and Firth-penalized logistic alternatives to the 32-predictor discriminant function",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "uses": [
+    "TEST.permutation",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "CL4 states that 27 of 32 indicators point in the assumed direction and that time indicators matter most, from 3 falsifiers; the permutation null tells whether 27 exceeds chance and whether the ranking survives dropping F1, which holds most of the falsified interviews.",
+   "known": "Permutation inference for small positive groups is standard (Good 2005); the paper reports only a one-tailed Wilks' lambda test with canonical correlation 0.757 and no null for the direction count."
+  }
+ ]
+}

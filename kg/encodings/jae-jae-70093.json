@@ -1,0 +1,269 @@
+{
+ "paper_id": "jae-jae-70093",
+ "doi": "10.1002/jae.70093",
+ "short": "Sharp bounds on population average and quantile treatment effects combining treatment and sample selection, with MTR, MTS, stochastic dominance, bounded variation and monotone IVs; applied to maternal education and PISA Brazil.",
+ "reading_record": "claude/reading_records/jae-jae-70093.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Bounds on population ATE and QTE under joint treatment and sample selection, built from separate assumption sets in the selected and non-selected subsamples, with sharp quantile bounds",
+   "error_source": [
+    "REP.selection",
+    "REP.nonresponse.unit_mnar"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.probability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.partialid",
+    "EST.quantile"
+   ],
+   "estimands": [
+    "E.treatment_effect",
+    "E.distribution"
+   ],
+   "assumptions": [
+    "A.unconfounded"
+   ],
+   "datasets": [
+    "PISA 2015 Brazil (public)",
+    "PNAD 2013-2015 (public)",
+    "PISA for Development (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Bounded-variation and stochastic-dominance restrictions for the non-selected group, with external data used to calibrate k",
+   "error_source": [
+    "REP.selection"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.stationary"
+   ],
+   "datasets": [
+    "PISA for Development (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The bounds on population quantile effects under the stated assumption sets are sharp",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Exogenous-treatment, random-selection estimates overstate the effect of maternal education on math scores",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "MTR and SD hold in non-selected samples, supported by PISA-D data from other countries",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Bias-corrected bootstrap intervals with 80 replicate-weight replications give valid inference for the MIV bounds",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Selection probabilities from PNAD are treated as known in the main results; their sampling and definition error is not carried into the confidence intervals",
+   "concerns": [
+    "P.coverage",
+    "A.external_known"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Text reports 0.42 and 0.34 standard deviations for the narrowest upper bounds, Discussion reports about 0.48 (0.36)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "The BV constant k=0.62 is taken from other countries and the ETS-overstatement conclusion at the mean depends on it",
+   "concerns": [
+    "A.stationary",
+    "P.generalizability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Design features of PISA (clusters, weights) and the validity of percentile bootstrap for min/max bound estimators are not examined",
+   "concerns": [
+    "A.independent_units",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of coverage of the bias-corrected percentile bootstrap and Imbens-Manski intervals for MIV upper bounds on a population mean effect when the selection probability is estimated from an independent second survey. DGP: potential outcomes with MTR, MTS and SD holding, selection probabilities by instrument cell, a PISA-like two-stage sample and a household survey of PNAD size; vary the second-survey sample size, the number of replicate weights, instrument strength; measure coverage and width of the bound-set interval, and give a delta-method variance for the two-sample bound estimator.",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.integration"
+   ],
+   "uses": [
+    "EST.variance",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.external_known"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The reported lower bounds of 1.2 and 2.6 in the selected panel and every CI in Tables 1 and 2 omit the sampling error of the PNAD selection probabilities; if coverage is below nominal the claim that the 95% CI for the lower bound is above zero changes.",
+   "known": "Imbens and Manski 2004 and Stoye 2009 give valid intervals for estimated bounds from one sample; Kreider and Pepper 2007 give the bias correction; two-sample estimation with a design-based second survey has not been treated for these bounds."
+  },
+  {
+   "id": "Q2",
+   "text": "Closed-form breakdown value of the BV constant k at which the population upper bound with SD, MTR+MTS and MIV1 falls to the exogenous-treatment estimate, and the corresponding breakdown for a violation of SD, as functions of P(S=0), the selected-sample lower bound and the instrument cell shares; evaluated on the replication data.",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.stationary"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "With MIV1 and SD the mean upper bound is 86.0 against the ETS 59.8; only BV with k=0.62 brings it to 58.4, so the claim that ETS overestimates at the mean holds only for k in a narrow range.",
+   "known": "Breakdown frontiers are known for bounds (Masten and Poirier 2020; Kline and Santos 2013); the paper reports a range of k from 0.62 to 0.90 but no breakdown value for its conclusion."
+  },
+  {
+   "id": "Q3",
+   "text": "Transfer to unit nonresponse in a complex-design survey: weighted MTR, SD and BV bounds for the population mean and quantiles of a survey outcome when the response rate by frame stratum is known, with monotone frame auxiliaries as MIVs. Prove validity of replicate-weight (Rao-Wu or BRR) bootstrap intervals for the resulting min/max bound estimators under stratified two-stage sampling with few PSUs, and simulate coverage with nonresponse depending on the outcome, varying response rate, k and number of replicates.",
+   "structure": [
+    "S.identification",
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.nonresponse.unit_mnar"
+   ],
+   "uses": [
+    "EST.partialid",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.srs",
+    "A.independent_units",
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.fp_mean",
+    "E.distribution"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "Survey weighting assumes ignorable nonresponse; the paper's bounds with 13.9% non-selected move a population upper bound from 501.8 (NA) to 110.0 (MTR+MTS, MTR+SD), and a survey analogue would give nonresponse-robust intervals instead of point estimates under A.ignorable.",
+   "known": "Worst-case nonresponse bounds are standard (Manski 1989; Horowitz and Manski 1998 with weights); monotone instruments and SD/BV restrictions on respondents versus nonrespondents under complex designs and replicate-weight inference are not worked out."
+  },
+  {
+   "id": "Q4",
+   "text": "Identified region of quantile effects as a function of the non-selection rate: derive the range of quantile levels alpha at which the lower bound on the potential-outcome quantile is identified under each assumption set (NA, MTR, MTS, MTR+MTS with SD and BV), and the largest k for which the 10th-quantile upper bound is finite-informative, using the paper's propositions as starting point.",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.distribution"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [],
+   "stakes": "The 10th-quantile upper bound stays at 37.5 at best versus ETS 24.6, because P(S=0) exceeds 0.1 for primary-education children; the characterization shows which assumption would make the lower tail informative.",
+   "known": "Quantile bounds under worst-case selection are in Blundell et al. 2007 and Giustinelli 2011; the interaction of BV and MIV for tail quantiles with sample selection is only shown numerically in the paper."
+  }
+ ]
+}

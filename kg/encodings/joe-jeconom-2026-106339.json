@@ -1,0 +1,273 @@
+{
+ "paper_id": "joe-jeconom-2026-106339",
+ "doi": "10.1016/j.jeconom.2026.106339",
+ "short": "Classical measurement error in a covariate biases linear-in-means peer-effect estimates through smearing; the network itself identifies the model, and GMM or 2SLS with network instruments is consistent",
+ "reading_record": "claude/reading_records/joe-jeconom-2026-106339.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Asymptotic bias (smearing) of naive 2SLS peer-effect estimates under classical error in the characteristic",
+   "error_source": [
+    "MEAS"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.iv",
+    "EST.meas_error",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.truthful_reports"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C2",
+   "text": "Identification from conditional mean and covariance restrictions with no external information, and consistent GMM and modified 2SLS estimators with network-derived instruments",
+   "error_source": [
+    "MEAS"
+   ],
+   "structure": [
+    "S.identification",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.iv",
+    "EST.meas_error",
+    "COMP.asymptotic"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.strong_id"
+   ],
+   "datasets": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Naive 2SLS peer effects are asymptotically biased through smearing and need not be attenuated",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Peer-effect parameters are identified from mean restrictions iff the stated rank condition holds, and generically so when the interaction matrix over unique positions has at least four distinct eigenvalues",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "GMM and modified 2SLS estimators are consistent and perform well in finite samples",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Finite-sample performance: naive 2SLS delta averages 1.03 versus true 0.5, GMM 0.51 and modified 2SLS 0.48",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Errors are assumed homoscedastic and uncorrelated across persons (Assumption 2); network-dependent or shared errors are excluded",
+   "concerns": [
+    "A.independent_units"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Only classical mean-zero error; misclassified or otherwise non-classical survey reports are not covered",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Simulation reports only means and standard deviations from one design; no coverage, size or variation of identification strength",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Networks are fully observed, i.i.d. and of bounded size; no sampling design, weights or missing links",
+   "concerns": [
+    "A.srs"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Text calls modified 2SLS precision broadly comparable to naive 2SLS while printed s.d. are larger (0.19 vs 0.11, 0.06 vs 0.04)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Consistency and variance of the paper's mean-restriction GMM and modified 2SLS estimators when networks are sampled as clusters with unequal inclusion probabilities (informative design) and only a capped list of nominated peers is observed: derive the design-weighted moment estimator, its probability limit with and without weights, and a linearization or PSU-jackknife variance, and show by simulation with a stratified two-stage school-style design what unweighted estimates converge to",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS",
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.variance",
+    "EST.meas_error"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.srs"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "The paper treats networks as i.i.d. draws and says no adjustment of standard errors is needed; under a survey design with unequal selection probabilities the estimates (for example delta 0.51 under GMM) target a sample-dependent parameter and the standard errors are wrong.",
+   "known": "Pseudo-maximum-likelihood with design weights and linearization is standard for cluster-sampled regressions (Binder 1983; Skinner 1989), and Chandrasekhar and Lewis (2016) treat sampled networks, but weighted network moment estimators under measurement error are not worked out."
+  },
+  {
+   "id": "Q2",
+   "text": "Bias of the distance-two network-lagged instrument and of the covariance-based GMM when measurement errors are correlated across persons through an interviewer or household component and across network peers, with error covariance depending on network distance: closed-form plim of modified 2SLS, and the conditions under which mean-restriction identification (Theorem 1, which needs only Assumption 1) still holds",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.mode"
+   ],
+   "uses": [
+    "EST.iv",
+    "EST.meas_error"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL3 rests on Assumption 2; the authors only conjecture that identification may be robust to relaxing it, and distance-two instruments such as the one behind modified 2SLS mean 0.48 become invalid when peers share error.",
+   "known": "Griliches and Hausman (1986) show that lagged instruments fail under serially correlated errors; Theorem 1 allows correlated, heteroscedastic errors for means, but the paper provides no result for the covariance moments or 2SLS instruments."
+  },
+  {
+   "id": "Q3",
+   "text": "Transfer: peer-effect estimation with a self-reported, misclassified binary characteristic (survey misreporting, for example a binary status reported by respondents with sensitivity and specificity below one): derive the plim of naive 2SLS, show whether the mean-restriction identification of Theorem 1 survives (the conditional mean of the report is affine in the true value, so parameters may be recovered up to a known scale) and whether degree-based instruments of Corollary 3 stay valid when misclassification rates differ by group",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS",
+    "MEAS.sensitive"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.iv"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The paper's bias and identification results use mean-zero additive error (Assumption 1); the authors hypothesize that misclassification yields an expansion bias even with random assignment, so whether the 0.51 and 0.50 GMM estimates would still be consistent for such survey variables is open.",
+   "known": "Valli-Puljic, Balestra and Eugster (2026) show expansion bias under random groups with a misclassified binary characteristic; survey misclassification adjustment for proportions is standard (Buonaccorsi 2010), but not for network regressors."
+  },
+  {
+   "id": "Q4",
+   "text": "Finite-sample coverage and size of Wald and weak-instrument-robust confidence sets for beta and delta from the paper's two-step GMM and modified 2SLS with seven instruments: simulation using the paper's dyadic logit design, varying the number of networks, the noise-to-signal ratio, mu and nu (strength of degree and homophily variation), measuring coverage, rejection of zero peer effects when true effects are zero, and first-stage rank diagnostics",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS"
+   ],
+   "uses": [
+    "EST.variance.robust",
+    "EST.iv"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.strong_id"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The paper aims to avoid false positive peer effects, yet reports only means and s.d. (for example delta 0.51 with s.d. 0.14 under GMM); if intervals under-cover when identifying variation is weak, the claim that estimators perform well in finite samples is not supported for inference.",
+   "known": "Weak-instrument inference is documented (Stock and Yogo 2005; Andrews, Stock and Sun 2019) and footnote 18 only advises testing; coverage of these network-moment estimators is not reported."
+  }
+ ]
+}

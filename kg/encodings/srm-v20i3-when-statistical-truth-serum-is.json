@@ -1,0 +1,307 @@
+{
+ "paper_id": "srm-v20i3-when-statistical-truth-serum-is",
+ "doi": "10.18148/srm/2026.v20i3.8547",
+ "short": "Failed list experiment on bribery among Ukrainian grant applicants: negative prevalence and design-effect rejection, concentrated among grantees, with follow-up diagnostics and a small review",
+ "reading_record": "claude/reading_records/srm-v20i3-when-statistical-truth-serum-is.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Full account of a failed list experiment on corruption with subgroup and follow-up diagnostics pointing to deliberate misreporting by grant recipients",
+   "error_source": [
+    "MEAS.sensitive"
+   ],
+   "structure": [
+    "S.experiment",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.rr",
+    "TEST.classical",
+    "EVAL.experiment"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.truthful_reports",
+    "A.random_assignment"
+   ],
+   "datasets": [
+    "EU4B micro grant applicant surveys 2023-24 and 2024 follow-up (public, OSF)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Targeted review of 44 published list experiments coding whether behaviour is legally consequential and whether problems are reported",
+   "error_source": [
+    "MEAS.sensitive"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [],
+   "datasets": [
+    "Review dataset of 44 articles (public, OSF)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The list experiment violates the no-design-effect/no-liars conditions and yields a negative prevalence estimate",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The failure is driven by grant recipients who intentionally misreported, not by misunderstanding of the task or the item",
+   "properties": [
+    "P.validity",
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "List experiments are less effective for behaviour with legal consequences",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Direct questioning would not have given more credible results",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Negative estimate cannot separate liars from design effects or non-strategic error; the paper cannot say how much corruption occurred",
+   "concerns": [
+    "A.truthful_reports",
+    "A.random_assignment"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Follow-up covers 62% of respondents with different retention by grant status and no reweighting; understanding checks rely on memory after nine months",
+   "concerns": [
+    "A.ignorable",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Post-failure subgroup and follow-up analyses are exploratory; recipient vs non-recipient difference is not tested directly",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Review is small (7 consequential articles), title-based, published-only, with a t-test on binary indicators",
+   "concerns": [
+    "P.generalizability",
+    "P.power"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Text and figure denominators and rounding are not fully aligned across direct-question and cost-item results",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Sharp lower bound on prevalence implied by a negative difference in means under a one-sided misreporting model: each treated holder adds one, adds zero or subtracts one item; derive the identified set of the prevalence and of the shares of honest, evasive and design-effect responders given the observed count distributions in both arms, and its tightening using the Tsai-type inequalities",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.sensitive"
+   ],
+   "uses": [
+    "EST.partialid",
+    "EST.model.mixture"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The paper reads the estimate of -0.076 to -0.093 as uninterpretable, and attributes the failure to grant recipients (b = -0.169); a sharp set would show what prevalence values remain compatible with the data instead of discarding the experiment.",
+   "known": "Sensitivity of list-experiment estimators to liars and design effects is treated by Blair, Chou and Imai (2019) and the design-effect test by Tsai (2019); a sharp identified set for negative differences under the three-way shift model is not given in the paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Estimator that uses the wave-2 direct answers to the non-sensitive items as a within-person benchmark: in the treated arm, compare Count minus Score with the same contrast in the control arm (difference-in-differences style) and give its bias under memory drift, reworded items and attrition; simulation with a data-generating process of evasive responders, varying the evasion share, the Count-Score correlation and the retention probability",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.sensitive",
+    "REP.nonresponse.attrition"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.weight"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.truthful_reports",
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1",
+    "L2"
+   ],
+   "stakes": "CL2 rests on b = 0.192 for Count on Score and a nonsignificant interaction (b = 0.026); a design that adjusts for the person's own Score could separate evasion from design effects at the individual level.",
+   "known": "Direct validation items (Corstange 2009; Kramon and Weghorst 2019) and combining list and direct questions (Aronow, Coppock, Crawford and Green 2015) exist; using the follow-up Score in the treated arm to separate design effects from liars under attrition is not worked out."
+  },
+  {
+   "id": "Q3",
+   "text": "Attrition-corrected validation: inverse-probability reweighting of the wave-2 panelists (62% retained, 70% vs 52% by grant status) to the wave-1 respondents, with bias of the Score vs Count comparison and the grantee interaction when retention depends on the unobserved evasion type; simulation varying the dependence of retention on misreporting and the weight model",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.nonresponse.attrition"
+   ],
+   "uses": [
+    "EST.weight",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The conclusion that recipients understood the task as non-recipients did (interaction b = 0.026, p = 0.853) uses only the 903 panelists; if retention depends on evasion, this check can be biased.",
+   "known": "Weighting and MNAR sensitivity for panel attrition is standard in survey statistics (Little and Rubin 2019); its use for list-experiment validation items is not in the paper."
+  },
+  {
+   "id": "Q4",
+   "text": "Design comparison for sensitive illegal items: bias and variance of the single-list, double-list and placebo-item or reverse-formulation estimators when a share of holders evade, in closed form and by simulation (vary evasion share, correlation between lists, number of non-sensitive items, floor and ceiling probabilities)",
+   "structure": [
+    "S.experiment"
+   ],
+   "error_source": [
+    "MEAS.sensitive"
+   ],
+   "uses": [
+    "THEORY.design",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [],
+   "stakes": "The authors did not use a double list and recommend alternative formulations (Coffman et al. 2016) for consequential outcomes; the paper's CL3 and its advice depend on whether any list variant stays unbiased when 43% of consequential studies report problems.",
+   "known": "Double list designs (Glynn 2013) and reverse items (Coffman et al. 2016) are proposed, but their bias under evasion by those holding the illegal behaviour has not been compared in the paper."
+  },
+  {
+   "id": "Q5",
+   "text": "Transfer to survey practice: a pre-field decision rule for choosing list experiment vs direct question vs randomised response for items with legal consequences, as a Bayes rule on pilot estimates of evasion rate and design-effect rate with their mean squared error; simulation with complex-design weights and 60% unit nonresponse",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.sensitive",
+    "REP.nonresponse.unit_mnar"
+   ],
+   "uses": [
+    "THEORY.decision",
+    "EST.rr"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.truthful_reports",
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [],
+   "stakes": "The paper concludes that direct questions would not have produced more credible results (1% admissions vs list -8%); a rule comparing mean squared error under evasion would show when each design should be chosen.",
+   "known": "Comparisons of list, randomized response and direct questions exist (Rosenfeld, Imai and Shapiro 2016); a decision rule for legally consequential items with evasion and nonresponse is not available."
+  }
+ ]
+}

@@ -5852,6 +5852,73 @@
    "leads": [
     "G6|Measurement-error and misclassification correction"
    ]
+  },
+  {
+   "reason": "empirical",
+   "note": "Finite-sample performance and detection claims from single studies (three confirmed falsifiers; Monte Carlo comparison with GMM-BIC, AIC, HQIC)",
+   "leads": [
+    "G1|The test outperforms GMM-BIC, AIC and HQIC in finite samples",
+    "G1|Multivariate detection methods identify all three confirmed falsifiers"
+   ]
+  },
+  {
+   "reason": "solved",
+   "note": "Weak-identification-robust inference (Anderson-Rubin; Stock & Yogo 2005; Andrews, Stock & Sun 2019)",
+   "leads": [
+    "G3|Strong identification (relevant instruments, informative moments)"
+   ]
+  },
+  {
+   "reason": "method cluster only",
+   "note": "Randomized response, crosswise and list designs across unrelated studies; the narrow candidate (sharp identified set for a negative list-experiment difference under one-sided evasion) is a single-paper question, near Blair, Chou & Imai (2019)",
+   "leads": [
+    "G6|Randomized response and indirect questioning estimators"
+   ]
+  },
+  {
+   "reason": "no narrow result found",
+   "note": "Informative sampling and endogeneity tests: in the leading case (inclusion depends on the outcome) the unweighted test keeps its size because OLS and IV are biased alike (simulation in this file's docstring). A real gap needs inclusion that depends on the instrument or on the regressor-error interaction; not yet narrow. Comparing weighted and unweighted estimates as a test of informative sampling is known (DuMouchel & Duncan 1983; Solon, Haider & Wooldridge 2015)",
+   "leads": [
+    "G4|Weighting for Valid hypothesis tests and multiplicity control",
+    "G4|Weighting for Independent observations (no interviewer/cluster effects)"
+   ]
+  },
+  {
+   "reason": "direction-level",
+   "note": "Measurement-error and misclassification corrections from the econometrics pilot papers (peer effects with mismeasured characteristics, error in an endogeneity test's regressor) point at survey misreporting papers as targets. The transfer is real but no single provable result covers the targets; per-paper transfer questions are recorded in the encodings",
+   "leads": [
+    "G4|Measurement-error and misclassification correction for Respondents report accurately (no misreporting or response error in answers)",
+    "G4|Measurement-error and misclassification correction for Identifiability",
+    "G4|Measurement-error and misclassification correction for Consistency / posterior concentration",
+    "G4|Measurement-error and misclassification correction for Categorical codes, flags or judgments classify units correctly",
+    "G4|Measurement-error and misclassification correction for Ignorable selection / MAR given covariates"
+   ]
+  },
+  {
+   "reason": "direction-level",
+   "note": "Choosing among list, randomized-response and direct questions for items with legal consequences: comparisons exist (Rosenfeld, Imai & Shapiro 2016); a decision rule under evasion is a direction, not yet one result",
+   "leads": [
+    "G4|Optimal design for Respondents report accurately (no misreporting or response error in answers)",
+    "G4|Bayes decision theory (PPV, error rates) for Respondents report accurately (no misreporting or response error in answers)"
+   ]
+  },
+  {
+   "reason": "method-transfer artifact",
+   "note": "Bounds and IV methods co-occur with SRS or independence limitations in unrelated target papers; no anchor states a gap for them",
+   "leads": [
+    "G4|Partial identification / bounds for Simple random sampling design",
+    "G4|Partial identification / bounds for Independent observations (no interviewer/cluster effects)",
+    "G4|Instrumental variables and natural experiments for Independent observations (no interviewer/cluster effects)"
+   ]
+  },
+  {
+   "reason": "direction-level",
+   "note": "Empty facet cells across 50-78 papers: measurement error crossed with computation, latent models and randomized experiments are broad areas, not single results",
+   "leads": [
+    "G8|Measurement error x Computation and approximation",
+    "G8|Measurement error x Latent measurement models",
+    "G8|Measurement error x Randomized design experiments"
+   ]
   }
  ],
  "value_rubric": {
