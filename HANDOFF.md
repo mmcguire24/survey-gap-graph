@@ -9,15 +9,20 @@ The full procedure is in `PROCESS.md`. Read it first. This file adds the rules f
 
 **Hard constraint on all research:** every result must be provable mathematically, computationally or theoretically. No new surveys.
 
-## State at handoff (2026-12-03)
+## State (2026-12-11, after batch A8)
 
-- 172 papers ingested (reading records in `reading_records/`, encodings in `kg/encodings/`). The last 75 (batches A5 and A6) were read in full with the new pipeline below; the first 97 were read through WebFetch summaries.
-- Graph: 2,741 nodes, 10,869 edges; 392 leads, all covered by a card or a recorded rejection.
-- 67 gap cards (GC01-GC72, GCX1-GCX7); 60 pass the closability checks (7 tier A, 53 tier B); 31 shortlisted.
+- 322 papers ingested (reading records in `reading_records/`, encodings in `kg/encodings/`). Batches A5-A8 were read in full with the pipeline below; the first 97 were read through WebFetch summaries.
+- Graph: 5,606 nodes, 23,749 edges; 558 leads, all covered by a card or a recorded rejection.
+- 69 gap cards (GC01-GC74, GCX1-GCX7, merged cards counted once). Batch A8 (100 papers) added no card: its 94 leads were rejected (see `kg/cards_a8.py`).
 - Shortlist rule: every tier A or B card with value 9 or more, no size or per-kind cap, merged cards excluded (`shortlist_policy` in `cards.json`).
-- Vocabulary review last run at 172 papers. Next review at 197.
-- Queue (`data/queue.json`, updated 2026-12-10): 222 done, 35 skipped (no legal full text), 164 excluded (non-research), 4,194 open across 24 journals (2025-2026 added from Crossref and OpenAlex; see `harvest/README.md`). No topic filter: every open paper is in scope, including non-survey JRSS A papers.
+- Vocabulary review last run at 222 papers. Overdue (next was due at 247); Agent A runs it before batch A9.
+- Queue (`data/queue.json`, 2026-12-11): 322 done, 205 skipped (no legal full text), 2,221 excluded (non-research, duplicates, and 2,042 out-of-scope econometrics papers; see Scope below), 1,867 open.
 - Experimental, not yet kept: medium and wide gap lists (`kg/hierarchy_test.py`, `kg/gapcards/hierarchy_test.json`). Agent B can ignore them.
+
+## Scope
+
+- Survey-methodology, survey-statistics, political and social science methods journals: all research papers are in scope.
+- The 12 econometrics and finance journals (Econometrica, J. Econometrics, JBES, Econometric Theory, Econometric Reviews, Econometrics Journal, JAE, J. Financial Econometrics, Quantitative Economics, OBES, REStat, Empirical Economics): only **survey-adjacent** papers stay open: survey or census data, sampling designs and weights, nonresponse, attrition, missing data and imputation, measurement or classification error, misreporting, linkage with administrative data, small areas, subjective expectations. The rest were excluded on 2026-12-11 by a title filter, each with a note. If an abstract shows survey relevance, reopen the paper with a note in the commit message.
 
 ## Ingestion pipeline (since batch A5)
 
@@ -81,6 +86,13 @@ git add -A && git commit -m "B: ingest jssam-smaf039, jssam-smaf038" && git push
 - `check_draft.py` now also rejects non-S.* structure tags (build.py failed on one draft) and joins thousands that PDF extraction splits across lines.
 - The 50 papers produced 104 leads but only 2 cards (GC71, GC72, both tier B). 74 of the leads were G4 method-transfer artifacts, inflated because readers list EVAL.simulation first on questions (46 of 50 papers) instead of the fixing method. POQ questions were again mostly template audits (multiplicity, TOST, minimum detectable effects).
 - Reader notes flagged text-versus-table errors in many papers; all ten spot-checked against the full text were confirmed.
+
+## Lessons from batch A8 (100 papers, first batch from the 24-journal queue)
+
+- 48 of the 100 papers were econometrics. In 42 of them, every contribution had error source `NA`, and readers tagged them with nearest-fit terms. The 94 leads gave no card: 67 were G4 method-transfer artifacts and 25 were G1 restatements of performance claims. Hence the scope filter above. The batch-A5 lesson below, that papers without a survey error source yield cards at the same rate, held only for papers in survey journals.
+- About half of the questions on applied papers were generic audits (multiplicity, TOST, power, bounds). On theory papers, questions mostly asked for the paper's own proofs to be checked.
+- From batch A9 on, every question needs `stakes` (which conclusion of the paper changes, and how) and `known` (what is already established). `check_draft.py` errors without them and warns when more than one question is a generic audit. The rules are in the Questions section of `.claude/agents/paper-reader.md`. When reviewing a wave, read the questions first: rewrite or drop any whose stakes are vague or whose `known` shows the answer already exists.
+- Reader notes again found reporting errors that held up against the text (e.g. a statistic printed as 78.73 where the paper's own numbers give 74.73). One note of 40 spot-checked was wrong and was removed.
 
 ## Lessons from batch A5 (first full-text batch)
 

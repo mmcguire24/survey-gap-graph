@@ -4,6 +4,7 @@ Checks: required meta fields, all 11 sections present, 3-5 questions, vocabulary
 (same rule as ingest.py), cross-references (claim -> contribution, question resolves/tests
 -> existing L/CL ids), and grounding: every number quoted in the draft's sections and
 claims must appear in fulltext/<id>.txt. Ungrounded numbers are listed for review.
+Questions must carry 'stakes' and 'known'; more than one generic-audit question is a warning.
 
 Usage: python kg/check_draft.py kg/drafts/<id>.json [...]
 Exit code 1 if any draft has errors (warnings alone do not fail).
@@ -17,6 +18,7 @@ from ingest import SECTIONS, check, vocab_ids  # noqa: E402
 
 META = ["paper_id", "doi", "title", "authors", "journal", "date", "source_url", "source_version", "read_method",
         "gaps_in_reading"]
+AUDIT = re.compile(r"multiplicit|holm|bonferroni|benjamini|false discovery|\bTOST\b|equivalence test|minimum detectable|\bMDE\b|power analysis|statistical power|manski|lee bound|lee \(2009\)|recomput", re.I)
 NUM = re.compile(r"(?<![\w.])-?\d+(?:[.,]\d+)*(?:\.\d+)?%?")
 
 
@@ -83,6 +85,15 @@ def check_one(path, ids):
                 err.append(f"{q['id']}.tests: {t} not a claim")
     if not any(q.get("resolves") or q.get("tests") for q in enc["questions"]):
         warn.append("no question resolves a limitation or tests a claim (no anchors for gap cards)")
+    # question quality (from batch A9 on): each question states its stakes and what is already known,
+    # and at most one is a generic audit (multiplicity, TOST, power/MDE, Manski/Lee bounds, table recomputation)
+    for q in enc["questions"]:
+        for f in ("stakes", "known"):
+            if not str(q.get(f, "")).strip():
+                err.append(f"{q['id']}: missing '{f}' (one sentence; see Questions in paper-reader.md)")
+    audit = [q["id"] for q in enc["questions"] if AUDIT.search(q["text"])]
+    if len(audit) > 1:
+        warn.append(f"{len(audit)} generic-audit questions ({', '.join(audit)}); keep at most one, and only if its stakes show the main conclusion depends on it")
     # grounding against the full text
     ft = os.path.join(ROOT, "fulltext", pid + ".txt")
     if not os.path.exists(ft):
@@ -91,6 +102,7 @@ def check_one(path, ids):
         text = norm_text(open(ft).read())
         quoted = " ".join(v if isinstance(v, str) else " ".join(v) for k, v in sec.items() if k != "Reader notes")
         quoted += " " + " ".join(c["text"] for c in enc["claims"])
+        quoted += " " + " ".join(str(q.get("stakes", "")) for q in enc["questions"])
         missing = sorted(n for n in numbers(norm_text(quoted)) if n not in text)
         if missing:
             warn.append(f"numbers not found in full text ({len(missing)}): {', '.join(missing[:25])}")

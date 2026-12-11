@@ -128,7 +128,9 @@
     ],
     "resolves": [
      "L2"
-    ]
+    ],
+    "stakes": "CL2 rests on aggregated predictions being approximately unbiased; without a variance and a design-based check, the household totals have no stated uncertainty and the bias claim cannot be tested.",
+    "known": "Difference (model-assisted) estimators with Horvitz-Thompson variance are standard (Sarndal, Swensson & Wretman 1992); their use with machine-learning household predictions and a validation subsample has not been worked out for this register setting."
    },
    {
     "id": "Q2",
@@ -150,13 +152,15 @@
     "tests": [],
     "resolves": [
      "L1"
-    ]
+    ],
+    "stakes": "Every total in the paper treats register addresses as truth (L1); if address misclassification is a few percent, the reported totals could move by more than the classifier gain claimed in CL1.",
+    "known": "Partial identification under bounded misclassification rates is known for proportions (Horowitz & Manski 1995; Molinari 2008); it has not been applied to totals built from network predictions over register addresses."
    },
    {
     "id": "Q3",
-    "text": "Finite-population-corrected variance of held-out classification accuracy under SRS of addresses",
+    "text": "Bias of classify-and-count household-type totals as a function of the classifier's per-type confusion matrix, with a counterexample in which higher unit-level accuracy gives larger total bias, and the misclassification-adjusted total that removes it",
     "structure": [
-     "S.uncertainty"
+     "S.estimation"
     ],
     "error_source": [],
     "uses": [
@@ -166,11 +170,16 @@
      "P.coverage"
     ],
     "relaxes": [],
-    "targets": [],
-    "tests": [
-     "CL1"
+    "targets": [
+     "E.composition"
     ],
-    "resolves": []
+    "tests": [
+     "CL1",
+     "CL2"
+    ],
+    "resolves": [],
+    "stakes": "The paper argues from better household-membership prediction (CL1) to approximately unbiased totals (CL2); if accuracy and total bias can move in opposite directions, CL1 does not support CL2.",
+    "known": "Classify-and-count bias and confusion-matrix adjustment are known in quantification learning (Forman 2008) and for misclassified proportions (Buonaccorsi 2010); the counterexample for household-type totals is not in the paper."
    }
   ]
  }

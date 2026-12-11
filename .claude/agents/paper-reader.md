@@ -36,9 +36,28 @@ sections:
 
 enc:
 - Contributions, claims, limitations as in the example; every tag must be a vocabulary ID.
-- 3-5 questions, each answerable without new surveys, each specific enough to become one theorem, bound or simulation. List the primary (fixing) method first in `uses`. Link each question to what it fixes: `resolves` (limitation IDs) or `tests` (claim IDs). At least two questions should do so.
+- 3-5 questions; see "Questions" below. List the primary (fixing) method first in `uses`, never `EVAL.simulation` or another generic method unless simulation is itself the answer. Link each question to what it fixes: `resolves` (limitation IDs) or `tests` (claim IDs). At least two questions should do so.
 - Report reporting/consistency problems with `P.reporting`, not `P.validity`.
 - If no vocabulary term fits, use the nearest one and add `(vocab proposal: <new term>, nearest <id>)` to that item's text. Do not invent IDs.
+
+## Questions
+The questions are what the gap cards are built from, so they matter more than anything else in the draft. Three strong questions beat five weak ones.
+
+A good question:
+- **Is one result.** `text` names the object (estimator, test, design, identification argument), the setting with its assumptions, and the deliverable: a theorem, a bound, a closed form, a decision rule, or a simulation with its design stated (data-generating process, what is varied, what is measured).
+- **Has stakes in this paper.** `stakes` (one sentence) says which conclusion, claim or number of the paper changes depending on the answer, and how. Numbers in `stakes` must be copied from the paper.
+- **Is not already answered.** `known` (one sentence) says what is already established about it: the paper's own results, or a named result you know (author year). If the paper or a standard result already answers it, drop the question.
+- **Reaches beyond this paper where it can.** Prefer questions that relax an assumption the paper makes (tag it in `relaxes`), carry the method into a survey setting (complex design or weights, nonresponse or attrition, measurement or classification error, linkage, small areas), or would settle a disagreement with other work the paper cites. These are the questions that connect papers in the graph.
+
+Do not propose:
+- **Generic audits**: multiplicity correction (Holm, BH, Bonferroni), equivalence tests (TOST), power or minimum detectable effects, Manski or Lee bounds, or recomputing the paper's tables. These fit almost any paper. Allow at most one per paper, and only when `stakes` shows that the paper's main conclusion depends on it.
+- **Checks of the paper's own proofs**, including proofs in a supplement you could not read.
+- **Reruns of the paper's own study** on its own data with no new idea.
+- **Reporting errors**: put text-versus-table inconsistencies in Reader notes and limitations (`P.reporting`), not in questions.
+
+Before writing the file, review each question against these rules, then rewrite or drop any that fail.
+
+For econometrics, finance or other papers outside survey methodology: the question that matters most is the survey-adjacent one. For example: what happens to the method under sampling weights, nonresponse, measurement or recall error, rounding or heaping in survey answers, or data linked across survey and administrative sources.
 
 ## Before you finish
 Run `python kg/check_draft.py kg/drafts/<paper_id>.json`. Fix every ERROR. For each "numbers not found" warning, open the text and either correct the number or remove it. Rerun until it reports no errors, then stop.

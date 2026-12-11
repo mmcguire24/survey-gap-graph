@@ -19,6 +19,9 @@ def show(pid, full_notes):
     for q in e["questions"]:
         print(f"   {q['id']} {q['text'][:160]}")
         print(f"      uses={q.get('uses')} proves={q.get('proves')} structure={q.get('structure')} resolves={q.get('resolves')} tests={q.get('tests')}")
+        if q.get("stakes") or q.get("known"):
+            print(f"      stakes: {str(q.get('stakes', ''))[:200]}")
+            print(f"      known:  {str(q.get('known', ''))[:200]}")
     rn = sec.get("Reader notes", "")
     lines = (rn if isinstance(rn, list) else rn.split("\n"))
     for l in lines:

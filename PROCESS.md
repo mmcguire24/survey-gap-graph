@@ -51,7 +51,7 @@ Claim the papers first (`python kg/queue_tool.py claim A <ids>`, then commit and
 What the draft contains (same as the old reading record and encoding):
 - Front matter: doi, title, authors, journal, date, `source_url`, `source_version` (say plainly if it is a preprint), `read_method`, `gaps_in_reading` (figures, supplements, garbled tables).
 - Sections: Research question; Setup and estimand; Data (with access level); Methods; Assumptions; Evaluation design; Key results with numbers exactly as printed; Stated limitations; Stated future work; Claims and support; Reader notes (`[reader note]`).
-- Encoding: contributions, claims, limitations, and 3-5 questions, each verifiable without new surveys, primary (fixing) method first in `uses`, linked by `resolves` / `tests`.
+- Encoding: contributions, claims, limitations, and 3-5 questions, each verifiable without new surveys, primary (fixing) method first in `uses`, linked by `resolves` / `tests`, each with `stakes` (which conclusion of the paper changes, and how) and `known` (what is already established). Rules: Questions section of `.claude/agents/paper-reader.md`.
 
 Conventions (also in `vocab.json` > `encoding_conventions`): tag every limitation and question; limitation `concerns` are P.* or A.* terms; claim status is proven / simulated / empirical / asserted; report reporting problems with `P.reporting`, not `P.validity`. If no term fits, the subagent uses the nearest one and writes `(vocab proposal: ...)` into the item's text.
 
@@ -63,7 +63,7 @@ python kg/ingest.py kg/drafts/<id>.json ...
 ```
 
 Review each draft from a compact view, not the whole file: `python kg/review_drafts.py <ids>` (add `--full-notes` for every reader note). Check:
-- Questions are specific and provable, and at least two link to a limitation or claim. Generic audits (multiplicity correction, TOST, Lee bounds) are fine only when nothing paper-specific is provable.
+- Questions are specific and provable, and at least two link to a limitation or claim. Each has `stakes` and `known`. Drop a question if its stakes are vague, if `known` shows the answer exists, or if it only checks the paper's own proof or reruns its study. At most one generic audit (multiplicity correction, TOST, power, Lee or Manski bounds) per paper, and only when the main conclusion depends on it. Prefer questions that relax an assumption, carry the method into a survey setting, or settle a disagreement with other work.
 - Any `[reader note]` that says the paper contains an error: verify it against `fulltext/<id>.txt` with grep before accepting.
 - Authors present (fill from OpenAlex if empty), tags plausible (watch for terms used outside their definition).
 
