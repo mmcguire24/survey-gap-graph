@@ -1,0 +1,210 @@
+{
+ "paper_id": "jos-0282423x261457501",
+ "doi": "10.1177/0282423x261457501",
+ "short": "Writes the proxy pattern-mixture model as a quadratic logistic selection model to translate phi into odds ratios and bound phi",
+ "reading_record": "claude/reading_records/jos-0282423x261457501.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Closed-form selection model (quadratic in outcome and proxy) equivalent to the PPMM, with odds-ratio visualisation to judge realistic values of the sensitivity parameter phi",
+   "error_source": [
+    "REP.nonresponse.unit_mnar",
+    "REP.nonresponse.item"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "TEST.sensitivity",
+    "EST.selection"
+   ],
+   "estimands": [
+    "E.odds_ratio",
+    "E.fp_mean"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.mnar_outcome_only"
+   ],
+   "datasets": [
+    "Census Household Pulse Survey phase 3.1 week 29 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "The PPMM is equivalent to a logistic selection model quadratic in Y and X",
+   "properties": [
+    "P.characterization"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Values of phi close to 1 imply unrealistic selection mechanisms and phi = 0.75 is a reasonable upper bound for PHQ-4 in the HPS",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Weaker proxies imply more severe selection mechanisms at the same phi",
+   "properties": [
+    "P.characterization"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Odds ratios are shown with the proxy fixed at its mean and without uncertainty from estimating the proxy, correlation and pattern moments",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Normal model for Y within response pattern applied to a bounded discrete score; survey weights ignored",
+   "concerns": [
+    "A.gaussian"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "The upper bound on phi is chosen by eye from plots with no stated criterion; abstract (beyond 0.5) and application (0.75) differ",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Closed-form region of phi for which the PPMM-implied logit of nonresponse is monotone increasing in Y over a stated support [0, ymax], as a function of rho(1), the respondent and nonrespondent proxy means and variances (from the derivative lambda3 + lambda4 x + 2 lambda5 y), with a check on the HPS PHQ-4 parameters",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.nonresponse.unit_mnar"
+   ],
+   "uses": [
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.characterization"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.odds_ratio"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The proposal of phi = 0.75 as an upper bound for the HPS rests on reading where the odds ratio at the lowest score starts to decline (about phi = 0.75); a derived bound would show whether this number is a property of the data or of the plot.",
+   "known": "The paper shows the reversal only graphically; the monotonicity region has not been derived, though the selection coefficients follow from Kaciroti and Raghunathan (2014)."
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation of Y as a discrete bounded skewed score (0 to 12) with a true logistic selection linear in Y and a covariate-based proxy: vary the true slope, rho(1), and the normality violation, and measure the bias of the PPMM mean at each phi and the phi whose implied selection curve is closest to the truth",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.nonresponse.item"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.selection"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The conclusion that phi beyond 0.75 is unrealistic for PHQ-4 is read from a normal-theory selection curve; if the implied curve under skewed bounded Y differs, the bound and the reversal at low scores (about phi = 0.75) may move.",
+   "known": "Normal PPMM robustness was studied by Andridge and Thompson (2015) for skewed outcomes and Yang and Little (2021) for robustness; the effect on the implied selection model for a bounded discrete score has not been examined."
+  },
+  {
+   "id": "Q3",
+   "text": "Delta-method and bootstrap confidence bands for the implied odds-ratio curve as a function of phi, propagating estimation of the proxy regression, rho(1) and the pattern moments, with coverage simulated at the HPS sample size",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.nonresponse.item"
+   ],
+   "uses": [
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.odds_ratio"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "With rho-hat(1) = 0.28 the proxy is weak, so the odds-ratio curves for phi near 1 may be very imprecise; without bands the claim that phi = 1 gives implausible probabilities (approximately 0.5 at PHQ-4 of 10) cannot be separated from sampling noise.",
+   "known": "Variance of the PPMM mean via Bayes or bootstrap is known (Andridge and Little 2011); intervals for the implied selection curve are not given."
+  },
+  {
+   "id": "Q4",
+   "text": "Under a complex design with weights and clustering, show whether the inverse-propensity-weighted respondent mean using PPMM-implied nonignorable propensities equals the PPMM estimate of the mean for each phi, and derive its linearization variance with design weights",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.nonresponse.unit_mnar"
+   ],
+   "uses": [
+    "EST.weight",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.srs"
+   ],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The paper ignores the HPS weights and proposes nonignorable weights as future work; whether such weights reproduce the PPMM adjusted mean decides if subgroup estimates can be obtained without refitting.",
+   "known": "Nonignorable propensity weighting with a specified selection model is known (Kim and Yu 2011; Little 1995); linking it to the PPMM and to a weighted sample is not done in the paper."
+  }
+ ]
+}

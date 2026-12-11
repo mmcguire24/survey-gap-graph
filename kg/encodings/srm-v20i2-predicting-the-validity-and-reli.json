@@ -1,0 +1,265 @@
+{
+ "paper_id": "srm-v20i2-predicting-the-validity-and-reli",
+ "doi": "10.31219/osf.io/hkngd",
+ "short": "Random forest chosen over LASSO, elastic net and boosting to predict TS-MTMM reliability and validity of survey items from coded characteristics in SQP 3.0",
+ "reading_record": "claude/reading_records/srm-v20i2-predicting-the-validity-and-reli.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Comparison of four learners for predicting item reliability and validity from coded item characteristics, and the resulting random forest prediction model with interval estimates in SQP 3.0",
+   "error_source": [
+    "MEAS.instrument",
+    "MEAS.instrument.evaluation"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.latent"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.ml",
+    "EST.model.latent"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.invariance"
+   ],
+   "datasets": [
+    "SQP MTMM item database, 6218 attitudinal items, mostly ESS (public via sqp.gesis.org)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Random forest and boosting predict reliability and validity clearly better than LASSO and elastic net (Table 3 MSE)",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Interquartile intervals from the random forest cover the MTMM estimate for 94% of items (reliability) and 99% (validity)",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Topic-based characteristics (domain, concept) are the most influential for both reliability and validity",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Because the important characteristics overlap, improving one quality dimension does not necessarily compromise the other",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "The model predicts quality of new items well enough to guide item design",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Prediction interval coverage is evaluated on training data and intervals are spreads among trees, not calibrated prediction intervals",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Outcome estimates from MTMM models are treated as exact; their sampling variance is ignored",
+   "concerns": [
+    "A.known_sampling_variance",
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Cross-validation over items ignores clustering of items in experiments, countries and languages; generalisation to new topics and designs unclear",
+   "concerns": [
+    "A.independent_units",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Predictions poor for extreme items; importance measures are non-causal and may be distorted by correlated predictors",
+   "concerns": [
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Text and tables report slightly different MSE for the same final model (0.00461 and 0.00460) without explanation; no uncertainty on MSE comparisons",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Out-of-sample coverage of random-forest interquartile intervals versus quantile regression forest and split-conformal intervals for item quality, under grouped (leave-experiment-out and leave-country-out) versus random item folds; simulation on synthetic items with a design where item quality has experiment-level and country-level random effects, varying the cluster variance share and the number of clusters, measuring coverage and width, with a replication on the public SQP item file",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "uses": [
+    "EST.model.ml",
+    "EVAL.forecast"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.generalizability"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL2",
+    "CL5"
+   ],
+   "resolves": [
+    "L1",
+    "L3"
+   ],
+   "stakes": "The reported coverages of 94% and 99% for what are interquartile ranges, and the R2 of 0.82 and 0.84, are in-sample; if grouped coverage falls far below those figures, the intervals offered in SQP 3.0 for new items would overstate certainty.",
+   "known": "Quantile regression forests (Meinshausen 2006), conformal prediction (Lei et al. 2018) and blocked CV for dependent data (Roberts et al. 2017) are established; their behaviour for clustered MTMM item data is not shown in the paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Effect of heteroskedastic sampling error in the MTMM outcome on a flexible predictor: derive the expected MSE decomposition (noise floor plus estimation error) and the shrinkage bias towards the mean for bounded outcomes, and propose an estimator of the noise floor using the SEM standard errors; simulate with true quality drawn from a Beta distribution, noise variances varying by item type, forest fit on noisy labels, measuring the share of MSE due to noise and the bias at the extremes",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.model.ml"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.known_sampling_variance"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L2",
+    "L4"
+   ],
+   "stakes": "The paper notes that very low MTMM estimates are severely overestimated and attributes it to outliers, with MSE 0.00461 for reliability; if a large part of this MSE is label noise and shrinkage, the claim that the model struggles with extreme items and the proposed new features would address the wrong problem.",
+   "known": "Errors in the dependent variable are handled in Fay-Herriot area models (Fay and Herriot 1979) and in weighted learning with noisy labels; the paper states the variance is taken as zero and does not quantify it."
+  },
+  {
+   "id": "Q3",
+   "text": "Propagation of prediction error from SQP-predicted reliability and validity into measurement-error-corrected correlations (disattenuation): closed-form bias and variance of the corrected correlation when item quality is replaced by a random forest prediction with mean-reversion at the extremes, and a simulation with a design varying true quality, prediction error variance and the correlation, measuring bias, MSE and coverage of corrected versus uncorrected estimates",
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.meas_error"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.known_sampling_variance"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2",
+    "L4"
+   ],
+   "stakes": "The paper lists correction of measurement error in substantive analyses as a possible fourth benefit; if prediction error in the quality coefficient exceeds what it removes, correction with predicted quality would be no better than the uncorrected estimate, especially for low-quality items that the random forest overestimates.",
+   "known": "Correction for attenuation with estimated reliabilities and its variance are known (Spearman 1904; Saris and Revilla 2016 apply SQP predictions), but the effect of prediction error from a machine-learning predictor on the corrected estimate and on its coverage is not worked out in the paper."
+  },
+  {
+   "id": "Q4",
+   "text": "Whether permutation importance can support a no-trade-off conclusion between reliability and validity: a simulation with correlated, partly dummy-coded design features and known coefficients of opposite sign on reliability and validity for some features, comparing marginal permutation importance, conditional permutation importance and signed partial dependence to recover trade-offs; applied to the public SQP item file by computing the correlation between predicted reliability and validity across feasible design changes",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "uses": [
+    "EST.model.ml",
+    "TEST.permutation"
+   ],
+   "proves": [
+    "P.characterization"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3",
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "The paper infers from overlap of the top 15 characteristics that improving reliability need not harm validity (CL4); if importance cannot identify the sign of effects and is distorted by correlation among 173 variables, the claim that SQP lets users optimise both dimensions simultaneously is not established.",
+   "known": "Permutation importance is biased under correlated predictors (Strobl et al. 2008) and measures magnitude, not direction (Ewald et al. 2024, cited by the paper); its use to infer trade-offs between two outcomes has not been examined."
+  }
+ ]
+}

@@ -1,0 +1,227 @@
+{
+ "paper_id": "sp-sp-2026-0020",
+ "doi": "10.29115/sp-2026-0020",
+ "short": "Mixed-methods setup of multistage adaptive cluster sampling for Venezuelan migrants in Colombia and Peru",
+ "reading_record": "claude/reading_records/sp-sp-2026-0020.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Practical protocol for choosing SSU, thresholds, household and eligibility definitions for ACS of migrants, using administrative data, expert interviews and pilots, applied in two countries",
+   "error_source": [
+    "REP.selection.frame"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.frame",
+    "EVAL.qualitative"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.no_classification_error"
+   ],
+   "datasets": [
+    "Census and government migrant data, Colombia and Peru (public aggregate)",
+    "Venezuelan migrant surveys Colombia and Peru 2024 (access not stated)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Mixed-methods formative phase was indispensable for locating high-density areas and adapting fieldwork",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Tailoring SSU and thresholds to country density (blocks with threshold of three in Colombia, census zones with threshold of 10 in Peru) improves coverage and efficiency without losing representativeness",
+   "properties": [
+    "P.efficiency",
+    "P.generalizability"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Truncating adaptive expansion at the census segment keeps the design probabilistic",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No estimator, inclusion probabilities or variance given for the adaptive design with truncation, PPS PSUs and within-household selection",
+   "concerns": [
+    "P.coverage",
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Start block chosen at PSU centroid and thresholds tuned on two pilots of 32 and 33 interviews in high-density districts",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Trigger counts rely on residents being found and reporting; undocumented migrants avoiding visibility may be missed",
+   "concerns": [
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "No quantitative evidence of coverage, cost or efficiency gains; inconsistent unit names across text and abstract",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Design-unbiased modified Hansen-Hurwitz or Horvitz-Thompson estimator of the migrant total under two-stage ACS with PPS PSUs, a count threshold on SSUs and truncation at the segment boundary, including the derivation of inclusion probabilities for edge units and a variance estimator; show what bias arises if the start block is the centroid rather than random",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.selection.frame"
+   ],
+   "uses": [
+    "EST.weight",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1",
+    "L2"
+   ],
+   "stakes": "CL3 says truncation keeps the design probabilistic, but without inclusion probabilities no migrant total from the 1,008 interviews per country can be weighted or given a standard error.",
+   "known": "Adaptive cluster estimators are given in Thompson 1990 and for multistage designs in Salehi and Seber 1997; truncated expansion at a boundary with a deterministic start is not covered."
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation on synthetic clustered populations (negative binomial or Poisson cluster counts on a block grid nested in zones, density varied from sparse to dense) varying SSU size, threshold (for example 3 to 16 residents) and truncation, measuring expected final sample size, MSE of the ACS estimator and cost per effective interview; derive the density at which block versus zone SSUs are optimal",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.selection.frame"
+   ],
+   "uses": [
+    "THEORY.design",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.fp_mean"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL2 supports threshold of 10 in census zones for Peru and three in blocks for Colombia from pilots with 32 and 33 interviews; a design-level rule would show whether these choices are efficient.",
+   "known": "Sample size growth and stopping rules for ACS are studied in Su and Quinn 2003 and Salehi and Seber 1997; a density-based rule for choosing the SSU level is not given."
+  },
+  {
+   "id": "Q3",
+   "text": "Bias and variance of the ACS estimator when the trigger count is measured with undercount (each migrant detected with probability below one, lower for undocumented residents), as a function of detection probability and threshold, and a correction using a validation subsample or a capture-recapture second sweep",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.sensitive",
+    "REP.selection.frame"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.capture_recapture"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "Expansion is triggered at three residents per block in Colombia and 10 per zone in Peru; if stigma hides residents, triggers fail in exactly the low-visibility areas, and estimates of composition are biased.",
+   "known": "Misclassified screening in adaptive and network designs is treated in the rare-population literature (Kalton 2009 on screening); not worked out for threshold-triggered ACS."
+  },
+  {
+   "id": "Q4",
+   "text": "Selection probabilities and weights for one respondent per Venezuelan household when dwellings contain several households and the most recent birthday rule falls back to any Venezuelan present, with a variance inflation factor for unequal weights",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.weight",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.srs"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The household definition in the paper makes each family unit in a dwelling a separate household, so respondent selection probabilities vary with household size and the fallback rule; unweighted composition shares can be biased.",
+   "known": "Within-household selection weights are standard (Kish 1949; Gaziano 2005 on last birthday rule); their combination with network ACS weights is not given."
+  }
+ ]
+}

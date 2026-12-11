@@ -1,0 +1,287 @@
+{
+ "paper_id": "ssr-ssresearch-2026-103402",
+ "doi": "10.1016/j.ssresearch.2026.103402",
+ "short": "Triple-difference estimate of the 2013 German childcare entitlement on maternal employment, by migration background, using SOEP 2010-2019",
+ "reading_record": "claude/reading_records/ssr-ssresearch-2026-103402.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Triple-difference estimates of the Childcare Funding Act on maternal employment at child ages 1 and 2, separately for natives and first- and second-generation migrants",
+   "error_source": [
+    "REP.selection"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.did",
+    "EST.model.glm",
+    "EST.panel"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.parallel_trends",
+    "A.correct_spec",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "German Socio-economic Panel SOEP 2010-2019 (restricted use licence)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Subsidized childcare significantly raises native mothers' employment when the child is aged 2 (about 12 percentage points in the linear model)",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Migrant mothers, first and second generation, show no significant response, so the policy benefits natives more than migrants",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "First generation responds least (H1) and second generation does not respond more than first generation (H2 partly disproved)",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Placebo policy dates show the design does not produce spurious effects",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Text and tables on the pooled effect, logit marginal effects and sample sizes are consistent (policy 'significantly increases' employment)",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Parallel trends of the triple difference are not tested; unconditional TD is negative and the sign flips with controls, some of which are post-treatment",
+   "concerns": [
+    "A.parallel_trends"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Migrant effects are compared by significance, with no direct tests of differences between groups or of the ordered hypotheses; small subsamples and large standard errors",
+   "concerns": [
+    "P.test_validity",
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Unweighted analysis of SOEP with migrant oversamples, unspecified clustering and no attrition adjustment",
+   "concerns": [
+    "A.ignorable",
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Reported logit effects are large relative to the linear model and the marginal effect of the triple interaction is not computed properly; analytical sample size 11,537 versus regression N of 20,529 is unexplained",
+   "concerns": [
+    "P.reporting",
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Outcome 'employed at least once in the age window' and timing of eligibility coincide with the end of parental leave, so age-1 versus age-2 effects are hard to interpret",
+   "concerns": [
+    "A.no_classification_error",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Sensitivity analysis of the triple-difference estimate to violations of parallel trends: an honest-confidence-set (Rambachan-Roth type) bound for the TD effect of eligibility in the design with pre-period 2010-2012, mothers of 0-2 versus 3-5 year olds, in which the difference in trend between the two groups is allowed to deviate from linear extrapolation by a multiple M of the largest pre-period deviation; report the breakdown value of M at which the native Age=2 effect loses significance, with a simulation in which the trend of mothers of 3-5 year olds drifts relative to 0-2 year olds",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.did"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.parallel_trends"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1",
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL1 rests on the native Age=2 effect of 0.125 (linear model), while the unconditional TD is 0.047 in absolute size and negative; if a small trend difference between the two groups removes the effect, the policy conclusion and the migrant contrast both change.",
+   "known": "Honest DiD sensitivity bounds exist for two-group designs (Rambachan and Roth 2023) and triple differences are discussed by Olden and Moen (2022); neither has been applied to this reform with only three pre-years."
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation of group-specific triple-difference estimators under a SOEP-like design: data-generating process with a migrant oversample whose selection and attrition probabilities depend on origin sub-sample, heterogeneous true effects by origin within the migrant group, and household-level clustering; vary weighting (unweighted, design weights, attrition-adjusted weights) and standard errors (model-based, person-clustered, household-clustered), and measure bias and coverage of the native, first-generation and second-generation Age=2 effects and of their differences",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.selection",
+    "REP.nonresponse.attrition"
+   ],
+   "uses": [
+    "EST.variance.robust",
+    "EST.weight",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units",
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "CL2 rests on migrant standard errors such as 0.055 and 0.100 and on a random-effects model with unspecified clustering; under-coverage of intervals or bias from unweighted oversamples could change which of the effects are called insignificant.",
+   "known": "Weighted and cluster-robust regression with complex samples is standard (Solon, Haider and Wooldridge 2015 on whether to weight; Lumley 2010), but its consequences for subgroup difference-in-differences effects in panel oversamples of migrants have not been shown for this setting."
+  },
+  {
+   "id": "Q3",
+   "text": "Closed form of the average marginal triple-difference effect on the probability scale in a random-effects logit with two interacted indicators, as a function of the coefficient, the random-effect variance and covariates, with a simulation from a known linear-probability DGP showing how logit effects (0.341) can exceed the linear-model effect (0.125) when the effect is read from the interaction coefficient",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.panel",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.characterization"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "The paper reports a native effect of 0.341 in the logit and 0.125 in the linear model and describes both as percentage points (12 and 34); which is the correct average effect decides whether the effect size is about 12 or about 34 percentage points.",
+   "known": "Interaction effects in nonlinear models need cross-derivatives (Ai and Norton 2003; Puhani 2012 on DiD in nonlinear models); conditional versus population-averaged effects in random-effects logit are known (Zeger, Liang and Albert 1988), but not worked out for this triple-difference setup."
+  },
+  {
+   "id": "Q4",
+   "text": "Joint order-restricted test of the paper's hypotheses H1 and H2 (effect of natives >= second generation >= first generation) as a one-sided chi-bar-square test on the three group-specific Age=2 effects with their estimated covariance, plus its power under the paper's reported standard errors via simulation across true effect configurations, in a design with the same three groups and the standard errors printed in Table 2",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.classical",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL3 states that H1 is supported and H2 'partly disproved' by comparing significance of 0.048 (first generation) and 0.013 (second generation) with native 0.125; a joint ordered test could confirm, reject or leave both hypotheses undecided.",
+   "known": "Order-restricted likelihood and Wald tests are standard (Wolak 1989; Silvapulle and Sen 2005); they have not been applied to these hypotheses, and the paper compares significance levels instead."
+  },
+  {
+   "id": "Q5",
+   "text": "Transfer to survey outcome measurement: bias of a triple-difference estimate when the outcome is 'employed at least once within the age window' rather than the monthly employment rate, derived for a two-state Markov employment process with a re-entry hazard that jumps at the end of paid leave, and compared with a monthly-rate outcome in a simulation that varies window length, hazard shift and exit rate",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.did",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L5"
+   ],
+   "stakes": "The reported Age=1 effect of 0.060 and Age=2 effect of 0.125 come from the 'ever employed in window' outcome, whose response mixes entry and duration; the 'delayed effect at age 2' interpretation may be an artefact of the outcome construction.",
+   "known": "Aggregation of time-varying employment into period indicators is discussed in duration analysis (Lancaster 1990), but its effect on difference-in-differences of employment after parental leave has not been derived."
+  }
+ ]
+}

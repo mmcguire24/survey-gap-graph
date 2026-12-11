@@ -1,0 +1,249 @@
+{
+ "paper_id": "sp-sp-2026-0003",
+ "doi": "10.29115/sp-2026-0003",
+ "short": "Sequential mixed methods design with opt-in survey, life-course interviews and professional interviews to study hidden economic vulnerability among US Jews",
+ "reading_record": "claude/reading_records/sp-sp-2026-0003.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Sequential explanatory design combining a quota opt-in survey calibrated to a probability benchmark with purposive follow-up and professional interviews for a rare, stigmatised population",
+   "error_source": [
+    "REP.selection.nonprob",
+    "REP.integration"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.weight.calibration",
+    "EVAL.qualitative"
+   ],
+   "estimands": [
+    "E.composition",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "Nonprobability dual-panel survey of Jewish adults, n=1,958 (restricted)",
+    "Pew Research Center 2020 survey of US Jews (benchmark, public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Nonprobability sampling becomes less problematic when triangulated with qualitative data",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Calibration to Pew 2020 targets partially addresses selection bias of the opt-in sample",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Situational vulnerability is more than twice as prevalent as generational vulnerability and four times as prevalent as downward mobility",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "The 44 of 1,958 surveys received on or after October 7 did not significantly affect overall survey results",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Interviewees come from the same opt-in panels and were recruited purposively, so pathway shares and triangulation inherit survey selection and add recruitment selection",
+   "concerns": [
+    "A.ignorable",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Calibration targets include current and childhood financial assessment, which define the outcome; no variance, weight diagnostics or sensitivity to unmeasured selection are reported",
+   "concerns": [
+    "A.ignorable",
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Three-category vulnerability measure rests on self-reported current and retrospective assessments with undisclosed thresholds; misclassification untreated",
+   "concerns": [
+    "A.no_classification_error",
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "The text does not say which sample the pathway ratios and the 74% figure come from, or whether they are weighted",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of an opt-in sample drawn with quotas on age, region, gender and vulnerability, with selection also depending on an unmeasured trait (such as communal attachment) correlated with both vulnerability and synagogue participation, calibrated to a probability benchmark on margins that include the vulnerability-defining variables. Vary the strength of the unmeasured selection and the correlation; measure bias and the sign of the vulnerable versus not-vulnerable difference in participation, and the bias of the three-category shares.",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.selection.nonprob",
+    "REP.integration"
+   ],
+   "uses": [
+    "EST.weight.calibration",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association",
+    "E.composition"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The paper relies on calibration to Pew 2020 targets that only partly address selection (CL2) and reports directional patterns such as lower synagogue participation among vulnerable respondents; the simulation shows when the direction can reverse.",
+   "known": "Calibration of nonprobability samples reduces bias only for selection explained by the calibration variables (Elliott and Valliant 2017; Kott 2019); sign preservation of group contrasts under outcome-and-exposure selection is not worked out for quota designs."
+  },
+  {
+   "id": "Q2",
+   "text": "Estimator for the shares of situational, generational and downward-mobility pathways in the whole vulnerable survey population, from 175 purposively recruited interviewees, treating the survey as phase 1 of a two-phase design: model the probability of consent to follow-up and of interview selection given survey covariates, weight interviewees, and give a variance estimator. Show when the unweighted interview shares are biased and the direction of the bias under recruitment that prioritises vulnerable respondents.",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.nonresponse",
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "EST.weight",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1",
+    "L4"
+   ],
+   "stakes": "CL3 states that situational vulnerability is more than twice as prevalent as generational vulnerability and four times as prevalent as downward mobility; those ratios change if interviewees over-represent some pathway.",
+   "known": "Two-phase sampling with model-based phase-2 inclusion probabilities is standard (Sarndal, Swensson and Wretman 1992; Haziza and Beaumont 2017 on nonresponse weighting); its use for purposive qualitative subsamples of opt-in panels is not covered in the paper."
+  },
+  {
+   "id": "Q3",
+   "text": "Show formally, with an explicit data-generating model, whether agreement among a survey, interviews drawn from the same respondents and professional accounts reduces selection bias in a prevalence or association: derive the bias of an estimate that combines sources with shared selection mechanism versus independent selection, and identify conditions under which triangulation adds no information about the population.",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "THEORY.design",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The conclusion that nonprobability sampling is less problematic when triangulated (CL1) holds only if the second source has selection independent of the first; with interviewees sampled from the same panels the added information may be nil.",
+   "known": "Dependence of errors across sources is a standard condition in multiple-source and capture-recapture reasoning (Chao, Tsay and Lin 2001); no formal treatment of qualitative triangulation in survey practice is given."
+  },
+  {
+   "id": "Q4",
+   "text": "Bias and variance of shares of currently, previously and never vulnerable when each category is formed from a thresholded self-assessment with retrospective recall error: derive the transition matrix between true and observed categories under a latent-threshold model, a correction using a validation subsample (such as interviewees' detailed financial histories), and the resulting shift in the 74% co-occurrence share.",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.no_classification_error",
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The three-category measure drives every comparison, including the 74% of currently or recently vulnerable respondents with a co-occurring adverse factor; recall error between previously and never vulnerable moves both group sizes and the share.",
+   "known": "Misclassification correction with validation data is established (Buonaccorsi 2010; Carroll et al. 2006); recall error in retrospective childhood financial status has not been modelled for this measure."
+  }
+ ]
+}

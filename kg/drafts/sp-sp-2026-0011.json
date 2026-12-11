@@ -1,0 +1,320 @@
+{
+ "meta": {
+  "paper_id": "sp-sp-2026-0011",
+  "doi": "10.29115/sp-2026-0011",
+  "title": "Exploratory sequential mixed-methods design of the Niakhar Social Networks and Health Project Surveys",
+  "authors": [
+   "John Sandberg",
+   "Valerie Delaunay"
+  ],
+  "journal": "Survey Practice",
+  "date": "2026-08-23",
+  "source_url": "https://www.surveypractice.org/article/159993.pdf",
+  "source_version": "publisher version (Survey Practice, CC BY-NC-ND)",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "no figures or tables in the text file; no supplementary material",
+   "footnote 1 on stratum sampling is only partly legible; the project website (nsnhp.org) was not consulted"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "How can a sequential qualitative-then-quantitative design produce valid social network survey instruments (name generators, alter identification, cultural-model indicators) for a rural Senegalese population, while avoiding the usual limits on tie types and number of alters?",
+  "Setup and estimand": "Descriptive account of four linked studies in the Niakhar zone (formative interviews, pilot and validation network surveys, disease narrative interviews, two main panel surveys). No formal estimand; the aim is instrument construct validity and linkage of respondents and named alters to the demographic surveillance system (NHDSS) records.",
+  "Data": "Study one: 24 in-depth interviews and five focus groups of 8-14 people, stratified by region, marital status and sex. Study two: pilot with 141 respondents, validation survey with 24 respondents. Study three: 98 narrative interviews. Study four: panel 1 (2014) with 882 randomly selected residents plus a census of 1,310 residents aged 16 and above in one purposively chosen village; panel 2 in 2016 by CAPI. Access: project data said to be publicly available via the project website; microdata not seen here.",
+  "Methods": [
+   "Hand-coded thematic analysis of interviews and focus groups to find domains of sociability",
+   "Pilot with 15 name generators, name identifiers for linkage and name interpreters; validation with 40 generators and no interpreters to gauge network closure",
+   "Disease narrative coding to build 16 survey indicators of health schemas",
+   "Latent class models of attachment to biomedical, ethnomedical and liminal cultural models (reported elsewhere)"
+  ],
+  "Assumptions (as stated or clearly required)": [
+   "Unique alters counted after removing duplicates across generators are a meaningful measure of network coverage",
+   "Alters can be matched to NHDSS records with the added name identifiers",
+   "Interview sample from small strata represents the zone's sociability types",
+   "Household-level or village-level census captures alters' own responses"
+  ],
+  "Evaluation design": "No formal evaluation. Instruments were judged by counts of alters named and unique alters, joint frequencies of unique alters by generator, informal staff discussions, and response and retention rates.",
+  "Key results (with numbers)": [
+   "Four domains of interaction found: affective, exchange and support, frequency, role-relational",
+   "Pilot: respondents named on average 36 individuals, 21 of them unique; interview times from about 40 minutes to over 2 hours; response rate 96.5%",
+   "Validation: the additional 25 name generators gave on average 11 new, unique alters",
+   "Revision: only three pilot generators unchanged, seven modified, four replaced",
+   "Main panel: respondents in the population sample named an average of 47 alters, about 28 unique",
+   "Response rates 96% in the village and 99% in the population sample; retention in panel 2 of 94% and 88%"
+  ],
+  "Stated limitations": [
+   "Studies one and two had small samples because of a small innovation grant",
+   "Validation survey was developed in the field with limited contact time",
+   "Approach needs long, costly, multidisciplinary investment"
+  ],
+  "Stated future work": "None stated; the paper offers the design as a model for future network surveys.",
+  "Claims and support": [
+   "Formative research improved validity of name generators | none | Discussion, no validity metric reported",
+   "Pilot and validation revealed problems that would have compromised main survey data | argument | pilot and validation results",
+   "Main survey captured larger networks than pilot (47 alters, about 28 unique vs 36 and 21) | application | Study four results",
+   "Excellent response and retention rates | application | Study four",
+   "Process gave higher confidence in construct validity of instruments | none | Abstract and Conclusion"
+  ],
+  "Reader notes": [
+   "[reader note] Construct validity is asserted but no validity statistic is given (no reliability, convergent validity, or latent class fit); the evidence is counts of alters and staff judgment.",
+   "[reader note] Pilot (average 36 named, 21 unique) and main panel (47 and about 28) differ in generators, mode (paper vs CAPI) and sample, so the increase cannot be attributed to the instrument revision.",
+   "[reader note] The validation sample of 24 (19 original plus five supplementary) is tiny and the supplement was not drawn by the same design; the 11 new unique alters has no uncertainty interval. Unseen-alter estimators (Chao 1984) would give a lower bound on total network size.",
+   "[reader note] Matching alters to NHDSS records is the stated innovation, but the match rate and error rate are not reported; false matches contaminate alter-based exposure measures (Fellegi-Sunter 1969 type error).",
+   "[reader note] The sample mixes a random sample with a census of a purposively chosen village; no weights, design-based variance or treatment of network dependence is described. Alters reached through links have inclusion probability related to their in-degree (indirect sampling, Lavallee 2007).",
+   "[reader note] The response and retention figures (94% and 88% retention) are reported without the denominators or reasons for loss; panel attrition effects on network measures are not examined.",
+   "[reader note] The paper is a design description; no test or estimator is proposed. Survey transfer is direct (cross-cultural questionnaire development, link to registers)."
+  ]
+ },
+ "enc": {
+  "short": "Sequential qualitative-to-survey development of network and cultural-model instruments in rural Senegal, with linkage to demographic surveillance records",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Exploratory sequential design (interviews, pilot, validation, narratives, panel) to build culturally valid name generators and alter-identification questions",
+    "error_source": [
+     "MEAS.instrument",
+     "MEAS.instrument.crosscultural",
+     "MEAS.instrument.evaluation"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "EVAL.qualitative",
+     "EVAL.cognitive"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.invariance"
+    ],
+    "datasets": [
+     "Niakhar Social Networks and Health Project panels (public via project website)"
+    ]
+   },
+   {
+    "id": "C2",
+    "text": "Linkage of respondents and named alters to Niakhar HDSS records to limit name interpreters",
+    "error_source": [
+     "REP.integration",
+     "REP.selection.frame"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.multisource",
+     "R.admin"
+    ],
+    "methods": [
+     "EST.linkage"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.no_classification_error"
+    ],
+    "datasets": [
+     "Niakhar HDSS (restricted)"
+    ]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "Iterative formative research increased construct validity of the name generators and cultural-model indicators",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "none",
+    "status": "asserted",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "The revised instruments capture larger networks (47 named, about 28 unique) than the pilot (36 named, 21 unique)",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL3",
+    "text": "Linking alters to surveillance records permits rich network data with few name interpreters",
+    "properties": [
+     "P.classification_error"
+    ],
+    "evidence": "argument",
+    "status": "asserted",
+    "contribution": "C2"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "No quantitative evidence of validity; network coverage judged by counts and staff discussion",
+    "concerns": [
+     "P.validity"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "Match rate and error rate of alter linkage are not reported",
+    "concerns": [
+     "A.no_classification_error",
+     "P.classification_error"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L3",
+    "text": "Small samples in studies one and two (141 pilot, 24 validation) and no uncertainty on alters gained",
+    "concerns": [
+     "P.power"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L4",
+    "text": "No design-based treatment of weights, clustering or network dependence in the main panels",
+    "concerns": [
+     "A.independent_units"
+    ],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Estimator of total network size (unique alters) from the multiplicity counts across name generators, e.g. Chao-type lower bound with a bootstrap interval, evaluated by simulation: alters have heterogeneous generator-specific naming probabilities, 15 vs 40 generators, respondent samples of 24 and 141; measure bias and coverage of the unseen-alter estimate against the true network size",
+    "structure": [
+     "S.estimation"
+    ],
+    "error_source": [
+     "MEAS.instrument.evaluation"
+    ],
+    "uses": [
+     "EST.capture_recapture",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.homogeneous"
+    ],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L3"
+    ],
+    "stakes": "The validation result that the additional 25 generators gave on average 11 new unique alters over the pilot's 21 is the basis for revising generators, but it comes from 24 respondents with no interval.",
+    "known": "Chao (1984) lower bounds and Good-Turing coverage are standard for unseen species, and network size scale-up (Killworth et al. 1998) is a different route; their performance with generator multiplicity and small samples is not shown here."
+   },
+   {
+    "id": "Q2",
+    "text": "Bias and variance of alter-based exposure coefficients (e.g. share of alters in a cultural model) when alter-to-record matching has false-match and missed-match rates; derive attenuation formulas and a correction using a clerical-review subsample, check by simulation with name-sharing and common-surname structure",
+    "structure": [
+     "S.estimation"
+    ],
+    "error_source": [
+     "REP.integration",
+     "MEAS.instrument"
+    ],
+    "uses": [
+     "EST.linkage",
+     "EST.meas_error"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.no_classification_error"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L2"
+    ],
+    "stakes": "Alters are linked to the surveillance records using name identifiers where given and surnames are commonly shared; if false matches are not negligible, associations between networks and attachment to cultural models drawn from alters' records are biased.",
+    "known": "Linkage error bias for regression is treated in Lahiri and Larsen (2005) and Chambers (2009), but not for network exposures built from mismatched alters in a closed village census."
+   },
+   {
+    "id": "Q3",
+    "text": "Design-unbiased estimator of alter characteristics (e.g. prevalence of attachment to a cultural model among alters) from respondents' name lists using the generalized weight share method with in-degree weights, and its variance under clustering of networks; compare with the unweighted alter mean by simulation on a synthetic village network",
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [
+     "REP.selection.frame"
+    ],
+    "uses": [
+     "EST.weight",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.consistency",
+     "P.coverage"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.fp_mean"
+    ],
+    "tests": [],
+    "resolves": [
+     "L4"
+    ],
+    "stakes": "Panel 1 mixes 882 randomly selected residents and a census of 1,310 residents aged 16 and above in one village; alter-based results are reported without stated weights or dependence-robust variance.",
+    "known": "Indirect sampling and the generalized weight share method (Lavallee 2007) and link-tracing estimators (Thompson and Frank 2000) exist; they are not applied to name-generator data with a census village."
+   },
+   {
+    "id": "Q4",
+    "text": "Greedy selection of a reduced set of name generators maximizing expected unique-alter coverage under respondent burden: prove a (1 - 1/e) approximation for the coverage objective (monotone submodular) and compare with the paper's informal revision in a simulation with correlated generator overlaps",
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [
+     "MEAS.instrument.evaluation"
+    ],
+    "uses": [
+     "THEORY.design",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.efficiency"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L1"
+    ],
+    "stakes": "Revision kept three pilot generators, modified seven and replaced four; whether that selection is near optimal for coverage is not shown, so the claim of higher construct validity rests on judgment.",
+    "known": "Greedy maximization of monotone submodular coverage has the (1 - 1/e) guarantee (Nemhauser, Wolsey and Fisher 1978); it has not been applied to name-generator selection in the paper."
+   }
+  ]
+ }
+}

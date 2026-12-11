@@ -1,0 +1,287 @@
+{
+ "paper_id": "jos-0282423x261468696",
+ "doi": "10.1177/0282423x261468696",
+ "short": "Mixed effects loglinear dual and multiple system estimation with random region effects, compared by simulation with fixed effects and Chapman-type estimators",
+ "reading_record": "claude/reading_records/jos-0282423x261468696.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Mixed effects loglinear conditional independence model for dual system estimation by region, with shrinkage prediction of the missed cell, and a simulation comparison with fixed effects estimators",
+   "error_source": [
+    "REP.selection.frame"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.capture_recapture",
+    "EST.model.multilevel",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.homogeneous",
+    "A.gaussian",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Simulated populations (synthetic, authors' own)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Extension of the mixed effects model to three lists (triple system estimation) with the maximal model written out",
+   "error_source": [
+    "REP.selection.frame"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.capture_recapture",
+    "EST.model.multilevel"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.gaussian"
+   ],
+   "datasets": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Mixed effects DSE has lower mean absolute relative bias, cv and mse than fixed effects DSE with or without a Chapman-type correction when there are many small regions",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The mixed model results are comparable when random effects are lognormal or Pareto instead of normal, at the variances tested",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The Chapman estimator is essentially unbiased and shrinkage in the mixed model gives an alternative bias remedy",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "The mixed model extends to multiple system estimation",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "With positive dependence between lists (odds ratio = 2), estimates are negatively biased but the mixed model still performs better than the fixed model",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Data generated from the fitted model with small random effect variances (0.0143, 0.0253, 0.0232) chosen to avoid convergence warnings; shrinkage is favourable by construction",
+   "concerns": [
+    "A.gaussian",
+    "A.homogeneous"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Dependence between lists was simulated but results are not shown; the conditional independence assumption is untested in the reported results",
+   "concerns": [
+    "A.homogeneous"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "No standard errors, intervals or coverage; only point-estimate bias, cv and mse",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Text says the gains are small while tables show several-fold mse reductions at low inclusion probabilities; the scenario count of 288 omits the three fitted models",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L6",
+   "text": "Counts are unweighted multinomial; no complex design, weights or coverage-survey sampling error",
+   "concerns": [
+    "A.srs",
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L7",
+   "text": "Triple system extension is presented only as equations, with no simulation or application",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Interval estimation for the mixed effects DSE total and regional sizes: compare a parametric bootstrap that resamples region effects, a conditional-MSE (Booth-Hobert type) analytic correction and a profile-likelihood interval. Simulation design: the paper's data-generating process with 5, 15 and 30 regions, N from 500 to 30000, inclusion probabilities (0.8, 0.7) and (0.4, 0.2); measure coverage, width and the share of infinite or non-converged fits",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.selection.frame"
+   ],
+   "uses": [
+    "EST.variance",
+    "EST.capture_recapture"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The paper reports only bias, cv and mse (for example mse 12.0 against 53.6 at N = 500, 30 regions, low inclusion), so users cannot tell whether mixed-model totals carry valid intervals; shrinkage bias may make naive intervals undercover exactly where the mixed model looks best.",
+   "known": "Conditional MSE of predictors in generalised linear mixed models is known (Booth and Hobert 1998) and bootstrap intervals exist for Chapman and loglinear capture-recapture (Zwane and van der Heijden 2003); coverage of shrinkage-based missed-cell predictions by region is not studied here."
+  },
+  {
+   "id": "Q2",
+   "text": "Bias and mse of the mixed effects conditional independence DSE when lists are dependent with a region-specific odds ratio (constant at 0.5, 1, 2, 4 and random across regions with log-normal spread), compared with the fixed model and an estimator that borrows strength on the odds ratio; give the closed-form asymptotic bias per region and show when shrinkage reduces or amplifies it",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.selection.frame"
+   ],
+   "uses": [
+    "EST.model.multilevel",
+    "EST.capture_recapture"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.homogeneous"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL5 says the mixed model keeps its advantage when the odds ratio is 2, but the results are not presented; if dependence varies by region, shrinking regional estimates may add bias, changing the conclusion that the mixed model dominates.",
+   "known": "Negative bias under positive dependence is known (Gerritse, van der Heijden and Bakker 2015) and dependent-list tables can be generated (Hammond, van der Heijden and Smith 2024); the behaviour of shrinkage with region-varying dependence is not shown."
+  },
+  {
+   "id": "Q3",
+   "text": "Robustness of the mixed DSE to larger and heavier-tailed random effect variances: simulation holding the paper's design but raising the variances to the larger values 0.1583, 0.3515 and 0.2859 and beyond, with lognormal and Pareto tails and a mixture with a few outlying regions; measure mse relative to Chapman-corrected fixed model and find the variance at which the mixed model loses its advantage",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.multilevel",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL2 rests on one small variance setting chosen to avoid convergence warnings; the authors themselves warn of a risk at larger variance, so the conclusion that normality can be relaxed depends on how far the variance can grow.",
+   "known": "Shrinkage and random-effect misspecification are discussed for capture-recapture (Royle and Link 2002) and for GLMMs (McCulloch and Neuhaus 2011); a threshold for the DSE setting is not given in the paper."
+  },
+  {
+   "id": "Q5",
+   "text": "Transfer to coverage surveys: pseudo-likelihood mixed effects DSE when list B is a weighted, clustered coverage survey (design-weighted counts, effective sample size from the design effect), with a linearised or replicate-weight variance for the total; simulation with unequal inclusion weights and clustering in the survey list, varying design effect and number of regions, measuring bias, mse and interval coverage against the unweighted mixed model",
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.selection.frame",
+    "REP.integration"
+   ],
+   "uses": [
+    "EST.variance",
+    "EST.model.multilevel"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.srs",
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [
+    "L6"
+   ],
+   "stakes": "The paper's simulations draw unweighted multinomial counts; census coverage estimates from a post-enumeration survey carry design weights and clustering, so the reported efficiency gains may not hold and intervals may be too narrow.",
+   "known": "Ratio and dual-system combination for the 2011 England and Wales census is described in Brown et al. (2019) and weighted capture-recapture exists in design-based form (Wolter 1986); weighted mixed effects loglinear DSE with design-based variance is not covered."
+  }
+ ]
+}

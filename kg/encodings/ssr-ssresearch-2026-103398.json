@@ -1,0 +1,290 @@
+{
+ "paper_id": "ssr-ssresearch-2026-103398",
+ "doi": "10.1016/j.ssresearch.2026.103398",
+ "short": "Multilevel regression of a self-reported misinformation-resistance index on PISA 2022 reading score and SES quintile across 49 countries",
+ "reading_record": "claude/reading_records/ssr-ssresearch-2026-103398.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Composite index of misinformation resistance from eight PISA 2022 items and its descriptive distribution by region and SES",
+   "error_source": [
+    "MEAS.instrument",
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.latent"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.unidimensional",
+    "A.invariance",
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "PISA 2022 student questionnaire (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Three-level regression of the index on reading achievement and SES quintiles, with SES by reading interaction and fixed-effects alternatives",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.multilevel",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec",
+    "A.cardinal_scale",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "PISA 2022 student questionnaire (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Reading achievement is positively associated with misinformation resistance after covariates and country fixed effects",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "The SES gap in resistance is largest among low readers and not significant at the top of the reading distribution",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Reading gains benefit disadvantaged students more, a compensatory mechanism",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The index measures one common dimension of resistance with good reliability",
+   "properties": [
+    "P.unidimensionality"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Most variance lies at student level and national context has limited explanatory power",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No account of PISA sampling weights, replicate-weight variance or how plausible values were combined",
+   "concerns": [
+    "P.coverage",
+    "A.srs"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Index of ordinal self-reports treated as interval and as comparable across 49 countries; only alpha reported",
+   "concerns": [
+    "A.cardinal_scale",
+    "A.invariance",
+    "A.unidimensional"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Self-reported behaviours may not reflect actual ability or behaviour",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Cross-sectional observational data; unobserved confounding and post-treatment controls; causal language in discussion",
+   "concerns": [
+    "A.unconfounded"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Table inconsistencies: Model 4 variance scale, Fig. 4 versus Table 3 magnitudes, significance differs across estimators for the Q5 interaction",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of the SES-by-reading interaction estimator in a three-level model under PISA-type two-stage sampling with informative school selection: generate countries, schools and students with school inclusion probability related to the school mean outcome, then compare unweighted mixed-model, pseudo-maximum-likelihood with scaled weights, and replicate-weight (BRR/Fay) variance on bias of the interaction and coverage of its 95 percent interval, varying school intraclass correlation and weight variability",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "REP.selection"
+   ],
+   "uses": [
+    "EST.variance",
+    "EST.weight"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.srs"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL2 rests on an interaction of 0.02 (p < 0.001) with standard errors of 0.01 that came from model-based variances; if design-based variance is larger, the claim that the gap is not significant at the top versus significant at the bottom could change.",
+   "known": "Pseudo-ML with scaled weights in multilevel models (Pfeffermann et al. 1998; Rabe-Hesketh and Skrondal 2006) and BRR for PISA are established, but their effect on interaction coverage in this configuration is not shown."
+  },
+  {
+   "id": "Q2",
+   "text": "Show by theory and simulation that the sign and significance of the SES by achievement interaction in a PCA score of four-point items are not invariant to monotone transformations: simulate a latent resistance variable with additive SES and reading effects (no interaction), generate four-category responses by thresholds, form the PCA index, and measure the rate of spurious negative interactions as ceiling compression varies; compare with an ordered-probit or graded-response latent regression that recovers the zero interaction",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.model.latent",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2",
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The compensatory story in CL3 and the narrowing of the Q5-Q1 gap from about 0.27 to roughly 0.06 depend on interaction terms of 0.02 in a scale that may be compressed at the top.",
+   "known": "Interactions depend on outcome scaling (Loftus 1978; Bauer and Cai 2009) and ordinal-outcome alternatives exist, but the size of the artifact for PCA scores of four-point Likert items with the PISA marginals is not quantified."
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of how partial cross-country non-invariance of item thresholds and loadings in an eight-item index biases the country-level variance component, the pooled SES gap and its heterogeneity: generate 49 countries with a fraction of items having shifted intercepts, estimate with PCA sum score, multigroup CFA with alignment, and compare the recovered country variance and SES gaps",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "uses": [
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL5",
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL5 concludes that national context has limited explanatory power from a country variance of 0.02 against a student variance of 0.78; non-invariance could inflate or mask country differences and with it the cross-regional descriptives.",
+   "known": "Alignment and approximate invariance methods (Asparouhov and Muthen 2014; Davidov et al. 2014) exist for ESS and PISA scales, but the effect on this index and on the variance partition is not examined."
+  },
+  {
+   "id": "Q4",
+   "text": "Simulation of plausible-value handling: generate achievement from a latent trait with measurement error, produce plausible values from a conditioning model that omits or includes the misinformation items, and compare bias of the reading slope and the SES interaction when analysis uses one value, the mean of values, or all ten values with Rubin combination, varying test reliability and the correlation with the omitted variable",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.impute",
+    "EST.meas_error"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL1 reports slopes of 0.05 to 0.06 with standard errors printed as (0.00); how reading was imputed determines whether the slope is attenuated or over-precise.",
+   "known": "Plausible values give consistent estimates only when the conditioning model includes the analysis variables (Mislevy 1991; von Davier et al. 2009; Wu 2005); whether this holds for the new misinformation items in PISA 2022 is not documented in the paper."
+  }
+ ]
+}
