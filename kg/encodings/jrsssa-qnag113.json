@@ -1,0 +1,286 @@
+{
+ "paper_id": "jrsssa-qnag113",
+ "doi": "10.1093/jrsssa/qnag113",
+ "short": "Bayesian B-spline mortality model with time-dependent random partitions letting countries cluster locally by age band and period",
+ "reading_record": "claude/reading_records/jrsssa-qnag113.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Multi-country age-period log-mortality model with B-spline coefficients tied by a temporal random partition prior, so clusters of countries vary by age band and period and the number of clusters is learned",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.latent",
+    "S.computation"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.multilevel",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.association",
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.independent_units",
+    "A.identifying_constraint"
+   ],
+   "datasets": [
+    "Human Mortality Database (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Application to 14 countries 1933-2020 with co-clustering summaries, USA focus and eta-squared association with socio-economic indicators",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EVAL.descriptive",
+    "TEST.sensitivity"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.unconfounded"
+   ],
+   "datasets": [
+    "Human Mortality Database (public)",
+    "OECD socio-economic indicators (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Under correct specification the model recovers true time-varying local partitions with high co-clustering accuracy",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Under misspecification, high co-clustering probability for a spline coefficient corresponds to similar log-mortality over its leading age band",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Predictive RMSE is competitive with Siler and better than Heligman-Pollard, Carriere and Martinelle",
+   "properties": [
+    "P.efficiency"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Results are robust to hyperparameter choices",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Inferred clusters show mortality convergence at old ages and associations with socio-economic indicators, and unexplored USA-Finland and USA-Denmark similarities",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Coefficient-level ties only approximate curve overlap because three adjacent bases are active at each age; support is empirical",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Independent Gaussian noise across age and year ignores strong residual dependence; posterior clustering uncertainty may be overstated",
+   "concerns": [
+    "A.gaussian",
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Eta-squared associations with indicators have no uncertainty, multiplicity control or confounding adjustment, and causal or cohort readings are not tested",
+   "concerns": [
+    "P.test_validity",
+    "A.unconfounded"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Number of clusters from the CRP prior has no consistency guarantee and conclusions depend on the spline basis and fixed GP length scale",
+   "concerns": [
+    "P.consistency",
+    "P.stability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulate data from the model with AR(1) residual noise across age and year and measure the false co-clustering rate and calibration of posterior co-clustering probabilities of the independent-noise model as autocorrelation grows",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.ppc"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.gaussian",
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Bound the difference between two curves in terms of the difference of their three active quadratic B-spline coefficients, and give the maximum curve distance over the leading band when only the leading coefficients are tied",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of the number of posterior clusters when data come from a fixed true number of groups, comparing the CRP with a Gamma concentration prior against a mixture of finite mixtures prior as sigma and T vary",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Permutation test of eta-squared between mortality partitions and indicators using time-shuffled or country-shuffled labels, with Benjamini-Hochberg control across bases, years and indicators, applied to the public HMD and OECD data",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.permutation",
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.unconfounded"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Rerun the 14-country analysis varying GP length scale, number and placement of spline knots, and the Gamma hyperprior of the CRP concentration, and report the change in co-clustering matrices measured by variation of information",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

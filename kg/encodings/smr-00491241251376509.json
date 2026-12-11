@@ -1,0 +1,280 @@
+{
+ "paper_id": "smr-00491241251376509",
+ "doi": "10.1177/00491241251376509",
+ "short": "Invariant parametrization of two-sample age-period-cohort models (regular and mixed-frequency) with testable common-effect hypotheses, illustrated on Swiss suicide rates",
+ "reading_record": "claude/reading_records/smr-00491241251376509.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Invariant reparametrization of the two-sample APC predictor showing that only non-linear effects and linear planes are testable, with degrees of freedom for cross-sample hypotheses",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "THEORY"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.identifying_constraint",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Swiss suicide counts by sex, age, period 1950-2007 (public, R package apc)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Extension to mixed-frequency age and period grids with macro and micro effects and skipped cohorts, plus GLS F-test inference under small-dispersion asymptotics",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.gaussian",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Swiss suicide counts by sex, age, period 1950-2007 (public, R package apc)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Hypotheses on individual linear parts of age, period or cohort effects are untestable, within and across samples",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Common period effects and common period double differences are observationally equivalent hypotheses with P - 2 degrees of freedom",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "F tests for cross-sample restrictions are asymptotically F under small-dispersion asymptotics with GLS for unequal scales",
+   "properties": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "OLS and GLS F statistics for cross-sample difference hypotheses are identical because of block structure",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Swiss suicide period effects are common to women and men (AC model not rejected, F = 1.16, p = 0.2092) and period effect can be replaced by the family integration index",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Individual linear time effects cannot be recovered, so substantive claims about trends in a single time dimension are not supported",
+   "concerns": [
+    "A.identifying_constraint"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Non-rejection of the common-period (AC) model is read as evidence of equality with no power or equivalence analysis, and several sequential tests run without multiplicity control",
+   "concerns": [
+    "P.power",
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Small-dispersion log-normal inference is applied to cells with counts as low as 5 and an estimated scale ratio treated as known",
+   "concerns": [
+    "A.gaussian",
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Printed statistics are inconsistent with the text (Bartlett statistic, G and H swapped in micro-effects text, garbled normality value) and the OLS-GLS F equality is not derived",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Monte Carlo study of size and coverage of the GLS F test under small-dispersion log-normal inference when data are Poisson counts matched to the Swiss design (13 x 58 cells, counts 5 to 133, scale ratio about 0.159/0.218), comparing with the over-dispersed Poisson F test",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.gaussian"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Prove that for hypotheses on the cross-sample difference with the common predictor unrestricted, the OLS and GLS F statistics coincide whenever the sample-specific covariance is a scalar multiple of identity within each block",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "EST.model.glm"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Recompute Tables 2 to 5 and the Bartlett statistic from the public apc Swiss data and report which printed values (78.73, normality statistics, G and H labels) are wrong",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Power curve of the F test for common period double differences (52 degrees of freedom) against smooth local alternatives in the Swiss design, and a TOST-style equivalence bound on the cross-sample period double differences",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Sensitivity bounds on the individual linear period trend of each sample as the unidentified cross-sample linear period difference ranges over an assumed interval, showing the exact mapping into the age and cohort linear parts",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  }
+ ]
+}
