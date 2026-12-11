@@ -1,0 +1,310 @@
+{
+ "paper_id": "pan-pan-2026-10058",
+ "doi": "10.1017/pan.2026.10058",
+ "short": "Euclidean distance latent space IRT for legislators and bills, simulation and 118th House application",
+ "reading_record": "claude/reading_records/pan-pan-2026-10058.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Euclidean LSIRM for roll-call data: legislators and bills embedded jointly in a metric latent space, with separate baseline propensities and a proximity strength parameter",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.latent",
+    "S.computation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.model.latent",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.identifying_constraint",
+    "A.correct_spec",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Voteview 118th U.S. House roll calls (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Analytical argument that squared-distance and Gaussian utilities are not metrics, while Euclidean distance is",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "THEORY"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C3",
+   "text": "Simulation and application comparing faction recovery and prediction against BIRT and inner-product LSIRM",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EVAL.simulation",
+    "TEST.ppc"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Voteview 118th U.S. House roll calls (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Quadratic and Gaussian utility do not induce metric distances, so distance-based interpretation of conventional ideal points is unstable",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Euclidean LSIRM recovers within-party factions with higher silhouette than BIRT and inner-product LSIRM",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL3",
+   "text": "Euclidean LSIRM is predictively competitive with BIRT on the 118th House",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL4",
+   "text": "Bill locations act as interpretive anchors that reveal an establishment-outsider second dimension",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Posterior sampling with Procrustes alignment removes rigid-motion indeterminacy while preserving distances",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Out-of-sample LPPD and Brier score are clearly worse than BIRT, in conflict with the competitive claim; no uncertainty on the comparison",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L2",
+   "text": "Silhouette comparison may favour the model whose geometry matches the data-generating process; no misspecified or non-Euclidean truth",
+   "concerns": [
+    "P.validity",
+    "A.correct_spec"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L3",
+   "text": "Scale of latent space and gamma pinned only by the prior; additive constants in theta and beta not identified by the likelihood; no prior sensitivity",
+   "concerns": [
+    "A.identifying_constraint",
+    "P.stability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Non-metric utility argument does not show that estimated BIRT positions give distorted distances in practice",
+   "concerns": [
+    "P.validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Dimension K and horseshoe artifacts are not resolved; no formal test of dimensionality",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Prove that under quadratic utility the BIRT ideal points are Euclidean points whose pairwise distances are metric, and characterise exactly which interpretation (utility versus position) violates the triangle inequality",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulate data from a BIRT or inner-product process and from non-Euclidean truths, and compare silhouette and an adjusted Rand index of faction recovery across the three models with Monte Carlo standard errors",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Re-run the Voteview 118th House holdout comparison over many random entry-wise, vote-wise and legislator-wise splits and report mean and standard error of LPPD and Brier score for LSIRM and BIRT",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.ppc"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Prove which parameters of the Euclidean LSIRM likelihood are identified (distances up to rigid motion; theta_i + c, beta_j - c nonidentified) and show by simulation how posterior of gamma changes with the N(0, I) prior scale",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Simulation study of the choice of K with horseshoe-generating truths, comparing LSIRM log predictive density criteria for dimension selection",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

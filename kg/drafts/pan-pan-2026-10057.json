@@ -1,0 +1,293 @@
+{
+ "meta": {
+  "paper_id": "pan-pan-2026-10057",
+  "doi": "10.1017/pan.2026.10057",
+  "title": "The Synthetic Imputation Approach: Using LLMs to Generate Synthetic Texts for Underrepresented Categories in Supervised Classification Tasks",
+  "authors": [
+   "Joan C. Timoneda"
+  ],
+  "journal": "Political Analysis",
+  "date": "2026-10-14",
+  "source_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/050482FC89B6E202D5F32B0F496A9898/S1047198726100576a.pdf/div-class-title-the-synthetic-imputation-approach-using-llms-to-generate-synthetic-texts-for-underrepresented-categories-in-supervised-classification-tasks-div.pdf",
+  "source_version": "publisher version of record, CC BY",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "Figures 1-4 (only captions seen; GPT-4o F1 values and confidence bands read only from text)",
+   "Supplementary Material Appendices A-G (similarity threshold, prompt, SemEval check, n=25 and n=10 results)",
+   "text extraction has no spaces in many lines but is readable"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "Can an LLM-generated set of synthetic texts, conditioned on small rotating subsets of human-coded examples, repair the poor training and evaluation performance of classifiers when a category has few labeled texts?",
+  "Setup and estimand": "Supervised text classification with one sparse target category. The quantity compared is the F1-score of the target category for a classifier trained or evaluated on (a) the sparse true sample, (b) the sparse sample plus synthetic texts, (c) the full data benchmark. The method is likened to multiple imputation only as intuition; no formal imputation model or uncertainty propagation is used.",
+  "Data": "Political nostalgia: 1,200 manifesto sentences from 24 European countries (Müller and Proksch 2024), 151 nostalgic and 1,049 not nostalgic, coded by four annotators with at least three agreeing. Global Populism Database (Hawkins et al. 2019): 843 speeches by 190 leaders from 58 countries, translated to English, four speech types, target category international (218). Both public. A third SemEval 2016 sentiment check is in the supplement.",
+  "Methods": [
+   "Step 1: ensure about 50 true texts per category",
+   "Step 2: GPT-5 prompted with a general instruction plus five human-coded examples drawn at random for each new synthetic text",
+   "Step 3: discard synthetic texts whose maximum cosine similarity of sentence embedding to the five seed texts exceeds a fixed ex-ante threshold, then regenerate; manual check of a subset",
+   "Step 4: fine-tune RoBERTa-large (10x10-fold cross-validation) or evaluate GPT-4o few-shot with ten stratified examples in the prompt",
+   "Baselines: sparse sample without augmentation, and SSMBA augmentation",
+   "Synthetic texts generated within training folds only; recommended augmented size about 200 texts"
+  ],
+  "Assumptions (as stated or clearly required)": [
+   "Few human-coded examples capture the category-defining content",
+   "Synthetic texts stay inside the category boundary and are not near-copies of originals",
+   "Human labels are the correct benchmark",
+   "Full-sample performance is the right target for sparse-sample models"
+  ],
+  "Evaluation design": "Random subsamples of the target category (nostalgia 50, 75, 100 true texts, speeches 50, 75, 100, 150) are topped up with synthetic texts to the full size (151 or 200), fixed random seeds, one draw per size. RoBERTa uses repeated cross-validation with 95% confidence bands; GPT-4o uses nonparametric bootstrap bands over predictions. Compared with the full-data model and SSMBA.",
+  "Key results (with numbers)": [
+   "RoBERTa nostalgia: baseline with 50 true texts F1 0.471 versus full-data 0.822; synthetic imputation 0.851 at 50 and 0.840 at 75",
+   "SSMBA nostalgia reaches 0.982 with 50 true texts, read by the author as artificial inflation",
+   "RoBERTa speeches: baseline 0.561 at 50 versus full-data 0.895; imputation 0.923 at 50, 0.903 at 75, 0.893 at 150",
+   "Below 50 true texts (nostalgia): F1 0.903 at n =25 and 0.944 at n =10, versus benchmark 0.822",
+   "GPT-4o speeches: benchmark 0.859, augmented model 0.861 with 50 true texts",
+   "Recommended augmentation target about 200 total texts, 150-200 per sparse category"
+  ],
+  "Stated limitations": [
+   "Overfitting grows below roughly 50 true texts",
+   "Formal multiple-imputation uncertainty propagation is not part of the method",
+   "Closed model (GPT-5) prevents use of model internal state for uncertainty",
+   "Generated text can drift stylistically or stretch category boundaries"
+  ],
+  "Stated future work": [
+   "Draw multiple sets of synthetic texts and combine downstream estimates in the spirit of Rubin's rules",
+   "Use open-weight models for uncertainty propagation",
+   "Sensitivity analysis varying the generation model",
+   "Combine with design-based supervised learning (DSL)"
+  ],
+  "Claims and support": [
+   "Imputation substantially improves sparse-category F1 for RoBERTa | application | Figure 3, two datasets",
+   "Performance statistically indistinguishable from full data at about 75 true texts | application | Figure 3 and Conclusion, no formal test",
+   "Overfitting at low N is small and predictable | application | n=50, n=25, n=10 only, one nostalgia path",
+   "GPT-4o evaluation is stabilized by augmentation | application | Figure 4",
+   "Imputation avoids the artificial inflation of SSMBA | application | Figure 3",
+   "About 200 texts is the right target and holds across encoder and decoder | argument | batch-size logic plus Figure 4 pattern",
+   "Method is analogous to multiple imputation | argument | intuition only"
+  ],
+  "Reader notes": [
+   "[reader note] In the GPT-4o design F1 is computed against expert plus synthetic labels in the augmented condition, so the metric is measured on a different test set than the baseline and than the benchmark; agreement on synthetic texts built to be clearly in category can raise F1 mechanically. This is not evidence about performance on real unlabeled data.",
+   "[reader note] The augmented sample is topped up to the full size, so true positives are replaced one-for-one by synthetic ones; the prevalence of the target class and so precision are changed. F1 on a changed class mix is not comparable with the benchmark F1 without reweighting.",
+   "[reader note] F1 above the benchmark (0.851 vs 0.822, 0.923 vs 0.895) is read as overfitting, but whether synthetic texts leak into validation folds is critical: the text says generation is within training folds, yet near-duplicates of held-out true texts are not checked beyond seed texts.",
+   "[reader note] Each sparse size uses a single random subsample with a fixed seed; variability from subsampling and from the LLM draw is not reflected in the confidence bands, which cover only cross-validation or bootstrap of predictions. Claims of 'statistically indistinguishable' have no equivalence test (TOST) or stated margin.",
+   "[reader note] Text inconsistency: Section 5.1 and footnote 23 mention 150 original observations in the nostalgia set, while Section 4.1 draws only 50, 75, 100 for nostalgia (150 is a full-sample point); the speeches augmented size is 200 against the benchmark 218, so benchmark and augmented sets differ in size.",
+   "[reader note] The conclusion says models overfit increasingly below 75 true texts, while the results section says overfitting is limited at 50 and noticeable only below 50; the threshold is stated inconsistently (about 50 vs about 75).",
+   "[reader note] No multiple-imputation structure: one synthetic set is used, so the extra variance from synthesis is ignored. Rubin's rules would need proper (Bayesian) draws from a posterior predictive distribution, which an LLM conditioned on five seeds does not guarantee; synthetic-data inference results (Raghunathan, Reiter and Rubin 2003) and prediction-powered inference (Angelopoulos et al. 2023) are the relevant known tools.",
+   "[reader note] Only two applications, English texts, one generator and one threshold; generalization to other categories is asserted."
+  ]
+ },
+ "enc": {
+  "short": "LLM-generated synthetic texts for sparse categories to improve text classifier training and evaluation",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Synthetic imputation: prompt a generative LLM with five rotating human-coded examples, filter by embedding similarity, and add the texts to sparse categories before training or evaluating classifiers",
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "structure": [
+     "S.estimation"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "EST.text",
+     "EST.impute"
+    ],
+    "estimands": [
+     "E.detector_rates",
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.no_classification_error",
+     "A.proxy_valid"
+    ],
+    "datasets": [
+     "Müller and Proksch political nostalgia sentences (public)",
+     "Global Populism Database speeches (public)"
+    ]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "Augmentation raises sparse-category F1 of RoBERTa to near full-data level at about 75 true texts",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "Overfitting at low N is small and predictable, so penalized scores can be reported",
+    "properties": [
+     "P.stability"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL3",
+    "text": "GPT-4o evaluation on augmented data matches the full-data F1",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL4",
+    "text": "Results generalize across task structures and model families, with a common target of about 200 texts",
+    "properties": [
+     "P.generalizability"
+    ],
+    "evidence": "argument",
+    "status": "asserted",
+    "contribution": "C1"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "F1 computed against expert plus synthetic labels changes the test set and class mix, so it may not reflect real-data performance",
+    "concerns": [
+     "P.validity",
+     "A.no_classification_error"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "No uncertainty propagation for the synthesis step; one synthetic set per size and one subsample seed",
+    "concerns": [
+     "P.coverage"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "Equivalence with full data is asserted without a test or margin; overfitting threshold stated inconsistently",
+    "concerns": [
+     "P.test_validity",
+     "P.reporting"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L4",
+    "text": "Only two English-language applications and one generator",
+    "concerns": [
+     "P.generalizability"
+    ],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Simulation with a known text-like generative model: compare F1 and precision of a classifier trained on true positives plus synthetic ones when the evaluation set contains synthetic positives versus only true held-out positives, quantifying the inflation from changed class mix",
+    "structure": [
+     "S.estimation"
+    ],
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "uses": [
+     "EVAL.simulation",
+     "EST.text"
+    ],
+    "proves": [
+     "P.validity"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.detector_rates"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L1"
+    ]
+   },
+   {
+    "id": "Q2",
+    "text": "Show analytically that a single synthetic set understates variance, and derive a Rubin-type combining rule or bootstrap over seeds and synthetic draws for F1 and a downstream prevalence estimate, with coverage in simulation",
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [],
+    "uses": [
+     "EST.impute",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [],
+    "resolves": [
+     "L2"
+    ]
+   },
+   {
+    "id": "Q3",
+    "text": "Equivalence test of augmented-model F1 against the full-data F1 with a stated margin, accounting for 10x10 cross-validation dependence (corrected resampled t-test), applied to the reported numbers",
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [],
+    "uses": [
+     "TEST.equivalence"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.detector_rates"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L3"
+    ]
+   },
+   {
+    "id": "Q4",
+    "text": "Bound the F1 bias from synthetic-to-true ratio under a mixture model in which synthetic texts have shifted feature distribution, giving the sample size at which inflation vanishes",
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [],
+    "uses": [
+     "EST.model.mixture",
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.proxy_valid"
+    ],
+    "targets": [
+     "E.detector_rates"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,217 @@
+{
+ "paper_id": "pan-pan-2026-10057",
+ "doi": "10.1017/pan.2026.10057",
+ "short": "LLM-generated synthetic texts for sparse categories to improve text classifier training and evaluation",
+ "reading_record": "claude/reading_records/pan-pan-2026-10057.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Synthetic imputation: prompt a generative LLM with five rotating human-coded examples, filter by embedding similarity, and add the texts to sparse categories before training or evaluating classifiers",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EST.text",
+    "EST.impute"
+   ],
+   "estimands": [
+    "E.detector_rates",
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.no_classification_error",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Müller and Proksch political nostalgia sentences (public)",
+    "Global Populism Database speeches (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Augmentation raises sparse-category F1 of RoBERTa to near full-data level at about 75 true texts",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Overfitting at low N is small and predictable, so penalized scores can be reported",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "GPT-4o evaluation on augmented data matches the full-data F1",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Results generalize across task structures and model families, with a common target of about 200 texts",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "F1 computed against expert plus synthetic labels changes the test set and class mix, so it may not reflect real-data performance",
+   "concerns": [
+    "P.validity",
+    "A.no_classification_error"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "No uncertainty propagation for the synthesis step; one synthetic set per size and one subsample seed",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Equivalence with full data is asserted without a test or margin; overfitting threshold stated inconsistently",
+   "concerns": [
+    "P.test_validity",
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Only two English-language applications and one generator",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation with a known text-like generative model: compare F1 and precision of a classifier trained on true positives plus synthetic ones when the evaluation set contains synthetic positives versus only true held-out positives, quantifying the inflation from changed class mix",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.text"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Show analytically that a single synthetic set understates variance, and derive a Rubin-type combining rule or bootstrap over seeds and synthetic draws for F1 and a downstream prevalence estimate, with coverage in simulation",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.impute",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Equivalence test of augmented-model F1 against the full-data F1 with a stated margin, accounting for 10x10 cross-validation dependence (corrected resampled t-test), applied to the reported numbers",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Bound the F1 bias from synthetic-to-true ratio under a mixture model in which synthetic texts have shifted feature distribution, giving the sample size at which inflation vanishes",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.mixture",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.detector_rates"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": []
+  }
+ ]
+}

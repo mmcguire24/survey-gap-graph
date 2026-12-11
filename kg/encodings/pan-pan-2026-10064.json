@@ -1,0 +1,316 @@
+{
+ "paper_id": "pan-pan-2026-10064",
+ "doi": "10.1017/pan.2026.10064",
+ "short": "LLM and embedding pipeline that retrieves policy items matching each respondent's open-ended priority to measure agenda inclusion and progression",
+ "reading_record": "claude/reading_records/pan-pan-2026-10064.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Retrieval-augmented survey: elicit and clarify a respondent's priority, retrieve nearest-neighbor corpus items, and measure fit, support, stability and choice relevance",
+   "error_source": [
+    "MEAS.instrument",
+    "REP.nonresponse.item"
+   ],
+   "structure": [
+    "S.descriptive",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.text",
+    "EVAL.experiment"
+   ],
+   "estimands": [
+    "E.composition",
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.proxy_valid",
+    "A.no_classification_error",
+    "A.random_assignment"
+   ],
+   "datasets": [
+    "Verasight national sample 2,000 adults 2024",
+    "CloudResearch Connect two-wave panel 2024",
+    "118th Congress bills (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Agenda inclusion and progression indicators from LLM satisfaction coding, with DSL correction against human gold labels",
+   "error_source": [
+    "MEAS.validity",
+    "REP.nonresponse.item"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.dr",
+    "DETECT.rules"
+   ],
+   "estimands": [
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.no_classification_error",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "Verasight national sample 2,000 adults 2024",
+    "Congress.gov bill status data (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Large majorities judge retrieved items as mostly or fully addressing their concerns",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Hand-coding audit corroborates LLM satisfaction labels (83.6% agreement)",
+   "properties": [
+    "P.validity",
+    "P.classification_error"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Support for nearest-neighbor items is more stable over three weeks than for CES or adaptive items",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Nearest-neighbor alignment has a larger conjoint effect on candidate choice than benchmark policies",
+   "properties": [
+    "P.validity",
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Reported inclusion and progression rates are conservative (downward biased)",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL6",
+   "text": "Inclusion and progression differ by gender, party and race",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Respondents who state no issue are excluded; nonresponse is related to income, education and turnout and handled by one alternative coding, not bounds",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Retriever recall is not measured, so the claim of conservative estimates is untested and offset by LLM over-labeling",
+   "concerns": [
+    "A.no_classification_error"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Stability comparison conditions on the Wave 1 maximum score and ignores ceiling and regression-to-the-mean differences across item types",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Subgroup contrasts have no multiplicity control and use uncorrected machine labels",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Three neighbors per respondent are clustered, but audit agreement and DSL intervals are not reported with cluster-robust uncertainty; stated percentages (15% versus 18%) are not reconciled",
+   "concerns": [
+    "P.coverage",
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Partial-identification bounds on the true inclusion rate as a function of retriever recall (top-3) and of the labeler's false-positive rate, and the sign of net bias, using the reported 77% versus 73% and the 83.6% agreement",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Bounds on inclusion and progression under MNAR nonresponse for respondents who state no issue, as a function of the share missing, replacing the single zero-coding",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.nonresponse.item"
+   ],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Simulation of coverage and MSE of the DSL-corrected inclusion rate with a gold set of 150 cases, three clustered neighbor labels per respondent and an asymmetric labeler error, versus uncorrected and naive-clustered intervals",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.validity.fraud_ai"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.dr"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Theory and simulation under a latent-threshold model: the probability of remaining at the maximum score across waves differs across item types with identical latent stability when marginal distributions and reliabilities differ; derive a reliability-adjusted comparison",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.latent",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Reanalysis of published Table 4 with Holm and Benjamini-Hochberg adjustment over all non-benchmark subgroup contrasts for both outcomes (z from reported estimates and SEs), reporting which survive",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL6"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

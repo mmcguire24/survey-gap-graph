@@ -1,0 +1,334 @@
+{
+ "meta": {
+  "paper_id": "smr-00491241251374193",
+  "doi": "10.1177/00491241251374193",
+  "title": "Analysis of Time-to-Event Data With Two Time Scales. An Application to Transitions out of Cohabitation",
+  "authors": [
+   "Angela Carollo",
+   "Hein Putter",
+   "Paul H.C. Eilers",
+   "Jutta Gampe"
+  ],
+  "journal": "Sociological Methods & Research",
+  "date": "2026-11",
+  "source_url": "https://hdl.handle.net/1887/4299495",
+  "source_version": "publisher's version (institutional repository copy, CC BY 4.0)",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "online supplement (Appendix, Figures S1-S5, PH regression results, sensitivity analyses) not in text file",
+   "Figures 1-6 seen only as captions",
+   "some equations garbled by extraction"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "How can a hazard be modelled jointly over two time scales (age and duration of cohabitation) with few functional assumptions, and does treating both scales as important change what we learn about transitions from cohabitation to marriage or separation?",
+  "Setup and estimand": "Two-time-scale hazard lambda(t,s) with t = age and s = duration; u = t - s is age at start of cohabitation, fixed per person, so the hazard is modelled in the (u,s) plane with lambda-breve(u,s) = lambda(t,s). Target: the smooth log-hazard surface for each cause-specific event (marriage, separation), the other event treated as censoring. Hierarchy: (A) log-additive theta(s)+phi(u); (B) varying coefficient theta(s)+phi(s)u; (C) full 2D interaction surface.",
+  "Data": "pairfam (German Family Panel) release 11.0, waves 1 to 11, biopart monthly relationship histories; anchors from cohorts 1991-1993, 1981-1983, 1971-1973 in West and East Germany. Analysis sample 4,669 first-matching cohabitations (one per person) split into four groups (women/men, West/East): 1,649, 852, 1,443, 725. Access: restricted (licensed via GESIS, application required). R package TwoTimeScales on CRAN, code on GitHub/Zenodo.",
+  "Methods": "Data binned into 0.5-year squares; events and exposure aggregated; Poisson likelihood with offset log exposure. Log-hazard as cubic B-splines (marginal or tensor product), second-order difference penalties, anisotropic smoothing parameters chosen by minimising AIC with ucminf. Covariance of coefficients approximated by (B'WB + P)^-1, delta-method and log-scale 1.96 intervals. Ridge kappa = 10^-6 for the additive model. Left truncation handled by delayed entry. Each group and event modelled separately.",
+  "Assumptions (as stated or clearly required)": "- Hazard is smooth over both time scales\n- Binning is fine enough for the piecewise-constant Poisson approximation\n- Competing event and end of follow-up are treated as non-informative censoring (cause-specific hazards)\n- Delayed entry handles left truncation\n- Observations (one cohabitation per person) are independent\n- No other covariates in the main analysis",
+  "Evaluation design": "Application only: for each of four groups and two events, models A, B, C are fitted and compared by AIC and effective dimension; surfaces and slices over u are inspected; sensitivity analyses (entry age from 15, first-ever cohabitation only, PH regression with 2D baseline comparing to a prior study) are in the online supplement.",
+  "Key results (with numbers)": "- Marriage, AIC log-additive / varying-coefficient / full bivariate: Men West 853 / 840 / 808; Men East 672 / 669 / 670; Women West 865 / 858 / 827; Women East 772 / 766 / 767.\n- Full bivariate model clearly wins in West Germany; in East Germany the varying-coefficient model is selected (almost equal AIC).\n- Separation AIC: Men West 556 / 559 / 557; Men East 528 / 531 / 530; Women West 668 / 690 / 669; Women East 576 / 589 / 578; the log-additive model has the smallest AIC in all four groups, theta(s) is linear on log scale so separation hazard declines exponentially with duration.\n- Marriage hazards are lower in East than West; West German men entering at ages 25 to 30 show a marriage peak after about five years; the varying-coefficient model overestimates marriage hazard for u above 35.\n- Sample descriptives (Table 2): married 372 (22.6) women West, 216 (25.4) women East, 364 (25.2) men West, 172 (23.7) men East; separated 324 (19.7), 169 (19.8), 276 (19.1), 131 (18.1); censored 953 (57.8), 467 (54.8), 803 (55.7), 422 (58.2).\n- Sample construction: 14,235 cohabitations in biopart, 8,451 ended before first interview; final sample 4,669; 25.5% of observations removed in the first-ever-cohabitation check.",
+  "Stated limitations": "- Limited to two time scales; more would need extra computing and presentation work\n- Main analysis has no covariates; PH extension only for fixed covariates\n- Cause-specific hazards only; multi-state extensions are future work\n- Binning sometimes considered a drawback (authors argue not)",
+  "Stated future work": "- Regression with covariates other than a linear predictor\n- More than two time scales\n- Multi-state models with additional transitions and possibly additional time scales",
+  "Claims and support": "- Considering both age and duration reveals interactions missed when one scale is used | application | Tables 3, 4, Figures 4, 5\n- Marriage hazard needs a full bivariate (or varying-coefficient) surface, separation is log-additive | application | AIC in Tables 3 and 4\n- Earlier finding (Hiekel et al. 2015) of no age effect is explained by less flexible models, not by sample | application | online supplement PH comparison (not seen)\n- Results robust to age 15 cut-off and first-ever cohabitation | application | online supplement (not seen)\n- Binning does not limit the approach computationally | argument | Discussion\n- Hazard on (t,s) equals hazard on (u,s) so back-transformation is unambiguous | argument | equation (2)",
+  "Reader notes": "[reader note] Model selection uses AIC at smoothing parameters that were themselves chosen by AIC; the reported intervals from (B'WB+P)^-1 condition on selected smoothing parameters and on the selected model, so coverage is probably optimistic (see Wood 2006 on smoothing parameter uncertainty).\n[reader note] Several AIC gaps are small (Men East marriage 669 vs 670; separation 556 vs 557 Men West), and no rule is given for when a difference is meaningful; with eight tests and no multiplicity or cross-validation check, the 'clear' wins should be limited to the West marriage rows.\n[reader note] pairfam is a clustered, multi-cohort panel with unequal selection and attrition; no design weights, partner or cluster dependence are used, and the model-based covariance assumes independent Poisson counts. Sandwich or bootstrap by anchor is needed.\n[reader note] Selecting one cohabitation per person as the first matching one, with unions that ended before the first interview excluded, makes the risk set depend on survival to interview; delayed entry fixes the likelihood only if hazards are not person-specific (frailty). Unobserved heterogeneity is not addressed.\n[reader note] Treating separation as censoring when modelling marriage gives cause-specific hazards, which cannot be read as marginal probabilities without the competing-risk calculation; the claim that older entry 'raises' marriage is conditional on survival.\n[reader note] u is fixed per person and t = u + s, so a third scale such as calendar period would be linearly dependent (the age-period-cohort identification problem); the paper notes this relation but does not say what a calendar-time extension would require.\n[reader note] Removing three individuals with events after more than 23 years as outliers is a data-dependent edit; the effect is small but undocumented.\n[reader note] Text says Table 3 East varying-coefficient and full model are about equal and chooses the simpler; consistent with AIC (766 vs 767 women, 669 vs 670 men), though for Women East the text says the interpretation holds for men only in the figures."
+ },
+ "enc": {
+  "short": "Smooth hazards over two time scales (age, duration) by 2D P-splines/Poisson regression, applied to marriage and separation from cohabitation in pairfam",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Hierarchy of hazard models over two time scales (log-additive, varying-coefficient, full 2D interaction) via the (u,s) reparametrisation and tensor-product P-splines with Poisson likelihood, with AIC-based comparison and an R package",
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.estimation",
+     "S.computation"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "EST.model.glm",
+     "EST.model.spatial"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.correct_spec",
+     "A.identifying_constraint"
+    ],
+    "datasets": [
+     "pairfam release 11.0 biopart (restricted)"
+    ]
+   },
+   {
+    "id": "C2",
+    "text": "Application: marriage hazard from cohabitation depends on age at entry and duration jointly in West Germany, separation hazard is log-additive in all four groups",
+    "error_source": [
+     "REP.selection"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.probability"
+    ],
+    "methods": [
+     "EST.model.glm"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.ignorable",
+     "A.independent_units"
+    ],
+    "datasets": [
+     "pairfam release 11.0 biopart (restricted)"
+    ]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "The full bivariate hazard model fits marriage hazards best for men and women in West Germany (AIC 808 vs 853 and 827 vs 865 for the log-additive model)",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL2",
+    "text": "Separation hazard is adequately described by a log-additive model with a log-linear baseline in duration in all four groups",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL3",
+    "text": "Differences from earlier pairfam results are due to more flexible hazard models rather than the sample",
+    "properties": [
+     "P.generalizability"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "Hazard on (t,s) equals the hazard on (u,s), so the two-scale model can be fitted as a single-scale model with a smooth modulating covariate u",
+    "properties": [
+     "P.identifiability"
+    ],
+    "evidence": "argument",
+    "status": "asserted",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL5",
+    "text": "Model-based covariance and AIC comparison suffice for uncertainty and model choice",
+    "properties": [
+     "P.coverage"
+    ],
+    "evidence": "none",
+    "status": "asserted",
+    "contribution": "C1"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Intervals ignore uncertainty from AIC-selected smoothing parameters and from model selection; no simulation of coverage or of selection error",
+    "concerns": [
+     "P.coverage"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "No design weights, clustering or panel dependence used for pairfam; observations assumed independent",
+    "concerns": [
+     "A.independent_units"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L3",
+    "text": "Competing events treated as censoring; only cause-specific hazards, no frailty or dependence between risks",
+    "concerns": [
+     "A.ignorable"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L4",
+    "text": "Sample built by excluding unions ended before first interview and keeping one union per person, with three outliers censored",
+    "concerns": [
+     "A.ignorable"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L5",
+    "text": "Small AIC differences are read as model choice with no stated threshold, across eight comparisons",
+    "concerns": [
+     "P.test_validity"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L6",
+    "text": "Third time scale (calendar period) is not identified without a constraint because of u = t - s",
+    "concerns": [
+     "A.identifying_constraint"
+    ],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Simulation: for hazard surfaces resembling the fitted marriage and separation surfaces and the stated sample sizes, estimate the probability that AIC picks model A, B or C, and the pointwise coverage of the (B'WB+P)^-1 log-hazard intervals with and without conditioning on selected smoothing parameters",
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.sensitivity"
+    ],
+    "proves": [
+     "P.coverage",
+     "P.test_validity"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL5",
+     "CL1"
+    ],
+    "resolves": [
+     "L1",
+     "L5"
+    ]
+   },
+   {
+    "id": "Q2",
+    "text": "Derive and simulate a cluster-robust (sandwich or anchor-level bootstrap) covariance for the penalised Poisson tensor-product estimator under within-person or within-couple dependence and unequal selection weights, and compare to the model-based covariance",
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [],
+    "uses": [
+     "EST.variance",
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.coverage",
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [],
+    "resolves": [
+     "L2"
+    ]
+   },
+   {
+    "id": "Q3",
+    "text": "Prove that adding calendar period as a third scale to the additive (u,s) model leaves a linear trend non-identified (age-period-cohort), and characterise which interaction surfaces in (u,s,period) remain identified under second-order difference penalties",
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [],
+    "uses": [
+     "THEORY"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.identifying_constraint"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L6"
+    ]
+   },
+   {
+    "id": "Q4",
+    "text": "Bounds on marginal (net) marriage probabilities by duration and entry age when the cause-specific separation hazard is dependent on marriage timing, using the fitted cause-specific hazards and Peterson-type bounds; check by simulation how the bounds widen",
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [],
+    "uses": [
+     "EST.partialid",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [],
+    "resolves": [
+     "L3"
+    ]
+   },
+   {
+    "id": "Q5",
+    "text": "Simulation of bias from the sample construction: left truncation by excluding unions ended before first interview, keeping one union per person, and a shared frailty, versus the delayed-entry Poisson estimator",
+    "structure": [
+     "S.estimation"
+    ],
+    "error_source": [
+     "REP.selection"
+    ],
+    "uses": [
+     "EVAL.simulation",
+     "EST.model.mixture"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.ignorable"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L4"
+    ]
+   }
+  ]
+ }
+}

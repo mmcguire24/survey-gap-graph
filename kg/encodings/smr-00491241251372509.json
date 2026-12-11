@@ -1,0 +1,280 @@
+{
+ "paper_id": "smr-00491241251372509",
+ "doi": "10.1177/00491241251372509",
+ "short": "Two-stage multilevel analysis of 31,270 ESS interviewer ICCs on coded question characteristics",
+ "reading_record": "claude/reading_records/smr-00491241251372509.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Large cross-national description of which question features go with higher interviewer ICCs in the ESS, via a two-stage multilevel analysis of 1004 coded questions",
+   "error_source": [
+    "MEAS.instrument",
+    "MEAS.instrument.evaluation"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.multilevel",
+    "TEST.reliability"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.correct_spec",
+    "A.no_classification_error"
+   ],
+   "datasets": [
+    "European Social Survey rounds 1-10 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Attitudinal and non-factual questions have higher interviewer ICC than factual questions",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Showcard use is associated with higher interviewer ICC, especially for scalar and attitude items",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Sensitivity, number of response options, interviewer notes and question length are unrelated to ICC",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Findings generalize across 28 countries",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Reported counts of ICCs and explained variance are consistent across title, abstract and text",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Second stage treats estimated ICCs as known data with no weighting for their sampling variance",
+   "concerns": [
+    "P.coverage",
+    "A.known_sampling_variance"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Subjective coding of difficulty and sensitivity with partial coder disagreement",
+   "concerns": [
+    "A.no_classification_error",
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Observational association confounded across correlated question features; no causal reading of showcard effect",
+   "concerns": [
+    "A.unconfounded",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "ICCs from linear models depend on item prevalence and outliers removed by Cook's distance, which can alter coefficients",
+   "concerns": [
+    "A.correct_spec",
+    "P.stability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Inconsistent reported ICC counts and many tests without multiplicity control",
+   "concerns": [
+    "P.reporting",
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of the two-stage procedure: generate interviewer ICCs with known question effects, vary workload and number of interviewers per country-round, and compare coverage and bias of the unweighted second-stage coefficients with inverse-variance weighted and one-stage estimators",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.multilevel"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.known_sampling_variance"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Bound on the linear-model ICC of a binary item as a function of prevalence p when the latent interviewer shift is held fixed, showing how much of the binary versus scalar gap is a metric artefact",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "THEORY",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Sensitivity analysis for misclassified binary question codes (difficulty, sensitivity) using kappa 0.63 as the worst case: attenuation of coefficients and the true effect sizes compatible with the null result",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Equivalence test or minimum detectable effect for the null coefficients (sensitive, number of options, interviewer instruction, length) from the published estimates and standard errors in Table 1",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Reanalysis of public ESS interviewer ICCs with and without the Cook's distance exclusion and with Holm correction over the topic and combination coefficients, to see which published associations survive",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "TEST.multiplicity",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1",
+    "CL2"
+   ],
+   "resolves": [
+    "L4",
+    "L5"
+   ]
+  }
+ ]
+}

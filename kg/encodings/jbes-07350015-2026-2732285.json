@@ -1,0 +1,340 @@
+{
+ "paper_id": "jbes-07350015-2026-2732285",
+ "doi": "10.1080/07350015.2026.2732285",
+ "short": "Sharp bounds and bootstrap bands for quantile effects in changes-in-changes DiD when an ordered survey outcome is underreported, with an instrument and a sensitivity cap on underreporting",
+ "reading_record": "claude/reading_records/jbes-07350015-2026-2732285.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Sharp nonparametric bounds on the counterfactual and factual outcome distributions and on QTTs in discrete CiC when outcomes are underreported, using an exclusion restriction and a cap alpha on underreporting; alpha also serves as sensitivity parameter with data-implied lower limit",
+   "error_source": [
+    "MEAS.sensitive"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.partialid",
+    "EST.did",
+    "EST.iv"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.exclusion",
+    "A.parallel_trends",
+    "A.truthful_reports"
+   ],
+   "datasets": [
+    "Monitoring the Future 8th-grade survey (public via ICPSR, state identifiers withheld)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Estimation and uniformly valid bootstrap confidence bands for the bound functions and QTT bounds via numerical directional delta method",
+   "error_source": [
+    "MEAS.sensitive"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.probability"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Monitoring the Future 8th-grade survey (public via ICPSR, state identifiers withheld)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Semiparametric point-identified model of consumption and reporting decisions via threshold-crossing representation and real analytic copula extrapolation, giving DTTs",
+   "error_source": [
+    "MEAS.sensitive"
+   ],
+   "structure": [
+    "S.identification",
+    "S.estimation"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.did"
+   ],
+   "estimands": [
+    "E.treatment_effect",
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.exclusion",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Monitoring the Future 8th-grade survey (public via ICPSR, state identifiers withheld)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Cellwise bounds on the true CDF under exclusion and alpha are sharp, and alpha below a data-implied threshold is incompatible with the data",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "CiC bounds on the counterfactual distribution are sharp under support and positivity conditions and become uninformative at alpha equal to 1",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Bootstrap with numerical directional derivative gives asymptotically valid uniform confidence bands for the bounds and QTT bounds",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Finite-sample coverage is reasonable with epsilon_N at the naive scaling",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Legalization shows little effect on 8th-grade use when underreporting is ignored, but an asymmetric pattern across upper quantiles emerges when underreporting is allowed",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL6",
+   "text": "Allowing for misreporting increases estimated DTTs by more than 50% with no significant change in reporting behaviour",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "The exclusion restriction for the survey-cooperation indicator is untestable and plausibly violated if cooperation correlates with true use",
+   "concerns": [
+    "A.exclusion"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "alpha* is estimated but treated as known; the stated lower limit on alpha is read from plots and carries no confidence statement",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Bootstrap coverage depends on the numerical-derivative tuning parameter and is below nominal in several simulation designs",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "i.i.d. sampling assumed for a school-based, clustered survey with few treated states; CiC time-stability not tested",
+   "concerns": [
+    "A.independent_units",
+    "A.parallel_trends"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Only one-sided underreporting is allowed; overreporting or two-sided misreporting is outside the model",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L6",
+   "text": "Reported text and tables contain inconsistencies (instrument discretisation with tied percentiles, direction wording in the supplement summary, parameter typo in the simulation)",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of coverage of the uniform 90% bands in the exact-tie and low-correlation designs with a data-driven tuning rule (e.g. subsampling or bootstrap-calibrated epsilon_N) versus the fixed K=1 rule, reporting coverage across sample sizes",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Asymptotic distribution of the estimated minimal admissible alpha* (a supremum over instrument values and outcome levels of ratios) and a confidence lower bound for it, so that the grid of sensitivity values is chosen with valid inference",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Bounds on the counterfactual CDF when the exclusion restriction holds only approximately, i.e. instrument can shift the true outcome distribution by at most a known total-variation amount, and the breakdown value at which QTT sign conclusions disappear",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.exclusion"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Extension of the cellwise and CiC bounds to two-sided misreporting with separate caps on under- and over-reporting; derive sharpness for a binary outcome and check against the one-sided results",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Monte Carlo with clustered sampling (school or state clusters, few treated clusters) comparing the i.i.d. bootstrap band coverage with a cluster bootstrap for the QTT bounds",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

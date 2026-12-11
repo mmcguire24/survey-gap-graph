@@ -1,0 +1,310 @@
+{
+ "paper_id": "pan-pan-2026-10063",
+ "doi": "10.1017/pan.2026.10063",
+ "short": "Identification and weighting, WLS and multiply robust estimation of the complier average effect in a target population from an experiment with noncompliance, applied to deep canvassing",
+ "reading_record": "claude/reading_records/pan-pan-2026-10063.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Population-level exclusion restriction plus mean exchangeability of effect heterogeneity and first stage identifies the target CACE as a Wald ratio in the target covariate distribution, without principal ignorability",
+   "error_source": [
+    "REP.selection",
+    "REP.nonresponse.attrition"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.iv",
+    "EST.weight"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.exclusion",
+    "A.ignorable",
+    "A.random_assignment"
+   ],
+   "datasets": [
+    "Kalla and Broockman (2020) deep canvassing experiment (third-party, obtain from Harvard Dataverse)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Weighted, weighted least squares and multiply robust estimators of the T-CACE with asymptotic normality and sandwich variance",
+   "error_source": [
+    "REP.selection"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.weight",
+    "EST.dr",
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.overlap",
+    "A.ignorable",
+    "A.exclusion"
+   ],
+   "datasets": [
+    "Simulated data (10 covariates, 1,000 repetitions)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Extensions: use of partially observed or proxy compliance in the target, marginal-sensitivity-model bounds on the T-CACE, and a transported Kitagawa test of instrument validity",
+   "error_source": [
+    "REP.selection"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.multisource"
+   ],
+   "methods": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.exclusion"
+   ],
+   "datasets": [
+    "Kalla and Broockman (2020) deep canvassing experiment (third-party, obtain from Harvard Dataverse)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Under Assumptions 1-4 the T-CACE equals a ratio of covariate-averaged study-sample reduced form and first stage",
+   "properties": [
+    "P.identifiability",
+    "P.causal"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The weighted estimator is consistent and asymptotically normal; WLS shares these properties",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "The multiply robust estimator is consistent if the selection model or both outcome and treatment-received models are correct",
+   "properties": [
+    "P.double_robust"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "WLS and multiply robust estimators have smaller variance than the weighted estimator, and the proposed variance estimators give nominal coverage",
+   "properties": [
+    "P.efficiency",
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "The deep canvassing effect among compliers generalizes to participants who skipped the follow-up survey but remains unclear for voters who did not join the experiment",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL6",
+   "text": "The partial-compliance variant is consistent without first-stage mean exchangeability, and the transported IV test gives falsification evidence on the instrument",
+   "properties": [
+    "P.consistency",
+    "P.test_validity"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Mean exchangeability of effect heterogeneity and of the first stage cannot be tested and needs covariates prognostic of both selection and compliance; Setting 2 has only four covariate types",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Weak instruments from high noncompliance together with reweighting cause large variance inflation, and the ratio-based Wald interval is not studied for a weak first stage",
+   "concerns": [
+    "P.coverage",
+    "P.efficiency"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Estimators assume one common super-population with i.i.d. units; household-level randomization and known or estimated selection weights are handled only in the Supplement",
+   "concerns": [
+    "A.independent_units",
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Sensitivity bounds come from a conservative relaxation of a non-convex problem and no benchmark Gamma values appear in the main text",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L5",
+   "text": "Data structure in Setting 1 (observed treatment received for target units) differs from the stated setup in which target units have only covariates; main-text simulation reports only N+n=5,000 and omits coverage numbers",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Derive the asymptotic variance of the weighted Wald-ratio T-CACE estimator as a function of the target first stage and the weight variance, and show by simulation across compliance rates how Wald interval coverage fails as the first stage approaches zero, versus an Anderson-Rubin or Fieller interval for the same estimator",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Closed-form bias of the T-CACE weighted estimator when first-stage mean exchangeability fails by a bounded amount, and sharp bounds on the T-CACE when the first-stage shift between study and target lies in a known interval",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Cluster-robust sandwich variance of the weighted and WLS T-CACE estimators when assignment is randomized at the household level and selection weights are estimated, with a simulation of coverage against the i.i.d. sandwich under varying intra-household correlation",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Consistency conditions and variance for the partial-compliance estimator (ITT times ratio of assigned to treated in the target) when target assignment is randomized by household, with always-takers present, and bias as a function of the always-taker share",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.exclusion"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL6"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}

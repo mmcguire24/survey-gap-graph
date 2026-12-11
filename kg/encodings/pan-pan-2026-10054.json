@@ -1,0 +1,310 @@
+{
+ "paper_id": "pan-pan-2026-10054",
+ "doi": "10.1017/pan.2026.10054",
+ "short": "Meta-analysis of more than 10,000 published comparisons of survey self-reports with objective records, with accuracy by three metrics and domain",
+ "reading_record": "claude/reading_records/pan-pan-2026-10054.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Random-effects meta-analysis pooling published exact-match rates, standardized mean differences and Pearson correlations between self-reports and objective measures across domains",
+   "error_source": [
+    "MEAS.instrument",
+    "MEAS.sensitive"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.synthesis",
+    "EST.model.multilevel"
+   ],
+   "estimands": [
+    "E.association",
+    "E.composition"
+   ],
+   "assumptions": [
+    "A.truthful_reports",
+    "A.no_classification_error",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Authors' coded file of 596 publications, over 10,000 items (public replication on Dataverse)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Meta-regression of accuracy on sample size, recall timing, year and domain, with a publication-bias argument based on sample size",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.uncertainty"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.variance"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.independent_units",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Authors' coded file of 596 publications (public replication on Dataverse)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "About 77% of self-reports match objective records exactly (SE = 0.013)",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Self-report means differ from objective means by 0.03 standard deviations raw and 0.20 absolute",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Pearson correlation between self-reports and objective measures is 0.77",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Larger-sample studies show higher accuracy, so publication bias does not inflate the accuracy estimates",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Mismatch rates are lower bounds on self-report accuracy",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL6",
+   "text": "Reported counts and table sizes are consistent between text and Table 2",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "none",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Objective records, matching and timing also err, so mismatch is not pure self-report error and the lower-bound claim is unproved",
+   "concerns": [
+    "A.no_classification_error",
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Absolute standardized difference and sample-size relation do not separate sampling noise, heterogeneity and publication selection",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Exact-match bandwidth differs by study and heterogeneity (variance components, prediction intervals) is not reported",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Evidence concentrated in health topics; voter turnout and attitudes not covered",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Item counts differ between text and Table 2 (957 versus 912) and some cells are blank",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation and closed form of the expected absolute standardized difference of an estimate with true bias b and sampling variance s^2 (folded normal): show that the correlation between sample size and apparent accuracy arises with zero publication bias, and compare with a variance-based test using the paper's footnote 10 design",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.synthesis"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Bounds on the true self-report exact-match rate given an objective record with known sensitivity and specificity range, including correlated errors between record and self-report; show when mismatch is and is not a lower bound",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "uses": [
+    "EST.partialid",
+    "THEORY"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Reanalysis of the public replication file: random-effects model on Fisher z with reported tau^2 at article and item level, prediction intervals for a new item, and cluster-robust versus wild bootstrap coverage in simulation with few clusters per domain",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.variance",
+    "EST.synthesis",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Recompute from the replication file the item counts behind Table 1, Table 2 (N 912 versus 957 Pearson items) and Figure 3, and the sample-size coefficient scale, to document which items were dropped and whether conclusions change",
+   "structure": [
+    "S.descriptive"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL6"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Theorem on how bandwidth-defined exact match for a continuous attribute relates to the distribution of the reporting error: expected match rate as a function of bandwidth under normal and rounding-heaping error, to map pooled 77% onto a common tolerance",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "THEORY",
+    "EST.model.mixture"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}
