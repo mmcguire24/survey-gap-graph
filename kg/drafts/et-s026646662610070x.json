@@ -1,0 +1,331 @@
+{
+ "meta": {
+  "paper_id": "et-s026646662610070x",
+  "doi": "10.1017/s026646662610070x",
+  "title": "Phillips-Solo asymptotics for continuous-time ARMA processes sampled in discrete time",
+  "authors": [
+   "Marcus J. Chambers"
+  ],
+  "journal": "Econometric Theory",
+  "date": "2026-10-19 (online)",
+  "source_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/46DE6D1BD0676488FFED642EEAFC67A2/S026646662610070Xa.pdf/div-class-title-phillips-solo-asymptotics-for-continuous-time-arma-processes-sampled-in-discrete-time-div.pdf",
+  "source_version": "publisher version of record, open access CC BY",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "Supplementary Material containing the proofs of Theorems 2 and 4 and extra results was not available",
+   "Some displayed equations are garbled by extraction (Table 2, Theorem 2(d) variance); only checked at the level of structure"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "Under what conditions on a continuous-time ARMA (CARMA) process can the Phillips-Solo (1992) laws of large numbers, central limit theorems and invariance principles for normalized sums of discrete-time linear processes be applied to its discretely sampled stock or flow observations?",
+  "Setup and estimand": "A CAR(p) or CARMA(p,q) process X(t)=b'Y(t) with state vector dY=AY dt+e_p zeta(dt) (companion matrix A, distinct roots with negative real parts) is skip-sampled at interval h (stock) or integrated over each interval (flow). Sample size n grows with h fixed. Targets: limits of n^-1 sum X, n^-1/2 sum X, the partial-sum process, and the same for X squared, plus the unit-root limit of the OLS statistic n times alpha-hat-c.",
+  "Data": "None. Purely theoretical; no dataset, no simulation. Access level: not applicable.",
+  "Methods": [
+   "Discretely sampled state vector has a VAR(1) form with serially uncorrelated innovations, giving a vector linear process in the innovations (Hansen-Sargent insight)",
+   "Eigen-decomposition of A bounds the coefficient matrix norms, so summability conditions S1, S3, S5, S6 of Phillips-Solo hold without extra parameter restrictions (Propositions 1 and 2)",
+   "Multivariate Beveridge-Nelson decomposition then yields LLN, CLT and invariance principle (Theorems 2 and 4)",
+   "For flows, integrating the state equation gives a linear process plus an extra uncorrelated disturbance; the long-run coefficient matrix is zero so the extra disturbance drives the asymptotics",
+   "Illustration: unit (zero) root test in a continuous-time model with CARMA error, via functionals of Brownian motion"
+  ],
+  "Assumptions (as stated or clearly required)": [
+   "Assumption 1: random measure zeta(dt) has mean zero, variance sigma^2 dt, orthogonal on disjoint intervals",
+   "Assumption 2: roots of the characteristic polynomial are distinct with negative real parts (stationarity); p>q",
+   "Stronger i.i.d. conditions on zeta(dt) with moment conditions Ac1 to Ac3 (Table 1) are needed for the limit theorems",
+   "Finite fourth moment constant K4 for results on squares",
+   "Sampling interval h is fixed as n grows",
+   "Pure Gaussian-free: no normality required beyond moments"
+  ],
+  "Evaluation design": "Mathematical proof only. Theorems 1 and 3 and Propositions 1 to 3 are proved in the Appendix; proofs of Theorems 2 and 4 are in the Supplementary Material. No Monte Carlo study or empirical application.",
+  "Key results (with numbers)": [
+   "Theorem 2(a): if Ac1 or Ac2 holds, n^-1 sum X_th converges almost surely to 0",
+   "Theorem 2(b): under Ac2, n^-1/2 sum X_th converges in distribution to N(0, sigma_h^2), with sigma_h^2 = b'Ch(1)Omega_h Ch(1)'b, and the partial-sum process to sigma_h W(r); Ch(1)=(Ip - e^{Ah})^-1",
+   "Theorem 2(c),(d): n^-1 sum X_th^2 converges a.s. to gamma_h,0; under Ac3 the centered sum normalized by n^1/2 is asymptotically normal with variance v_h(0)",
+   "Theorem 3(c): flow state vector is a linear process in xi plus an uncorrelated term eta; Bh(1)=0",
+   "Theorem 4(b): n^-1/2 sum of flows converges to N(0, sigma_f^2) with sigma_f = -sigma/a0 (sigma_f^2 = sigma^2/a0^2)",
+   "Section 4: n alpha-hat-c converges in distribution to the ratio of integral W dW plus one half (1 - gamma^f_h,0/sigma_f^2) h over integral W^2",
+   "No numerical estimates or tables of finite-sample performance are reported"
+  ],
+  "Stated limitations": [
+   "Proofs of the main theorems are only in the Supplementary Material",
+   "No DTLP representation of the observed X_th itself is obtained (only for the state vector Y_th)",
+   "Unit root application leaves nuisance parameters unestimated",
+   "Only i.i.d. (A-type) innovations; martingale difference and stable-law cases left out"
+  ],
+  "Stated future work": [
+   "Vector-valued CARMA processes",
+   "Continuous-time versions of the Phillips-Solo martingale difference (B) and stable-law (C) conditions, relevant for financial data"
+  ],
+  "Claims and support": [
+   "Summability conditions S1, S3, S5, S6 hold for the sampled CARMA state vector under Assumption 2 only | proof | Proposition 1 and Appendix",
+   "Same for flows via B_h,j = C_h,j - C_h,j-1 | proof | Proposition 2",
+   "Flow DTLP contains an additional uncorrelated term and zero long-run matrix | proof | Theorem 3 and Appendix",
+   "LLN, CLT, invariance principle for levels and squares of stock under Ac1 to Ac3 | proof | Theorem 2, proof in Supplement (not seen)",
+   "Same for flows | proof | Theorem 4, proof in Supplement (not seen)",
+   "The class of continuous-time processes admitting uncorrelated discrete innovations is broader than first-order AR | argument | Section 2, Theorem 1 (state vector)",
+   "Unit root test limit distribution for sampled CARMA errors | application | Section 4"
+  ],
+  "Reader notes": [
+   "[reader note] Long-run variance of flows: b'eta_th = -zeta_th/a0 with Var(zeta_th)=sigma^2 h, so the variance of the normalized sum should be sigma^2 h/a0^2, while Theorem 4(b) states sigma_f^2 = sigma^2/a0^2 with no h. The Table 2 terms mu3 and mu4 do carry h, so the omission looks like a typo or a normalization by h; it should be checked against the Supplement.",
+   "[reader note] Condition Ac3 asks E(zeta(dt)^4)=K4 dt, and Ac1 asks E|zeta(dt)| <= K0 dt. For Brownian increments the fourth moment is of order dt^2 and the first absolute moment of order dt^(1/2), so the conditions describe jump (Levy-type) drivers and are not met by Gaussian CARMA without reinterpretation. The paper does not say which driving processes satisfy them.",
+   "[reader note] The Beveridge-Nelson tilde coefficient is written sum over k>j of C_h,j rather than C_h,k; typographical.",
+   "[reader note] The stock result uses sigma_h^2 = b'Ch(1)Omega_h Ch(1)'b; direct continuous-time calculation gives a long-run variance per unit time of sigma^2 (integral of theta)^2, so a consistency identity between the discrete and continuous long-run variances is implied but not displayed.",
+   "[reader note] Consistent with the Hansen-Sargent (1991) result, X_th = b'Y_th is itself ARMA with correlated innovations; the paper sidesteps this by working with the state vector, but long-run variance estimation in practice (Section 4) then needs HAC or prewhitening on observed X only.",
+   "[reader note] The unit-root limit is derived only for OLS on a discretized model with a log x approximation; no size or power evidence, and no treatment of the alias/discretization bias term beyond the one-half correction. Phillips (1987) and Bergstrom (1984) are the antecedents."
+  ]
+ },
+ "enc": {
+  "short": "Conditions under which Phillips-Solo limit theorems apply to sampled stock and flow CARMA processes via a state-space VAR(1) representation",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Shows Phillips-Solo summability conditions hold for discretely sampled CAR(p)/CARMA(p,q) state vectors under stationarity only, and derives LLN, CLT and invariance principles for stock levels and squares (vocab proposal: time series asymptotics, nearest COMP.asymptotic)",
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.identification"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "COMP.asymptotic",
+     "THEORY"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.independent_units"
+    ],
+    "datasets": []
+   },
+   {
+    "id": "C2",
+    "text": "Extends the results to flow (integrated) variables, showing that an additional uncorrelated disturbance drives the asymptotics because the long-run matrix is zero",
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.identification"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "COMP.asymptotic",
+     "THEORY"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.independent_units"
+    ],
+    "datasets": []
+   },
+   {
+    "id": "C3",
+    "text": "Illustrates the results with the limit distribution of a continuous-time unit root statistic from skip-sampled data",
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.decision"
+    ],
+    "regime": [
+     "R.synthetic"
+    ],
+    "methods": [
+     "COMP.asymptotic",
+     "TEST.classical"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.independent_units"
+    ],
+    "datasets": []
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "Summability conditions hold for sampled CARMA state vectors under only the stationarity assumption on the roots",
+    "properties": [
+     "P.consistency"
+    ],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "LLN, CLT and invariance principles hold for normalized sums of sampled stock levels and squares under strengthened i.i.d. conditions on the random measure",
+    "properties": [
+     "P.consistency"
+    ],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL3",
+    "text": "For flows the long-run variance is sigma^2/a0^2 and asymptotics are driven by the extra disturbance",
+    "properties": [
+     "P.consistency",
+     "P.reporting"
+    ],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "Sampled continuous-time unit root statistic has a Dickey-Fuller type limit with a sampling-interval dependent correction",
+    "properties": [
+     "P.test_validity"
+    ],
+    "evidence": "application",
+    "status": "asserted",
+    "contribution": "C3"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Moment conditions Ac1 and Ac3 scale with dt and exclude or do not clearly cover Gaussian driving noise",
+    "concerns": [
+     "A.independent_units"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "Flow long-run variance printed without the sampling interval h, inconsistent with the variance of the extra disturbance",
+    "concerns": [
+     "P.reporting"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L3",
+    "text": "No finite-sample evidence on size or power of the unit root application, and nuisance parameters are not estimated",
+    "concerns": [
+     "P.test_validity"
+    ],
+    "contribution": "C3"
+   },
+   {
+    "id": "L4",
+    "text": "Only i.i.d. innovations; martingale difference and heavy-tailed cases are not covered",
+    "concerns": [
+     "P.generalizability"
+    ],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Prove that the stock long-run variance b'(I-e^{Ah})^{-1}Omega_h(I-e^{Ah})^{-1}'b equals sigma^2 h/a0^2 times the squared leading MA coefficient, and that the flow long-run variance equals the same expression, settling whether sigma_f^2 should carry the factor h",
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [],
+    "uses": [
+     "THEORY",
+     "COMP.asymptotic"
+    ],
+    "proves": [
+     "P.reporting",
+     "P.consistency"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L2"
+    ]
+   },
+   {
+    "id": "Q2",
+    "text": "Determine for which driving processes (Brownian motion, compound Poisson, Levy with finite fourth moment) the conditions E(zeta(dt)^4)=K4 dt and E|zeta(dt)|<=K0 dt hold, and give the discrete-time fourth cumulant of the innovation in terms of the Levy measure",
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [],
+    "uses": [
+     "THEORY"
+    ],
+    "proves": [
+     "P.consistency"
+    ],
+    "relaxes": [
+     "A.independent_units"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL2"
+    ],
+    "resolves": [
+     "L1"
+    ]
+   },
+   {
+    "id": "Q3",
+    "text": "Monte Carlo study of the size and power of the continuous-time unit root statistic for CAR(2) errors sampled as stock and flow, over h and root locations, comparing the finite-sample distribution with the stated Dickey-Fuller type limit",
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.classical"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L3"
+    ]
+   },
+   {
+    "id": "Q4",
+    "text": "Derive how the constants kappa(P), sum of 1/r_k and the summability sums in the bounds blow up as h tends to 0 or as roots approach the imaginary axis, giving a bound on the n needed for the Beveridge-Nelson remainder to be negligible",
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [],
+    "uses": [
+     "COMP.asymptotic",
+     "EVAL.simulation"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [],
+    "targets": [],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": []
+   }
+  ]
+ }
+}

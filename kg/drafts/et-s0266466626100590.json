@@ -1,0 +1,188 @@
+{
+ "meta": {
+  "paper_id": "et-s0266466626100590",
+  "doi": "10.1017/s0266466626100590",
+  "title": "Estimation and inference of nonlinear autoregressive distributed lag models with time trend by ordinary least squares",
+  "authors": ["Jin Seo Cho"],
+  "journal": "Econometric Theory",
+  "date": "2026-10-15 (online)",
+  "source_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/7FC6A999BA91CF7CA0394FF53AB57882/S0266466626100590a.pdf/div-class-title-estimation-and-inference-of-nonlinear-autoregressive-distributed-lag-models-with-time-trend-by-ordinary-least-squares-div.pdf",
+  "source_version": "publisher version (Cambridge University Press, open access CC BY)",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "Supplementary Material (all proofs, Lemmas A.2 and B.1, extra simulations in Sections A.4.1 and A.4.2, Table A.9, Section A.5) not in the text file",
+   "Figures 1 and 2 are images (only captions seen)",
+   "Many equations and the bars/dots distinguishing the two families of Wald statistics in Tables 1 to 4 are garbled by extraction; the row assignment of standard versus supplementary tests was inferred from Table 1 and the table notes"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "Does ordinary least squares applied to a correctly specified nonlinear autoregressive distributed lag (NARDL) model with a time trend and nonstationary regressors have a valid large-sample theory, even though its normalised cross-product matrix is asymptotically singular, and can standard Wald tests of long- and short-run asymmetry be justified?",
+  "Setup and estimand": "Model (1): y_t depends on a trend, p lags of y and q lags of the positive and negative partial sums of the differences of x_t, with a martingale difference error. Rewritten in error-correction form with cointegration error u_t. Parameters of interest: the feedback coefficient rho, long-run slopes theta+ and theta- (equivalently beta+ and beta-), trend coefficient xi and short-run coefficients pi+ and pi-. Hypotheses: long-run symmetry, short-run symmetry, and both jointly. This is a time-series econometrics paper, not a survey paper; no sampling design is involved.",
+  "Data": "(1) Simulated data from the authors' DGP (Monte Carlo, synthetic). (2) Empirical illustration: Romer and Romer (2010) narrative series of exogenous legislated US tax changes (deficit reduction versus long-run growth) with log real GDP, quarterly, 1947Q1 to 2007Q4, taken from the authors' public web page (public). Endogenous and combined tax series are also used.",
+  "Methods": "The OLS estimator is written, via an augmented Frisch-Waugh-Lovell identity (Propositions 1 to 4), as a bilinear transform of 'primitive' estimators (a trend-slope estimator, a de-trended long-run regression and a short-run error-correction regression) that are not asymptotically singular. Weak limits of the primitives (Lemmas 2 to 4) give the limit of OLS (Theorem 1) and of three Wald statistics (Theorem 2). Supplementary Wald statistics built from the primitive estimators are proposed. A residual bootstrap (B resamples, no resampling of the differenced regressors) gives critical values when the null limit is nonstandard. Comparison with the two-step estimator 2SNARDL of Cho et al.",
+  "Assumptions (as stated or clearly required)": "- Strict stationarity and mixing of (differenced y, differenced x, u) with moment conditions, and nonzero mean drift of differenced y (delta not zero)\n- Positive definite long-run covariance of the score vector\n- rho negative (cointegration holds) and stable autoregressive roots\n- Errors are a martingale difference sequence with constant conditional variance\n- Correct specification of the NARDL model and of the orders p and q\n- At least one of beta+, beta- and the trend coefficient zeta is nonzero (Theorem 1 cases)\n- Regressors are strictly exogenous in the sense that the differenced x is not resampled in the bootstrap",
+  "Evaluation design": "Monte Carlo: DGP with kappa equal to 1/2, rho equal to -1/2; null design with beta+ and beta- equal to 1 and pi+ and pi- equal to 1/2; power design with beta+ equal to 1/4, beta- equal to -1/4, pi+ equal to 1/8, pi- equal to -1/8. Sample sizes 100 to 500, 5,000 repetitions, 500 bootstrap draws, nominal levels 10%, 5%, 1%. Both bootstrap and mixed chi-square critical values are reported. A separate simulation (10,000 replications, T from 25 to 500) illustrates the vanishing determinant. Empirical application with 100,000 bootstrap draws for p-values.",
+  "Key results (with numbers)": "- Matrix D^{-1} (sum z z') D^{-1} converges to a singular M (Lemma 1); the OLS rate is T^{1/2} for theta when theta components are nonzero, slower than the T^{3/2} in the scaling matrix D.\n- OLS is consistent and its limit is mixed normal in the cases of Theorem 1; the null limit of the standard long-run Wald statistic is a mixed chi-square (Theorem 2(i)).\n- Under the null (Table 2), bootstrap rejection rates are close to nominal, for example 11.34, 10.78, 10.18, 10.26, 10.32 at the 10% level for T = 100 to 500 for the first long-run statistic.\n- With mixed chi-square critical values the supplementary long-run statistic over-rejects badly: 39.68, 40.84, 41.20, 42.78, 41.72 at the 10% level (T = 100 to 500) and 19.34 to 21.40 at 1%; the short-run statistic is close to nominal (12.10 at T = 100, then 10.20, 10.52, 10.20, 10.10).\n- Power (Table 3): bootstrap rejection of the long-run statistic at 10% is 52.00, 91.58, 99.30, 99.92, 100.0 for T = 100 to 500; the short-run test is much weaker (16.48, 23.52, 30.24, 37.72, 44.20).\n- Empirical (Table 4 OLS): coefficient on y_{t-1} is -0.0683 (NARDL) and -0.070 (ARDL) for the exogenous series; tau+ and tau- coefficients both -0.0123; the long-run symmetry p-values are 0.4344 and 0.9982 (0.4485 for the combined series, last column) and no symmetry test rejects, apart from one standard short-run statistic 4.4950 with p-value 0.0398.\n- 2SNARDL (Table 5): long-run coefficients -0.4329 (tax increase) and -0.3202 (tax decrease) in the NARDL model, -0.2328 in the ARDL model; Phillips-Perron p-values for cointegration residuals 10.19% and 2.58%.\n- Cointegration F-test is not significant for the NARDL model (4.5387) but is at 10% for the ARDL model (7.3222).",
+  "Stated limitations": "- Singular limit means OLS converges slower than the natural scaling; OLS keeps an asymptotically negligible finite-sample bias (driven by the one-sided long-run covariance term) so 2SNARDL may be preferable for small T\n- Limit theory does not cover the no-cointegration case (rho equal to 0), for which the author refers to Pesaran, Shin and Smith (2001) and Banerjee et al. (1998)\n- Empirical data only approximately satisfy the NARDL assumptions (the positive and negative parts are tied to two different tax categories)\n- Instrumental variables estimation is left to future research",
+  "Stated future work": "- IV or fully modified type estimation for NARDL overcoming the singular matrix\n- Further OLS versus 2SNARDL comparisons (pointed to Cho et al. 2026)",
+  "Claims and support": "OLS is consistent for NARDL parameters despite asymptotic singularity | proof | Propositions 1 to 4, Lemmas 2 to 4, Theorem 1 (proofs in supplement, not seen)\nOLS limit is mixed normal; standard Wald symmetry tests are mixed chi-square under the null | proof | Theorems 1 and 2\nConvergence rate of OLS equals that of 2SNARDL for the targeted parameter | argument | Remarks to Theorem 1, supplement simulation not seen\nResidual bootstrap controls level for all Wald statistics | simulation | Table 2, one DGP only\nSupplementary Wald tests perform better than standard ones | simulation | Tables 2 and 3\nNo long- or short-run asymmetry between tax increases and decreases in US GDP | application | Tables 4 and 5, no multiplicity or power analysis\nOLS and 2SNARDL give qualitatively similar empirical results | application | Tables 4 and 5",
+  "Reader notes": "[reader note] Table 2 and Table 3 notes state the hypotheses as beta equal to 0 for the long-run test, while Section 6 and Table 1 test beta+ equal to beta-; the DGP text sets beta+ equal to beta- equal to 1 under the null. The note is inconsistent with the design.\n[reader note] The text of Section 6 says the supplementary statistics W(1) and W(3) over-reject with chi-square critical values and that the three standard statistics show no distortion; this agrees with Table 1 (nonstandard null limit only for the supplementary long-run and joint tests) but the Conclusion's wording that standard tests are mixed chi-square while supplementary tests 'perform better' needs the reader to match bar notation lost in the typeset tables. Size-corrected power should be compared before declaring which family is better: the bootstrap sizes of the standard long-run test at T = 100 are 10.24, 5.38, 1.24 versus 11.34, 5.98, 1.00.\n[reader note] Section 7 text says short-run symmetry is not rejected by any test, but Table 4 prints a p-value of 0.0398 for the last standard short-run statistic (4.4950), rejecting at 5% in the combined series; with about 18 tests reported and no multiplicity control (Holm or Benjamini-Hochberg), single marginal rejections are expected.\n[reader note] Table 4 reports AIC and BIC of -6.5332 for the same column ('Sum', NARDL), which is implausible for different penalty terms and with a different regressor count; likely a typesetting error. Also Table 4 prints the long-run Wald statistic 0.0000 with p-value 0.9982 for the ARDL panel, a symmetry test which is vacuous when the ARDL model has one coefficient.\n[reader note] Non-rejection of symmetry is read as evidence of symmetry. The point estimates of 2SNARDL (-0.4329 versus -0.3202, standard errors 0.1318 and 0.1722) are far apart relative to the standard errors, and only 54 exogenous tax changes exist in 244 quarters, so power is low (cf. Table 3, where the short-run test reaches 44.20% only at T = 500). Equivalence testing (TOST) would be the right tool.\n[reader note] Assumption 1(v) requires conditional homoskedasticity, and mixing plus stationarity of the differenced tax series; the tax shock series is zero in most quarters, so the mean drift mu is near zero, the regressors are close to the case where the asymptotic singularity argument (which relies on a nonzero drift) gives a poor finite-sample approximation. The Monte Carlo uses a drift of 1/4 and Gaussian errors only.\n[reader note] The bootstrap validity is shown only by simulation. The nonstandard limit of the supplementary long-run statistic depends on the one-sided long-run covariance (the bias term rho_m); a bootstrap that fixes the differenced regressors does not obviously reproduce it (the series of the differenced x is not resampled, so the dependence between u and the differenced x is lost). Compare Phillips and Hansen (1990) fully modified OLS, which removes this bias.\n[reader note] In the application, Delta tau+ is made from deficit-reduction taxes and Delta tau- from growth taxes, which differ in nature (narrative categories), so a difference of coefficients mixes asymmetry in sign with heterogeneity in motivation; the author concedes the approximation.\n[reader note] The preliminary step (test rho equal to 0 first) makes the later t and Wald tests post-selection inferences; the NARDL F-test was not significant (4.5387) yet the inference proceeds."
+ },
+ "enc": {
+  "short": "Large-sample theory for OLS in NARDL models with trend: consistency, mixed normal limit, and Wald symmetry tests with bootstrap",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Limit theory for OLS in a NARDL model with trend despite an asymptotically singular normalised moment matrix: consistency and mixed normal limit, via an augmented FWL representation through non-singular primitive estimators",
+    "error_source": ["NA"],
+    "structure": ["S.estimation", "S.uncertainty"],
+    "regime": ["R.synthetic"],
+    "methods": ["COMP.asymptotic", "EST.model.glm"],
+    "estimands": ["E.association"],
+    "assumptions": ["A.correct_spec", "A.stationary"],
+    "datasets": []
+   },
+   {
+    "id": "C2",
+    "text": "Wald tests of long-run, short-run and joint asymmetry with their limit distributions, supplementary Wald tests from primitive estimators, and a residual bootstrap, checked by Monte Carlo",
+    "error_source": ["NA"],
+    "structure": ["S.uncertainty", "S.decision"],
+    "regime": ["R.synthetic"],
+    "methods": ["TEST.classical", "EVAL.simulation", "COMP.asymptotic"],
+    "estimands": ["E.association"],
+    "assumptions": ["A.correct_spec", "A.gaussian"],
+    "datasets": []
+   },
+   {
+    "id": "C3",
+    "text": "Application to US GDP and Romer and Romer exogenous tax shocks finding no long- or short-run asymmetry between tax increases and decreases",
+    "error_source": ["NA"],
+    "structure": ["S.estimation", "S.decision"],
+    "regime": ["R.aggregate"],
+    "methods": ["EST.model.glm", "TEST.classical"],
+    "estimands": ["E.association"],
+    "assumptions": ["A.correct_spec", "A.unconfounded"],
+    "datasets": ["Romer and Romer (2010) exogenous tax changes with US GDP, quarterly 1947Q1-2007Q4 (public)"]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "OLS is consistent for the NARDL parameters and has a mixed normal limit despite the asymptotically singular matrix",
+    "properties": ["P.consistency"],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "Standard OLS Wald tests of symmetry have mixed chi-square null limits and are consistent against asymmetry",
+    "properties": ["P.test_validity", "P.power"],
+    "evidence": "proof",
+    "status": "proven",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL3",
+    "text": "The residual bootstrap controls the level of all Wald statistics and the supplementary tests perform better than the standard ones",
+    "properties": ["P.test_validity", "P.power"],
+    "evidence": "simulation",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "OLS and 2SNARDL converge at the same rate for the targeted parameter, with OLS preferable for large samples",
+    "properties": ["P.efficiency"],
+    "evidence": "argument",
+    "status": "asserted",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL5",
+    "text": "There is no statistical evidence of long- or short-run asymmetry between tax increases and decreases on US GDP",
+    "properties": ["P.test_validity", "P.reporting"],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C3"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Bootstrap validity for the nonstandard null limits is supported only by simulation from one DGP (Gaussian errors, one drift value, fixed regressors)",
+    "concerns": ["P.test_validity", "A.gaussian"],
+    "contribution": "C2"
+   },
+   {
+    "id": "L2",
+    "text": "Nonrejection of symmetry is read as evidence of symmetry without power or equivalence analysis, and with no multiplicity control over many tests",
+    "concerns": ["P.power", "P.test_validity"],
+    "contribution": "C3"
+   },
+   {
+    "id": "L3",
+    "text": "Tables contain inconsistencies with the text (hypothesis stated as beta equal to 0 in simulation notes, a p-value of 0.0398 against a text claim of no short-run rejection, identical AIC and BIC values)",
+    "concerns": ["P.reporting"],
+    "contribution": "C3"
+   },
+   {
+    "id": "L4",
+    "text": "OLS carries an asymptotically negligible but finite-sample bias from the long-run covariance between differenced regressors and cointegration error; limit theory assumes correct specification, conditional homoskedasticity and a drift that is not near zero",
+    "concerns": ["A.correct_spec", "P.consistency"],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Monte Carlo study of the finite-sample size and size-corrected power of the standard and supplementary Wald tests when the drift of the differenced regressor is small or the shocks are sparse (as in the Romer tax series with 54 nonzero changes in 244 quarters), with heteroskedastic and non-Gaussian errors, for T from 100 to 500",
+    "structure": ["S.uncertainty"],
+    "error_source": [],
+    "uses": ["EVAL.simulation", "TEST.classical"],
+    "proves": ["P.test_validity", "P.power"],
+    "relaxes": ["A.gaussian", "A.stationary"],
+    "targets": ["E.association"],
+    "tests": ["CL3"],
+    "resolves": ["L1"]
+   },
+   {
+    "id": "Q2",
+    "text": "Prove (or give a counterexample to) first-order validity of the residual bootstrap that does not resample the differenced regressors, for the supplementary long-run Wald statistic whose null limit depends on the one-sided long-run covariance term",
+    "structure": ["S.uncertainty"],
+    "error_source": [],
+    "uses": ["COMP.asymptotic", "TEST.classical"],
+    "proves": ["P.test_validity", "P.coverage"],
+    "relaxes": [],
+    "targets": ["E.association"],
+    "tests": ["CL3"],
+    "resolves": ["L1"]
+   },
+   {
+    "id": "Q3",
+    "text": "Reanalysis of the public Romer and Romer data: recompute the OLS and 2SNARDL tables, reconcile the printed AIC and BIC, Wald statistics and p-values with the text, apply Holm correction across the reported symmetry tests, and compute the minimum detectable asymmetry in the long-run slope",
+    "structure": ["S.decision"],
+    "error_source": [],
+    "uses": ["TEST.multiplicity", "TEST.equivalence", "EVAL.descriptive"],
+    "proves": ["P.reporting", "P.power"],
+    "relaxes": [],
+    "targets": ["E.association"],
+    "tests": ["CL5"],
+    "resolves": ["L2", "L3"]
+   },
+   {
+    "id": "Q4",
+    "text": "Derive the asymptotic bias of OLS for theta induced by the one-sided long-run covariance of the differenced regressor and the cointegration error, and compare by simulation the finite-sample bias and MSE of OLS, 2SNARDL and a fully modified correction at small T",
+    "structure": ["S.estimation"],
+    "error_source": [],
+    "uses": ["COMP.asymptotic", "EVAL.simulation"],
+    "proves": ["P.consistency", "P.efficiency"],
+    "relaxes": [],
+    "targets": ["E.association"],
+    "tests": ["CL4"],
+    "resolves": ["L4"]
+   }
+  ]
+ }
+}

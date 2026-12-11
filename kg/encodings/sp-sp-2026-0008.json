@@ -1,0 +1,236 @@
+{
+ "paper_id": "sp-sp-2026-0008",
+ "doi": "10.29115/sp-2026-0008",
+ "short": "Mixed methods roadmap for building a latent construct, validated by CFA on a probability survey with outcomes mass-imputed from a 20-person nonprobability sample",
+ "reading_record": "claude/reading_records/sp-sp-2026-0008.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Exploratory sequential mixed methods procedure from literature and expert interviews to a multidimensional framework and survey items",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.latent"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.qualitative",
+    "EST.model.latent"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.unidimensional",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "Federal CIO expert interviews (restricted)",
+    "Federal AI web survey, n = 20 (restricted)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Mass imputation of survey outcomes onto the Federal Employees Viewpoint Survey to adjust a small nonprobability sample, followed by CFA on imputed outcomes",
+   "error_source": [
+    "REP.selection.nonprob",
+    "REP.integration"
+   ],
+   "structure": [
+    "S.estimation",
+    "S.latent"
+   ],
+   "regime": [
+    "R.nonprobability",
+    "R.probability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EST.model.latent"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.ignorable",
+    "A.overlap",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Federal Employees Viewpoint Survey (public)",
+    "Federal AI web survey, n = 20 (restricted)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "CFA on FEVS with mass-imputed outcomes supports the three-dimension Fluency, Adoption, Adaptation framework",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "Mass imputation onto a probability survey attenuates selection bias of the small nonprobability sample",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Text says fit supports the structure while Table 2 reports RMSEA 0.414 and 0.272",
+   "properties": [
+    "P.reporting"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Outcome model fitted on n = 20 is noisy and possibly misspecified; no variance for the imputation step is reported",
+   "concerns": [
+    "A.correct_spec",
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Selection into the small sample is assumed ignorable given demographics, and positivity fails for groups such as Asian respondents",
+   "concerns": [
+    "A.ignorable",
+    "A.overlap"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Factor structure estimated on imputed outcomes may reflect the imputation model rather than the latent construct",
+   "concerns": [
+    "A.proxy_valid",
+    "P.validity"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Show that when CFA is fitted to outcomes imputed as deterministic functions of p demographic covariates, the implied item covariance matrix has rank at most p and the fitted factor structure is recovered even with no latent construct; derive when drawing imputed values from the ordinal model restores residual variance",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.design",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation of mass-imputation estimators with donor size n = 20 against a large probability recipient: bias, RMSE and coverage of naive (treat imputed as observed) versus multiple-imputation and bootstrap variance estimators",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "EST.variance",
+    "EST.impute"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Sensitivity bounds for mass-imputation estimates when selection into the nonprobability sample depends on the latent construct beyond demographics, indexed by a selection-strength parameter",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Recompute the fit guidance from Table 2: given chi-square in the millions at a very large FEVS n, show how RMSEA and CFI scale with sample size under a fixed model misfit, and state what fit is implied for a design-weighted effective sample size",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.descriptive"
+   ],
+   "proves": [
+    "P.reporting"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": []
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "paper_id": "sp-sp-2026-0046",
+ "doi": "10.29115/sp-2026-0046",
+ "short": "Stated preference among promised monetary incentives in a Census volunteer panel: digital payments beat cash, cash linked to low income and cash use",
+ "reading_record": "claude/reading_records/sp-sp-2026-0046.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Post-pandemic vignette evidence on preferred form of $5 and $40 promised incentive, with correlates of cash preference and of payment behaviour",
+   "error_source": [
+    "REP.selection.nonprob",
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "EVAL.experiment",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.composition",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.truthful_reports",
+    "A.correct_spec",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Census Bureau Research Panel web survey, December 2024 (aggregate only)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Cash is preferred by only a small minority (6% for $5, 4% for $40) while digital gift cards and bank transfers are most preferred",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Low income is the consistent driver of cash preference",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Forms of payment used for common expenses correlate with incentive preference (cash with cash and physical gift cards, phone with digital)",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Cash is no longer king for promised incentives across subpopulations",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Unweighted volunteer panel with 33% conditional response; shares not generalisable and population range not quantified",
+   "concerns": [
+    "A.ignorable",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Hypothetical vignette answers may not match real choices or response behaviour",
+   "concerns": [
+    "A.truthful_reports",
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Many logistic models and data-driven variable retention without multiplicity control",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Worst-case and selection-ratio-indexed bounds on the population share preferring cash, given the panel volunteer step, a 33% conditional response rate and the observed 6% and 4% shares, showing how large selection would have to be to overturn the 'small minority' conclusion",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Recompute Holm and Benjamini-Hochberg adjusted significance for the family of logistic coefficients in the published Tables 5 and 6 and report which payment-behaviour associations survive; simulate the false-positive inflation from retaining a variable that is significant in any of the models",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Bound on how the preference shares change if a known fraction of vignette answers misreport the real choice (symmetric or asymmetric misclassification of stated versus actual type), tracing the break-even misclassification rate at which digital types stop dominating cash",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.truthful_reports",
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.composition"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Power and minimum detectable difference for the randomised order contrast (17% versus 14% changing their answer) with about 9,200 respondents split in two, plus an equivalence (TOST) test of no order effect",
+   "structure": [
+    "S.experiment"
+   ],
+   "error_source": [
+    "MEAS.instrument.order"
+   ],
+   "uses": [
+    "TEST.equivalence",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [
+    "A.random_assignment"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [],
+   "resolves": []
+  }
+ ]
+}

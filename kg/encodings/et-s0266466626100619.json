@@ -1,0 +1,238 @@
+{
+ "paper_id": "et-s0266466626100619",
+ "doi": "10.1017/s0266466626100619",
+ "short": "Penalized estimators as a single proximal step on a benchmark; limit laws, oracle conditions, and a modified Ridgeless benchmark for singular and nearly singular linear regression",
+ "reading_record": "claude/reading_records/et-s0266466626100619.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "General finite-sample and asymptotic theory of proximal estimators, including weak limits via epigraph convergence and necessary and sufficient oracle conditions",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [],
+   "methods": [
+    "COMP.asymptotic",
+    "THEORY"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.correct_spec"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C2",
+   "text": "Ridgeless estimand and modified Ridgeless estimator with rank-consistent thresholded design, root-n limit under singular and nearly singular designs, and oracle proximal corollaries",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification",
+    "S.estimation"
+   ],
+   "regime": [],
+   "methods": [
+    "COMP.asymptotic",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.identifying_constraint",
+    "A.homogeneous"
+   ],
+   "datasets": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Proximal estimator exists, is unique and nonexpansive for any benchmark",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Weak limits of proximal estimators follow from benchmark limit, metric and local penalty geometry",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Modified Ridgeless estimator is root-n asymptotically normal for the Ridgeless estimand in regular and singular designs, with extra drift under near singularity",
+   "properties": [
+    "P.consistency",
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Adaptive proximal estimators achieve the oracle property under regular and irregular designs",
+   "properties": [
+    "P.efficiency",
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Asymptotic results are pointwise, not uniform over data-generating processes",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Near singularity creates a nonvanishing drift and no feasible bias correction or interval is given",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Oracle efficiency requires covariance identity, homoskedastic-type score covariance and a nonsingular active block",
+   "concerns": [
+    "A.homogeneous",
+    "P.efficiency"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Threshold choice for rank recovery depends on unknown tau_n and no data-driven rule is given",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of the Example 4.4 averaged-noisy-covariate design: verify the drift term and the Gaussian limit of the modified Ridgeless estimator, and compute actual coverage of naive Wald intervals when sqrt(n)/tau_n tends to a positive constant",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Local-asymptotic bound showing the maximal risk of the proximal Adaptive Lasso over local sequences of coefficients at distance of order 1/sqrt(n) from zero, in the sense of Leeb and Potscher, and the resulting non-uniformity of its limit law",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "THEORY"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Counterexample and closed-form calculation of the covariance identity (40) when the score covariance is heteroskedastic, and a sandwich-type metric that restores oracle efficiency",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.efficiency"
+   ],
+   "relaxes": [
+    "A.homogeneous"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Monte Carlo study of the eigenvalue threshold: probability of exact rank recovery as a function of nu_n relative to sqrt(n) and tau_n, and a data-driven rule (for example a gap-based rule) with proof of the rate conditions",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ]
+  }
+ ]
+}

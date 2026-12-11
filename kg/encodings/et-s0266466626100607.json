@@ -1,0 +1,312 @@
+{
+ "paper_id": "et-s0266466626100607",
+ "doi": "10.1017/s0266466626100607",
+ "short": "Weak diffusion limits of affine Gaussian and inverse Gaussian GARCH component models and HNSV, showing limits depend on parametric scaling rates and that canonical discrete and continuous affine classes are not analogous",
+ "reading_record": "claude/reading_records/et-s0266466626100607.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "General affine GARCH component framework with weak limits under physical and risk-neutral measures via the one-step cgf, for Gaussian and inverse Gaussian innovations with distribution-invariant scaling rates",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.computation"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "THEORY"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.stationary",
+    "A.identifying_constraint"
+   ],
+   "datasets": [
+    "Parameter values estimated on S&P 500 returns and options in earlier work (published in table notes)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Characterization of all power-law-rate diffusion limits for HNSV (affine) and CEVSV (non-affine) models, showing the Heston-Nandi (2000) limit stems from rates inconsistent with Nelson (1990)",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.identifying_constraint",
+    "A.gaussian"
+   ],
+   "datasets": [
+    "Parameter values estimated on S&P 500 returns and options in earlier work (published in table notes)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Numerical and calibration evidence on option prices: Assumption 3 limit is closest to daily prices; HN limit fits OptionMetrics options like HN and worse than Heston",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.synthetic",
+    "R.aggregate"
+   ],
+   "methods": [
+    "EVAL.simulation",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [
+    "A.stationary"
+   ],
+   "datasets": [
+    "OptionMetrics option prices 1996 to 2023 (proprietary)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Gaussian and inverse Gaussian GARCH component models converge weakly to three-dimensional affine diffusions with two Brownian motions that coincide under parameter relations",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The Heston-Nandi (2000) degenerate limit arises from rates that do not preserve second-order conditional moments; the HNSV and CEVSV limit classification is complete",
+   "properties": [
+    "P.consistency",
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Limits obtained with the proposed rates give option prices closest to daily discrete-time prices",
+   "properties": [
+    "P.stability",
+    "P.generalizability"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL4",
+   "text": "The HN diffusion limit has option-fitting ability similar to the HN model",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "Canonical affine classes in discrete and continuous time are not analogous",
+   "properties": [
+    "P.consistency"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Limit variance components can be negative; Feller conditions fail and convergence is only local",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Choice of scaling rates is justified by moment preservation and one-parameter-set numerics, not uniqueness; closeness result untested over the parameter space",
+   "concerns": [
+    "A.identifying_constraint",
+    "P.generalizability"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L3",
+   "text": "Calibration comparison reports no standard errors or paired test, and parameters are re-estimated weekly",
+   "concerns": [
+    "P.test_validity",
+    "P.validity"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "Jump limit is only a candidate with no weak-convergence proof",
+   "concerns": [
+    "P.consistency"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Gap between daily and limit prices under non-monotonic kernels depends on the assumed constant scaling of the variance risk-preference parameter",
+   "concerns": [
+    "A.stationary",
+    "P.stability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Derive the order of the weak error of European call prices, C(n) minus C(limit), from a second-order expansion of the one-step cgf in tau (expected O(sqrt(tau))), and verify against the exact Fourier prices of Table 1 and Table 2 parameter sets for the Gaussian and inverse Gaussian models, including the dependence on skewness eta",
+   "structure": [
+    "S.computation"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulate the Proposition 2 limit diffusion under the Table 1 parameters and estimate the probability that the aggregate variance h_t crosses zero by horizon one year; bound it analytically from the constant loading of the second Brownian motion, and quantify the price error from using the affine characteristic function on the enlarged domain",
+   "structure": [
+    "S.computation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Prove identifiability of (kappa, sigma^2, alpha, gamma, rho, lambda) from the law of the delta1 = delta2 = 0 HNSV diffusion limit (drift, variance-of-variance function 2 alpha^2 + 4 alpha^2 gamma^2 h and return-variance covariation), and contrast with the non-identifiability of gamma and rho in the CEVSV limit of Equation 49",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q4",
+   "text": "Characterize the scalings of the variance risk-preference xi(tau) (including sqrt(tau) xi(tau) converging, footnote 17) that keep the Girsanov link, and compute the resulting daily-versus-limit price gap analytically as a function of the limiting variance ratio pi",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.stationary"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [],
+   "resolves": [
+    "L5"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Monte Carlo study of the sampling distribution of the weekly IVRMSE difference between HN and its diffusion limit using simulated option panels from the Heston-type limit, with HAC-based paired test size and power, to show whether the near-equal means in Table 3 can be distinguished",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  }
+ ]
+}
