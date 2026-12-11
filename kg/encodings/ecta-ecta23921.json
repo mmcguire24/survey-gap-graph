@@ -1,0 +1,259 @@
+{
+ "paper_id": "ecta-ecta23921",
+ "doi": "10.3982/ecta23921",
+ "short": "Perfect coalitional equilibrium in repeated games: when promises and punishments deter group deviations, and how secret transfers collapse them to the core",
+ "reading_record": "claude/reading_records/ecta-ecta23921.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Solution concept (perfect coalitional equilibrium) and coalitional minmax characterisation of supportable payoffs, including the scapegoat folk theorem",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "THEORY.game"
+   ],
+   "estimands": [],
+   "assumptions": [],
+   "datasets": [
+    "none (theory)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Structural results: stationary PCE suffice under default-independent power, strongly symmetric PCE exist only at core payoffs, and publicly versus secretly observed transfers give a folk theorem versus a higher coalitional minmax",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "THEORY.game"
+   ],
+   "estimands": [],
+   "assumptions": [],
+   "datasets": [
+    "none (theory)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Application to repeated Kelso-Crawford labor matching: wage transparency supports a wide payoff set, private wages reduce it to the core, with comparative statics on who gains",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "THEORY.game"
+   ],
+   "estimands": [],
+   "assumptions": [],
+   "datasets": [
+    "none (theory)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Every PCE gives each player at least the coalitional minmax, and every strictly coalitionally rational payoff is supportable when players are patient (vocab proposal: P.characterization, nearest P.identifiability)",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "A strongly symmetric PCE exists only if the highest symmetric payoff is a core payoff, so grim trigger in the Prisoner's Dilemma is not a PCE (vocab proposal: P.characterization, nearest P.identifiability)",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Publicly observed transfers allow a folk theorem while secret transfers raise the coalition minmax and shrink the supportable set (vocab proposal: P.characterization, nearest P.identifiability)",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "In the labor market, private wages restrict public PCE payoffs to the stage-game core while public wages support all feasible individually rational payoffs for patient players (vocab proposal: P.characterization, nearest P.identifiability)",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Perfect monitoring of blocking coalitions and of transfers inside non-secret coalitions is assumed",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Folk-type results give only existence of a discount-factor threshold, not explicit thresholds or the payoff set at fixed discount factor",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Secret-transfer collapse assumes costless one-to-one utility transfer within the blocking coalition",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Exact utility equivalence versus slight misalignment gives a discontinuity in supportable payoffs, with no quantitative version",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Compute the exact set of PCE payoffs at fixed discount factors for the Roommates Problem and for the 2x2 games in Table 2(B), by a self-generation fixed-point iteration, and report the minimal discount factor for the Figure 1 scheme (the paper states 1/2 as sufficient)",
+   "structure": [
+    "S.computation"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.game",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Prove a bound on the infimum PCE payoff at fixed discount factor as a function of the utility misalignment epsilon in the game of Table 2(B), showing how it interpolates between the common-interest value and the individual minmax",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.game"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [],
+   "resolves": [
+    "L4",
+    "L2"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Extend Theorem 5 to transfers with proportional loss: derive the coalition minmax and supportable payoff set as a function of the loss rate, and show that it recovers Theorem 4 and Theorem 5 at the two extremes",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.game"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Brute-force verification of Proposition 3 and 4 on randomly generated labor markets with concave revenue: compute the stage-game core by linear programming and check equality with the set U*, and the strong-set-order comparative statics",
+   "structure": [
+    "S.computation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "THEORY.game"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q5",
+   "text": "Analyse the scapegoat scheme when the blocking coalition's identity is observed only with noise: give a sufficient condition on the signal structure under which the folk-type payoff set of Theorem 1 survives",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "THEORY.game"
+   ],
+   "proves": [
+    "P.generalizability"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+{
+ "paper_id": "srm-v20i3-triggering-without-deceiving-an",
+ "doi": "10.18148/srm/2026.v20i3.8551",
+ "short": "Non-deceptive male identity threat survey experiment on an AmeriSpeak sample finds no first-stage or downstream effects; power and manipulation checks limit interpretation",
+ "reading_record": "claude/reading_records/srm-v20i3-triggering-without-deceiving-an.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Non-deceptive identity threat treatment (truthful negative feedback on a gendered reasoning task) tested in a pre-registered randomized survey experiment on U.S. men",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm",
+    "TEST.permutation"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "The American Social Survey wave 11 / AmeriSpeak (public replication data)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Design lessons: need for power and credible manipulation checks to separate manipulation failure from rejection of theory",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "THEORY.design"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [],
+   "datasets": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "No evidence that the treatment changed importance of male identity, overall or in four pre-registered subgroups",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "No evidence of downstream effects on attitudes toward transgender people and ethnic and partisan groups",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Study could detect effects of 0.235–0.272 control SD, so subtler effects are not ruled out",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Restricting to men answering incorrectly identifies the effect of negative feedback because assignment cannot affect performance",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Low power relative to plausible effect sizes; null not distinguishable from small effects",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Single identity-importance item serves as only manipulation check or first stage",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Many one-tailed outcome and subgroup tests without stated multiplicity control",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Effects are local to low performers on a very difficult task and one population",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Equivalence test bounds: given n = 413 and typical outcome SD, derive the smallest equivalence margin (in control SD) at which a TOST on the Lin-adjusted estimate has 80% power, and the power curve of the reported design",
+   "structure": [
+    "S.experiment"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation of Lin-adjusted OLS with 13 covariates and interactions at n near 400: bias, HC1/HC2/HC3 interval coverage and randomization-inference size",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.permutation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  },
+  {
+   "id": "Q3",
+   "text": "Familywise error and power of five one-tailed outcome tests across five subgroups under Holm versus unadjusted testing, given correlated thermometer outcomes",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.multiplicity"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Bound on the effect of identity threat on downstream outcomes when the first stage is weak or null: Anderson-Rubin confidence set versus Wald ratio, as a function of first-stage strength",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.iv"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Power of a variance-ratio or quantile test for offsetting heterogeneous effects (some men more, some less committed) that yield a null average effect",
+   "structure": [
+    "S.experiment"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.permutation"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": []
+  }
+ ]
+}

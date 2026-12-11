@@ -1,0 +1,299 @@
+{
+ "paper_id": "srm-v20i3-dealing-with-inconclusive-findin",
+ "doi": "10.18148/srm/2026.v20i3.8543",
+ "short": "Two experiments show plain-language question translations did not raise comprehensibility or response quality; expert follow-up used to locate the cause",
+ "reading_record": "claude/reading_records/srm-v20i3-dealing-with-inconclusive-findin.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Web experiment comparing plain-language and standard-language versions of 15 questions on satisficing indicators and probed comprehensibility",
+   "error_source": [
+    "MEAS.instrument",
+    "MEAS.instrument.evaluation"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.cardinal_scale"
+   ],
+   "datasets": [
+    "GESIS plain language web experiment Study I, N = 3256 (public, GESIS Data Archive)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Expert review follow-up (27 experts) with ratings, pairwise comparison and comparability judgments to diagnose whether a null result stems from participants, measure or stimuli",
+   "error_source": [
+    "MEAS.instrument.evaluation",
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.cognitive",
+    "EVAL.translation"
+   ],
+   "estimands": [
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.proxy_valid",
+    "A.invariance"
+   ],
+   "datasets": [
+    "GESIS plain language expert survey Study II, 27 experts (public, GESIS Data Archive)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Plain-language versions did not improve comprehensibility of respondents compared with standard language",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Plain language lowered response quality for some items (more midpoint responding, longer response times)",
+   "properties": [
+    "P.validity",
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The null in comprehensibility is due to the stimuli and not to participant selection or the measure",
+   "properties": [
+    "P.validity",
+    "P.power"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Plain-language and standard-language items measure the same construct for most items",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Absence of significant differences is read as equivalence, with no equivalence test or power analysis; expert subsamples of n = 9 in the pairwise parts",
+   "concerns": [
+    "P.power"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Item-wise tests across 15 items and several indicators with no multiplicity control or stated test",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Comprehensibility ratings near the scale ceiling and treated as interval means; probe is self-reported",
+   "concerns": [
+    "A.cardinal_scale",
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Item means differ between versions while experts judge them comparable, so construct invariance across versions is not established; wording, structure and layout changes are confounded",
+   "concerns": [
+    "A.invariance"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L5",
+   "text": "Mediation from comprehensibility to response quality is asserted but not tested; the stimuli explanation is reached only by elimination",
+   "concerns": [
+    "P.causal"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L6",
+   "text": "Nonprobability panel with quotas; results not generalizable and participation rate not comparable to probability samples",
+   "concerns": [
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Equivalence tests (TOST) on the item-level comprehensibility index in Study I and II public data: for what equivalence margin on the 7-point scale can PL and SL be declared equivalent, and which items fail",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "uses": [
+    "TEST.equivalence"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1",
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q2",
+   "text": "Power and minimum detectable effect of the Study II Part I design (about half of 27 experts per arm per item, 10 of 15 items each) and of the n = 9 pairwise subsamples, by simulation using the published item means and plausible standard deviations",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "THEORY.design"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "text": "Reanalysis of the public Study I data with Benjamini-Hochberg and Holm correction over 15 items and the satisficing indicators: how many of the reported significant differences in midpoint, extreme and time survive",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "TEST.multiplicity",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ]
+  },
+  {
+   "id": "Q4",
+   "text": "Ordinal (cumulative-logit) and ceiling-aware reanalysis of the 7-point comprehensibility probe against the mean-difference test, with a simulation of how ceiling compression of a true latent gap reduces detected differences",
+   "structure": [
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.model.glm",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.cardinal_scale"
+   ],
+   "targets": [
+    "E.effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ]
+  },
+  {
+   "id": "Q5",
+   "text": "Item-level mediation check: across the 15 items, regress the PL minus SL gap in midpoint share and response time on the PL minus SL comprehensibility gap using Table 1 and the public data, with a bootstrap interval, and bound the indirect effect when comprehension is measured with error",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "MEAS.instrument.evaluation"
+   ],
+   "uses": [
+    "EVAL.descriptive",
+    "EST.partialid"
+   ],
+   "proves": [],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L5"
+   ]
+  }
+ ]
+}
