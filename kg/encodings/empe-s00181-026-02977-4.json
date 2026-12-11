@@ -1,0 +1,252 @@
+{
+ "paper_id": "empe-s00181-026-02977-4",
+ "doi": "10.1007/s00181-026-02977-4",
+ "short": "Quantile panel unit root test with common factors applied to emerging-market real interest rates: unit root rejected at low and median quantiles, not at upper quantiles",
+ "reading_record": "claude/reading_records/empe-s00181-026-02977-4.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Application of the quantile CIPS panel unit root test with a common factor to 14 emerging-market real, nominal and inflation series, showing state-dependent persistence and a G7 comparison",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "EST.model.timeseries",
+    "TEST.classical"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.ts_stationary"
+   ],
+   "datasets": [
+    "IMF International Financial Statistics monthly nominal rates and CPI, 14 emerging markets and G7, 2000-2024 (public source)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Real rates mean-revert at lower and median quantiles but the unit root is not rejected at upper quantiles",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Inflation is stationary across the whole distribution",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Regime dependence of real rates is transmitted through the nominal rate rather than inflation",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Mean-based panel tests give overly strong evidence of stationarity because tranquil observations dominate",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Upper-tail regime dependence is far less pronounced in developed economies than in emerging markets",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "One common factor assumed; real and nominal factors correlate at 0.99 and the number of factors is not tested",
+   "concerns": [
+    "A.strong_id"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Non-rejection at upper quantiles is read as regime persistence without power analysis; the QAR coefficient is not shown to match persistence of a stress regime",
+   "concerns": [
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Text and tables disagree for several countries and quantiles, and G7 table has sign and star problems; Fig. 2 caption cites the wrong equation",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Nine dependent quantile tests per series with no joint treatment; data and code only on request",
+   "concerns": [
+    "P.test_validity",
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Series are treated as measured without error and construction of the real rate (nominal rate type, inflation annualisation) is not documented",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Size and power of the truncated quantile CIPS test when the observed panel is a set of area-level survey estimates, y_it = x_it + e_it, where x_it follows the paper's CADF model with a common factor and e_it is sampling error with design-based variance and rotating-panel serial correlation. Simulation design: vary the sampling-to-signal variance ratio, the overlap-induced MA/AR error correlation, rho in {0.9, 1}, N and T, and tau in {0.1, 0.5, 0.9}; measure rejection rates under the unit-root null and a stationary alternative, and evaluate an errors-in-variables corrected statistic that subtracts the known sampling variance.",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "MEAS"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.truthful_reports",
+    "A.known_sampling_variance"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [],
+   "resolves": [
+    "L5"
+   ],
+   "stakes": "Quantile CIPS is a candidate tool for checking whether survey-based small-area or regional series (labour force, price indices) are mean-reverting, but the paper treats series as exact; if sampling error shifts the upper-quantile statistic the way noise attenuates rho, rejections like the real-rate CIPS(0.1) of − 2.595 would be unreliable in survey series. (vocab proposal: sampling error in published series, nearest MEAS)",
+   "known": "Noise in a unit-root series biases ADF tests toward over-rejection (Schwert 1989; Pantula 1991 on MA roots) and survey-error models for rotating panels exist (Scott and Smith 1974; Tiller 1992), but quantile panel unit root tests with a common factor under design-based sampling error have not been studied."
+  },
+  {
+   "id": "Q2",
+   "text": "Mapping between regime persistence and the quantile AR coefficient rho(tau): simulate a two-regime Markov-switching or threshold AR(1) with a high-rate state of persistence 1 and a low-rate state of persistence below 1, with heavy-tailed innovations, and show for which switching probabilities and sample sizes the quantile CADF at tau = 0.9 rejects, fails to reject, or recovers the stress-state coefficient; compare with a linear AR(1) with level-dependent volatility, which has a non-constant rho(tau) without any persistence change.",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "TEST.specification"
+   ],
+   "proves": [
+    "P.power"
+   ],
+   "relaxes": [
+    "A.ts_stationary"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1",
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The headline reading that upper-quantile non-rejection (real-rate CIPS(0.9) of − 0.605, p 0.999) means stress episodes are more durable than average dynamics suggest changes if the same pattern arises from a stationary process with state-dependent volatility or from low power.",
+   "known": "Koenker and Xiao (2004) define the QAR(1) coefficient as a local conditional-quantile object and Yang et al. (2022) report size and power under their own DGPs; the link to regime-switching persistence is not worked out."
+  },
+  {
+   "id": "Q3",
+   "text": "Closed-form or numerical characterisation of the conditional-quantile persistence of a difference y = n - pi of a unit-root-like nominal series n and a stationary inflation series pi with dependence between them (Gaussian copula or comonotonic case), showing when rho_y(tau) at high tau equals rho_n(tau), and when it does not, with a simulation check using the paper's nine quantiles.",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "THEORY",
+    "EST.model.timeseries"
+   ],
+   "proves": [
+    "P.characterization"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [],
+   "stakes": "The conclusion that real-rate regime dependence is driven by nominal rates (nominal CIPS(0.9) of 0.107 versus inflation − 2.738) rests on comparing rows; if quantiles of a difference do not inherit those of the components, the attribution does not follow.",
+   "known": "Quantiles are not additive (Koenker 2005 on comonotonic additivity only); decomposition of quantile-process persistence across components of a sum has not been given."
+  },
+  {
+   "id": "Q4",
+   "text": "Sensitivity of truncated quantile CIPS size and power at tau = 0.9 to two or three common factors and heterogeneous loadings with N = 14 and monthly T, using cross-sectional averages as proxies versus a PANIC-type estimated-factor version; DGP with factors resembling a US-rate factor, a dollar factor and a risk factor, measuring rejection frequencies under the unit-root null.",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EVAL.simulation",
+    "EST.model.factor"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.strong_id"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The real-rate factor correlates 0.64 with the Fed funds rate, 0.53 with the USD index and 0.20 with VIX, suggesting several drivers; if one cross-sectional-average proxy leaves residual dependence, the upper-quantile non-rejections of Table 3 could reflect size distortion rather than persistence.",
+   "known": "Pesaran (2007) and Yang et al. (2022) assume one factor; multi-factor extensions exist for mean-based tests (Pesaran, Smith and Yamagata 2013; Bai and Ng 2004), not for the quantile CIPS."
+  }
+ ]
+}

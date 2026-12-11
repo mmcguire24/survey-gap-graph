@@ -1,0 +1,293 @@
+{
+ "paper_id": "joe-jeconom-2026-106341",
+ "doi": "10.1016/j.jeconom.2026.106341",
+ "short": "CUSUM and FLUC real-time monitoring of IVX moment conditions for return predictability, with FPR control under unknown persistence and nonstationary volatility",
+ "reading_record": "claude/reading_records/joe-jeconom-2026-106341.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "CUSUM-type (M_t) and FLUC-type (W_t) sequential IVX statistics with boundaries rescaled by an estimated variance profile, giving asymptotic FPR at most alpha for weak, moderate and strong persistence under time-varying volatility and endogeneity",
+   "error_source": [],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "EST.model.timeseries",
+    "TEST.specification"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.ts_stationary"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C2",
+   "text": "Locally standardised CUSUM statistic using a left-sided kernel variance estimator with cross-validated bandwidth, pivotal against the homoskedastic Chu et al. boundary",
+   "error_source": [],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "EST.variance.robust",
+    "EST.model.timeseries"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.ts_stationary"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C3",
+   "text": "Simulation comparison with MAX and SEQ of Harvey et al. 2021 and pseudo real-time application to S&P 500 equity premium with monthly predictors, 1965-2024",
+   "error_source": [],
+   "structure": [
+    "S.decision"
+   ],
+   "regime": [
+    "R.timeseries",
+    "R.synthetic"
+   ],
+   "methods": [
+    "EVAL.simulation",
+    "EVAL.forecast"
+   ],
+   "estimands": [
+    "E.prediction"
+   ],
+   "assumptions": [],
+   "datasets": [
+    "Welch-Goyal / Goyal et al. 2024 monthly equity premium dataset (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Variance-profile boundaries yield asymptotic false positive rate at most alpha for weak, moderate and strong persistence under nonstationary volatility",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "CUSUM procedures control FPR well across the simulated volatility paths and detect predictability earlier than MAX and SEQ",
+   "properties": [
+    "P.power",
+    "P.coverage"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL3",
+   "text": "Re-initialising the recursive mean removes the effect of training-period predictability on the CUSUM statistic with little power loss for k = 12",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "The standardised statistic has a limit invariant to heteroskedasticity and persistence class",
+   "properties": [
+    "P.coverage"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Equity premium predictability is episodic, detected for several predictors in specific windows",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No predictability in the training period is assumed; violations inflate FPR of FLUC and of CUSUM for a unit-root predictor",
+   "concerns": [
+    "A.ts_stationary"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Multivariate monitoring requires equal variance profiles and constant correlation; only Bonferroni is suggested",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "The smoothed-profile procedure has FPR well above the nominal level after an upward volatility shift in the monitoring period, despite a consistency lemma",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Application monitors many predictors at about 10% FPR each without multiplicity control across predictors",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L5",
+   "text": "Abstract states well-controlled FPR across volatility paths while text reports liberal FLUC and over-sized M-tilde-pi and CUSUM under some DGPs; Proposition 1 bound versus simulated size",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L6",
+   "text": "Martingale-difference errors with no serial correlation in y_t; finite-horizon critical values come from a T=1000 response surface",
+   "concerns": [
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Transfer to repeated survey estimates: monitoring whether a lagged auxiliary indicator (administrative or high-frequency, persistent and endogenous) begins to predict month-to-month changes in a rotating-panel survey estimate. Show how M_t's variance-profile boundary fails when the estimate's sampling error is MA(k) from sample overlap and has a deterministic variance profile from changing sample sizes, and derive a long-run-variance-corrected boundary with FPR at most alpha. Deliverable: theorem on the limit of M_t under MA(k) errors plus a simulation (rotation-group overlap of 3/4 as in a 4-8-4 design, varying overlap, sample-size path, rho in {1, 0.9}; measure FPR curve and detection delay).",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance.robust",
+    "EST.variance",
+    "EST.model.timeseries"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L6"
+   ],
+   "stakes": "The FPR guarantee of Propositions 1 and 2 rests on a martingale-difference u_t; with overlapping-sample survey errors the nominal alpha would not hold and episodes could be falsely signalled, which would change the transfer of the method to survey nowcasting. (vocab proposal: rotating-panel sampling error source, nearest REP.integration)",
+   "known": "HAC / long-run variance corrections are standard (Newey and West 1987; Andrews 1991) and survey time-series models handle rotation-group autocorrelation (Scott and Smith 1974; Tiller 1992); their use inside an IVX CUSUM monitoring boundary with a variance profile has not been worked out."
+  },
+  {
+   "id": "Q2",
+   "text": "Decision rule for the re-initialisation length k of the recursive mean in M_t under a unit-root predictor: derive the limiting offset (the recursively demeaned term b_J^rec) as a function of k and the location and size of a training-period episode, and the k that maximises detection power subject to FPR at most alpha. Deliverable: closed-form size and power expressions for local alternatives plus a simulation over episode location, beta*, k in {0, 6, 12, 24}.",
+   "structure": [
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.power"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL3 reports that k = 12 restores most power but only k = 0, 6 and 12 are explored; under DGP7 with rho = 1 the FPR exceeds the nominal 20% about half way through the monitoring period, so the choice of k decides whether the unit-root case is controlled.",
+   "known": "The paper gives the limit offset in Lemma 4 and Remark 11 and notes re-initialisation, but no optimality or data-driven rule for k; change-point-robust CUSUM mean estimation (Ploberger and Kramer 1992) does not cover IVX statistics."
+  },
+  {
+   "id": "Q3",
+   "text": "Exact or tight crossing bound for the multivariate monitoring statistic with k predictors whose limiting Gaussian processes have different variance profiles and time-varying correlation, using a local standardisation by the estimated covariance matrix and a chi-square boundary (Chu et al. multivariate); compare with Bonferroni on FPR and detection delay. Deliverable: theorem plus a simulation with k = 2, 5, 10 predictors of one persistence class.",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance.robust",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.efficiency"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L2",
+    "L4"
+   ],
+   "stakes": "The application runs about 30 candidate predictors one at a time, each at about 10% FPR, and Bonferroni across them would shrink the detected windows (ltr, dfy, corpr, tms); a joint bound changes which windows survive.",
+   "known": "Homoskedastic multivariate boundaries exist (Inoue and Rossi 2005); the paper states Lemmas 2 and 3 do not extend under unequal variance profiles and leaves it open; no tight joint bound is known to us."
+  },
+  {
+   "id": "Q4",
+   "text": "Size distortion of the smoothed-profile procedure M-tilde-pi under an upward volatility shift in the monitoring period: derive the bias of the left-sided kernel profile estimate at a smooth transition (as a function of bandwidth h, transition speed and breakpoint) and the resulting FPR inflation, and propose a corrected boundary (for example a lagged-bandwidth inflation factor). Deliverable: first-order expansion plus a simulation on DGP3-type paths varying h in [6, 30], speed, and break size.",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.asymptotic",
+    "EST.variance.robust",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3",
+    "L5"
+   ],
+   "stakes": "The paper reports M-tilde-pi has FPR well in excess of 0.2 by the end of monitoring under DGP3 although Lemma 5 gives consistency; this decides whether M-tilde-pi, the earliest detector in the application, can be used with the claimed FPR.",
+   "known": "Left-sided kernel volatility estimates lag abrupt changes (Astill et al. 2023 use the same cross-validation); a boundary correction for monitoring FPR is not given in the paper."
+  }
+ ]
+}

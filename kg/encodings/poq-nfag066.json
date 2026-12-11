@@ -1,0 +1,251 @@
+{
+ "paper_id": "poq-nfag066",
+ "doi": "10.1093/poq/nfag066",
+ "short": "Candidate-choice conjoints in the US, Poland and South Korea relate six democratic-orientation scales to resistance to antidemocratic candidates; support for liberal democracy is the most consistent predictor",
+ "reading_record": "claude/reading_records/poq-nfag066.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Systematic preregistered comparison of six political-culture measures as moderators of pro- versus antidemocratic candidate choice in three nonprobability online samples, with cross-party and cross-ideology tests",
+   "error_source": [
+    "REP.selection.nonprob",
+    "MEAS.instrument.crosscultural"
+   ],
+   "structure": [
+    "S.experiment"
+   ],
+   "regime": [
+    "R.nonprobability"
+   ],
+   "methods": [
+    "EVAL.experiment",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association",
+    "E.effect"
+   ],
+   "assumptions": [
+    "A.random_assignment",
+    "A.invariance",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Claassen 2025 conjoint surveys, US/Poland/South Korea, Savanta (public replication data)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Support for liberal democracy is the political-culture measure most consistently associated with choosing the prodemocratic candidate, positive in every country-specific ATME and significant in 11 of 12 tests",
+   "properties": [
+    "P.generalizability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The association persists in cross-party and cross-ideology choices, about 1.9 to 11.8 percentage points per SD across party lines",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Institutional trust shows no association and this is not due to poor measurement",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "The liberal-democracy result is not reducible to scale items overlapping the conjoint treatments",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Opt-in quota samples analyzed unweighted; no response rate or selection model",
+   "concerns": [
+    "P.generalizability",
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Culture measures are observational scale scores treated as error-free and comparable across languages; correlated controls may bias comparisons between measures",
+   "concerns": [
+    "A.invariance",
+    "A.unidimensional",
+    "P.validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Ranking of measures rests on comparing significance patterns across countries and scenarios without a joint test or rank uncertainty",
+   "concerns": [
+    "P.test_validity"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Item overlap between the liberal-democracy scale and treatments handled only by non-preregistered item deletion",
+   "concerns": [
+    "P.validity",
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "ATME for a culture scale with classical measurement error when controls include correlated, differently reliable culture measures: closed form for the probability limit (attenuation plus leakage of the other measures' true traits), and a simulation with correlated latent traits (correlation 0.5 to 0.7), reliabilities varied from 0.7 to 0.95, a conjoint with 12 paired tasks, measuring how often the measure with the strongest true moderation is also the one with the largest estimated ATME, before and after correction with latent-variable or reliability-corrected scores",
+   "structure": [
+    "S.estimation",
+    "S.latent"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.model.latent"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.validity"
+   ],
+   "relaxes": [
+    "A.unidimensional",
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1",
+    "CL3"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "CL1 singles out support for liberal democracy among six measures and CL3 concludes institutional trust has no association because its scale is highly reliable; if reliabilities and cross-correlations differ, the ordering and the trust null can change.",
+   "known": "Attenuation and residual confounding from a mismeasured covariate with correlated controls are standard (Carroll et al. 2006; Greenland 1980); their effect on the ranking of competing moderators in conjoint ATMEs (Bansak 2021) has not been worked out."
+  },
+  {
+   "id": "Q2",
+   "text": "Bias of the population ATME from an unweighted quota sample when selection depends on an unobserved trait U that correlates with the culture measure and modifies the candidate-attribute effect: derive the bias as a function of selection strength and Cov(U, Z), show when the conditional slope is unaffected (selection on Z only), and give a sensitivity bound on the population ATME",
+   "structure": [
+    "S.identification",
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.selection.nonprob"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.weight.calibration"
+   ],
+   "proves": [
+    "P.generalizability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The 11 of 12 significant liberal-democracy ATMEs come from unweighted opt-in samples with older respondents under-represented (25 percent vs 33-34 percent in Poland and South Korea); the size of CL1's cross-country consistency depends on whether selection modifies the effect.",
+   "known": "Randomized-experiment effects transport to a target population under effect-modifier reweighting (Stuart et al. 2011; Egami and Hartman 2023); the version for moderation slopes of a nonrandomized covariate in opt-in conjoints is not derived."
+  },
+  {
+   "id": "Q3",
+   "text": "Effect of non-invariant loadings across English, Polish and Korean versions of the seven-item liberal-democracy scale on SD-standardized ATMEs compared across countries: derive the standardized slope as a function of loading ratios and residual variances, and run a simulation (three groups, loadings varied by 0 to 0.3, intercept shifts, single-item overlap with the treatment) showing when country ranks of ATMEs flip, with a partial-invariance latent-variable alternative",
+   "structure": [
+    "S.latent",
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.instrument.crosscultural"
+   ],
+   "uses": [
+    "EST.model.latent",
+    "TEST.specification"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.invariance"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1",
+    "CL4"
+   ],
+   "resolves": [
+    "L2",
+    "L4"
+   ],
+   "stakes": "CL1 claims consistent effects across three countries read from within-country standardized scales; if loadings differ, equal SD slopes do not mean equal effects and the cross-country consistency is not established.",
+   "known": "Multigroup CFA and partial invariance are established (Meredith 1993; Davidov et al. 2014); their consequence for standardized moderation slopes in conjoint ATMEs is not reported in the paper."
+  },
+  {
+   "id": "Q4",
+   "text": "Simultaneous confidence set for the rank of the six measures' ATMEs within each country and scenario, by respondent-level (cluster) bootstrap of the jointly estimated ATME vector, and a test of equality of the liberal-democracy ATME against the next-largest measure",
+   "structure": [
+    "S.uncertainty",
+    "S.decision"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "TEST.classical"
+   ],
+   "proves": [
+    "P.test_validity",
+    "P.coverage"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "CL1 says support for liberal democracy stands out because it is significant in 11 of 12 tests while others are significant in fewer; a rank confidence set shows whether it is distinguishable from democracy-autocracy preference, whose bivariate coefficients are 0.021, 0.030 and 0.078.",
+   "known": "Inference on ranks is established (Mogstad, Romano, Shaikh and Wilhelm 2024) and the difference between significant and not significant is not itself significant (Gelman and Stern 2006); not applied to conjoint ATME comparisons in this paper."
+  }
+ ]
+}

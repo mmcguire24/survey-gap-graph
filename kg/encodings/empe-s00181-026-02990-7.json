@@ -1,0 +1,309 @@
+{
+ "paper_id": "empe-s00181-026-02990-7",
+ "doi": "10.1007/s00181-026-02990-7",
+ "short": "Bargaining-power-conditioned association of bilateral FDI with the absolute log GDP gap, with a Nash bargaining theory and GATT-based power proxies",
+ "reading_record": "claude/reading_records/empe-s00181-026-02990-7.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Neoclassical growth model with recursive Nash bargaining giving a threshold of North bargaining power for gap narrowing",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "THEORY.game"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.correct_spec"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C2",
+   "text": "Directional dyadic bargaining-power proxies from residuals of GATT Torquay request, offer and agreement regressions, externally validated on UN votes and import shares",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.latent"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "GATT Torquay Round declassified records (Bagwell et al. 2020)"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Panel evidence with OLS, predicted-FDI IV and sup-Wald tests that the FDI-GDP-gap association depends on bargaining power",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.panel",
+    "EST.iv",
+    "EST.variance.robust"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.exclusion",
+    "A.unconfounded",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "ITC Investment Map bilateral FDI 2000-2020 (public)",
+    "World Development Indicators (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "There is a North bargaining-power threshold above which FDI does not narrow the relative income gap",
+   "properties": [
+    "P.characterization"
+   ],
+   "evidence": "proof",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "FDI is associated with a smaller aggregate GDP gap when host bargaining power is relatively stronger, attenuated when weaker",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL3",
+   "text": "Torquay-based power measures are valid modern proxies of bargaining position",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "A constant FDI slope is rejected by search-adjusted sup-Wald tests for all three power measures",
+   "properties": [
+    "P.test_validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL5",
+   "text": "The predicted-FDI instrument is strong and not tied to pre-sample gap changes",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Power is a residual proxy from 1950-1951 negotiations applied to 2000-2020 flows, with dichotomization at median or mean",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Instrument is the in-sample fitted value of fixed effects estimated on the same FDI, and exclusion is only supported by a placebo",
+   "concerns": [
+    "A.exclusion",
+    "A.strong_id"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L3",
+   "text": "Standard errors cluster by source-year and host-year with 37 countries and time-invariant dyadic Power; within-dyad dependence is ignored",
+   "concerns": [
+    "A.independent_units"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L4",
+   "text": "Regime story differs between OLS (Power=1 effect near zero) and IV (Power=1 effect still significantly negative); one-sided tests address the wrong contrast",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L5",
+   "text": "Absolute-gap outcome with source-year and host-year fixed effects, theory covers only North-to-South flows while sample includes all ordered dyads",
+   "concerns": [
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Bias and size of the FDI and interaction coefficients in a regression of |log GDP_i - log GDP_j| on ln(1+FDI), Power and their interaction with source-year and host-year fixed effects, in a simulation where FDI has zero effect on GDP but follows a gravity equation in country size, with Power correlated with size residuals; vary the number of countries (37 to 100), years, and the share of dyads with sign changes in the log ratio; measure bias and rejection rates of beta1 and beta3",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.panel",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L5"
+   ],
+   "stakes": "The headline OLS Power=0 effects of - 0.042 to - 0.034 and the interaction 0.035 (SE 0.009) support CL2; if the absolute-value outcome with fixed effects produces spurious FDI slopes under a null DGP, the sign pattern is not evidence of a bargaining channel.",
+   "known": "The absolute-value nonlinearity under additive two-way fixed effects is not treated in the paper; gravity-model regressions with multilateral-resistance fixed effects are standard (Anderson and van Wincoop 2003; Santos Silva and Tenreyro 2006)."
+  },
+  {
+   "id": "Q2",
+   "text": "Finite-sample bias of 2SLS when the excluded instrument is the in-sample fitted value of ln(1+FDI) on source-year, host-year and dyad fixed effects (Eq. 3) and the first-stage F is large: derive the bias as a function of the ratio of fixed-effect parameters to observations and compare with a leave-one-out (JIVE or split-sample) instrument in a simulation with a known zero true effect and OLS-like confounding",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.iv",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.strong_id"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL5"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The 2SLS FDI effect of - 0.163 is several times the OLS - 0.037 and the Kleibergen-Paap F of 73.99 is read as strength; if own-observation overfitting drives the gap, the IV magnitudes and the claim of unlikely weak identification change.",
+   "known": "Many-instrument and own-observation bias of in-sample fitted instruments is established (Bekker 1994; Angrist, Imbens and Krueger 1999); its size for a fixed-effect fitted instrument in dyadic panels is not reported in the paper."
+  },
+  {
+   "id": "Q3",
+   "text": "Coverage of the 95% intervals for the interaction coefficient under two-way clustering by source-year and host-year versus dyad, source-country, host-country and multiway or wild-bootstrap inference, in a simulation of a 37-country directed dyadic panel of 21 years with time-invariant dyadic Power and country-level and dyad-level persistent errors; vary the dyad error persistence",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.variance.robust"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "Significance of the interaction (0.035 with SE 0.009 for Power R1; p value 0.070 for continuous Power O) and the sup-Wald rejections rest on source-year and host-year clustering; if coverage falls well below 95%, CL4 and the stated interaction significance weaken.",
+   "known": "Multiway and dyadic-robust inference is established (Cameron, Gelbach and Miller 2011; Aronow, Samii and Assenova 2015); its coverage in this fixed-effects, time-invariant-moderator design is not shown."
+  },
+  {
+   "id": "Q4",
+   "text": "Transfer question: closed-form bias of the interaction coefficient and of the two group-specific effects when the effect modifier is a median-dichotomized noisy proxy of a latent continuous modifier, with a correction using a validation subsample, for survey estimates of treatment-effect heterogeneity by a group indicator measured with classification error (for example an imputed or self-reported domain); include a simulation with unequal survey weights",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.instrument",
+    "REP.integration"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.weight"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.no_classification_error",
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The paper's Power=0 versus Power=1 contrast (OLS - 0.037 versus - 0.002 for Power R1) is built from median-dichotomized residual proxies; if misclassification attenuates the interaction, the regime gap and CL3 are understated, and the same correction would improve survey subgroup-effect estimates.",
+   "known": "Misclassification of a binary effect modifier and its bias are known in epidemiology (Buonaccorsi 2010; Carroll et al. 2006); the weighted survey case with proxy-derived domains is not covered in the paper."
+  }
+ ]
+}

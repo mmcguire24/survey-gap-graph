@@ -1,0 +1,265 @@
+{
+ "paper_id": "obes-obes-70140",
+ "doi": "10.1111/obes.70140",
+ "short": "Behavioural NK model comparing Kalman-filter imperfect-information rational expectations with boundedly rational learners, estimated by Bayesian methods on US data",
+ "reading_record": "claude/reading_records/obes-obes-70140.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Informational consistency: rational agents, boundedly rational agents and the econometrician share one imperfect-information set, with rational agents learning by Kalman filter",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.latent"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "EST.model.timeseries",
+    "COMP.mcmc"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.ts_stationary",
+    "A.gaussian"
+   ],
+   "datasets": [
+    "US GDP growth, GDP deflator inflation and federal funds rate, FRED, 1984:1-2008:2 (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Bayesian likelihood race between pure and composite RE and BR models with estimated shares of rational households and firms",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "EST.model.timeseries",
+    "COMP.mcmc",
+    "TEST.specification"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.ts_stationary",
+    "A.strong_id"
+   ],
+   "datasets": [
+    "US GDP growth, GDP deflator inflation and federal funds rate, FRED, 1984:1-2008:2 (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "RE with imperfect information outperforms pure BR and RE with perfect information in marginal likelihood",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL2",
+   "text": "The composite RE(II)-BR(AU) model fits best and the data support estimated shares of rational and boundedly rational agents",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Kalman-filter learning and heuristic learning generate endogenous persistence without habit formation or price indexation",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Rankings are robust across sample, sampler, criterion, inflation measure and policy rule",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "citation",
+   "status": "asserted",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Bayes factors rest on the modified harmonic-mean marginal likelihood without numerical standard errors, and the printed log10 Bayes factors do not match the Table 5 marginal likelihoods or the text",
+   "concerns": [
+    "P.reporting",
+    "P.test_validity"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L2",
+   "text": "Only local identification diagnostics; shares of rational agents are weakly pinned (n_f interval [0.00:0.51]) and II may be observationally close to BR with persistent shocks",
+   "concerns": [
+    "P.identifiability",
+    "A.strong_id"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L3",
+   "text": "Observed GDP and inflation enter with i.i.d. measurement error and final-vintage data; no serially correlated sampling error or revisions",
+   "concerns": [
+    "A.gaussian",
+    "A.ts_stationary"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Fixed exogenous shares, linearisation and point expectations in a stable sample limit generality",
+   "concerns": [
+    "A.ts_stationary",
+    "P.generalizability"
+   ],
+   "contribution": "C2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Monte Carlo study of model-selection accuracy: simulate the three observables from the composite RE(II)-BR(AU) model at the Table 5 posterior means (and alternately from pure RE(II) and pure BR(AU)), with the sample length of the paper, estimate all five models by MH, and compare the modified harmonic-mean log marginal likelihood against bridge sampling and SMC evidence. Measure the frequency of selecting the true model, the bias and Monte Carlo spread of the log Bayes factor, and how the spread changes with prior width on n_h, n_f, lambda and omega.",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "COMP.mcmc",
+    "EST.model.timeseries",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.test_validity"
+   ],
+   "relaxes": [],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1",
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The ranking of RE(II) over pure BR (log10 BF 1.56 and 1.03) and the posterior probability of 1.0000 for the composite RE(II)-BR(AU) are the paper's main finding; if harmonic-mean error or prior width can reverse the order, CL1 does not stand.",
+   "known": "The harmonic-mean estimator is known to be unstable (Neal 1994; Pajor 2017) and bridge sampling is the usual remedy (Meng and Wong 1996); how often it misranks RE(II) and BR(AU) learning models of this class is not shown in the paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Characterisation of observational equivalence among pure RE(II), pure BR(AU) and composite models at the three-observable level: derive the spectral density or VARMA representation of the three observables under each model, and determine whether a parameter point of RE(II) with different shock persistence and volatility reproduces the second moments of a BR(AU) or composite point, then give the rank condition for n_h and n_f to be globally identified. Verify numerically by profiling the likelihood on a grid over n_f.",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.model.timeseries",
+    "COMP.asymptotic"
+   ],
+   "proves": [
+    "P.identifiability",
+    "P.characterization"
+   ],
+   "relaxes": [
+    "A.strong_id"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The claim of estimated proportions of rational and boundedly rational agents (n_f = 0.16[0.00:0.51] under II) depends on n_f being identified; if an RE(II) point with other shock parameters matches the moments, the composite share is not a finding.",
+   "known": "Local identification checks via the Jacobian rank are standard (Iskrev 2010) and global conditions exist for linear rational-expectations models (Komunjer and Ng 2011); the paper reports local diagnostics only (Appendix H) and does not cover the II models with learning gains."
+  },
+  {
+   "id": "Q3",
+   "text": "Transfer to survey time series: derive how the Kalman gain, filtered shock estimates and the estimated learning parameter change when the measurement errors on output and inflation, treated here as i.i.d., are replaced by sampling errors that are serially correlated through rotating-panel overlap (AR(1) or MA structure as in repeated-survey state-space models). Show the augmented-state filter that restores consistency and run a simulation varying overlap fraction, sampling-error variance and the ratio to shock variance, measuring bias of the learning gain and of rational shares.",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.model.timeseries",
+    "EST.variance"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.prediction"
+   ],
+   "tests": [],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The imperfect-information gain and the share estimates (n_h = 0.95[0.92:0.97]) use i.i.d. measurement errors; if survey-style error autocorrelation shifts the filter, the claimed persistence amplification under II (CL3) would partly reflect misspecified noise. For survey practice it shows when a Kalman nowcast from repeated survey estimates needs the correlated-error augmentation. (vocab proposal: serially correlated sampling error in repeated surveys, nearest NA)",
+   "known": "State-space models with rotation-group and sampling-error correlation exist in survey statistics (Scott and Smith 1974; Binder and Dick 1989; Tam 1987; Pfeffermann 1991); their link to filtering-based learning with an information set shared with the econometrician is not made."
+  },
+  {
+   "id": "Q4",
+   "text": "Information value of survey expectations: add a noisy measure of expected inflation (with controlled measurement-error variance, as in forecaster-survey data) as a fourth observable to the composite RE(II)-BR(AU) model, and compute by simulation and by the Fisher information or posterior width how much the identification of n_f, n_h, lambda_f and lambda_h improves as the noise variance is varied, under informational consistency (agents see the survey signal) and without it (only the econometrician sees it).",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.model.timeseries",
+    "COMP.mcmc"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.strong_id"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The 95% interval for n_f under II is [0.00:0.51] and for lambda_f is [0.00:0.16]; if a survey-expectation observable shrinks these intervals, the paper's conclusion on substantial composite structure can be sharpened or overturned, and the cost of breaking informational consistency becomes measurable.",
+   "known": "Using survey forecasts to identify expectation formation is established (Coibion and Gorodnichenko 2015; Ormeno and Molnar 2015); how it interacts with the informational-consistency requirement in a composite RE-BR model is only listed as future work in the paper."
+  }
+ ]
+}

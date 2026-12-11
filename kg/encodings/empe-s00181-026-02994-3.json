@@ -1,0 +1,297 @@
+{
+ "paper_id": "empe-s00181-026-02994-3",
+ "doi": "10.1007/s00181-026-02994-3",
+ "short": "Fixed-effects Tobit shows Israeli football games on Shabbat draw about 10% fewer spectators, with an Oster-style sensitivity check",
+ "reading_record": "claude/reading_records/empe-s00181-026-02994-3.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Estimate of the effect of playing on Shabbat on stadium attendance in the Israeli Premier League using team fixed effects, Tobit censoring at 95% of capacity and an Oster coefficient-stability check",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification",
+    "S.robustness"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.panel",
+    "EST.model.glm",
+    "TEST.sensitivity"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.unconfounded",
+    "A.correct_spec",
+    "A.independent_units"
+   ],
+   "datasets": [
+    "Israeli Premier League 2012-13 to 2018-19 game data, 1629 games (public, GitHub repository)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Saturday-only timing design: attendance rises with minutes between kick-off and the end of Shabbat but is flat for kick-offs during Shabbat",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.aggregate"
+   ],
+   "methods": [
+    "EST.panel",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.unconfounded",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "Israeli Premier League 2012-13 to 2018-19 game data, 1629 games (public, GitHub repository)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Games played on Shabbat attract roughly 10% fewer spectators after controlling for selection",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "The Shabbat effect is robust to selection on unobservables (Rmax needed to reach zero is 0.765)",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Each extra minute of kick-off after Shabbat ends raises attendance by 0.5%, with no timing effect before the end of Shabbat",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "Losses from observant fans outweigh gains from secular fans on Shabbat",
+   "properties": [
+    "P.causal",
+    "P.generalizability"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL5",
+   "text": "Omitting ticket prices understates the Shabbat effect",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Shabbat scheduling is set by a broadcaster and correlated with team religiosity and appeal; selection on unobservables is handled only by fixed effects, controls and an Oster bound",
+   "concerns": [
+    "A.unconfounded"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Two-way clustering with about 20 teams and duplicated game rows gives uncertain inference; headline coefficient -0.093 is significant only at 5%",
+   "concerns": [
+    "P.coverage",
+    "A.independent_units"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Oster check run on linear models with a large fixed-effect set; the comparison of 0.765 with the full-model R2 of 0.685 is judged informally, not against the 1.3 times R2 benchmark",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Fixed-effects Tobit with homoskedastic normal errors is assumed; percentage interpretation of the latent coefficient is not derived",
+   "concerns": [
+    "A.correct_spec",
+    "A.gaussian"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Inconsistent counts across tables (Table 11 season rows, Table 7 column 3 observations versus 890, 3258 rows versus 1629 games) and a miscomputed Pew date",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L6",
+   "text": "No data on fan religiosity or ticket prices, so the mechanism (observance versus transport) is not identified",
+   "concerns": [
+    "P.causal"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Simulation of Oster's bias-adjusted coefficient and Rmax-for-zero when the control set includes high-dimensional team, stadium and season fixed effects: DGP is a two-way panel of about 1600 games with log attendance equal to team effects plus a latent match-appeal term correlated with a Shabbat dummy at a known proportional selection ratio delta; vary delta, the number of fixed-effect levels and the R2 jump from baseline to full model; measure bias and coverage of the identified set for the true coefficient, and the share of draws passing the 1.3 times full-R2 benchmark",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.unconfounded"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L3",
+    "L1"
+   ],
+   "stakes": "CL2 rests on 0.765 being 'a very high bar' above the full-model R2 of 0.685; under the benchmark rule the margin may reverse, which would remove the support for the roughly 10% effect in CL1.",
+   "known": "Oster (2019) derives the bound for a fixed small control set and Diegert, Masten and Poirier (2022) give a formal sensitivity framework; behaviour with many fixed effects and a baseline R2 of 0.043 is not documented."
+  },
+  {
+   "id": "Q2",
+   "text": "Simulation of coverage and size for the Shabbat coefficient in a fixed-effects Tobit with two-way (match and team) clustering, when there are about 20 teams, each game appears twice with the same outcome, and treatment is highly unbalanced across teams; compare cluster-robust t, wild cluster bootstrap and game-level (one row per game) estimation",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.variance.robust",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The headline coefficient -0.093 has SE 0.044 and is flagged significant only at the 5% level; if two-way clustering over-rejects with few teams, CL1 and the 9.3% figure lose their stated precision.",
+   "known": "Cameron, Gelbach and Miller (2011) and MacKinnon, Nielsen and Webb (2021) cover linear models with few clusters; their coverage for a nonlinear censored model with duplicated outcomes is not established."
+  },
+  {
+   "id": "Q3",
+   "text": "Closed form for the percentage effect on expected observed attendance from the Tobit latent coefficient (censoring at 95% of capacity, log outcome), and a simulation of the fixed-effects Tobit slope bias under heteroskedastic errors that scale with stadium capacity, varying T per team and censoring share (current 110 of 3258); report bias of the Shabbat coefficient and of the implied percentage effect",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "NA"
+   ],
+   "uses": [
+    "EST.model.glm",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.gaussian",
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "The text converts the coefficient -0.093 into 9.3% fewer fans and the revenue illustration of 40,000 ILS per game; the correct conversion and any Tobit bias change those figures.",
+   "known": "Arabmazar and Schmidt (1981) show Tobit inconsistency under heteroskedasticity and Greene (2004) studies FE Tobit bias up to T = 20; neither addresses the log-percentage interpretation here."
+  },
+  {
+   "id": "Q4",
+   "text": "Transfer of Oster-style coefficient-stability bounds to survey regression under nonresponse: derive the bias-adjusted weighted regression coefficient when the unobservable driving unit nonresponse is proportional (delta) to the observed covariates' selection, express it as the sensitivity parameter of a proxy pattern-mixture model, and verify by simulation with design weights and a nonresponse-adjusted weighted R2",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "REP.nonresponse.unit_mnar"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.weight"
+   ],
+   "proves": [
+    "P.stability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "Table 8 reports Rmax values such as 0.765 as evidence against omitted-variable bias; a survey analyst reporting a weighted regression coefficient with nonresponse weights has no comparable calibrated sensitivity statement, and the derivation would give one.",
+   "known": "Andridge and Little (2011) give proxy pattern-mixture sensitivity for survey means and regressions under nonresponse, and Oster (2019) is for unweighted OLS; the link between delta and the pattern-mixture parameter under survey weights is not worked out."
+  }
+ ]
+}

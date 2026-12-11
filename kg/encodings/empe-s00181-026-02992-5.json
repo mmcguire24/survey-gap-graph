@@ -1,0 +1,280 @@
+{
+ "paper_id": "empe-s00181-026-02992-5",
+ "doi": "10.1007/s00181-026-02992-5",
+ "short": "Job insecurity and health in SHARE older workers: strong OLS correlations vanish under fixed effects; EPL-IV inconclusive",
+ "reading_record": "claude/reading_records/empe-s00181-026-02992-5.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Comparison of pooled OLS and individual FE estimates of perceived job insecurity on 42 health outcomes in SHARE",
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "structure": [
+    "S.estimation"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.panel",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.treatment_effect",
+    "E.association"
+   ],
+   "assumptions": [
+    "A.unconfounded",
+    "A.no_classification_error",
+    "A.ignorable"
+   ],
+   "datasets": [
+    "SHARE waves 1-7 (public with registration)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Robustness test of the EPL and EPL x NRD instrument of Caroli and Godard, extended with plausibly exogenous IV (UCI) bounds",
+   "error_source": [
+    "NA"
+   ],
+   "structure": [
+    "S.robustness",
+    "S.identification"
+   ],
+   "regime": [
+    "R.probability",
+    "R.multisource"
+   ],
+   "methods": [
+    "EST.iv",
+    "TEST.sensitivity"
+   ],
+   "estimands": [
+    "E.treatment_effect"
+   ],
+   "assumptions": [
+    "A.exclusion",
+    "A.strong_id"
+   ],
+   "datasets": [
+    "SHARE waves 1-7 (public with registration)",
+    "OECD EPL index (public)",
+    "HRS dismissal rates (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Strong OLS correlations between job insecurity and many health outcomes are partly explained by observables and partly by individual heterogeneity",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "FE estimates are mostly insignificant and the nulls are not caused by lack of power",
+   "properties": [
+    "P.power"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "The EPL-based IV strategy is not robust in a larger sample with women, time variation and many outcomes",
+   "properties": [
+    "P.causal",
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL4",
+   "text": "The direct causal effect of job insecurity on health of older workers is zero or weak, and remaining endogeneity is fixed over time",
+   "properties": [
+    "P.causal"
+   ],
+   "evidence": "argument",
+   "status": "asserted",
+   "contribution": "C1"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Job insecurity is a single dichotomised self-reported item; misclassification is not modelled, and FE is sensitive to it",
+   "concerns": [
+    "A.no_classification_error",
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "FE cannot remove reverse causality or time-varying shocks; no strict exogeneity test",
+   "concerns": [
+    "A.unconfounded",
+    "P.causal"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "EPL varies little over time, is likely endogenous, and the UCI intervals are too wide to be informative",
+   "concerns": [
+    "A.exclusion",
+    "A.strong_id"
+   ],
+   "contribution": "C2"
+  },
+  {
+   "id": "L4",
+   "text": "Unbalanced panel (1.56 waves per person), employed-only sample and no survey weights or attrition correction",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L5",
+   "text": "Reporting inconsistencies: depression omitted from abstract list of FE survivors, ERD versus EPL labels, Table 15 not discussed, percent versus percentage points, unclear BH adjustment",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Probability limit of the FE estimator of a binary exposure measured with false-positive and false-negative rates, with persistent true exposure and observed switch rate of 10-20% per wave: closed-form attenuation factor, and a simulation (true exposure Markov chain, misreport rates varied, true effect equal to the OLS-2 size) measuring FE and OLS bias, plus a corrected estimator using a validation or replicate-item sub-panel",
+   "structure": [
+    "S.identification",
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EST.panel"
+   ],
+   "proves": [
+    "P.consistency",
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.no_classification_error"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL2",
+    "CL4"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The conclusion that the causal effect is 'zero or rather weak' rests on FE estimates such as self-reported health 0.006 (0.007) against OLS-2 0.022; if misclassification of the job insecurity item attenuates FE strongly, the FE null is also compatible with effects of OLS size.",
+   "known": "Attenuation of FE under classical measurement error is classic (Griliches and Hausman 1986; Freeman 1984) and for misclassified binary regressors in panels there are consistent estimators (Hausman, Abrevaya and Scott-Morton 1998); it has not been quantified for subjective job insecurity in SHARE-type 2-year panels."
+  },
+  {
+   "id": "Q2",
+   "text": "Test of strict exogeneity of job insecurity in the FE health equation by adding the lead (next-wave) job insecurity, and an Arellano-Bond-type dynamic version with lagged health, in SHARE waves with at least two consecutive observations; deliverable is the estimated lead coefficient for each of the 42 outcomes with household-clustered inference",
+   "structure": [
+    "S.identification"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.panel",
+    "TEST.specification"
+   ],
+   "proves": [
+    "P.causal"
+   ],
+   "relaxes": [
+    "A.unconfounded"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL4"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The paper concludes that remaining endogeneity is fixed over time, yet its own text says changes in job insecurity can follow past or expected health changes; a significant lead coefficient would reverse the reading of the FE nulls and of the surviving effects on depression (0.023**) and lack of interest (0.018**).",
+   "known": "Lead-based strict exogeneity tests are textbook (Wooldridge 2010) and have not been reported in this paper; the short SHARE panel (2.68 waves for repeaters) limits power, which is part of the question."
+  },
+  {
+   "id": "Q3",
+   "text": "Re-derive the exclusion-violation intervals with a local-to-zero prior (Conley, Hansen and Rossi 2012) instead of the union of confidence intervals, using the first-stage coefficient, IV standard errors and estimated direct effects from the zero-first-stage cells, and compare interval length and coverage in a simulation calibrated to the first stage (F 21.09) and to the direct effects found for the 6 outcomes",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.iv"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.exclusion"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "UCI intervals such as (− 0.923, 0.525) for heart attack are too wide to support 'no significant effect'; if prior-based intervals are much shorter and exclude zero for some outcomes, the conclusion that IV is inconclusive changes.",
+   "known": "Plausibly exogenous inference with UCI and LTZ is established (Conley et al. 2012; van Kippersluis and Rietveld 2018); the comparison of their lengths for 42 binary health outcomes with a weak, few-country instrument has not been done."
+  },
+  {
+   "id": "Q4",
+   "text": "Transfer question: bias of the FE estimator under health-dependent panel attrition in a survey panel with 1.56 waves per person, comparing no correction, inverse-probability weights for attrition (from wave-1 covariates and health), and a Verbeek-Nijman style test; design: DGP with fixed effect, job insecurity effect of 0.022 or 0, attrition probability depending on lagged health and job insecurity, repeated 1000 times, measured by bias and coverage of the FE estimate",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.nonresponse.attrition"
+   ],
+   "uses": [
+    "EST.weight",
+    "EST.panel"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.treatment_effect"
+   ],
+   "tests": [],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "The FE estimates for 31,135 individuals use only 12,156 who are observed at least twice; if attrition depends on health and job insecurity, the FE nulls, such as self-reported health 0.006, could be biased towards zero or away from it, and SHARE-based panel estimators would need attrition weights.",
+   "known": "Attrition tests and weights for panels are known (Hausman and Wise 1979; Verbeek and Nijman 1992; Wooldridge 2002); their effect on FE in short, biennial, ageing-cohort panels like SHARE with employment-only selection is not shown here."
+  }
+ ]
+}

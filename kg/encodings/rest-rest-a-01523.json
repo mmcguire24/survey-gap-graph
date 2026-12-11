@@ -1,0 +1,303 @@
+{
+ "paper_id": "rest-rest-a-01523",
+ "doi": "10.1162/rest_a_01523",
+ "short": "Wage and reservation wage cyclicality from BHPS and SOEP panels, and a search model with reference-dependent reservation wages that matches both",
+ "reading_record": "claude/reading_records/rest-rest-a-01523.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "New estimates of the cyclicality of reservation wages (elasticity to unemployment) alongside wage curves for the UK and Germany",
+   "error_source": [
+    "MEAS.instrument",
+    "REP.nonresponse.attrition"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability"
+   ],
+   "methods": [
+    "EST.panel",
+    "EST.model.glm"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.truthful_reports",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "BHPS",
+    "SOEP"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Closed-form cyclicality elasticities of wages and reservation wages in a search model, showing canonical rigid-wage models overpredict reservation wage cyclicality",
+   "error_source": [],
+   "structure": [
+    "S.identification"
+   ],
+   "regime": [
+    "R.timeseries"
+   ],
+   "methods": [
+    "THEORY",
+    "EST.model.timeseries"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.ts_stationary"
+   ],
+   "datasets": []
+  },
+  {
+   "id": "C3",
+   "text": "Reference-dependent reservation wages as resolution of the reservation wage flexibility puzzle, shown by calibration and simulation",
+   "error_source": [],
+   "structure": [
+    "S.robustness"
+   ],
+   "regime": [
+    "R.synthetic"
+   ],
+   "methods": [
+    "EVAL.simulation",
+    "EST.iv"
+   ],
+   "estimands": [
+    "E.parameter"
+   ],
+   "assumptions": [
+    "A.identifying_constraint"
+   ],
+   "datasets": [
+    "BHPS",
+    "SOEP"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "Wages and reservation wages have similar and moderate cyclicality in the UK and Germany",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "Models that fix the wage flexibility puzzle predict reservation wages more cyclical than wages for all parameter values",
+   "properties": [
+    "P.characterization"
+   ],
+   "evidence": "proof",
+   "status": "proven",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL3",
+   "text": "Reference dependence is necessary to match both elasticities and sufficient with plausible parameters",
+   "properties": [
+    "P.identifiability"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C3"
+  },
+  {
+   "id": "CL4",
+   "text": "Closed-form elasticities closely match simulated productivity-shock models",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "simulation",
+   "status": "empirical",
+   "contribution": "C2"
+  },
+  {
+   "id": "CL5",
+   "text": "Reference dependence closes part of the gap in unemployment volatility",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "simulation",
+   "status": "simulated",
+   "contribution": "C3"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "Reservation wages are observed only for unemployed respondents who answer the item; cyclical selection and item nonresponse are not addressed",
+   "concerns": [
+    "A.ignorable"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Reported reservation wages are noisy and measured differently in the UK (hourly from weekly pay and hours) and Germany (monthly)",
+   "concerns": [
+    "A.truthful_reports"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Standard errors for elasticities identified from a national time series are not described; p-value of 0.55 for equality is a non-rejection from samples of different people",
+   "concerns": [
+    "P.coverage"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Matching tolerance of 0.04 is a one-standard-error band rather than a joint confidence set, and persistence parameters come from the simulated model itself",
+   "concerns": [
+    "P.stability"
+   ],
+   "contribution": "C3"
+  },
+  {
+   "id": "L5",
+   "text": "Text inconsistencies about German reservation wage significance and an unresolved appendix reference",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Bias of the reservation-wage elasticity when reservation wages are observed only for unemployed respondents and item response depends on the unemployment rate, with a selection-corrected estimator (Heckman-type control function or inverse-probability weights from panel attrition and item nonresponse models) compared in a simulation: data-generating process with a latent reservation wage that has true elasticity set to a known value, unemployment-pool composition and answer propensity varying with the cycle, individual fixed effects; vary the strength of cyclical selection and the number of spells per person; measure bias and coverage of the elasticity",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "REP.nonresponse.item",
+    "REP.nonresponse.attrition"
+   ],
+   "uses": [
+    "EST.selection",
+    "EST.weight"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "CL1 rests on a reservation wage elasticity of -0.146 against a wage elasticity of -0.169; cyclical selection into the observed unemployed pool could move the first number and so the conclusion that they are very similar.",
+   "known": "Sample selection corrections for panel wages are standard (Heckman 1979; Wooldridge 1995) and cyclical selection bias in wage cyclicality is documented (Solon, Barsky and Parker 1994); their application to stated reservation wages observed only for the unemployed has not been worked out."
+  },
+  {
+   "id": "Q2",
+   "text": "Coverage of reported standard errors for elasticities of micro outcomes on a national unemployment series with 19 or 27 yearly observations and a quadratic trend: simulation with common year shocks, individual fixed effects and serial dependence, comparing individual-clustered, year-clustered, Driscoll-Kraay and wild cluster bootstrap intervals, and the size of the test that wage and reservation wage elasticities are equal when estimated on disjoint samples sharing the same time shocks",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance.robust",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage",
+    "P.test_validity"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The statements that the UK wage elasticity of -0.169 is highly significant, that German estimates are borderline, and that the difference of -0.169 and -0.146 has a p-value of 0.55 all depend on whether the standard errors account for common time shocks.",
+   "known": "Clustering and few-cluster inference are well studied (Bertrand, Duflo and Mullainathan 2004; Cameron, Gelbach and Miller 2008); how this interacts with the cross-equation covariance when the two elasticities come from different respondent groups is not addressed in the paper."
+  },
+  {
+   "id": "Q3",
+   "text": "Joint confidence set for the reference-dependence parameters (alpha_rho, alpha_l) obtained by inverting a minimum-distance test of the model's two predicted elasticities and the past-wage elasticity against the estimated vector, using the estimated covariance of the three estimates, versus the paper's fixed 0.04 tolerance box; deliverable is the set and a rule for when the set excludes alpha_rho = 0",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.partialid",
+    "TEST.sensitivity"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.identifying_constraint"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL3"
+   ],
+   "resolves": [
+    "L4"
+   ],
+   "stakes": "The claim that reference dependence is necessary and that gamma lies between 0.04 and 0.38 depends on a tolerance of 0.04 around -0.169 and -0.146; a proper joint set could include or exclude alpha_rho = 0 for the paper's own estimates.",
+   "known": "Minimum-distance and indirect inference confidence sets are standard (Newey and McFadden 1994; Gourieroux, Monfort and Renault 1993; weak-identification-robust versions in Andrews and Mikusheva 2016); the paper's closed form for alpha_rho = 0 gives the bound but no joint inference."
+  },
+  {
+   "id": "Q4",
+   "text": "Transfer to survey measurement of attitudinal reservation items: effect of rounding and heaping in reported weekly pay and hours, and of building an hourly ratio, on the log-elasticity of the derived reservation wage to unemployment, with a correction using validation or replicate reports; deliverable is a bias formula and simulation in which reporting error variance and heaping rates are cyclical or not, comparing the ratio construction with the monthly amount asked in the SOEP",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.instrument"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.truthful_reports"
+   ],
+   "targets": [
+    "E.parameter"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "The finding that UK and German reservation wage elasticities are about -0.15 and borderline significant, respectively, is read as a cross-country difference; if the two instruments inflate or attenuate cyclicality differently, the comparison with wage elasticities changes.",
+   "known": "Classical error in the dependent variable does not bias coefficients but heaping, ratio measures and cycle-dependent error do (Bound, Brown and Mathiowetz 2001; Wright and Bray 2003 on heaping); stated reservation wage items have not been analysed this way, and survey statistics offers no standard for cyclical error in such items."
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "paper_id": "jssam-smag010",
+ "doi": "10.1093/jssam/smag010",
+ "short": "Partial R-squared of survey response behaviour measures for cognition across ages 30+ in the PSID web supplement",
+ "reading_record": "claude/reading_records/jssam-smag010.md",
+ "encoded_with_vocab": "0.5",
+ "contributions": [
+  {
+   "id": "C1",
+   "text": "Quantifies incremental explanatory power of five SRB paradata/error measures for verbal reasoning, numeracy and AD8 dementia screen beyond demographics and education, across overlapping age windows",
+   "error_source": [
+    "MEAS.validity",
+    "MEAS.mode"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.probability",
+    "R.process"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "DETECT.quality_indicators",
+    "EVAL.descriptive"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.proxy_valid",
+    "A.correct_spec"
+   ],
+   "datasets": [
+    "PSID 2016 Wellbeing and Daily Life Supplement (public)"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Compares which individual SRB measures matter most and how this changes with age",
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "structure": [
+    "S.descriptive"
+   ],
+   "regime": [
+    "R.process"
+   ],
+   "methods": [
+    "EST.model.glm",
+    "DETECT.paradata"
+   ],
+   "estimands": [
+    "E.association"
+   ],
+   "assumptions": [
+    "A.proxy_valid"
+   ],
+   "datasets": [
+    "PSID 2016 Wellbeing and Daily Life Supplement (public)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL1",
+   "text": "SRB measures give modest but consistent incremental explanatory power for cognition at all ages from 30",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL2",
+   "text": "SRB explanatory power exceeds that of education only at the oldest ages (verbal reasoning, AD8)",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL3",
+   "text": "Lasso with interactions does not exceed the standard specification, so misspecification is unlikely to understate SRB power",
+   "properties": [
+    "P.stability"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C1"
+  },
+  {
+   "id": "CL4",
+   "text": "Best-predicting SRB measures shift from errors and response time at working ages to skips and backups at older ages",
+   "properties": [
+    "P.validity"
+   ],
+   "evidence": "application",
+   "status": "empirical",
+   "contribution": "C2"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "L1",
+   "text": "No standard errors or intervals for partial R-squared and no adjustment for in-sample optimism, especially in the smallest oldest window",
+   "concerns": [
+    "P.coverage",
+    "A.correct_spec"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L2",
+   "text": "Web respondents only; selection into web mode is not modelled and mode is not randomised",
+   "concerns": [
+    "A.ignorable",
+    "P.generalizability"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L3",
+   "text": "Only section-level timing; SRB assumed to be a valid cognition proxy rather than effort or satisficing",
+   "concerns": [
+    "A.proxy_valid"
+   ],
+   "contribution": "C1"
+  },
+  {
+   "id": "L4",
+   "text": "Main results in figures and tables whose numbers cannot be cross-checked here; Lasso check compares in-sample R-squared",
+   "concerns": [
+    "P.reporting"
+   ],
+   "contribution": "C1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Design-based variance of partial R-squared and of the difference between SRB and education partial R-squared in overlapping age windows under strata, clusters and weights: linearization and replicate-weight bootstrap, evaluated by simulation with a DGP calibrated to window sizes, number of SRB dummies and a true partial R-squared of zero versus 0.03, measuring bias and interval coverage",
+   "structure": [
+    "S.uncertainty"
+   ],
+   "error_source": [],
+   "uses": [
+    "EST.variance",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.coverage"
+   ],
+   "relaxes": [
+    "A.independent_units"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L1"
+   ],
+   "stakes": "The claim that SRB exceed education at the oldest ages (7.8 percent for verbal reasoning versus education lower) is read from point estimates in windows with little data and no intervals.",
+   "known": "Linearization for regression R-squared under complex designs is standard (Binder 1983; Rao and Scott 1984); intervals for the difference of two partial R-squared across overlapping windows are not given in the paper."
+  },
+  {
+   "id": "Q2",
+   "text": "Finite-sample bias of in-sample partial R-squared as a function of window size n, number of added SRB regressors k and base R-squared, with a closed-form correction (Olkin-Pratt type) and a cross-validated weighted partial R-squared, checked by simulation with null SRB coefficients",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [],
+   "uses": [
+    "EVAL.forecast",
+    "EVAL.simulation"
+   ],
+   "proves": [
+    "P.consistency"
+   ],
+   "relaxes": [
+    "A.correct_spec"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1",
+    "CL3"
+   ],
+   "resolves": [
+    "L1",
+    "L4"
+   ],
+   "stakes": "The reported range of 2-4 percent for SRB across working ages and 7.8 percent in the oldest window may be partly in-sample optimism; the Lasso check (CL3) used in-sample total R-squared and cannot detect this.",
+   "known": "Adjusted R-squared and Olkin-Pratt unbiased estimators are classical (Olkin and Pratt 1958); their application to partial R-squared with categorical paradata dummies under survey weights is not in the paper."
+  },
+  {
+   "id": "Q3",
+   "text": "Closed-form bound on the share of omitted-variable bias in a coefficient of interest removed by adding SRB as a noisy proxy for cognition, as a function of the proxy's partial R-squared, under classical proxy error; then a simulation with weights and a binary outcome",
+   "structure": [
+    "S.estimation"
+   ],
+   "error_source": [
+    "MEAS.validity"
+   ],
+   "uses": [
+    "EST.meas_error",
+    "THEORY.decision"
+   ],
+   "proves": [
+    "P.identifiability"
+   ],
+   "relaxes": [
+    "A.proxy_valid"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL1"
+   ],
+   "resolves": [
+    "L3"
+   ],
+   "stakes": "The discussion argues SRB could augment models lacking cognitive data, citing de New and Schurer (2023); with SRB partial R-squared of 2.2 to 4.6 percent for numeracy, the usable share of bias reduction is unknown.",
+   "known": "Proxy-variable conditions are in Wooldridge (2010) and coefficient-stability bounds in Oster (2019); the mapping from a paradata proxy's partial R-squared to residual bias in survey regressions is not worked out."
+  },
+  {
+   "id": "Q4",
+   "text": "Sensitivity of SRB partial R-squared to selection into web mode: reanalysis of the public supplement comparing weights built from a web-response propensity model with PSID weights, plus a selection-on-unobservables sensitivity parameter, for the pooled web and PAPI measures (skips, errors)",
+   "structure": [
+    "S.robustness"
+   ],
+   "error_source": [
+    "MEAS.mode",
+    "REP.selection"
+   ],
+   "uses": [
+    "TEST.sensitivity",
+    "EST.weight"
+   ],
+   "proves": [
+    "P.generalizability"
+   ],
+   "relaxes": [
+    "A.ignorable"
+   ],
+   "targets": [
+    "E.association"
+   ],
+   "tests": [
+    "CL2"
+   ],
+   "resolves": [
+    "L2"
+   ],
+   "stakes": "Results rest on 6,147 web respondents out of 8,341 completes; if web self-selection depends on cognition, the rise of SRB power at older ages (backups available only on web) may not carry to the full sample.",
+   "known": "Mode selection weighting is standard in mixed-mode surveys (e.g. Vannieuwenhuyze and Loosveldt 2013 on mode separation); its effect on predictive R-squared of paradata has not been examined in this paper."
+  }
+ ]
+}
