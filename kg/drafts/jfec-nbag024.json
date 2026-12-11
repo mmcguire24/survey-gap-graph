@@ -1,0 +1,325 @@
+{
+ "meta": {
+  "paper_id": "jfec-nbag024",
+  "doi": "10.1093/jjfinec/nbag024",
+  "title": "Bond Risk Premia, Regime Shifts, and the Macroeconomy",
+  "authors": [
+   "Constantino Hevia",
+   "Ivan Petrella",
+   "Martin Sola"
+  ],
+  "journal": "Journal of Financial Econometrics",
+  "date": "2026-09-17",
+  "source_url": "https://repositorio.utdt.edu/server/api/core/bitstreams/e326b857-8e80-43e8-99a7-c48980897c4d/content",
+  "source_version": "accepted/submitted version dated July 13, 2026 from institutional repository (CC BY-NC-ND); published version may differ",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "Appendices A-D (derivations, preliminary switching regressions, data description, MS-VAR comparison, narrative) are not in the text file",
+   "Online Appendix (general equilibrium microfoundation, approximate solution without the DSY restriction, cross-correlogram comparison) not seen",
+   "All figures are only axis residue; patterns taken from the authors' descriptions",
+   "Exact data source and sample dates are not stated in the main text"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "Does an arbitrage-free term structure model in which regime shifts are priced in the stochastic discount factor, with two independent two-state Markov chains giving four regimes, produce bond risk premia that are state dependent and tied to inflation and real activity, unlike standard affine models?",
+  "Setup and estimand": "Monthly observed yield-curve factors (level = 10-year yield, negative slope, curvature) follow a regime-switching VAR where the distribution of X(t+1) depends on the regime at t+1. The SDF carries a term for the regime transition, so risk-neutral transition probabilities equal physical ones times exp(-Gamma). Target: the expected 1-month excess return on an n-period bond over the 3-month yield, E_t[xr], and how it relates to inflation and industrial production; also a counterfactual with Gamma set to zero and other parameters held at baseline values.",
+  "Data": "US Treasury yields at maturities 6, 12, 36, 60 and 108 months plus 3-month, 2-year and 10-year yields used to build factors; CPI inflation (year-over-year log change) and industrial production (cyclical component from a 12-lag forecast-error filter); monthly frequency; sample appears to span the mid 1960s to about 2020 judging by figure axes (dates and sources are in an appendix not available). Public series; NBER recession dates used for shading.",
+  "Methods": "- Preliminary univariate switching regressions and MS-VAR (appendices) to choose the regime structure.\n- Maximum likelihood with Hamilton filter; observed yields measured with independent Gaussian error with diagonal covariance.\n- Closed-form log-linear bond prices under the DSY restriction that the risk-neutral feedback matrix is regime invariant; recursions for A and B.\n- Likelihood-ratio test of Gamma = 0.\n- Auxiliary regressions of realized excess returns on model-implied premia; MSE and MAE ratios.\n- Predictive regressions of model-implied premia on macro variables with HAC standard errors; decomposition of the SDF into regime-shift price and factor price components.\n- Macro-augmented model with inflation and industrial production as priced factors; rolling correlations and cross-correlograms.",
+  "Assumptions (as stated or clearly required)": "- Gaussian shocks and Gaussian measurement error with diagonal covariance\n- Level and slope-volatility regimes are independent Markov chains\n- Risk-neutral feedback matrix is the same across regimes (DSY assumption); Phi constant across regimes\n- Only one element of the risk-neutral drift is identified, others set to zero; structure imposed on Phi^Q\n- Factors observed without error; zero lower bound not imposed\n- Regime variance tied to slope regimes\n- Consistency and asymptotic normality of the MLE taken from the regime-switching literature",
+  "Evaluation design": "In-sample comparison of four specifications (baseline, macro-augmented, DSY two-state, DSY four-state) by regressions of realized excess returns on model-implied premia (intercept, slope, R2) and relative forecast-error MSE/MAE. Likelihood-ratio test for unpriced regime shifts. Regressions of model-implied premia on inflation and cyclical industrial production with HAC errors. No standard errors for the auxiliary regressions because the regressors are generated; no out-of-sample exercise reported.",
+  "Key results (with numbers)": "- Baseline log-likelihood 31844.26; restricted model without priced shifts 31539; LR statistic 2 (31844- 31539) = 610 against chi2(4), p < 0.001.\n- Expected regime discounts in Table 1: 0.1461, 0.0048, 0.1824, 0.0411 for regimes 1-4.\n- Physical persistence pS = 0.9740 versus risk-neutral pQ_S = 0.7971 (tranquil slope regime much less persistent under Q).\n- Table 3 (baseline, priced shifts): inflation coefficient -0.348 (1% level) at 36m and -1.864 at 120m; industrial production -0.381 at 120m; R2 up to 0.315 at 120m. Single-regime R2 at 120m 0.086; unpriced switching 0.208.\n- Table 4: with Gamma = 0, R2 around 0.264 at 120m; priced-shift increment has inflation coefficient -0.970 at 120m.\n- Regressing E_t[Gamma] on industrial production and inflation gives 0.081 and -0.094 with R2 of 0.30.\n- Table 5: macro variables explain R2 0.115 of the level price of risk, 0.320 of the average level component and 0.474 of the regime-driven slope component.\n- Macro-augmented model has the best R2 and lower MSE/MAE than baseline at short and medium maturities; inflation-premium correlation turns negative after 2000 (rolling 6-year correlation).",
+  "Stated limitations": "- Standard errors for the auxiliary regressions (12) are not reported because regressors are generated by estimated nonlinear models; a valid bootstrap is said to be heavy.\n- Closed form needs the DSY restriction on Phi^Q; general case only approximate (online appendix).\n- Zero lower bound not imposed; possible effect after the financial crisis discussed but not tested.\n- Regime chains assumed independent for parsimony.",
+  "Stated future work": "None stated explicitly.",
+  "Claims and support": "- Pricing regime shifts is statistically warranted (LR test rejects Gamma = 0) | simulation / application | Section 3.3.1\n- Four regimes separate monetary tightening from recessions better than two-state models | application | Section 3, Appendices B-C (not seen), Section 4.1\n- Long-maturity premia are positive in calm periods and low or negative in high-volatility, low-slope regimes | application | Figures 2-4\n- Expected excess returns are countercyclical with effects stronger at long maturities, mainly through regime-switching risk | application | Tables 3-5\n- Macro-augmented model fits realized returns best | application | Figures 6-7\n- Inflation-premium relation turns negative after 2000, consistent with Treasuries hedging | application | Figure 8 (rolling correlations, no test)\n- Regime indicators contain information unspanned by level, slope, curvature | application | Appendix B (not seen)",
+  "Reader notes": "[reader note] Tables 3-5 regress model-implied premia, which are deterministic functions of observed yield factors and filtered regime probabilities, on inflation and industrial production. Since the factors comove with macro series by construction, R2 up to 0.315 measures how fitted premia correlate with macro variables, not a tested predictive relation for realized returns; the HAC standard errors ignore parameter estimation uncertainty (generated regressor problem, Pagan 1984).\n[reader note] The auxiliary regressions (12) have no standard errors, so the ranking of models by intercept, slope and R2 has no stated uncertainty; Diebold-Mariano or a parametric bootstrap would be the standard remedy. Evaluation is in sample, with parameters fit by the same data.\n[reader note] The LR test of Gamma = 0 is reported as chi2(4); with latent Markov switching and filtered inference, a parametric bootstrap would check the null distribution. The arithmetic 2 (31844- 31539) = 610 is consistent with the printed log-likelihoods. I verified that the Table 1 expected discount for regime 1 (0.1461) is reproduced from Gamma row 1 and the Kronecker transition probabilities (derived by me).\n[reader note] Table 2 shows very imprecise parameters (e.g., a standard error of 3.6931 on a Phi^Q element, and long-run mean standard errors larger than estimates), so identification of the macro-augmented model is weak; the post-2000 sign change rests on rolling 6-year correlations with no confidence band, and highly persistent series produce wide spurious correlation swings.\n[reader note] Restriction of Phi^Q to be regime invariant plus normalisation of mu^Q means all regime state dependence of premia comes through intercepts A; the paper acknowledges that cross-state premium differences are common across factors, so claims of factor-specific state dependence need care.\n[reader note] Text in Section 4.2 says the unpriced switching model yields higher R2 at short maturities; Table 3 shows this holds at 6m (0.213 vs 0.103) but not at 12m (0.032 vs 0.043)."
+ },
+ "enc": {
+  "short": "Arbitrage-free four-regime Markov-switching term structure model with priced regime shifts and bond risk premia linked to macro variables",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Arbitrage-free affine term structure model with two independent Markov chains (four regimes) and priced regime-switching risk, in closed form under the DSY restriction, estimated by ML",
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.latent",
+     "S.estimation"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "EST.model.mixture",
+     "COMP.asymptotic"
+    ],
+    "estimands": [
+     "E.prediction"
+    ],
+    "assumptions": [
+     "A.gaussian",
+     "A.identifying_constraint",
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "US Treasury yields, monthly (public)"
+    ]
+   },
+   {
+    "id": "C2",
+    "text": "Evidence that model-implied bond risk premia are countercyclical and related to inflation and industrial production mainly through regime-shift pricing, and that the inflation-premium link changes sign around 2000 in the macro-augmented model",
+    "error_source": [
+     "NA"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.aggregate"
+    ],
+    "methods": [
+     "EST.model.glm",
+     "EVAL.descriptive"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.stationary",
+     "A.correct_spec"
+    ],
+    "datasets": [
+     "US CPI and industrial production, monthly (public)"
+    ]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "Likelihood-ratio test strongly rejects unpriced regime shifts (statistic 610 against chi2(4))",
+    "properties": [
+     "P.test_validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "Four-state specification and the baseline timing convention give better-calibrated risk premia than the DSY two- and four-state models",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL3",
+    "text": "Expected excess returns fall with inflation and industrial production, with R2 up to 0.315, through the regime-switching component of the SDF",
+    "properties": [
+     "P.validity",
+     "P.test_validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "The relation between inflation and bond risk premia turns negative after 2000, consistent with Treasuries acquiring hedging value",
+    "properties": [
+     "P.generalizability",
+     "P.causal"
+    ],
+    "evidence": "application",
+    "status": "asserted",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL5",
+    "text": "Macro-augmented model gives the best fit to realized excess returns",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "Auxiliary regressions of realized returns on model-implied premia have no standard errors (generated regressors), so model comparison has no stated uncertainty",
+    "concerns": [
+     "P.coverage",
+     "P.test_validity"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "HAC standard errors in Tables 3-5 ignore estimation error in the model-implied premia",
+    "concerns": [
+     "P.coverage"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L3",
+    "text": "Closed-form pricing requires regime-invariant risk-neutral feedback matrix and normalisations of the risk-neutral drift, which restrict state dependence",
+    "concerns": [
+     "A.identifying_constraint",
+     "A.correct_spec"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L4",
+    "text": "Post-2000 sign change in the inflation-premium relation shown only by rolling correlations without formal test or uncertainty; macro-augmented parameters are imprecise",
+    "concerns": [
+     "P.test_validity",
+     "P.stability"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L5",
+    "text": "Evaluation is in sample only; no out-of-sample forecasting check",
+    "concerns": [
+     "P.generalizability"
+    ],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Parametric bootstrap under the estimated baseline model to give sampling distributions and coverage of the slope, intercept and R2 in the auxiliary regression of realized excess returns on model-implied premia, including estimation of the premia in each replication",
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [],
+    "uses": [
+     "EVAL.simulation",
+     "EST.variance"
+    ],
+    "proves": [
+     "P.coverage"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [
+     "CL2",
+     "CL5"
+    ],
+    "resolves": [
+     "L1"
+    ]
+   },
+   {
+    "id": "Q2",
+    "text": "Simulation under a data-generating process where macro variables are correlated with yield factors but carry no priced risk, to find how often regressing model-implied premia on inflation and industrial production yields R2 of 0.3 and significant HAC t-statistics",
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.classical"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
+    "relaxes": [
+     "A.correct_spec"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL3"
+    ],
+    "resolves": [
+     "L2"
+    ]
+   },
+   {
+    "id": "Q3",
+    "text": "Size of the likelihood-ratio test of Gamma = 0 in a four-regime switching model, by parametric bootstrap of the null distribution compared with chi2(4)",
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.classical"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
+    "relaxes": [],
+    "targets": [],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": []
+   },
+   {
+    "id": "Q4",
+    "text": "Identification result: show which of the risk-neutral transition probabilities, drifts and Gamma are identified from the yield cross-section when the risk-neutral feedback matrix is regime invariant and mu^Q has one free element, and what is lost when the feedback matrix varies by regime",
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [],
+    "uses": [
+     "THEORY",
+     "EST.model.mixture"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.identifying_constraint"
+    ],
+    "targets": [
+     "E.prediction"
+    ],
+    "tests": [],
+    "resolves": [
+     "L3"
+    ]
+   },
+   {
+    "id": "Q5",
+    "text": "Null distribution of 6-year rolling correlations and a sup-type change-point test for the inflation-premium correlation around 2000 when both series are persistent, to judge whether the sign change exceeds sampling variation",
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.classical"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
+    "relaxes": [
+     "A.stationary"
+    ],
+    "targets": [
+     "E.association"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L4"
+    ]
+   }
+  ]
+ }
+}

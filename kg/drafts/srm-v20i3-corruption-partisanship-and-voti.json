@@ -1,0 +1,326 @@
+{
+ "meta": {
+  "paper_id": "srm-v20i3-corruption-partisanship-and-voti",
+  "doi": "10.18148/srm/2026.v20i3.8548",
+  "title": "Corruption, Partisanship, and Voting: Lessons from a Survey Experiment during the Brazilian Presidential Election",
+  "authors": [
+   "Emily Elia",
+   "Leslie Schwindt-Bayer",
+   "Sofia Vera"
+  ],
+  "journal": "Survey Research Methods",
+  "date": "2026-10",
+  "source_url": "https://ojs.ub.uni-konstanz.de/srm/article/download/8548/7963",
+  "source_version": "publisher version (CC BY 4.0), Survey Research Methods 20(3)",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by paper-reader subagent",
+  "gaps_in_reading": [
+   "Appendix tables A1-A21 (balance, regressions, perception distributions, word counts) not in text file",
+   "Figures 1-5 are only axis labels in the text; point estimates and intervals not visible",
+   "Preregistration not read",
+   "Cross-tab Table 1 column layout may be garbled by extraction"
+  ],
+  "read_date": "2026-12-11"
+ },
+ "sections": {
+  "Research question": "Does information about a candidate's corruption lower intended vote for that candidate, and does the penalty differ among positive partisans, negative partisans and nonpartisans of the candidate's party? If effects are null, which diagnostics from pre-treatment items explain the null?",
+  "Setup and estimand": "Three-arm randomised survey experiment: control (neutral poll news), Bolsonaro corruption excerpt, Lula corruption excerpt, all real news text. Outcomes: likelihood of voting for Lula and for Bolsonaro on a 1-4 scale. Estimands: difference in mean vote likelihood between treatment and control, overall and by partisan type (positive, negative, non-partisan of PT or PL), via treatment-by-partisanship interactions. Ten preregistered hypotheses (H1, H2a-c, H3a-c, H4a-c).",
+  "Data": "Online survey of 1500 likely voters in Brazil fielded by Netquest between the first and second rounds of the 2022 presidential election. Opt-in panel with quota sampling; sample slightly over-represents younger and college-educated Brazilians. Subsamples 723 non-PT, 263 positive PT, 516 negative PT; pure nonpartisans n = 289; 319 respondents (21%) did not vote for Lula or Bolsonaro in round one. Access level: the paper and appendix are public; respondent data availability not stated in the text (treat as unknown).",
+  "Methods": "Difference-in-means tests; OLS interaction models of treatment by partisan type with predicted values and 95% confidence intervals; subgroup on those passing a manipulation check; exploratory diagnostics (corruption-perception distributions to check ceiling effects, open-ended reason word counts, cross-tabs of corruption perception by partisanship, regressions of perceptions on partisan identity with controls).",
+  "Assumptions (as stated or clearly required)": "- Random assignment to the three arms was implemented as planned\n- Vote-intention items measure true likelihood of voting (stated intentions)\n- Partisanship measured by identification and never-vote questions is pre-treatment and correctly classified\n- Quota opt-in sample is informative for Brazilian likely voters\n- Treatment text is received and read (partially checked by manipulation check)",
+  "Evaluation design": "Preregistered randomised experiment with a power statement, followed by exploratory robustness and mechanism analyses. Alternative explanations (ceiling effects, undecided voters, low issue salience, weak real-world treatment, entrenched polarised preferences) are examined using pre-treatment questions.",
+  "Key results (with numbers)": "- No evidence that corruption information reduced vote intention for either candidate (difference in means, Appendix Table A2).\n- 63% passed the manipulation check; effects among passers are small and not distinguishable from zero.\n- Treatment effects do not differ by partisan type; nonpartisans are as unresponsive as partisans.\n- Pure nonpartisans (n = 289): Lula treatment lowers vote intention for Lula only at the 0.10 level; no effect for Bolsonaro.\n- First-round vote correlates with vote likelihood at r = 0.85.\n- Among the 319 respondents who did not vote for Lula or Bolsonaro in round one (control 111, Bolsonaro prime 107, Lula prime 101) no significant differences.\n- Table 1: 129 PT positive partisans rated Lula not at all corrupt versus none of the PL positive partisans; 155 PL positive partisans rated Lula very corrupt versus 5 PT positive partisans; 477 PT negative partisans rated Lula very corrupt.\n- Words starting with corrup rank 12th and appear 85 times in open-ended vote reasons.\n- Partisanship correlates with candidate-specific but not general corruption perceptions (Figure 5, Table A21).",
+  "Stated limitations": "- Using real candidates and real news probably weakened the treatment in a polarised election\n- Treatment may carry no new information and may be discounted by motivated reasoning\n- Even nonpartisans may hold grounded preferences about both candidates\n- Sample slightly over-represents younger and college-educated Brazilians\n- Experiment embedded in a longer survey: no timing for the experiment alone, so speeding not examined\n- Diagnostic explanations are exploratory",
+  "Stated future work": "- Pilot studies to pre-test treatment strength\n- Compare hypothetical and real primes in less polarised settings\n- Use real but lesser-known candidates\n- Routine diagnostic analysis with pre-treatment variables",
+  "Claims and support": "Corruption information does not lower vote intention for Lula or Bolsonaro | application | difference-in-means, Appendix Table A2\nNo heterogeneity in the corruption effect by positive, negative or non-partisan type | application | interaction models, Figures 1-2, Tables A4-A5\nPure nonpartisans do not penalise corruption robustly | application | Figure 3, Table A6\nNull is not due to ceiling effects, decided round-two voters or low salience | application | Table A14, Figure 4, Table A10, Table A15\nNull arises because candidate corruption perceptions are entrenched and tied to partisanship | argument | Table 1, Figure 5, Table A21 (exploratory, not randomised)\nA sample of 1500 gives adequate power to detect subgroup effects of about 0.25-0.35 points | argument | footnote 2, no calculation shown",
+  "Reader notes": "[reader note] The null is read as absence of effect, but no equivalence test or confidence-interval bound is reported for the effect; with subgroups of 263 and 516 and a 1-4 scale, the interaction tests have low power, and the footnote 2 power claim concerns main effects within subgroups, not the difference between subgroup effects, which has larger variance. Absence of significance is not evidence of no heterogeneity (Altman and Bland 1995).\n[reader note] Ten preregistered hypotheses and many exploratory models (Tables A4-A21) are reported with no multiplicity adjustment, and the p < 0.10 finding for pure nonpartisans is a post hoc subgroup; it should not be used as support either way.\n[reader note] Table 1 does not reconcile with the stated subsample sizes. My own sums of the printed cells: PT positive partisans 242 for Lula and 253 for Bolsonaro versus 263 in footnote 2; PT negative 508 and 487 versus 516; PL positive 163 and 160; PL negative 224 and 235. The footnote 3 shares (17%, 34%) and the 289 pure nonpartisans versus 21% of 1500 (my arithmetic: about 315) are also not clearly consistent. Item nonresponse in the perception questions might explain the gaps but is not stated.\n[reader note] The text calls option 3 'corrupt' and Table 1 labels it 'Somewhat corrupt'; the Lava Jato scandal is dated 2005 in the text, which seems to be an error for the 2014 investigations. Reporting problems, not validity problems.\n[reader note] The 63% manipulation check pass rate means conditioning on passers is post-treatment selection; if passing differs by arm the passer subgroup is not randomised. Lee (2009) trimming bounds or principal-stratification bounds apply. The 63% also implies the ITT effect is diluted, so the intent-to-treat null is compatible with a larger effect among readers.\n[reader note] Partisan type is a pre-treatment moderator, so subgroup comparisons are valid conditional on randomisation, but negative partisanship defined by 'never vote for' is close to the outcome itself; with first-round vote correlating at r = 0.85 with the outcome, the outcome has little variance left to move (a floor and ceiling issue at the individual level) despite the argument against ceiling effects at the perception level. The ceiling check examines perceptions, not the vote outcome distribution, and the 1-4 scale without midpoint compresses movement.\n[reader note] The mechanism claim (entrenched perceptions explain the null) rests on correlations between pre-treatment variables; it cannot be tested without randomising prior strength. The observed cross-tab is equally consistent with a true corruption penalty that is small everywhere. Opt-in quota sample and stated-intention outcomes limit generalisation (Baker et al. AAPOR nonprobability task force).\n[reader note] Whether results were analysed with weights is not stated."
+ },
+ "enc": {
+  "short": "Preregistered three-arm survey experiment in Brazil (2022 runoff) finds no corruption penalty and no heterogeneity by partisan type, with diagnostic analysis of null results",
+  "contributions": [
+   {
+    "id": "C1",
+    "text": "Preregistered randomised survey experiment testing heterogeneity of corruption voting across positive, negative and non-partisans using real candidates and real news excerpts",
+    "error_source": [
+     "MEAS.instrument.order"
+    ],
+    "structure": [
+     "S.experiment"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EVAL.experiment",
+     "EST.model.glm"
+    ],
+    "estimands": [
+     "E.effect"
+    ],
+    "assumptions": [
+     "A.random_assignment",
+     "A.truthful_reports",
+     "A.no_classification_error"
+    ],
+    "datasets": [
+     "Netquest online survey of 1500 likely voters, Brazil, 2022 (opt-in panel; data access not stated)"
+    ]
+   },
+   {
+    "id": "C2",
+    "text": "Diagnostic framework for null results in survey experiments using pre-treatment items (ceiling effects, decided voters, salience, polarised perceptions)",
+    "error_source": [
+     "MEAS.instrument"
+    ],
+    "structure": [
+     "S.descriptive"
+    ],
+    "regime": [
+     "R.nonprobability"
+    ],
+    "methods": [
+     "EVAL.descriptive",
+     "EST.model.glm"
+    ],
+    "estimands": [
+     "E.association"
+    ],
+    "assumptions": [
+     "A.proxy_valid",
+     "A.cardinal_scale"
+    ],
+    "datasets": [
+     "Netquest online survey of 1500 likely voters, Brazil, 2022 (opt-in panel; data access not stated)"
+    ]
+   }
+  ],
+  "claims": [
+   {
+    "id": "CL1",
+    "text": "Corruption information did not lower vote intention for Lula or Bolsonaro",
+    "properties": [
+     "P.causal"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL2",
+    "text": "The effect of corruption information does not differ across positive, negative and non-partisans",
+    "properties": [
+     "P.power",
+     "P.test_validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C1"
+   },
+   {
+    "id": "CL3",
+    "text": "Ceiling effects, decided second-round voters and low issue salience do not explain the null",
+    "properties": [
+     "P.validity"
+    ],
+    "evidence": "application",
+    "status": "empirical",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL4",
+    "text": "The null arises because candidate corruption perceptions are entrenched and tied to partisanship",
+    "properties": [
+     "P.causal"
+    ],
+    "evidence": "argument",
+    "status": "asserted",
+    "contribution": "C2"
+   },
+   {
+    "id": "CL5",
+    "text": "The sample of 1500 gives at least 80% power for subgroup effects of about 0.25-0.35 points",
+    "properties": [
+     "P.power"
+    ],
+    "evidence": "argument",
+    "status": "asserted",
+    "contribution": "C1"
+   }
+  ],
+  "limitations": [
+   {
+    "id": "L1",
+    "text": "No equivalence test or interval bound supports the null; power for interaction contrasts is not computed",
+    "concerns": [
+     "P.power"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L2",
+    "text": "Ten preregistered hypotheses and many exploratory models without multiplicity control",
+    "concerns": [
+     "P.test_validity"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L3",
+    "text": "Manipulation-check subgroup (63% pass) is a post-treatment selection; treatment dilution by prior knowledge is not quantified",
+    "concerns": [
+     "A.random_assignment"
+    ],
+    "contribution": "C1"
+   },
+   {
+    "id": "L4",
+    "text": "Mechanism explanation rests on correlations of pre-treatment variables, not on randomised variation in prior strength",
+    "concerns": [
+     "P.causal",
+     "A.unconfounded"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L5",
+    "text": "Table 1 cell counts and stated subgroup sizes and shares do not reconcile",
+    "concerns": [
+     "P.reporting"
+    ],
+    "contribution": "C2"
+   },
+   {
+    "id": "L6",
+    "text": "Opt-in quota sample and stated vote intentions limit generalisation",
+    "concerns": [
+     "P.generalizability"
+    ],
+    "contribution": "C1"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Equivalence test and minimum detectable difference for the treatment-by-partisan-type interaction: given subgroup sizes 263 and 516 and a 1-4 outcome with plausible SD, derive the power curve for the difference between subgroup effects and the TOST bound that the reported null could support",
+    "structure": [
+     "S.uncertainty"
+    ],
+    "error_source": [],
+    "uses": [
+     "TEST.equivalence"
+    ],
+    "proves": [
+     "P.power"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL2",
+     "CL5"
+    ],
+    "resolves": [
+     "L1"
+    ]
+   },
+   {
+    "id": "Q2",
+    "text": "Simulation of familywise error and false-discovery rate for the ten preregistered hypotheses and the follow-up subgroup models under a global null with correlated outcomes (Lula and Bolsonaro items), comparing unadjusted, Holm and Benjamini-Hochberg decisions",
+    "structure": [
+     "S.decision"
+    ],
+    "error_source": [],
+    "uses": [
+     "EVAL.simulation",
+     "TEST.multiplicity"
+    ],
+    "proves": [
+     "P.test_validity"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [],
+    "resolves": [
+     "L2"
+    ]
+   },
+   {
+    "id": "Q3",
+    "text": "Lee-type trimming bounds on the corruption effect among respondents who pass the manipulation check, as a function of the difference in pass rates by arm, together with the ITT-to-reader rescaling implied by the 63% pass rate",
+    "structure": [
+     "S.identification"
+    ],
+    "error_source": [],
+    "uses": [
+     "EST.partialid"
+    ],
+    "proves": [
+     "P.identifiability"
+    ],
+    "relaxes": [
+     "A.random_assignment"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL1"
+    ],
+    "resolves": [
+     "L3"
+    ]
+   },
+   {
+    "id": "Q4",
+    "text": "Bound on the effect of corruption information under prior-belief saturation: model the posterior shift as proportional to the gap between prior perceived corruption and the prime, and show what true effect size among the not-yet-convinced is compatible with an observed overall null",
+    "structure": [
+     "S.robustness"
+    ],
+    "error_source": [],
+    "uses": [
+     "TEST.sensitivity",
+     "EST.partialid"
+    ],
+    "proves": [
+     "P.stability"
+    ],
+    "relaxes": [
+     "A.unconfounded"
+    ],
+    "targets": [
+     "E.effect"
+    ],
+    "tests": [
+     "CL4"
+    ],
+    "resolves": [
+     "L4"
+    ]
+   },
+   {
+    "id": "Q5",
+    "text": "Recompute the cross-tabulation margins of Table 1 and the subgroup sizes in footnotes 2 and 3 from the published counts and report the implied item nonresponse needed to reconcile them",
+    "structure": [
+     "S.descriptive"
+    ],
+    "error_source": [],
+    "uses": [
+     "EVAL.descriptive"
+    ],
+    "proves": [
+     "P.reporting"
+    ],
+    "relaxes": [],
+    "targets": [
+     "E.composition"
+    ],
+    "tests": [],
+    "resolves": [
+     "L5"
+    ]
+   }
+  ]
+ }
+}
