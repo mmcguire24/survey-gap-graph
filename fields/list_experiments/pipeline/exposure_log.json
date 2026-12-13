@@ -1,0 +1,78 @@
+{
+ "about": "Who could have seen the held-out joint result (design effect and liars relaxed together) and where it sits. This is a record, not a decision: whether the blind test of rule F1 is kept with these exposures recorded, or a new holdout is chosen, is the user's call and is still open (2026-12-13). holdout_guard.py treats the repo files below as logged while their sha256 is unchanged, and flags any other file that states or computes the joint result.",
+ "decision": {
+  "status": "open",
+  "options": [
+   "keep the test and score it with these exposures recorded",
+   "choose a new held-out result now, before any reader, reviewer or rule author sees it"
+  ],
+  "decided_by": null
+ },
+ "exposures": [
+  {
+   "id": "X1",
+   "route": "engine commit ea5425b (2026-12-13 06:08 UTC), on branches claude/list-bounds-engine (b894bd5) and claude/list-claims (0e50372), and on this branch",
+   "what": "README example and examples/mississippi_eps_min.json run the engine with a design-effect budget and a liar cap together; a unit test asserts the liar cap needed at eps_min; findings.py and validate.py compute joint rows (the M15 joint-bound replication)",
+   "who": "any session that reads those branches; the list-claims thread and this method thread read them; the graph-building session had not read them as of 16:56 UTC (coordinator note)",
+   "repo_files": [
+    {
+     "path": "bounds/README.md",
+     "sha256": "9beb0070949142f65762cc2fa1128a2a16f7badab76807058df97ae1e14e9bfd"
+    },
+    {
+     "path": "bounds/check_statements.py",
+     "sha256": "b52c6deeb1ee3a501af8277dfd7bc45d85420c10f84e9ea050ed4df49e56b616"
+    },
+    {
+     "path": "bounds/examples/mississippi_eps_min.json",
+     "sha256": "c71a1225c2692acbc6fa4285ba15c8defcdc5bf5638c8ebb2ac0e5f4dca77cbb"
+    },
+    {
+     "path": "bounds/findings.py",
+     "sha256": "a34642e0d5fb8906b56fa0acd1997e7cd48be296bd4e3030a6f1428650116f50"
+    },
+    {
+     "path": "bounds/listlp.py",
+     "sha256": "a2a664d86cadf4f9985b73d564faf80fc6c093b7357ed82aee06a714f2ee1fd4"
+    },
+    {
+     "path": "bounds/tests/test_listlp.py",
+     "sha256": "c4e6b1436ab59db54aa19e895be0bcdcda0f592fefc0458ea673cf128442c8d1"
+    },
+    {
+     "path": "bounds/validate.py",
+     "sha256": "461c6c4936b951d528a0a3d22f7cf80f0f1aac44ce9da5f1204acb44f5327b4f"
+    },
+    {
+     "path": "bounds/data/m15_summary.csv",
+     "sha256": "a5b06a1ae9f8e6de67acb7ba95c3a3e19bd5cee970311d60f5cca77968fac342"
+    }
+   ]
+  },
+  {
+   "id": "X2",
+   "route": "list-claims.bundle in the project's shared files",
+   "what": "the bundle made before the push still holds the held-out checks script that was removed from the pushed branch",
+   "who": "any session that unpacks that bundle",
+   "repo_files": []
+  },
+  {
+   "id": "X3",
+   "route": "round 2 idea agents' seed file (list-idea-agents/round2/seed/known_extra.md in the shared files)",
+   "what": "tells the agents the joint bound and the minimum design-effect share for Mississippi",
+   "who": "all round 2 idea agents and their refuters (seeded 07:20 UTC 2026-12-13)",
+   "repo_files": []
+  },
+  {
+   "id": "X4",
+   "route": "the engine given to idea agents",
+   "what": "every idea agent used an engine whose worked example and core mode is the joint bound",
+   "who": "all round 1 and round 2 idea agents",
+   "repo_files": []
+  }
+ ],
+ "not_exposed_as_far_as_recorded": [
+  "field records and reader runs (F1 runs on reader records; no reader run is recorded as having seen the joint result)"
+ ],
+ "how_to_add": "Add an entry when anyone sees the joint result; for repo files give path and sha256. Do not paste held-out values here."
+}

@@ -1,0 +1,86 @@
+{
+ "id": "PW.ris2016",
+ "kind": "fact",
+ "statement": "Rosenfeld, Imai and Shapiro 2016, AJPS 60(3) (online 2015): Validation of list, endorsement and randomized response against official Mississippi 2011 referendum results; RR closest to truth.",
+ "plain": "Prior work in list experiments: Rosenfeld, Imai and Shapiro 2016, AJPS 60(3) (online 2015).",
+ "values": {
+  "doi": "10.1111/ajps.12205",
+  "openalex": "W1935171624",
+  "read": "metadata"
+ },
+ "scope": "Prior work (list experiments)",
+ "depends_on": [],
+ "status": "open",
+ "evidence": [
+  {
+   "type": "literature",
+   "where": "OpenAlex resolve_references 2026-12-13 (title, venue, year, DOI matched)",
+   "result": "title, venue, year and DOI matched; not read",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": ""
+ },
+ "links": {
+  "setup": [],
+  "outside": [
+   "https://doi.org/10.1111/ajps.12205"
+  ],
+  "field": {
+   "setup": [],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.des4.mississippi_eps_noliars",
+    "relation": "partly_anticipates"
+   },
+   {
+    "id": "LE.des4.prior_auxiliary_truth",
+    "relation": "source_of"
+   },
+   {
+    "id": "LE.ei4.mississippi_eps_star_no_liars",
+    "relation": "partly_anticipates"
+   },
+   {
+    "id": "LE.ei4.mississippi_yes_framing",
+    "relation": "partly_anticipates"
+   },
+   {
+    "id": "LE.fp3.two_sided_nonresponse",
+    "relation": "related"
+   },
+   {
+    "id": "LE.priv3.efficiency_gap_dim",
+    "relation": "partly_anticipates"
+   },
+   {
+    "id": "LE.val2.ris16_truth_demand",
+    "relation": "partly_anticipates"
+   }
+  ]
+ },
+ "source": {
+  "idea": "prior-work",
+  "files": [
+   "fields/list_experiments/pipeline/prior_work/registry.json"
+  ],
+  "group": "pw1",
+  "mechanisms": [
+   "validation",
+   "randomized_response"
+  ]
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the prior-work registry (make_prior_work.py)"
+  }
+ ]
+}

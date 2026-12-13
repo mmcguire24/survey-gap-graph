@@ -1,0 +1,97 @@
+{
+ "id": "PW.ahlquist2018",
+ "kind": "fact",
+ "statement": "Ahlquist 2018, Political Analysis 26(1) (online 2017): Nonstrategic respondent error (top-biased, uniform) biases ICT estimators, mostly upward for rare items; such error leaves data satisfying no design effect.",
+ "plain": "Prior work in list experiments: Ahlquist 2018, Political Analysis 26(1) (online 2017).",
+ "values": {
+  "doi": "10.1017/pan.2017.31",
+  "openalex": "W2781040951",
+  "read": "metadata"
+ },
+ "scope": "Prior work (list experiments)",
+ "depends_on": [],
+ "status": "open",
+ "evidence": [
+  {
+   "type": "literature",
+   "where": "OpenAlex resolve_references 2026-12-13 (title, venue, year, DOI matched)",
+   "result": "title, venue, year and DOI matched; not read",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": ""
+ },
+ "links": {
+  "setup": [],
+  "outside": [
+   "https://doi.org/10.1017/pan.2017.31"
+  ],
+  "field": {
+   "setup": [],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.des3.width_privacy_tradeoff",
+    "relation": "partly_anticipates"
+   },
+   {
+    "id": "LE.dx3.invisible_design_effects",
+    "relation": "anticipates"
+   },
+   {
+    "id": "LE.ei1.top_biased_mimics_miv",
+    "relation": "partly_anticipates"
+   },
+   {
+    "id": "LE.exp2.careless_inflation_erases",
+    "relation": "partly_anticipates"
+   },
+   {
+    "id": "LE.f5_2.error_cannot_cause_rejection",
+    "relation": "partly_anticipates"
+   },
+   {
+    "id": "LE.f5_2.ml_bias_sign",
+    "relation": "related"
+   },
+   {
+    "id": "LE.fp1.symmetric_error_masks_only",
+    "relation": "partly_anticipates"
+   },
+   {
+    "id": "LE.le_c2.closed_form",
+    "relation": "related"
+   },
+   {
+    "id": "LE.priv2.floor_shaped_violations",
+    "relation": "partly_anticipates"
+   },
+   {
+    "id": "LE.val2.amj14_false_confessions",
+    "relation": "partly_anticipates"
+   }
+  ]
+ },
+ "source": {
+  "idea": "prior-work",
+  "files": [
+   "fields/list_experiments/pipeline/prior_work/registry.json"
+  ],
+  "group": "pw1",
+  "mechanisms": [
+   "response_error"
+  ]
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the prior-work registry (make_prior_work.py)"
+  }
+ ]
+}

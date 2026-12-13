@@ -1,0 +1,50 @@
+{
+ "id": "PM.de_tv_mean_not_nested",
+ "kind": "computed",
+ "statement": "Data-free, at J = 3 and J = 4, a design-effect share budget DesignEffectTV(0.05) and a mean budget DesignEffectMean(0.05) are not nested: neither implies the other. Witness at J = 3 for TV not implying mean: 5% of respondents move from 0 to 3 control items (mean shift 0.15). Witness for mean not implying TV: 73.75% move down one item and 26.25% up three (mean shift 0.05, share moved 1). This confirms the graph error that one profile term merged the two.",
+ "plain": "A cap on how many people's answers move and a cap on how much the average moves are different assumptions; neither contains the other.",
+ "scope": "List-experiment research pipeline, rounds 1-2 (2026-12-13)",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/pipeline/implications.json",
+   "result": "implies false both ways at J=3 and J=4, with witnesses",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/pipeline/compare.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "method-improvement search 2026-12-13: AI-for-research literature (about 30 sources), formal statement graphs, neighbouring fields"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.f5_1.err_bounded_de_merged",
+    "relation": "corroborates"
+   }
+  ]
+ },
+ "source": {
+  "idea": "method-improvements",
+  "files": [],
+  "group": "pm1"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added by the method-improvement work (pipeline_method set)"
+  }
+ ]
+}

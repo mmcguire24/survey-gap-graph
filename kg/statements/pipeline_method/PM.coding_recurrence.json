@@ -1,0 +1,59 @@
+{
+ "id": "PM.coding_recurrence",
+ "kind": "fact",
+ "statement": "The coding direction of 'no'-coded lists went wrong twice in different hands: in the M15 replication and in the PRIV3 refuter. Shared control arms (KCG97_1/2, MPY14_1/2, AALL1/2) and the double entry of Mississippi (RIS16, RIS16_yes) were also treated as independent lists in counts (F4 recount, BCM 2020 vote-buying duplicates). Conventions did not survive hand-offs between agents until they were put in the data (lists_meta.json, listdata.py).",
+ "plain": "Coding and dependence slips recurred across agents until the data carried the conventions.",
+ "scope": "List-experiment research pipeline, rounds 1-2 (2026-12-13)",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "method-improvements/own-misses/NOTES.md group C and section 4 item 2",
+   "result": "M15 and PRIV3 coding errors; F4 duplicate datasets; BCM duplicated rows",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "hand_check",
+   "where": "fields/list_experiments/pipeline/lists_meta.json",
+   "result": "32 entries, 31 datasets, 28 control arms (identical control counts)",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "method-improvement search 2026-12-13: AI-for-research literature (about 30 sources), formal statement graphs, neighbouring fields"
+ },
+ "links": {
+  "setup": [],
+  "outside": [
+   "fields/list_experiments/pipeline/listdata.py"
+  ],
+  "field": {
+   "setup": [],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.val5.f4_duplicate_datasets",
+    "relation": "corroborates"
+   }
+  ]
+ },
+ "source": {
+  "idea": "method-improvements",
+  "files": [
+   "method-improvements/own-misses/NOTES.md"
+  ],
+  "group": "pm1"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added by the method-improvement work (pipeline_method set)"
+  }
+ ]
+}

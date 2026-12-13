@@ -1,0 +1,91 @@
+{
+ "id": "PM.novelty_shift_with_seeding",
+ "kind": "aggregate",
+ "statement": "Seeding the round 2 idea agents with known list-experiment results cut ideas found to be outright known from 3 of 7 refuted (round 1) to 1 of 8 (round 2), while ideas whose method was known in a neighbouring field rose to about 5 of 8. Every novelty miss was a known mechanism under another field's name (liars = contaminated or corrupted data, design effect = exclusion violation, bias-aware pooling = bias modelling in meta-analysis). Counts are small.",
+ "plain": "Seeding moved novelty misses into neighbouring fields rather than removing them.",
+ "values": {
+  "round1_known": [
+   3,
+   7
+  ],
+  "round2_known": [
+   1,
+   8
+  ],
+  "round2_method_known_elsewhere_about": [
+   5,
+   8
+  ]
+ },
+ "scope": "List-experiment research pipeline, rounds 1-2 (2026-12-13)",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "method-improvements/own-misses/NOTES.md sections 0 and 4",
+   "result": "3 of 7 known in round 1; 1 known and about 5 method-known-elsewhere of 8 in round 2",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "hand_check",
+   "where": "method-improvements/neighbour-fields/NOTES.md section 1",
+   "result": "each round 1-2 miss mapped to its neighbouring-field mechanism",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Tang and Yang 2026 (ideas cluster near the seed literature)",
+   "Gupta and Pruthi 2025",
+   "Sternlicht et al. 2026"
+  ],
+  "searched": "method-improvement search 2026-12-13: AI-for-research literature (about 30 sources), formal statement graphs, neighbouring fields"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "PW.tang_yang2026",
+    "relation": "corroborates"
+   },
+   {
+    "id": "PW.gupta_pruthi2025",
+    "relation": "corroborates"
+   },
+   {
+    "id": "PW.sternlicht2026",
+    "relation": "corroborates"
+   },
+   {
+    "id": "PW.molinari2020",
+    "relation": "method_source"
+   },
+   {
+    "id": "PW.manski2003",
+    "relation": "method_source"
+   }
+  ]
+ },
+ "source": {
+  "idea": "method-improvements",
+  "files": [
+   "method-improvements/own-misses/NOTES.md"
+  ],
+  "group": "pm1"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added by the method-improvement work (pipeline_method set)"
+  }
+ ]
+}

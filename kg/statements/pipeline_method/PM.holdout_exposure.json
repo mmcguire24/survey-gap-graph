@@ -1,0 +1,80 @@
+{
+ "id": "PM.holdout_exposure",
+ "kind": "fact",
+ "statement": "The held-out joint result (design effect and liars relaxed together) reached agents by 4 routes: the engine commit on two pushed branches, a project-files bundle holding the held-out checks script, the round 2 seed file, and the engine's own worked example. The holdout was enforced by path (kg/statements) and not by content. Whether the blind test is kept with these exposures recorded or replaced is open.",
+ "plain": "The blind test's held-out result leaked four ways because the rule checked one folder, not file contents.",
+ "scope": "List-experiment research pipeline, rounds 1-2 (2026-12-13)",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "fields/list_experiments/pipeline/exposure_log.json",
+   "result": "4 routes with who could have seen each",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "graph",
+   "where": "fields/list_experiments/pipeline/holdout_guard.py",
+   "result": "7 repo files logged as exposures; 0 new hits on this branch",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/pipeline/holdout_guard.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Luo, Kasirzadeh and Shah 2025 (selector saw test results)",
+   "Huang et al. 2026 (evaluation must stay outside agent control)",
+   "Anthropic 2026 FLT post (trusted challenge file and comparator)"
+  ],
+  "searched": "method-improvement search 2026-12-13: AI-for-research literature (about 30 sources), formal statement graphs, neighbouring fields"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "PW.luo2025",
+    "relation": "corroborates"
+   },
+   {
+    "id": "PW.huang2026",
+    "relation": "corroborates"
+   },
+   {
+    "id": "PW.hu2026",
+    "relation": "corroborates"
+   },
+   {
+    "id": "PW.anthropic_flt2026",
+    "relation": "method_source"
+   },
+   {
+    "id": "PW.comparator",
+    "relation": "method_source"
+   },
+   {
+    "id": "LE.lead.holdout_pending",
+    "relation": "related"
+   }
+  ]
+ },
+ "source": {
+  "idea": "method-improvements",
+  "files": [],
+  "group": "pm1"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added by the method-improvement work (pipeline_method set)"
+  }
+ ]
+}

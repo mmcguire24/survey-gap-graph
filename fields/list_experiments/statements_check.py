@@ -1,6 +1,6 @@
 """Check claims-graph statements that link to the list-experiment field graph.
 
-    python fields/list_experiments/statements_check.py [paths]      # default: kg/statements/list_ideas
+    python fields/list_experiments/statements_check.py [paths]      # default: the field sets in FIELD_SETS
 
 Statements follow the kg/statements.py schema. Field links sit under links.field, because kg/statements.py checks
 links.setup/cards/anchors against the broad vocabulary, broad cards and broad encodings only:
@@ -15,6 +15,8 @@ Extra fields used by this set (ignored by kg/statements.py):
   source   {"idea": "PRIV3", "docs": [...], "files": [...]}  where the claim came from
   check    a bounds/check_statements.py block (re-run by that script)
   holdout  never true here: held-out statements are kept out of the repo (README, Holdout)
+  links.bears_on  [{"id": statement id in any set, "relation": one of RELATIONS}]: how a prior-work or
+           pipeline-method statement bears on another claim (fields/list_experiments/pipeline/README.md)
 
 Exit status 1 on any error. Run build.py first so build/leads.json exists (lead keys are checked against it).
 """
@@ -29,6 +31,9 @@ EVIDENCE = {"proof", "engine", "simulation", "reanalysis", "literature", "refute
 HELD_OUT_PAIRS = {"LQ.prevalence", "LQ.misreport_rate", "LQ.coefficients", "LQ.subgroup_prevalence"}
 DE_RELAX = {"LA.bounded_design_effect", "LA.monotone_design_effect"}
 LIAR_RELAX = {"LA.ceiling_floor_liars_only", "LA.one_sided_liars", "LA.bounded_liars"}
+RELATIONS = {"anticipates", "partly_anticipates", "source_of", "related", "corroborates", "qualifies", "method_source",
+             "contradicts"}
+FIELD_SETS = ["list_ideas", "prior_work", "pipeline_method"]
 
 
 def load(paths):
@@ -57,7 +62,7 @@ def main(paths):
         refs[r["paper_id"]] = {x["id"] for k in ("results", "questions", "lists") for x in r.get(k, [])}
     stmts = list(load(paths))
     ids = [s.get("id") for _, s in stmts]
-    known = set(ids)
+    known = set(ids) | {s.get("id") for _, s in load([os.path.join(ROOT, "kg", "statements")])}
     errs, warns = [], []
     for f, s in stmts:
         w = f"{f} {s.get('id')}"
@@ -97,6 +102,11 @@ def main(paths):
         errs += [f"{w}: lead {k} unknown" for k in F.get("leads", []) if k not in leads]
         errs += [f"{w}: anchor {a.get('paper')}:{a.get('ref')} not in records" for a in F.get("anchors", [])
                  if a.get("ref") not in refs.get(a.get("paper"), set())]
+        for b in L.get("bears_on", []):
+            if b.get("id") not in known:
+                errs.append(f"{w}: bears_on unknown statement {b.get('id')}")
+            if b.get("relation") not in RELATIONS:
+                errs.append(f"{w}: bears_on relation {b.get('relation')!r} not in {sorted(RELATIONS)}")
         st = set(F.get("setup", []))
         if st & HELD_OUT_PAIRS and st & DE_RELAX and st & LIAR_RELAX:
             errs.append(f"{w}: relaxes design effect and liars together for a held-out estimand (README, Holdout)")
@@ -114,4 +124,4 @@ def main(paths):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:] or [os.path.join(ROOT, "kg", "statements", "list_ideas")]))
+    sys.exit(main(sys.argv[1:] or [os.path.join(ROOT, "kg", "statements", d) for d in FIELD_SETS]))

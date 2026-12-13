@@ -1,0 +1,89 @@
+{
+ "id": "PW.mathur_vw2020",
+ "kind": "fact",
+ "statement": "Mathur and VanderWeele 2020, JASA 115(529): Sensitivity analysis for unmeasured confounding in meta-analyses: proportion of meaningfully strong effects and the bias needed to reduce it.",
+ "plain": "Prior work in meta-analysis: Mathur and VanderWeele 2020, JASA 115(529).",
+ "values": {
+  "doi": "10.1080/01621459.2018.1529598",
+  "read": "abstract"
+ },
+ "scope": "Prior work (meta-analysis)",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "method-improvements/neighbour-fields/NOTES.md",
+   "result": "abstract read",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": ""
+ },
+ "links": {
+  "setup": [],
+  "outside": [
+   "https://doi.org/10.1080/01621459.2018.1529598"
+  ],
+  "field": {
+   "setup": [],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.exp2.breakdown_dl_original",
+    "relation": "partly_anticipates"
+   },
+   {
+    "id": "LE.exp2.coverage_collapse",
+    "relation": "anticipates"
+   },
+   {
+    "id": "LE.exp2.identified_set_mu_pm_eta",
+    "relation": "anticipates"
+   },
+   {
+    "id": "LE.le_c1.breakdown_by_topic",
+    "relation": "partly_anticipates"
+   },
+   {
+    "id": "LE.le_c1.breakdown_religious",
+    "relation": "partly_anticipates"
+   },
+   {
+    "id": "LE.le_c1.breakdown_turnout",
+    "relation": "partly_anticipates"
+   },
+   {
+    "id": "LE.le_c1.breakdown_vote_buying",
+    "relation": "partly_anticipates"
+   },
+   {
+    "id": "LE.le_c1.closed_forms_hold",
+    "relation": "anticipates"
+   }
+  ]
+ },
+ "source": {
+  "idea": "prior-work",
+  "files": [
+   "fields/list_experiments/pipeline/prior_work/registry.json"
+  ],
+  "group": "pw1",
+  "mechanisms": [
+   "meta_analysis",
+   "sensitivity_bias"
+  ]
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the prior-work registry (make_prior_work.py)"
+  }
+ ]
+}

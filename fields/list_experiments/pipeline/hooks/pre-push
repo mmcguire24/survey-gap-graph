@@ -1,0 +1,11 @@
+#!/bin/sh
+# Sample pre-push hook (not installed). To use it: cp fields/list_experiments/pipeline/hooks/pre-push .git/hooks/ && chmod +x .git/hooks/pre-push
+# Scans the files changed since the remote branch for the held-out joint result, then runs the pipeline checks.
+root=$(git rev-parse --show-toplevel)
+cd "$root" || exit 1
+base=$(git merge-base HEAD @{upstream} 2>/dev/null || git rev-parse HEAD~1)
+files=$(git diff --name-only --diff-filter=ACM "$base" HEAD)
+if [ -n "$files" ]; then
+  python3 fields/list_experiments/pipeline/holdout_guard.py --files $files || { echo "pre-push: holdout guard found new hits"; exit 1; }
+fi
+python3 fields/list_experiments/pipeline/check_all.py || exit 1

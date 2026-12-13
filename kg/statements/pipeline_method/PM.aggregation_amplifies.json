@@ -1,0 +1,55 @@
+{
+ "id": "PM.aggregation_amplifies",
+ "kind": "fact",
+ "statement": "Errors in graph edges were amplified by aggregation: the field graph's top lead (F4, lists refuting no liars) counted 11, then 7 after one profile edge was corrected, then 0 attributable to liars alone on the 52-record graph.",
+ "plain": "One wrong graph edge turned into the graph's top lead; corrected, the count fell from 11 to 0.",
+ "scope": "List-experiment research pipeline, rounds 1-2 (2026-12-13)",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "method-improvements/own-misses/NOTES.md K8 row",
+   "result": "11 -> 7 -> 0 traced to the profile edge that listed the design-effect test as testing no liars",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "method-improvement search 2026-12-13: AI-for-research literature (about 30 sources), formal statement graphs, neighbouring fields"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.val5.f4_no_liars_recount",
+    "relation": "corroborates"
+   },
+   {
+    "id": "LE.lead.no_liars_untestable",
+    "relation": "corroborates"
+   }
+  ]
+ },
+ "source": {
+  "idea": "method-improvements",
+  "files": [
+   "method-improvements/own-misses/NOTES.md"
+  ],
+  "group": "pm1"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added by the method-improvement work (pipeline_method set)"
+  }
+ ]
+}

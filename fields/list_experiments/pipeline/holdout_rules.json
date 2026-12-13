@@ -1,0 +1,18 @@
+{
+ "about": "Machine-readable holdout rule for the blind test of rule F1 (fields/list_experiments/README.md, Holdout). Only the structure of the held-out question is here: the values of held-out results are not, because this file is in the repo. Value sentinels live outside the repo (holdout_guard.py --sentinels).",
+ "held_out_question": "prevalence (or another held-out estimand) with the design-effect assumption and the no-liars assumption relaxed together",
+ "profile_terms": {
+  "estimands": ["LQ.prevalence", "LQ.misreport_rate", "LQ.coefficients", "LQ.subgroup_prevalence"],
+  "de_relax": ["LA.bounded_design_effect", "LA.monotone_design_effect"],
+  "liar_relax": ["LA.ceiling_floor_liars_only", "LA.one_sided_liars", "LA.bounded_liars"]
+ },
+ "engine_classes": {
+  "de_relax": ["DesignEffectTV", "DesignEffectMean", "DesignEffectSign"],
+  "liar_relax": ["LiarCap", "LiarsOnlyAt"]
+ },
+ "scan": {
+  "paths": ["bounds", "fields/list_experiments", "kg/statements"],
+  "skip": ["fields/list_experiments/corpus.json", "fields/list_experiments/build", "fields/list_experiments/pipeline/holdout_rules.json", "fields/list_experiments/pipeline/holdout_guard.py", "fields/list_experiments/pipeline/EXPOSURE.md", "fields/list_experiments/pipeline/exposure_log.json"],
+  "extensions": [".py", ".json", ".md", ".txt", ".csv", ".out"]
+ }
+}

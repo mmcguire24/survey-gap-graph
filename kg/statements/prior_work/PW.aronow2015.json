@@ -1,0 +1,86 @@
+{
+ "id": "PW.aronow2015",
+ "kind": "fact",
+ "statement": "Aronow, Coppock, Crawford and Green 2015, JSSAM 3(1): Combined list and direct-question estimator under no liars among direct admitters; Placebo Test I.",
+ "plain": "Prior work in list experiments: Aronow, Coppock, Crawford and Green 2015, JSSAM 3(1).",
+ "values": {
+  "doi": "10.1093/jssam/smu023",
+  "openalex": "W2020103480",
+  "read": "metadata"
+ },
+ "scope": "Prior work (list experiments)",
+ "depends_on": [],
+ "status": "open",
+ "evidence": [
+  {
+   "type": "literature",
+   "where": "OpenAlex resolve_references 2026-12-13 (title, venue, year, DOI matched)",
+   "result": "title, venue, year and DOI matched; not read",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": ""
+ },
+ "links": {
+  "setup": [],
+  "outside": [
+   "https://doi.org/10.1093/jssam/smu023"
+  ],
+  "field": {
+   "setup": [],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.dx2.rejection_location",
+    "relation": "related"
+   },
+   {
+    "id": "LE.est3.admitter_calibration_point",
+    "relation": "partly_anticipates"
+   },
+   {
+    "id": "LE.est3.admitter_liars_counterexample",
+    "relation": "related"
+   },
+   {
+    "id": "LE.est3.kappa_link_bounds",
+    "relation": "partly_anticipates"
+   },
+   {
+    "id": "LE.f2t_b.aronow_placebo",
+    "relation": "partly_anticipates"
+   },
+   {
+    "id": "LE.f2t_b.joint_list_dq_set",
+    "relation": "related"
+   },
+   {
+    "id": "LE.lead.dq_consistency_not_needed",
+    "relation": "anticipates"
+   }
+  ]
+ },
+ "source": {
+  "idea": "prior-work",
+  "files": [
+   "fields/list_experiments/pipeline/prior_work/registry.json"
+  ],
+  "group": "pw1",
+  "mechanisms": [
+   "direct_question",
+   "placebo_test"
+  ]
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the prior-work registry (make_prior_work.py)"
+  }
+ ]
+}

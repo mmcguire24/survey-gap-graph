@@ -76,6 +76,15 @@ is only as trustworthy as that share. "Open" means no field record covers the ga
 Our own joint sharp set (no liars and no design effect relaxed together) stays out of the records and statements
 until the methods core has been read and the rules have run. The test is whether F1 proposes that pair on its own,
 and from which papers. Do not put that result, or questions about it, into records or examples.
+`pipeline/holdout_guard.py` checks this by file content across `bounds/`, this folder and `kg/statements/`;
+`pipeline/exposure_log.json` records where the result has already been seen. Whether the test is kept with those
+exposures recorded or a new holdout is chosen is still open.
+
+## Pipeline for idea agents
+
+`pipeline/` holds the briefs, checks and data layer for idea agents, prior-work agents and refuters, and the prior
+work registry that feeds `kg/statements/prior_work/`. Run `python fields/list_experiments/pipeline/check_all.py`
+before pushing. See `pipeline/README.md`.
 
 ## State (2026-12-13)
 

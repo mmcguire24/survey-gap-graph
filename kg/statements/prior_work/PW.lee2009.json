@@ -1,0 +1,74 @@
+{
+ "id": "PW.lee2009",
+ "kind": "fact",
+ "statement": "Lee 2009, Review of Economic Studies 76(3): Trimming bounds on treatment effects under sample selection with monotone selection.",
+ "plain": "Prior work in partial identification: Lee 2009, Review of Economic Studies 76(3).",
+ "values": {
+  "doi": "10.1111/j.1467-937x.2009.00536.x",
+  "openalex": "W2890543633",
+  "read": "metadata"
+ },
+ "scope": "Prior work (partial identification)",
+ "depends_on": [],
+ "status": "open",
+ "evidence": [
+  {
+   "type": "literature",
+   "where": "OpenAlex resolve_references 2026-12-13 (title, venue, year, DOI matched)",
+   "result": "title, venue, year and DOI matched; not read",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": ""
+ },
+ "links": {
+  "setup": [],
+  "outside": [
+   "https://doi.org/10.1111/j.1467-937x.2009.00536.x"
+  ],
+  "field": {
+   "setup": [],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.fp3.breakoff_widening",
+    "relation": "related"
+   },
+   {
+    "id": "LE.fp3.lp_vs_lee",
+    "relation": "partly_anticipates"
+   },
+   {
+    "id": "LE.fp3.monotone_breakoff_rmin",
+    "relation": "related"
+   },
+   {
+    "id": "LE.fp3.two_sided_nonresponse",
+    "relation": "related"
+   }
+  ]
+ },
+ "source": {
+  "idea": "prior-work",
+  "files": [
+   "fields/list_experiments/pipeline/prior_work/registry.json"
+  ],
+  "group": "pw1",
+  "mechanisms": [
+   "nonresponse",
+   "bounds"
+  ]
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the prior-work registry (make_prior_work.py)"
+  }
+ ]
+}

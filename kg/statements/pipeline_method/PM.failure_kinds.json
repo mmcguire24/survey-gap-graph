@@ -1,0 +1,67 @@
+{
+ "id": "PM.failure_kinds",
+ "kind": "aggregate",
+ "statement": "Failure kinds in the round 1-2 idea work, each instance verified in a file: graph profile, rule or card errors 12; novelty missed 11; data or coding errors 10; units or sidedness 7; true by construction 7; headline driven by an assumption 6; over-broad quantifier 6; noise read as signal 5; provenance 5; corrected number not propagated 5; holdout leak 4 routes; coverage or ranking asymmetry 2.",
+ "plain": "The pipeline's misses, counted by kind.",
+ "values": {
+  "graph_errors": 12,
+  "novelty": 11,
+  "data_coding": 10,
+  "units_sidedness": 7,
+  "by_construction": 7,
+  "assumption_driven": 6,
+  "quantifier": 6,
+  "noise": 5,
+  "provenance": 5,
+  "not_propagated": 5,
+  "holdout_routes": 4,
+  "coverage": 2
+ },
+ "scope": "List-experiment research pipeline, rounds 1-2 (2026-12-13)",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "method-improvements/own-misses/NOTES.md section 1",
+   "result": "table of 12 kinds with each instance and its source file",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Fei et al. 2026 (45-pattern failure taxonomy of auto-research trajectories)"
+  ],
+  "searched": "method-improvement search 2026-12-13: AI-for-research literature (about 30 sources), formal statement graphs, neighbouring fields"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "PW.fei2026",
+    "relation": "corroborates"
+   }
+  ]
+ },
+ "source": {
+  "idea": "method-improvements",
+  "files": [
+   "method-improvements/own-misses/NOTES.md"
+  ],
+  "group": "pm1"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added by the method-improvement work (pipeline_method set)"
+  }
+ ]
+}

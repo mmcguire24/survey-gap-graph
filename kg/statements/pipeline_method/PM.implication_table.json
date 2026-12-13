@@ -1,0 +1,52 @@
+{
+ "id": "PM.implication_table",
+ "kind": "computed",
+ "statement": "Among 11 engine assumptions (no design effect; TV and mean design-effect budgets 0.05; deflation only; no liars; liar cap 0.1 global and per stratum; liars only at the ceiling; liars only at floor and ceiling; no false confessions; false-confession cap 0.1), 20 of 220 ordered pairs are data-free implications at J = 3 and J = 4 combined (10 at each): no design effect implies each design-effect relaxation; no liars implies each liar relaxation; a per-stratum liar cap implies the global cap at the same level; ceiling-only liars imply floor-and-ceiling liars; no false confessions implies the cap. Every other pair has a counterexample distribution in implications.json.",
+ "plain": "Which list-experiment assumptions contain which, checked by linear programming, with a counterexample for every pair that does not.",
+ "scope": "List-experiment research pipeline, rounds 1-2 (2026-12-13)",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/pipeline/implications.json",
+   "result": "20 of 220 ordered pairs imply",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/pipeline/compare.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Equational Theories Project 2025 (complete implication graph with finite counterexamples)"
+  ],
+  "searched": "method-improvement search 2026-12-13: AI-for-research literature (about 30 sources), formal statement graphs, neighbouring fields"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "PW.etp2025",
+    "relation": "method_source"
+   }
+  ]
+ },
+ "source": {
+  "idea": "method-improvements",
+  "files": [],
+  "group": "pm1"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added by the method-improvement work (pipeline_method set)"
+  }
+ ]
+}
