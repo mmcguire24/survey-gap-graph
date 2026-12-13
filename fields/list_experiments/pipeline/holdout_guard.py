@@ -9,7 +9,8 @@ What it flags:
   combo     one line, or one engine "assumptions" list in a JSON check block, uses a design-effect relaxation and
             a liar relaxation together (DesignEffectTV + LiarCap, ...)
   setup     a statement whose links.field.setup has a held-out estimand with both relaxations
-  value     a number equal (to 4 decimals) to a held-out value in the external sentinels file
+  value     a number equal (to 4 decimals) to a held-out value in the external sentinels file, or a percentage
+            with at least one decimal (17.2%, 17.2 percent) equal to one at its own precision
             ({"values": [..]}, kept outside the repo); only file:line and the sentinel's index are printed
 Known exposures are listed in exposure_log.json with the sha256 of each file as it was when logged; a logged
 file that has not changed since is reported as 'logged' and does not fail the scan, so the guard stops new
@@ -21,6 +22,7 @@ import argparse, glob, hashlib, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 NUM = re.compile(r"(?<![\w.])-?\d+\.\d{3,}")
+PCT = re.compile(r"(?<![\w.])(\d+\.\d+)\s?(?:%|percent|per cent|pct)")
 
 
 def sha(path):
@@ -81,6 +83,11 @@ def scan_file(rel, R, sentinels=()):
             for k, v in enumerate(sentinels):
                 if abs(float(tok) - float(v)) < 5e-5:
                     hits.append((i, "value", f"matches held-out sentinel #{k}"))
+        for tok in PCT.findall(line):
+            tol = 0.5 * 10 ** -len(tok.split(".")[1]) / 100 + 1e-12
+            for k, v in enumerate(sentinels):
+                if abs(float(tok) / 100 - float(v)) <= tol:
+                    hits.append((i, "value", f"percentage matches held-out sentinel #{k}"))
     if path.endswith(".json"):
         try:
             obj = json.loads(text)

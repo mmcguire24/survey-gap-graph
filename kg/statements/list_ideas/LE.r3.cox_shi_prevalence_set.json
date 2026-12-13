@@ -1,0 +1,75 @@
+{
+ "id": "LE.r3.cox_shi_prevalence_set",
+ "kind": "computed",
+ "statement": "A Cox-Shi conditional chi-square confidence set for prevalence under the list moment inequalities (no liars, no false confessions, optional total-variation design-effect budget) covers at 0.965 with mean width 0.171, against 0.946 and 0.193 for the difference-in-means interval at the same level and assumptions (J = 3, n = 600 only); a bootstrap of the engine's plug-in bounds covers in 69%. Its test of no design effect has power 0.21 / 0.60 at two alternatives against 0.11 / 0.44 for the Blair-Imai test implemented to match the published p-values. On the 31 datasets both tests reject on 2 (KCG97_1, RIS16). The plug-in bound set is empty on 14 of 31 (13 distinct control arms) and the new set on 1 (RIS16), but that compares a point estimate with a confidence set.",
+ "plain": "A ready-made moment-inequality test gives slightly shorter valid intervals for list prevalence and more power than the standard design-effect test in simulations, though on real lists both flag the same two.",
+ "scope": "J=3, n=600 simulations; 31 datasets",
+ "depends_on": [
+  "LE.r3.bi_test_published"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round3/a4/results (script: list-idea-agents/round3/a4)",
+   "result": "coverage 96.5%, width about 0.17; power vs rebuilt BI",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round3/refute/r4/verdicts.json (script: list-idea-agents/round3/refute/r4/work/power_sim.py)",
+   "result": "coverage reproduced 0.965/0.171 vs 0.946/0.193; rebuilt BI test was wrong; corrected power 0.21 vs 0.11, 0.60 vs 0.44",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Cox and Shi 2023 (the test)",
+   "Cox, Shi and Shimizu 2025 (inequalities linear in nuisance parameters; built for this structure)",
+   "Blair and Imai 2012 (tests only zero design effect)"
+  ],
+  "searched": "round 3 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.no_design_effect",
+    "LA.bounded_design_effect",
+    "LA.no_liars",
+    "LQ.prevalence",
+    "LT.design_effect_test",
+    "LT.power"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "A4-2",
+  "files": [
+   "list-idea-agents/round3/a4/ideas.json",
+   "list-idea-agents/round3/refute/r4/verdicts.json"
+  ],
+  "group": "r3"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round 3 idea agents, refuted and re-run (group r3)"
+  }
+ ],
+ "values": {
+  "coverage": 0.965,
+  "width": 0.171,
+  "dim_coverage": 0.946,
+  "dim_width": 0.193
+ }
+}

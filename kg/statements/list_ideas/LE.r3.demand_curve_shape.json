@@ -1,0 +1,77 @@
+{
+ "id": "LE.r3.demand_curve_shape",
+ "kind": "theorem",
+ "statement": "Let eps*(pi) be the least design-effect share (no liars, no false confessions) consistent with the counts and an assumed prevalence pi. Then eps* is convex in pi (LP value in the right-hand side; proved), finite exactly on [q1(J+1), 1 - q1(0)] in engine coordinates, and 1-Lipschitz there. Computed (proof only sketched): every linear piece has slope 0 or +-1/m with m in 1..J (0 exceptions in 9,171 exact dual slopes on 800 random instances including zero cells and tiny n, about 1,100 maximal pieces on random grids and 156 on the 31 datasets). On RIS16 the slope at the truth is 1/3 (kink at 0.6487), so a 3-point error in the benchmark changes the demanded design effect by -0.79 / +1.00 points (-13% / +17%), not symmetrically.",
+ "plain": "How much design effect a benchmark demands is a convex, kinked function of the benchmark, so benchmark errors push it more one way than the other.",
+ "scope": "standard list; population; J=2-6 checked",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/round3/refute/a3_view/NOTES.md (script: list-idea-agents/round3/refute/a3_view/scripts/benchmark_error.py)",
+   "result": "convexity proved; slope set computed",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round3/refute/r3/verdicts.json",
+   "result": "survives; cut wording: piece counts were grid triples; Lipschitz holds on the whole domain",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Adler and Monteiro 1992 (parametric LP: convex piecewise-linear value, slopes from duals)",
+   "Chou, Imai and Rosenfeld 2017"
+  ],
+  "searched": "round 3 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport",
+   "A.external_known"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.bounded_design_effect",
+    "LA.no_liars",
+    "LA.auxiliary_known",
+    "LT.validation"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.des4.benchmark_truth_sensitivity",
+    "relation": "qualifies"
+   }
+  ]
+ },
+ "source": {
+  "idea": "A3-2 (parts i-ii)",
+  "files": [
+   "list-idea-agents/round3/refute/a3_view/ideas.json",
+   "list-idea-agents/round3/refute/r3/verdicts.json"
+  ],
+  "group": "r3"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round 3 idea agents, refuted and re-run (group r3)"
+  }
+ ],
+ "values": {
+  "ris16_slope": "1/3",
+  "kink": 0.6487,
+  "minus3": -0.0079,
+  "plus3": 0.01
+ }
+}

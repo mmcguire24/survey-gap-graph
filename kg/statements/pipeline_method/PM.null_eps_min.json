@@ -2,7 +2,7 @@
  "id": "PM.null_eps_min",
  "kind": "computed",
  "statement": "Sampling noise and eps_min (smallest design-effect share the counts need, engine min_design_effect with no other assumptions): under a null of no design effect, no misreporting and trait independent of the control count (control counts from each list's own control distribution, trait Bernoulli at the clipped difference in means, the list's sample sizes, 400 draws, seed 20261213), 14 of the 31 datasets have eps_min > 0, and 6 of these have a parametric-bootstrap p-value below 0.05: RIS16 (eps_min 0.0306, p 0.003), CRAN_mexico (0.0246, 0.003), MGJ15_1 (0.0024, 0.003), FGMR16_1 (0.0159, 0.007), MPY14_1 (0.0057, 0.025), LPS16_2 (0.0083, 0.042). The other 8 (ACCG15_3, AMJ14_1, AMJ14_2, CRAN_mis, GLYNN13, IPG15, KCG97_1, KCG97_2) are within what this null produces. No correction for testing 31 datasets; one null among many; nothing here concerns the held-out joint question.",
- "plain": "Of the 14 lists whose counts seem to need a design effect, 6 clear a sampling-noise check; Mississippi is one of them.",
+ "plain": "Superseded: under one specific null 6 of 14 lists looked like more than noise, but valid confidence bounds find only Mississippi.",
  "values": {
   "datasets": 31,
   "positive": 14,
@@ -12,7 +12,7 @@
  },
  "scope": "List-experiment research pipeline, rounds 1-2 (2026-12-13)",
  "depends_on": [],
- "status": "computed",
+ "status": "superseded",
  "evidence": [
   {
    "type": "simulation",
@@ -20,6 +20,12 @@
    "result": "14 positive, 6 with p < 0.05, 8 not distinguishable",
    "date": "2026-12-13",
    "script": "fields/list_experiments/pipeline/checks/null_eps_min.py"
+  },
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round3/a2, list-idea-agents/round3/a4, list-idea-agents/round3/refute/r2, list-idea-agents/round3/refute/r4",
+   "result": "The 6 p-values hold for this one point null (trait independent of control count) but not for the composite null eps_min = 0; two valid lower confidence bounds (band widening, CLR) and the published-matching Blair-Imai test put 1 or 2 datasets above 0, not 6.",
+   "date": "2026-12-13"
   }
  ],
  "novelty": {
@@ -75,6 +81,11 @@
   {
    "date": "2026-12-13",
    "event": "added by the method-improvement work (pipeline_method set)"
+  },
+  {
+   "date": "2026-12-13",
+   "event": "superseded by LE.r3.epsmin_lcb: the point null overstated how many lists clear sampling noise"
   }
- ]
+ ],
+ "superseded_by": "LE.r3.epsmin_lcb"
 }

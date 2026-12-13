@@ -7,7 +7,7 @@
  "depends_on": [
   "LE.dx2.liars_untestable"
  ],
- "status": "computed",
+ "status": "refuted",
  "evidence": [
   {
    "type": "engine",
@@ -21,6 +21,19 @@
    "where": "diagnostics/_check_closed.py",
    "result": "930 bootstrap draws, 0 disagreements (agent)",
    "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round3/rerun/results.json; list-idea-agents/round3/refute/r4/verdicts.json; list-idea-agents/round3/refute/r2/verdicts.json",
+   "result": "False in general: the two-gap form is a lower bound, exact for J <= 3, strictly below the LP for some J >= 4 (J=4: LP 0.4236 vs 0.3982; 44/3000 random populations at J=4, 181/3000 at J=5 in a second agent's run). It agrees on all 31 real datasets. Exact form: LE.r3.epsmin_exact_form.",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/pipeline/checks/results/20261213T195015059743Z-6bc3952a/epsmin_forms.json",
+   "result": "J=4 example: LP 0.4236, exact form 0.4236, two-gap 0.3982; random populations (400 per J, seed 20261213): exact form 0 mismatches at J=1-5, two-gap below the LP in 0/0/0/11/28 at J=1..5 and never above; 31 of 31 datasets agree on all three",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/pipeline/checks/epsmin_forms.py"
   }
  ],
  "novelty": {
@@ -44,7 +57,13 @@
     "LA.bounded_design_effect",
     "LA.no_liars"
    ]
-  }
+  },
+  "bears_on": [
+   {
+    "id": "LE.r3.epsmin_exact_form",
+    "relation": "qualifies"
+   }
+  ]
  },
  "source": {
   "idea": "DX2",
@@ -67,6 +86,10 @@
   {
    "date": "2026-12-13",
    "event": "added from idea agents, rechecked"
+  },
+  {
+   "date": "2026-12-13",
+   "event": "refuted in general by round 3 (three independent checks); exact form in LE.r3.epsmin_exact_form"
   }
  ]
 }

@@ -95,6 +95,15 @@ class TestHoldoutGuard(unittest.TestCase):
             os.unlink(f.name)
         self.assertEqual(kinds, {"combo", "value"})
 
+    def test_flags_percentages(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False) as f:
+            f.write("a share of 12.3% removes it\nnot this: 12.4%\n")
+        try:
+            hits = G.scan_file(f.name, G.rules(), sentinels=[0.123])
+        finally:
+            os.unlink(f.name)
+        self.assertEqual([(i, k) for i, k, _ in hits], [(1, "value")])
+
     def test_flags_statement_setup(self):
         s = dict(id="X", links=dict(field=dict(setup=["LQ.prevalence", "LA.bounded_design_effect", "LA.bounded_liars"])))
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:

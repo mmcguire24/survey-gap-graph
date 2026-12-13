@@ -1,0 +1,70 @@
+{
+ "id": "LE.r3.vpict_theta_sharp_set",
+ "kind": "theorem",
+ "statement": "Variant Poisson item count technique with noncompliance (two groups, W independent of (X, Z, U) with known p != 1/2): randomization alone identifies the control distribution A and the prevalence pi = 1 - sum A, and the only further identified function is D(y) = B(y-1) + C(y). The noncompliance share theta is then not point-identified; its sharp set is [D(0)/pi, 1 - D(K+1)/pi], i.e. [theta * P(X=0 | noncomplier), 1]-type bounds, which is [0.041, 1] at the source paper's design. Point identification needs the extra independence assumption (control count independent of (Z, U)), under which B(y) = B(y-1) + pi f(y) - D(y) gives theta.",
+ "plain": "In the Poisson-style item count design, randomization pins down prevalence but says almost nothing about how many holders refuse; the refusal share needs an extra independence assumption.",
+ "scope": "VPICT design; population; no design effect",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/round3/a1/NOTES.md (A1-VPICT) (script: list-idea-agents/round3/a1/vpict_id.py)",
+   "result": "closed form for the sharp set; matches the LP in 648 of 648 cases",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round3/refute/r1/verdicts.json",
+   "result": "re-derived; independent LP agrees on 400 random populations incl. noncompliance depending on X; survives",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Tang et al. 2025 (VPICT design and Poisson-based EM estimation of noncompliance; no identification argument, no sharp set)",
+   "Wu, Tang, Fung and Tian 2020 (PICTNC; abstract only)",
+   "Clark and Desharnais 1998 (two-probability design for cheaters in randomized response)"
+  ],
+  "searched": "round 3 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.item_sum",
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LQ.prevalence",
+    "LQ.misreport_rate"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "A1-VPICT",
+  "files": [
+   "list-idea-agents/round3/a1/ideas.json",
+   "list-idea-agents/round3/a1/NOTES.md",
+   "list-idea-agents/round3/refute/r1/verdicts.json"
+  ],
+  "group": "r3"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round 3 idea agents, refuted and re-run (group r3)"
+  }
+ ],
+ "values": {
+  "sharp_lower_paper_design": 0.041,
+  "lp_agree": "648/648"
+ }
+}

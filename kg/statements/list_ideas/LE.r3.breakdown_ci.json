@@ -1,0 +1,75 @@
+{
+ "id": "LE.r3.breakdown_ci",
+ "kind": "computed",
+ "statement": "Confidence statements for breakdown values (least design-effect share that overturns a claim), no liars, no false confessions: of the 25 datasets with plug-in prevalence above 0.10, 23 keep that claim at a 2-point design effect on the plug-in but only 11 (11 or 12 by simulation seed) on a 95% lower confidence bound; median breakdown 0.101 plug-in vs 0.019 lower bound. Plug-in breakdowns are biased upward mainly where the population breakdown is 0 (overstated in 0.89 of samples there; 0.59 in interior cells against a 0.5 baseline). At eps = eps_min + 0.02 plug-in bounds contain the identified set in 3% of samples and are empty in up to 50%; bootstrap and Imbens-Manski contain it in about 79%; widening covers in 186/186 cells at 3.7x the plug-in width. At eps = 0.02 the 95% widened interval's lower end exceeds 0.10 on 11 of 31 datasets.",
+ "plain": "About half of the list results that look robust to a small design effect stop looking robust once sampling noise is counted.",
+ "scope": "standard lists; 31 datasets",
+ "depends_on": [
+  "LE.r3.epsmin_exact_form"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round3/a2/results (script: list-idea-agents/round3/a2/real_breakdown.py)",
+   "result": "23 vs 11 datasets; coverage 186/186",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round3/refute/r2/verdicts.json (script: list-idea-agents/round3/refute/r2/work/t_real.py)",
+   "result": "cut: 0.5 baseline; widened count 11 of 31 (script counted 27); seed-dependent 11/12",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Masten and Poirier 2020 (inference on breakdown frontiers)",
+   "Patra and Sen 2016",
+   "Palomba 2026 (TV bounds and certified breakdown for population shares)",
+   "Kwon and Roth 2026 (plug-in breakdowns only)"
+  ],
+  "searched": "round 3 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.bounded_design_effect",
+    "LA.no_liars",
+    "LQ.prevalence",
+    "LX.bounds",
+    "LA.iid_sampling"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "A2-2",
+  "files": [
+   "list-idea-agents/round3/a2/ideas.json",
+   "list-idea-agents/round3/refute/r2/verdicts.json"
+  ],
+  "group": "r3"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round 3 idea agents, refuted and re-run (group r3)"
+  }
+ ],
+ "values": {
+  "plugin_robust": 23,
+  "lcb_robust": 11,
+  "median_plugin": 0.101,
+  "median_lcb": 0.019
+ }
+}

@@ -1,9 +1,9 @@
 {
  "id": "PM.holdout_exposure",
  "kind": "fact",
- "statement": "The held-out joint result (design effect and liars relaxed together) reached agents by 4 routes: the engine commit on two pushed branches, a project-files bundle holding the held-out checks script, the round 2 seed file, and the engine's own worked example. The holdout was enforced by path (kg/statements) and not by content. Whether the blind test is kept with these exposures recorded or replaced is open.",
- "plain": "The blind test's held-out result leaked four ways because the rule checked one folder, not file contents.",
- "scope": "List-experiment research pipeline, rounds 1-2 (2026-12-13)",
+ "statement": "The held-out joint result (design effect and liars relaxed together) reached agents by 5 routes: the engine commit on two pushed branches, a project-files bundle holding the held-out checks script, the round 2 seed file, the engine's own worked example, and (round 3) an idea agent that derived one held-out value itself by importing a contaminated-sampling model, which the guard missed because it did not match percentages. The holdout was enforced by path (kg/statements) and not by content. Whether the blind test is kept with these exposures recorded or replaced is open.",
+ "plain": "The blind test's held-out result leaked five ways: four through files, and once when an agent re-derived it unprompted.",
+ "scope": "List-experiment research pipeline, rounds 1-3 (2026-12-13)",
  "depends_on": [],
  "status": "checked",
  "evidence": [
@@ -75,6 +75,10 @@
   {
    "date": "2026-12-13",
    "event": "added by the method-improvement work (pipeline_method set)"
+  },
+  {
+   "date": "2026-12-13",
+   "event": "round 3: fifth route X5 (re-derivation by agent a3) logged; guard now matches percentages"
   }
  ]
 }

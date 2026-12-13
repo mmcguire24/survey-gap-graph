@@ -1,0 +1,76 @@
+{
+ "id": "PM.round3_vs_round2",
+ "kind": "aggregate",
+ "statement": "Round 3 (4 idea agents, 8 ideas, new briefs and checks) against round 2 (23 ideas, 14 passed): every idea passed the headline lint at 0 errors before review; all 8 got a refuter (round 2: 8 of 23) and every refuter first ran known-answer tests; 0 ideas were refuted (round 2: 9 of 23 failed), 7 survived with headlines cut and 1 whole; of 29 headlines 15 survived, 14 were cut, 0 stood refuted (one refuter's refutation was not confirmed by a second agent, so it counts as a cut). Two independent prior-work agents found 0 of 8 outright known (round 2: 1 of 8) and 7 of 8 partly known, nearly all through a method from another field (round 2: about 5 of 8); they agreed on the closest paper for 4 of 8. A known-answer test caught one idea agent's wrong reimplementation of the Blair-Imai test, and a second agent confirmed 4 of 5 verdict-changing numbers. The checks did not stop one agent from re-deriving a held-out value by importing a contamination model. Small numbers, different agents and topics in each round; this is a description, not an effect estimate.",
+ "plain": "The new checks gave every idea a reviewer, removed outright repeats and caught an implementation error, but ideas are still mostly known methods from other fields.",
+ "scope": "List-experiment research pipeline, rounds 2-3 (2026-12-13)",
+ "depends_on": [
+  "PM.refuter_coverage",
+  "PM.novelty_shift_with_seeding",
+  "PM.holdout_exposure"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "list-idea-agents/round3/refute/r1-r4/verdicts.json; list-idea-agents/round3/novelty/pwA, pwB/verdicts.json; list-idea-agents/round3/rerun/results.json",
+   "result": "counts tallied from the verdict files",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": ""
+ },
+ "values": {
+  "ideas": 8,
+  "lint_pass": 8,
+  "refuter_coverage": "8/8",
+  "refuted": 0,
+  "survive_cut": 7,
+  "survive_whole": 1,
+  "headlines": 29,
+  "headlines_cut": 14,
+  "outright_known": 0,
+  "partly_known": 7,
+  "flip_confirmed": "4/5"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "PM.refuter_coverage",
+    "relation": "qualifies"
+   },
+   {
+    "id": "PM.novelty_shift_with_seeding",
+    "relation": "qualifies"
+   },
+   {
+    "id": "PM.holdout_exposure",
+    "relation": "qualifies"
+   }
+  ]
+ },
+ "source": {
+  "idea": "round 3",
+  "files": [
+   "list-idea-agents/round3/ROUND3.md"
+  ],
+  "group": "pm3"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added after round 3"
+  }
+ ]
+}

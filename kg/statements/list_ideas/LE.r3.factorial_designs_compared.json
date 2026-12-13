@@ -1,0 +1,70 @@
+{
+ "id": "LE.r3.factorial_designs_compared",
+ "kind": "computed",
+ "statement": "Assignments other than the 2x2 factorial (each respondent gets one treatment list, or both treatments together) only bound the joint prevalence of two traits: median bound widths 0.159 / 0.163 / 0.134 against 0.204 for the Frechet bounds from the margins alone, and they identify the sign of the association only under the most extreme couplings. In the factorial design each trait's prevalence stays identified under cross-list spillover, but a spillover share of about 1.2% is enough to lose the sign of the association. Synthetic populations only.",
+ "plain": "Only the factorial design pins down the overlap; the others barely beat knowing the two margins, and a little spillover between lists already hides the direction of the link.",
+ "scope": "two lists; synthetic populations",
+ "depends_on": [
+  "LE.r3.factorial_joint_identified"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round3/a1/results (script: list-idea-agents/round3/a1/factorial_id.py)",
+   "result": "median widths 0.159/0.163/0.134 vs Frechet 0.204; spillover breakdown about 1.2%",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round3/refute/r1/verdicts.json",
+   "result": "widths, sign counts and spillover breakdown reproduced by an independent LP; survives",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Diaz 2023 (spillover between lists in a double list design)",
+   "Christofides 2005"
+  ],
+  "searched": "round 3 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.multi_sensitive",
+    "LA.randomization",
+    "LA.bounded_design_effect",
+    "LQ.joint_prevalence",
+    "LX.bounds"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "A1-FACT",
+  "files": [
+   "list-idea-agents/round3/a1/ideas.json",
+   "list-idea-agents/round3/refute/r1/verdicts.json"
+  ],
+  "group": "r3"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round 3 idea agents, refuted and re-run (group r3)"
+  }
+ ],
+ "values": {
+  "spillover_breakdown": 0.012
+ }
+}

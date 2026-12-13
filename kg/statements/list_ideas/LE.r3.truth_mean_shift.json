@@ -1,0 +1,92 @@
+{
+ "id": "LE.r3.truth_mean_shift",
+ "kind": "computed",
+ "statement": "Mississippi 2011 (RIS16, NO-coded, known NO share 0.653), no liars, no false confessions: the known truth point-identifies the mean design effect, 0.235 control items. If each mover shifts at most k items, at least |truth - DiM|/k respondents must move: 23.5%, 11.7%, 7.8% for k = 1, 2, 3; with no cap the minimum is 5.90%, reached only with 3- and 4-item moves (5.76% and 0.14%). 95% lower bounds: 11.4% (one-item moves) and 2.84% (no cap). Compared like for like, the truth adds information over the counts alone: point 5.90% vs eps_min 3.06%, and eps*(truth) > eps_min in about 98% of bootstrap resamples.",
+ "plain": "Knowing the true turnout pins down how far control answers shifted on average in Mississippi, and forces either many small shifts or a few large ones.",
+ "scope": "RIS16; population and sampling",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round3/refute/a3_view/results (script: list-idea-agents/round3/a3/scripts/jump_frontier.py)",
+   "result": "23.5/11.7/7.8/5.90%; LCBs 11.4% and 2.84%",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round3/refute/r3/verdicts.json",
+   "result": "numbers confirmed by own LP; cut: 2.84% LCB vs 3.06% point estimate was not like for like",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round3/rerun/results.json (script: list-idea-agents/round3/rerun/work)",
+   "result": "second agent: 0.0590 and 0.0306; bootstrap 98.2-98.3%",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Riambau and Ostwald 2021 (placebo gap read as share moving by one item)",
+   "Chou, Imai and Rosenfeld 2017 (known prevalence as a constraint)",
+   "Huang et al. 2016 (LP for the fraction of units affected)"
+  ],
+  "searched": "round 3 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport",
+   "A.external_known"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.bounded_design_effect",
+    "LA.no_liars",
+    "LA.auxiliary_known",
+    "LT.validation"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.des4.benchmark_truth_sensitivity",
+    "relation": "qualifies"
+   },
+   {
+    "id": "LE.engine.ris16_design_effect_only",
+    "relation": "qualifies"
+   }
+  ]
+ },
+ "source": {
+  "idea": "A3-1",
+  "files": [
+   "list-idea-agents/round3/refute/a3_view/ideas.json",
+   "list-idea-agents/round3/refute/r3/verdicts.json",
+   "list-idea-agents/round3/rerun/results.json"
+  ],
+  "group": "r3"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round 3 idea agents, refuted and re-run (group r3)"
+  }
+ ],
+ "values": {
+  "mean_de_items": 0.235,
+  "k1": 0.235,
+  "k2": 0.117,
+  "k3": 0.078,
+  "uncapped": 0.059,
+  "lcb_k1": 0.114,
+  "lcb_uncapped": 0.0284
+ }
+}

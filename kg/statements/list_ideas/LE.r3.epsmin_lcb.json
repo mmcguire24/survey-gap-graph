@@ -1,0 +1,99 @@
+{
+ "id": "LE.r3.epsmin_lcb",
+ "kind": "computed",
+ "statement": "Valid lower confidence bounds for eps_min (no liars, no false confessions): band widening with a simultaneous max-t critical value (asymptotically valid; a DKW variant is finite-sample valid) and Chernozhukov-Lee-Rosen intersection bounds both put a 95% lower bound above 0 on 1 of the 31 datasets, RIS16 (0.005 and 0.0058; plug-in 0.031), against plug-in eps_min > 0 on 14. On placebo splits the naive bootstrap bound is positive in 41% and the plug-in exceeds 0.02 in 46%; the widened bound is positive in 0.6%, CLR in 2.9% (independent per-arm seeds). As a test of eps_min = 0 the widened bound adds no power over the Blair-Imai Bonferroni test (0.57 vs 0.57; they agree on 99.7% of placebo splits); what it adds is a lower bound on the size. The max-t bound is not conservative everywhere: coverage 0.943-0.945 at J = 1 with both contrasts binding. With the published-matching Blair-Imai test, 2 of 31 datasets reject (KCG97_1, RIS16), so the CLR bound is the most conservative of the three.",
+ "plain": "Once sampling noise is handled properly, only the Mississippi list shows a design effect of measurable size; the plug-in count of 14 lists is mostly noise.",
+ "scope": "standard lists; 31 datasets; J=1-4",
+ "depends_on": [
+  "LE.r3.epsmin_exact_form"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round3/a2/results (script: list-idea-agents/round3/a2/sim_epsmin.py)",
+   "result": "coverage >= 0.968 in 186 cells; placebo 0.6%; RIS16 LCB 0.005",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round3/a4/results (script: list-idea-agents/round3/a4)",
+   "result": "CLR: 1/31 above 0 (RIS16 0.0058)",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round3/refute/r2/verdicts.json (script: list-idea-agents/round3/refute/r2/work/t_cov3.py)",
+   "result": "cut: no power gain over BI Bonferroni; J=1 coverage 0.943",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round3/refute/r4/verdicts.json (script: list-idea-agents/round3/refute/r4/work/placebo.py)",
+   "result": "cut: placebo 5.8% was one shared seed; 2.9% with independent seeds",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Alvarez-Esteban et al. 2016 (valid lower confidence bounds for a minimal-contamination functional; plug-in biased upward)",
+   "Chernozhukov, Lee and Rosen 2013",
+   "Kwon and Roth 2026 (LP for the minimal share of units affected, Cox-Shi tests, no confidence bound on the share)",
+   "Reiczigel et al. 2017"
+  ],
+  "searched": "round 3 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.bounded_design_effect",
+    "LA.no_liars",
+    "LT.design_effect_test",
+    "LT.placebo_split",
+    "LA.iid_sampling"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "PM.null_eps_min",
+    "relation": "qualifies"
+   },
+   {
+    "id": "LE.engine.ris16_design_effect_only",
+    "relation": "qualifies"
+   }
+  ]
+ },
+ "source": {
+  "idea": "A2-1 / A4-1",
+  "files": [
+   "list-idea-agents/round3/a2/ideas.json",
+   "list-idea-agents/round3/a4/ideas.json",
+   "list-idea-agents/round3/refute/r2/verdicts.json",
+   "list-idea-agents/round3/refute/r4/verdicts.json"
+  ],
+  "group": "r3"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round 3 idea agents, refuted and re-run (group r3)"
+  }
+ ],
+ "values": {
+  "datasets": 31,
+  "lcb_positive": 1,
+  "plugin_positive": 14,
+  "ris16_lcb": 0.005
+ }
+}

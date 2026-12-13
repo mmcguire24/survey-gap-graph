@@ -1,0 +1,96 @@
+{
+ "id": "LE.r3.epsmin_exact_form",
+ "kind": "theorem",
+ "statement": "eps_min (least share of respondents whose control answer must move, no liars, no false confessions) equals the minimal positive variation of a path D with l_y <= D(y) <= u_y, D(-1) = D(J) = 0, where l_y = F1(y) - F0(y) and u_y = F1(y+1) - F0(y) (engine coordinates); equivalently half the total variation of the taut string through the band, or the best alternating sum of the gaps l and -u. The two-gap form max_y(l_y)_+ + max_y(-u_y)_+ (= max(0, a, b, a+b)) is a lower bound, exact for J <= 3 and strictly below for some J >= 4 (J = 4 example: LP 0.4236 vs 0.3982; random populations: 0/3000 mismatches at J = 2-3, 44/3000 at J = 4, 181/3000 at J = 5). On all 31 real datasets the two forms agree.",
+ "plain": "The quick two-gap formula for the minimal design effect is exact only up to 3 control items; with 4 or more it can understate, and the exact answer is a taut-string path.",
+ "scope": "standard list; population; any J",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/round3/a2/NOTES.md (A2-1 Props 1-2) (script: list-idea-agents/round3/a2/check_closed.py)",
+   "result": "reduction to a band-constrained path; greedy taut string; J=4 counterexample 0.345 vs 0.402",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round3/refute/r2/verdicts.json",
+   "result": "own counterexample (exact 0.6 vs two-gap 0.4); forms differ only at J >= 4",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round3/refute/r4/verdicts.json (script: list-idea-agents/round3/refute/r4/work/cf_byJ.py)",
+   "result": "A4-1 closed form max(0,a,b,a+b) undershoots the LP at J = 4 (0.4236 vs 0.3982)",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round3/rerun/results.json (script: list-idea-agents/round3/rerun/work)",
+   "result": "second agent, own code: alternating-sum form exact in 0/12000 mismatches; two-gap form mismatches 0 at J=2-3, 44/3000 at J=4, 181/3000 at J=5",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/pipeline/checks/results/20261213T195015059743Z-6bc3952a/epsmin_forms.json",
+   "result": "J=4 example: LP 0.4236, exact form 0.4236, two-gap 0.3982; random populations (400 per J, seed 20261213): exact form 0 mismatches at J=1-5, two-gap below the LP in 0/0/0/11/28 at J=1..5 and never above; 31 of 31 datasets agree on all three",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/pipeline/checks/epsmin_forms.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Alvarez-Esteban et al. 2016 (minimal contamination for stochastic order: a one-sided CDF-difference form)",
+   "Davies and Kovac 2001 (taut string)",
+   "del Barrio, Inouzhe and Matran 2020 (box-constrained monotone approximations)"
+  ],
+  "searched": "round 3 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.bounded_design_effect",
+    "LA.no_liars",
+    "LT.design_effect_test"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.dx2.epsmin_ks_form",
+    "relation": "contradicts"
+   }
+  ]
+ },
+ "source": {
+  "idea": "A2-1 / A4-1",
+  "files": [
+   "list-idea-agents/round3/a2/ideas.json",
+   "list-idea-agents/round3/a4/ideas.json",
+   "list-idea-agents/round3/rerun/results.json"
+  ],
+  "group": "r3"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round 3 idea agents, refuted and re-run (group r3)"
+  }
+ ],
+ "values": {
+  "counterexample_lp": 0.4236,
+  "counterexample_two_gap": 0.3982,
+  "mismatch_J4": "44/3000",
+  "mismatch_J5": "181/3000"
+ }
+}

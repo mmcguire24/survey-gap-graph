@@ -1,0 +1,67 @@
+{
+ "id": "LE.r3.bi_test_published",
+ "kind": "computed",
+ "statement": "Blair and Imai 2012's design-effect test reproduces the published values (KCG97_1 Bonferroni p 0.044, smallest family p 0.022; KCG97_2 0.79; RIS16 0.003) only with the list package's moment-selection rule, which scales each estimate by the spread of all estimates rather than by its own standard error. Selecting moments by their own standard errors, or not selecting, gives 0.153-0.16 on KCG97_1 and no rejection. With the published-matching version, 2 of the 31 datasets reject at 5% (KCG97_1, RIS16); with own-s.e. selection only RIS16.",
+ "plain": "The standard design-effect test's verdict on the Kansas City list depends on an implementation detail of the R package.",
+ "scope": "31 datasets",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round3/refute/r4/verdicts.json (script: list-idea-agents/round3/refute/r4/work/bi_pub.py)",
+   "result": "published-matching variant reproduces 0.044, 0.79, 0.003; 2 of 31 reject",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round3/rerun/results.json (script: list-idea-agents/round3/rerun/work)",
+   "result": "second agent, own code: 0.0439 and 0.0029; own-s.e. selection 0.153; 2 of 31 (own-s.e.: 1)",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Blair and Imai 2012 (the test and its published values)"
+  ],
+  "searched": "round 3 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LT.design_effect_test"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "A4-2 refuter",
+  "files": [
+   "list-idea-agents/round3/refute/r4/verdicts.json",
+   "list-idea-agents/round3/rerun/results.json"
+  ],
+  "group": "r3"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round 3 idea agents, refuted and re-run (group r3)"
+  }
+ ],
+ "values": {
+  "kcg97_1": 0.044,
+  "ris16": 0.003,
+  "reject": "2/31"
+ }
+}
