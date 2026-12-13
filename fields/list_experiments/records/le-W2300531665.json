@@ -1,0 +1,133 @@
+{
+ "paper_id": "le-W2300531665",
+ "main_id": null,
+ "short": "Newton-Raphson ML with explicit variance for list experiments, flexible multinomial/ordinal control-count models and dependence of control count on the sensitive trait, applied to buying stolen goods",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, read in full by list-reader",
+ "source_url": "https://eprints.lse.ac.uk/48069/1/Kuha_Item_count_method_sensitive_survey_questions_2013.pdf",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "buying stolen goods (past 12 months)",
+   "country": "Italy, Bulgaria, Lithuania",
+   "year_fielded": "2010",
+   "design": "LD.standard",
+   "features": {
+    "J": 5,
+    "control_correlation": "not_stated",
+    "allocation": "1206 control : 1212 treatment",
+    "sensitive_position": "last",
+    "mode": "not_stated",
+    "direct_question": "none",
+    "sample": "non_probability"
+   },
+   "n": {"control": 1206, "treatment": 1212, "total": 2549},
+   "estimators": ["LX.dim", "LX.ml", "LX.ml_flexible"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "estimate": "moment (difference in means) 0.026; ML with Z independent of Y 0.123-0.149; ML with Z dependent on Y: multinomial logistic 0.041, ordinal logistic 0.017, beta-binomial 0.064, binomial 0.087. Counts 0-6 control: 269,472,257,133,54,21,-; treatment: 279,446,281,124,53,20,9. Regression (Table 4, model 3): need coefficient 2.22 (SE 0.86), morality 0.71 (SE 0.64) for Y; Y coefficient in control-count model 0.99 (SE 0.38).",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected",
+    "LT.ceiling_floor_check": "not_rejected"
+   },
+   "data": {"public": false, "doi": null, "form": "count_table", "where": "Table 1 of the paper (count distribution by arm); microdata not deposited"}
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "estimator",
+   "text": "Observed-data likelihood of the list experiment as an incomplete categorical data problem; Oakes (1999) identity gives the observed-data score and information matrix from the EM Q-function, so Newton-Raphson replaces the M-step (about 15 iterations, under 1 s versus 150 M-step iterations, 12 s for EM) and gives an explicit variance matrix I(theta)^-1 instead of numerical differentiation",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.ml"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.sensitive_logit", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "proven",
+   "where": "Section 3.1, equations (8)-(12)"
+  },
+  {
+   "id": "R2",
+   "type": "identification",
+   "text": "With no covariates and a saturated model (multinomial Z, Z dependent on Y), the ML estimator equals the difference in means and the control-count probabilities have closed forms (14)-(15); any efficiency gain of ML over the difference in means therefore arises only if Z and Y are assumed independent, not from the categorical-data formulation",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim", "LX.ml"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "status": "proven",
+   "where": "Section 3.2, equations (14)-(15)"
+  },
+  {
+   "id": "R3",
+   "type": "estimator",
+   "text": "Generalised model for the control count: unrestricted multinomial distribution for Z (multinomial or ordinal logistic in covariates) instead of binomial or beta-binomial, with Z allowed to depend on Y and on covariates different from those of the Y model; nested specifications compared by likelihood ratio tests",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.ml", "LX.ml_flexible"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.sensitive_logit"],
+   "relaxes": [
+    {"drop": "LA.control_betabinomial", "to": null, "relative_to": "Imai 2011 ML estimator (binomial or beta-binomial control count)"}
+   ],
+   "status": "proven",
+   "where": "Section 3.2, Appendix A"
+  },
+  {
+   "id": "R4",
+   "type": "simulation",
+   "text": "1000 datasets, n=2400 (1200 per arm), J=5, true prevalence 0.1: estimators are approximately unbiased when the control model is correct or overparametrised and badly biased otherwise (e.g. binomial independent model gives mean 0.289 when truth is multinomial independent); forcing Z dependent on Y costs little efficiency when Z is binomial but much when Z is multinomial (RMSE 0.028 versus 0.053 for the multinomial logistic)",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.ml", "LX.ml_flexible"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Section 3.2, Table 2"
+  },
+  {
+   "id": "R5",
+   "type": "empirical",
+   "text": "On the Euro-Justis list the prevalence estimate ranges from 1.7% to 14.9% depending on the control-count model; independence of Z and Y is rejected under every model; only the multinomial-based models with Z dependent on Y fit (chi-square p 0.91 and 0.67); financial need predicts buying stolen goods, moral judgement and its interaction do not significantly",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim", "LX.ml", "LX.ml_flexible"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 5, Tables 3-4"
+  },
+  {
+   "id": "R6",
+   "type": "design",
+   "text": "Design guidance: ideal control items give every respondent the same count z with 0<z<J, varying across respondents, which satisfies validity and makes Z independent of Y (most efficient); ceiling effect is shown by the share of counts J in the control arm; the floor effect argument is weak; the stochastic-dominance conditions on the arm CDFs (Blair and Imai test) partly check the no-design-effect assumption, but a failure is not correctable",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.ml"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Section 4"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Identification and efficiency of the prevalence when the control count Z may depend on the sensitive trait Y: characterise what the moment-matching and likelihood information give under partial dependence (a bounded or monotone shift of Z with Y) instead of the all-or-nothing choice between Z independent of Y and the saturated model",
+   "relaxes": ["LA.no_design_effect"],
+   "designs": ["LD.standard"],
+   "estimands": ["LQ.prevalence"],
+   "anchors": ["R2", "R4"],
+   "stakes": "The empirical list shows prevalence moving from 1.7% to 14.9% with the Z-Y dependence assumption; the paper gives no bound linking dependence size to prevalence",
+   "known": "The paper shows the saturated model equals the difference in means and shows by simulation that misspecification biases the estimate; no analytic bound"
+  }
+ ],
+ "notes": [
+  "[reader note] Paper reports pooled n = 2549 respondents but arm sizes 1206 + 1212 = 2418, because nonrespondents to the count question (5.6% control, 4.7% treatment) are excluded; total taken as printed.",
+  "[reader note] Mode of administration not stated in the text (respondents are read the list, so interviewer-administered; left not_stated). Surveys are explicitly not treated as probability samples (sample set to non_probability).",
+  "[reader note] Design-effect test: the paper cites the Blair and Imai test but does not report its result for these data; it says the two inconsistent cumulative proportions (0.223 vs 0.230, 0.828 vs 0.830) are not significantly negative. Ceiling check: 21 of 1206 control respondents gave count 5, judged minimal.",
+  "[reader note] The Z-dependent-on-Y models contradict LA.no_design_effect only in the weak sense that the control count is associated with Y; the paper keeps assumption (c), control answers unchanged by the sensitive item, as the design-effect assumption.",
+  "[reader note] (profile proposal: LA.control_multinomial, unrestricted multinomial control count with Z dependent on Y, nearest LA.control_betabinomial)",
+  "[reader note] (profile proposal: LA.control_independent_of_trait, Z independent of Y given X, nearest LA.control_items_independent)"
+ ]
+}
