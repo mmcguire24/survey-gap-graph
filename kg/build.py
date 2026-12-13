@@ -1,10 +1,21 @@
-"""Concept graph build v0.4.
+"""Concept graph build v0.6.
 
 Inputs : vocab.json (vocabularies + governance), encodings/*.json (one per paper)
 Outputs: graph.json (nodes, edges, gaps, ranked candidates, impact hubs)
          vocab_report.md (vocabulary health: provisional terms, single-paper terms,
                           always-co-occurring pairs, retired-term use, re-tag queue)
 Usage  : python3 build.py [outdir]
+
+v0.6 (claims-graph readiness):
+  - every gap and ranked row carries an id-based `key` (term and node ids, stable across label edits and term
+    splits) next to the old label `label_key`; `alt_label_keys` lists keys built from term aliases, so card files
+    written against an older label still match (gapcards.py accepts all three).
+  - assumption terms form a tree (`parent`), like error sources and methods; tags are used as given (no parent expansion).
+  - contributions may carry `relaxes` (assumption ids the paper's own result drops) and `relative_to` (what it relaxes
+    them relative to). G2/G3 report `relaxed_in_literature` (papers whose contributions relax the term) next to
+    `relaxed_by` (any relaxation, proposed questions included).
+  - G9 untried assumption pair: two assumptions assumed together in 2+ contributions from different papers, each
+    relaxed on its own by some contribution, never relaxed together. Pairs only.
 """
 import json, glob, os, sys, itertools
 from collections import defaultdict
@@ -15,7 +26,7 @@ os.makedirs(OUT, exist_ok=True)
 vocab = json.load(open(os.path.join(HERE, "vocab.json")))
 encs = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(HERE, "encodings", "*.json")))]
 V = vocab["vocabularies"]
-TREES = {"error_source", "method"}
+TREES = {"error_source", "method", "assumption"}
 T = {name: {t["id"]: t for t in terms} for name, terms in V.items()}  # vocab -> id -> term
 NODE_TYPE = {"error_source": "problem", "structure": "structure", "regime": "regime", "method": "method",
              "assumption": "assumption", "estimand": "estimand", "property": "property"}
@@ -65,10 +76,12 @@ for enc in encs:
     N("paper:" + pid, "paper", enc["short"], reading_record=enc.get("reading_record"))
     for c in enc["contributions"]:
         cid = f"contribution:{pid}:{c['id']}"; N(cid, "contribution", c["text"]); E("paper:" + pid, "makes", cid)
-        cs = dict(struct=set(), err=set())
+        if c.get("relative_to"): nodes[cid]["relative_to"] = list(c["relative_to"])
+        cs = dict(struct=set(), err=set(), assumes=set(), relaxes=set())
         for vname, rel, key in [("error_source", "addresses", "error_source"), ("structure", "has_structure", "structure"),
                                 ("regime", "in_regime", "regime"), ("method", "uses_method", "methods"),
-                                ("estimand", "targets", "estimands"), ("assumption", "assumes", "assumptions")]:
+                                ("estimand", "targets", "estimands"), ("assumption", "assumes", "assumptions"),
+                                ("assumption", "relaxes", "relaxes")]:
             for k in c.get(key, []):
                 r = resolve(vname, k, pid, c["id"])
                 if r:
@@ -76,6 +89,10 @@ for enc in encs:
                     {"methods": P[pid]["methods"], "estimands": P[pid]["est"], "assumptions": P[pid]["ass"]}.get(key, set()).add(r)
                     if key == "structure": cs["struct"].add(r)
                     if key == "error_source": cs["err"].add(r)
+                    if key == "assumptions": cs["assumes"].add(r)
+                    if key == "relaxes": cs["relaxes"].add(r)
+        if cs["relaxes"] and not c.get("relative_to"):
+            warnings.append(f"{pid} {c['id']}: contribution relaxes {sorted(cs['relaxes'])} with no relative_to")
         for d in c.get("datasets", []): N("dataset:" + d, "dataset", d); E(cid, "uses_dataset", "dataset:" + d)
         P[pid]["contributions"].append((c["text"], cs))
         P[pid]["err"] |= cs["err"]
@@ -135,25 +152,29 @@ for i, n in nodes.items():
     if n["type"] == "claim" and n["status"] != "proven" and not any(e["relation"] == "tests_claim" for e in in_e[i]):
         props = [e["target"].split(":")[1] for e in out_e[i] if e["relation"] == "asserts_property"]
         if any(p in PROVABLE for p in props):
-            gaps.append(dict(rule="G1 untested provable claim", subject=n["label"], papers=[S_(paper_of(i))], evidence=n["evidence"]))
+            gaps.append(dict(rule="G1 untested provable claim", subject=n["label"], papers=[S_(paper_of(i))], evidence=n["evidence"],
+                             key=f"G1|{i}"))
 # G2 assumptions assumed by 2+ papers and relaxed by none; G3 shared assumptions with relaxation in only some papers
-assumed, relaxed = defaultdict(set), defaultdict(set)
+assumed, relaxed, relaxed_lit = defaultdict(set), defaultdict(set), defaultdict(set)
 for e in edges:
     if e["relation"] == "assumes": assumed[e["target"]].add(paper_of(e["source"]))
-    if e["relation"] == "relaxes": relaxed[e["target"]].add(paper_of(e["source"]))
+    if e["relation"] == "relaxes":
+        relaxed[e["target"]].add(paper_of(e["source"]))
+        if e["source"].startswith("contribution:"): relaxed_lit[e["target"]].add(paper_of(e["source"]))
 for a_ in set(assumed) | set(relaxed):
     ps = assumed[a_] | relaxed[a_]
     if len(ps) < 2: continue
     rule = "G2 shared assumption never relaxed" if not relaxed[a_] else "G3 shared assumption, partly relaxed"
     gaps.append(dict(rule=rule, subject=nodes[a_]["label"], papers=sorted(S_(p) for p in ps),
-                     assumed_by=sorted(S_(p) for p in assumed[a_]), relaxed_by=sorted(S_(p) for p in relaxed[a_])))
+                     assumed_by=sorted(S_(p) for p in assumed[a_]), relaxed_by=sorted(S_(p) for p in relaxed[a_]),
+                     relaxed_in_literature=sorted(S_(p) for p in relaxed_lit[a_]), key=f"{rule[:2]}|{a_}"))
 # G5 shared limitation (specific terms only)
 lim = defaultdict(set)
 for e in edges:
     if e["relation"] == "concerns" and e["target"] not in GENERIC: lim[e["target"]].add(paper_of(e["source"]))
 for t, ps in lim.items():
     if len(ps) >= 3:
-        gaps.append(dict(rule="G5 shared limitation", subject=nodes[t]["label"], papers=sorted(S_(p) for p in ps)))
+        gaps.append(dict(rule="G5 shared limitation", subject=nodes[t]["label"], papers=sorted(S_(p) for p in ps), key=f"G5|{t}"))
 # G6 converging-question clusters: questions from 3+ papers sharing a specific method or proved property
 by_term = defaultdict(set)
 for q in qnodes:
@@ -162,7 +183,7 @@ for t, qs in by_term.items():
     ps = {paper_of(q) for q in qs}
     if len(ps) >= 3:
         gaps.append(dict(rule="G6 converging cluster", subject=nodes[t]["label"], papers=sorted(S_(p) for p in ps),
-                         questions=sorted(f"{S_(paper_of(q))}: {nodes[q]['label']}" for q in qs)))
+                         questions=sorted(f"{S_(paper_of(q))}: {nodes[q]['label']}" for q in qs), key=f"G6|{t}"))
 # G7 structure analogy clusters: one per structure value spanning 2+ error-source branches
 def branch(k):
     anc = ancestors("error_source", k); return anc[-2] if len(anc) > 1 else anc[-1]
@@ -178,7 +199,7 @@ for st, br in span.items():
     if st == "S.descriptive" or len(br) < 2: continue
     ps = set().union(*br.values())
     gaps.append(dict(rule="G7 structure analogy cluster", subject=T["structure"][st]["label"], papers=sorted(S_(p) for p in ps),
-                     branches={T["error_source"][b]["label"]: sorted(S_(p) for p in v) for b, v in br.items()}))
+                     branches={T["error_source"][b]["label"]: sorted(S_(p) for p in v) for b, v in br.items()}, key=f"G7|structure:{st}"))
 # G4 method transfer, aggregated: question in A uses M to fix X on a survey error source; B has a limitation on X,
 # lacks M, shares a structure with A and an error-source branch with A's question. Since batch A8 (vocabulary review at
 # 322 papers) source questions must carry a survey error source (not NA), the target must share its branch, and
@@ -204,7 +225,8 @@ for (m, x), srcs in fixes.items():
         lab = (T["assumption"].get(x) or T["property"].get(x))["label"]
         gaps.append(dict(rule="G4 method transfer", subject=f"{T['method'][m]['label']} for {lab}",
                          papers=sorted({S_(p) for p, _, _ in srcs} | {S_(p) for p in targets}),
-                         sources=sorted({S_(p) for p, _, _ in srcs}), targets=sorted(S_(p) for p in targets)))
+                         sources=sorted({S_(p) for p, _, _ in srcs}), targets=sorted(S_(p) for p in targets),
+                         key=f"G4|{vid('method', m)}>{vid('assumption' if x in T['assumption'] else 'property', x)}"))
 # G8 empty facet cells among well-populated rows and columns (3+ papers each)
 cell, rows, cols = defaultdict(set), defaultdict(set), defaultdict(set)
 for st, br in span.items():
@@ -214,10 +236,28 @@ for b_ in rows:
     for st in cols:
         if st == "S.descriptive" or len(rows[b_]) < 3 or len(cols[st]) < 3 or cell.get((b_, st)): continue
         gaps.append(dict(rule="G8 empty facet cell", subject=f"{T['error_source'][b_]['label']} x {T['structure'][st]['label']}",
-                         papers=sorted(S_(p) for p in rows[b_] | cols[st])))
+                         papers=sorted(S_(p) for p in rows[b_] | cols[st]), key=f"G8|{vid('error_source', b_)} x {vid('structure', st)}"))
+# G9 untried assumption pair (pairs only; tags as given, no parent expansion)
+co_ass, relaxed_c, both_relaxed, proposed = defaultdict(set), defaultdict(set), set(), defaultdict(set)
+for pid in P:
+    for _, cs in P[pid]["contributions"]:
+        for a_, b_ in itertools.combinations(sorted(cs["assumes"]), 2): co_ass[(a_, b_)].add(pid)
+        for a_ in cs["relaxes"]: relaxed_c[a_].add(pid)
+        for a_, b_ in itertools.combinations(sorted(cs["relaxes"]), 2): both_relaxed.add((a_, b_))
+    for _, _, qs in P[pid]["questions"]:
+        for a_, b_ in itertools.combinations(sorted(qs["relaxes"]), 2): proposed[(a_, b_)].add(pid)
+for (a_, b_), ps in sorted(co_ass.items()):
+    if len(ps) < 2 or not relaxed_c[a_] or not relaxed_c[b_] or (a_, b_) in both_relaxed: continue
+    la, lb = T["assumption"][a_]["label"], T["assumption"][b_]["label"]
+    gaps.append(dict(rule="G9 untried assumption pair", subject=f"{la} + {lb}",
+                     papers=sorted(S_(p) for p in ps | relaxed_c[a_] | relaxed_c[b_]),
+                     assumed_together_by=sorted(S_(p) for p in ps),
+                     relaxed_alone_by={la: sorted(S_(p) for p in relaxed_c[a_]), lb: sorted(S_(p) for p in relaxed_c[b_])},
+                     proposed_by=sorted(S_(p) for p in proposed[(a_, b_)]),
+                     key=f"G9|{vid('assumption', a_)}+{vid('assumption', b_)}"))
 
 # ---------------- Scoring + impact ----------------
-W = {"G1": 1.0, "G6": 1.0, "G4": 0.8, "G3": 0.8, "G5": 0.7, "G2": 0.6, "G8": 0.5}
+W = {"G1": 1.0, "G6": 1.0, "G4": 0.8, "G3": 0.8, "G9": 0.8, "G5": 0.7, "G2": 0.6, "G8": 0.5}
 def score(g):
     if g["rule"].startswith("G8"):
         r_, c_ = g["subject"].split(" x ")
@@ -226,7 +266,25 @@ def score(g):
     return round(W[g["rule"][:2]] * len(set(g["papers"])), 2)
 themes = sorted(({"structure": g["subject"], "papers": len(set(g["papers"])), "branches": g["branches"]} for g in gaps if g["rule"].startswith("G7")),
                 key=lambda t: -t["papers"])
-ranked = sorted((dict(score=score(g), papers_joined=len(set(g["papers"])), rule=g["rule"], subject=g["subject"])
+# label keys: the pre-v0.6 lead key format (rule code | subject label); alt keys rebuild the label from term aliases
+def label_key(rule, subject): return f"{rule.split()[0]}|{subject}"
+ALIASES = {}  # node id -> [alias labels]
+for vname, terms in V.items():
+    for t in terms:
+        if t.get("aliases"): ALIASES[vid(vname, t["id"])] = [a for a in t["aliases"] if isinstance(a, str) and a]
+def alt_label_keys(g):
+    code, k = g["key"].split("|", 1)
+    if code in ("G2", "G3", "G5", "G6"):
+        return [f"{code}|{a}" for a in ALIASES.get(k, [])]
+    if code == "G4":
+        m_, x_ = k.split(">")
+        ms = [nodes[m_]["label"]] + ALIASES.get(m_, []); xs = [nodes[x_]["label"]] + ALIASES.get(x_, [])
+        return [f"G4|{a} for {b}" for a in ms for b in xs][1:]
+    return []
+for g in gaps:
+    g["label_key"] = label_key(g["rule"], g["subject"]); g["alt_label_keys"] = alt_label_keys(g)
+ranked = sorted((dict(score=score(g), papers_joined=len(set(g["papers"])), rule=g["rule"], subject=g["subject"],
+                      key=g["key"], label_key=g["label_key"], alt_label_keys=g["alt_label_keys"])
                  for g in gaps if not g["rule"].startswith("G7")), key=lambda r: (-r["score"], r["rule"], r["subject"]))
 reach = defaultdict(set)
 for e in edges:
@@ -265,6 +323,6 @@ stats = dict(papers=n_papers, nodes=len(nodes), edges=len(edges),
              gaps_by_rule={r: sum(g["rule"] == r for g in gaps) for r in sorted({g["rule"] for g in gaps})},
              vocab_terms={vn: sum(t["status"] in ("active", "provisional") for t in ts) for vn, ts in V.items()},
              provisional=len(prov), single_paper_leaf_terms=len(single), retag_queue=sum(map(len, retag.values())))
-json.dump(dict(schema_version="0.5", vocab_version=vocab["version"], stats=stats, nodes=list(nodes.values()), edges=edges,
+json.dump(dict(schema_version="0.6", vocab_version=vocab["version"], stats=stats, nodes=list(nodes.values()), edges=edges,
                gaps=gaps, ranked=ranked, themes=themes, impact=impact), open(os.path.join(OUT, "graph.json"), "w"), indent=1, ensure_ascii=False)
 print(json.dumps(stats, indent=1))

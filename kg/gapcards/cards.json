@@ -5045,14 +5045,22 @@
     "G2|Valid random assignment (comparable arms)"
    ],
    "reason": "textbook",
-   "note": "Power, TOST and randomization questions are standard calculations; they belong in an audit, not as new results"
+   "note": "Power, TOST and randomization questions are standard calculations; they belong in an audit, not as new results",
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows the textbook result fails under a survey setup tagged here (design, weights or nonresponse it does not cover)"
+   }
   },
   {
    "leads": [
     "G6|Hierarchical / multilevel models"
    ],
    "reason": "method cluster only",
-   "note": "Multilevel models appear across papers but the only narrow gap found is GC04"
+   "note": "Multilevel models appear across papers but the only narrow gap found is GC04",
+   "reopen": {
+    "kind": "new_card",
+    "when": "a card or statement names one narrow result shared by two or more of the papers"
+   }
   },
   {
    "leads": [
@@ -5063,7 +5071,11 @@
     "G4|Optimal design for Measures comparable across languages/groups"
    ],
    "reason": "empirical or needs new data",
-   "note": "Cross-language invariance needs restricted data, unreleased ESS Round 12, or a new experiment; the LNS public-file invariance test is empirical, not a provable result. Parked."
+   "note": "Cross-language invariance needs restricted data, unreleased ESS Round 12, or a new experiment; the LNS public-file invariance test is empirical, not a provable result. Parked.",
+   "reopen": {
+    "kind": "data",
+    "when": "the restricted or unreleased data becomes available, or a statement gives a provable version"
+   }
   },
   {
    "leads": [
@@ -5071,7 +5083,11 @@
     "G1|Frame differences persist after demographic controls"
    ],
    "reason": "needs new data",
-   "note": "Causal readings of observational comparisons cannot be closed without new data collection or restricted files"
+   "note": "Causal readings of observational comparisons cannot be closed without new data collection or restricted files",
+   "reopen": {
+    "kind": "data",
+    "when": "new or restricted data becomes available to us"
+   }
   },
   {
    "leads": [
@@ -5079,14 +5095,26 @@
     "G4|Latent variable models (IRT, latent class) for Selection mechanism stable over time"
    ],
    "reason": "no narrow result found",
-   "note": "Stationarity of selection over time: no anchor gives a provable statement. Parked."
+   "note": "Stationarity of selection over time: no anchor gives a provable statement. Parked.",
+   "reopen": {
+    "kind": "statement",
+    "when": "a settled statement gives the narrow result the note asks for",
+    "target": "a test or bound for selection drift between survey waves under a stated drift model",
+    "setup": [
+     "A.stationary"
+    ]
+   }
   },
   {
    "leads": [
     "G4|Rank aggregation for Stability / robustness to tuning and priors"
    ],
    "reason": "not well-posed",
-   "note": "'Best rank aggregation for 7 measures' needs a loss and ground truth the paper does not have"
+   "note": "'Best rank aggregation for 7 measures' needs a loss and ground truth the paper does not have",
+   "reopen": {
+    "kind": "restatement",
+    "when": "the question is restated with a loss and a ground truth"
+   }
   },
   {
    "leads": [
@@ -5097,21 +5125,34 @@
     "G8|Respondent validity x Robustness and sensitivity"
    ],
    "reason": "direction-level",
-   "note": "G8 empty facet cells point at whole areas with no anchoring claim; used only for discovery"
+   "note": "G8 empty facet cells point at whole areas with no anchoring claim; used only for discovery",
+   "reopen": {
+    "kind": "statement",
+    "when": "a settled statement narrows the direction to one result",
+    "target": "one provable result for an error source in a structure no read paper covers"
+   }
   },
   {
    "leads": [
     "G2|Item sum measures one construct"
    ],
    "reason": "needs restricted data",
-   "note": "Rasch test of the PNR count needs restricted NSSE microdata"
+   "note": "Rasch test of the PNR count needs restricted NSSE microdata",
+   "reopen": {
+    "kind": "data",
+    "when": "the restricted microdata becomes available to us"
+   }
   },
   {
    "leads": [
     "G1|Operator defeats most detection methods"
    ],
    "reason": "empirical",
-   "note": "Whether an AI agent defeats detectors requires running agents, a computational experiment but not a provable result; GC01-GC02 cover the provable part"
+   "note": "Whether an AI agent defeats detectors requires running agents, a computational experiment but not a provable result; GC01-GC02 cover the provable part",
+   "reopen": {
+    "kind": "public_data",
+    "when": "a public dataset or published tables let a simulation or reanalysis check the claim, or a statement proves it"
+   }
   },
   {
    "leads": [
@@ -5122,7 +5163,12 @@
    ],
    "reason": "direction-level",
    "note": "G8 empty facet cells point at whole areas, with no anchoring claim",
-   "batch": 3
+   "batch": 3,
+   "reopen": {
+    "kind": "statement",
+    "when": "a settled statement narrows the direction to one result",
+    "target": "one provable result for an error source in a structure no read paper covers"
+   }
   },
   {
    "leads": [
@@ -5135,7 +5181,11 @@
    ],
    "reason": "textbook",
    "note": "Randomization checks, Lee bounds for attrition and inference on partially identified parameters are standard (Imbens-Manski 2004, Lee 2009)",
-   "batch": 3
+   "batch": 3,
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows the textbook result fails under a survey setup tagged here (design, weights or nonresponse it does not cover)"
+   }
   },
   {
    "leads": [
@@ -5160,7 +5210,11 @@
    ],
    "reason": "method-transfer artifact",
    "note": "Method and property co-occur across papers but no anchor states a provable gap linking them",
-   "batch": 3
+   "batch": 3,
+   "reopen": {
+    "kind": "rule_change",
+    "when": "G4 is rebuilt so a source and a target share a named limitation, or a statement links the method to one target paper's limitation"
+   }
   },
   {
    "leads": [
@@ -5181,7 +5235,11 @@
    ],
    "reason": "solved",
    "note": "Known results: heterogeneous-capture abundance is not identified (Link 2003); kappa paradox (GCX2); strategic reporting (GCX1); doubly randomized preference designs (Knox et al. 2019); BT MLE existence needs a strongly connected comparison graph (Ford 1957); exact SCPS inclusion probabilities (Grafstrom 2012); smoothed quantile bootstrap (Hall, DiCiccio & Romano 1989)",
-   "batch": 3
+   "batch": 3,
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement refutes or narrows the solving reference, or a card needs a setup the solving paper does not cover"
+   }
   },
   {
    "leads": [
@@ -5191,7 +5249,11 @@
    ],
    "reason": "not provable",
    "note": "Validity against ground truth is not a provable property",
-   "batch": 3
+   "batch": 3,
+   "reopen": {
+    "kind": "restatement",
+    "when": "someone restates it as a provable property of an estimator or design"
+   }
   },
   {
    "leads": [
@@ -5208,7 +5270,11 @@
    ],
    "reason": "empirical",
    "note": "Single-study empirical or simulation claims; checking them needs the authors' data or new collection",
-   "batch": 3
+   "batch": 3,
+   "reopen": {
+    "kind": "public_data",
+    "when": "a public dataset or published tables let a simulation or reanalysis check the claim, or a statement proves it"
+   }
   },
   {
    "leads": [
@@ -5216,7 +5282,12 @@
    ],
    "reason": "no narrow result found",
    "note": "Leads with no anchor that yields one provable statement; parked",
-   "batch": 3
+   "batch": 3,
+   "reopen": {
+    "kind": "statement",
+    "when": "a settled statement gives the narrow result the note asks for",
+    "target": "one calibration-weighting consistency result under a stated benchmark error"
+   }
   },
   {
    "reason": "solved",
@@ -5225,7 +5296,11 @@
     "G3|Arbitrary identifying constraint or normalisation",
     "G4|Asymptotic / saddlepoint approximation for Arbitrary identifying constraint or normalisation",
     "G4|Latent variable models (IRT, latent class) for Arbitrary identifying constraint or normalisation"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement refutes or narrows the solving reference, or a card needs a setup the solving paper does not cover"
+   }
   },
   {
    "reason": "solved",
@@ -5233,7 +5308,11 @@
    "leads": [
     "G4|Weighting for Consistency / posterior concentration",
     "G4|Design-based variance estimation and resampling (bootstrap, jackknife, linearization) for Correctly specified regression model"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement refutes or narrows the solving reference, or a card needs a setup the solving paper does not cover"
+   }
   },
   {
    "reason": "textbook",
@@ -5241,7 +5320,11 @@
    "leads": [
     "G4|Design-based variance estimation and resampling (bootstrap, jackknife, linearization) for Independent observations (no interviewer/cluster effects)",
     "G4|Instrumental variables and natural experiments for Consistency / posterior concentration"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows the textbook result fails under a survey setup tagged here (design, weights or nonresponse it does not cover)"
+   }
   },
   {
    "reason": "not provable",
@@ -5249,14 +5332,22 @@
    "leads": [
     "G4|Hierarchical / multilevel models for Validity against ground truth",
     "G4|Multiple-testing correction (FWER, FDR) for Validity against ground truth"
-   ]
+   ],
+   "reopen": {
+    "kind": "restatement",
+    "when": "someone restates it as a provable property of an estimator or design"
+   }
   },
   {
    "reason": "method-transfer artifact",
    "note": "Method and property co-occur but no anchor states a provable gap",
    "leads": [
     "G4|Bayes decision theory (PPV, error rates) for Consistency / posterior concentration"
-   ]
+   ],
+   "reopen": {
+    "kind": "rule_change",
+    "when": "G4 is rebuilt so a source and a target share a named limitation, or a statement links the method to one target paper's limitation"
+   }
   },
   {
    "reason": "empirical",
@@ -5264,7 +5355,11 @@
    "leads": [
     "G1|ML-NMR matches full-IPD estimates closely",
     "G1|Parameters and classes are recovered"
-   ]
+   ],
+   "reopen": {
+    "kind": "public_data",
+    "when": "a public dataset or published tables let a simulation or reanalysis check the claim, or a statement proves it"
+   }
   },
   {
    "reason": "direction-level",
@@ -5275,7 +5370,12 @@
     "G8|Respondent validity x Computation and approximation",
     "G8|Selection / coverage x Computation and approximation",
     "G8|Sensitive questions and disclosure x Computation and approximation"
-   ]
+   ],
+   "reopen": {
+    "kind": "statement",
+    "when": "a settled statement narrows the direction to one result",
+    "target": "one provable result for an error source in a structure no read paper covers"
+   }
   },
   {
    "reason": "not provable",
@@ -5286,7 +5386,11 @@
     "G1|The counts of included studies are reported consistently (97 total, 2016 US election studies)",
     "G1|Reported counts and percentages in the text and tables agree with each other",
     "G1|Sample sizes, years and item counts are consistent across text, appendix and Table 2"
-   ]
+   ],
+   "reopen": {
+    "kind": "restatement",
+    "when": "someone restates it as a provable property of an estimator or design"
+   }
   },
   {
    "reason": "empirical",
@@ -5294,14 +5398,22 @@
    "leads": [
     "G1|TenSeg is computationally fast and adaptable to online detection",
     "G1|Scaled BYM2 with PC priors scales to 2,145 areas with manageable run time via INLA"
-   ]
+   ],
+   "reopen": {
+    "kind": "public_data",
+    "when": "a public dataset or published tables let a simulation or reanalysis check the claim, or a statement proves it"
+   }
   },
   {
    "reason": "textbook",
    "note": "Nesting guarantees only in-sample fit; out-of-sample comparison is what the paper's own LOO does",
    "leads": [
     "G1|Proposed models contain conventional recurrent-event models as special cases and thus outperform them"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows the textbook result fails under a survey setup tagged here (design, weights or nonresponse it does not cover)"
+   }
   },
   {
    "reason": "textbook",
@@ -5311,7 +5423,11 @@
     "G5|Gaussian i.i.d. errors",
     "G4|Sensitivity analysis for Gaussian i.i.d. errors",
     "G4|Asymptotic / saddlepoint approximation for Gaussian i.i.d. errors"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows the textbook result fails under a survey setup tagged here (design, weights or nonresponse it does not cover)"
+   }
   },
   {
    "reason": "textbook",
@@ -5319,7 +5435,11 @@
    "leads": [
     "G3|Item sum measures one construct",
     "G5|Item sum measures one construct"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows the textbook result fails under a survey setup tagged here (design, weights or nonresponse it does not cover)"
+   }
   },
   {
    "reason": "solved",
@@ -5327,14 +5447,22 @@
    "leads": [
     "G5|Parallel trends / no local time trend",
     "G4|Sensitivity analysis for Parallel trends / no local time trend"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement refutes or narrows the solving reference, or a card needs a setup the solving paper does not cover"
+   }
   },
   {
    "reason": "method cluster only",
    "note": "Q-learning and policy-learning questions share a method but no common narrow gap; the BJ-Q consistency question is paper-specific",
    "leads": [
     "G6|Heterogeneous effect and policy learning"
-   ]
+   ],
+   "reopen": {
+    "kind": "new_card",
+    "when": "a card or statement names one narrow result shared by two or more of the papers"
+   }
   },
   {
    "reason": "method-transfer artifact",
@@ -5372,7 +5500,11 @@
     "G4|Difference-in-differences, event-study and before-after designs for Causal interpretation",
     "G4|Sensitivity analysis for Generalizability beyond the tested setting",
     "G4|Partial identification / bounds for Valid hypothesis tests and multiplicity control"
-   ]
+   ],
+   "reopen": {
+    "kind": "rule_change",
+    "when": "G4 is rebuilt so a source and a target share a named limitation, or a statement links the method to one target paper's limitation"
+   }
   },
   {
    "reason": "empirical",
@@ -5389,7 +5521,11 @@
     "G1|kpop estimate of the 2016 vote margin is closest to the target and stable across specifications",
     "G6|Computational scalability",
     "G5|Computational scalability"
-   ]
+   ],
+   "reopen": {
+    "kind": "public_data",
+    "when": "a public dataset or published tables let a simulation or reanalysis check the claim, or a statement proves it"
+   }
   },
   {
    "reason": "not provable",
@@ -5397,70 +5533,121 @@
    "leads": [
     "G1|Patients over age 70 are more susceptible to adverse events after surgery, which is not what the heatmap discussion describes for non-septic patients",
     "G1|Text interprets coefficients as multiples ('two to three times as likely') that the regression results do not show"
-   ]
+   ],
+   "reopen": {
+    "kind": "restatement",
+    "when": "someone restates it as a provable property of an estimator or design"
+   }
   },
   {
    "reason": "textbook",
    "note": "TSLS is inconsistent for a nonlinear structural function; DRML's advantage in a nonlinear DGP is expected",
    "leads": [
     "G1|Nonparametric DRML has lower bias and RMSE than TSLS in a nonlinear data-generating process"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows the textbook result fails under a survey setup tagged here (design, weights or nonresponse it does not cover)"
+   }
   },
   {
    "reason": "textbook",
    "note": "Consistency, asymptotic normality and asymptotic independence across ages of discrete-time hazard MLEs are standard (Andersen et al. 1993)",
    "leads": [
     "G1|The hazard estimators are consistent, asymptotically normal and independent across ages"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows the textbook result fails under a survey setup tagged here (design, weights or nonresponse it does not cover)"
+   }
   },
   {
    "reason": "textbook",
    "note": "Unidimensionality checks follow standard factor-analysis identification and fit rules (Bollen 1989)",
    "leads": [
     "G6|Unidimensionality of a score"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows the textbook result fails under a survey setup tagged here (design, weights or nonresponse it does not cover)"
+   }
   },
   {
    "reason": "textbook",
    "note": "Design effects of complex designs relative to simple random sampling are standard (Kish 1965)",
    "leads": [
     "G3|Simple random sampling design"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows the textbook result fails under a survey setup tagged here (design, weights or nonresponse it does not cover)"
+   }
   },
   {
    "reason": "solved",
    "note": "Pseudo-posterior coverage under dependent, multistage or repeated-measures designs: Williams & Savitsky (2021) sandwich adjustment of pseudo-posteriors",
    "leads": [
     "G1|Pseudo-posterior with scaled weights is valid for the longitudinal models"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement refutes or narrows the solving reference, or a card needs a setup the solving paper does not cover"
+   }
   },
   {
    "reason": "solved",
    "note": "Sensitivity to IV exclusion and monotonicity: plausibly exogenous bounds (Conley, Hansen & Rossi 2012) and weaker monotonicity conditions (de Chaisemartin 2017)",
    "leads": [
     "G5|Instrument exclusion and monotonicity"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement refutes or narrows the solving reference, or a card needs a setup the solving paper does not cover"
+   }
   },
   {
    "reason": "solved",
    "note": "Estimated sampling variances in area-level models: Wang & Fuller (2003), Rivest & Vandal (2003); see also rejected card GCX6",
    "leads": [
     "G5|Sampling variances of direct estimates treated as known"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement refutes or narrows the solving reference, or a card needs a setup the solving paper does not cover"
+   }
   },
   {
    "reason": "no narrow result found",
    "note": "Provable in principle (exact finite-sample bias of IV-within after dropping strata with estimated compliance <= 0, qnae073 Q1), but no card drafted in batch A6; revisit if a second paper uses stratum-dropping IV",
    "leads": [
     "G1|IV-within has lower RMSE than IV-across (13% average, more than 30% in some scenarios) because it drops strata with zero estimated compliers"
-   ]
+   ],
+   "reopen": {
+    "kind": "statement",
+    "when": "a settled statement gives the narrow result the note asks for",
+    "target": "exact finite-sample bias of IV-within after dropping strata with estimated compliance at or below zero",
+    "anchors": [
+     {
+      "paper": "jrsssa-qnae073",
+      "ref": "Q1"
+     }
+    ],
+    "setup": [
+     "A.exclusion"
+    ]
+   }
   },
   {
    "reason": "no narrow result found",
    "note": "Mismatch-adjusted Poisson regression: the information-loss question (qnae083 Q3) has no closed form outside the linear Gaussian case; the claim itself is a simulation result",
    "leads": [
     "G1|In Poisson regression the adjusted estimator removes the attenuation bias of the naive fit and keeps nominal coverage, including under some misspecification"
-   ]
+   ],
+   "reopen": {
+    "kind": "statement",
+    "when": "a settled statement gives the narrow result the note asks for",
+    "target": "information loss from linkage mismatch in Poisson regression in closed form, or a bound on it"
+   }
   },
   {
    "reason": "method cluster only",
@@ -5471,7 +5658,11 @@
     "G6|Instrumental variables and natural experiments",
     "G6|Difference-in-differences, event-study and before-after designs",
     "G6|Weighting"
-   ]
+   ],
+   "reopen": {
+    "kind": "new_card",
+    "when": "a card or statement names one narrow result shared by two or more of the papers"
+   }
   },
   {
    "reason": "method-transfer artifact",
@@ -5551,7 +5742,11 @@
     "G4|Sensitivity analysis for Arbitrary identifying constraint or normalisation",
     "G4|Sensitivity analysis for External population totals known exactly",
     "G4|Sensitivity analysis for Homogeneous response within groups"
-   ]
+   ],
+   "reopen": {
+    "kind": "rule_change",
+    "when": "G4 is rebuilt so a source and a target share a named limitation, or a statement links the method to one target paper's limitation"
+   }
   },
   {
    "reason": "empirical",
@@ -5562,7 +5757,11 @@
     "G1|Results are robust to alternative NVP, Issues and trust measures (supplement only)",
     "G1|Results are robust to attrition, alternative measures, individual fixed effects and model selection",
     "G1|Selecting a small balanced set of headlines yields unstable asymmetry conclusions"
-   ]
+   ],
+   "reopen": {
+    "kind": "public_data",
+    "when": "a public dataset or published tables let a simulation or reanalysis check the claim, or a statement proves it"
+   }
   },
   {
    "reason": "not provable",
@@ -5570,28 +5769,44 @@
    "leads": [
     "G1|Reported numbers and units are internally consistent",
     "G1|Text and Table 1 give different South Korea deficits for the proposed method (9.2% versus 9.1%)"
-   ]
+   ],
+   "reopen": {
+    "kind": "restatement",
+    "when": "someone restates it as a provable property of an estimator or design"
+   }
   },
   {
    "reason": "textbook",
    "note": "Design-consistency of survey-weighted Cox estimators for finite-population hazard ratios under a correct propensity model follows Binder (1992) and Lin (2000)",
    "leads": [
     "G1|Estimators are consistent for finite-population HRs and baseline hazard under a correct propensity model"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows the textbook result fails under a survey setup tagged here (design, weights or nonresponse it does not cover)"
+   }
   },
   {
    "reason": "textbook",
    "note": "Design effects of complex designs relative to simple random sampling are standard (Kish 1965)",
    "leads": [
     "G5|Simple random sampling design"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows the textbook result fails under a survey setup tagged here (design, weights or nonresponse it does not cover)"
+   }
   },
   {
    "reason": "solved",
    "note": "Conditional dependence between comparison fields in Fellegi-Sunter linkage: log-linear latent class models (Thibaudeau 1993; Winkler 1993) and Bayesian dependence models",
    "leads": [
     "G3|Detectors' errors independent"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement refutes or narrows the solving reference, or a card needs a setup the solving paper does not cover"
+   }
   },
   {
    "reason": "method cluster only",
@@ -5601,7 +5816,11 @@
     "G6|Propensity score methods",
     "G6|Record linkage and entity matching",
     "G6|Small area estimation (area-level Fay-Herriot, unit-level, M-quantile)"
-   ]
+   ],
+   "reopen": {
+    "kind": "new_card",
+    "when": "a card or statement names one narrow result shared by two or more of the papers"
+   }
   },
   {
    "reason": "method-transfer artifact",
@@ -5660,21 +5879,33 @@
     "G4|Design-based variance estimation and resampling (bootstrap, jackknife, linearization) for Item sum measures one construct",
     "G4|Partial identification / bounds for No carryover or learning between repeated measurements",
     "G4|Theoretical analysis for No carryover or learning between repeated measurements"
-   ]
+   ],
+   "reopen": {
+    "kind": "rule_change",
+    "when": "G4 is rebuilt so a source and a target share a named limitation, or a statement links the method to one target paper's limitation"
+   }
   },
   {
    "reason": "solved",
    "note": "Generic sensitivity of observational associations to an unmeasured confounder: E-values (VanderWeele & Ding 2017), robustness values and partial R2 bounds (Cinelli & Hazlett 2020), Rosenbaum bounds; the shared limitation is that papers do not apply them, which is an audit of each paper, not a new result",
    "leads": [
     "G5|No unmeasured confounding (treatment, exposure or mediator)"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement refutes or narrows the solving reference, or a card needs a setup the solving paper does not cover"
+   }
   },
   {
    "reason": "method-transfer artifact",
    "note": "Calibration weighting and confounding co-occur in papers that weight a sample and also make causal claims; no anchor states a provable gap linking them",
    "leads": [
     "G4|Calibration weighting to benchmarks for No unmeasured confounding (treatment, exposure or mediator)"
-   ]
+   ],
+   "reopen": {
+    "kind": "rule_change",
+    "when": "G4 is rebuilt so a source and a target share a named limitation, or a statement links the method to one target paper's limitation"
+   }
   },
   {
    "reason": "empirical",
@@ -5698,7 +5929,11 @@
     "G1|The g-test power is within 0.00614 of the near-similar envelope and uniformly above LR and Sobel tests",
     "G1|The number of factors needed for yield curve dynamics rises in periods of economic uncertainty",
     "G1|The test retains power against location, dispersion, polarization and conjoint preference shifts"
-   ]
+   ],
+   "reopen": {
+    "kind": "public_data",
+    "when": "a public dataset or published tables let a simulation or reanalysis check the claim, or a statement proves it"
+   }
   },
   {
    "reason": "not provable",
@@ -5706,7 +5941,11 @@
    "leads": [
     "G1|Reported counts of ICCs and explained variance are consistent across title, abstract and text",
     "G1|Reported text and tables agree on the SGD settings and the Yelp coefficient arithmetic"
-   ]
+   ],
+   "reopen": {
+    "kind": "restatement",
+    "when": "someone restates it as a provable property of an estimator or design"
+   }
   },
   {
    "reason": "solved",
@@ -5717,21 +5956,33 @@
     "G1|Common period effects and common period double differences are observationally equivalent hypotheses with P - 2 degrees of freedom",
     "G1|The interval from the limiting law of the break estimator has coverage essentially one and covers all permissible dates",
     "G1|Three-step estimation is imperative so the latent states keep the same definition across all structural models, unlike one-step LMMs"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement refutes or narrows the solving reference, or a card needs a setup the solving paper does not cover"
+   }
   },
   {
    "reason": "solved",
    "note": "Dependence between detectors or coders: latent class models with conditional dependence (Hagenaars 1988; Vermunt & Magidson) and the Fellegi-Sunter dependence literature",
    "leads": [
     "G5|Detectors' errors independent"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement refutes or narrows the solving reference, or a card needs a setup the solving paper does not cover"
+   }
   },
   {
    "reason": "method cluster only",
    "note": "Papers share double robustness as a property but no common narrow gap",
    "leads": [
     "G6|Double robustness"
-   ]
+   ],
+   "reopen": {
+    "kind": "new_card",
+    "when": "a card or statement names one narrow result shared by two or more of the papers"
+   }
   },
   {
    "reason": "method-transfer artifact",
@@ -5804,7 +6055,11 @@
     "G4|Sensitivity analysis for Efficiency (MSE) advantage",
     "G4|Sensitivity analysis for Item sum measures one construct",
     "G4|Theoretical analysis for Detectors' errors independent"
-   ]
+   ],
+   "reopen": {
+    "kind": "rule_change",
+    "when": "G4 is rebuilt so a source and a target share a named limitation, or a statement links the method to one target paper's limitation"
+   }
   },
   {
    "reason": "solved",
@@ -5813,14 +6068,22 @@
     "G6|Robust model-based standard errors (HAC, cluster-robust, wild bootstrap)",
     "G4|Robust model-based standard errors (HAC, cluster-robust, wild bootstrap) for Nominal interval coverage",
     "G4|Robust model-based standard errors (HAC, cluster-robust, wild bootstrap) for Causal interpretation"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement refutes or narrows the solving reference, or a card needs a setup the solving paper does not cover"
+   }
   },
   {
    "reason": "solved",
    "note": "Weak-identification-robust inference is established (Anderson-Rubin; Stock & Yogo 2005; Andrews, Stock & Sun 2019); the shared limitation spans unrelated models (IV, link ratios, spatial precision)",
    "leads": [
     "G5|Strong identification (relevant instruments, informative moments)"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement refutes or narrows the solving reference, or a card needs a setup the solving paper does not cover"
+   }
   },
   {
    "reason": "textbook",
@@ -5828,14 +6091,22 @@
    "leads": [
     "G3|Stationary, weakly dependent time series",
     "G5|Stationary, weakly dependent time series"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows the textbook result fails under a survey setup tagged here (design, weights or nonresponse it does not cover)"
+   }
   },
   {
    "reason": "textbook",
    "note": "Tests of equal predictive accuracy (Diebold & Mariano 1995; Giacomini & White 2006; model confidence set, Hansen, Lunde & Nason 2011); the questions ask to apply them to each paper's forecasts",
    "leads": [
     "G6|Forecast evaluation (out-of-sample loss, Diebold-Mariano, model confidence set)"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows the textbook result fails under a survey setup tagged here (design, weights or nonresponse it does not cover)"
+   }
   },
   {
    "reason": "method cluster only",
@@ -5844,14 +6115,22 @@
     "G6|Time-series models (VAR, ARMA, state space, GARCH, cointegration)",
     "G6|Factor models for panels and time series",
     "G6|Characterization or equivalence result"
-   ]
+   ],
+   "reopen": {
+    "kind": "new_card",
+    "when": "a card or statement names one narrow result shared by two or more of the papers"
+   }
   },
   {
    "reason": "method cluster only",
    "note": "Measurement-error and misclassification corrections across unrelated survey uses (misreported citizenship, misclassified moderators, misperceived manipulations, scale validity). Closest narrow candidate: attenuation of a treatment-by-moderator interaction when the moderator is misclassified, which follows from nondifferential misclassification results (Bross 1954; Greenland 1980). The citizenship case is Agent B's card GC61",
    "leads": [
     "G6|Measurement-error and misclassification correction"
-   ]
+   ],
+   "reopen": {
+    "kind": "new_card",
+    "when": "a card or statement names one narrow result shared by two or more of the papers"
+   }
   },
   {
    "reason": "empirical",
@@ -5859,21 +6138,43 @@
    "leads": [
     "G1|The test outperforms GMM-BIC, AIC and HQIC in finite samples",
     "G1|Multivariate detection methods identify all three confirmed falsifiers"
-   ]
+   ],
+   "reopen": {
+    "kind": "public_data",
+    "when": "a public dataset or published tables let a simulation or reanalysis check the claim, or a statement proves it"
+   }
   },
   {
    "reason": "solved",
    "note": "Weak-identification-robust inference (Anderson-Rubin; Stock & Yogo 2005; Andrews, Stock & Sun 2019)",
    "leads": [
     "G3|Strong identification (relevant instruments, informative moments)"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement refutes or narrows the solving reference, or a card needs a setup the solving paper does not cover"
+   }
   },
   {
    "reason": "method cluster only",
    "note": "Randomized response, crosswise and list designs across unrelated studies; the narrow candidate (sharp identified set for a negative list-experiment difference under one-sided evasion) is a single-paper question, near Blair, Chou & Imai (2019)",
    "leads": [
     "G6|Randomized response and indirect questioning estimators"
-   ]
+   ],
+   "reopen": {
+    "kind": "statement",
+    "when": "a settled statement gives the narrow result named in target",
+    "target": "sharp identified set for a negative list-experiment difference under one-sided evasion",
+    "anchors": [
+     {
+      "paper": "srm-v20i3-when-statistical-truth-serum-is",
+      "ref": "Q1"
+     }
+    ],
+    "setup": [
+     "A.no_liars"
+    ]
+   }
   },
   {
    "reason": "no narrow result found",
@@ -5881,7 +6182,15 @@
    "leads": [
     "G4|Weighting for Valid hypothesis tests and multiplicity control",
     "G4|Weighting for Independent observations (no interviewer/cluster effects)"
-   ]
+   ],
+   "reopen": {
+    "kind": "statement",
+    "when": "a settled statement gives the narrow result the note asks for",
+    "target": "size of the unweighted endogeneity test when inclusion depends on the instrument",
+    "setup": [
+     "A.ignorable"
+    ]
+   }
   },
   {
    "reason": "direction-level",
@@ -5892,7 +6201,15 @@
     "G4|Measurement-error and misclassification correction for Consistency / posterior concentration",
     "G4|Measurement-error and misclassification correction for Categorical codes, flags or judgments classify units correctly",
     "G4|Measurement-error and misclassification correction for Ignorable selection / MAR given covariates"
-   ]
+   ],
+   "reopen": {
+    "kind": "statement",
+    "when": "a settled statement narrows the direction to one result",
+    "target": "bias of a misreporting-corrected estimator when the error model comes from an econometric validation study",
+    "setup": [
+     "A.truthful_reports"
+    ]
+   }
   },
   {
    "reason": "direction-level",
@@ -5900,7 +6217,21 @@
    "leads": [
     "G4|Optimal design for Respondents report accurately (no misreporting or response error in answers)",
     "G4|Bayes decision theory (PPV, error rates) for Respondents report accurately (no misreporting or response error in answers)"
-   ]
+   ],
+   "reopen": {
+    "kind": "statement",
+    "when": "a settled statement narrows the direction to one result",
+    "target": "a decision rule choosing list, randomized-response or direct questioning that minimises MSE under one evasion model",
+    "anchors": [
+     {
+      "paper": "srm-v20i3-when-statistical-truth-serum-is",
+      "ref": "Q5"
+     }
+    ],
+    "setup": [
+     "A.truthful_reports"
+    ]
+   }
   },
   {
    "reason": "method-transfer artifact",
@@ -5909,7 +6240,11 @@
     "G4|Partial identification / bounds for Simple random sampling design",
     "G4|Partial identification / bounds for Independent observations (no interviewer/cluster effects)",
     "G4|Instrumental variables and natural experiments for Independent observations (no interviewer/cluster effects)"
-   ]
+   ],
+   "reopen": {
+    "kind": "rule_change",
+    "when": "G4 is rebuilt so a source and a target share a named limitation, or a statement links the method to one target paper's limitation"
+   }
   },
   {
    "reason": "direction-level",
@@ -5918,7 +6253,15 @@
     "G8|Measurement error x Computation and approximation",
     "G8|Measurement error x Latent measurement models",
     "G8|Measurement error x Randomized design experiments"
-   ]
+   ],
+   "reopen": {
+    "kind": "statement",
+    "when": "a settled statement narrows the direction to one result",
+    "target": "one provable result for measurement error under computation, latent models or randomized experiments",
+    "setup": [
+     "A.no_meas_error"
+    ]
+   }
   },
   {
    "reason": "empirical",
@@ -5932,7 +6275,11 @@
     "G1|The error ratio of partial versus full network estimation grows roughly linearly in 1/p_S^4",
     "G1|The local linear Epanechnikov estimator is superior to the parametric two-step estimator under nonnormal disturbances and to identification-at-infinity estimators in most cases",
     "G1|There is a North bargaining-power threshold above which FDI does not narrow the relative income gap"
-   ]
+   ],
+   "reopen": {
+    "kind": "public_data",
+    "when": "a public dataset or published tables let a simulation or reanalysis check the claim, or a statement proves it"
+   }
   },
   {
    "reason": "method cluster only",
@@ -5940,7 +6287,11 @@
    "leads": [
     "G6|Specification and goodness-of-fit tests",
     "G6|Panel-data estimators (fixed effects, dynamic panels, interactive effects)"
-   ]
+   ],
+   "reopen": {
+    "kind": "new_card",
+    "when": "a card or statement names one narrow result shared by two or more of the papers"
+   }
   },
   {
    "reason": "direction-level",
@@ -5953,7 +6304,30 @@
     "G4|Specification and goodness-of-fit tests for Valid random assignment (comparable arms)",
     "G4|Randomized response and indirect questioning estimators for Consistency / posterior concentration",
     "G4|Instrumental variables and natural experiments for No unmeasured confounding (treatment, exposure or mediator)"
-   ]
+   ],
+   "reopen": {
+    "kind": "statement",
+    "when": "a settled statement narrows the direction to one result",
+    "target": "sharp identified set for list-experiment prevalence relaxing no liars and no design effect jointly",
+    "anchors": [
+     {
+      "paper": "srm-v20i3-hidden-practices-remain-hidden-l",
+      "ref": "Q1"
+     },
+     {
+      "paper": "srm-v20i3-unveiling-the-truth-lessons-from",
+      "ref": "Q1"
+     },
+     {
+      "paper": "srm-v20i3-when-statistical-truth-serum-is",
+      "ref": "Q1"
+     }
+    ],
+    "setup": [
+     "A.no_liars",
+     "A.no_design_effect"
+    ]
+   }
   },
   {
    "reason": "direction-level",
@@ -5971,7 +6345,15 @@
     "G4|Sample selection models (Heckman, control function) for Simple random sampling design",
     "G4|Measurement-error and misclassification correction for Classification error of flags, matches and detectors",
     "G4|Measurement-error and misclassification correction for Valid hypothesis tests and multiplicity control"
-   ]
+   ],
+   "reopen": {
+    "kind": "statement",
+    "when": "a settled statement narrows the direction to one result",
+    "target": "bias of a control-function selection correction applied to a survey estimand with a misclassified selection flag",
+    "setup": [
+     "A.ignorable"
+    ]
+   }
   },
   {
    "reason": "method-transfer artifact",
@@ -5988,14 +6370,22 @@
     "G4|Robust model-based standard errors (HAC, cluster-robust, wild bootstrap) for Sampling variances of direct estimates treated as known",
     "G4|Instrumental variables and natural experiments for Simple random sampling design",
     "G4|Reliability estimation (alpha, omega, intercoder agreement) for Item sum measures one construct"
-   ]
+   ],
+   "reopen": {
+    "kind": "rule_change",
+    "when": "G4 is rebuilt so a source and a target share a named limitation, or a statement links the method to one target paper's limitation"
+   }
   },
   {
    "reason": "solved",
    "note": "Bayesian quantile regression with a working asymmetric-Laplace likelihood: the posterior SD is invalid and a sandwich adjustment is known (Yang, Wang and He 2016); the clustered extension is the JEBS paper itself",
    "leads": [
     "G1|Model-based posterior SDs with an arbitrary fixed sigma give invalid uncertainty, as much as 300% too large in the simulated range"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement refutes or narrows the solving reference, or a card needs a setup the solving paper does not cover"
+   }
   },
   {
    "reason": "empirical",
@@ -6008,14 +6398,22 @@
     "G1|Protest voting is not another ideological dimension and cannot be recovered by higher-dimensional models",
     "G1|The MMMM recovers true coefficients more efficiently than any SLM variant",
     "G1|The method is over 30 times faster than hand coding"
-   ]
+   ],
+   "reopen": {
+    "kind": "public_data",
+    "when": "a public dataset or published tables let a simulation or reanalysis check the claim, or a statement proves it"
+   }
   },
   {
    "reason": "method cluster only",
    "note": "Papers share sample-selection models but no common narrow gap",
    "leads": [
     "G6|Sample selection models (Heckman, control function)"
-   ]
+   ],
+   "reopen": {
+    "kind": "new_card",
+    "when": "a card or statement names one narrow result shared by two or more of the papers"
+   }
   },
   {
    "reason": "direction-level",
@@ -6026,7 +6424,15 @@
     "G4|Capture-recapture and unseen-species estimation for Consistency / posterior concentration",
     "G4|Measurement-error and misclassification correction for Independent observations (no interviewer/cluster effects)",
     "G4|Mixture / contamination models for Correctly specified regression model"
-   ]
+   ],
+   "reopen": {
+    "kind": "statement",
+    "when": "a settled statement narrows the direction to one result",
+    "target": "coverage of a capture-recapture interval when one source is a survey with classification error",
+    "setup": [
+     "A.no_classification_error"
+    ]
+   }
   },
   {
    "reason": "method-transfer artifact",
@@ -6039,7 +6445,11 @@
     "G4|Calibration weighting to benchmarks for External population totals known exactly",
     "G4|Specification and goodness-of-fit tests for Arbitrary identifying constraint or normalisation",
     "G4|Hierarchical / multilevel models for Simple random sampling design"
-   ]
+   ],
+   "reopen": {
+    "kind": "rule_change",
+    "when": "G4 is rebuilt so a source and a target share a named limitation, or a statement links the method to one target paper's limitation"
+   }
   },
   {
    "reason": "solved",
@@ -6047,7 +6457,11 @@
    "leads": [
     "G1|Model misspecification is detectable from inequality constraints on jump sizes and locations",
     "G1|With additive unobserved heterogeneity the participation distribution is identified from derivative jumps, and the value distribution follows after deconvolution"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement refutes or narrows the solving reference, or a card needs a setup the solving paper does not cover"
+   }
   },
   {
    "reason": "empirical",
@@ -6056,14 +6470,22 @@
     "G1|Large tariff changes induce more sustained price adjustments than small ones, consistent with menu costs",
     "G1|Pass-through was negligible before 2010 and large after 2010 (0.085 on impact, 0.245 after one quarter)",
     "G1|The rectifier scales to models with many levels of fixed effects where linear programming is infeasible"
-   ]
+   ],
+   "reopen": {
+    "kind": "public_data",
+    "when": "a public dataset or published tables let a simulation or reanalysis check the claim, or a statement proves it"
+   }
   },
   {
    "reason": "textbook",
    "note": "Capture-recapture under heterogeneous capture probabilities (Chao 1987; Pollock models Mh, Mth) is standard",
    "leads": [
     "G4|Capture-recapture and unseen-species estimation for Homogeneous response within groups"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows the textbook result fails under a survey setup tagged here (design, weights or nonresponse it does not cover)"
+   }
   },
   {
    "reason": "method-transfer artifact",
@@ -6078,14 +6500,22 @@
     "G4|Factor models for panels and time series for Identifiability",
     "G4|Factor models for panels and time series for Arbitrary identifying constraint or normalisation",
     "G4|Panel-data estimators (fixed effects, dynamic panels, interactive effects) for Consistency / posterior concentration"
-   ]
+   ],
+   "reopen": {
+    "kind": "rule_change",
+    "when": "G4 is rebuilt so a source and a target share a named limitation, or a statement links the method to one target paper's limitation"
+   }
   },
   {
    "reason": "solved",
    "note": "Non-identification of the matrix square root of H_t for non-spherical shocks is shown in the source paper itself; the CoVaR ambiguity follows directly",
    "leads": [
     "G1|DCC-GARCH CoVaR forecasts are ambiguous because the square root of H_t is not identified for non-spherical shocks"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement refutes or narrows the solving reference, or a card needs a setup the solving paper does not cover"
+   }
   },
   {
    "reason": "empirical",
@@ -6096,7 +6526,11 @@
     "G1|The associations persist across temperature, label order and a debiasing instruction",
     "G1|The automated hyperparameter procedure is stable across the DGPs tried",
     "G1|The line of contact is as good as random and divides otherwise smooth pre-war outcomes"
-   ]
+   ],
+   "reopen": {
+    "kind": "public_data",
+    "when": "a public dataset or published tables let a simulation or reanalysis check the claim, or a statement proves it"
+   }
   },
   {
    "reason": "textbook",
@@ -6105,7 +6539,11 @@
     "G4|Spatial and spatio-temporal random-effects or smoothing models for Independent observations (no interviewer/cluster effects)",
     "G4|Robust model-based standard errors (HAC, cluster-robust, wild bootstrap) for Stationary, weakly dependent time series",
     "G4|Specification and goodness-of-fit tests for Stationary, weakly dependent time series"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows the textbook result fails under a survey setup tagged here (design, weights or nonresponse it does not cover)"
+   }
   },
   {
    "reason": "method-transfer artifact",
@@ -6118,7 +6556,11 @@
     "G4|Spatial and spatio-temporal random-effects or smoothing models for Simple random sampling design",
     "G4|Mixture / contamination models for Respondents report accurately (no misreporting or response error in answers)",
     "G4|Forecast evaluation (out-of-sample loss, Diebold-Mariano, model confidence set) for Consistency / posterior concentration"
-   ]
+   ],
+   "reopen": {
+    "kind": "rule_change",
+    "when": "G4 is rebuilt so a source and a target share a named limitation, or a statement links the method to one target paper's limitation"
+   }
   },
   {
    "reason": "empirical",
@@ -6128,14 +6570,22 @@
     "G1|Emails have no effect on volunteer sign-up and the study is sufficiently powered for this null",
     "G1|The power conclusions carry over to the Bai-Perron procedure",
     "G1|Time weights and the regression adjustment drive most of the RMSE gain; unit weights matter less"
-   ]
+   ],
+   "reopen": {
+    "kind": "public_data",
+    "when": "a public dataset or published tables let a simulation or reanalysis check the claim, or a statement proves it"
+   }
   },
   {
    "reason": "textbook",
    "note": "Coarsened, heaped or interval-reported answers treated as interval scale: coarsening at random and grouped-data likelihoods are standard (Heitjan and Rubin 1991; Heitjan 1989)",
    "leads": [
     "G4|Measurement-error and misclassification correction for Ordinal responses treated as an interval scale"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows the textbook result fails under a survey setup tagged here (design, weights or nonresponse it does not cover)"
+   }
   },
   {
    "reason": "textbook",
@@ -6144,7 +6594,11 @@
     "G4|Time-series models (VAR, ARMA, state space, GARCH, cointegration) for Adequate statistical power",
     "G4|Time-series models (VAR, ARMA, state space, GARCH, cointegration) for Consistency / posterior concentration",
     "G4|Time-series models (VAR, ARMA, state space, GARCH, cointegration) for Stationary, weakly dependent time series"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows the textbook result fails under a survey setup tagged here (design, weights or nonresponse it does not cover)"
+   }
   },
   {
    "reason": "method-transfer artifact",
@@ -6158,14 +6612,22 @@
     "G4|Theoretical analysis for Characterization or equivalence result",
     "G4|Reliability estimation (alpha, omega, intercoder agreement) for Identifiability",
     "G4|Panel-data estimators (fixed effects, dynamic panels, interactive effects) for Efficiency (MSE) advantage"
-   ]
+   ],
+   "reopen": {
+    "kind": "rule_change",
+    "when": "G4 is rebuilt so a source and a target share a named limitation, or a statement links the method to one target paper's limitation"
+   }
   },
   {
    "reason": "textbook",
    "note": "Approximate unbiasedness of the Chapman estimator is classical (Chapman 1951; Wittes 1972)",
    "leads": [
     "G1|The Chapman estimator is essentially unbiased and shrinkage in the mixed model gives an alternative bias remedy"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows the textbook result fails under a survey setup tagged here (design, weights or nonresponse it does not cover)"
+   }
   },
   {
    "reason": "solved",
@@ -6173,7 +6635,11 @@
    "leads": [
     "G1|The mixed model extends to multiple system estimation",
     "G1|Weaker proxies imply more severe selection mechanisms at the same phi"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement refutes or narrows the solving reference, or a card needs a setup the solving paper does not cover"
+   }
   },
   {
    "reason": "empirical",
@@ -6181,7 +6647,11 @@
    "leads": [
     "G1|Mixed effects DSE has lower mean absolute relative bias, cv and mse than fixed effects DSE with or without a Chapman-type correction when there are many small regions",
     "G1|The 44 of 1,958 surveys received on or after October 7 did not significantly affect overall survey results"
-   ]
+   ],
+   "reopen": {
+    "kind": "public_data",
+    "when": "a public dataset or published tables let a simulation or reanalysis check the claim, or a statement proves it"
+   }
   },
   {
    "reason": "direction-level",
@@ -6191,7 +6661,15 @@
     "G4|Capture-recapture and unseen-species estimation for Ignorable selection / MAR given covariates",
     "G4|Record linkage and entity matching for Categorical codes, flags or judgments classify units correctly",
     "G4|Record linkage and entity matching for Consistency / posterior concentration"
-   ]
+   ],
+   "reopen": {
+    "kind": "statement",
+    "when": "a settled statement narrows the direction to one result",
+    "target": "interval coverage of a shrinkage dual-system estimator under linkage error",
+    "setup": [
+     "A.no_classification_error"
+    ]
+   }
   },
   {
    "reason": "method-transfer artifact",
@@ -6214,7 +6692,11 @@
     "G4|Measurement-error and misclassification correction for Sampling variances of direct estimates treated as known",
     "G4|Multiple imputation for Consistency / posterior concentration",
     "G4|Panel-data estimators (fixed effects, dynamic panels, interactive effects) for Characterization or equivalence result"
-   ]
+   ],
+   "reopen": {
+    "kind": "rule_change",
+    "when": "G4 is rebuilt so a source and a target share a named limitation, or a statement links the method to one target paper's limitation"
+   }
   },
   {
    "reason": "empirical",
@@ -6225,21 +6707,33 @@
     "G1|ML estimates with the discrete-sample optimal forecast give the most accurate RV forecasts and are always in the model confidence set",
     "G1|The balanced scales also differ from one another (H1a rejected: ESS vs ALLBUS p = 0.027, GESIS Panel vs ALLBUS p < 0.044)",
     "G1|The jackknife K test has nearly exact size in finite samples in all simulated regimes"
-   ]
+   ],
+   "reopen": {
+    "kind": "public_data",
+    "when": "a public dataset or published tables let a simulation or reanalysis check the claim, or a statement proves it"
+   }
   },
   {
    "reason": "not provable",
    "note": "Whether a tested LLM interviewer configuration represents future model versions is an empirical drift question, not a provable result",
    "leads": [
     "G3|Tested agent represents future agents"
-   ]
+   ],
+   "reopen": {
+    "kind": "restatement",
+    "when": "someone restates it as a provable property of an estimator or design"
+   }
   },
   {
    "reason": "method cluster only",
    "note": "Papers share machine-learning prediction but no common narrow gap",
    "leads": [
     "G6|Machine-learning prediction (boosting, forests, neural networks)"
-   ]
+   ],
+   "reopen": {
+    "kind": "new_card",
+    "when": "a card or statement names one narrow result shared by two or more of the papers"
+   }
   },
   {
    "reason": "method-transfer artifact",
@@ -6256,21 +6750,33 @@
     "G4|Regression poststratification / MRP for Homogeneous response within groups",
     "G4|Measurement-error and misclassification correction for Instrument exclusion and monotonicity",
     "G4|Panel-data estimators (fixed effects, dynamic panels, interactive effects) for Gaussian i.i.d. errors"
-   ]
+   ],
+   "reopen": {
+    "kind": "rule_change",
+    "when": "G4 is rebuilt so a source and a target share a named limitation, or a statement links the method to one target paper's limitation"
+   }
   },
   {
    "reason": "textbook",
    "note": "IV consistency under classical measurement error in the endogenous regressor is standard (Durbin 1954; Wooldridge 2010 ch. 5); non-classical retrospective error is outside a narrow card",
    "leads": [
     "G1|Instrumental-variable estimation is immune to measurement error in retrospectively reported preschool duration"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows the textbook result fails under a survey setup tagged here (design, weights or nonresponse it does not cover)"
+   }
   },
   {
    "reason": "solved",
    "note": "Stationary distributions of biased periodic walks are derived in the source paper itself",
    "leads": [
     "G1|Biased walks with periodicity yield non-trivial stationary distributions"
-   ]
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement refutes or narrows the solving reference, or a card needs a setup the solving paper does not cover"
+   }
   },
   {
    "reason": "empirical",
@@ -6283,21 +6789,34 @@
     "G1|Small samples and absence of power discussion go with more distortion; most studies are under-powered",
     "G1|Stability restrictions improve MSE over volatility-only identification and the overidentifying test has controlled size and power against wrongly imposed exogeneity",
     "G1|The VAR version of the bootstrap improves coverage over first-order theory"
-   ]
+   ],
+   "reopen": {
+    "kind": "public_data",
+    "when": "a public dataset or published tables let a simulation or reanalysis check the claim, or a statement proves it"
+   }
   },
   {
    "reason": "method cluster only",
    "note": "Papers share Bayesian tree ensembles but no common narrow gap",
    "leads": [
     "G6|Bayesian tree ensembles (BART, SBART)"
-   ]
+   ],
+   "reopen": {
+    "kind": "new_card",
+    "when": "a card or statement names one narrow result shared by two or more of the papers"
+   }
   },
   {
    "reason": "direction-level",
    "note": "Characterization or equivalence results as an uncovered property across new papers; no single statement to prove",
    "leads": [
     "G5|Characterization or equivalence result"
-   ]
+   ],
+   "reopen": {
+    "kind": "statement",
+    "when": "a settled statement narrows the direction to one result",
+    "target": "one characterization or equivalence theorem linking two estimators used by the read papers"
+   }
   },
   {
    "reason": "method-transfer artifact",
@@ -6318,7 +6837,11 @@
     "G4|Machine-learning prediction (boosting, forests, neural networks) for Characterization or equivalence result",
     "G4|Time-series models (VAR, ARMA, state space, GARCH, cointegration) for Instrument exclusion and monotonicity",
     "G4|Time-series models (VAR, ARMA, state space, GARCH, cointegration) for Sampling variances of direct estimates treated as known"
-   ]
+   ],
+   "reopen": {
+    "kind": "rule_change",
+    "when": "G4 is rebuilt so a source and a target share a named limitation, or a statement links the method to one target paper's limitation"
+   }
   }
  ],
  "value_rubric": {
