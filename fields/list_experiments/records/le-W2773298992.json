@@ -1,0 +1,246 @@
+{
+ "paper_id": "le-W2773298992",
+ "main_id": null,
+ "short": "GMM estimation of list-experiment regressions constrained by known county-level prevalence, validated on the 2011 Mississippi personhood list experiment",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, read in full by list-reader (online appendix not in text)",
+ "source_url": "https://imai.fas.harvard.edu/research/files/auxiliary.pdf",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "vote on the 2011 Mississippi personhood (antiabortion) referendum",
+   "country": "United States (Mississippi)",
+   "year_fielded": "2011",
+   "design": "LD.standard",
+   "features": {
+    "J": 4,
+    "control_correlation": "not_stated",
+    "allocation": "not_stated",
+    "sensitive_position": "last",
+    "mode": "not_stated",
+    "direct_question": "other",
+    "sample": "probability"
+   },
+   "n": {
+    "control": null,
+    "treatment": null,
+    "total": 1325
+   },
+   "estimators": [
+    "LX.nls",
+    "LX.auxiliary"
+   ],
+   "estimands": [
+    "LQ.coefficients",
+    "LQ.subgroup_prevalence"
+   ],
+   "estimate": "precinct-level predictions without auxiliary information: bias -0.207, RMSE 0.25, cor -0.081; with county-level auxiliary information: bias 0.043, RMSE 0.098, cor 0.794 (Figure 1). Average SE 0.067 without vs 0.019 with auxiliary information, direct questioning 0.017 (Table 1, n = 1,325)",
+   "diagnostics": {
+    "LT.validation": "rejected"
+   },
+   "data": {
+    "public": true,
+    "doi": "10.7910/DVN/4FEJZ3",
+    "form": "microdata",
+    "where": "Harvard Dataverse (replication data, stated in Authors' Note; contents not inspected)"
+   }
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "estimator",
+   "text": "Known group-level prevalence Pr(Z=1|G=k)=h_k enters the list-experiment regression of Imai (2011) as extra moment conditions (1/N) sum 1{G_i=k}(g(X_i,delta)-h_k)=0, giving a GMM estimator (efficient or continuously updating weighting) of (gamma, delta) that leaves the original model unchanged; consistent for any positive semidefinite weight matrix under standard regularity conditions",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.auxiliary"],
+   "estimands": ["LQ.coefficients", "LQ.subgroup_prevalence"],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.auxiliary_known",
+    "LA.sensitive_logit",
+    "LA.control_binomial_mean"
+   ],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Equations 1-5, List Experiment subsection (consistency claimed without proof; delta assumed constant across groups)"
+  },
+  {
+   "id": "R2",
+   "type": "estimator",
+   "text": "Same moment conditions apply to the forced-response randomized response likelihood (score as moment); the endorsement experiment is handled by choosing prior means of group coefficients so that the prior Pr(s>0|G=k) equals h_k (Student t marginal); also usable with 'no false confessions' on a direct question by setting G=1 for direct admitters and h=1",
+   "designs": ["LD.combined_indirect", "LD.paired_direct"],
+   "estimators": ["LX.auxiliary", "LX.bayes"],
+   "estimands": ["LQ.coefficients", "LQ.subgroup_prevalence"],
+   "assumes": [
+    "LA.auxiliary_known",
+    "LA.sensitive_logit",
+    "LA.dq_no_false_admission"
+   ],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Randomized Response Technique and Endorsement Experiment subsections; Note 2"
+  },
+  {
+   "id": "R3",
+   "type": "test",
+   "text": "Overidentification (Hansen J) test of the auxiliary moments checks that parameters are constant across groups; it jointly flags model misspecification or residual bias in the indirect technique. The paper recommends always running it",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.auxiliary"],
+   "estimands": ["LQ.coefficients"],
+   "assumes": [
+    "LA.randomization",
+    "LA.auxiliary_known",
+    "LA.sensitive_logit"
+   ],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Specification Test section, Table 2"
+  },
+  {
+   "id": "R4",
+   "type": "empirical",
+   "text": "In the Mississippi list experiment, county-level official results cut the RMSE of precinct-level predictions by more than 60 percent (0.25 to 0.098), and raised the correlation with true precinct results (-0.081 to 0.794); randomized response and endorsement also improve",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.auxiliary"],
+   "estimands": ["LQ.subgroup_prevalence"],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.auxiliary_known",
+    "LA.sensitive_logit"
+   ],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Precinct-level Results, Figure 1"
+  },
+  {
+   "id": "R5",
+   "type": "empirical",
+   "text": "Average precinct-prediction SE ratio to direct questioning is 3.963 for the list without auxiliary information and 1.150 with it (randomized response 1.928 to 0.855; endorsement 1.574 to 1.264), so auxiliary information cuts but for the list does not reverse the efficiency loss",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.auxiliary"],
+   "estimands": ["LQ.subgroup_prevalence"],
+   "assumes": [
+    "LA.auxiliary_known",
+    "LA.sensitive_logit"
+   ],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Comparison with Direct Questioning, Table 1"
+  },
+  {
+   "id": "R6",
+   "type": "empirical",
+   "text": "Individual-level regressions: with auxiliary information list-experiment estimates move closer to the randomized response estimates, SEs shrink, and partisan and education differences become statistically significant, though the list overidentification test rejects (statistic 145.84, p<0.01) while randomized response does not (12.35, p=0.87)",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.auxiliary"],
+   "estimands": ["LQ.coefficients"],
+   "assumes": [
+    "LA.auxiliary_known",
+    "LA.sensitive_logit"
+   ],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Individual-level Results, Figure 2, Table 2"
+  },
+  {
+   "id": "R7",
+   "type": "simulation",
+   "text": "With J=4, 5 groups with known prevalence, 5,000 draws at n=1,000 to 10,000: auxiliary information lowers RMSE of slope coefficients only when covariates are segregated across groups and not highly correlated; with no segregation only the intercept gains; coverage is near nominal (about 90 percent with no segregation or small n); bias gain vanishes as n grows because the standard estimator is consistent",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.auxiliary", "LX.nls"],
+   "estimands": ["LQ.coefficients"],
+   "assumes": [
+    "LA.auxiliary_known",
+    "LA.sensitive_logit",
+    "LA.control_binomial_mean"
+   ],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Simulations under Correct Model Specification, Figures 3-4"
+  },
+  {
+   "id": "R8",
+   "type": "simulation",
+   "text": "Standard list estimator SEs are 1.64 to 1.95 times the direct-questioning SEs; with auxiliary information the intercept SE ratio is 0.25 to 0.43 for the list, and slope ratios stay above 1 except 0.67 for delta1 under segregation on X1; auxiliary information recoups on average 43 percent of the direct-questioning SE for the list (16 percent for randomized response)",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.auxiliary"],
+   "estimands": ["LQ.coefficients"],
+   "assumes": [
+    "LA.auxiliary_known",
+    "LA.sensitive_logit"
+   ],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Comparison with Direct Questioning (simulation), Table 3, sample size 2,500"
+  },
+  {
+   "id": "R9",
+   "type": "simulation",
+   "text": "When the sensitive-trait model omits a squared term (misspecified logit) and X1 correlates with X2, auxiliary information reduces bias and cuts RMSE of subgroup predictions by up to 50 percent, most for the list and small n; RMSE does not go to zero",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.auxiliary"],
+   "estimands": ["LQ.subgroup_prevalence"],
+   "assumes": [
+    "LA.auxiliary_known"
+   ],
+   "relaxes": [
+    {
+     "drop": "LA.sensitive_logit",
+     "to": null,
+     "relative_to": "Imai 2011 NLS estimator without auxiliary information"
+    }
+   ],
+   "status": "simulated",
+   "where": "Simulations under Model Misspecification, Figure 6"
+  },
+  {
+   "id": "R10",
+   "type": "software",
+   "text": "Methods implemented in the R packages list, rr and endorse (CRAN); replication archive on Harvard Dataverse",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.auxiliary"],
+   "estimands": ["LQ.coefficients"],
+   "assumes": [],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Authors' Note"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Asymptotic variance and size of the GMM estimator when the auxiliary prevalence h_k is itself estimated with known sampling variance; how much of the efficiency gain survives and whether the overidentification test remains valid",
+   "relaxes": ["LA.auxiliary_known"],
+   "designs": ["LD.standard"],
+   "estimands": ["LQ.coefficients"],
+   "anchors": ["R1", "R3"],
+   "stakes": "Official aggregates are exact in Mississippi but not for most sensitive traits (disease, income); the paper only suggests a moment variance or a sensitivity analysis",
+   "known": "Paper states the extension (Imbens and Lancaster 1994) without derivation or simulation"
+  },
+  {
+   "id": "Q2",
+   "text": "Partial-identification bounds on prevalence for a list with liars when a group-level prevalence is known, and whether the known moment identifies the liar share",
+   "relaxes": ["LA.no_liars"],
+   "designs": ["LD.standard"],
+   "estimands": ["LQ.prevalence", "LQ.misreport_rate"],
+   "anchors": ["R1", "R6"],
+   "stakes": "The list overidentification test rejects in the application, which the paper reads as bias in the list; an estimator that separates misreporting from misspecification is not given",
+   "known": "Paper reports the rejection but does not model its source"
+  }
+ ],
+ "notes": [
+  "[reader note] Online Appendix A (comparison with auxiliary information as a covariate) not in the text file.",
+  "[reader note] Arm sizes, allocation, mode and the list-experiment control-item correlation are not printed in this paper (details are in Rosenfeld, Imai and Shapiro 2016); L1 total 1,325 is the list-experiment sample size used in Table 1. Interviewer script wording suggests interviewer administration but mode is not stated.",
+  "[reader note] Respondents are a stratified sample of 2,655 voters drawn from state voter records, split across list (1,325), randomized response (818) and endorsement (1,841) samples as stated for Table 1 (sums exceed 2,655 so samples overlap; as printed). Direct question was asked of most respondents; its order relative to the list is not stated.",
+  "[reader note] The sensitive item is a vote 'yes' on the personhood initiative, but Figure 2 labels the estimand 'no' votes; text-versus-figure inconsistency not resolved. The 42.4 versus 57.6 result is stated as yes versus no (defeated).",
+  "[reader note] Figure 1 panel values were read from garbled figure text; assignment of the (bias -0.207, RMSE 0.25) panel to the list without auxiliary information is inferred from the 60 percent RMSE reduction in the text.",
+  "[reader note] The overidentification test (Table 2) has no LT id; diagnostic L1 records LT.validation as rejected only as the nearest fit (the list-with-auxiliary model is inconsistent with the data). (profile proposal: LT.overidentification_test, tests LA.auxiliary_known and parameter constancy across groups, nearest LT.validation)",
+  "[reader note] (profile proposal: LA.parameters_constant_across_groups, dimension external, nearest LA.auxiliary_known) for the assumption that delta does not differ across auxiliary groups."
+ ]
+}

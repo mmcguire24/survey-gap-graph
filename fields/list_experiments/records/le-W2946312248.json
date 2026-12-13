@@ -1,0 +1,210 @@
+{
+ "paper_id": "le-W2946312248",
+ "main_id": null,
+ "short": "Hausman-type NLS-vs-ML misspecification test and ML models with top-biased or uniform response error for list experiments, reanalysing three Ahlquist lists",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, read in full by list-reader (main text and Appendices A and B.1-B.2; text file ends inside B.2, B.3 and the Supplementary Appendix not in the file)",
+ "source_url": "https://imai.fas.harvard.edu/research/files/listerror.pdf",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "voter impersonation (voter fraud), 2012 US election",
+   "country": "United States",
+   "year_fielded": "2012",
+   "design": "LD.standard",
+   "features": {"J": 4, "control_correlation": "not_stated", "allocation": "not_stated", "sensitive_position": "not_stated", "mode": "not_stated", "direct_question": "none", "sample": "other"},
+   "n": {"control": null, "treatment": null, "total": null},
+   "estimators": ["LX.dim", "LX.nls", "LX.ml", "LX.ml_response_error", "LX.auxiliary"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "estimate": "DiM -0.012 (se 0.041); NLS about 1.4%, exceeding DiM by 2.59 points (90% bootstrap CI [-3.74, 9.30]); ML overestimates; uniform-error model indistinguishable from zero with narrowest CI; top-biased model large, indistinguishable from ML (Table 3, Figure 3; ML and error-model point values only in Figure 3)",
+   "diagnostics": {"LT.design_effect_test": "not_rejected"},
+   "data": {"public": false, "doi": null, "form": "summary_only", "where": "original lists from Ahlquist, Mayer and Jackman (2014); replication materials of this paper cited as Blair, Chou and Imai (2019), archive not named in the text"}
+  },
+  {
+   "id": "L2",
+   "topic": "alien abduction",
+   "country": "United States",
+   "year_fielded": "2012",
+   "design": "LD.standard",
+   "features": {"J": 4, "control_correlation": "not_stated", "allocation": "not_stated", "sensitive_position": "not_stated", "mode": "not_stated", "direct_question": "none", "sample": "other"},
+   "n": {"control": null, "treatment": null, "total": null},
+   "estimators": ["LX.dim", "LX.nls", "LX.ml", "LX.ml_response_error", "LX.auxiliary"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "estimate": "DiM 0.062 (se 0.036); NLS exceeds DiM by 1.70 points (90% CI [-0.60, 5.90]); top-biased model about 6 percent, distinguishable from zero; uniform-error model CI contains zero and is narrowest (Table 3, Figure 3)",
+   "diagnostics": {"LT.design_effect_test": "not_rejected"},
+   "data": {"public": false, "doi": null, "form": "summary_only", "where": "original lists from Ahlquist, Mayer and Jackman (2014); replication materials cited as Blair, Chou and Imai (2019), archive not named in the text"}
+  },
+  {
+   "id": "L3",
+   "topic": "texting while driving",
+   "country": "United States",
+   "year_fielded": "2012",
+   "design": "LD.standard",
+   "features": {"J": 4, "control_correlation": "not_stated", "allocation": "not_stated", "sensitive_position": "not_stated", "mode": "not_stated", "direct_question": "none", "sample": "other"},
+   "n": {"control": null, "treatment": null, "total": null},
+   "estimators": ["LX.dim", "LX.nls", "LX.ml", "LX.ml_response_error", "LX.auxiliary"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "estimate": "DiM 0.223 (se 0.039); NLS exceeds DiM by 1.10 points (90% CI [-1.40, 2.60]); regression on age, white, female: younger respondents more likely to text (Table 5, e.g. NLS age -0.032 se 0.017, ML age -0.017 se 0.008)",
+   "diagnostics": {"LT.design_effect_test": "not_rejected"},
+   "data": {"public": false, "doi": null, "form": "summary_only", "where": "original lists from Ahlquist, Mayer and Jackman (2014); replication materials cited as Blair, Chou and Imai (2019), archive not named in the text"}
+  },
+  {
+   "id": "L4",
+   "topic": "support for the Taliban (reproduced from Lyall, Blair and Imai 2013, Table 1, as an example of floor and ceiling effects)",
+   "country": "Afghanistan",
+   "year_fielded": "not_stated",
+   "design": "LD.standard",
+   "features": {"J": 3, "control_correlation": "not_stated", "allocation": "not_stated", "sensitive_position": "last", "mode": "interviewer_face", "direct_question": "none", "sample": "not_stated"},
+   "n": {"control": null, "treatment": null, "total": null},
+   "estimators": [],
+   "estimands": ["LQ.prevalence"],
+   "estimate": "no estimate; counts control 0:188, 1:265, 2:265, 3:200; treatment 0:0, 1:433, 2:287, 3:198, 4:0 (Table 1); no treatment respondent answered 0 or 4",
+   "diagnostics": {"LT.ceiling_floor_check": "rejected"},
+   "data": {"public": false, "doi": null, "form": "count_table", "where": "Table 1 of the paper"}
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "identification",
+   "text": "DiM is biased under nonstrategic error: bias is p(1 - tau) under top-biased error (share p answers the maximum) and p(1/2 - tau) under uniform error, so the bias is large when prevalence tau is small",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.error_model_known_form"],
+   "relaxes": [],
+   "status": "proven",
+   "where": "Appendix A"
+  },
+  {
+   "id": "R2",
+   "type": "estimator",
+   "text": "NLS and EM maximum-likelihood estimators for the list model with top-biased error (share p answers J or J+1 regardless of truth), nesting the standard model at p = 0",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.ml_response_error", "LX.nls"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.error_model_known_form", "LA.sensitive_logit", "LA.control_betabinomial", "LA.iid_sampling"],
+   "relaxes": [{"drop": "LA.no_response_error", "to": "LA.error_model_known_form", "relative_to": "Imai 2011 and Blair and Imai 2012 ML estimator"}],
+   "status": "proven",
+   "where": "Section 2.4, equations 8-10, Appendix B.1 (EM derivation; no consistency proof)"
+  },
+  {
+   "id": "R3",
+   "type": "estimator",
+   "text": "NLS and EM ML estimators for the list model with uniform error, with separate error shares p0 and p1 by arm, nesting the standard model at p0 = p1 = 0",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.ml_response_error", "LX.nls"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.error_model_known_form", "LA.sensitive_logit", "LA.control_betabinomial", "LA.iid_sampling"],
+   "relaxes": [{"drop": "LA.no_response_error", "to": "LA.error_model_known_form", "relative_to": "Imai 2011 and Blair and Imai 2012 ML estimator"}],
+   "status": "proven",
+   "where": "Section 2.4, equations 11-12, Appendix B.2 (EM derivation)"
+  },
+  {
+   "id": "R4",
+   "type": "test",
+   "text": "Hausman-type specification test comparing ML and NLS regression estimates, chi-square with dim(beta)+dim(gamma) df; a negative statistic is also read as misspecification (p-value from the absolute value)",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.nls", "LX.ml"],
+   "estimands": ["LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.sensitive_logit", "LA.control_binomial_mean", "LA.iid_sampling"],
+   "relaxes": [],
+   "diagnostics": ["LT.design_effect_test"],
+   "status": "asserted",
+   "where": "Section 2.3, equation 7 (asymptotic distribution stated from Hausman 1978, not derived; negative-statistic rule is heuristic)"
+  },
+  {
+   "id": "R5",
+   "type": "estimator",
+   "text": "NLS (GMM) and ML regression constrained so the predicted overall prevalence equals the DiM estimate, giving robustness without an explicit error model",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.auxiliary", "LX.nls", "LX.ml"],
+   "estimands": ["LQ.coefficients", "LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.sensitive_logit", "LA.control_betabinomial", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Section 2.5, equations 13-15, Appendix B.3 (not in the text file)"
+  },
+  {
+   "id": "R6",
+   "type": "simulation",
+   "text": "NLS is as robust as DiM to the designed-list misspecification (negatively correlated control items with unequal marginals) plus 3% top-biased or uniform error; Hausman test rejects ML misspecification in a large share of trials, more so when negative statistics count as rejections (Table 2)",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.nls", "LX.ml", "LX.dim"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.control_binomial_mean", "LA.sensitive_logit"],
+   "relaxes": [{"drop": "LA.control_betabinomial", "to": "LA.control_binomial_mean", "relative_to": "Imai 2011 ML estimator"}],
+   "status": "simulated",
+   "where": "Section 3.2-3.3, Table 2, Figure 1 (1,000 runs, J = 3, N = 1000-2000, prevalence about 0.12)"
+  },
+  {
+   "id": "R7",
+   "type": "simulation",
+   "text": "Under correctly specified controls, the top-biased ML model removes the bias of standard ML under top-biased error; the constrained ML cuts prevalence bias by about 75% but not coefficient bias; ML is much less biased under uniform error than top-biased error; the uniform model is no worse than ML and has some finite-sample bias",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.ml", "LX.ml_response_error", "LX.auxiliary"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.error_model_known_form", "LA.sensitive_logit", "LA.control_betabinomial"],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Section 3.4, Figure 2 (5,000 runs, J = 3, low prevalence 0.12; high prevalence 0.38 and J = 4 in Supplementary Appendix)"
+  },
+  {
+   "id": "R8",
+   "type": "empirical",
+   "text": "Reanalysis of Ahlquist's three lists: voter fraud and alien abduction lists are misspecified for multivariate ML (Hausman test rejects; negative type proportions), texting while driving is not (fails to reject); problems stem from rarity of the trait, not nonstrategic error as such",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim", "LX.nls", "LX.ml", "LX.ml_response_error"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "diagnostics": ["LT.design_effect_test"],
+   "status": "empirical",
+   "where": "Section 4, Tables 3-5, Figures 3-4"
+  },
+  {
+   "id": "R9",
+   "type": "meta",
+   "text": "Seven recommendations: use DiM for prevalence, no multivariate regression when DiM is small or negative, inspect estimated type proportions, compare NLS and ML, use error models as robustness checks, constrain to DiM or auxiliary aggregates, combine with direct questions",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim", "LX.nls", "LX.ml"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "assumes": [],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Section 5"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Partial-identification bounds on prevalence in a standard list when a share p of respondents give an arbitrary (not top-biased or uniform) error response, with p bounded by a known amount",
+   "relaxes": ["LA.error_model_known_form"],
+   "designs": ["LD.standard"],
+   "estimands": ["LQ.prevalence"],
+   "anchors": ["R1", "R2", "R3"],
+   "stakes": "The paper models two error forms and shows DiM bias p(1 - tau) and p(1/2 - tau); worst-case bounds over any error distribution would say when DiM is informative at all",
+   "known": "Bias formulas are given only for the two parametric error processes; no bounds for unrestricted contamination"
+  },
+  {
+   "id": "Q2",
+   "text": "Consistency and asymptotic variance of the top-biased and uniform error ML estimators, including identification of p from the observed count distribution",
+   "relaxes": ["LA.no_response_error"],
+   "designs": ["LD.standard"],
+   "estimands": ["LQ.coefficients", "LQ.misreport_rate"],
+   "anchors": ["R2", "R3"],
+   "stakes": "The paper gives likelihoods and EM steps but no proof that p, beta and gamma are identified; the uniform model may be weakly identified (wide CIs on texting list)",
+   "known": "Identification of the error share is assumed, not shown"
+  }
+ ],
+ "notes": [
+  "[reader note] Text file ends inside Appendix B.2; Appendix B.3 (GMM details) and the Supplementary Appendix (Figures 2-3, J = 4 and high-prevalence simulations) not read.",
+  "[reader note] Arm sizes of the three Ahlquist lists are not printed in the text; J = 4 inferred from Table 3 type rows J(4,z). Mode, sample, control correlation of those lists not stated.",
+  "[reader note] The Hausman-type misspecification test (ML vs NLS) has no LT id (profile proposal: LT.hausman_ml_nls, nearest LT.design_effect_test). Table 4 outcomes: voter fraud with covariates rejected (p<0.01), alien abduction without covariates rejected (p<0.01) and with covariates p=0.06, texting not rejected.",
+  "[reader note] Diagnostics for L1-L3 use LT.design_effect_test as nearest to the descriptive check of negative type proportions in Table 3 (voter fraud has three negative estimates, none significant); the paper does not run the formal Blair-Imai test here, it points to it.",
+  "[reader note] Table 1 ceiling/floor check for L4 is descriptive (no respondent answered 0 or 4); recorded as rejected for LA.no_liars by the paper's reading. Text says the replication materials are Blair, Chou and Imai (2019) but names no archive, so public is false.",
+  "[reader note] Appendix A bias formulas assume error share p independent of truth; (profile proposal: LA.error_independent_of_truth, nearest LA.error_model_known_form)."
+ ]
+}
