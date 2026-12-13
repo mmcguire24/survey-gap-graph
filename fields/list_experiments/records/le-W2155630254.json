@@ -1,0 +1,91 @@
+{
+ "paper_id": "le-W2155630254",
+ "main_id": null,
+ "short": "LISTIT: logit model for the sensitive item in a list experiment whose control arm answers each control item separately, with Monte Carlo and a Lebanon application",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, read in full by list-reader (equations partly garbled in extraction)",
+ "source_url": "https://doi.org/10.1093/pan/mpn013",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "voting rights for illiterate people (sensitive item among four groups)",
+   "country": "Lebanon",
+   "year_fielded": "2005",
+   "design": "LD.listit",
+   "features": {
+    "J": 3,
+    "control_correlation": "not_stated",
+    "allocation": "3:1 treatment:control",
+    "sensitive_position": "third of four",
+    "mode": "interviewer_face",
+    "direct_question": "control arm only (control items asked individually, including the sensitive item's direct version)",
+    "sample": "probability"
+   },
+   "n": {"control": 195, "treatment": null, "total": 714},
+   "estimators": ["LX.listit"],
+   "estimands": ["LQ.coefficients", "LQ.sensitivity_bias"],
+   "estimate": "Table 1 LISTIT (N 714, Nc 195): Shia -0.351 (se 0.953), Sunni -0.517 (0.949), Muslim minority -0.439 (1.365), Electricity 0.880 (0.310, p<0.01), Deconfess 1.619 (0.968, p<0.10), Education -0.348 (1.332), Intercept -1.341 (1.036). Direct-question logit (N 238): Shia 2.017 (0.775, p<0.01), Electricity 0.259 (0.172)",
+   "diagnostics": {},
+   "data": {"public": true, "doi": null, "form": "none", "where": "Replication materials said to be on the Political Analysis web site; not verified"}
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "estimator",
+   "text": "LISTIT: if control items are also asked individually in the control arm, the treatment count is binomial with mean probability (p* + sum of control-item probabilities)/K, the control-item logits are estimated on the control arm, and the sensitive-item logit coefficients beta* are obtained by joint maximum likelihood (log-likelihood and score given); multivariate modelling of list data replaces difference in means",
+   "designs": ["LD.listit"],
+   "estimators": ["LX.listit"],
+   "estimands": ["LQ.coefficients", "LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.control_items_independent", "LA.sensitive_logit", "LA.iid_sampling"],
+   "relaxes": [],
+   "diagnostics": [],
+   "status": "asserted",
+   "where": "Section 4.1, equations 2-11"
+  },
+  {
+   "id": "R2",
+   "type": "simulation",
+   "text": "Monte Carlo (1000 reps, beta1 = 1): LISTIT coefficients are centred on the truth across sample sizes, control shares, list sizes and control-item probabilities; reported standard errors match the sampling SD; SEs are smallest near 50% control share, grow roughly linearly with list size, and are largest when control items are 50/50; breakdown or nonconvergence in about 150 of 1000 reps at N=100, rare by N about 1000; N of 1000 to 2000 advised",
+   "designs": ["LD.listit"],
+   "estimators": ["LX.listit"],
+   "estimands": ["LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.sensitive_logit", "LA.control_items_independent"],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Section 4.2, Figures 1-4"
+  },
+  {
+   "id": "R3",
+   "type": "empirical",
+   "text": "Lebanon application: direct-question logit finds a large Shia effect, whereas LISTIT finds no community effect and a significant electricity-deprivation effect, so inference reverses once sensitivity is addressed",
+   "designs": ["LD.listit"],
+   "estimators": ["LX.listit"],
+   "estimands": ["LQ.coefficients", "LQ.sensitivity_bias"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.sensitive_logit"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 5, Table 1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Consistency and bias of LISTIT when the logit models for the control items are misspecified (which the author flags as untested)",
+   "relaxes": ["LA.control_items_independent"],
+   "designs": ["LD.listit"],
+   "estimands": ["LQ.coefficients"],
+   "anchors": ["R1", "R2"],
+   "stakes": "Sensitive-item coefficients depend on predicted control-item probabilities from the control arm; misspecification could bias beta*",
+   "known": "Paper notes consistent predictions of control-item p are needed and leaves misspecification to future Monte Carlo"
+  }
+ ],
+ "notes": [
+  "[reader note] Equations extracted with garbled symbols; read from structure. No proof of consistency, only simulation; R1 marked asserted.",
+  "[reader note] Lebanon n: text says 3:1 split, 9 of 210 control said yes to Palestinians item; Table 1 prints N 714 and Nc 195 (listit) and N 238 (direct logit). Treatment n not printed, left null.",
+  "[reader note] J set to 3 control items (list has four items incl. sensitive). Design assumption of independence between control items is stated as not unreasonable, and no design-effect or liar test run.",
+  "[reader note] Design relies on direct questions on control items asked of control arm (profile LD.listit); direct_question feature free text."
+ ]
+}
