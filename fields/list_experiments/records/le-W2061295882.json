@@ -1,0 +1,256 @@
+{
+ "paper_id": "le-W2061295882",
+ "main_id": null,
+ "short": "Two-step and one-step ML estimators that use the latent sensitive-item response of a list experiment as a regressor in an outcome model, applied to vote-selling in Mexico 2012",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script (author-page working paper version), read in full by list-reader",
+ "source_url": "https://imai.sites.fas.harvard.edu/research/files/listExp.pdf",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "vote-selling (exchange vote for gift, favor or service); outcomes turnout and candidate approval",
+   "country": "Mexico",
+   "year_fielded": "2012",
+   "design": "LD.standard",
+   "features": {
+    "J": 3,
+    "control_correlation": "not_stated",
+    "allocation": "575 control, 575 treatment",
+    "sensitive_position": "fixed_other",
+    "mode": "interviewer_face",
+    "direct_question": "all_after_list",
+    "sample": "probability"
+   },
+   "n": {
+    "control": 575,
+    "treatment": 575,
+    "total": 1150
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.ml",
+    "LX.trait_as_predictor"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.subgroup_prevalence",
+    "LQ.trait_as_predictor",
+    "LQ.sensitivity_bias"
+   ],
+   "estimate": "difference in means 19.4% vote-sellers (95% CI [18.1, 20.7]) vs direct question 5.5% ([4.2, 6.8]); model-based prevalence 33.2% ([24.7, 42.9]); effect of vote-selling on turnout about -31.7 points; effect on Pena Nieto approval +0.71 ([-0.04, 1.47]) under list vs -0.82 ([-1.50, -0.16]) under direct question",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected"
+   },
+   "data": {
+    "public": true,
+    "doi": null,
+    "form": "microdata",
+    "where": "replication archive cited as Imai, Park and Greene (2014); host and DOI not printed in the text"
+   }
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "estimator",
+   "text": "Improved two-step estimator for a linear outcome regression with the latent sensitive response as regressor: regress V on X and the posterior Pr(Z=1 | X, T, Y) from the list model (conditioning on the observed count and arm, not only on X), with bootstrap or method-of-moments standard errors; avoids the collinearity and underestimated SEs of the naive plug-in of predicted probabilities",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.trait_as_predictor",
+    "LX.ml"
+   ],
+   "estimands": [
+    "LQ.trait_as_predictor"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.sensitive_logit",
+    "LA.control_betabinomial",
+    "LA.outcome_model",
+    "LA.iid_sampling"
+   ],
+   "relaxes": [],
+   "diagnostics": [],
+   "status": "proven",
+   "where": "Section 3.3.2, equations (5)-(6)"
+  },
+  {
+   "id": "R2",
+   "type": "estimator",
+   "text": "Full one-step ML estimator via EM for a general outcome model f(V | X, Y*, Z*) jointly with the sensitive-item and control-item submodels; E-step weight conditions on V, which is the source of the efficiency gain over the two-step; analytical sandwich-type variance from cross-products of scores",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.trait_as_predictor",
+    "LX.ml"
+   ],
+   "estimands": [
+    "LQ.trait_as_predictor"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.sensitive_logit",
+    "LA.control_betabinomial",
+    "LA.outcome_model",
+    "LA.iid_sampling"
+   ],
+   "relaxes": [],
+   "diagnostics": [],
+   "status": "asserted",
+   "where": "Section 3.4, equations (9)-(12); full efficiency claimed, derivation of variance in Supplementary Appendix A.1 (not in text)"
+  },
+  {
+   "id": "R3",
+   "type": "identification",
+   "text": "The naive two-step plug-in estimator (predicted probabilities from the list regression as regressor) is biased for nonlinear outcome models, understates standard errors by ignoring first-stage uncertainty, and is nearly collinear with X (not fittable if the first stage is linear)",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.trait_as_predictor"
+   ],
+   "estimands": [
+    "LQ.trait_as_predictor"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.sensitive_logit",
+    "LA.control_betabinomial"
+   ],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Section 3.3.1 (argued in text, confirmed in Section 4 simulation)"
+  },
+  {
+   "id": "R4",
+   "type": "simulation",
+   "text": "Monte Carlo (100,000 datasets at n = 1000, 1500, 2500; linear outcome): both proposed estimators beat the naive two-step in absolute median deviation and RMSE; the one-step has less than half the median deviation and RMSE of the two-step for the sensitive-item coefficient at n = 1000",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.trait_as_predictor",
+    "LX.ml"
+   ],
+   "estimands": [
+    "LQ.trait_as_predictor"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.sensitive_logit",
+    "LA.control_betabinomial",
+    "LA.outcome_model"
+   ],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Section 4, Figure 1"
+  },
+  {
+   "id": "R5",
+   "type": "empirical",
+   "text": "Mexico 2012 Panel Study: list experiment gives 19.4% vote-selling against 5.5% on the direct question; using the list-based latent response as predictor, vote-sellers show lower turnout (about -31.7 points) and higher approval of Pena Nieto (+0.71), opposite in sign to the direct-question regression for approval; no clear difference between strong partisans and others; turnout result for supporters is not robust to dropping covariates",
+   "designs": [
+    "LD.standard",
+    "LD.paired_direct"
+   ],
+   "estimators": [
+    "LX.dim",
+    "LX.trait_as_predictor"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.sensitivity_bias",
+    "LQ.trait_as_predictor"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.sensitive_logit",
+    "LA.control_betabinomial",
+    "LA.outcome_model"
+   ],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Sections 2.2, 5.1, 5.2; Table 1, Figures 2-4"
+  },
+  {
+   "id": "R6",
+   "type": "software",
+   "text": "Proposed estimators implemented in the open-source R package list (CRAN)",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.trait_as_predictor"
+   ],
+   "estimands": [
+    "LQ.trait_as_predictor"
+   ],
+   "assumes": [],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Introduction and authors' note"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Trait-as-predictor estimation for the double list, where each respondent contributes two lists, with the outcome model fitted jointly",
+   "relaxes": [
+    "LA.no_liars"
+   ],
+   "designs": [
+    "LD.double_list"
+   ],
+   "estimands": [
+    "LQ.trait_as_predictor"
+   ],
+   "anchors": [
+    "R2"
+   ],
+   "stakes": "The paper names the double list as a direct extension; the likelihood and E-step weight must change because each respondent has two control counts that share the latent trait",
+   "known": "Paper says the method can be generalized to double lists and is under way, without derivation"
+  },
+  {
+   "id": "Q2",
+   "text": "Bias of the one-step and two-step trait-as-predictor estimators when ceiling or floor liars are present, and whether the ceiling-floor ML model can be used as the first stage",
+   "relaxes": [
+    "LA.no_liars"
+   ],
+   "designs": [
+    "LD.standard"
+   ],
+   "estimands": [
+    "LQ.trait_as_predictor"
+   ],
+   "anchors": [
+    "R2",
+    "R4"
+   ],
+   "stakes": "The application relies on no liars and no design effect, checked only by a test with p = 0.27 that the paper notes may lack power",
+   "known": "Paper assumes no design effects and no liars throughout and refers to Blair and Imai 2012 for modelling violations"
+  }
+ ],
+ "notes": [
+  "[reader note] Supplementary Appendices A.1-A.3 (variance expressions, coefficient tables) are not in the text file; the one-step estimator has no stated consistency proof, efficiency is asserted from being the full likelihood.",
+  "[reader note] Text says the sensitive item is item (c) in the treatment script, shown third of four, so sensitive_position is coded fixed_other. Control-arm counts in Table 1 (559 answered plus 16 non-response = 575) as printed; n coded from the Total row.",
+  "[reader note] The 19.4% difference-in-means and CI [18.1, 20.7] are as printed; the text reports only these and the estimate is not recomputed here.",
+  "[reader note] Data: the text cites the replication archive as Imai, Park and Greene (2014) without a DOI or host; public coded true on that basis.",
+  "[reader note] Paper also has a list-versus-direct comparison (5.5% vs 19.4%), coded with LD.standard only since the direct question is a separate later item for all respondents (profile proposal: none needed; LD.paired_direct listed in R5 only).",
+  "[reader note] R2 drops the linear-outcome restriction of the two-step estimator, but the profile has no outcome-model term for 'linear' versus 'general' (profile proposal: LA.outcome_model_linear implying LA.outcome_model, nearest LA.outcome_model)."
+ ]
+}
