@@ -2,7 +2,7 @@
 
 Subcommands
   add    VOCAB ID LABEL --definition D --nearest a,b --distinct "test" --introduced-by PID
-         [--parent P] [--alias x] [--bad-fit "PID: why existing values fit badly"]
+         [--parent P (error_source, method, assumption)] [--alias x] [--bad-fit "PID: why existing values fit badly"]
          [--not-combination "why this is not a mix of existing values"]
          Facet (structure, regime) and error_source additions REQUIRE --bad-fit and --not-combination.
          New terms enter as 'provisional'.
@@ -16,6 +16,7 @@ from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 VP = os.path.join(HERE, "vocab.json")
 STRICT = {"structure", "regime", "error_source"}
+TREES = {"error_source", "method", "assumption"}  # vocabularies whose terms may name a parent (assumption since 2026-12-13)
 TODAY = datetime.date.today().isoformat()
 
 def load(): return json.load(open(VP))
@@ -35,13 +36,14 @@ def add(a):
         if not find(v, a.vocab, x): sys.exit(f"REFUSED: nearest term {x} not in {a.vocab}")
     if a.vocab in STRICT and not (a.bad_fit and a.not_combination):
         sys.exit(f"REFUSED: {a.vocab} additions need --bad-fit and --not-combination")
-    if a.vocab in ("error_source", "method") and a.parent and not find(v, a.vocab, a.parent):
+    if a.parent and a.vocab not in TREES: sys.exit(f"REFUSED: {a.vocab} terms have no parent")
+    if a.vocab in TREES and a.parent and not find(v, a.vocab, a.parent):
         sys.exit(f"REFUSED: parent {a.parent} not found")
     t = dict(id=a.id, label=a.label, definition=a.definition, introduced_by=a.introduced_by, date=TODAY,
              status="provisional", merged_into=None, aliases=a.alias or [],
              audit=dict(kind="addition", nearest=near, distinctness_test=a.distinct,
                         bad_fit=a.bad_fit, not_combination=a.not_combination))
-    if a.vocab in ("error_source", "method"): t["parent"] = a.parent
+    if a.vocab in TREES and (a.parent or a.vocab != "assumption"): t["parent"] = a.parent
     if a.vocab == "property": t["provable"] = bool(a.provable)
     terms.append(t); v.setdefault("log", []).append(dict(date=TODAY, action="add", vocab=a.vocab, id=a.id, by=a.introduced_by))
     save(v); print(f"added provisional {a.vocab}:{a.id}")

@@ -71,6 +71,20 @@ def check_one(path, ids):
         bad_s = [k for k in x.get("structure", []) if not k.startswith("S.")]
         if bad_s:
             err.append(f"{x['id']}: structure must be S.* terms, not {', '.join(bad_s)}")
+    # contribution relaxes / relative_to (2026-12-13): assumptions the paper's own result drops, and relative to what
+    for c in enc["contributions"]:
+        rx = c.get("relaxes", [])
+        if any(not k.startswith("A.") for k in rx):
+            err.append(f"{c['id']}: relaxes must be A.* terms")
+        if set(rx) & set(c.get("assumptions", [])):
+            err.append(f"{c['id']}: {sorted(set(rx) & set(c.get('assumptions', [])))} both assumed and relaxed")
+        rt = c.get("relative_to", [])
+        if not isinstance(rt, list) or any(not isinstance(x, str) or not x.strip() for x in rt):
+            err.append(f"{c['id']}: relative_to must be a list of short strings")
+        elif rx and not rt:
+            warn.append(f"{c['id']}: relaxes with no relative_to (say what the result relaxes the assumption relative to)")
+        elif rt and not rx:
+            err.append(f"{c['id']}: relative_to given but relaxes is empty")
     cids = {c["id"] for c in enc["contributions"]}
     lids = {l["id"] for l in enc["limitations"]}
     clids = {c["id"] for c in enc["claims"]}

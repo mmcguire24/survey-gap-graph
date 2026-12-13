@@ -2493,6 +2493,132 @@
      "bad_fit": null,
      "not_combination": null
     }
+   },
+   {
+    "id": "A.no_liars",
+    "label": "No liars: respondents answer the shielded sensitive item truthfully",
+    "definition": "In an indirect-questioning design (list experiment, randomized response, crosswise), respondents give the true answer to the sensitive item once it is shielded; nobody under- or over-reports it.",
+    "introduced_by": "srm-v20i3-hidden-practices-remain-hidden-l",
+    "date": "2026-12-13",
+    "status": "provisional",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.truthful_reports",
+      "A.no_classification_error"
+     ],
+     "distinctness_test": "only about the sensitive item under an indirect design; truthful_reports covers any self-report, classification_error covers codes and flags",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "A.truthful_reports"
+   },
+   {
+    "id": "A.no_overreport",
+    "label": "Misreporting is one-sided (under-reporting only)",
+    "definition": "Respondents may hide a sensitive or undesirable trait but never falsely claim it, so misreporting moves answers in one known direction.",
+    "introduced_by": "srm-v20i3-when-statistical-truth-serum-is",
+    "date": "2026-12-13",
+    "status": "provisional",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.truthful_reports",
+      "A.no_liars"
+     ],
+     "distinctness_test": "a restriction on the direction of misreporting, weaker than no misreporting at all and different from no liars, which rules misreporting out under shielding",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "A.truthful_reports"
+   },
+   {
+    "id": "A.no_design_effect",
+    "label": "No design effect: adding the sensitive item leaves other answers unchanged",
+    "definition": "In a list or item-count experiment, including the sensitive item in the treatment list does not change answers to the control items, so the arms differ only by that item.",
+    "introduced_by": "srm-v20i3-hidden-practices-remain-hidden-l",
+    "date": "2026-12-13",
+    "status": "provisional",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.random_assignment",
+      "A.no_carryover"
+     ],
+     "distinctness_test": "about the treatment changing answers to the shared items within one questionnaire; random_assignment is about who gets which arm, no_carryover about earlier measurements of the same person",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "A.random_assignment"
+   },
+   {
+    "id": "A.functional_form",
+    "label": "Correct functional form and link of the mean model",
+    "definition": "The mean or regression function has the stated form (link, linearity, interactions, smooth terms); covariates enter as written.",
+    "introduced_by": "claims-graph-readiness",
+    "date": "2026-12-13",
+    "status": "provisional",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.correct_spec",
+      "A.unconfounded"
+     ],
+     "distinctness_test": "about the shape of the mean function given the covariates; unconfounded is about which covariates are needed for a causal reading",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "A.correct_spec"
+   },
+   {
+    "id": "A.distribution_family",
+    "label": "Correct parametric family for the outcome or latent variable",
+    "definition": "The outcome, error or latent variable follows the stated parametric family (Poisson, binomial, beta, t, a named mixture), apart from normality, which is A.gaussian.",
+    "introduced_by": "claims-graph-readiness",
+    "date": "2026-12-13",
+    "status": "provisional",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.gaussian",
+      "A.correct_spec"
+     ],
+     "distinctness_test": "any named non-normal family; A.gaussian is normal errors specifically",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "A.correct_spec"
+   },
+   {
+    "id": "A.covariance_spec",
+    "label": "Correct dependence or covariance structure",
+    "definition": "The stated correlation or covariance structure (random-effects structure, residual correlation, spatial or temporal kernel) is the true one.",
+    "introduced_by": "claims-graph-readiness",
+    "date": "2026-12-13",
+    "status": "provisional",
+    "merged_into": null,
+    "aliases": [],
+    "audit": {
+     "kind": "addition",
+     "nearest": [
+      "A.independent_units",
+      "A.correct_spec"
+     ],
+     "distinctness_test": "about the form of a modelled dependence; independent_units says there is none",
+     "bad_fit": null,
+     "not_combination": null
+    },
+    "parent": "A.correct_spec"
    }
   ],
   "estimand": [
@@ -3724,11 +3850,61 @@
    "action": "review_note",
    "papers": 322,
    "note": "Full review at 322 papers (batch A8 brought 48 econometrics and finance papers; the queue now covers 24 journals). (1) Econometrics papers had no fitting terms: readers used R.synthetic, E.association, COMP.asymptotic, A.stationary and A.correct_spec as nearest fits, so papers sharing a method did not link. Added 17 terms with nearest-term and distinctness audits: methods EST.model.timeseries, EST.model.factor, EST.model.ml, EST.panel, EST.quantile, EST.selection, EST.meas_error, EVAL.forecast, EST.variance.robust, TEST.specification; assumptions A.ts_stationary, A.strong_id; regimes R.timeseries, R.admin; estimands E.parameter, E.distribution; property P.characterization (from 4 reader proposals on ecta-ecta23921). (2) Re-tagged all encodings and drafts by keyword rules on each item's text (scratchpad retag_econ.py, counts): A.stationary to A.ts_stationary on econometrics-journal papers (63 items); E.association to E.parameter on econometrics-journal papers (138); EST.variance.robust 61, EST.model.timeseries 29, P.characterization 21, R.timeseries 20, EVAL.forecast 17, EST.model.factor 14, EST.meas_error 14, R.admin 9, A.strong_id 8, EST.panel 6, EST.model.ml 5, TEST.specification 4, E.distribution 4, EST.quantile 1. New tags were added to existing ones (a question's primary method is unchanged). 15 terms promoted to active by use on 2+ papers; still provisional: method:EST.dualframe, method:EST.quantile, method:EST.selection, assumption:A.overlap_known. (3) G4 method transfer in build.py now needs the source question to carry a survey error source (not NA), the target paper to share its error-source branch, and never targets P.reporting. G4 gaps fell from 362 to 245. Cards that drew reach from removed G4 leads lost value: GC71 and GC73 (no lead left) and GC66 left the shortlist (33 to 30). (4) The retag created 11 leads; all rejected in kg/cards_a8_review.py (solved or textbook: few-cluster and HAC inference, weak-IV robust inference, nonstationary limit theory, forecast-accuracy tests; method clusters). (5) Not changed: error_source has no econometrics branch on purpose. Econometrics contributions stay NA unless they address a survey error, and transfer questions carry the survey error source they target (reader prompt, 2026-12-11)."
+  },
+  {
+   "date": "2026-12-13",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.no_liars",
+   "by": "srm-v20i3-hidden-practices-remain-hidden-l"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.no_overreport",
+   "by": "srm-v20i3-when-statistical-truth-serum-is"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.no_design_effect",
+   "by": "srm-v20i3-hidden-practices-remain-hidden-l"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.functional_form",
+   "by": "claims-graph-readiness"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.distribution_family",
+   "by": "claims-graph-readiness"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "add",
+   "vocab": "assumption",
+   "id": "A.covariance_spec",
+   "by": "claims-graph-readiness"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "review_note",
+   "papers": 416,
+   "note": "Claims-graph readiness (branch claude/claims-graph-readiness). Assumption terms now form a tree like error sources and methods. Added six provisional child terms so statements and cards can name the exact assumption they keep or drop: A.no_liars and A.no_overreport under A.truthful_reports, A.no_design_effect under A.random_assignment (from the Survey Research Methods 20(3) list experiments, which tagged the design-effect problem as A.no_carryover or A.random_assignment), and A.functional_form, A.distribution_family, A.covariance_spec under the catch-all A.correct_spec (258 contributions). Existing tags are not re-tagged here: parents stay valid, and readers use the most specific child that fits from now on. Contributions may now carry relaxes and relative_to (see encoding_conventions); build.py adds rule G9 (untried assumption pair)."
   }
  ],
  "encoding_conventions": [
   "List a question's primary (fixing) method first in 'uses'; the method-transfer rule credits only the first specific method.",
   "Tag every limitation and question with at least one vocabulary term.",
-  "Report consistency problems with P.reporting, not P.validity."
+  "Report consistency problems with P.reporting, not P.validity.",
+  "Assumptions form a tree: tag the most specific child that fits (e.g. A.no_liars rather than A.truthful_reports for a list experiment); tag the parent only when no child fits.",
+  "Contribution relaxes (2026-12-13): list the assumption ids that the paper's own result drops relative to earlier work, and say in relative_to what it drops them relative to (a cited paper or the standard estimator, one short string each). Leave both out when the result relaxes nothing. Proposals for future work stay in question relaxes."
  ]
 }

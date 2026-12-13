@@ -36,6 +36,8 @@ sections:
 
 enc:
 - Contributions, claims, limitations as in the example; every tag must be a vocabulary ID.
+- Contribution `assumptions`: what the paper's own result needs. Assumption terms form a tree; tag the most specific child that fits (`A.no_liars` or `A.no_design_effect` for a list experiment, `A.functional_form` or `A.distribution_family` rather than the catch-all `A.correct_spec`) and the parent only when no child fits.
+- Contribution `relaxes` and `relative_to`: when the paper's own result drops an assumption that earlier work or the standard estimator needs, list that assumption in `relaxes` (not also in `assumptions`) and say in `relative_to` what it relaxes it relative to, one short string each (e.g. "Imai 2011 list-experiment estimator"). Only what the paper actually does; what it proposes for later goes in a question's `relaxes`. Leave both empty when the result relaxes nothing, which is the common case.
 - 3-5 questions; see "Questions" below. List the primary (fixing) method first in `uses`, never `EVAL.simulation` or another generic method unless simulation is itself the answer. Link each question to what it fixes: `resolves` (limitation IDs) or `tests` (claim IDs). At least two questions should do so.
 - Report reporting/consistency problems with `P.reporting`, not `P.validity`.
 - If no vocabulary term fits, use the nearest one and add `(vocab proposal: <new term>, nearest <id>)` to that item's text. Do not invent IDs.

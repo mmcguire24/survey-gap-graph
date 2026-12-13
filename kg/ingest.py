@@ -30,7 +30,7 @@ def check(enc, ids):
             if x not in ids or ids[x] in ("merged", "split"):
                 bad.append(f"{where}: {x}")
     for c in enc["contributions"]:
-        for k in ("error_source", "structure", "regime", "methods", "estimands", "assumptions"):
+        for k in ("error_source", "structure", "regime", "methods", "estimands", "assumptions", "relaxes"):
             need(c.get(k, []), f"{c['id']}.{k}")
     for c in enc["claims"]:
         need(c.get("properties", []), f"{c['id']}.properties")
