@@ -1,6 +1,6 @@
 """Save the legal full text of one field-corpus paper from a URL found by hand or by web search.
 
-    python fields/list_experiments/fetch_url.py le-W2128519337 https://imai.fas.harvard.edu/research/files/listP.pdf --kind author_page
+    python fields/list_experiments/fetch_url.py le-W2094397907 <url> --kind author_page
 
 Applies the same checks as kg/fetch_fulltext.py (length, title match, not a supplement, blocked hosts)
 and refuses shadow libraries and social-network uploads (ResearchGate, Academia.edu), whose copies
@@ -21,6 +21,29 @@ REFUSED = ("sci-hub", "scihub", "libgen", "library.lol", "z-lib", "zlibrary", "b
            "researchgate.net", "academia.edu", "scribd.com", "dokumen.pub", "pdfcoffee", "vdoc.pub")
 KINDS = ("author_page", "university_repository", "preprint_server", "working_paper", "data_archive",
          "open_access_publisher", "thesis_repository", "government_or_ngo", "other_legal")
+
+
+def strict_title(title, text, share=0.8):
+    """The title, as a run of words, must open the document (first 3000 chars, or 12000 for a thesis or
+    report with a cover page). FF.title_match only counts title words anywhere near the start, which a
+    paper that cites the target in its first pages also passes (Blair and Imai 2012 passed as Imai 2011)."""
+    t = FF.norm(title)
+    if len(t) < 3:
+        return FF.title_match(title, text)
+    for span in (3000, 12000):
+        h = FF.norm(text[:span])
+        need = max(3, int(share * len(t) + 0.999))
+        # longest run of consecutive title words found consecutively in the head
+        best = 0
+        for i in range(len(t)):
+            for j in range(len(h)):
+                k = 0
+                while i + k < len(t) and j + k < len(h) and t[i + k] == h[j + k]:
+                    k += 1
+                best = max(best, k)
+            if best >= need:
+                return True
+    return False
 
 
 def main():
@@ -54,8 +77,8 @@ def main():
     if FF.SUPP.search(text.lstrip()[:200]):
         sys.exit(f"FAIL {url}: supplement only")
     title = row.get("title") or ""
-    if not FF.title_match(title, text):
-        sys.exit(f"FAIL {url}: title mismatch (expected '{title[:80]}')")
+    if not strict_title(title, text):
+        sys.exit(f"FAIL {url}: title mismatch, the title is not near the start of the text (expected '{title[:80]}')")
     body = FF.strip_refs(text.replace("\x00", ""))
     body = (f"[field corpus] Title: {title}\n[field corpus] Year: {row.get('year')}\n"
             f"[source] {url} ({a.kind}, version {a.version})\n\n") + body
