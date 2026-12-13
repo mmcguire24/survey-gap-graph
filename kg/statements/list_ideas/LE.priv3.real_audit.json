@@ -1,0 +1,73 @@
+{
+ "id": "LE.priv3.real_audit",
+ "kind": "computed",
+ "statement": "Audit of the 31 real control distributions (engine coordinates, lists with a 'no' sensitive answer mirrored): median ceiling exposure f(J) 0.110; 17 of 31 expose more than 10% of truthful holders; KCG97 exposes 227/589 = 0.385; GLYNN13's report 4 has LR 304/11 = 27.6 (bootstrap 95% [16.9, 60.8], resting on 11 control respondents); five lists have an interior LR resting on a control cell of 15 or fewer.",
+ "plain": "Real lists typically fully reveal about a tenth of the holders who answer truthfully.",
+ "values": {
+  "median_fJ": 0.11,
+  "n_over_10pct": 17
+ },
+ "scope": "Plug-in; trait independent of control count",
+ "depends_on": [
+  "LE.priv3.geometric_optimum"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks priv3_privacy_check.py",
+   "result": "median 0.110, 17/31, KCG97 0.385, GLYNN13 27.6",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/priv3_privacy_check.py"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/refute-PRIV3/check.py",
+   "result": "bootstrap interval; rerun 2026-12-13 on a copy (python3 -I); every number in the results json identical",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "ceiling exposure known since Blair and Imai 2012 / Glynn 2013; Kowalczyk et al. 2021 posterior DPP"
+  ],
+  "searched": "refuter"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LT.ceiling_floor_check",
+    "LA.control_items_independent"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R8"
+    }
+   ],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "PRIV3",
+  "files": [
+   "list-idea-agents/privacy/ideas.json",
+   "list-idea-agents/privacy/NOTES.md",
+   "list-idea-agents/refute-PRIV3/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "id": "LE.dx1.fragility_lp",
+ "kind": "definition",
+ "statement": "Fragility RV_c of a claim 'prevalence > c': the least share of respondents who are design-effect movers (y1 != y0) or false confessors in some model consistent with the counts with prevalence <= c (one LP; objective counts each respondent once). Liars are left free; this is harmless for a lower-side claim because a liar can always be swapped for a truthful non-holder with the same (y0, y1), which keeps the margins and lowers prevalence, so RV_c equals its no-liar value.",
+ "plain": "How many respondents must misbehave for a published claim to fail.",
+ "scope": "standard list; claims of the form prevalence > c",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "refute-contrasts/NOTES.md (DX1)",
+   "result": "swap argument; objective max(moved, confessor) checked",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "checks dx_checks.py rv_any",
+   "result": "own implementation with listlp.min_share",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/dx_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Cinelli and Hazlett 2020 (robustness value)",
+   "Masten and Poirier 2020",
+   "in-house M15 bd_c (single-violation breakdown) and gamma_star"
+  ],
+  "searched": "idea agent OpenAlex x2 + web; web search 'list experiment robustness value breakdown fragility' 2026-12-13: nothing list-specific"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LQ.prevalence",
+    "LA.bounded_design_effect",
+    "LA.no_liars",
+    "LX.bounds"
+   ],
+   "cards": [
+    "LE-C1"
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "DX1",
+  "files": [
+   "list-idea-agents/diagnostics/ideas.json",
+   "list-idea-agents/diagnostics/NOTES.md",
+   "list-idea-agents/refute-contrasts/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

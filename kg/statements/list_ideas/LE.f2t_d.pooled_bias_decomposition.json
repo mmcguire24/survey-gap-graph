@@ -1,0 +1,72 @@
+{
+ "id": "LE.f2t_d.pooled_bias_decomposition",
+ "kind": "computed",
+ "statement": "Double list with randomized order, mean-shift design effects, equal arms: the pooled double-list estimator's bias equals the same-list effect minus half the carryover effect, the same for fixed and randomized order; the carryover DiD statistic equals the carryover effect and is exactly 0 under a same-list effect. Simulation (J 3, pi 0.30, 5% liars, target 0.285): topic deflation 4% gives single DiM 0.249, pooled 0.267, DiD +0.036; same-list only 0.249 / 0.250 / 0.000; carryover inflation only 0.285 / 0.267 / -0.036. So passing the DiD test says nothing about a same-list design effect.",
+ "plain": "A double list halves the bias only when the effect carries into the next list, which is exactly when its test fires.",
+ "scope": "double list, randomized or fixed order, equal-size arms, mean-shift effects; simulation only (no real double-list data reachable)",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round2/f2-transfer/scripts/d_double_list.py",
+   "result": "re-run 2026-12-13 on a copy: results JSON identical",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "hand_check",
+   "where": "r2b",
+   "result": "the decomposition is linear in the arm means: each list's DiM is shifted by its own-list effect, and the second-position list by carryover",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "le-W4386833686 (carryover DiD test)",
+   "Glynn 2013",
+   "Droitcour et al. 1991"
+  ],
+  "searched": "f2-transfer web search: le-W4386833686 (JEPS 2023, DiD carryover test, no bounds, no bias formula)"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_carryover"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.double_list",
+    "LX.double_pooled",
+    "LQ.prevalence",
+    "LT.design_effect_test"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W4386833686",
+     "ref": "R1"
+    }
+   ],
+   "leads": [
+    "F2|design|LD.double_list|LQ.prevalence|response_error=none"
+   ]
+  }
+ },
+ "source": {
+  "idea": "F2T-D",
+  "files": [
+   "list-idea-agents/round2/f2-transfer/NOTES.md",
+   "list-idea-agents/round2/f2-transfer/ideas.json",
+   "list-idea-agents/round2/f2-transfer/scripts/d_double_list.py"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

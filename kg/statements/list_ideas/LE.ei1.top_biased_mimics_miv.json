@@ -1,0 +1,85 @@
+{
+ "id": "LE.ei1.top_biased_mimics_miv",
+ "kind": "challenge",
+ "statement": "The MIV-down rejection is not evidence of trait-control association: with z independent of y0 (MIV-down true), J=4, n=1000 per arm, a top-biased response error (a share p answers the maximum count in both arms; Blair, Chou and Imai 2019) makes the test reject with probability 98% at p=0.03 and 100% at p=0.06 (refuter, projection bootstrap); an independent Bonferroni version gives 95.5% and 100%. Uniform error rejects less: 18% at 6% and 41% at 10% (refuter), 13.5% and 30% (Bonferroni). A rejection therefore means 'MIV-down fails, or a design effect or response error concentrated at the top count, or liars'.",
+ "plain": "A few percent of respondents answering the maximum is enough to produce the 'association' EI1 reports.",
+ "values": {
+  "reject_top3pct": 0.955,
+  "reject_top6pct": 1.0,
+  "reject_uniform6pct": 0.135
+ },
+ "scope": "simulated J=4 design, y0 ~ Bin(4,.45), pi=.3; error in both arms",
+ "depends_on": [
+  "LE.ei1.miv_down_rejected"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "refuter",
+   "where": "refute-EI1/NOTES.md sec. 2",
+   "result": "top-biased 3%: 98%, 6%: 100%; uniform 6%: 18%, 10%: 41%",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "simulation",
+   "where": "checks ei_checks.out (b)",
+   "result": "Bonferroni test: 95.5%, 100%; uniform 13.5%, 30%",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/ei_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Blair, Chou and Imai 2019, Political Analysis (top-biased and uniform error)",
+   "Ahlquist 2018, Political Analysis"
+  ],
+  "searched": "refuter web search, 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect",
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.no_response_error",
+    "LT.design_effect_test"
+   ],
+   "cards": [
+    "LE-C2"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2946312248",
+     "ref": "R1"
+    },
+    {
+     "paper": "le-W2781040951",
+     "ref": "R4"
+    },
+    {
+     "paper": "le-W2781040951",
+     "ref": "R5"
+    }
+   ]
+  }
+ },
+ "source": {
+  "idea": "EI1",
+  "files": [
+   "list-idea-agents/econ-imports/ideas.json",
+   "list-idea-agents/econ-imports/NOTES.md",
+   "list-idea-agents/refute-EI1/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "id": "LE.engine.bi_shares",
+ "kind": "computed",
+ "statement": "Under no design effect, no liars and no false confessions, the LP's sharp range of every type share P(y0 = y, z) collapses to Blair and Imai's (2012) identified share (pi(y,1) = F0(y) - F1(y), pi(y,0) = F1(y) - F0(y-1)) on every consistent list: worst gap 1.5e-16 over 17 entries.",
+ "plain": "The engine recovers Blair and Imai's identified type shares.",
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "type_ranges vs blair_imai_shares",
+   "result": "worst gap 1.5e-16",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_engine.py"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Blair and Imai 2012; Glynn 2010"
+  ],
+  "searched": "not searched"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "anchors": [
+    {
+     "paper": "le-W2094397907",
+     "ref": "R1"
+    }
+   ]
+  }
+ },
+ "source": {
+  "idea": "bounds engine",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "bounds/tests/test_listlp.py"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

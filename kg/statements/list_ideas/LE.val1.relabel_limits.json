@@ -1,0 +1,71 @@
+{
+ "id": "LE.val1.relabel_limits",
+ "kind": "challenge",
+ "statement": "The relabelling equivalence fails outside single lists with trait-agnostic design-effect restrictions: (B1) with a design effect allowed only among holders, a table infeasible without liars becomes feasible with them (minimum liar share 0.094) while a trait-agnostic design effect fits it with no liars; (B2) under Y(0) independent of Z with ceiling liars, counts alone reject no liars (pi from cell 0 is 0.30, from the top cell 0.12) although the trait-agnostic Blair-Imai model fits; (B3) in a double list with list-specific ceiling lying each list passes Blair-Imai alone but {no design effect, no liars, no false confessions} is jointly infeasible (DiM_A 0.146 vs DiM_B 0.298), so counts detect 'liars or false confessions' but not which. Ceiling/floor liar restrictions keep the equivalence (0 disagreements in 1500 random tables).",
+ "plain": "Liars become visible in counts only if you add an assumption linking the control items to the trait, or use two lists.",
+ "scope": "",
+ "depends_on": [
+  "LE.val1.liars_untestable"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-error/NOTES.md (B1-B4)",
+   "result": "counterexamples",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/r2_relabel_checks.py",
+   "result": "re-run 2026-12-13, same numbers",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/r2_relabel_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Blair and Imai 2012 (ceiling/floor ML identified via Y(0) independent of Z)"
+  ],
+  "searched": "refute-error 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.no_liars",
+    "LD.double_list",
+    "LA.ceiling_floor_liars_only"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R7"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_liars",
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "VAL1 / F5-1 refuter",
+  "files": [
+   "list-idea-agents/round2/refute-error/NOTES.md",
+   "list-idea-agents/round2/refute-error/r2_relabel_checks.py"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

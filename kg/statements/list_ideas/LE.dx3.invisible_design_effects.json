@@ -1,0 +1,83 @@
+{
+ "id": "LE.dx3.invisible_design_effects",
+ "kind": "fact",
+ "statement": "Design-effect tests cannot see the design effects people fear: holder deflation by one item, non-holder inflation by one and (up to about 10%) uniform deflation leave eps_min = 0 exactly while biasing DiM by the moved share (e.g. 0.10 at e = 0.10, pi 0.3, J=4); holder deflation and non-holder inflation produce exactly the q1 of a no-design-effect model with liars or false confessors. Ceiling-holder deflation is also invisible but its bias saturates at pi q0(J) (0.016 with GKMON12 controls, J=4), so DX3's 'bias 0.10' holds only where q0(J) is large (KCG97 controls, J=3). Blair and Imai (2012, sec. 3.1.4) already state that failing to reject does not validate the assumption and that offsetting design effects escape the test; their power simulations find a zero-power region.",
+ "plain": "A passed design-effect test is not evidence that there is no design effect.",
+ "scope": "population, trait independent of control count, pi 0.3, J = 3 or 4",
+ "depends_on": [
+  "LE.dx2.liars_untestable"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks dx_checks.out (DX3)",
+   "result": "eps_min 0 for all four patterns; ceiling bias -0.0164",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/dx_checks.py"
+  },
+  {
+   "type": "refuter",
+   "where": "refute-contrasts/r2_dx1_dx3_est2.py re-run",
+   "result": "sandwich and equivalence to liar/FC models to machine precision; uniform deflation eps_min 0.009/0.028/0.052 at e = 0.2/0.3/0.4",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "literature",
+   "where": "Blair and Imai 2012, Political Analysis sec. 3.1.4 (read by the refuter)",
+   "result": "states the limitation",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Blair and Imai 2012, Political Analysis, sec. 3.1.4",
+   "Ahlquist 2018"
+  ],
+  "searched": "refuter web (Blair-Imai PDF read), 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LT.design_effect_test",
+    "LT.power",
+    "LA.bounded_design_effect"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R5"
+    },
+    {
+     "paper": "le-W2092564267",
+     "ref": "R6"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "DX3",
+  "files": [
+   "list-idea-agents/diagnostics/ideas.json",
+   "list-idea-agents/diagnostics/NOTES.md",
+   "list-idea-agents/refute-contrasts/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "id": "LE.engine.bi_r8",
+ "kind": "computed",
+ "statement": "The engine reproduces Blair and Imai's (2012) sharp ceiling/floor-liar bounds (no design effect, no false confessions): [DiM, U_BI] with U_BI = P0(0) + sum_{y=1}^{J-1}(F0(y) - F1(y)) + P0(J), on all 17 consistent entries (worst gap 5.6e-16); e.g. Coppock17 [0.3149, 0.4688]. On the other 15 entries the model is refuted.",
+ "plain": "The engine reproduces the published ceiling/floor bounds.",
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "LiarsOnlyAt([0, J]) with NoDesignEffect, NoFalseConfessions",
+   "result": "worst gap 5.6e-16 on 17 entries",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_engine.py"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Blair and Imai 2012, App. A.3"
+  ],
+  "searched": "not searched"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.ceiling_floor_liars_only"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R8"
+    }
+   ]
+  }
+ },
+ "source": {
+  "idea": "bounds engine",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [],
+  "group": "core"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "Coppock17",
+  "assumptions": [
+   [
+    "NoDesignEffect"
+   ],
+   [
+    "NoFalseConfessions"
+   ],
+   [
+    "LiarsOnlyAt",
+    [
+     0,
+     3
+    ]
+   ]
+  ],
+  "expect": {
+   "lower": 0.3149,
+   "upper": 0.4688
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

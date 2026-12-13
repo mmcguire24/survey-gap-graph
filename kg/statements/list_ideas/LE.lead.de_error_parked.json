@@ -1,0 +1,56 @@
+{
+ "id": "LE.lead.de_error_parked",
+ "kind": "conjecture",
+ "statement": "Rejection 'no narrow result found' (design effect with nonstrategic error, parked beside the holdout): the target, sharp prevalence bounds under a monotone design effect plus top-biased error, remains open. A related design-effect-plus-error result now exists from round 2 (f1-pairs FP1: symmetric top-biased or uniform error cannot cause a Blair-Imai rejection, eps_min((1-a)q* + a h) <= (1-a) eps_min(q*)), so 'no narrow result' is partly out of date.",
+ "plain": "Bounds under a design effect plus top-biased error are still open; a related result exists.",
+ "status": "open",
+ "evidence": [
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/f1-pairs/NOTES.md FP1",
+   "result": "convexity argument and 32-list check, read not rerun",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect",
+   "A.no_meas_error"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.monotone_design_effect",
+    "LA.error_model_known_form"
+   ],
+   "leads": [
+    "F1|LQ.prevalence|design_effect+response_error",
+    "F1|LQ.coefficients|design_effect+response_error",
+    "F1|LQ.subgroup_prevalence|design_effect+response_error",
+    "F1|LQ.misreport_rate|design_effect+response_error"
+   ]
+  }
+ },
+ "source": {
+  "idea": "rejected lead: design effect + response error",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "fields/list_experiments/gapcards/cards.json",
+   "list-idea-agents/round2/f1-pairs/NOTES.md"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

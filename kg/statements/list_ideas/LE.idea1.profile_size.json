@@ -1,0 +1,57 @@
+{
+ "id": "LE.idea1.profile_size",
+ "kind": "data",
+ "statement": "The built field profile (fields/list_experiments/profile.json, 2026-12-13) has 10 designs, 17 estimators, 9 estimands, 24 assumptions in 11 dimensions and 6 diagnostics. The Doc's idea 1 guessed about 15 designs, about 12 estimators, about 8 estimands and 25 to 35 assumptions with a parent order.",
+ "plain": "The field model was built, a little smaller in designs and assumptions and larger in estimators than the Doc guessed.",
+ "values": {
+  "designs": 10,
+  "estimators": 17,
+  "estimands": 9,
+  "assumptions": 24,
+  "dimensions": 11,
+  "diagnostics": 6
+ },
+ "scope": "field profile version of 2026-12-13",
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "fields/list_experiments/profile.json",
+   "result": "counted by script",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_census.py"
+  },
+  {
+   "type": "hand_check",
+   "where": "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13, section 1",
+   "result": "guessed sizes read from the Doc",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {}
+ },
+ "source": {
+  "idea": "idea 1",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "fields/list_experiments/profile.json"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

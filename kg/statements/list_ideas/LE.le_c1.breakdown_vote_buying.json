@@ -1,0 +1,88 @@
+{
+ "id": "LE.le_c1.breakdown_vote_buying",
+ "kind": "computed",
+ "statement": "Vote buying (G.1, under-reporting), largest per-study list bias Delta at which the pooled sensitivity bias keeps its negative sign. All 19 rows: one-sided 5% DL 0.0465, REML 0.0462, Bayes 0.0444; LE-C1's rule |mu| - 1.96 se (Bayes: 2.5% quantile) DL 0.0396, REML 0.0391, Bayes 0.0364. Without the two duplicated rows (17 rows; mu -0.070): one-sided DL 0.0336, REML 0.0331, Bayes 0.0311; LE-C1's rule DL 0.0266, REML 0.0260, Bayes 0.0227.",
+ "plain": "Vote buying survives about 2.3 points of list bias per study on BCM's own model and rule (3.1 one-sided), not 4.7.",
+ "values": {
+  "bayes_dedup_card_rule": 0.0227,
+  "bayes_dedup_one_sided": 0.0311,
+  "dl_dedup_one_sided": 0.0336,
+  "dl_all_one_sided": 0.0465
+ },
+ "scope": "BCM 2020 appendix G, topic vote buying, transcribed rows; S = direct - list; var = se_d^2 + se_l^2; Delta = total per-study list bias",
+ "depends_on": [
+  "LE.exp2.identified_set_mu_pm_eta",
+  "LE.le_c1.bcm_model_reproduced",
+  "LE.le_c1.duplicate_rows"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "le_c1_bcm_breakdown.py",
+   "result": "independent DL, REML and grid-Bayes; agrees with refute-meta r1_check.py within 0.0004",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2b/le_c1_bcm_breakdown.py"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-meta/r1_output.txt",
+   "result": "vote buying dedup DL 0.0336 / Bayes 0.0308; turnout Bayes 0.0026",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Turner, Spiegelhalter, Smith and Thompson 2009 JRSS-A (bias modelling in evidence synthesis)",
+   "Mathur and VanderWeele 2020 JASA; Mathur, multibiasmeta R package (severity of internal bias needed to attenuate to the null)",
+   "Manski 2019 NBER w25504 (meta-analysis with bounded study bias)"
+  ],
+  "searched": "web searches 2026-12-13: 'Mathur VanderWeele sensitivity analysis internal bias meta-analysis multibiasmeta' (found the multibiasmeta package and Mathur's internal-bias sensitivity papers); 'list experiment meta-analysis sensitivity bias design effect breakdown reanalysis Blair Coppock Moor 2020' (only BCM itself and arXiv 2409.17195); refute-meta's searches (Turner et al. 2009, Manski 2019, Mathur and VanderWeele 2020)"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.sensitivity_bias",
+    "LD.paired_direct",
+    "LA.bounded_design_effect",
+    "LA.randomization"
+   ],
+   "cards": [
+    "LE-C1"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W3047349512",
+     "ref": "R5"
+    },
+    {
+     "paper": "le-W3047349512",
+     "ref": "R4"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "LE-C1 reconciliation",
+  "files": [
+   "list-idea-agents/round2/expand/downloads/bcm2020/bcm_appendixG.csv (untrusted transcription, read as data)",
+   "list-idea-agents/round2/refute-meta/NOTES.md",
+   "list-idea-agents/round2/expand/NOTES.md"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

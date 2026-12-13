@@ -1,0 +1,62 @@
+{
+ "id": "LE.priv3.f_known_equivalence",
+ "kind": "challenge",
+ "statement": "Every interior report of a geometric list has LR exactly E, so the list is one-sided RR with non-holder 'yes' rate 1/E plus one fully revealing cell. With the control pmf known (a known-distribution control variable, as in Poisson ICTs), the geometric list is at least as efficient as one-sided RR: sample ratio 0.75 to 1.00 at pi = 0.2 (0.60-1.00 at pi = 0.1). The whole efficiency gap is the cost of estimating f from a control arm, not a property of the privacy mechanism.",
+ "plain": "Privacy-optimal lists are one-sided randomized response with an unknown device; learning the device is what costs sample.",
+ "scope": "Asymptotic; geometric design; no liars",
+ "depends_on": [
+  "LE.priv3.efficiency_gap_ml"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks priv3_privacy_check.py",
+   "result": "f-known ratio 0.75-1.00 at pi 0.2",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/priv3_privacy_check.py"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/refute-PRIV3/NOTES.md",
+   "result": "ratio 0.75-0.998; structural argument",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Tian et al. 2014 Poisson ICT; Kowalczyk et al. 2021 JSSAM (known-distribution control variable)"
+  ],
+  "searched": "refuter; not found as a stated equivalence"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LX.ml",
+    "LA.auxiliary_known"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "PRIV3",
+  "files": [
+   "list-idea-agents/refute-PRIV3/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "id": "LE.dx2.rejection_location",
+ "kind": "computed",
+ "statement": "On the 14 of 31 lists with eps_min > 0, 13 violate (mainly) the aligned floor cell pi(0,1) and MPY14_1 violates pi(3,0); deflation in sensitive-aligned coding fits 13 at eps_min cost, inflation 1; ceiling-origin moves fit 11; holders-only and non-holders-only movers both fit all 14 at the same cost, so who moved is never identified, and mover origin is unidentified except AMJ14_1 and GLYNN13. Mississippi: inflation fits in 0 bootstrap draws, deflation in all. The direction result is partly mechanical (the floor cell is the one nearest zero) and not beyond noise (LE.dx3.field_test).",
+ "plain": "Failed design-effect tests say which way answers moved, not who moved them.",
+ "values": {
+  "lists_epsmin_pos": 14,
+  "floor_cell_violations": 13
+ },
+ "scope": "14 lists with eps_min > 0; plug-in plus bootstrap",
+ "depends_on": [
+  "LE.dx2.liars_untestable"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "diagnostics/d2_localize.py re-run 2026-12-13 (B=100)",
+   "result": "structure table reproduced; RIS16 inflation 0/100, ceiling-origin 92%",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Aronow et al. 2015",
+   "Hatz and Randahl 2024"
+  ],
+  "searched": "idea agent, 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LT.design_effect_test",
+    "LA.monotone_design_effect"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W1935171624",
+     "ref": "R3"
+    }
+   ]
+  }
+ },
+ "source": {
+  "idea": "DX2",
+  "files": [
+   "list-idea-agents/diagnostics/ideas.json",
+   "list-idea-agents/diagnostics/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

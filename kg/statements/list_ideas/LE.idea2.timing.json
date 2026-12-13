@@ -1,0 +1,46 @@
+{
+ "id": "LE.idea2.timing",
+ "kind": "computed",
+ "statement": "The engine's type space has (J+1)^2 x 4 types (64 for J=3, 100 for J=4, 484 for J=10), and one bounds() call (two HiGHS LPs) took 3.5 to 8.5 ms for J = 2 to 10 on 2026-12-13. The Doc's claim that the type space is a few hundred cells and each LP solves in milliseconds for J up to about 10 holds.",
+ "plain": "The LPs solve in a few milliseconds up to J = 10.",
+ "values": {
+  "types_J4": 100,
+  "types_J10": 484,
+  "ms_max_J10": 8.5
+ },
+ "scope": "TV design effect plus no false confessions; one machine",
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "random model populations, J = 2..10, 5 repetitions each",
+   "result": "3.5 to 8.5 ms per bounds() call",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_engine.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {}
+ },
+ "source": {
+  "idea": "idea 2",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

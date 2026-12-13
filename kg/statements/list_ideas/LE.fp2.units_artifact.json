@@ -1,0 +1,76 @@
+{
+ "id": "LE.fp2.units_artifact",
+ "kind": "challenge",
+ "statement": "FP2's headline 'a 3% top-biased error budget costs as much width as a 10% liar cap' compares different units: with no design effect, a 10% liar cap on holders widens the interval by exactly DiM*0.1/0.9 (median 0.035 over the lists, equal to the liar share of everyone), and free-trait top error widens it by exactly p. Both widen one-for-one per point of the population.",
+ "plain": "The 3%-versus-10% comparison is an artefact of measuring one per holder and the other per respondent.",
+ "scope": "",
+ "depends_on": [
+  "LE.fp2.top_error_equivalence"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/r1_error_checks.py (A6)",
+   "result": "median widening 0.0349 = DiM d/(1-d)",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/r1_error_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "refuter check"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.bounded_liars",
+    "LA.error_model_known_form"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": [
+    "F1|LQ.prevalence|liars+response_error"
+   ]
+  }
+ },
+ "source": {
+  "idea": "FP2 refuter",
+  "files": [
+   "list-idea-agents/round2/refute-error/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "HM09",
+  "assumptions": [
+   [
+    "NoDesignEffect"
+   ],
+   [
+    "LiarCap",
+    0.1
+   ],
+   [
+    "NoFalseConfessions"
+   ]
+  ],
+  "expect": {
+   "lower": 0.3142,
+   "upper": 0.3491
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

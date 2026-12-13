@@ -1,0 +1,59 @@
+{
+ "id": "LE.idea2.nonlinear_assumptions",
+ "kind": "challenge",
+ "statement": "Not every common list assumption is a linear restriction on response-type shares: (i) control count independent of the trait (given X), the identifying condition of Blair and Imai's (2012) ceiling/floor and one-item deflation ML models, sets P(y0=y, z=1) = P(y0=y) P(z=1), which is bilinear; (ii) Li's (2019) monotone liars with the top-stratum liar share unknown is a union of LPs over lambda. Both are solvable by a one-dimensional sweep of LPs, not by a single pair. The engine's menu (no/TV/mean/signed design effect, no liars, liar caps, liars only at given strata, false-confession caps) and top-biased error (after Charnes-Cooper) are linear. A direct-question floor is not implemented in the engine.",
+ "plain": "Independence and Li's monotone liars need a sweep of LPs, not one LP.",
+ "depends_on": [
+  "LE.idea2.linear_claim"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "bounds/listlp.py (li_monotone_upper); fields/list_experiments/records/le-W2092564267.json R7, R9",
+   "result": "nonlinear forms identified by reading the code and the records",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [
+   "Li 2019, Political Analysis 27(4)"
+  ],
+  "field": {
+   "setup": [
+    "LA.ceiling_floor_liars_only",
+    "LA.bounded_liars"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R7"
+    }
+   ]
+  }
+ },
+ "source": {
+  "idea": "idea 2",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "bounds/listlp.py"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

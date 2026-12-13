@@ -1,0 +1,50 @@
+{
+ "id": "LE.idea2.built",
+ "kind": "fact",
+ "statement": "Idea 2 (an LP identification engine over latent response types) is built as bounds/listlp.py: types (y0, y1, z, w), observed arm distributions as equalities, assumptions as linear restrictions, sharp prevalence bounds as two LPs, refutation as infeasibility; it validates against the M15 replication summary (LE.engine.validation). It gives population plug-in bounds only and does no inference. The fields README still says idea 2 'is not yet built' (stale).",
+ "plain": "The LP engine exists and validates; it does not do inference.",
+ "depends_on": [
+  "LE.engine.validation"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "bounds/listlp.py, bounds/README.md",
+   "result": "read the code; engine present",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "bounds/validate.py",
+   "result": "all columns agree (see LE.engine.validation)",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {}
+ },
+ "source": {
+  "idea": "idea 2",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "bounds/README.md"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

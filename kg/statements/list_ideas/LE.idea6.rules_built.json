@@ -1,0 +1,50 @@
+{
+ "id": "LE.idea6.rules_built",
+ "kind": "computed",
+ "statement": "Idea 6's list-specific rules are built as F1 to F5 in fields/list_experiments/build.py: rebuilding gives 229 leads (F1 30, F2 161 = 118 design + 43 estimand transfers, F3 0, F4 3, F5 35), identical to the committed build. Test without a bound (F3) fired no lead. The technique-transfer rule (randomized response and crosswise work) is not built.",
+ "plain": "Four of the Doc's gap rules exist; F3 finds nothing and technique transfer is not built.",
+ "values": {
+  "leads": 229,
+  "F1": 30,
+  "F2": 161,
+  "F3": 0,
+  "F4": 3,
+  "F5": 35
+ },
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "rebuild of fields/list_experiments in a copy of the repo",
+   "result": "229 leads, same keys as build/leads.json",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_census.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {}
+ },
+ "source": {
+  "idea": "idea 6",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "fields/list_experiments/build.py"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

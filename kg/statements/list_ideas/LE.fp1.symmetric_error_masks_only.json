@@ -1,0 +1,78 @@
+{
+ "id": "LE.fp1.symmetric_error_masks_only",
+ "kind": "theorem",
+ "statement": "If every maintained restriction is jointly convex in (type shares, margins) and the error process's own (control, treated) report pair fits them with no movers, then eps_min((1-a) q* + a h) <= (1-a) eps_min(q*) (convexity of the LP value in its right-hand side), so arm-symmetric Blair-Chou-Imai top-biased or uniform error can only lower (mask) the design effect the data need, never create it. 32 lists: in 0 of 15 BI-refuted lists does allowing top error up to 0.10 or uniform up to 0.20 lower eps_min. Simulation (n 1000 per arm): 10% deflation gives population eps_min 0.0055 and 3.2% rejections; adding 10% uniform error cuts them to 0.0016 and 0.9%; top error in the treated arm only gives 0.016 and 17% at 5%, 0.065 and 99.9% at 10%. Fails for MIV-type and independence (ML) restrictions.",
+ "plain": "Random answering in both arms can hide a design effect but cannot fake one.",
+ "scope": "equal error rates by arm; error report pair consistent with the restrictions",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/round2/f1-pairs/NOTES.md; refute-error A2",
+   "result": "convexity argument checked; homogeneity not needed (refuter); 568 random tables, 0 violations",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/e1_error_no_rescue.py",
+   "result": "0 cases; reproduced",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/e1_error_no_rescue.py"
+  },
+  {
+   "type": "simulation",
+   "where": "fields/list_experiments/checks/claims/r2a/e1b_sim.py",
+   "result": "S0-S7 reproduced exactly",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/e1b_sim.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Ahlquist 2018 (error leaves data satisfying no design effect)",
+   "Kuhn and Vivyan 2021/2022 (lists pass checks despite error)"
+  ],
+  "searched": "f1-pairs and refuter: masking statement not found in a short search; BCI 2019 full text read by refuter, no such statement"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect",
+   "A.truthful_reports"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LT.design_effect_test",
+    "LA.error_model_known_form"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2781040951",
+     "ref": "R4"
+    }
+   ],
+   "leads": [
+    "F1|LQ.prevalence|design_effect+response_error",
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "FP1",
+  "files": [
+   "list-idea-agents/round2/f1-pairs/ideas.json",
+   "list-idea-agents/round2/f1-pairs/NOTES.md",
+   "list-idea-agents/round2/refute-error/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

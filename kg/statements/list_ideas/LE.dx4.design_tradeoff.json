@@ -1,0 +1,60 @@
+{
+ "id": "LE.dx4.design_tradeoff",
+ "kind": "computed",
+ "statement": "Design comparison with the forecast (pi 0.2, mid-prevalence independent control items): going from J = 3 to 6 lowers the exposure of treated holders but also the fragility of 'pi > pi/2' (0.025 -> 0.019) and the lower bound at eps 0.05 (0.075 -> 0.016). Negatively correlated (middle-heavy) control lists beat independent mid items on exposure and fragility at J = 3-5 (J = 4: exposure 0.023 vs 0.062, RV 0.030 vs 0.025). Only high-prevalence items make existence claims immune to design effects, at the price of revealing 10-20% of treated respondents as holders.",
+ "plain": "More control items buy privacy at a cost in robustness; negatively correlated items do better on both.",
+ "scope": "forecast designs (binomial or middle-heavy controls), independence of trait and controls",
+ "depends_on": [
+  "LE.dx4.prereg_forecast"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "diagnostics/d4_prereg.py re-run 2026-12-13",
+   "result": "design table reproduced",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Glynn 2013 (negatively correlated controls)",
+   "Kramon and Weghorst 2019"
+  ],
+  "searched": "as LE.dx4.prereg_forecast"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.bounded_design_effect",
+    "LA.control_items_independent"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W7248813547",
+     "ref": "R4"
+    }
+   ]
+  }
+ },
+ "source": {
+  "idea": "DX4",
+  "files": [
+   "list-idea-agents/diagnostics/ideas.json",
+   "list-idea-agents/diagnostics/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

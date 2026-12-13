@@ -1,0 +1,73 @@
+{
+ "id": "LE.lead.li2019_solved",
+ "kind": "fact",
+ "statement": "Rejection 'solved' for F4|LA.no_liars: Li (2019, Political Analysis 27(4)) bounds prevalence under a weaker truthfulness assumption (liar share in every stratum at most the top stratum's) and applies the bounds to a broad set of published lists. Checked by the engine port of Li's code, which agrees with Li's own R output on the 17 lists where his model fits; 24 of the engine's 31 lists come from Li's replication set. Li 2019 itself is unread (no legal copy). The lead's premise ('no liars rejected in 24 lists') is itself an artefact, see LE.lead.no_liars_untestable.",
+ "plain": "Li 2019 already gives bounds with liars across published lists.",
+ "depends_on": [
+  "LE.idea2.li_match"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "bounds/validate.py",
+   "result": "li_lb, li_ub, li_lambda agree on 17 lists",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "literature",
+   "where": "Li 2019 abstract (Cambridge Core); bounds/data/lists.json 'about'",
+   "result": "broad application",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Li 2019",
+   "Blair and Imai 2012 R8",
+   "le-W4407558319 R2"
+  ],
+  "searched": "WebSearch 2026-12-13 (Li 2019 page found)"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [
+   "Li 2019"
+  ],
+  "field": {
+   "setup": [
+    "LA.bounded_liars"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R8"
+    },
+    {
+     "paper": "le-W4407558319",
+     "ref": "R2"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_liars"
+   ]
+  }
+ },
+ "source": {
+  "idea": "rejected lead: F4 no liars",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

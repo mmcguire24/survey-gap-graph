@@ -1,0 +1,88 @@
+{
+ "id": "LE.val2.wl14_nonbinding",
+ "kind": "computed",
+ "statement": "Wolter-Laier 2014 convicted-sample lists (fare dodging, driving without licence, drunk driving): court-record lower bounds 0.051 / 0.108 / 0.213 sit far below the list estimates 0.80 / 0.49 / 0.68, so the truth is not binding; the counts alone need a design effect of 0.039 / 0.010 / 0.015.",
+ "plain": "These validation lists cannot test misreporting because their truth is only a floor.",
+ "scope": "Table 8 counts as transcribed by round 2",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/val_checks.py",
+   "result": "eps 0.0391 / 0.0104 / 0.0148; reproduces",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/val_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "n/a"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LT.validation",
+    "LT.design_effect_test"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "VAL2",
+  "files": [
+   "list-idea-agents/round2/validation/ideas.json",
+   "list-idea-agents/round2/validation/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": {
+   "J": 4,
+   "n0": [
+    3,
+    18,
+    180,
+    13,
+    4
+   ],
+   "n1": [
+    0,
+    12,
+    92,
+    190,
+    34,
+    5
+   ],
+   "affirmative": true
+  },
+  "assumptions": [
+   [
+    "NoLiars"
+   ],
+   [
+    "NoFalseConfessions"
+   ]
+  ],
+  "expect": {
+   "eps_min": 0.0391
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

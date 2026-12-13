@@ -1,0 +1,60 @@
+{
+ "id": "LE.priv3.dominance_claim",
+ "kind": "conjecture",
+ "statement": "Original PRIV3 claim: every one of the 31 fielded designs is variance-dominated by a design with the same (eps_int, delta) privacy, with a median 46% less control-count variance.",
+ "plain": "Every real list was claimed to be beatable for free on variance at the same privacy.",
+ "scope": "Worst-case summaries only",
+ "depends_on": [
+  "LE.priv3.real_audit"
+ ],
+ "status": "refuted",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks priv3_privacy_check.py",
+   "result": "variance saving reproduced (median 0.46), but the rival raises the holders' mean posterior on 31/31 lists",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/priv3_privacy_check.py"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/refute-PRIV3/real_frontier.py",
+   "result": "29 of 31 (computed in unmirrored coordinates)",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": ""
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "PRIV3",
+  "files": [
+   "list-idea-agents/privacy/ideas.json",
+   "list-idea-agents/privacy/NOTES.md",
+   "list-idea-agents/refute-PRIV3/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

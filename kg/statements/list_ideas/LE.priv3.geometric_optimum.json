@@ -1,0 +1,68 @@
+{
+ "id": "LE.priv3.geometric_optimum",
+ "kind": "theorem",
+ "statement": "Treat a list's control-count pmf f on 0..J as a one-sided privacy mechanism for holders (holder reports r = y0 + 1, non-holder r = y0; interior LR f(r-1)/f(r) <= e^eps, ceiling report J+1 exposes the share delta = f(J)). No finite list is (eps, 0)-private, and the smallest exposure is delta_min = e^{-eps J}(1 - e^{-eps}) / (1 - e^{-eps(J+1)}) = (E - 1)/(E^{J+1} - 1), E = e^eps, attained only by the truncated geometric pmf f(r) proportional to E^{-r} (the one-sided geometric mechanism). J = 4, E = 3: 2/242 = 0.00826. Proof: chain f(r) <= E^{J-r} f(J) and sum.",
+ "plain": "A list can never fully protect all holders; the least exposure comes from a geometric control-count distribution.",
+ "values": {
+  "delta_min_J4_E3": 0.00826
+ },
+ "scope": "Trait independent of control count; observer knows only the population pmf; any J",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/refute-PRIV3/NOTES.md section 1",
+   "result": "one-line chaining proof checked by the refuter and by hand",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "checks priv3_privacy_check.py",
+   "result": "LP = closed form on 20 (J, E) cells, max diff 1.4e-17; argmin geometric in all",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/priv3_privacy_check.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Geng, Ding, Guo and Kumar 2020 AISTATS (truncated Laplace: bounded-support noise, same delta form)",
+   "Kotsogiannis et al. 2020 ICDE, One-sided differential privacy",
+   "Ghosh, Roughgarden and Sundararajan 2009/2012 (geometric mechanism)",
+   "Lanke 1976 (only the sensitive group needs protection)"
+  ],
+  "searched": "OpenAlex resolve_references and semantic search, web search, 2026-12-13 (short search); Geng et al. and Kotsogiannis et al. resolved in OpenAlex. List-specific statement not found."
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.control_items_independent"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "PRIV3",
+  "files": [
+   "list-idea-agents/privacy/ideas.json",
+   "list-idea-agents/privacy/NOTES.md",
+   "list-idea-agents/refute-PRIV3/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

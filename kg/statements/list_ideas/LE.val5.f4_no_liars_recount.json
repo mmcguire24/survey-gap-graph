@@ -1,0 +1,91 @@
+{
+ "id": "LE.val5.f4_no_liars_recount",
+ "kind": "aggregate",
+ "statement": "On the 52-record graph F4|LA.no_liars counts 24 list entries. None singles out liars. 9 rest only on the design-effect test or the ceiling/floor check, which cannot reject no liars (le-W2092564267 L1, le-W2954474928 L1, le-W2946312248 L4, le-W4414058531 L1, L2, le-W4417478273 L1, le-W7216671835 L3, le-W7223667245 L1, le-W7223705709 L1). The other 15 rest on validation, which rejects the conjunction {no design effect, no liars, no false confessions} (plus sampling or direct-question truthfulness): 11 entries (10 datasets; Mississippi 2011 appears twice) are significant gaps that liars OR a design effect could explain, 1 is an over-report liars cannot explain (Swiss zero-prevalence item), 3 are not significant (Austria 2008, Russia 2015 Castro placebo, Ghana abortion double list). Round 2 (40 records) said 7 of 11 remain, all validation; the same reading on 52 records gives 15 of 24, 12 of them significant, 0 attributable to liars.",
+ "plain": "No list in the graph shows that liars caused a failure; the lead is mostly a mapping artefact.",
+ "values": {
+  "graph_entries": 24,
+  "singled_out": 0,
+  "de_test_or_ceiling_only": 9,
+  "validation_joint_significant": 11,
+  "validation_joint_datasets": 10,
+  "over_report": 1,
+  "not_significant": 3
+ },
+ "scope": "list entries as recorded; significance from records; the reading of each diagnostic follows LE.val1.de_test_is_de_only",
+ "depends_on": [
+  "LE.val1.de_test_is_de_only",
+  "LE.f5_1.err_diag_mapping"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "graph",
+   "where": "fields/list_experiments/checks/claims/r2a/f4_recount.py",
+   "result": "reproduces build.py's 24 entries from records' diagnostics and profile tests, then applies the reading table",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/f4_recount.py"
+  },
+  {
+   "type": "reanalysis",
+   "where": "records' printed estimates and CIs (reading column of f4_recount.py)",
+   "result": "significance as printed; KV partition false-negative rates 0.393 [0.06, 0.726] and 0.429 [0.204, 0.652] point to liars or a design effect among nonvoters",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "internal to the graph"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.no_liars",
+    "LT.design_effect_test",
+    "LT.ceiling_floor_check",
+    "LT.validation"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2946312248",
+     "ref": "L4"
+    },
+    {
+     "paper": "le-W4414058531",
+     "ref": "L1"
+    },
+    {
+     "paper": "le-W4417478273",
+     "ref": "L1"
+    },
+    {
+     "paper": "le-W3215582806",
+     "ref": "L2"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_liars"
+   ]
+  }
+ },
+ "source": {
+  "idea": "VAL5 (F4 recount, 52 records)",
+  "files": [
+   "list-idea-agents/round2/validation/reclassification.json",
+   "list-idea-agents/round2/f5-claims/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

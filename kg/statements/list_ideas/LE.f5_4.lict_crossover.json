@@ -1,0 +1,71 @@
+{
+ "id": "LE.f5_4.lict_crossover",
+ "kind": "theorem",
+ "statement": "The longitudinal item count technique's two-list estimator is an AB/BA crossover: with equal weight on the two order groups a common trend in the control items cancels exactly, so le-W2910397683 R3's 'no trend' condition is stronger than needed. What biases it is carryover (wave-1 exposure shifting wave-2 answers in one group: bias -carry/2), a wave-specific design effect, or unequal group weights combined with a trend. Simulation (n 1370, pi .05): trend -0.5 items -> 0.0495; trend with 20%/10% attrition -> pooled 0.022, equal-weight 0.050; carryover 0.1 items -> 0.000. Half the gap between order-group estimates estimates the trend (a free diagnostic). R1's individual-level indicator is a disclosure of the trait.",
+ "plain": "Panel list experiments are crossover designs: trends cancel, carryover does not.",
+ "scope": "two-wave, two-order-group LICT; the working paper's Table 6 sign error was not checked",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "fields/list_experiments/checks/claims/r2a/c_lict_trend.py",
+   "result": "reproduced exactly",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/c_lict_trend.py"
+  },
+  {
+   "type": "proof",
+   "where": "hand",
+   "result": "equal-weight average of the four group-by-list contrasts cancels a common period effect",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Grizzle 1965 and crossover literature (period effects cancel, carryover confounded): OpenAlex semantic search 2026-12-13 returned Brown 1980, Willan and Pater 1986, Laird et al. 1992, none on list experiments"
+  ],
+  "searched": "OpenAlex semantic 'longitudinal item count technique carryover panel crossover' 2026-12-13: no list-experiment paper"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.repeated",
+    "LA.no_order_effect"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2910397683",
+     "ref": "R3"
+    },
+    {
+     "paper": "le-W2910397683",
+     "ref": "R1"
+    }
+   ],
+   "leads": [
+    "F5|le-W2910397683|R3",
+    "F5|le-W2910397683|R1"
+   ]
+  }
+ },
+ "source": {
+  "idea": "F5-4",
+  "files": [
+   "list-idea-agents/round2/f5-claims/ideas.json",
+   "list-idea-agents/round2/f5-claims/NOTES.md",
+   "list-idea-agents/round2/refute-error/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "id": "LE.val3.eps_min_distribution",
+ "kind": "computed",
+ "statement": "Across the 32 engine lists the smallest design effect the counts alone need (no liars, no false confessions) has median 0, 90th percentile 0.024 and maximum 0.050 (AMJ14_1); the Mississippi truth demands 0.059, above every data-alone value.",
+ "plain": "Counts alone rarely demand more than a 2-3% design effect; validation truths demand more.",
+ "values": {
+  "q50": 0.0,
+  "q90": 0.0241,
+  "max": 0.0501
+ },
+ "scope": "population plug-in, 32 lists",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/val_checks.py",
+   "result": "q50 0, q90 0.0241, max 0.0501; reproduces",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/val_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "n/a"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.bounded_design_effect",
+    "LT.design_effect_test"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "VAL3",
+  "files": [
+   "list-idea-agents/round2/validation/ideas.json",
+   "list-idea-agents/round2/validation/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "AMJ14_1",
+  "assumptions": [
+   [
+    "NoLiars"
+   ],
+   [
+    "NoFalseConfessions"
+   ]
+  ],
+  "expect": {
+   "eps_min": 0.0501
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

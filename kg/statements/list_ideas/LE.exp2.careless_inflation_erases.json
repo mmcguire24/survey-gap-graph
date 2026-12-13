@@ -1,0 +1,91 @@
+{
+ "id": "LE.exp2.careless_inflation_erases",
+ "kind": "challenge",
+ "statement": "Mechanism-signed threats for the BCM topics: careless or top-biased responding moves the list toward 0.5 or the ceiling, which mimics sensitivity bias for low-prevalence under-reported items and for high-prevalence over-reported items. Uniform careless answering by a share r shifts the DiM by r(0.5 - pi); top-biased answering (treated respondents at J+1) by about r(J + 1 - J/2 - pi). With J = 4, control mean J/2 and pi = 0.15, erasing the deduplicated vote-buying sign (Delta* 0.031 one-sided, BCM's model) needs about 8.8% uniform or 1.1% top-biased respondents; with all rows and DL (0.0465), 13% or 1.6%. For turnout (pi about 0.7) careless answering deflates the list and exaggerates over-reporting too. Careless answers to the direct question partly offset the uniform case, not the top-biased one.",
+ "plain": "One percent of treated respondents ticking every item would be enough to manufacture the vote-buying result.",
+ "values": {
+  "top_biased_share_dedup": 0.011,
+  "uniform_share_dedup": 0.088
+ },
+ "scope": "rough: J = 4, control mean J/2, prevalence 0.15 for vote buying; not computed per study",
+ "depends_on": [
+  "LE.le_c1.breakdown_vote_buying"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "le_c1_bcm_breakdown.py (last lines)",
+   "result": "0.0307/2.85 = 0.0108 top-biased; 0.0307/0.35 = 0.088 uniform; J and control mean assumed",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2b/le_c1_bcm_breakdown.py"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-meta/NOTES.md",
+   "result": "same arithmetic (1.6% and 13% at 4.7 pp; 1.1% and 9% after deduplication)",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Ahlquist 2018 (top-biased error)",
+   "Blair, Chou and Imai 2019",
+   "Hoglinger and Diekmann 2017 (false positives undercut 'more is better')"
+  ],
+  "searched": "web searches 2026-12-13: 'Mathur VanderWeele sensitivity analysis internal bias meta-analysis multibiasmeta' (found the multibiasmeta package and Mathur's internal-bias sensitivity papers); 'list experiment meta-analysis sensitivity bias design effect breakdown reanalysis Blair Coppock Moor 2020' (only BCM itself and arXiv 2409.17195); refute-meta's searches (Turner et al. 2009, Manski 2019, Mathur and VanderWeele 2020)"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.sensitivity_bias",
+    "LD.paired_direct",
+    "LA.bounded_design_effect",
+    "LA.randomization",
+    "LA.no_response_error"
+   ],
+   "cards": [
+    "LE-C1"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2781040951",
+     "ref": "Q2"
+    },
+    {
+     "paper": "le-W3047349512",
+     "ref": "R5"
+    },
+    {
+     "paper": "le-W3047349512",
+     "ref": "R4"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "EXP2 (refute-meta)",
+  "files": [
+   "list-idea-agents/round2/expand/NOTES.md",
+   "list-idea-agents/round2/expand/ideas.json",
+   "list-idea-agents/round2/expand/x2_meta.py",
+   "list-idea-agents/round2/refute-meta/NOTES.md",
+   "list-idea-agents/round2/refute-meta/r1_check.py"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

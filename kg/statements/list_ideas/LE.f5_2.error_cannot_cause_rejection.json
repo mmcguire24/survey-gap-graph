@@ -1,0 +1,82 @@
+{
+ "id": "LE.f5_2.error_cannot_cause_rejection",
+ "kind": "theorem",
+ "statement": "If a share p of respondents, independent of type and with the same rate in both arms, answer the maximum (J in control, J+1 in treatment) or a uniform draw, the scaled Blair-Imai type shares are (1-p) times the clean ones plus p at cell (J, 1) (top-biased) or plus p(y+1)/((J+1)(J+2)) and p(J+1-y)/((J+1)(J+2)) (uniform), so such error only adds non-negative mass and can never produce a design-effect-test rejection (nor rescue one): 0 of the 15 BI-refuted engine lists become feasible with p <= 0.03, and allowing top error up to 0.10 or uniform up to 0.20 never lowers eps_min.",
+ "plain": "Random top or uniform answers cannot make a list fail the design-effect test.",
+ "scope": "equal error rates by arm, error independent of type",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/round2/refute-error r1 A1",
+   "result": "contamination algebra exact to 4e-16 on 500 tables",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/c_topbiased_bounds.py",
+   "result": "0 of 15 rescued at p <= .03; e1_error_no_rescue: 0 lists where error lowers eps_min",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/c_topbiased_bounds.py"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-error/NOTES.md A3, A4",
+   "result": "fails for arm-differential rates and position-dependent error (LE.fp1.arm_differential_rescue)",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Ahlquist 2018: top-biased and uniform error leave data satisfying no design effect",
+   "Blair, Chou and Imai 2019"
+  ],
+  "searched": "refute-error 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect",
+   "A.truthful_reports"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LT.design_effect_test",
+    "LA.error_model_known_form",
+    "LA.no_response_error"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2781040951",
+     "ref": "Q2"
+    },
+    {
+     "paper": "le-W2946312248",
+     "ref": "R1"
+    }
+   ],
+   "leads": [
+    "F1|LQ.prevalence|design_effect+response_error",
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "F5-2",
+  "files": [
+   "list-idea-agents/round2/f5-claims/ideas.json",
+   "list-idea-agents/round2/f5-claims/NOTES.md",
+   "list-idea-agents/round2/refute-error/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "id": "LE.val2.kv_sample_vs_population",
+ "kind": "computed",
+ "statement": "Kuhn-Vivyan 2017 nonvoting lists (supplement Table C.4 counts as transcribed by round 2; trait = nonvoting): against validated sample truth the list over-reports (NZ 0.100 vs [0.050, 0.062]; London 0.192 vs [0.150, 0.182]), so liars alone are infeasible and the gap needs a design effect alone of 0.0126 (NZ) / 0.0026 (London) or false confessions alone of 0.0405 / 0.0127; against the population aggregate (list + 10.2 / 10.7 points: 0.202 / 0.299) the sign flips: liars alone need 50.5% / 35.7% of nonvoters, a design effect alone 0.033 / 0.027, and false confessions alone are infeasible. The same list implicates opposite failures depending on whether the truth is the sample or the population.",
+ "plain": "Compared with the validated sample the list over-counts nonvoters; compared with the population it under-counts them.",
+ "values": {
+  "NZ_eps_sample": 0.0126,
+  "NZ_gamma_sample": 0.0405,
+  "NZ_delta_pop": 0.505,
+  "NZ_eps_pop": 0.0329,
+  "LON_eps_sample": 0.0026,
+  "LON_gamma_sample": 0.0127,
+  "LON_delta_pop": 0.357,
+  "LON_eps_pop": 0.0268
+ },
+ "scope": "population plug-in, single relaxations; KV truths derived, not observed",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/val_checks.py",
+   "result": "all numbers reproduced to 3 decimals",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/val_checks.py"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round2/validation/vset.py",
+   "result": "sample truths derived from the paper's stated gaps (4.1 / 1.1 points), not from microdata; Dataverse not reachable",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [],
+  "searched": "WebSearch 'list experiment partition validation design effect ... false negatives' (2026-12-13): only Kuhn and Vivyan 2022 itself; not found in a short search"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect",
+   "A.no_liars",
+   "A.external_known"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LT.validation",
+    "LA.auxiliary_known",
+    "LA.iid_sampling"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W3156234285",
+     "ref": "L1"
+    },
+    {
+     "paper": "le-W3156234285",
+     "ref": "L2"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_liars",
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "VAL2",
+  "files": [
+   "list-idea-agents/round2/validation/ideas.json",
+   "list-idea-agents/round2/validation/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": {
+   "J": 4,
+   "n0": [
+    20,
+    101,
+    460,
+    1030,
+    105
+   ],
+   "n1": [
+    14,
+    48,
+    129,
+    393,
+    1036,
+    73
+   ],
+   "affirmative": false
+  },
+  "assumptions": [
+   [
+    "NoLiars"
+   ],
+   [
+    "NoFalseConfessions"
+   ],
+   [
+    "PrevalenceAtLeast",
+    0.05
+   ],
+   [
+    "PrevalenceAtMost",
+    0.062
+   ]
+  ],
+  "expect": {
+   "eps_min": 0.0126
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

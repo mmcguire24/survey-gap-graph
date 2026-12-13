@@ -1,0 +1,61 @@
+{
+ "id": "LE.f2t_a.london_cell_bias",
+ "kind": "data",
+ "statement": "London 2017 turnout list (Kuhn and Vivyan 2021 data in the bayeslist CRAN package; validated n = 2529, trait = not voting): pooled truth 0.135, DiM 0.146, design effect needed to reach the truth 0.003. By age cell the design effect needed to reach the cell truth ranges 0.004 to 0.077 (18-24: DiM -0.029 vs truth 0.235, bias SE 0.155), but a test of equal list bias across cells gives p = 0.38 (satisficer 0.91, grade 0.33, gender 0.45): no evidence that the bias concentrates.",
+ "plain": "Validated turnout data show cell-level list errors of varied size, all consistent with noise.",
+ "scope": "London validated sample, cells n 170 to 700",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round2/f2-transfer/scripts/a_subgroups.py",
+   "result": "re-run 2026-12-13: identical JSON",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "f2-transfer and refute-practice (web, OpenAlex): Hatz and Randahl 2024 (simulation only), Kreider and Pepper 2007 (global error budget, conditional rates); the 1/s arithmetic for list experiments not found in a short search"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.subgroup_prevalence",
+    "LT.validation"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W3156234285",
+     "ref": "L1"
+    }
+   ],
+   "leads": [
+    "F1|LQ.subgroup_prevalence|design_effect+response_error"
+   ]
+  }
+ },
+ "source": {
+  "idea": "F2T-A",
+  "files": [
+   "list-idea-agents/round2/f2-transfer/NOTES.md",
+   "list-idea-agents/round2/f2-transfer/ideas.json",
+   "list-idea-agents/round2/f2-transfer/scripts/a_subgroups.py",
+   "list-idea-agents/round2/refute-practice/NOTES.md",
+   "list-idea-agents/round2/refute-practice/code/r_subgroup.py"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

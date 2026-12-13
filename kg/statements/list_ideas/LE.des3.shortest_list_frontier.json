@@ -1,0 +1,55 @@
+{
+ "id": "LE.des3.shortest_list_frontier",
+ "kind": "computed",
+ "statement": "At a fixed privacy budget I(Z; Y treated) <= m the shortest feasible list gives the narrowest design-effect-only set (eps = 0.05, no liars, pi = 0.3). Counterexample attempt: 1500 random Dirichlet control pmfs per J plus the agent's family; smallest width at m = 0.20: J=3 0.280, J=4 0.326, J=5 0.331; at m = 0.25: 0.257 / 0.267 / 0.279; at m = 0.30: 0.234 / 0.256 / 0.269 (J = 3 infeasible at m = 0.15). No longer list beat a shorter one, so the claim survives this search.",
+ "plain": "For the same leakage, shorter lists give the narrower robust interval in every search tried.",
+ "scope": "Mutual information as the privacy measure; trait independent of controls; delta = 0; random search, not a proof",
+ "depends_on": [
+  "LE.des3.width_privacy_tradeoff"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks r1a_engine_checks.py (DES3 random search)",
+   "result": "as stated",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/r1a_engine_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [],
+  "searched": "not found (see LE.des3.width_privacy_tradeoff)"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.bounded_design_effect",
+    "LA.no_liars"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "DES3",
+  "files": [
+   "list-idea-agents/designs/ideas.json",
+   "list-idea-agents/designs/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

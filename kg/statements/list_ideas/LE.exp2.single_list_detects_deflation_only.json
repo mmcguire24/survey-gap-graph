@@ -1,0 +1,67 @@
+{
+ "id": "LE.exp2.single_list_detects_deflation_only",
+ "kind": "theorem",
+ "statement": "With no liars and no false confessions, prevalence is nonnegative, so the mean design effect m = E[y1 - y0] (raw item coordinates) satisfies m <= DiM; a single list identifies a nonzero mean design effect only when its DiM is negative, i.e. only deflation, never the inflation that threatens low-prevalence under-reported items. Of 31 engine count lists exactly the 2 with negative DiM do so: AMJ14_1 (m <= -0.065 in the agent's coordinates; DiM -0.041) and AMJ14_2 (m <= -0.039; DiM -0.012), in-sample point values, not significant.",
+ "plain": "A single list can reveal that the sensitive item pulled control answers down, never that it pushed them up.",
+ "scope": "any single standard list, no liars, no false confessions",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/round2/refute-meta/NOTES.md",
+   "result": "pi >= 0 gives m <= DiM in raw coordinates",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "list-idea-agents/round2/expand/x2_meta.py",
+   "result": "re-run 2026-12-13 on a copy: identical JSON (2 of 31 lists)",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [],
+  "searched": "web searches 2026-12-13: 'Mathur VanderWeele sensitivity analysis internal bias meta-analysis multibiasmeta' (found the multibiasmeta package and Mathur's internal-bias sensitivity papers); 'list experiment meta-analysis sensitivity bias design effect breakdown reanalysis Blair Coppock Moor 2020' (only BCM itself and arXiv 2409.17195); refute-meta's searches (Turner et al. 2009, Manski 2019, Mathur and VanderWeele 2020)"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.prevalence",
+    "LA.no_liars",
+    "LT.design_effect_test"
+   ],
+   "cards": [
+    "LE-C1"
+   ],
+   "anchors": [],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "EXP2",
+  "files": [
+   "list-idea-agents/round2/expand/NOTES.md",
+   "list-idea-agents/round2/expand/ideas.json",
+   "list-idea-agents/round2/expand/x2_meta.py",
+   "list-idea-agents/round2/refute-meta/NOTES.md",
+   "list-idea-agents/round2/refute-meta/r1_check.py"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

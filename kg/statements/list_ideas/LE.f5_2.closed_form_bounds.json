@@ -1,0 +1,71 @@
+{
+ "id": "LE.f5_2.closed_form_bounds",
+ "kind": "theorem",
+ "statement": "F5-2 as stated: under Blair-Imai plus error with share p <= pbar, pi(p) = (DiM - p)/(1 - p) (top-biased) or (DiM - p/2)/(1 - p) (uniform), so the sharp set is [pi(min(pbar, p_max)), DiM] with p_max the data cap. Holds for top-biased error independent of the trait (BCI's model). Refuted for uniform error when DiM > 1/2 (pi(p) increases in p, the set is [DiM, pi(pbar)]; ACCG15_1, ACCG15_2, RIS16_yes), and for top-biased error whose respondents' trait is free (set [DiM - min(pbar, p_max), DiM]).",
+ "plain": "The closed-form error bounds are right only for top-biased error independent of the trait.",
+ "scope": "",
+ "depends_on": [
+  "LE.f5_2.error_cannot_cause_rejection"
+ ],
+ "status": "disputed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/r1_error_checks.py (A5)",
+   "result": "LP equals [DiM - p, DiM] with free trait and (DiM-p)/(1-p) with independence at p = .02 on every BI-consistent YES list",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/r1_error_checks.py"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-error/NOTES.md A5",
+   "result": "uniform orientation flip for DiM > 1/2",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Blair, Chou and Imai 2019 (point estimators under these errors)",
+   "Horowitz and Manski 1995 (contamination bounds)"
+  ],
+  "searched": "round 2 and refuter"
+ },
+ "links": {
+  "setup": [
+   "A.truthful_reports"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.error_model_known_form",
+    "LQ.prevalence"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2781040951",
+     "ref": "Q2"
+    }
+   ],
+   "leads": [
+    "F5|le-W2781040951|R1"
+   ]
+  }
+ },
+ "source": {
+  "idea": "F5-2",
+  "files": [
+   "list-idea-agents/round2/f5-claims/ideas.json",
+   "list-idea-agents/round2/f5-claims/NOTES.md",
+   "list-idea-agents/round2/refute-error/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

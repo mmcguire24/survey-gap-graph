@@ -1,0 +1,60 @@
+{
+ "id": "LE.idea4.only_mississippi",
+ "kind": "computed",
+ "statement": "Idea 4 said that among the 31 reanalysed lists only Mississippi (RIS16) rejects the Blair-Imai design-effect test. A Bonferroni version of the test (one-sided z tests of the 2J non-trivial identified type shares, min p times 2J) rejects at 5% only RIS16 (p = 0.0116, both codings); the next smallest are KCG97_1 (0.13), GLYNN13 (0.14) and CRAN_mexico (0.26). The list package's default (generalized moment selection) was not run.",
+ "plain": "Only Mississippi rejects the design-effect test among the 31 lists, as the Doc said.",
+ "values": {
+  "lists_rejecting": 1,
+  "p_ris16": 0.0116,
+  "p_next": 0.1317
+ },
+ "scope": "Bonferroni approximation of Blair and Imai's (2012) test; GMS version not run",
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "bounds/data/lists.json, 32 entries",
+   "result": "Bonferroni BI test: 1 list rejects at 5%",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_engine.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect"
+  ],
+  "outside": [
+   "Blair and Imai 2012"
+  ],
+  "field": {
+   "setup": [
+    "LT.design_effect_test"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R5"
+    }
+   ]
+  }
+ },
+ "source": {
+  "idea": "idea 4",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

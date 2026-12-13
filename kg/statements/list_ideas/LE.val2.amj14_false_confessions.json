@@ -1,0 +1,94 @@
+{
+ "id": "LE.val2.amj14_false_confessions",
+ "kind": "computed",
+ "statement": "Voter-impersonation lists AMJ14_1 / AMJ14_2 (truth taken as at most 0.001): 2.47% / 2.68% of treated respondents answer J+1, which only holders or false confessors can do, so with no liars false confessions of at least 2.38% / 2.59% of non-holders are needed whatever the design effect; a design effect alone (no liars, no false confessions) is infeasible, false confessions alone with no design effect are infeasible, and with false confessions free the smallest design effect is 0.050 / 0.020.",
+ "plain": "Near-zero items need yes-to-everything answers; no design effect alone can explain them.",
+ "values": {
+  "AMJ14_1_gamma_min": 0.0238,
+  "AMJ14_2_gamma_min": 0.0259,
+  "AMJ14_1_eps_free_FC": 0.0501,
+  "AMJ14_2_eps_free_FC": 0.0201
+ },
+ "scope": "truth <= 0.001 is an outside judgment",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/val_checks.py",
+   "result": "gamma 0.0238 / 0.0259, eps with free FC 0.0501 / 0.0201; reproduces round 2",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/val_checks.py"
+  },
+  {
+   "type": "hand_check",
+   "where": "J+1 cell",
+   "result": "share at J+1 minus the 0.001 holders bounds false confessions from below",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Ahlquist, Mayer and Jackman 2014; Ahlquist 2018 (top-biased error on near-zero items)"
+  ],
+  "searched": "round-2 search"
+ },
+ "links": {
+  "setup": [
+   "A.no_overreport",
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LT.validation",
+    "LA.bounded_design_effect"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2781040951",
+     "ref": "R4"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "VAL2",
+  "files": [
+   "list-idea-agents/round2/validation/ideas.json",
+   "list-idea-agents/round2/validation/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "AMJ14_1",
+  "assumptions": [
+   [
+    "NoLiars"
+   ],
+   [
+    "NoFalseConfessions"
+   ],
+   [
+    "PrevalenceAtMost",
+    0.001
+   ]
+  ],
+  "expect": {
+   "refuted": true
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

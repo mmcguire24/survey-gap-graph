@@ -1,0 +1,83 @@
+{
+ "id": "LE.lead.randomization_challenge",
+ "kind": "challenge",
+ "statement": "With two covariate cells of weight 1/2 (MPY14_2 and AALL2 counts), no liars, no false confessions and at most 5% of the pooled population moving its control answer (TV design effect 0.05), the sharp upper prevalence is 0.5256, while averaging the per-cell bounds at eps 0.05 gives 0.4614 (0.5000 and 0.4229): the pooled cap lets the whole design-effect budget sit in one cell. The sharp set is one stacked LP over cells, still linear, not an average. Under a liar cap proportional to prevalence (delta 0.1) the two agree on every pair of lists.",
+ "plain": "A design-effect budget shared across covariate cells is not handled by averaging cell bounds.",
+ "values": {
+  "stacked_upper": 0.5256,
+  "averaged_upper": 0.4614
+ },
+ "scope": "design effect alone (no liars)",
+ "depends_on": [
+  "LE.lead.randomization_cellwise"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "stacked LP vs average of per-cell engine bounds",
+   "result": "0.5256 vs 0.4614; liar cap gap 0.0000",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_engine.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "standard LP aggregation; not found applied to list experiments"
+  ],
+  "searched": "none beyond the records"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.randomization_conditional",
+    "LA.bounded_design_effect",
+    "LA.no_liars"
+   ],
+   "leads": [
+    "F1|LQ.prevalence|design_effect+randomization",
+    "F1|LQ.subgroup_prevalence|design_effect+randomization"
+   ]
+  }
+ },
+ "source": {
+  "idea": "rejected lead: randomization",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [],
+  "group": "core"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "MPY14_2",
+  "assumptions": [
+   [
+    "NoFalseConfessions"
+   ],
+   [
+    "NoLiars"
+   ],
+   [
+    "DesignEffectTV",
+    0.05
+   ]
+  ],
+  "expect": {
+   "upper": 0.5
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

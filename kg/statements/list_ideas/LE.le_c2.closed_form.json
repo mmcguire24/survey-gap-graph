@@ -1,0 +1,89 @@
+{
+ "id": "LE.le_c2.closed_form",
+ "kind": "theorem",
+ "statement": "Standard list, randomization, no design effect, no false confessions, liars only at the ceiling and floor (Blair and Imai 2012), and top-biased error: a share p <= p_bar of respondents, independent of their type, answers the maximum (J in control, J+1 in treatment). If the observed laws satisfy the Blair-Imai inequalities (equivalently eps_min = 0), the sharp prevalence set is [(DiM - m)/(1 - m), U_BI] intersected with [0,1], with m = min(p_bar, P(Y=J|T=0), P(Y=J+1|T=1)) and U_BI = P0(0) + sum_{y=1}^{J-1}(F0(y) - F1(y)) + P0(J). If they do not, the set is empty for every p.",
+ "plain": "With ceiling/floor liars and top-biased error, only the lower bound moves, to (DiM - m)/(1 - m); inconsistent data stay inconsistent.",
+ "scope": "trait-independent top-biased error; no design effect; plug-in identification",
+ "depends_on": [
+  "LE.engine.bi_r8"
+ ],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "this statement; steps checked by hand 2026-12-13",
+   "result": "(1) For fixed p the clean laws are P*(y|t) = (P(y|t) - p 1{y=J+t})/(1-p), admissible iff p <= P0(J), P1(J+1). (2) Under ceiling/floor liars with liar masses a (ceiling) and b (floor), prevalence = DiM* + a + b; interior shares pi(y,1) = F0*(y) - F1*(y), 1<=y<=J-1, are identified; pi(0,1) <= P0*(0) and pi(J,1) <= P0*(J) are attained with pi(0,0) = 0, pi(J,0) = 0, so the sharp set is [DiM*, U*]. (3) DiM* = (DiM - p)/(1-p) and U* = (U_BI - p)/(1-p), both decreasing in p on values <= 1. (4) Every Blair-Imai inequality below the top cells scales by 1/(1-p) and the top one P0*(J) >= P1*(J+1) is p-invariant, and liar masses a, b enter no inequality that a = b = 0 violates, so feasibility does not depend on p or on the liars. (5) The union over p in [0, m] of intervals continuous in p is the interval [(DiM-m)/(1-m), U_BI].",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "exact LP with p as a variable (Charnes-Cooper), 400 random consistent populations J=3,4",
+   "result": "max gap 8.3e-16",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_le_c2.py"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Blair and Imai 2012 (sharp bounds with ceiling/floor liars, no error)",
+   "Blair, Chou and Imai 2019 (top-biased error estimators; bounds under arbitrary error listed as future work, Q1)",
+   "Ahlquist 2018 (error by simulation; asks for bounds, Q2)",
+   "Li 2019 (weaker no-liars assumption, no error)",
+   "Agerberg and Tannenberg 2021 (control-list design under error, no bounds)"
+  ],
+  "searched": "WebSearch 'list experiment sharp bounds prevalence liars top-biased error partial identification' and OpenAlex semantic search on list experiments, bounds, measurement error and ceiling/floor liars, 2026-12-13: no source deriving these bounds found in a short search; internal round-2 f1-pairs FP2 computed liars-plus-top-error widenings by LP the same day"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_design_effect",
+   "A.no_meas_error"
+  ],
+  "outside": [
+   "Blair and Imai 2012 App. A.3",
+   "Blair, Chou and Imai 2019"
+  ],
+  "field": {
+   "setup": [
+    "LQ.prevalence",
+    "LA.ceiling_floor_liars_only",
+    "LA.error_model_known_form",
+    "LA.no_design_effect"
+   ],
+   "cards": [
+    "LE-C2"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R8"
+    },
+    {
+     "paper": "le-W2946312248",
+     "ref": "Q1"
+    }
+   ],
+   "leads": [
+    "F1|LQ.prevalence|liars+response_error"
+   ]
+  }
+ },
+ "source": {
+  "idea": "LE-C2",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "fields/list_experiments/gapcards/cards.json",
+   "fields/list_experiments/checks/le_c2_lp.py"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

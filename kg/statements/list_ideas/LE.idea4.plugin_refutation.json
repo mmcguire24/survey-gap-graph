@@ -1,0 +1,71 @@
+{
+ "id": "LE.idea4.plugin_refutation",
+ "kind": "computed",
+ "statement": "Plug-in (population) refutation is not a test rejection: eps_min > 0, so the counts violate a Blair-Imai inequality and no model without a design effect fits (with no liars, ceiling/floor liars, Li's liars or liars anywhere), on 14 of the 31 lists (15 of the 32 entries; Mississippi is in both codings): KCG97_1, KCG97_2, GLYNN13, AMJ14_1, AMJ14_2, MPY14_1, MGJ15_1, IPG15, FGMR16_1, LPS16_2, RIS16, CRAN_mexico, CRAN_mis, ACCG15_3. Only RIS16 is statistically significant (LE.idea4.only_mississippi); the other 13 violations are within sampling noise. The engine README's '15 lists refute Li's no-design-effect model' counts entries and plug-in infeasibility; both statements are consistent.",
+ "plain": "Fourteen lists break the no-design-effect inequalities in their point estimates, but only Mississippi does so significantly.",
+ "values": {
+  "lists_eps_min_positive": 14,
+  "entries_eps_min_positive": 15
+ },
+ "depends_on": [
+  "LE.idea4.only_mississippi"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "bounds/data/lists.json",
+   "result": "eps_min > 0 on 15 entries, 14 lists; BI, ceiling/floor and any-liar models refuted on exactly these",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_engine.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "idea 4",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "bounds/README.md"
+  ],
+  "group": "core"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "AMJ14_1",
+  "assumptions": [
+   [
+    "NoDesignEffect"
+   ],
+   [
+    "NoFalseConfessions"
+   ]
+  ],
+  "expect": {
+   "refuted": true
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

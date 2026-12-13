@@ -1,0 +1,79 @@
+{
+ "id": "LE.exp2.identified_set_mu_pm_eta",
+ "kind": "theorem",
+ "statement": "If each study k's list estimate carries a mean bias m_k with |m_k| <= eta (design effect, liars, ceiling/floor answers, careless error and list/direct mismatch all count), the pooled sensitivity bias (any convex weighting of study-level true S_k = direct_k - truth_k, including random-effects weights) is identified only within mu +/- eta, and this set does not shrink as the number of studies grows. Deflation only (m_k in [-eta, 0]) gives [mu - eta, mu], so for under-reported topics (mu < 0) deflation can never erase the sign; attenuation (the list absorbs a share lambda of the direct bias) rescales mu and se together and leaves sign tests unchanged.",
+ "plain": "A bounded bias in every list shifts the pooled result by at most that bound, however many studies are pooled.",
+ "scope": "any random-effects or fixed-weight meta-analysis of list-minus-direct differences",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-meta/NOTES.md (section 3)",
+   "result": "sharpness checked: m_k free in [-eta, eta], extremes attained; weights data-dependent but convex",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "literature",
+   "where": "Turner et al. 2009; Mathur and VanderWeele 2020; Manski 2019",
+   "result": "same device: a common additive bias of at most B shifts the pooled mean by at most B",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Turner, Spiegelhalter, Smith and Thompson 2009 JRSS-A (bias modelling in evidence synthesis)",
+   "Mathur and VanderWeele 2020 JASA; Mathur, multibiasmeta R package (severity of internal bias needed to attenuate to the null)",
+   "Manski 2019 NBER w25504 (meta-analysis with bounded study bias)"
+  ],
+  "searched": "web searches 2026-12-13: 'Mathur VanderWeele sensitivity analysis internal bias meta-analysis multibiasmeta' (found the multibiasmeta package and Mathur's internal-bias sensitivity papers); 'list experiment meta-analysis sensitivity bias design effect breakdown reanalysis Blair Coppock Moor 2020' (only BCM itself and arXiv 2409.17195); refute-meta's searches (Turner et al. 2009, Manski 2019, Mathur and VanderWeele 2020)"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.sensitivity_bias",
+    "LD.paired_direct",
+    "LA.bounded_design_effect",
+    "LA.randomization"
+   ],
+   "cards": [
+    "LE-C1"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W3047349512",
+     "ref": "R5"
+    },
+    {
+     "paper": "le-W3047349512",
+     "ref": "R4"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "EXP2",
+  "files": [
+   "list-idea-agents/round2/expand/NOTES.md",
+   "list-idea-agents/round2/expand/ideas.json",
+   "list-idea-agents/round2/expand/x2_meta.py",
+   "list-idea-agents/round2/refute-meta/NOTES.md",
+   "list-idea-agents/round2/refute-meta/r1_check.py"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

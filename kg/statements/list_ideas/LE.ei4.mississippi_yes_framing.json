@@ -1,0 +1,90 @@
+{
+ "id": "LE.ei4.mississippi_yes_framing",
+ "kind": "computed",
+ "statement": "In the YES coding of the same list (RIS16_yes, official YES share 0.347) the list over-reports YES; with no liars and no false confessions the least design effect that reaches 0.347 is also 0.0590 (liars cannot remove an over-report).",
+ "plain": "The YES framing needs the same 6% design effect.",
+ "values": {
+  "eps_star": 0.059
+ },
+ "scope": "RIS16_yes, no liars, no false confessions, prevalence fixed at 0.347",
+ "depends_on": [
+  "LE.ei4.mississippi_eps_star_no_liars"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks ei_checks.out",
+   "result": "0.0590",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/ei_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Rosenfeld, Imai and Shapiro 2016"
+  ],
+  "searched": "idea agent, 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.bounded_design_effect",
+    "LA.no_liars",
+    "LA.auxiliary_known",
+    "LT.validation"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W1935171624",
+     "ref": "R5"
+    }
+   ]
+  }
+ },
+ "source": {
+  "idea": "EI4",
+  "files": [
+   "list-idea-agents/econ-imports/ideas.json",
+   "list-idea-agents/econ-imports/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "RIS16_yes",
+  "assumptions": [
+   [
+    "NoFalseConfessions"
+   ],
+   [
+    "NoLiars"
+   ],
+   [
+    "PrevalenceAtLeast",
+    0.347
+   ],
+   [
+    "PrevalenceAtMost",
+    0.347
+   ]
+  ],
+  "expect": {
+   "eps_min": 0.059
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

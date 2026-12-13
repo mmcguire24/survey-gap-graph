@@ -1,0 +1,46 @@
+{
+ "id": "LE.idea8.practice",
+ "kind": "data",
+ "statement": "Idea 8 (applied practice as data) is not built: 3 of 650 applied papers are read. From the 100 catalogued lists (mostly methods papers): difference in means is used on 73 lists; a design-effect test is recorded on 45 lists (11 rejected, 30 not rejected, 4 not run) and missing on 55.",
+ "plain": "Applied practice is not yet measured; the methods-paper lists give a first count.",
+ "values": {
+  "applied_read": 3,
+  "lists_dim": 73,
+  "de_test_recorded": 45,
+  "de_test_rejected": 11
+ },
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "fields/list_experiments/records/*.json; build/report.md 'Practice in the catalog'",
+   "result": "counts",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_census.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {}
+ },
+ "source": {
+  "idea": "idea 8",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

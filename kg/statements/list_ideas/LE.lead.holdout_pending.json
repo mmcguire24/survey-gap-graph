@@ -1,0 +1,48 @@
+{
+ "id": "LE.lead.holdout_pending",
+ "kind": "conjecture",
+ "statement": "Placeholder: the rejected-lead group 'holdout' (design effect and liars relaxed together, for prevalence, misreport rate, coefficients and subgroup prevalence) is parked for the blind test of rule F1. The test is not yet scored; no result content is recorded here.",
+ "plain": "The held-out pair waits for the blind test.",
+ "status": "open",
+ "evidence": [
+  {
+   "type": "graph",
+   "where": "fields/list_experiments/gapcards/cards.json rejected_leads[0]; README Holdout",
+   "result": "parked",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "leads": [
+    "F1|LQ.prevalence|design_effect+liars",
+    "F1|LQ.misreport_rate|design_effect+liars",
+    "F1|LQ.coefficients|design_effect+liars",
+    "F1|LQ.subgroup_prevalence|design_effect+liars"
+   ]
+  }
+ },
+ "source": {
+  "idea": "rejected lead: holdout",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "fields/list_experiments/gapcards/cards.json"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

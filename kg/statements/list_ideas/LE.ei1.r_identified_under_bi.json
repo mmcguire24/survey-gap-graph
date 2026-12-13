@@ -1,0 +1,74 @@
+{
+ "id": "LE.ei1.r_identified_under_bi",
+ "kind": "theorem",
+ "statement": "Under Blair and Imai's assumptions (no design effect, no liars, no false confessions) the share of holders at each latent control count, r(y) = P(z=1 | y0=y) = (F0(y) - F1(y)) / q0(y), is point identified (engine coordinates, NO-coded lists mirrored). So a monotone-instrument restriction on r (Manski-Pepper MIV with y0 as the instrument) is, under BI, a set of J adjacent moment inequalities on identified ratios; the end points are r(J) = q1(J+1)/q0(J) and r(0) = 1 - q1(0)/q0(0).",
+ "plain": "Under the standard assumptions the trait rate at each control count is known, so testing monotonicity is a test of J inequalities on known ratios.",
+ "scope": "standard list, J control items, BI assumptions; population (plug-in) identification",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "refute-EI1/NOTES.md sec. 1",
+   "result": "closed form from the Blair-Imai identified shares pi(y,1) = F0(y) - F1(y)",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "hand_check",
+   "where": "bounds/listlp.py blair_imai_shares",
+   "result": "pi(y,1) = F0(y) - F1(y) divided by q0(y) gives r(y); re-derived and used in ei_checks.py",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/ei_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Blair and Imai 2012, Political Analysis, eqs. 2-3",
+   "Glynn 2013, POQ (statistical truth serum)",
+   "Imai 2011, JASA"
+  ],
+  "searched": "idea agent: OpenAlex semantic + 3 web searches; refuter: web + OpenAlex semantic (MIV / monotone treatment selection in list experiments), 2026-12-13; no list-experiment use of MIV found"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LT.design_effect_test"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R5"
+    },
+    {
+     "paper": "le-W2300531665",
+     "ref": "Q1"
+    }
+   ]
+  }
+ },
+ "source": {
+  "idea": "EI1",
+  "files": [
+   "list-idea-agents/econ-imports/ideas.json",
+   "list-idea-agents/econ-imports/NOTES.md",
+   "list-idea-agents/refute-EI1/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

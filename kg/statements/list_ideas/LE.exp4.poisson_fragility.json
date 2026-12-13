@@ -1,0 +1,70 @@
+{
+ "id": "LE.exp4.poisson_fragility",
+ "kind": "computed",
+ "statement": "Unbounded (Poisson item count) controls lose the bounded list's immunity of existence claims to a design effect alone: at pi 0.1 the Poisson design (mean 2) is erased by a design effect of TV 0.027, while binomial J 4 and J 8 are immune (union fragility 0.0375 and 0.031); for 'at least half the estimate is real' the design-effect fragility is 0.0089 (Poisson) vs 0.0146 (binomial J 4) and 0.0097 (J 8). The bounded design's immunity rests on a cell holding pi q0(J) of the treated arm (0.6% here), so the practical difference is small. Weak idea.",
+ "plain": "Poisson-style list designs give up little robustness for their privacy gain.",
+ "values": {
+  "poisson_exist_pi01": 0.0271,
+  "binomJ4_half": 0.0146,
+  "poisson_half": 0.0089
+ },
+ "scope": "simulated binomial and Poisson designs, population; no liars",
+ "depends_on": [
+  "LE.exp4.tv_lemma"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "list-idea-agents/round2/expand/x4_unbounded.py",
+   "result": "re-run 2026-12-13 on a copy: identical JSON",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Tian et al. 2014 SMMR (Poisson ICT)",
+   "Wu et al. 2020",
+   "Tang et al. 2025 (VPICT, le-W4414208267)"
+  ],
+  "searched": "expand agent: no design-effect robustness comparison found in a short search"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.prevalence",
+    "LA.no_liars",
+    "LA.bounded_design_effect"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W4414208267",
+     "ref": "R1"
+    }
+   ],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "EXP4",
+  "files": [
+   "list-idea-agents/round2/expand/NOTES.md",
+   "list-idea-agents/round2/expand/ideas.json",
+   "list-idea-agents/round2/expand/x4_unbounded.py"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

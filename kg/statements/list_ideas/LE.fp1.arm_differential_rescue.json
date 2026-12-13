@@ -1,0 +1,61 @@
+{
+ "id": "LE.fp1.arm_differential_rescue",
+ "kind": "challenge",
+ "statement": "Counterexamples to reading FP1 / F5-2 as 'error cannot explain a rejection': error that differs by arm, which BCI's own uniform model allows (p0 != p1), rescues BI-refuted lists at small rates: treated-arm uniform 0.0125 (KCG97_2), 0.030 (MPY14_1), 0.0325 (CRAN_mis), 0.0525 (MGJ15_1); top error 0.0075 treated (MPY14_1), 0.0175 control (MGJ15_1), 0.0325 treated (RIS16_yes, but not RIS16 in NO coding); GLYNN13, AMJ14_1, AMJ14_2, RIS16 never for p <= 0.2. Arm-symmetric but position-dependent error (primacy truncation: 10% read only the first 3 of 4 items, sensitive item second, pi .05) creates eps_min 0.035 and DiM -0.04 (z -2.46 at n 1000 per arm); with the item last it does not.",
+ "plain": "Error that differs by arm, or depends on item order, can produce a failed design-effect test.",
+ "scope": "",
+ "depends_on": [
+  "LE.fp1.symmetric_error_masks_only",
+  "LE.f5_2.error_cannot_cause_rejection"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/r1_error_checks.py; r1b_primacy.py",
+   "result": "A3, A4 re-run, same numbers",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/r1_error_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Blair, Chou and Imai 2019 (arm-specific uniform rates)",
+   "Kuhn and Vivyan 2022 (7-14% nonstrategic misreporters)"
+  ],
+  "searched": "refute-error"
+ },
+ "links": {
+  "setup": [
+   "A.truthful_reports",
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LT.design_effect_test",
+    "LA.error_model_known_form",
+    "LA.no_order_effect"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "FP1 / F5-2 refuter",
+  "files": [
+   "list-idea-agents/round2/refute-error/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

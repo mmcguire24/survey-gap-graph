@@ -1,0 +1,105 @@
+{
+ "id": "LE.ei4.mississippi_eps_star_no_liars",
+ "kind": "computed",
+ "statement": "Mississippi 2011 personhood list (RIS16, NO coding, official NO share 0.653 in the sampled counties): with no liars and no false confessions, the least design-effect share at which the list can reach the official share is eps*(0) = 0.0590 (DiM 0.418, eps_min 0.0306). Agent's basic-bootstrap 95% interval 0.029-0.086 (not re-run).",
+ "plain": "If nobody lied, about 6% of Mississippi respondents must have changed their control answers for the list to match the referendum.",
+ "values": {
+  "eps_star_no_liars": 0.059,
+  "eps_min": 0.0306
+ },
+ "scope": "RIS16, NO coding, no liars, no false confessions, prevalence fixed at 0.653; plug-in",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks ei_checks.out",
+   "result": "eps*(0) = 0.0590, eps_min 0.0306",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/ei_checks.py"
+  },
+  {
+   "type": "engine",
+   "where": "bounds/findings.py (mississippi)",
+   "result": "same quantity already printed in-house ('no liars ... reaches 0.653 once eps >=')",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Rosenfeld, Imai and Shapiro 2016, AJPS (validation)",
+   "Chou, Imai and Rosenfeld 2020, SMR (aggregate truth as a constraint)",
+   "in-house bounds/findings.py"
+  ],
+  "searched": "idea agent OpenAlex + web, 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.bounded_design_effect",
+    "LA.no_liars",
+    "LA.auxiliary_known",
+    "LT.validation"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W1935171624",
+     "ref": "R3"
+    },
+    {
+     "paper": "le-W1935171624",
+     "ref": "R5"
+    },
+    {
+     "paper": "le-W2773298992",
+     "ref": "R1"
+    }
+   ]
+  }
+ },
+ "source": {
+  "idea": "EI4",
+  "files": [
+   "list-idea-agents/econ-imports/ideas.json",
+   "list-idea-agents/econ-imports/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "RIS16",
+  "assumptions": [
+   [
+    "NoFalseConfessions"
+   ],
+   [
+    "NoLiars"
+   ],
+   [
+    "PrevalenceAtLeast",
+    0.653
+   ],
+   [
+    "PrevalenceAtMost",
+    0.653
+   ]
+  ],
+  "expect": {
+   "eps_min": 0.059
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

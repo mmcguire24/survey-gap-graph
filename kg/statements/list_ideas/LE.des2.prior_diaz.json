@@ -1,0 +1,67 @@
+{
+ "id": "LE.des2.prior_diaz",
+ "kind": "fact",
+ "statement": "Known: Diaz (2023, JEPS) tests double-list validity with a difference-in-differences test of equal single-list differences across treatment schedules (carryover) and a signed-rank test for deflation; it does not give bounds. DES2's bound analysis (held out) is new only in its eps/delta form, and its main finding is negative.",
+ "plain": "Checking whether a double list is consistent across its two orders is already published.",
+ "scope": "Double list",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "fields/list_experiments/records/le-W4386833686.json R1, R2",
+   "result": "record read: tests, no bounds",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "literature",
+   "where": "OpenAlex W4386833686, doi 10.1017/xps.2023.24",
+   "result": "exists",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Diaz 2023 JEPS, doi 10.1017/xps.2023.24"
+  ],
+  "searched": "OpenAlex resolve_references and semantic search, web search, 2026-12-13 (short search)"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.double_list",
+    "LT.design_effect_test",
+    "LA.no_order_effect"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W4386833686",
+     "ref": "R1"
+    },
+    {
+     "paper": "le-W4386833686",
+     "ref": "R2"
+    }
+   ],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "DES2",
+  "files": [
+   "list-idea-agents/designs/ideas.json",
+   "list-idea-agents/designs/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

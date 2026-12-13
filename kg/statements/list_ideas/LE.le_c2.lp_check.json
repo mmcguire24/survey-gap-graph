@@ -1,0 +1,85 @@
+{
+ "id": "LE.le_c2.lp_check",
+ "kind": "computed",
+ "statement": "LP checks of the LE-C2 closed form: the card's grid LP (checks/le_c2_lp.py), re-run on 30 random J=3 populations, gives max |LP - formula| 0.00043 (the grid step on p; the card reports 0.00074 over 300); an exact LP with p as a variable gives max gap 8.3e-16 over 400 consistent populations (J = 3 and 4), with the true prevalence inside every set.",
+ "plain": "Two independent LPs reproduce the closed form.",
+ "values": {
+  "grid_gap": 0.00043,
+  "exact_gap": 8.3e-16
+ },
+ "depends_on": [
+  "LE.le_c2.closed_form"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/le_c2_lp.py with 30 populations",
+   "result": "max gap 0.00043",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "core_le_c2.py",
+   "result": "max gap 8.3e-16 over 400 populations",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_le_c2.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_design_effect",
+   "A.no_meas_error"
+  ],
+  "outside": [
+   "Blair and Imai 2012 App. A.3",
+   "Blair, Chou and Imai 2019"
+  ],
+  "field": {
+   "setup": [
+    "LQ.prevalence",
+    "LA.ceiling_floor_liars_only",
+    "LA.error_model_known_form",
+    "LA.no_design_effect"
+   ],
+   "cards": [
+    "LE-C2"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R8"
+    },
+    {
+     "paper": "le-W2946312248",
+     "ref": "Q1"
+    }
+   ],
+   "leads": [
+    "F1|LQ.prevalence|liars+response_error"
+   ]
+  }
+ },
+ "source": {
+  "idea": "LE-C2",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "fields/list_experiments/checks/le_c2_lp.py"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

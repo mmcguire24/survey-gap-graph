@@ -1,0 +1,76 @@
+{
+ "id": "LE.f5_1.err_independence_unrecorded",
+ "kind": "challenge",
+ "statement": "Graph error (records): le-W2092564267 R7 (ceiling/floor-liar ML) and R9 (one-item deflation ML) and le-W7241984361 R2 (parsimonious Bayes) are recorded as relaxations of the Imai 2011 / Blair-Imai ML model, but each adds 'control count independent of the trait given X' (the result texts say so; the profile has no term, it is an unmerged reader proposal), which Imai 2011 ML does not need. They are not weaker, so F1/F2 coverage computed from them overstates what is relaxed. Counterexample (J=4, pi=0.3, Y0|Z=0 ~ Bin(4,.3), Y0|Z=1 ~ Bin(4,.7), no design effect, no liars): Blair-Imai fits; the R7 set (no design effect, ceiling/floor liars, Y0 independent of Z) is infeasible for every pi (cells 2 and 3 imply pi = -1.23 and -0.50); the R9 set (no liars, deflation by at most one item, independence) is infeasible on a 0.0005 grid of pi while deflation without independence fits. Fix: add LA.control_independent_of_trait (dimension control_model) and put it in these results' assumes.",
+ "plain": "Three results labelled as relaxations quietly add an assumption.",
+ "scope": "",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/graph_errors.py",
+   "result": "E5 constructed population; LP over types with P(y0, z) = q0(y0) pi_z",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/graph_errors.py"
+  },
+  {
+   "type": "literature",
+   "where": "Blair and Imai 2012 eq. 23 (read by refute-error)",
+   "result": "the ceiling/floor ML needs the truthful sensitive answer independent of the control items given X",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "graph correction"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.ceiling_floor_liars_only",
+    "LA.monotone_design_effect",
+    "LX.ml",
+    "LX.bayes"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R7"
+    },
+    {
+     "paper": "le-W2092564267",
+     "ref": "R9"
+    },
+    {
+     "paper": "le-W7241984361",
+     "ref": "R2"
+    }
+   ],
+   "leads": [
+    "F5|le-W2092564267|R7",
+    "F5|le-W2092564267|R9",
+    "F5|le-W7241984361|R2"
+   ]
+  }
+ },
+ "source": {
+  "idea": "F5-1 / VAL5 (graph errors)",
+  "files": [
+   "list-idea-agents/round2/f5-claims/NOTES.md",
+   "list-idea-agents/round2/validation/NOTES.md",
+   "fields/list_experiments/profile.json"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

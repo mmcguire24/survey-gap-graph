@@ -1,0 +1,68 @@
+{
+ "id": "LE.ei3.nondiff_ceiling_liars",
+ "kind": "assumption",
+ "statement": "Non-differential ceiling lying (import of Hausman, Abrevaya and Scott-Morton 1998 / Kreider and Pepper 2007): the share of top-stratum holders who leave the sensitive item out, r(x) = P(w=1 | z=1, y1=J, x), is the same r in every covariate cell x. Since the common r must be feasible in every cell, its identified maximum is at most the smallest cell maximum (Li 2019's lambda computed within cells), which can be far below the pooled maximum; the liar-driven upper prevalence bound falls accordingly. Quantitative results are held out (they also use a design-effect budget).",
+ "plain": "If ceiling liars lie at the same rate in every demographic group, the group with the smallest room for liars caps the lying rate for everyone.",
+ "scope": "standard list with covariate cells, liars only at the ceiling",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "this statement",
+   "result": "r_max(common) <= min_x r_max(x): a common rate must satisfy each cell's constraints",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Hausman, Abrevaya and Scott-Morton 1998, J Econometrics",
+   "Kreider and Pepper 2007, JASA",
+   "Blair and Imai 2012 (ML ceiling/floor liars with covariate-dependent rates; constant rate is the intercept-only case)",
+   "Li 2019, Political Analysis (pooled lambda)"
+  ],
+  "searched": "idea agent web + OpenAlex, 2026-12-13; one web search (list experiment ceiling liars constant across covariates, nondifferential, Kreider Pepper), 2026-12-13: nothing new found"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.ceiling_floor_liars_only",
+    "LA.randomization"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R7"
+    },
+    {
+     "paper": "le-W2092564267",
+     "ref": "Q2"
+    },
+    {
+     "paper": "le-W2092564267",
+     "ref": "R8"
+    }
+   ]
+  }
+ },
+ "source": {
+  "idea": "EI3",
+  "files": [
+   "list-idea-agents/econ-imports/ideas.json",
+   "list-idea-agents/econ-imports/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

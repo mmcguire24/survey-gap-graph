@@ -1,0 +1,59 @@
+{
+ "id": "LE.lead.nls_control_mean",
+ "kind": "fact",
+ "statement": "Rejection 'control-count model with conditional randomization': Imai's (2011) two-step NLS estimator fits gamma on the control arm and delta on the treated arm and is consistent when the conditional mean functions E[Y|X,T=0] = f(X,gamma) and the sensitive-item mean g(X,delta) are correct; it uses no other feature of the control-count distribution, and fitting within arms stays valid when assignment depends on X. So the pair adds no new identification question.",
+ "plain": "NLS needs only the conditional means, so conditional randomization adds nothing new.",
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "fields/list_experiments/records/le-W2094397907.json R2",
+   "result": "record text: consistent if the conditional mean functions are correct",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Imai 2011, JASA"
+  ],
+  "searched": "record only"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LX.nls",
+    "LA.randomization_conditional",
+    "LA.control_binomial_mean"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2094397907",
+     "ref": "R2"
+    }
+   ],
+   "leads": [
+    "F1|LQ.coefficients|control_model+randomization",
+    "F1|LQ.subgroup_prevalence|control_model+randomization"
+   ]
+  }
+ },
+ "source": {
+  "idea": "rejected lead: control model + randomization",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

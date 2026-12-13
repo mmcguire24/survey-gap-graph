@@ -1,0 +1,64 @@
+{
+ "id": "LE.fp4.weighted_lp_identification",
+ "kind": "fact",
+ "statement": "With a known sampling design, the sharp identified set for population prevalence under any linear type restrictions is the engine LP applied to the design-weighted (Horvitz-Thompson) count distributions of the two arms; sampling adds nothing to identify. What remains is inference for a non-smooth plug-in bound.",
+ "plain": "Clustered or weighted samples change only the inputs to the bounds, not the bounds problem.",
+ "scope": "any known probability design; population margins",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "list-idea-agents/round2/f1-pairs/NOTES.md (FP4)",
+   "result": "the LP constraints are linear in the arm margins; replacing sample margins by weighted population margins leaves the feasible set's form unchanged",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Imbens and Manski 2004",
+   "Stoye 2009",
+   "Chernozhukov, Hong and Tamer 2007"
+  ],
+  "searched": "FP4 agent (web); none needed"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.prevalence",
+    "LA.known_design",
+    "LX.bounds"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W4363676797",
+     "ref": "R1"
+    }
+   ],
+   "leads": [
+    "F1|LQ.prevalence|liars+sampling"
+   ]
+  }
+ },
+ "source": {
+  "idea": "FP4",
+  "files": [
+   "list-idea-agents/round2/f1-pairs/NOTES.md",
+   "list-idea-agents/round2/f1-pairs/ideas.json",
+   "list-idea-agents/round2/f1-pairs/e4_cluster.py"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

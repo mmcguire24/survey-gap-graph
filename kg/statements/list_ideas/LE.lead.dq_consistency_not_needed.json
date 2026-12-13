@@ -1,0 +1,64 @@
+{
+ "id": "LE.lead.dq_consistency_not_needed",
+ "kind": "theorem",
+ "statement": "Rejection 'no narrow result' for F4|LA.dq_list_consistency asks for the bias of Aronow et al.'s (2015) combined estimator when a share s of direct admitters answer the list inconsistently. The bias is zero: mu = P(D=1) + P(D=0)(E[V|T=1,D=0] - E[V|T=0,D=0]) uses list answers of non-admitters only, so under monotonicity (no false admissions), randomization, and no liars and no design effect among non-admitters, admitters' list answers never enter. List consistency of admitters is needed only for Placebo Test I (le-W2020103480 R4); the record tags it on R1, which is why F4 counts it as assumed by the estimator.",
+ "plain": "The combined list-direct estimator does not use admitters' list answers, so their consistency does not matter for it.",
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "this statement, from the estimator formula in le-W2020103480 R1, R2",
+   "result": "admitter list answers do not appear in mu; checked by hand",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Aronow, Coppock, Crawford and Green 2015, JSSAM"
+  ],
+  "searched": "records only"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LX.combined_direct",
+    "LA.dq_list_consistency",
+    "LA.dq_no_false_admission"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2020103480",
+     "ref": "R1"
+    },
+    {
+     "paper": "le-W2020103480",
+     "ref": "R4"
+    }
+   ],
+   "leads": [
+    "F4|LA.dq_list_consistency"
+   ]
+  }
+ },
+ "source": {
+  "idea": "rejected lead: F4 dq list consistency",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "fields/list_experiments/records/le-W2020103480.json"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

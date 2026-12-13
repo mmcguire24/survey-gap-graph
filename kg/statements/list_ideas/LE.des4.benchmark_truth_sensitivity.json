@@ -1,0 +1,90 @@
+{
+ "id": "LE.des4.benchmark_truth_sensitivity",
+ "kind": "computed",
+ "statement": "Refuter-style check of DES4's calibration (no refuter had run): the calibrated design effect is sensitive to error in the benchmark truth. On RIS16 with no liars, a benchmark share of 0.623 / 0.638 / 0.653 / 0.668 / 0.683 requires eps of at least 0.0511 / 0.0549 / 0.0590 / 0.0640 / 0.0690, about 0.3 of eps per unit of truth, so a 3-point gap between the official county share and the respondents' own votes (validated turnout, ~20% direct-question nonresponse) moves the calibrated eps by about 15%. A benchmark arm therefore needs a truth for the sampled respondents, not only an official aggregate.",
+ "plain": "If the 'known' benchmark share is off by 3 points, the design effect it implies changes by about 15%.",
+ "values": {
+  "eps_0623": 0.0511,
+  "eps_0653": 0.059,
+  "eps_0683": 0.069
+ },
+ "scope": "RIS16; no liars; population",
+ "depends_on": [
+  "LE.des4.mississippi_eps_noliars"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks r1a_engine_checks.py (DES4)",
+   "result": "as stated",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/r1a_engine_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": ""
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.external_known"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.bounded_design_effect",
+    "LA.no_liars",
+    "LA.auxiliary_known",
+    "LT.validation"
+   ],
+   "cards": [
+    "LE-C1"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W1935171624",
+     "ref": "R1"
+    }
+   ],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "DES4",
+  "files": [
+   "list-idea-agents/designs/ideas.json",
+   "list-idea-agents/designs/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "RIS16",
+  "assumptions": [
+   [
+    "NoLiars"
+   ],
+   [
+    "NoFalseConfessions"
+   ],
+   [
+    "PrevalenceAtLeast",
+    0.683
+   ]
+  ],
+  "expect": {
+   "eps_min": 0.069
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

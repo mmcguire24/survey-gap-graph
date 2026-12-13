@@ -1,0 +1,65 @@
+{
+ "id": "LE.priv3.efficiency_gap_dim",
+ "kind": "conjecture",
+ "statement": "Original PRIV3 claim: at equal one-sided eps a list needs 2.6 to 5.2 times the sample of a one-sided (Mangat-type) randomized response design and 1.7 to 2.8 times Warner's.",
+ "plain": "Lists were claimed to need 3-5 times the sample of randomized response for the same privacy.",
+ "scope": "No liars, full trust in both devices",
+ "depends_on": [
+  "LE.priv3.geometric_optimum"
+ ],
+ "status": "superseded",
+ "evidence": [
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/refute-PRIV3/NOTES.md section 1",
+   "result": "the ratio uses the difference in means; the efficient estimator gives 2.2-3.0",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "checks priv3_privacy_check.py",
+   "result": "DiM at the geometric design, pi=0.2, J=3,4: 3.9-5.2 (reproduces the upper end)",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/priv3_privacy_check.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "lore: lists less efficient than RR (Rosenfeld, Imai and Shapiro 2016)"
+  ],
+  "searched": "refuter"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LD.combined_indirect",
+    "LX.dim"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "PRIV3",
+  "files": [
+   "list-idea-agents/privacy/ideas.json",
+   "list-idea-agents/privacy/NOTES.md",
+   "list-idea-agents/refute-PRIV3/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "superseded_by": "LE.priv3.efficiency_gap_ml",
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

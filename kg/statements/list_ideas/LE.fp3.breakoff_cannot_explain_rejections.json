@@ -1,0 +1,66 @@
+{
+ "id": "LE.fp3.breakoff_cannot_explain_rejections",
+ "kind": "conjecture",
+ "statement": "Original FP3 claim: breakoff is an implausible explanation of the 15 Blair-Imai rejections among the 32 engine lists, because the breakoff share needed is a median 19 times the design-effect share eps_min and no list is rescued by a breakoff no larger than its arm-size deficit. Stated without the monotonicity condition, this is false: selective nonresponse in both arms rescues the same lists at about 1 to 2 times eps_min (see the challenge).",
+ "plain": "Nonresponse in general can explain design-effect rejections as cheaply as a design effect; only treated-only breakoff cannot.",
+ "scope": "32 engine lists, population plug-in, no liars, no false confessions",
+ "depends_on": [],
+ "status": "refuted",
+ "evidence": [
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-breakoff/NOTES.md (R1, r1_twosided.py)",
+   "result": "two-sided selective nonresponse needs a median 1.02 x eps_min (rates free) or 1.97 x (equal rates); re-run 2026-12-13 reproduced",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "fp3_breakoff.py re-run",
+   "result": "the monotone 19.48 x figure reproduces; it holds only under monotone treated-only breakoff",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2b/fp3_breakoff.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "FP3 agent and refute-breakoff (web, OpenAlex); plus web search 2026-12-13 'list experiment item count technique differential nonresponse attrition between arms bounds Lee trimming': no list-specific result"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.prevalence",
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LT.design_effect_test"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": [
+    "F1|LQ.prevalence|design_effect+randomization"
+   ]
+  }
+ },
+ "source": {
+  "idea": "FP3",
+  "files": [
+   "list-idea-agents/round2/f1-pairs/NOTES.md",
+   "list-idea-agents/round2/f1-pairs/ideas.json",
+   "list-idea-agents/round2/f1-pairs/e3_attrition.py",
+   "list-idea-agents/round2/f1-pairs/e3b_lee.py",
+   "list-idea-agents/round2/refute-breakoff/NOTES.md"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "id": "LE.des1.variance_gain",
+ "kind": "computed",
+ "statement": "Point-estimator efficiency of the two-arm mirror design (T+, T-, no control arm). J = 4 independent controls p = (.2,.4,.6,.8), pi = 0.30 independent of controls, 5% of holders lie in both framings, 4% of everyone lower their control count by 1 on both sensitive lists; N = 1500 split 750/750. Mirror estimator (muP - muM + 1)/2: mean 0.285 (= E s), SD 0.026 to 0.027; difference in means (C vs T+): mean 0.243 to 0.247, SD 0.050. Variance ratio 0.28 to 0.29. The agent's Monte Carlo (R = 200) gave SD 0.0272 vs 0.0505 and means 0.287 vs 0.243; an exact calculation and R = 4000 here give 0.0263 / 0.0495 exact and 0.0257 / 0.0505 simulated, means 0.285 vs 0.2465 (exact). Reproduced within Monte Carlo error.",
+ "plain": "In this example the mirror estimator has about 70% less sampling variance than the usual difference in means and is not pulled down by the shared deflation.",
+ "values": {
+  "sd_mirror": 0.0263,
+  "sd_dim": 0.0495,
+  "var_ratio": 0.28,
+  "mean_mirror": 0.285,
+  "mean_dim": 0.2465
+ },
+ "scope": "Synthetic DGP above only; requires framing invariance in mean and the complement reading (LE.des1.mirror_identity)",
+ "depends_on": [
+  "LE.des1.mirror_identity"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "checks des1_mirror_estimator.py",
+   "result": "exact SD 0.0263 vs 0.0495 (ratio 0.28); MC R=4000 0.0257 vs 0.0505",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/des1_mirror_estimator.py"
+  },
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/designs/d1_mirror.py",
+   "result": "agent MC R=200: SD 0.0272 vs 0.0505, means 0.287 vs 0.243; rerun 2026-12-13 on a copy (python3 -I); every number in the results json identical",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Chaudhuri and Christofides 2006/2007 (complement pairing without the pure A / not-A pair; slope 1)"
+  ],
+  "searched": "refuter search (see LE.des1.mirror_identity)"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LQ.prevalence",
+    "LX.dim"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "DES1",
+  "files": [
+   "list-idea-agents/designs/ideas.json",
+   "list-idea-agents/designs/NOTES.md",
+   "list-idea-agents/refute-DES1/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

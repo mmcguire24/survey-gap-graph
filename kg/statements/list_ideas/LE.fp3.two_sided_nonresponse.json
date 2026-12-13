@@ -1,0 +1,78 @@
+{
+ "id": "LE.fp3.two_sided_nonresponse",
+ "kind": "challenge",
+ "statement": "Counterexample to FP3's headline: with types (y0, z, s0, s1), no design effect, no liars, no false confessions, the smallest total nonresponse P(s0=0)+P(s1=0) that makes Blair-Imai fit on the 15 rejecting lists has median 0.367 (19.5 x eps_min) under monotone treated-only breakoff, 0.025 (1.97 x eps_min) when both arms' answer rates are equal (invisible in arm sizes), and 0.017 (1.02 x eps_min) with free rates. In RIS16 (item nonresponse 1.5% control, 2.6% treated) Blair-Imai fits once both observed rates are scaled by 1.92 (2.9% and 5.0%).",
+ "plain": "Selective 'don't know' answers in both arms can mimic a design effect at about the same size.",
+ "values": {
+  "median_ratio_monotone": 19.48,
+  "median_ratio_equal_rates": 1.97,
+  "median_ratio_free": 1.02,
+  "RIS16_scale": 1.92
+ },
+ "scope": "15 engine lists refuting Blair-Imai, population plug-in",
+ "depends_on": [
+  "LE.fp3.breakoff_cannot_explain_rejections"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-breakoff/r1_twosided.py",
+   "result": "re-run 2026-12-13 against the repo engine data: medians 19.48 / 1.97 / 1.02, shares 0.367 / 0.025 / 0.017, reproduced",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-breakoff/r5_ris16_observed_nr.py",
+   "result": "RIS16 scale factor 1.92 (not re-run)",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Lee 2009",
+   "Huber and Mellace 2013",
+   "Rosenfeld, Imai and Shapiro 2016 (report nonresponse by arm)"
+  ],
+  "searched": "FP3 agent and refute-breakoff (web, OpenAlex); plus web search 2026-12-13 'list experiment item count technique differential nonresponse attrition between arms bounds Lee trimming': no list-specific result"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.prevalence",
+    "LA.randomization",
+    "LA.no_liars",
+    "LT.design_effect_test"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": [
+    "F1|LQ.prevalence|design_effect+randomization"
+   ]
+  }
+ },
+ "source": {
+  "idea": "FP3 (refute-breakoff)",
+  "files": [
+   "list-idea-agents/round2/f1-pairs/NOTES.md",
+   "list-idea-agents/round2/f1-pairs/ideas.json",
+   "list-idea-agents/round2/f1-pairs/e3_attrition.py",
+   "list-idea-agents/round2/f1-pairs/e3b_lee.py",
+   "list-idea-agents/round2/refute-breakoff/NOTES.md",
+   "list-idea-agents/round2/refute-breakoff/r1_twosided.py"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "id": "LE.engine.ris16_design_effect_only",
+ "kind": "computed",
+ "statement": "Mississippi 2011 (RIS16, NO coding, official NO share 0.653): any misreporting aside, at least eps_min = 0.0306 of respondents must move their control answer; the move is deflation only (an inflation-only design effect is refuted in mirrored coordinates). With no liars and no false confessions (design effect only), the NO share can reach 0.653 only once the design-effect share is at least 0.0590; at eps_min the upper bound is 0.5409.",
+ "plain": "Mississippi needs about 6% of respondents to change their control answer for the list to match the official result without liars.",
+ "values": {
+  "eps_min": 0.0306,
+  "eps_needed_no_liars": 0.059,
+  "upper_at_eps_min_no_liars": 0.5409
+ },
+ "scope": "design effect alone; plug-in",
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "min_share with PrevalenceAtLeast(0.653); findings.py 'no liars' row",
+   "result": "0.0590; upper 0.5409 at eps_min",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_engine.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [
+   "Rosenfeld, Imai and Shapiro 2016"
+  ],
+  "field": {
+   "setup": [
+    "LA.bounded_design_effect",
+    "LA.no_liars",
+    "LT.validation"
+   ]
+  }
+ },
+ "source": {
+  "idea": "bounds engine",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "bounds/findings.py"
+  ],
+  "group": "core"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "RIS16",
+  "assumptions": [
+   [
+    "NoFalseConfessions"
+   ],
+   [
+    "NoLiars"
+   ],
+   [
+    "PrevalenceAtLeast",
+    0.653
+   ]
+  ],
+  "expect": {
+   "eps_min": 0.059
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

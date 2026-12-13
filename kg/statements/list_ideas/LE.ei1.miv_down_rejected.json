@@ -1,0 +1,84 @@
+{
+ "id": "LE.ei1.miv_down_rejected",
+ "kind": "computed",
+ "statement": "Monotone-instrument test, control count as instrument for the sensitive answer (EI1). Original claim: jointly with BI, MIV-down (holders of the sensitive answer give fewer same-direction control answers) is rejected at 5% on 17 of 31 lists where BI alone is not, against 4 BI-alone rejections. Recheck: at B=400 BI alone is rejected only on RIS16 and CRAN_mexico; 15 of the 17 survive a least-favourable bootstrap and Bonferroni together; an independent Bonferroni one-sided delta-method test on adjacent r(y) contrasts rejects MIV-down on 20 of 31 lists (19 of the 29 not BI-rejected). On interior pairs only (not touching the all-yes or all-no control cell) the rejection survives on 7 lists (GKMON12, GLYNN13, AMJ14_1, MPY14_1, MPY14_2, MGJ15_1, RIS16); on 15 of the 17 the largest violation touches the all-control-items-yes cell, and 14 of 31 lists have some identified r(y) outside [0,1]. 'Down/up' is in analysis coordinates: it concerns answer direction, not the trait.",
+ "plain": "The data often reject that holders give fewer 'yes' control answers, but mostly through the top control cell, which is also where response errors pile up.",
+ "values": {
+  "lists_rejected_bonferroni": 20,
+  "lists_rejected_interior": 7,
+  "of_17_surviving_lf_bonf": 15
+ },
+ "scope": "31 published lists (RIS16_yes skipped), BI + MIV, 5% level, no multiplicity correction across lists; pairs sharing a control arm (KCG97, MPY14, AALL) are not independent",
+ "depends_on": [
+  "LE.ei1.r_identified_under_bi"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "refuter",
+   "where": "refute-EI1/NOTES.md sec. 1, results/refute.json",
+   "result": "B=400 projection bootstrap 17 (19 total); least-favourable + Bonferroni 15 (16); interior-pair Bonferroni 5 (6)",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "reanalysis",
+   "where": "checks ei_checks.out (a)",
+   "result": "independent Bonferroni delta-method test: 20 of 31 rejected; interior pairs 7 of 31; 14 lists with r outside [0,1]; reproduces the refuter's counts",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/ei_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Manski and Pepper 2000, Econometrica",
+   "Blair and Imai 2012 sec. 3.1 (same moment-inequality machinery)",
+   "Glynn 2013, POQ"
+  ],
+  "searched": "idea agent: OpenAlex semantic + 3 web searches; refuter: web + OpenAlex semantic (MIV / monotone treatment selection in list experiments), 2026-12-13; no list-experiment use of MIV found"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LT.design_effect_test"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R5"
+    },
+    {
+     "paper": "le-W2300531665",
+     "ref": "Q1"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "EI1",
+  "files": [
+   "list-idea-agents/econ-imports/ideas.json",
+   "list-idea-agents/econ-imports/NOTES.md",
+   "list-idea-agents/refute-EI1/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

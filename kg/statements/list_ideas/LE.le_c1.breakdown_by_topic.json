@@ -1,0 +1,84 @@
+{
+ "id": "LE.le_c1.breakdown_by_topic",
+ "kind": "aggregate",
+ "statement": "Reconciliation of LE-C1 with round 2. The card's rule is Delta* = |mu_hat| - 1.96 se (two-sided 95%); EXP2 used |mu| - 1.645 se with DerSimonian-Laird; BCM's estimator is a Bayesian random-effects model. The differences are (i) estimator: DL understates the turnout se (0.033 vs 0.039), which alone moves turnout from 1.4 to 0.2 points one-sided; (ii) test level: 1.645 vs 1.96 moves each value by 0.3 to 1.2 se (about 0.7 points for vote buying, 1 point for turnout); (iii) duplicates: removing the two repeated Kiewiet de Jonge rows lowers vote buying by about 1.3 points; (iv) topic subgroup: same G.1 and G.6 rows in both, no subgroup difference. Corrected values on BCM's model without duplicates, card rule (one-sided 5% in brackets): vote buying 2.3 points (3.1), turnout 0 (0.2), religious prejudice 0. The '1.4 points for turnout' and '4.7 points for vote buying' figures are not right for the card's formula on BCM's model. The method (bounded per-study bias, breakdown bias for the pooled sign) is known (Turner et al. 2009; Mathur and VanderWeele 2020 and Mathur's multibiasmeta; Manski 2019); its application to BCM was not found in a short search, so the card's novelty should read partly_known, not open.",
+ "plain": "The card's numbers came from a different estimator, a looser test and two double-counted studies; corrected, only vote buying keeps a sign, at about 2 to 3 points.",
+ "values": {
+  "vote_buying_card_rule": 0.0227,
+  "vote_buying_one_sided": 0.0311,
+  "turnout_card_rule": 0.0,
+  "turnout_one_sided": 0.0023,
+  "religious": 0.0
+ },
+ "scope": "BCM 2020 topics with one coded direction in the transcription (G.1, G.4, G.6); G.5 and G.7 not transcribed with directions",
+ "depends_on": [
+  "LE.le_c1.breakdown_vote_buying",
+  "LE.le_c1.breakdown_turnout",
+  "LE.le_c1.breakdown_religious",
+  "LE.exp2.breakdown_dl_original"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "le_c1_bcm_breakdown.py",
+   "result": "all four variants side by side",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2b/le_c1_bcm_breakdown.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Turner, Spiegelhalter, Smith and Thompson 2009 JRSS-A (bias modelling in evidence synthesis)",
+   "Mathur and VanderWeele 2020 JASA; Mathur, multibiasmeta R package (severity of internal bias needed to attenuate to the null)",
+   "Manski 2019 NBER w25504 (meta-analysis with bounded study bias)"
+  ],
+  "searched": "web searches 2026-12-13: 'Mathur VanderWeele sensitivity analysis internal bias meta-analysis multibiasmeta' (found the multibiasmeta package and Mathur's internal-bias sensitivity papers); 'list experiment meta-analysis sensitivity bias design effect breakdown reanalysis Blair Coppock Moor 2020' (only BCM itself and arXiv 2409.17195); refute-meta's searches (Turner et al. 2009, Manski 2019, Mathur and VanderWeele 2020)"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.sensitivity_bias",
+    "LD.paired_direct",
+    "LA.bounded_design_effect",
+    "LA.randomization"
+   ],
+   "cards": [
+    "LE-C1"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W3047349512",
+     "ref": "R5"
+    },
+    {
+     "paper": "le-W3047349512",
+     "ref": "R4"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "LE-C1 reconciliation",
+  "files": [
+   "list-idea-agents/round2/expand/downloads/bcm2020/bcm_appendixG.csv (untrusted transcription, read as data)",
+   "list-idea-agents/round2/refute-meta/NOTES.md",
+   "list-idea-agents/round2/expand/NOTES.md"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "id": "LE.lead.sampling_ht",
+ "kind": "corollary",
+ "statement": "Rejection 'textbook (sampling)': relaxing iid sampling to a known design composes with any other relaxation without a new argument. For identification this holds: every list bound is a function of the two population arm count distributions, which Horvitz-Thompson means estimate design-unbiasedly under a known design (le-W4363676797 R1, le-W4294691826 R2). For inference it is not automatic: in the round-2 clustered simulation the LP bounds' one-sided 95% percentile coverage was about 0.90 (lower) and 0.93 (upper), a shortfall from plug-in bias of the bounds, not from clustering.",
+ "plain": "Known sampling designs compose for identification; inference for the bounds still needs work.",
+ "scope": "identification; inference caveat",
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "records le-W4363676797 R1, le-W4294691826 R2",
+   "result": "HT versions of the moment estimators exist; bounds depend on data only through population arm laws",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round2/f1-pairs/NOTES.md FP4 (e4_cluster.py)",
+   "result": "coverage 0.89-0.93, read not rerun",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Horvitz and Thompson 1952",
+   "le-W4363676797",
+   "le-W4294691826"
+  ],
+  "searched": "records only"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.known_design",
+    "LA.iid_sampling"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W4363676797",
+     "ref": "R1"
+    },
+    {
+     "paper": "le-W4294691826",
+     "ref": "R2"
+    }
+   ],
+   "leads": [
+    "F1|LQ.prevalence|response_error+sampling",
+    "F1|LQ.prevalence|liars+sampling",
+    "F1|LQ.prevalence|design_effect+sampling",
+    "F1|LQ.prevalence|randomization+sampling",
+    "F1|LQ.misreport_rate|liars+sampling",
+    "F1|LQ.misreport_rate|design_effect+sampling",
+    "F1|LQ.misreport_rate|response_error+sampling"
+   ]
+  }
+ },
+ "source": {
+  "idea": "rejected lead: sampling",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "fields/list_experiments/gapcards/cards.json",
+   "list-idea-agents/round2/f1-pairs/NOTES.md"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

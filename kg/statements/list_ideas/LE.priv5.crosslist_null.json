@@ -1,0 +1,65 @@
+{
+ "id": "LE.priv5.crosslist_null",
+ "kind": "computed",
+ "statement": "Across the 31 lists, design-level privacy loss does not predict the misreporting signals in the counts: Spearman of ceiling exposure f(J) with eps_min -0.01 (p 0.94), of the largest interior LR with eps_min 0.01 (p 0.94); the agent's wider set of pairs (including exposed share and excess zeros) gave all |rho| <= 0.12, p >= 0.52. With 31 lists, no truth beyond Mississippi and mechanically weak signals the test has no power; dead as a test.",
+ "plain": "More revealing list designs do not show more signs of misreporting across studies, but the test could not have shown much.",
+ "scope": "31 lists, three pairs share control arms; plug-in",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks r1a_engine_checks.py (PRIV5)",
+   "result": "as stated",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/r1a_engine_checks.py"
+  },
+  {
+   "type": "engine",
+   "where": "list-idea-agents/privacy/crosslist.py",
+   "result": "rerun 2026-12-13 on a copy (python3 -I); every number in the results json identical",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Blair, Coppock and Moor 2020 APSR meta-analysis (le-W3047349512)"
+  ],
+  "searched": "agent"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LT.design_effect_test"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W3047349512",
+     "ref": "R1"
+    }
+   ],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "PRIV5",
+  "files": [
+   "list-idea-agents/privacy/ideas.json",
+   "list-idea-agents/privacy/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

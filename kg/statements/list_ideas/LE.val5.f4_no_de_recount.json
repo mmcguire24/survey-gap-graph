@@ -1,0 +1,105 @@
+{
+ "id": "LE.val5.f4_no_de_recount",
+ "kind": "aggregate",
+ "statement": "On the 52-record graph F4|LA.no_design_effect counts 25 list entries. 11 entries (10 datasets; the 1991 NRPS list appears twice) reject no design effect from the counts alone (Blair-Imai test, or a difference in means outside [0, 1]: Egypt 1.472, Norway -0.078 and -0.039): le-W1935171624 L1, le-W2092564267 L1, le-W2954474928 L1, le-W2294293221 L1, le-W2913316735 L1, le-W4414058531 L1, L2, le-W4417478273 L1, le-W7216671835 L3, le-W7223667245 L1, le-W7223705709 L1. 9 further datasets (10 entries) reject it only jointly through validation, 2 only jointly through the admitters' placebo split (le-W2020103480 L2, L5), and 2 are not significant (le-W3014448506 L1, le-W4327605330 L5). Round 2 found 6 of 13 by counts alone at 40 records; on 52 records it is 10 distinct lists. Bootstrap (B=200) of the data-alone eps_min: KCG97_1 0.0169, q05 0.0023 (Tsai's GMS p = 0.022); RIS16 0.0306, q05 0.0148.",
+ "plain": "Ten distinct lists reject 'no design effect' from their counts alone; the lead stands.",
+ "values": {
+  "graph_entries": 25,
+  "counts_alone_entries": 11,
+  "counts_alone_datasets": 10,
+  "joint_validation_datasets": 9,
+  "joint_placebo": 2,
+  "not_significant": 2
+ },
+ "scope": "counts-alone rejections also arise from arm-differential nonstrategic error (LE.fp1.arm_differential_rescue)",
+ "depends_on": [
+  "LE.val1.de_test_is_de_only"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "graph",
+   "where": "fields/list_experiments/checks/claims/r2a/f4_recount.py",
+   "result": "reproduces 25 entries; reading table and bootstrap",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/f4_recount.py"
+  },
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/f4_recount.py --boot",
+   "result": "KCG97_1 q05 0.0023, share zero 0.03; RIS16 q05 0.0148",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/f4_recount.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "internal to the graph"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.no_design_effect",
+    "LT.design_effect_test",
+    "LT.validation",
+    "LT.placebo_split"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "L1"
+    },
+    {
+     "paper": "le-W1935171624",
+     "ref": "L1"
+    },
+    {
+     "paper": "le-W4414058531",
+     "ref": "L2"
+    },
+    {
+     "paper": "le-W2020103480",
+     "ref": "L2"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "VAL5 (F4 recount, 52 records)",
+  "files": [
+   "list-idea-agents/round2/validation/reclassification.json"
+  ],
+  "group": "r2a"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "KCG97_1",
+  "assumptions": [
+   [
+    "NoLiars"
+   ],
+   [
+    "NoFalseConfessions"
+   ]
+  ],
+  "expect": {
+   "eps_min": 0.0169
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

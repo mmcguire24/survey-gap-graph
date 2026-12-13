@@ -1,0 +1,93 @@
+{
+ "id": "LE.val2.ris16_truth_demand",
+ "kind": "computed",
+ "statement": "Mississippi 2011 personhood list (RIS16, NO coding, DiM 0.418) against the official NO share 0.653 in the sampled counties: liars alone (no design effect, no false confessions) cannot reach the truth (infeasible, the counts already refute no design effect), false confessions alone cannot either, an upward design effect cannot, and a design effect alone (no liars, no false confessions) needs at least 5.90% of respondents to move their control answer, all deflation, against 3.06% for the counts alone.",
+ "plain": "The Mississippi gap can be closed by a design effect of about 6% but not by liars alone.",
+ "values": {
+  "dim": 0.418,
+  "truth": 0.653,
+  "eps_min_data": 0.0306,
+  "eps_min_with_truth": 0.059
+ },
+ "scope": "population plug-in; truth is the county aggregate (sampling not modelled)",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/val_checks.py",
+   "result": "eps 0.0590 with truth, 0.0306 without; liars-only, FC-only, upward-DE infeasible; reproduces round 2",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/val_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Rosenfeld, Imai and Shapiro 2016 (validation, no assumption frontier)"
+  ],
+  "searched": "round-2 web and OpenAlex search; my OpenAlex/web search 2026-12-13 found nothing mapping validation gaps to violation sets"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect",
+   "A.external_known"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LT.validation",
+    "LA.bounded_design_effect",
+    "LA.auxiliary_known"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W1935171624",
+     "ref": "L1"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "VAL2",
+  "files": [
+   "list-idea-agents/round2/validation/ideas.json",
+   "list-idea-agents/round2/validation/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "RIS16",
+  "assumptions": [
+   [
+    "NoLiars"
+   ],
+   [
+    "NoFalseConfessions"
+   ],
+   [
+    "PrevalenceAtLeast",
+    0.653
+   ],
+   [
+    "PrevalenceAtMost",
+    0.653
+   ]
+  ],
+  "expect": {
+   "eps_min": 0.059
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

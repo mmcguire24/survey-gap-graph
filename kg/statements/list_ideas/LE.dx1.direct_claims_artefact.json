@@ -1,0 +1,78 @@
+{
+ "id": "LE.dx1.direct_claims_artefact",
+ "kind": "challenge",
+ "statement": "DX1's headline 'list beats direct question is the most fragile class (median RV 0.022; ACCG15_2, ACCG15_5, ACCG15_4 fall at 0.24%, 0.47%, 0.87%)' is an artefact: for those three RV_any = (DiM - c)/(J+1) exactly (one respondent who moves by J and falsely confesses shifts the mean by J+1), and the gaps are statistically zero (z = 0.19, 0.32, 0.60 with the direct rate fixed), so no one could have claimed them. Only IPG15 and CRAN_mexico have z > 1.96 (RV 0.060 and 0.078, 1.7 and 2.4 times gap/(J+1)); CRAN_mis z 1.25 (RV 0.036). Report gap/(J+1) and the z of the gap beside RV.",
+ "plain": "The 'fragile' list-versus-direct claims are just tiny, non-significant gaps rescaled.",
+ "values": {
+  "RV_ACCG15_2": 0.0024,
+  "RV_ACCG15_4": 0.0087,
+  "RV_ACCG15_5": 0.0047,
+  "z_gap_max_ACCG": 0.6
+ },
+ "scope": "6 lists with a direct-question rate below DiM (IPG15, CRAN_mexico, CRAN_mis, ACCG15_2, _4, _5)",
+ "depends_on": [
+  "LE.dx1.fragility_lp"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "refuter",
+   "where": "refute-contrasts/NOTES.md (DX1), r2_dx1_dx3_est2.py re-run 2026-12-13",
+   "result": "ratios 1.00 for ACCG15_2/4/5",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "checks dx_checks.out",
+   "result": "RV_any and gap/(J+1) equal to 4 places; z 0.19, 0.60, 0.32",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/dx_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not searched (a check of an in-house claim)"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.paired_direct",
+    "LQ.sensitivity_bias",
+    "LA.bounded_design_effect"
+   ],
+   "cards": [
+    "LE-C1"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W3047349512",
+     "ref": "R1"
+    },
+    {
+     "paper": "le-W3047349512",
+     "ref": "R6"
+    }
+   ]
+  }
+ },
+ "source": {
+  "idea": "DX1",
+  "files": [
+   "list-idea-agents/diagnostics/ideas.json",
+   "list-idea-agents/diagnostics/NOTES.md",
+   "list-idea-agents/refute-contrasts/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

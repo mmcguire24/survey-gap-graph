@@ -1,0 +1,77 @@
+{
+ "id": "LE.est1.pair_contrast_bounds",
+ "kind": "computed",
+ "statement": "Differenced separate bounds at eps = 0.05, no liars, no false confessions: KCG97_2 - KCG97_1 [0.183, 0.590], MPY14_1 - MPY14_2 [-0.182, 0.243], AALL1 - AALL2 [-0.219, 0.425]. The sign of the contrast survives a per-item design effect up to eps 0.0865 (KCG97), 0.0187 (AALL) and only in (0.0057, 0.0074] for MPY14 (MPY14_1 is refuted below eps 0.0057). A single experiment-wide budget P(y1A != y0 or y1B != y0) <= eps raises the breakdown to 0.144, 0.013 and 0.035 (close to Delta/J). With liars, at eps 0.05: KCG97 stays signed for kappa above the 0.05 search cap at every liar cap; MPY14 needs kappa < 0.013 and a liar rate common to both items (no sign with independent caps >= 0.1); AALL needs kappa < 0.035 with a common rate, 0.023 with caps 0.1, none with caps 0.25.",
+ "plain": "The published KCG97 contrast is robust; the MPY14 and AALL contrasts need nearly identical misreporting on the two items.",
+ "values": {
+  "KCG97_lower": 0.183,
+  "KCG97_upper": 0.59,
+  "sign_breakdown_eps_KCG97": 0.0865,
+  "sign_breakdown_eps_AALL": 0.0187,
+  "union_breakdown_KCG97": 0.144
+ },
+ "scope": "KCG97, MPY14, AALL pairs; plug-in; contrast estimand piA - piB",
+ "depends_on": [
+  "LE.est1.gluing",
+  "LE.est1.kappa_star_closed_form"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks est_checks.out (a,b)",
+   "result": "bounds and eps breakdowns reproduced; MPY14 checked by hand at eps 0.0058-0.008",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/est_checks.py"
+  },
+  {
+   "type": "reanalysis",
+   "where": "estimands/e1_shared_control.py, e1b_differential.py re-run 2026-12-13",
+   "result": "union [0.283, 0.526] KCG97, breakdowns 0.1442/0.0131/0.035; kappa* with liars as stated",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Kuklinski, Cobb and Gilens 1997 (report such contrasts under standard assumptions)"
+  ],
+  "searched": "idea agent web, 2026-12-13"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.multi_sensitive",
+    "LA.bounded_design_effect",
+    "LA.bounded_liars"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "L1"
+    },
+    {
+     "paper": "le-W2092564267",
+     "ref": "L2"
+    }
+   ]
+  }
+ },
+ "source": {
+  "idea": "EST1",
+  "files": [
+   "list-idea-agents/estimands/ideas.json",
+   "list-idea-agents/estimands/NOTES.md",
+   "list-idea-agents/refute-contrasts/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

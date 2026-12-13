@@ -1,0 +1,57 @@
+{
+ "id": "LE.lead.randomization_cellwise",
+ "kind": "conjecture",
+ "statement": "Rejection 'textbook (conditional randomization)': relaxing randomization to randomization given covariates composes with any other relaxation by applying the result within covariate cells and averaging.",
+ "plain": "Claim that conditional randomization composes by cell-wise averaging for every relaxation.",
+ "status": "refuted",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "two lists as two covariate cells of weight 1/2, every pair of the 31 lists",
+   "result": "true for cell-wise restrictions and for a prevalence-proportional liar cap (gap 0 at delta 0.1), false for a design-effect cap on the pooled population: averaging per-cell bounds is too narrow by up to 0.064",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_engine.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.randomization_conditional"
+   ],
+   "leads": [
+    "F1|LQ.prevalence|liars+randomization",
+    "F1|LQ.prevalence|randomization+response_error",
+    "F1|LQ.prevalence|design_effect+randomization",
+    "F1|LQ.coefficients|design_effect+randomization",
+    "F1|LQ.subgroup_prevalence|design_effect+randomization",
+    "F1|LQ.coefficients|liars+randomization",
+    "F1|LQ.subgroup_prevalence|liars+randomization"
+   ]
+  }
+ },
+ "source": {
+  "idea": "rejected lead: randomization",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "fields/list_experiments/gapcards/cards.json"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

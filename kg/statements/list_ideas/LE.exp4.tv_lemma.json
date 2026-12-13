@@ -1,0 +1,64 @@
+{
+ "id": "LE.exp4.tv_lemma",
+ "kind": "theorem",
+ "statement": "With no liars, the smallest share of respondents who are design-effect movers or false confessors (union) such that prevalence 0 fits the data equals TV(q0, q1) (control pmf padded with 0 at J+1): any coupling's off-diagonal mass is realised by moving y1 or by a false confession at y1 = J, and the minimum over couplings is TV. With design-effect movers only, prevalence 0 is never reachable in a bounded list (the J+1 cell).",
+ "plain": "How much misreporting is needed to explain away a list result entirely is the total variation distance between the arms.",
+ "scope": "bounded standard lists, population; no liars",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "exp4_tv_lemma.py (independent engine check)",
+   "result": "32 of 32 lists: max |LP - TV| = 5.6e-17; design-effect-only fragility infinite on 32 of 32",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2b/exp4_tv_lemma.py"
+  },
+  {
+   "type": "engine",
+   "where": "list-idea-agents/round2/expand/x4_unbounded.py",
+   "result": "agent's check on 26 lists to 6e-17; re-run identical",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "coupling characterisation of total variation (standard)",
+   "round 1 DX1 (union existence fragility, computed by LP)"
+  ],
+  "searched": "expand agent; standard lemma"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.prevalence",
+    "LA.no_liars",
+    "LA.bounded_design_effect"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "EXP4",
+  "files": [
+   "list-idea-agents/round2/expand/NOTES.md",
+   "list-idea-agents/round2/expand/ideas.json",
+   "list-idea-agents/round2/expand/x4_unbounded.py"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

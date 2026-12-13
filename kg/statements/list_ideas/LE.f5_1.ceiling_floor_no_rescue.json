@@ -1,0 +1,85 @@
+{
+ "id": "LE.f5_1.ceiling_floor_no_rescue",
+ "kind": "computed",
+ "statement": "Confirms le-W2092564267 R8: with no design effect, liars allowed only at the ceiling and floor rescue 0 of the 15 lists that refute Blair-Imai, and on the 17 others the sharp lower bound equals the difference in means.",
+ "plain": "Ceiling and floor liars never fix a failed list; they only raise the upper bound.",
+ "scope": "",
+ "depends_on": [
+  "LE.val1.liars_untestable"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/c_r8_ceiling_floor.py",
+   "result": "CF infeasible 15, lower != DiM 0",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/c_r8_ceiling_floor.py"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Blair and Imai 2012 R8 (sharp ceiling/floor bounds, lower = DiM)"
+  ],
+  "searched": "refute-error read BI 2012"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.ceiling_floor_liars_only",
+    "LQ.prevalence"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R8"
+    }
+   ],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "F5-1",
+  "files": [
+   "list-idea-agents/round2/f5-claims/ideas.json",
+   "list-idea-agents/round2/f5-claims/NOTES.md",
+   "list-idea-agents/round2/refute-error/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "RIS16",
+  "assumptions": [
+   [
+    "NoDesignEffect"
+   ],
+   [
+    "LiarsOnlyAt",
+    [
+     0,
+     4
+    ]
+   ],
+   [
+    "NoFalseConfessions"
+   ]
+  ],
+  "expect": {
+   "refuted": true
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

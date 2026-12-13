@@ -1,0 +1,59 @@
+{
+ "id": "LE.priv3.variance_minimal_design",
+ "kind": "computed",
+ "statement": "Among control pmfs with interior LR <= e^eps and f(J) <= delta, the one minimising Var(Y0) (difference-in-means variance) is a geometric tail above a single mode (Var concave in f, LP at each fixed mean). Example J = 4, e^eps = 3, delta = 0.05: min Var(Y0) 0.55, SE at N = 1000 and pi 0.2: list 0.0502, one-sided RR 0.0237, Warner 0.0302.",
+ "plain": "The lowest-variance design at a given privacy level has a geometric shape.",
+ "scope": "Difference in means; no liars",
+ "depends_on": [
+  "LE.priv3.geometric_optimum"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "list-idea-agents/privacy/frontier.py",
+   "result": "rerun 2026-12-13 on a copy (python3 -I); every number in the results json identical",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/refute-PRIV3/check.py min_var_dim",
+   "result": "independent LP gives the same frontier designs",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [],
+  "searched": "see LE.priv3.posterior_privacy_known"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LX.dim"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "PRIV3",
+  "files": [
+   "list-idea-agents/privacy/ideas.json",
+   "list-idea-agents/privacy/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

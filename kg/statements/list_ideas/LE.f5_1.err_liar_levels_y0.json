@@ -1,0 +1,90 @@
+{
+ "id": "LE.f5_1.err_liar_levels_y0",
+ "kind": "challenge",
+ "statement": "Graph error (profile.json): the liar levels are written relative to the control-arm count Y(0), so they also restrict the design effect. LA.no_liars 'R(t) = Y(0) + Z for every respondent' forces no design effect; then le-W2092564267 R9, which assumes LA.monotone_design_effect together with LA.no_liars, is contradictory as written, and the cell (no liars, bounded design effect) is empty. LA.one_sided_liars 'R(t) <= Y(0) + Z, and R(t) = Y(0) when Z = 0' forbids any design effect among non-holders and any upward one among holders. LA.bounded_liars 'P(R(t) != Y(0) + Z) <= lambda' counts design-effect movers as liars: a liar-free population with 5% one-item deflation (Y0 ~ Bin(4, .5)) has P(R(t) != Y(0) + Z) = 0.047. On RIS16 the engine's no liars (relative to the treatment-arm control count y1) with a 5% design effect gives [0.3939, 0.6184], while no liars as the profile writes it admits no design effect and is refuted. Fix: write liar levels relative to the treatment-arm control count Y_t(0) (engine y1): no liars R(t) = Y_t(0) + Z; one-sided R(t) - Y_t(0) <= Z; bounded P(R(t) - Y_t(0) != Z) <= lambda. The implies chain itself is right.",
+ "plain": "The profile's definition of 'no liars' also forbids any design effect.",
+ "scope": "",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/graph_errors.py",
+   "result": "E4 numbers",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/graph_errors.py"
+  },
+  {
+   "type": "proof",
+   "where": "hand",
+   "result": "R(t) = Y(0) + Z with R(t) = Y_t(0) + Z implies Y_t(0) = Y(0)",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "graph correction"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.no_liars",
+    "LA.one_sided_liars",
+    "LA.bounded_liars",
+    "LA.monotone_design_effect"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R9"
+    }
+   ],
+   "leads": [
+    "F5|le-W2092564267|R9"
+   ]
+  }
+ },
+ "source": {
+  "idea": "F5-1 / VAL5 (graph errors)",
+  "files": [
+   "list-idea-agents/round2/f5-claims/NOTES.md",
+   "list-idea-agents/round2/validation/NOTES.md",
+   "fields/list_experiments/profile.json"
+  ],
+  "group": "r2a"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "RIS16",
+  "assumptions": [
+   [
+    "NoLiars"
+   ],
+   [
+    "DesignEffectTV",
+    0.05
+   ],
+   [
+    "NoFalseConfessions"
+   ]
+  ],
+  "expect": {
+   "lower": 0.3939,
+   "upper": 0.6184
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

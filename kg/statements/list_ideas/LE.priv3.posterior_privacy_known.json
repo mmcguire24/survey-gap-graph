@@ -1,0 +1,58 @@
+{
+ "id": "LE.priv3.posterior_privacy_known",
+ "kind": "fact",
+ "statement": "Known: posterior-based privacy measures for item count designs exist. Kowalczyk, Niemiro and Wieczorkowski (JSSAM 2021) define the degree of privacy protection P(Z = 1 | Y = y) for count/continuous control variables and note a variance-privacy trade-off; Jaworski and Zielinski (arXiv 2410.14301, 2024) choose a Poisson lambda so the posterior is at most tau with probability at least delta. Quantifying a list's privacy by the posterior is not new; the LR-based (eps, delta) view for finite J-item lists, delta_min and the equal-privacy RR comparison were not found.",
+ "plain": "Measuring how much a list answer reveals is already in the item count literature; the differential-privacy framing is not.",
+ "scope": "Literature",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/refute-PRIV3/NOTES.md section 2",
+   "result": "read the 2025 slides and the arXiv abstract",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "literature",
+   "where": "OpenAlex W4206416426 (JSSAM 2021)",
+   "result": "exists; the arXiv paper is not in OpenAlex (not checked further)",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Kowalczyk, Niemiro and Wieczorkowski 2021 JSSAM doi 10.1093/jssam/smab043",
+   "Jaworski and Zielinski 2024 arXiv 2410.14301"
+  ],
+  "searched": "OpenAlex resolve_references and semantic search, web search, 2026-12-13 (short search)"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "PRIV3",
+  "files": [
+   "list-idea-agents/privacy/ideas.json",
+   "list-idea-agents/privacy/NOTES.md",
+   "list-idea-agents/refute-PRIV3/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

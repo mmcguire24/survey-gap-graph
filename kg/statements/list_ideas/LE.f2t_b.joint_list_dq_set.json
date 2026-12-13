@@ -1,0 +1,74 @@
+{
+ "id": "LE.f2t_b.joint_list_dq_set",
+ "kind": "computed",
+ "statement": "Types (y0, y1, z, w, d) with the joint (direct answer, count) table in each arm, a one-sided direct question (d = 1 implies z = 1), two-sided list misreporting capped at lam, no design effect. London 2017 (all, n 3189, not voting): at lam 0.07 the list alone gives [0.109, 0.249], the intersection with P(admit) [0.124, 0.249], the joint table [0.158, 0.249] (27% narrower than the intersection). In the validated subsample the joint table refutes eps = 0 at lam 0.07 (eps_min 0.0008). Generally the sharp set is close to [max(P(admit), L_list), U_list]: the direct question buys the lower bound.",
+ "plain": "Asking the direct question too mostly raises the lower bound to the admitted share; the joint table adds a little.",
+ "values": {
+  "london_all_joint_lower": 0.158,
+  "london_all_upper": 0.249,
+  "intersection_lower": 0.124
+ },
+ "scope": "London 2017 list with a post-election direct question in both arms; population plug-in; P(y|d,arm) reweighted to pooled P(d); no design effect",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "list-idea-agents/round2/f2-transfer/scripts/b_direct.py",
+   "result": "re-run 2026-12-13 on a copy: results JSON identical",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Kuhn and Vivyan 2021 (pose the question)",
+   "Aronow, Coppock, Crawford and Green 2015",
+   "Eady 2017 (parametric)"
+  ],
+  "searched": "f2-transfer (web, OpenAlex); web search 2026-12-13 'nonparametric sharp bounds prevalence list experiment combined with direct question misreporting': Aronow et al. 2015, Li 2019; no joint nonparametric sharp set found"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.prevalence",
+    "LD.paired_direct",
+    "LA.dq_no_false_admission",
+    "LA.no_design_effect",
+    "LX.bounds"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W3156234285",
+     "ref": "Q1"
+    }
+   ],
+   "leads": [
+    "F4|LA.dq_list_consistency",
+    "F2|design|LD.paired_direct|LQ.prevalence|response_error=none"
+   ]
+  }
+ },
+ "source": {
+  "idea": "F2T-B",
+  "files": [
+   "list-idea-agents/round2/f2-transfer/NOTES.md",
+   "list-idea-agents/round2/f2-transfer/ideas.json",
+   "list-idea-agents/round2/f2-transfer/scripts/b_direct.py",
+   "list-idea-agents/round2/f2-transfer/results/b_direct_output.txt"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

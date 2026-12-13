@@ -1,0 +1,61 @@
+{
+ "id": "LE.engine.validation",
+ "kind": "computed",
+ "statement": "bounds/validate.py recomputes, with the generic LP only, every column of the M15 joint-bound replication summary for the 32 entries in bounds/data/lists.json: difference in means, eps_min, lower bounds at eps_min and eps 0.025 to 0.2, design-effect breakdown points (c = 0.05, 0.1, 0.2), one-signed eps_min and lower bounds, false-confession breakdown, the remaining summary columns, and Li's bounds and lambda on the 17 lists where his model fits. All agree to the CSV's 4 places (rerun 2026-12-13, 2 s); the 12 unit tests pass.",
+ "plain": "The engine reproduces the earlier replication's numbers exactly.",
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "python bounds/validate.py; python -m unittest discover -s bounds/tests",
+   "result": "all columns agree; 12 tests OK",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [
+   "M15 replication summary (bounds/data/m15_summary.csv)"
+  ],
+  "field": {
+   "setup": [
+    "LX.bounds"
+   ]
+  }
+ },
+ "source": {
+  "idea": "bounds engine",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "bounds/validate.py",
+   "bounds/README.md"
+  ],
+  "group": "core"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "RIS16",
+  "assumptions": [],
+  "expect": {
+   "eps_min": 0.0306
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

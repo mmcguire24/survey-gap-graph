@@ -1,0 +1,73 @@
+{
+ "id": "LE.priv2.amj14_noliar_bounds",
+ "kind": "computed",
+ "statement": "AMJ14_1: eps_min = 0.0501 with no liars and no false confessions; the no-liar sharp prevalence set at eps_min is [0.038, 0.110]. RIS16: eps_min 0.0306, set [0.449, 0.541]. (These are the unstructured design-effect baselines DES/PRIV2 compares the floor-seeker model against.)",
+ "plain": "Baseline robust intervals at the smallest design effect that fits two lists.",
+ "values": {
+  "eps_min": 0.0501
+ },
+ "scope": "Plug-in population bounds",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks r1a_engine_checks.py (PRIV2)",
+   "result": "as stated",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/r1a_engine_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "engine output"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LQ.prevalence",
+    "LA.bounded_design_effect",
+    "LA.no_liars"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "PRIV2",
+  "files": [
+   "list-idea-agents/privacy/ideas.json",
+   "list-idea-agents/privacy/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "AMJ14_1",
+  "assumptions": [
+   [
+    "NoLiars"
+   ],
+   [
+    "NoFalseConfessions"
+   ]
+  ],
+  "expect": {
+   "eps_min": 0.0501
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

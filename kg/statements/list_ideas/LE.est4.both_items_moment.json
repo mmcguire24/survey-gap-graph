@@ -1,0 +1,73 @@
+{
+ "id": "LE.est4.both_items_moment",
+ "kind": "theorem",
+ "statement": "Two sensitive items A and B: two lists sharing a control arm leave P(zA = zB = 1) at its Frechet bounds (gluing). A fourth arm with both items point-identifies it under no design effect, no liars and no false confessions: P(both) = (E[Y_AB^2] - E[Y_A^2] - E[Y_B^2] + E[Y_0^2]) / 2 (expand (y0 + zA + zB)^2; needs no independence of y0 and the traits). Under a design effect common to the treated arms the formula is off by (E[y0^2] - E[y1^2]) / 2: +0.046 for 3% one-item deflation in a J=4 Bin(4,.5) check (agent: +0.029 in its DGP).",
+ "plain": "Adding an arm with both sensitive items gives their joint prevalence by a simple formula, if nothing else goes wrong.",
+ "scope": "four arms (control, A, B, AB); population",
+ "depends_on": [
+  "LE.est1.gluing"
+ ],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "this statement; checks est_checks.out (EST4)",
+   "result": "formula exact at eps 0; error equals (E[y0^2]-E[y1^2])/2 at 3% deflation",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/est_checks.py"
+  },
+  {
+   "type": "reanalysis",
+   "where": "estimands/e4_joint_traits.py re-run",
+   "result": "SIM rho .6: D4 P(both) [0.166, 0.166] = truth",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Tamhane 1981, JASA; Christofides 2005, Metrika (multi-attribute randomized response)",
+   "Blair and Imai 2012 R1 (several sensitive items, item by item)"
+  ],
+  "searched": "idea agent (OpenAlex budget ran out); web search 'list experiment two sensitive items joint prevalence' 2026-12-13: nothing found"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.multi_sensitive",
+    "LQ.joint_prevalence",
+    "LA.no_design_effect",
+    "LA.no_liars"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R1"
+    }
+   ],
+   "leads": [
+    "F2|estimand|LD.standard|LQ.joint_prevalence|design_effect=LA.monotone_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "EST4",
+  "files": [
+   "list-idea-agents/estimands/ideas.json",
+   "list-idea-agents/estimands/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

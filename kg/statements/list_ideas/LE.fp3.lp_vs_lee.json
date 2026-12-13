@@ -1,0 +1,79 @@
+{
+ "id": "LE.fp3.lp_vs_lee",
+ "kind": "computed",
+ "statement": "For prevalence among always-responders under monotone treated-arm breakoff of exact share r, no design effect and no liars, the sharp type-LP interval is a median 0.851, 0.754 and 0.700 of the width of Lee (2009) trimming bounds at r = 0.02, 0.05, 0.10 on the 17 lists consistent with Blair-Imai, and Lee's interval contains the LP interval on all 17. The containment is implied (the LP model implies Lee's assumptions), and the LP equals Lee trimming plus the Blair-Imai CDF order constraints F1(y) <= G(y) <= F1(y+1) exactly (refuter R2, to 1e-15), so a closed form exists.",
+ "plain": "A list-aware version of Lee bounds is 15-30% narrower and equals Lee plus the list's count-order constraints.",
+ "values": {
+  "ratio_r02": 0.851,
+  "ratio_r05": 0.754,
+  "ratio_r10": 0.7
+ },
+ "scope": "17 Blair-Imai-consistent engine lists, population plug-in, monotone breakoff, no design effect, no liars",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "fp3_breakoff.py: Lee computed independently by trimming the control pmf",
+   "result": "0.851 / 0.754 / 0.700, containment on 17/17, reproduced",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2b/fp3_breakoff.py"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-breakoff/r2_lee_fair.py",
+   "result": "2-constraint LP over G reproduces the type LP to 1e-15 (not re-run)",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Lee 2009",
+   "Imai 2008 (sharp bounds under truncation by death)",
+   "Semenova 2025 (generalized Lee)",
+   "Okamoto 2025 (Lee under stochastic monotonicity)"
+  ],
+  "searched": "FP3 agent and refute-breakoff (web, OpenAlex); plus web search 2026-12-13 'list experiment item count technique differential nonresponse attrition between arms bounds Lee trimming': no list-specific result"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_design_effect",
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.prevalence",
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LX.bounds"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": [
+    "F1|LQ.prevalence|liars+randomization"
+   ]
+  }
+ },
+ "source": {
+  "idea": "FP3",
+  "files": [
+   "list-idea-agents/round2/f1-pairs/NOTES.md",
+   "list-idea-agents/round2/f1-pairs/ideas.json",
+   "list-idea-agents/round2/f1-pairs/e3_attrition.py",
+   "list-idea-agents/round2/f1-pairs/e3b_lee.py",
+   "list-idea-agents/round2/refute-breakoff/NOTES.md",
+   "list-idea-agents/round2/refute-breakoff/r2_lee_fair.py"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

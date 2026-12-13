@@ -1,0 +1,70 @@
+{
+ "id": "LE.est1.gluing",
+ "kind": "theorem",
+ "statement": "Two lists A and B that share a control arm: if every assumption involves one arm's variables and y0 only (per-item design-effect TV or mean budgets, liar or false-confession caps global or per stratum within one item), the identified set of (piA, piB) is the product of the two marginal sets, because the coupling P_A(.|y0) P_B(.|y0) q0(y0) is feasible for the joint model. So the sharp bound on piA - piB equals [min piA - max piB, max piA - min piB] and the shared control arm adds nothing. Cross-arm restrictions are needed to tighten, and some do not help (a pooled liar or false-confession cap on top of per-item caps, or 'same liars on both items', changed nothing on any pair tried).",
+ "plain": "Sharing a control group does not help bound the difference between two sensitive items unless you assume something that links the items.",
+ "scope": "two lists sharing a control arm (KCG97, MPY14, AALL); any one-arm assumption set",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "refute-contrasts/NOTES.md (EST1)",
+   "result": "coupling argument checked step by step",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "refute-contrasts/r1_est1_gluing.py",
+   "result": "45 cells (3 real pairs, 6 random DGPs x 5 assumption sets): max gap 3.1e-15; re-run 2026-12-13, same output",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "checks est_checks.out (d)",
+   "result": "own two-arm LP equals differenced bounds on 9 cells (gap < 4e-16)",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/est_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Frechet/coupling arguments standard in partial identification",
+   "Riambau and Ostwald 2021, PSRM (placebo statements cancel a common design effect, no bounds)"
+  ],
+  "searched": "idea agent web, 2026-12-13; OpenAlex semantic 'list experiment difference between two sensitive items bounds' 2026-12-13: Glynn 2013, Ahlquist 2018 only; no bound result found"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.multi_sensitive",
+    "LA.bounded_design_effect",
+    "LA.bounded_liars"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R1"
+    }
+   ]
+  }
+ },
+ "source": {
+  "idea": "EST1",
+  "files": [
+   "list-idea-agents/estimands/ideas.json",
+   "list-idea-agents/estimands/NOTES.md",
+   "list-idea-agents/refute-contrasts/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

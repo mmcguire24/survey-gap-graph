@@ -1,0 +1,29 @@
+== EST1 (a,b,c): differenced separate bounds, no liars, no false confessions
+  KCG97_2-KCG97_1: Delta=0.4269  eps0.05 separate [0.183,0.590]  sign breakdown eps=0.0865  kappa*=Delta/J=0.1423
+  MPY14_1-MPY14_2: Delta=0.0393  eps0.05 separate [-0.182,0.243]  sign breakdown eps=0.0000  kappa*=Delta/J=0.0131
+  AALL1-AALL2: Delta=0.1403  eps0.05 separate [-0.219,0.425]  sign breakdown eps=0.0187  kappa*=Delta/J=0.0351
+== EST1 (d): gluing, joint LP vs differenced separate bounds
+  KCG97_2-KCG97_1 eps=0.025: joint [0.3076,0.5013] separate [0.3076,0.5013]  max gap 1.1e-16
+  KCG97_2-KCG97_1 eps=0.05: joint [0.1826,0.5903] separate [0.1826,0.5903]  max gap 1.7e-16
+  KCG97_2-KCG97_1 eps=0.1: joint [-0.0575,0.7403] separate [-0.0575,0.7403]  max gap 1.1e-16
+  MPY14_1-MPY14_2 eps=0.025: joint [-0.0823,0.1430] separate [-0.0823,0.1430]  max gap 1.1e-16
+  MPY14_1-MPY14_2 eps=0.05: joint [-0.1823,0.2430] separate [-0.1823,0.2430]  max gap 1.4e-16
+  MPY14_1-MPY14_2 eps=0.1: joint [-0.3823,0.4430] separate [-0.3823,0.4430]  max gap 5.6e-17
+  AALL1-AALL2 eps=0.025: joint [-0.0438,0.3089] separate [-0.0438,0.3089]  max gap 2.8e-16
+  AALL1-AALL2 eps=0.05: joint [-0.2188,0.4246] separate [-0.2188,0.4246]  max gap 3.9e-16
+  AALL1-AALL2 eps=0.1: joint [-0.4562,0.6023] separate [-0.4562,0.6023]  max gap 1.1e-16
+== EST2: kappa_m* = |DiM_0 - DiM_1| and DiM ratios for the six illustrative pairs
+  KCG97_2/KCG97_1: DiM 0.4947 vs 0.0678  |diff|=0.4269  ratio=7.297  shared control arm=True
+  MPY14_1/MPY14_2: DiM 0.4677 vs 0.4284  |diff|=0.0393  ratio=1.092  shared control arm=True
+  AALL1/AALL2: DiM 0.3631 vs 0.2229  |diff|=0.1403  ratio=1.629  shared control arm=True
+  LPS16_1/LPS16_2: DiM 0.3981 vs 0.3220  |diff|=0.0761  ratio=1.236  shared control arm=False
+  MGJ15_1/MGJ15_2: DiM 0.1825 vs 0.1996  |diff|=0.0170  ratio=0.915  shared control arm=False
+  FGMR16_1/FGMR16_2: DiM 0.2116 vs 0.2037  |diff|=0.0079  ratio=1.039  shared control arm=False
+== EST3 refuter check: admitters who hide the item on the list
+  admitter list-liar rate r=0.00: true S=0.200, admitter-calibrated S_hat=0.200 (bias +0.000), ACCG S=0.200
+  admitter list-liar rate r=0.05: true S=0.200, admitter-calibrated S_hat=0.240 (bias +0.040), ACCG S=0.200
+  admitter list-liar rate r=0.10: true S=0.200, admitter-calibrated S_hat=0.280 (bias +0.080), ACCG S=0.200
+  admitter list-liar rate r=0.20: true S=0.200, admitter-calibrated S_hat=0.360 (bias +0.160), ACCG S=0.200
+== EST4: second-moment formula for P(both) (independent items, binomial controls)
+  common one-item deflation share 0.00: moment P(both)=0.2547 truth=0.2547 error=-0.0000  (E[y0^2]-E[y1^2])/2=+0.0000
+  common one-item deflation share 0.03: moment P(both)=0.3006 truth=0.2547 error=+0.0459  (E[y0^2]-E[y1^2])/2=+0.0459

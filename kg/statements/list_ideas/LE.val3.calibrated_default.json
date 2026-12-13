@@ -1,0 +1,60 @@
+{
+ "id": "LE.val3.calibrated_default",
+ "kind": "conjecture",
+ "statement": "Proposal (benchmarking imported from omitted-variable sensitivity analysis): report list bounds by default at the violation sizes that known-truth lists demanded. With a design effect alone at the Mississippi demand (eps 0.06, no liars, no false confessions) the median bound width over the 32 lists is 0.298 and the lower bound stays above 0.02 in 30 of 32 lists. Weak: calibrated on one two-sided truth (Mississippi) plus two near-zero lists, validation studies are published selectively, and liars cannot be calibrated from counts (LE.val1.liars_untestable).",
+ "plain": "Use what validation studies needed as the default sensitivity range; too few validations yet.",
+ "values": {
+  "median_width_eps06": 0.298
+ },
+ "scope": "weak; joint (eps, delta) default region is held out",
+ "depends_on": [
+  "LE.val3.eps_min_distribution"
+ ],
+ "status": "open",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "/tmp check of frontier_width.py logic (not kept)",
+   "result": "eps 0.06 alone: median width 0.298, 30 of 32 lower > 0.02; reproduces round 2",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Cinelli and Hazlett 2020 (benchmarking)",
+   "Imbens 2003"
+  ],
+  "searched": "round 2 plus my web search 'list experiment sensitivity analysis calibrate design effect liars benchmark validation' (2026-12-13): Li 2019, Kuhn-Vivyan 2022, BCM 2020 only; not found"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.bounded_design_effect"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "VAL3",
+  "files": [
+   "list-idea-agents/round2/validation/ideas.json",
+   "list-idea-agents/round2/validation/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

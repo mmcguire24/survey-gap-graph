@@ -1,0 +1,47 @@
+{
+ "id": "LE.idea1.grain",
+ "kind": "computed",
+ "statement": "Encoding the 239 results in field terms gives 81 distinct assumption sets; projecting them to the broad vocabulary (kg/vocab.json) merges them into 62. The Doc's proposed grain test (count contributions that collapse to MEAS.sensitive plus A.truthful_reports) was not run as stated; this projection count is the nearest measure.",
+ "plain": "The broad vocabulary merges about a quarter of the field's distinct assumption sets.",
+ "values": {
+  "field_sets": 81,
+  "broad_sets": 62
+ },
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "fields/list_experiments/build/report.md, 'Grain check'; build.py rerun in a copy of the repo",
+   "result": "81 field sets, 62 after projection; reproduced by rebuilding in a copy of the repo",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [
+   "A.truthful_reports"
+  ],
+  "outside": [],
+  "field": {}
+ },
+ "source": {
+  "idea": "idea 1",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "fields/list_experiments/build/report.md"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

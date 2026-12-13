@@ -1,0 +1,63 @@
+{
+ "id": "LE.est2.group_contrast_bounds",
+ "kind": "computed",
+ "statement": "Sharp bounds on group differences and ratios on six within-study pairs used as illustrative groups: with group-specific liar caps the contrasts are not signed (AALL ratio [0.81, 3.26] at eps 0, delta 0.5, against the point 1.63 under a common rate); at eps 0.025 and delta 0.25 a common liar rate without the mean link signs only KCG97, and with the mean link every pair is signed (LPS16 difference [0.076, 0.101], ratio [1.18, 1.27]). Breakdowns kappa_m* = |DiM_0 - DiM_1|: KCG97 0.427, AALL 0.140, LPS16 0.076, MPY14 0.039, MGJ15 0.017, FGMR16 0.008. Caveat: KCG97, MPY14 and AALL share one control arm (two items in one sample, not independent groups), so 'common liar rate' there means common across items.",
+ "plain": "Group comparisons are signed only if misreporting is proportional and the design effect is common.",
+ "values": {
+  "kappa_m_star_KCG97": 0.427,
+  "kappa_m_star_FGMR16": 0.008
+ },
+ "scope": "six pairs of lists; plug-in; difference and ratio estimands",
+ "depends_on": [
+  "LE.est2.ratio_identity"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "estimands/e2_groups.py re-run 2026-12-13",
+   "result": "all quoted bounds reproduced",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "checks est_checks.out (EST2)",
+   "result": "kappa_m* values and shared-control flags",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/est_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Hatz and Randahl 2024, arXiv 2409.17195 (subgroup-varying sensitivity bias, additive only)"
+  ],
+  "searched": "idea agent + refuter web, 2026-12-13"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.bounded_design_effect",
+    "LA.bounded_liars"
+   ]
+  }
+ },
+ "source": {
+  "idea": "EST2",
+  "files": [
+   "list-idea-agents/estimands/ideas.json",
+   "list-idea-agents/estimands/NOTES.md",
+   "list-idea-agents/refute-contrasts/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

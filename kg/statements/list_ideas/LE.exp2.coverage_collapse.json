@@ -1,0 +1,87 @@
+{
+ "id": "LE.exp2.coverage_collapse",
+ "kind": "fact",
+ "statement": "A systematic per-study list bias b makes the nominal 95% random-effects interval cover the true pooled mean with probability Phi(1.96 - b/se) - Phi(-1.96 - b/se), with se ~ 1/sqrt(K); in EXP2's design (|N(1.5 pp, 1 pp)| deflation) the closed form gives 0.91, 0.82, 0.52, 0.09 at K = 10, 30, 100, 300 and the simulation 0.89, 0.81, 0.51, 0.10. LE-C1's check gives simulated 0.580 vs formula 0.584 (K 100, 1.5 pp) and 0.534 vs 0.527 (K 264, 1 pp); DL under-covers at K 30 (0.819 vs 0.839). Known as spurious precision.",
+ "plain": "More studies make a biased meta-analysis more confidently wrong.",
+ "scope": "normal approximation with known se; constant bias",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round2/expand/x2_meta.py",
+   "result": "re-run: identical (0.887, 0.807, 0.511, 0.100)",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "simulation",
+   "where": "fields/list_experiments/checks/le_c1_coverage.py",
+   "result": "re-run 2026-12-13: 0.819/0.839, 0.580/0.584, 0.939/0.950, 0.534/0.527, reproduced",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/le_c1_coverage.py"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-meta/r1_check.py",
+   "result": "closed form 0.907/0.818/0.520/0.089",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Egger et al. 1998 (spurious precision)",
+   "Turner, Spiegelhalter, Smith and Thompson 2009 JRSS-A (bias modelling in evidence synthesis)",
+   "Mathur and VanderWeele 2020 JASA; Mathur, multibiasmeta R package (severity of internal bias needed to attenuate to the null)",
+   "Manski 2019 NBER w25504 (meta-analysis with bounded study bias)"
+  ],
+  "searched": "web searches 2026-12-13: 'Mathur VanderWeele sensitivity analysis internal bias meta-analysis multibiasmeta' (found the multibiasmeta package and Mathur's internal-bias sensitivity papers); 'list experiment meta-analysis sensitivity bias design effect breakdown reanalysis Blair Coppock Moor 2020' (only BCM itself and arXiv 2409.17195); refute-meta's searches (Turner et al. 2009, Manski 2019, Mathur and VanderWeele 2020)"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.sensitivity_bias",
+    "LD.paired_direct",
+    "LA.bounded_design_effect",
+    "LA.randomization"
+   ],
+   "cards": [
+    "LE-C1"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W3047349512",
+     "ref": "R5"
+    },
+    {
+     "paper": "le-W3047349512",
+     "ref": "R4"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "EXP2",
+  "files": [
+   "list-idea-agents/round2/expand/NOTES.md",
+   "list-idea-agents/round2/expand/ideas.json",
+   "list-idea-agents/round2/expand/x2_meta.py",
+   "list-idea-agents/round2/refute-meta/NOTES.md",
+   "list-idea-agents/round2/refute-meta/r1_check.py"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

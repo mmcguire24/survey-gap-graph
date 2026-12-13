@@ -1,0 +1,70 @@
+{
+ "id": "LE.le_c1.duplicate_rows",
+ "kind": "data",
+ "statement": "In BCM 2020 appendix Table G.1 (vote buying, 19 rows), Kiewiet de Jonge (2015) rows 10 and 12 repeat Gonzalez-Ocantos et al. (2012) row 5 and (2015) row 6: same direct estimate, list estimate, list SE and N (0.024/0.243/0.072/995 and 0.038/0.219/0.064/993); row 10's direct SE is 0.005 vs 0.006 in row 5, so 'identical in every cell' (refute-meta) is off by one cell. Kiewiet de Jonge re-analyses the Gonzalez-Ocantos surveys. Both rows carry large S (-0.22 and -0.18). Kramon rows 17-18 and Bottkjaer rows 1-2 share samples (correlated errors, not modelled).",
+ "plain": "Two of the 19 vote-buying studies in the meta-analysis are the same surveys counted twice.",
+ "scope": "transcribed appendix G.1; to confirm against the ISPS D157 replication file",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "le_c1_bcm_breakdown.py (duplicate scan on direct, list, list_se, n)",
+   "result": "flags rows 10=5 and 12=6",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2b/le_c1_bcm_breakdown.py"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-meta/NOTES.md",
+   "result": "G.1 and G.6 checked cell by cell against BCM's appendix PDF",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [],
+  "searched": "web searches 2026-12-13: 'Mathur VanderWeele sensitivity analysis internal bias meta-analysis multibiasmeta' (found the multibiasmeta package and Mathur's internal-bias sensitivity papers); 'list experiment meta-analysis sensitivity bias design effect breakdown reanalysis Blair Coppock Moor 2020' (only BCM itself and arXiv 2409.17195); refute-meta's searches (Turner et al. 2009, Manski 2019, Mathur and VanderWeele 2020)"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.sensitivity_bias",
+    "LD.paired_direct"
+   ],
+   "cards": [
+    "LE-C1"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W3047349512",
+     "ref": "R5"
+    },
+    {
+     "paper": "le-W3047349512",
+     "ref": "R4"
+    }
+   ],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "LE-C1 reconciliation",
+  "files": [
+   "list-idea-agents/round2/expand/downloads/bcm2020/bcm_appendixG.csv (untrusted transcription, read as data)",
+   "list-idea-agents/round2/refute-meta/NOTES.md",
+   "list-idea-agents/round2/expand/NOTES.md"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

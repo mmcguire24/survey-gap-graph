@@ -1,0 +1,74 @@
+{
+ "id": "LE.fp3.breakoff_widening",
+ "kind": "computed",
+ "statement": "At each list's eps_min (design effect alone, no liars), allowing monotone treated-arm breakoff widens the sharp population prevalence interval by a median 0.076 (r <= 0.02, leaver types free), 0.058 (r <= 0.02, holders only) and 0.123 (r <= 0.05, holders only) over the 32 lists. In FP3's simulation with 8% holder breakoff the DiM is 0.283 against a population truth of 0.300 with eps_min 0, so the bias is silent; the LP covers the truth.",
+ "plain": "Each point of treated-arm breakoff widens the prevalence interval by about 3 points and biases the DiM without warning.",
+ "values": {
+  "widen_r02_free": 0.0758,
+  "widen_r02_holders": 0.058,
+  "widen_r05_holders": 0.1229
+ },
+ "scope": "32 engine lists at eps_min, population plug-in, monotone breakoff; no liars",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "fp3_breakoff.py",
+   "result": "0.0758 / 0.0580 / 0.1229 reproduced exactly",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2b/fp3_breakoff.py"
+  },
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round2/f1-pairs/e3c_sim.py",
+   "result": "DiM 0.283 vs 0.300 (not re-run)",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Lee 2009",
+   "Peytchev 2009 (breakoff)"
+  ],
+  "searched": "FP3 agent and refute-breakoff (web, OpenAlex); plus web search 2026-12-13 'list experiment item count technique differential nonresponse attrition between arms bounds Lee trimming': no list-specific result"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.prevalence",
+    "LA.randomization",
+    "LA.bounded_design_effect",
+    "LA.no_liars"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": [
+    "F1|LQ.prevalence|design_effect+randomization"
+   ]
+  }
+ },
+ "source": {
+  "idea": "FP3",
+  "files": [
+   "list-idea-agents/round2/f1-pairs/NOTES.md",
+   "list-idea-agents/round2/f1-pairs/ideas.json",
+   "list-idea-agents/round2/f1-pairs/e3_attrition.py",
+   "list-idea-agents/round2/f1-pairs/e3b_lee.py",
+   "list-idea-agents/round2/refute-breakoff/NOTES.md"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

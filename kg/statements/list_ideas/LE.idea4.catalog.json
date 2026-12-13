@@ -1,0 +1,48 @@
+{
+ "id": "LE.idea4.catalog",
+ "kind": "data",
+ "statement": "The reanalysis-ready catalog exists in part: 52 records hold 100 lists, 25 flagged as having public data (21 microdata, 3 count tables, 1 flagged public with form 'none'), plus the engine's 32 count entries (31 lists) in bounds/data/lists.json. The Doc's other seeds (the 264 census estimates, about 60 indexed datasets; the corpus has 70 dataset works) are not loaded as counts.",
+ "plain": "Count data are available for 31 engine lists and about 24 catalogued lists; the census estimates are not loaded.",
+ "values": {
+  "lists": 100,
+  "public_flagged": 25,
+  "engine_lists": 31
+ },
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "fields/list_experiments/records/*.json; bounds/data/lists.json; build/catalog.json",
+   "result": "counts",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_census.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {}
+ },
+ "source": {
+  "idea": "idea 4",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "fields/list_experiments/build/catalog.json",
+   "bounds/data/lists.json"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

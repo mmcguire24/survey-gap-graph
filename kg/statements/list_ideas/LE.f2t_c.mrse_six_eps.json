@@ -1,0 +1,63 @@
+{
+ "id": "LE.f2t_c.mrse_six_eps",
+ "kind": "computed",
+ "statement": "Outer randomized treatment on the list outcome, design effect allowed to differ across outer arms (each arm eps, no liars): the treatment-effect set is [L1 - U0, U1 - L0] and the minimum robustly signed effect has median 0.060 at eps 0.01 and 0.120 at eps 0.02 (range 0.055 to 0.160) over 27 lists with eps_min <= 0.02, about 6 eps; a global budget across two equal arms changes it by at most about 0.01.",
+ "plain": "An outer treatment's effect on a list outcome must exceed about six times the allowed design effect to be signed.",
+ "values": {
+  "median_eps01": 0.06,
+  "median_eps02": 0.12
+ },
+ "scope": "27 engine lists; arm 1 built from Blair-Imai shares; no liars",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "list-idea-agents/round2/f2-transfer/scripts/c_outer_treatment.py",
+   "result": "re-run 2026-12-13 on a copy: results JSON identical",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "round 1 EST2 (differential misreporting governs contrasts)",
+   "standard partial identification of a difference"
+  ],
+  "searched": "f2-transfer short search; not found for list experiments"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.treatment_effect",
+    "LA.bounded_design_effect",
+    "LA.no_liars"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": [
+    "F2|estimand|LD.standard|LQ.treatment_effect|control_model=none"
+   ]
+  }
+ },
+ "source": {
+  "idea": "F2T-C",
+  "files": [
+   "list-idea-agents/round2/f2-transfer/NOTES.md",
+   "list-idea-agents/round2/f2-transfer/ideas.json",
+   "list-idea-agents/round2/f2-transfer/scripts/c_outer_treatment.py"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

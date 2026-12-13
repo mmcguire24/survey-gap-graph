@@ -1,0 +1,72 @@
+{
+ "id": "LE.dx2.liars_untestable",
+ "kind": "theorem",
+ "statement": "From one standard list, liar and false-confession assumptions are untestable: the no-design-effect model (liars and false confessors free) is feasible iff the Blair-Imai model is, because a liar at y0 is observationally a truthful non-holder at y0 and a false confessor is a truthful holder at y0. So every rejection of the Blair-Imai inequalities is a rejection of 'no design effect'. Holds on all 32 lists.",
+ "plain": "A single list can only ever reject the no-design-effect assumption, never the no-liars one.",
+ "scope": "one standard list, population",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "this statement (swap argument, as in refute-contrasts/NOTES.md DX3)",
+   "result": "observational equivalence of types",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "checks dx_checks.out",
+   "result": "32 of 32 lists agree",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/dx_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Blair and Imai 2012 (the inequalities)",
+   "Hatz and Randahl 2024 (joint test confounds assumptions)"
+  ],
+  "searched": "idea agent OpenAlex, 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport",
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LT.design_effect_test",
+    "LA.no_design_effect",
+    "LA.no_liars"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R5"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_liars",
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "DX2",
+  "files": [
+   "list-idea-agents/diagnostics/ideas.json",
+   "list-idea-agents/diagnostics/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

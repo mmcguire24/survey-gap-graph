@@ -1,0 +1,102 @@
+{
+ "id": "LE.priv1.monotone_closed_form",
+ "kind": "theorem",
+ "statement": "Privacy-monotone liars: order the strata by the disclosure risk of a truthful holder's report, LR(y+1) = q0(y)/q0(y+1) (the ceiling y = J has LR infinite and comes first on all 17 lists that fit no design effect; the order is simply 'by control count' on 10 of them). If the liar rate among holders is nondecreasing in disclosure risk, then with no design effect the sharp upper bound is U = sum_y T_y / max_{y' at least as disclosing as y} rho_{y'}, T_y = F0(y) - F1(y), rho_y = T_y / q0(y), against Li (2019) U = sum_y T_y / max(rho_y, rho_J); the lower bound stays the difference in means. U is tighter than Li's on 4 of 17 lists: MPY14_2 0.552 -> 0.511, FGMR16_2 0.970 -> 0.944, GKN15 0.792 -> 0.788, ACCG15_1 0.698 -> 0.696 (max 0.042, median 0).",
+ "plain": "If people lie more where a truthful answer would reveal more, the upper bound has a closed form that is slightly tighter than Li's.",
+ "values": {
+  "n_tighter": 4,
+  "max_gain": 0.042
+ },
+ "scope": "No design effect; 17 lists where that model fits",
+ "depends_on": [
+  "LE.priv1.liars_invisible"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/privacy/NOTES.md finding 2",
+   "result": "minimise 1 - r_y subject to 1 - r_y >= rho_y and monotonicity: the chain gives max over more-disclosing strata; checked by hand",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "checks r1a_engine_checks.py (PRIV1)",
+   "result": "closed form recomputed; Li closed form = engine li2019 to 1.7e-15 on 17 lists",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/r1a_engine_checks.py"
+  },
+  {
+   "type": "engine",
+   "where": "list-idea-agents/privacy/monotone_closed.py",
+   "result": "rerun 2026-12-13 on a copy (python3 -I); every number in the results json identical",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Li 2019 Political Analysis doi 10.1017/pan.2019.7 (monotone liars; unread in the field graph)",
+   "Ljungqvist 1993 JASA (rational lying in RR)",
+   "Leysieffer and Warner 1976 (jeopardy)"
+  ],
+  "searched": "agent OpenAlex searches; web search 2026-12-13 'liars monotone in disclosure risk': none found"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LQ.prevalence",
+    "LA.no_design_effect",
+    "LA.bounded_liars",
+    "LX.bounds"
+   ],
+   "cards": [
+    "LE-C2"
+   ],
+   "anchors": [],
+   "leads": [
+    "F4|LA.no_liars"
+   ]
+  }
+ },
+ "source": {
+  "idea": "PRIV1",
+  "files": [
+   "list-idea-agents/privacy/ideas.json",
+   "list-idea-agents/privacy/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "MPY14_2",
+  "assumptions": [
+   [
+    "NoDesignEffect"
+   ],
+   [
+    "NoFalseConfessions"
+   ],
+   [
+    "LiarCap",
+    0.2429149797570851,
+    "stratum"
+   ]
+  ],
+  "expect": {
+   "upper": 0.5523
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

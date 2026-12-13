@@ -1,0 +1,79 @@
+{
+ "id": "LE.f5_3.eq2_fixed_sample",
+ "kind": "theorem",
+ "statement": "Blair, Coppock and Moor (2020) Eq. 2, Var = [pi*(1-pi*) + 4V(Y0) + 4cov(Y0, D*)]/(N-1), is the Neyman randomization variance for the N subjects in hand (sample-average prevalence; derived in their supplement from Gerber and Green Eq. 3.4). Eq. 1 for the direct question is a sampling variance. On the common population estimand, under iid sampling and complete randomization with N/2 per arm, the list variance is [2 pi*(1-pi*) + 4V + 4cov]/N, i.e. Eq. 2 plus pi*(1-pi*)/N. Sanity case V = 0: the list uses only the treated half, so its variance must be twice the direct question's; Eq. 2 says 1.04x.",
+ "plain": "The paper compares a fixed-sample list variance with a sampling variance for the direct question.",
+ "scope": "balanced standard list vs direct question, BCM's design-based setup",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-practice/NOTES.md",
+   "result": "supplement derivation checked; Monte Carlo fixed sample SE 4.07 (Eq. 2 4.09), fresh samples 4.28 (corrected 4.24)",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "simulation",
+   "where": "f5_3_bcm_eq2.py",
+   "result": "fresh-sample Monte Carlo with BCM's exact moments, 20000 reps: SE 4.25 vs corrected 4.24",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2b/f5_3_bcm_eq2.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Neyman 1923",
+   "Imbens and Rubin 2015 ch. 6",
+   "Gerber and Green 2012 ch. 3"
+  ],
+  "searched": "f5-claims and refute-practice: BCM PDF, supplement and errata read; Neyman, Imbens and Rubin ch. 6, Gerber and Green 2012 ch. 3 for the mechanism; no published critique found in a short search"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.srs"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.sensitivity_bias",
+    "LQ.prevalence",
+    "LX.dim",
+    "LA.iid_sampling"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W3047349512",
+     "ref": "R3"
+    },
+    {
+     "paper": "le-W3047349512",
+     "ref": "Q2"
+    }
+   ],
+   "leads": [
+    "F5|le-W3047349512|R3"
+   ]
+  }
+ },
+ "source": {
+  "idea": "F5-3",
+  "files": [
+   "list-idea-agents/round2/f5-claims/NOTES.md",
+   "list-idea-agents/round2/f5-claims/ideas.json",
+   "list-idea-agents/round2/f5-claims/code/c_bcm_variance.py",
+   "list-idea-agents/round2/refute-practice/NOTES.md",
+   "list-idea-agents/round2/refute-practice/code/r_bcm.py"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "id": "LE.ei4.transport_no_liars",
+ "kind": "computed",
+ "statement": "Transporting the Mississippi calibration eps*(0) = 0.059 as a benchmark design effect to the other 30 lists (no liars, no false confessions, eps = max(0.059, own eps_min)): 'prevalence > 0' survives on 30 of 30, 'prevalence > 0.1' falls from 24 to 18 lists (lost: MGJ15_1, MGJ15_2, GKN15, FGMR16_2, Eady17, ACCG15_4), and an upper bound >= 0.5 becomes possible on 11 lists instead of 3. The transport step (mode effects portable across topics and countries) is untestable and rests on one validation study.",
+ "plain": "If other lists carried Mississippi's design effect, six of them would no longer show a prevalence above 10%.",
+ "values": {
+  "lower_gt_0.1_before": 24,
+  "lower_gt_0.1_after": 18,
+  "upper_ge_0.5_after": 11
+ },
+ "scope": "30 lists (RIS16 codings excluded), no liars",
+ "depends_on": [
+  "LE.ei4.mississippi_eps_star_no_liars"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks ei_checks.out",
+   "result": "24 -> 18, same six lists; 3 -> 11",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/ei_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Cinelli and Hazlett 2020 (benchmarking)",
+   "Masten and Poirier 2020 (breakdown frontiers)"
+  ],
+  "searched": "idea agent, 2026-12-13; benchmarking of list sensitivity parameters not found"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LQ.prevalence",
+    "LA.bounded_design_effect",
+    "LA.no_liars",
+    "LT.validation"
+   ]
+  }
+ },
+ "source": {
+  "idea": "EI4",
+  "files": [
+   "list-idea-agents/econ-imports/ideas.json",
+   "list-idea-agents/econ-imports/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

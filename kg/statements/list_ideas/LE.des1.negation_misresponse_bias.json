@@ -1,0 +1,79 @@
+{
+ "id": "LE.des1.negation_misresponse_bias",
+ "kind": "challenge",
+ "statement": "Misresponse to the negated item biases the mirror estimator. (i) Careless negation (a share c of everyone misses the 'not' and counts the T- item iff they did X) shifts it by about c(1 - 2 E s)/2: c = 0.10, pi = 0.30 gives +0.02 (0.0208 with 5% liars; refuter's no-liar CE1 0.320 vs 0.300). (ii) Acquiescence (a share a counts the sensitive statement in both framings) shifts it by a(1 - 2 E s)/2 = 0.0215 at a = 0.10, against a(1 - E s) = 0.0715 for the difference in means, so acquiescence is partly cancelled. (iii) For attitude items with an indifferent group (30% yes, 20% neither, 50% no) the estimand becomes yes + neither/2 = 0.40, not 0.30. A mean framing gap of 0.01 control items moves the estimate by 0.005. Reversed-item misresponse of 5 to 20% is typical in the survey literature, so (b) of the identity is the binding assumption.",
+ "plain": "If some people misread 'did NOT', or agree with everything, or are neither for nor against, the mirror estimate is off by about half that share times (1 - 2 x prevalence).",
+ "values": {
+  "bias_careless_c010": 0.0208,
+  "bias_acq_mirror_a010": 0.0215,
+  "bias_acq_dim_a010": 0.0715,
+  "attitude_estimand": 0.4
+ },
+ "scope": "Mirror estimator, any J, misresponse independent of control count",
+ "depends_on": [
+  "LE.des1.mirror_identity"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "this pass",
+   "result": "Algebra: E cM = (1-c)(1-Es) + c Es gives estimate Es + c(1-2Es)/2; acquiescence gives Es + a(1-2Es)/2",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "simulation",
+   "where": "checks des1_mirror_estimator.py",
+   "result": "c=0.10: +0.0208; a=0.10: mirror +0.0215, DiM +0.0715",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/des1_mirror_estimator.py"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/refute-DES1/r1_counterexamples.py",
+   "result": "CE1 0.320, CE3 0.400, CE4 0.320 (mirror estimates; truth 0.30); rerun 2026-12-13 on a copy (python3 -I); every number in the results json identical",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Swain, Weathers and Niedrich 2008 JMR 45(1) (misresponse to reversed items ~20%)",
+   "Weijters and Baumgartner 2012 JMR; Weijters, Baumgartner and Schillewaert 2013 Psych. Methods",
+   "Holleman 1999 SMR (forbid/allow asymmetry)"
+  ],
+  "searched": "refuter web search 2026-12-13; the bias formulas for the list setting are new but elementary"
+ },
+ "links": {
+  "setup": [
+   "A.truthful_reports",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LQ.prevalence",
+    "LA.no_response_error"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "DES1",
+  "files": [
+   "list-idea-agents/designs/ideas.json",
+   "list-idea-agents/designs/NOTES.md",
+   "list-idea-agents/refute-DES1/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

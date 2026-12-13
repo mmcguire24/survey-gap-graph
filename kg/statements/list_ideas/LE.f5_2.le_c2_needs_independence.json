@@ -1,0 +1,64 @@
+{
+ "id": "LE.f5_2.le_c2_needs_independence",
+ "kind": "challenge",
+ "statement": "Bears on card LE-C2: its sharp set [(DiM - m)/(1 - m), U_BI] uses the map P*(y|t) = (P(y|t) - p 1{y = J+t})/(1 - p), which assumes the top-biased respondents are a random subset independent of the trait (Blair-Chou-Imai). The card's result text says only 'answers the maximum regardless of truth'. If the error respondents' trait is free, the lower end is DiM - m, not (DiM - m)/(1 - m) (engine LP at p = 0.02 on every BI-consistent YES-coded list). The card's setup should state the independence, or give both bounds.",
+ "plain": "LE-C2's lower bound silently assumes the error is unrelated to the trait.",
+ "scope": "",
+ "depends_on": [
+  "LE.f5_2.closed_form_bounds"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/r1_error_checks.py (A5)",
+   "result": "free [DiM-p, DiM]; independent (DiM-p)/(1-p)",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/r1_error_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "card check"
+ },
+ "links": {
+  "setup": [
+   "A.truthful_reports"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.error_model_known_form",
+    "LA.ceiling_floor_liars_only"
+   ],
+   "cards": [
+    "LE-C2"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R8"
+    }
+   ],
+   "leads": [
+    "F1|LQ.prevalence|liars+response_error"
+   ]
+  }
+ },
+ "source": {
+  "idea": "F5-2 / refuter A5",
+  "files": [
+   "list-idea-agents/round2/f5-claims/ideas.json",
+   "list-idea-agents/round2/f5-claims/NOTES.md",
+   "list-idea-agents/round2/refute-error/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

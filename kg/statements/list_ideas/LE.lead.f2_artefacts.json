@@ -1,0 +1,69 @@
+{
+ "id": "LE.lead.f2_artefacts",
+ "kind": "conjecture",
+ "statement": "Rejection 'method-transfer artifact': the 161 F2 transfers come from co-occurrence of a design and an estimand in the catalog, and none is anchored to a question or limitation that asks for the transfer.",
+ "plain": "Claim that no F2 transfer is asked for by any paper.",
+ "status": "refuted",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "fields/list_experiments/records/*.json questions vs build/leads.json F2 keys",
+   "result": "6 F2 leads match a record question with the same target design, estimand and relaxed dimension: le-W2097414408 Q1 (combined list and endorsement with ceiling/floor liars), le-W4414058531 Q1 and le-W4386833686 Q1 (double-list prevalence under a bounded or monotone design effect), le-W2954474928 Q1, le-W3156234285 Q1 (list plus direct question with misreporting), le-W2061295882 Q2 (trait as predictor with ceiling/floor liars)",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_census.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "anchors": [
+    {
+     "paper": "le-W2097414408",
+     "ref": "Q1"
+    },
+    {
+     "paper": "le-W4414058531",
+     "ref": "Q1"
+    },
+    {
+     "paper": "le-W3156234285",
+     "ref": "Q1"
+    },
+    {
+     "paper": "le-W2061295882",
+     "ref": "Q2"
+    }
+   ],
+   "leads": [
+    "F2|design|LD.combined_indirect|LQ.prevalence|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.combined_indirect|LQ.prevalence|liars=LA.one_sided_liars",
+    "F2|design|LD.double_list|LQ.misreport_rate|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.double_list|LQ.prevalence|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.paired_direct|LQ.prevalence|response_error=none",
+    "F2|estimand|LD.standard|LQ.trait_as_predictor|liars=LA.ceiling_floor_liars_only"
+   ]
+  }
+ },
+ "source": {
+  "idea": "rejected lead: F2 transfers",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "fields/list_experiments/gapcards/cards.json"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

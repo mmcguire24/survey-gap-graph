@@ -1,0 +1,46 @@
+{
+ "id": "LE.idea1.example_cells",
+ "kind": "conjecture",
+ "statement": "The Doc's four unchecked example leads for idea 1 (item sum lists under a bounded design effect; double lists under measurement error; combined list and direct estimators with the design effect relaxed; regression coefficients with liars) each appear in the built graph only as F2 transfer leads (LD.item_sum and LD.double_list and LD.paired_direct with LQ.prevalence; coefficients via other designs), and all were rejected as co-occurrence artefacts. None has been checked as open in the literature.",
+ "plain": "The Doc's example gaps are in the graph as transfer leads but nobody has checked them.",
+ "status": "open",
+ "evidence": [
+  {
+   "type": "graph",
+   "where": "fields/list_experiments/build/leads.json; gapcards/cards.json rejected_leads",
+   "result": "keys present, group rejected as method-transfer artefacts",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "leads": [
+    "F2|design|LD.item_sum|LQ.prevalence|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.double_list|LQ.prevalence|response_error=LA.error_model_known_form",
+    "F2|design|LD.paired_direct|LQ.prevalence|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.double_list|LQ.coefficients|liars=LA.ceiling_floor_liars_only"
+   ]
+  }
+ },
+ "source": {
+  "idea": "idea 1",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

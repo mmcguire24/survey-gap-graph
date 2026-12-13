@@ -1,0 +1,75 @@
+{
+ "id": "LE.ei2.cell_epsmin_superadditive",
+ "kind": "theorem",
+ "statement": "With covariate cells whose margins are identified by randomisation, a population design-effect budget and no liars, eps_min(cells) = sum_x p(x) eps_min(x) >= eps_min(pooled): any cell-wise solution mixes into a pooled solution with the same moved share, while design effects of opposite sign in different cells can cancel in the pooled margins. Population check (two equal cells, J=4, y0 ~ Bin(4,.5), pi=.05, cell A 30% deflate by one, cell B 30% inflate by one, true moved share 0.281): eps_min pooled 0.024, cells 0.049.",
+ "plain": "Looking within covariate cells can reveal design effects that cancel out in the pooled data.",
+ "values": {
+  "eps_min_pooled": 0.0236,
+  "eps_min_cells": 0.0491
+ },
+ "scope": "standard list with pre-treatment covariates, no liars, no false confessions, TV design effect",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "this statement",
+   "result": "separable LP: population budget couples cells only through the sum; mixture argument gives pooled <= cells",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "checks ei2_sim_check.out",
+   "result": "pooled 0.0236, cells 0.0491 (agent: 0.024, 0.049)",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/ei2_sim_check.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Manski conditional-then-integrate bounds",
+   "Horowitz and Manski 2000, JASA",
+   "Jonzon, Gabriel, Sjolander and Sachs 2025, J Causal Inference",
+   "Hatz and Randahl 2024, arXiv 2409.17195 (masking by subgroup, simulation)"
+  ],
+  "searched": "idea agent: OpenAlex semantic + web, 2026-12-13; not found applied to list bounds or eps_min"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport",
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.bounded_design_effect",
+    "LA.no_liars",
+    "LA.randomization",
+    "LT.design_effect_test"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R5"
+    }
+   ]
+  }
+ },
+ "source": {
+  "idea": "EI2",
+  "files": [
+   "list-idea-agents/econ-imports/ideas.json",
+   "list-idea-agents/econ-imports/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

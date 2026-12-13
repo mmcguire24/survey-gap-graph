@@ -1,0 +1,74 @@
+{
+ "id": "LE.le_c1.bcm_model_reproduced",
+ "kind": "computed",
+ "statement": "BCM's normal-normal model with flat priors on mu and tau >= 0, computed on a (mu, tau) grid from the transcribed rows, reproduces BCM Table 4: vote buying mu -0.083 (posterior sd 0.024), 95% interval [-0.132, -0.036] (BCM -0.08 (0.02), [-0.13, -0.04], errata -3.7 pp upper end); turnout 0.068 (0.039), [-0.014, 0.143] (BCM 0.07 (0.04), [-0.01, 0.14]); religious -0.013 (0.029). DerSimonian-Laird gives the same means but a smaller turnout se (0.033), the main source of the turnout discrepancy. The racial-prejudice extract has 11 rows against BCM's 9 and gives 0.053 (0.020) vs BCM 0.04 (0.03): not usable.",
+ "plain": "Our recomputation matches the published meta-analysis, which used a Bayesian model, not DerSimonian-Laird.",
+ "values": {
+  "vb_mu": -0.0831,
+  "vb_sd": 0.0242,
+  "turnout_mu": 0.0678,
+  "turnout_sd": 0.0392,
+  "turnout_dl_se": 0.0329
+ },
+ "scope": "transcribed BCM appendix G.1, G.4, G.6",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "le_c1_bcm_breakdown.py",
+   "result": "independent grid posterior; matches refute-meta's marginal-posterior numbers to 0.0003",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2b/le_c1_bcm_breakdown.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "web searches 2026-12-13: 'Mathur VanderWeele sensitivity analysis internal bias meta-analysis multibiasmeta' (found the multibiasmeta package and Mathur's internal-bias sensitivity papers); 'list experiment meta-analysis sensitivity bias design effect breakdown reanalysis Blair Coppock Moor 2020' (only BCM itself and arXiv 2409.17195); refute-meta's searches (Turner et al. 2009, Manski 2019, Mathur and VanderWeele 2020)"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.sensitivity_bias",
+    "LD.paired_direct",
+    "LA.bounded_design_effect",
+    "LA.randomization",
+    "LX.bayes"
+   ],
+   "cards": [
+    "LE-C1"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W3047349512",
+     "ref": "R5"
+    },
+    {
+     "paper": "le-W3047349512",
+     "ref": "R4"
+    }
+   ],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "LE-C1 reconciliation",
+  "files": [
+   "list-idea-agents/round2/expand/downloads/bcm2020/bcm_appendixG.csv (untrusted transcription, read as data)",
+   "list-idea-agents/round2/refute-meta/NOTES.md",
+   "list-idea-agents/round2/expand/NOTES.md"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

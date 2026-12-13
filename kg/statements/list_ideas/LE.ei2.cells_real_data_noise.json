@@ -1,0 +1,55 @@
+{
+ "id": "LE.ei2.cells_real_data_noise",
+ "kind": "computed",
+ "statement": "On the four lists with public microdata (CRAN list package: race = KCG97_1, affirm = KCG97_2, mexico, mis), covariate cells do not change any conclusion beyond sampling noise: cell-wise refutation loses power (bootstrap p pooled -> cells: KCG97_1 0.015 -> 0.08, KCG97_2 0.20 -> 0.33, CRAN_mexico 0.045 -> 0.16, CRAN_mis 0.215 -> 0.50), and plug-in cell bounds are biased narrow, so they need intersection-bounds inference (Chernozhukov-Lee-Rosen) before use.",
+ "plain": "With real covariates the cell refinement mostly adds noise.",
+ "scope": "four lists with microdata; cells south x college (race, affirm, mis), male x urban (mexico)",
+ "depends_on": [
+  "LE.ei2.cell_epsmin_superadditive"
+ ],
+ "status": "open",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "econ-imports/results/idea2_cells.json",
+   "result": "agent's bootstrap p-values; not re-run here (microdata bootstrap, B=200)",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Chernozhukov, Lee and Rosen 2013 (intersection bounds)"
+  ],
+  "searched": "idea agent, 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LT.design_effect_test"
+   ]
+  }
+ },
+ "source": {
+  "idea": "EI2",
+  "files": [
+   "list-idea-agents/econ-imports/ideas.json",
+   "list-idea-agents/econ-imports/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "id": "LE.des4.prior_auxiliary_truth",
+ "kind": "fact",
+ "statement": "Known truths have been used to validate list estimates (Rosenfeld, Imai and Shapiro 2016, Mississippi) and to sharpen the same item's estimate (Chou, Imai and Rosenfeld 2017 SMR: known group-level prevalence as extra moment conditions, cutting precinct RMSE from 0.25 to 0.098). A separate benchmark arm whose calibrated design effect and liar rate are transferred, with explicit slack, to another item was not found in a short search.",
+ "plain": "Using a known true share to check or improve a list estimate is published; using it to calibrate another item is not found.",
+ "scope": "Literature",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "fields/list_experiments/records/le-W2773298992.json R1, R4",
+   "result": "record read",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "literature",
+   "where": "OpenAlex W2773298992 (2017, not 2020 as the idea file says)",
+   "result": "exists",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Chou, Imai and Rosenfeld 2017 SMR doi 10.1177/0049124117729711",
+   "Rosenfeld, Imai and Shapiro 2016 AJPS",
+   "Moshagen et al. 2013"
+  ],
+  "searched": "OpenAlex resolve_references and semantic search, web search, 2026-12-13 (short search); OpenAlex semantic search 'known-prevalence item to calibrate another item' found none"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.auxiliary_known",
+    "LX.auxiliary"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2773298992",
+     "ref": "R1"
+    },
+    {
+     "paper": "le-W2773298992",
+     "ref": "R4"
+    }
+   ],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "DES4",
+  "files": [
+   "list-idea-agents/designs/ideas.json",
+   "list-idea-agents/designs/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

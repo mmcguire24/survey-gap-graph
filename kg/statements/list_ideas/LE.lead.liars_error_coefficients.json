@@ -1,0 +1,53 @@
+{
+ "id": "LE.lead.liars_error_coefficients",
+ "kind": "conjecture",
+ "statement": "Rejection 'no narrow result found' (liars with response error for coefficients or the misreport rate): LE-C2 gives prevalence, and subgroup prevalence cell by cell when the error cap holds in each cell; bounds on logit coefficients under liars and top-biased error need a different argument. Not checked.",
+ "plain": "Coefficient bounds under liars and error are open.",
+ "depends_on": [
+  "LE.le_c2.closed_form"
+ ],
+ "status": "open",
+ "evidence": [
+  {
+   "type": "graph",
+   "where": "fields/list_experiments/gapcards/cards.json rejected_leads[4]",
+   "result": "asserted",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_meas_error"
+  ],
+  "outside": [],
+  "field": {
+   "cards": [
+    "LE-C2"
+   ],
+   "leads": [
+    "F1|LQ.coefficients|liars+response_error",
+    "F1|LQ.misreport_rate|liars+response_error"
+   ]
+  }
+ },
+ "source": {
+  "idea": "rejected lead: liars + response error (coefficients)",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

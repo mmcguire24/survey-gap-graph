@@ -1,0 +1,70 @@
+{
+ "id": "LE.priv3.efficiency_gap_ml",
+ "kind": "computed",
+ "statement": "At equal one-sided eps and the geometric (delta_min) design, the efficient ML estimator with the control pmf learned from a control arm needs 2.3 to 3.05 times the sample of one-sided RR (50/50 split; 2.2 to 3.0 with the best split, about 40% control) for J = 3, 4, 5, E in {2, 3, 5}, pi = 0.2; 1.8 to 3.4 at pi = 0.1 and 2.4 to 2.8 at pi = 0.3; and 1.0 to 2.2 times Warner RR at pi = 0.2. The difference in means needs 3.9 to 6.3 times. The 'list costs 3-5x' figure is an estimator artefact; the honest gap is 2.2-3.0x.",
+ "plain": "Analysed efficiently, a privacy-matched list needs about 2-3 times the sample of randomized response, not 3-5 times.",
+ "values": {
+  "ml_low": 2.2,
+  "ml_high": 3.0,
+  "dim_high": 5.2
+ },
+ "scope": "Asymptotic variance; no liars; respondents trust both devices",
+ "depends_on": [
+  "LE.priv3.geometric_optimum"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks priv3_privacy_check.py",
+   "result": "Fisher-information calculation, independent of both earlier scripts",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/priv3_privacy_check.py"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/refute-PRIV3/check.py",
+   "result": "ML 2.3-3.0 (J=3,4); rerun 2026-12-13 on a copy (python3 -I); every number in the results json identical",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Greenberg et al. 1969 unrelated-question RR (cost of an unknown innocuous prevalence)"
+  ],
+  "searched": "refuter: no equal-privacy formal comparison found"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LD.combined_indirect",
+    "LX.ml",
+    "LX.dim"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "PRIV3",
+  "files": [
+   "list-idea-agents/privacy/ideas.json",
+   "list-idea-agents/privacy/NOTES.md",
+   "list-idea-agents/refute-PRIV3/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

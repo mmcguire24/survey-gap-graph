@@ -1,0 +1,74 @@
+{
+ "id": "LE.est3.admitter_calibration_point",
+ "kind": "theorem",
+ "statement": "List plus direct question asked of the same respondents (d = direct yes). Under monotone direct answers (no false admissions), admitters who do not hide the item on the list and no false confessions, the admitters' list contrast is 1 + m_1 (m_1 their mean design effect). If the deniers' mean design effect equals m_1 (kappa = 0) and there are no liars, sensitivity bias S = pi - P(d=1) = P(d=0) [DiM(d=0) - (DiM(d=1) - 1)]: Aronow et al.'s placebo test (admitters' DiM = 1) becomes a correction.",
+ "plain": "People who admit the behaviour directly show how much the list itself shifts answers, and that shift can be subtracted for everyone else.",
+ "scope": "paired direct question and list; kappa = 0; no liars",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "this statement; checks est_checks.out (EST3, r = 0)",
+   "result": "algebra; population check returns S = 0.200",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/est_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Aronow, Coppock, Crawford and Green 2015, JSSAM (combined estimator and Placebo Test I)",
+   "Blair, Coppock and Moor 2020, APSR (sensitivity bias)"
+  ],
+  "searched": "idea agent web (read arXiv 1312.1268), 2026-12-13; web search 'list experiment sensitivity bias bounds direct question design effect admitters placebo' 2026-12-13: no bound or correction found"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.paired_direct",
+    "LQ.sensitivity_bias",
+    "LA.dq_no_false_admission",
+    "LA.dq_list_consistency",
+    "LA.bounded_design_effect",
+    "LA.no_liars"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2020103480",
+     "ref": "R1"
+    },
+    {
+     "paper": "le-W2020103480",
+     "ref": "R4"
+    },
+    {
+     "paper": "le-W3047349512",
+     "ref": "R1"
+    }
+   ],
+   "leads": [
+    "F2|estimand|LD.paired_direct|LQ.sensitivity_bias|sampling=LA.known_design"
+   ]
+  }
+ },
+ "source": {
+  "idea": "EST3",
+  "files": [
+   "list-idea-agents/estimands/ideas.json",
+   "list-idea-agents/estimands/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

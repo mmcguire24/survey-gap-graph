@@ -1,0 +1,77 @@
+{
+ "id": "LE.fp3.monotone_breakoff_rmin",
+ "kind": "computed",
+ "statement": "Under monotone breakoff (nobody leaves the control list because of the list; a share r of everyone leaves when given the sensitive item; leaver types free), no design effect, no liars and no false confessions, the smallest r that makes the Blair-Imai model fit is a median 19.48 times eps_min over the 15 lists that refute Blair-Imai. No list is rescued by r no larger than its observed arm-size deficit; the smallest r_min are MGJ15_1 0.016 (deficit 0), AMJ14_2 0.064 (deficit 0) and AMJ14_1 0.071 (deficit 0.049). Holder-only breakoff needs the same r.",
+ "plain": "Treated-only breakoff would have to be about 19 times larger than a design effect to explain the rejections.",
+ "values": {
+  "median_rmin_over_epsmin": 19.48,
+  "MGJ15_1_rmin": 0.016,
+  "AMJ14_2_rmin": 0.064,
+  "AMJ14_1_rmin": 0.071,
+  "AMJ14_1_deficit": 0.049
+ },
+ "scope": "32 engine lists, population plug-in; monotone treated-only breakoff; arm deficits confounded with unequal assignment in MPY14, MGJ15",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "fp3_breakoff.py (copy of f1-pairs xlp.py on bounds/listlp.py)",
+   "result": "reproduced exactly: 15 lists, median 19.48, none rescued",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2b/fp3_breakoff.py"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-breakoff/NOTES.md",
+   "result": "reproduced exactly; conclusion driven by monotonicity",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Lee 2009 (trimming bounds)",
+   "Kline and Santos 2013 (breakdown for missing-data assumptions)"
+  ],
+  "searched": "FP3 agent and refute-breakoff (web, OpenAlex); plus web search 2026-12-13 'list experiment item count technique differential nonresponse attrition between arms bounds Lee trimming': no list-specific result"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.prevalence",
+    "LA.randomization",
+    "LA.no_liars",
+    "LT.design_effect_test"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": [
+    "F1|LQ.prevalence|design_effect+randomization"
+   ]
+  }
+ },
+ "source": {
+  "idea": "FP3",
+  "files": [
+   "list-idea-agents/round2/f1-pairs/NOTES.md",
+   "list-idea-agents/round2/f1-pairs/ideas.json",
+   "list-idea-agents/round2/f1-pairs/e3_attrition.py",
+   "list-idea-agents/round2/f1-pairs/e3b_lee.py",
+   "list-idea-agents/round2/refute-breakoff/NOTES.md"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

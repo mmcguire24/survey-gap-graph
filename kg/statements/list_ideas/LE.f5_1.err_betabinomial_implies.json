@@ -1,0 +1,59 @@
+{
+ "id": "LE.f5_1.err_betabinomial_implies",
+ "kind": "challenge",
+ "statement": "Graph error (profile.json): LA.control_betabinomial ('Y(0) | X, Z ~ beta-binomial(J, expit(X'psi_Z), rho)') lists implies [LA.control_binomial_mean] ('E[Y(0) | X] = J expit(X'psi)'). False: given Z the mean is J expit(X'psi_Z), and averaging over Z makes E[Y(0)|X] non-logit-linear. Counterexample: X in {0,1,2}, P(Z=1|X) = expit(-2+2X), psi_0 = -1, psi_1 = 1.5: logit(E[Y0|X]/J) = -0.689, 0.173, 1.110, second difference 0.075 (must be 0). So the ML (beta-binomial, Z-specific) and NLS (binomial mean given X) control models are non-nested. Fix: drop the implies edge, or rewrite LA.control_binomial_mean as E[Y(0) | X, Z] = J expit(X'psi_Z) and add a separate X-only mean term for NLS.",
+ "plain": "The profile wrongly says the beta-binomial control model implies the NLS control-mean model.",
+ "scope": "",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "hand",
+   "result": "mixture of two logit-linear means is not logit-linear",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/graph_errors.py",
+   "result": "E2 numbers; also c_lattice.py",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/graph_errors.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "graph correction"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.control_betabinomial",
+    "LA.control_binomial_mean",
+    "LX.ml",
+    "LX.nls"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "F5-1 / VAL5 (graph errors)",
+  "files": [
+   "list-idea-agents/round2/f5-claims/NOTES.md",
+   "list-idea-agents/round2/validation/NOTES.md",
+   "fields/list_experiments/profile.json"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "id": "LE.f5_1.relabel_trait_agnostic",
+ "kind": "theorem",
+ "statement": "Generalising LE.val1.liars_untestable: under any design-effect restriction that does not depend on the trait (none, total-variation share, mean shift, sign, at most one item), the count margins are consistent with liars and false confessions iff they are without them, and the smallest design effect the data need (eps_min) is the same with and without liars. The Blair-Imai dominance inequalities F1(y) <= F0(y), F1(y) >= F0(y-1) are, by Strassen's theorem, exactly the existence of a coupling with treated count minus control count in {0, 1}, a statement about the design-effect / response-error dimension only. Engine: eps_min with and without NoLiars and feasibility under one-signed deflation with and without liars agree on all 32 lists and 2000 random tables.",
+ "plain": "Whatever design effect you allow, adding liars never changes whether the data fit.",
+ "scope": "single lists; trait-agnostic design-effect restrictions; bound statements with liars held out",
+ "depends_on": [
+  "LE.val1.liars_untestable"
+ ],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/round2/f5-claims/NOTES.md (Main proof)",
+   "result": "relabelling plus Strassen; checked",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/val_checks.py",
+   "result": "eps_min and sign-restricted feasibility identical on 32 lists and 2000 random tables",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/val_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Blair and Imai 2012 (JASA), sec. 3.1.1: 'the violation of Assumption 2 alone does not lead to negative proportions'",
+   "Li 2019 (Political Analysis 27(4)): 'liars are observationally equivalent to respondents who do not favor the sensitive item'",
+   "Hatz and Randahl 2024 (joint tests confound assumptions)"
+  ],
+  "searched": "refute-error 2026-12-13; the general trait-agnostic statement not found but close to folklore"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LT.design_effect_test",
+    "LA.no_liars"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R5"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_liars",
+    "F4|LA.no_design_effect",
+    "F5|le-W2092564267|R7"
+   ]
+  }
+ },
+ "source": {
+  "idea": "F5-1",
+  "files": [
+   "list-idea-agents/round2/f5-claims/ideas.json",
+   "list-idea-agents/round2/f5-claims/NOTES.md",
+   "list-idea-agents/round2/refute-error/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

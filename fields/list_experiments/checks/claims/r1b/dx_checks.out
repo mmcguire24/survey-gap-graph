@@ -1,0 +1,29 @@
+== DX1: list-beats-direct claims
+  IPG15        J=3 DiM=0.1941 direct=0.0548 RV_any=0.0604 gap/(J+1)=0.0348 ratio=1.74 z_gap=2.63
+  CRAN_mexico  J=3 DiM=0.1874 direct=0.0568 RV_any=0.0776 gap/(J+1)=0.0326 ratio=2.38 z_gap=2.38
+  CRAN_mis     J=4 DiM=0.4700 direct=0.3532 RV_any=0.0356 gap/(J+1)=0.0234 ratio=1.53 z_gap=1.25
+  ACCG15_2     J=3 DiM=0.5478 direct=0.5383 RV_any=0.0024 gap/(J+1)=0.0024 ratio=1.00 z_gap=0.19
+  ACCG15_4     J=3 DiM=0.1409 direct=0.1063 RV_any=0.0087 gap/(J+1)=0.0087 ratio=1.00 z_gap=0.60
+  ACCG15_5     J=4 DiM=0.4934 direct=0.4700 RV_any=0.0047 gap/(J+1)=0.0047 ratio=1.00 z_gap=0.32
+== DX1: existence and half-estimate medians (plug-in)
+  existence: n=25 median RV_any=0.1521, >0.10: 19
+  half-estimate: n=29 median RV_any=0.0492, >0.05: 14
+== DX2: lemma and KS closed form (32 lists)
+  noDE feasible == BI feasible on 32/32; KS closed form == LP eps_min on 32/32
+  lists (of 31) with eps_min > 0: 14
+== DX3: population detectability (J=4, GKMON12 control distribution, pi=0.3, trait independent of y0)
+  holder_defl          e=0.05: eps_min=0.0000  DiM bias=-0.0500
+  holder_defl          e=0.10: eps_min=0.0000  DiM bias=-0.1000
+  nonholder_infl       e=0.05: eps_min=0.0000  DiM bias=+0.0500
+  nonholder_infl       e=0.10: eps_min=0.0000  DiM bias=+0.1000
+  uniform_defl         e=0.05: eps_min=0.0000  DiM bias=-0.0500
+  uniform_defl         e=0.10: eps_min=0.0000  DiM bias=-0.1000
+  ceiling_holder_defl  e=0.05: eps_min=0.0000  DiM bias=-0.0164
+  ceiling_holder_defl  e=0.10: eps_min=0.0000  DiM bias=-0.0164
+== DX4 refuter check: does the forecast beat the oracle prevalence itself?
+  n=29 corr(forecast L, real L)=0.975 MAE=0.027
+  corr(DiM, real L)=0.951;  naive L=DiM-0.05*(J+1)/... check: corr(DiM-0.15, real L) MAE=0.054
+    naive forecast L = max(0, DiM - 0.1): MAE=0.035
+    naive forecast L = max(0, DiM - 0.12): MAE=0.032
+    naive forecast L = max(0, DiM - 0.15): MAE=0.040
+    naive forecast L = max(0, DiM - 0.2): MAE=0.072

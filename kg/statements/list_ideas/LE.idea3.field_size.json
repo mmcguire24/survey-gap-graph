@@ -1,0 +1,56 @@
+{
+ "id": "LE.idea3.field_size",
+ "kind": "data",
+ "statement": "OpenAlex field size: the Doc's query (technique names in title, abstract or keywords AND a survey term) returned 774 works, 465 of them journal articles, on 2026-12-13. Re-run the same day with the wildcard terms written out (OpenAlex now rejects wildcards on the stemmed field): 777 works, 467 articles. The census corpus (corpus.json) holds 861 works: 822 from the query (487 articles, including title-only matches), 38 more from citers of the methods core and 1 core-only seed; 30 are duplicates.",
+ "plain": "The field is about 775 indexed works (465 articles); the census corpus adds citers to reach 861.",
+ "values": {
+  "openalex_works_doc": 774,
+  "openalex_articles_doc": 465,
+  "openalex_works_rerun": 777,
+  "openalex_articles_rerun": 467,
+  "corpus_works": 861
+ },
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "OpenAlex search_works preview, query as in the Doc with wildcards expanded",
+   "result": "777 works, 467 articles",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "graph",
+   "where": "fields/list_experiments/corpus.json",
+   "result": "861 works, 822 from the query",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_census.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {}
+ },
+ "source": {
+  "idea": "idea 3",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "fields/list_experiments/corpus.json",
+   "fields/list_experiments/harvest.py"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

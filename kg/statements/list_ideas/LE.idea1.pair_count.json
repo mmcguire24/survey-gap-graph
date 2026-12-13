@@ -1,0 +1,51 @@
+{
+ "id": "LE.idea1.pair_count",
+ "kind": "computed",
+ "statement": "The Doc's lattice arithmetic is right (C(30,2) = 435 pairs, C(30,3) = 4,060 triples). In the built profile, 24 assumptions give 276 pairs, 18 of them inside one dimension, so 258 cross-dimension pairs, and 11 dimensions give 55 dimension pairs. Rule F1 works on dimension pairs per estimand and proposed 30 leads (11 distinct dimension pairs over 4 estimands), so the 'most pairs are implied or meaningless' claim holds in the form that the implication order and coverage reduce 55 x 9 dimension-pair cells to 30 leads.",
+ "plain": "The lattice is small and the rule keeps only 30 of the possible pair cells.",
+ "values": {
+  "pairs_doc": 435,
+  "triples_doc": 4060,
+  "pairs_profile": 276,
+  "cross_dimension_pairs": 258,
+  "dimension_pairs": 55,
+  "f1_leads": 30
+ },
+ "scope": "profile and build of 2026-12-13",
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "fields/list_experiments/build/leads.json (rebuilt in a copy of the repo; same 229 keys)",
+   "result": "30 F1 leads, 11 distinct dimension pairs",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_census.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {}
+ },
+ "source": {
+  "idea": "idea 1",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "fields/list_experiments/build.py"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

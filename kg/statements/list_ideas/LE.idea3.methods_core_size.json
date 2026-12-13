@@ -1,0 +1,49 @@
+{
+ "id": "LE.idea3.methods_core_size",
+ "kind": "data",
+ "statement": "The Doc guessed (marked inferred) a methods core of 60 to 100 papers. The census tiers give 20 core plus 82 methods papers (102); the methods tier is a keyword guess about 70% precise (README), so roughly 20 + 57 = 77 true methods papers, inside the guess. Read so far: core 15 of 20 (5 lack legal text, including Tsuchiya et al. 2007, Glynn 2013, Trappmann et al. 2014 and Li 2019), methods 34 of 82 (45 skipped for lack of legal text, 3 out), applied 3 of 650.",
+ "plain": "The methods core is about 77 to 102 papers, within the Doc's guess; half is still unread.",
+ "values": {
+  "core": 20,
+  "methods": 82,
+  "core_read": 15,
+  "methods_read": 34,
+  "applied_read": 3
+ },
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "fields/list_experiments/corpus.json; README.md (State)",
+   "result": "tier and status counts",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_census.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {}
+ },
+ "source": {
+  "idea": "idea 3",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "fields/list_experiments/corpus.json"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

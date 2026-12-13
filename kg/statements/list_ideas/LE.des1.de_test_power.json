@@ -1,0 +1,73 @@
+{
+ "id": "LE.des1.de_test_power",
+ "kind": "computed",
+ "statement": "In the three-arm mirror design (C, T+, T-) the mean design-effect test statistic (muP + muM - 1)/2 - mu0 has power about 0.12 (two-sided 5%) to detect a 4% topic-driven deflation (mean shift -0.0385 control items) at N = 1500 (500 per arm), J = 4, p = (.2,.4,.6,.8), pi = 0.30. The agent's simulation gave 0.119; a normal-approximation calculation here gives 0.116.",
+ "plain": "The control arm adds a design-effect check to the mirror design, but it would rarely detect a realistic effect at usual sample sizes.",
+ "values": {
+  "power": 0.116
+ },
+ "scope": "Synthetic DGP above",
+ "depends_on": [
+  "LE.des1.mirror_identity"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "checks des1_mirror_estimator.py",
+   "result": "shift -0.0385, SE 0.0513, power 0.116",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/des1_mirror_estimator.py"
+  },
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/designs/d1_free.py",
+   "result": "power 0.119; rerun 2026-12-13 on a copy (python3 -I); every number in the results json identical",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Blair and Imai 2012 design-effect test power (le-W2092564267 R6)"
+  ],
+  "searched": "graph records"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LT.design_effect_test",
+    "LT.power"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R6"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "DES1",
+  "files": [
+   "list-idea-agents/designs/ideas.json",
+   "list-idea-agents/designs/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

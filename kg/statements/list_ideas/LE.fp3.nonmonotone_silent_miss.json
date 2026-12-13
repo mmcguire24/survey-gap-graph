@@ -1,0 +1,59 @@
+{
+ "id": "LE.fp3.nonmonotone_silent_miss",
+ "kind": "challenge",
+ "statement": "Exposure-avoidant nonresponse (a respondent whose count would be the arm's maximum declines with probability p, in either arm) on FP3's simulated population (pi 0.30): at p = 0.5 the arm answer rates are 0.976 (control) and 0.993 (treated), so FP3 sets r = 0, eps_min is 0 and the method returns the point 0.328 against a truth of 0.300 (0.311 at p = 0.2). Honest non-monotone bounds with known arm rates cover the truth ([0.264, 0.396]). The arm-size estimate of r has SD 0.063 at N = 1000 and 0.028 at N = 5000, so the method needs logged nonresponse by arm.",
+ "plain": "When the control arm also loses respondents, FP3's bounds can silently exclude the truth.",
+ "scope": "population simulation, J as in FP3 e3c",
+ "depends_on": [
+  "LE.fp3.breakoff_widening"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-breakoff/r3_ceiling_nr.py, r4_twosided_bounds.py",
+   "result": "counterexample computed by the refuter; not re-run in r2b",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "FP3 agent and refute-breakoff (web, OpenAlex); plus web search 2026-12-13 'list experiment item count technique differential nonresponse attrition between arms bounds Lee trimming': no list-specific result"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.prevalence",
+    "LA.randomization"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": [
+    "F1|LQ.prevalence|design_effect+randomization"
+   ]
+  }
+ },
+ "source": {
+  "idea": "FP3 (refute-breakoff)",
+  "files": [
+   "list-idea-agents/round2/f1-pairs/NOTES.md",
+   "list-idea-agents/round2/f1-pairs/ideas.json",
+   "list-idea-agents/round2/f1-pairs/e3_attrition.py",
+   "list-idea-agents/round2/f1-pairs/e3b_lee.py",
+   "list-idea-agents/round2/refute-breakoff/NOTES.md",
+   "list-idea-agents/round2/refute-breakoff/r3_ceiling_nr.py"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

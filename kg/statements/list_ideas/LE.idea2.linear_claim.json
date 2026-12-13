@@ -1,0 +1,62 @@
+{
+ "id": "LE.idea2.linear_claim",
+ "kind": "conjecture",
+ "statement": "Idea 2 claimed that every common list assumption (no liars, bounded design effect, floor and ceiling behaviour, a direct-question floor) is a linear constraint on response types, so the sharp set for any lattice cell is a pair of linear programs.",
+ "plain": "Claim that every common assumption is linear in the type shares.",
+ "status": "refuted",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "bounds/listlp.py; le-W2092564267 R7, R9",
+   "result": "the engine's 11 classes are linear, but independence of control count and trait (used by Blair and Imai 2012's ceiling/floor and deflation ML models) is bilinear in type shares, and Li 2019's monotone liars with an unknown top-stratum share needs a search over lambda (li_monotone_upper is a grid, an inner approximation)",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "core_le_c2.py",
+   "result": "top-biased error with unknown share p is linear-fractional; it becomes one LP only after a Charnes-Cooper change of variables",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_le_c2.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R7"
+    },
+    {
+     "paper": "le-W2092564267",
+     "ref": "R9"
+    }
+   ]
+  }
+ },
+ "source": {
+  "idea": "idea 2",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "bounds/listlp.py"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

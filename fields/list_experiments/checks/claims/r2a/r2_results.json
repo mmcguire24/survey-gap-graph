@@ -1,0 +1,49 @@
+{
+ "B1_DE_only_holders": {
+  "q1_0_vs_q0_0": [
+   0.2187,
+   0.125
+  ],
+  "feasible_no_liars": false,
+  "feasible_liars_free": true,
+  "bounds_liars_free": [
+   0.1312500000000001,
+   0.9999999999999999
+  ],
+  "feasible_trait_agnostic_DE_no_liars": true,
+  "min_liar_share": 0.09374999999999997
+ },
+ "B2_indep_ceiling_liars": {
+  "DiM": 0.2611199999999998,
+  "noliar_indep_best_p": 0.3,
+  "noliar_indep_min_sq_resid": 0.0030233087999999983,
+  "pi_from_cell0": 0.30000000000000004,
+  "pi_from_topcell": 0.11999999999999998,
+  "note": "under Y0 indep Z with no liars, q1(0)/q0(0) and q1(J+1)/q0(J) must agree; ceiling liars make them differ, so counts alone reject no liars; the LP (trait-agnostic) model with no liars is still feasible:",
+  "BI_feasible": true
+ },
+ "B3_double_list": {
+  "DiM_A": 0.1464,
+  "DiM_B": 0.2976,
+  "noDE_noLiars_noFC": null,
+  "noDE_liars_noFC": [
+   0.2976,
+   1.0
+  ],
+  "noDE_noLiars_FC": [
+   0.0,
+   0.1464
+  ],
+  "noDE_both": [
+   0.0,
+   1.0
+  ],
+  "note": "single-list relabelling needs flipping z, which turns a liar in list A into a false confessor in list B; with no FC this is not available"
+ },
+ "B3_list_A_alone_BI_feasible": true,
+ "B3_list_B_alone_BI_feasible": true,
+ "B4_ceiling_floor_relabel_disagreements": {
+  "cases": 1500,
+  "disagreements": 0
+ }
+}

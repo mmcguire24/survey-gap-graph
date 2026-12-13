@@ -1,0 +1,78 @@
+{
+ "id": "LE.idea2.li_match",
+ "kind": "computed",
+ "statement": "The Doc said 'our bounds already match Li's exactly on those [31] lists'. The engine reproduces Li's (2019) lower bound, upper bound and lambda to 4 places on the 17 lists where Li's no-design-effect model fits (eps_min = 0). On the other 14 lists (15 entries counting Mississippi in both codings) the counts refute Li's model at the plug-in level and Li's formulas clip negative cells and still print numbers, so 'exactly on 31' holds only for 17. Example: Coppock17, lambda 0.5316, bounds [0.3149, 0.6723].",
+ "plain": "Li's bounds are reproduced on the 17 lists where his model fits; on the other 14 the model is refuted.",
+ "values": {
+  "lists_agree": 17,
+  "lists_refuted": 14
+ },
+ "depends_on": [
+  "LE.engine.validation"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "bounds/validate.py",
+   "result": "li_lb, li_ub, li_lambda 17/17 agree; 15 entries refuted",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect"
+  ],
+  "outside": [
+   "Li 2019"
+  ],
+  "field": {
+   "setup": [
+    "LA.bounded_liars"
+   ]
+  }
+ },
+ "source": {
+  "idea": "idea 2",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "bounds/validate.py"
+  ],
+  "group": "core"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "Coppock17",
+  "assumptions": [
+   [
+    "NoDesignEffect"
+   ],
+   [
+    "NoFalseConfessions"
+   ],
+   [
+    "LiarCap",
+    0.53156146,
+    "stratum"
+   ]
+  ],
+  "expect": {
+   "lower": 0.3149,
+   "upper": 0.6723
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

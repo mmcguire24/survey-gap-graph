@@ -1,0 +1,61 @@
+{
+ "id": "LE.est2.ratio_identity",
+ "kind": "fact",
+ "statement": "Prevalence ratios across independent groups or waves: with a liar rate r common to both groups, zero mean design effect in each group and no false confessions, DiM_g = (1 - r) pi_g, so pi_0/pi_1 = DiM_0/DiM_1 for any r < 1, and the sign of pi_0 - pi_1 is that of DiM_0 - DiM_1. It is the epidemiological result that non-differential outcome misclassification with perfect specificity leaves a risk ratio unbiased. It needs only zero MEAN design effects; it breaks with a common nonzero mean design effect (true ratio 2 vs DiM ratio 1.875 at m = 0.02, r = 0.3) or a common false-confession rate (1.872 at 0.02). With a common mean design effect m and a mean link |m_0 - m_1| <= kappa_m the sign holds iff kappa_m < |DiM_0 - DiM_1|.",
+ "plain": "If both groups under-report by the same proportion, the ratio of list estimates is the true ratio.",
+ "scope": "two independent groups or waves; common liar rate; zero mean design effect; no false confessions",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "refute-contrasts/NOTES.md (EST2)",
+   "result": "DiM_g = pi_g (1 - r) + m_g + (1 - pi_g) g_FC",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "refute-contrasts/r2_dx1_dx3_est2.py re-run 2026-12-13",
+   "result": "2.000 vs 1.875 and 1.872 reproduced",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Copeland, Checkoway, McMichael and Holbrook 1977, AJE, doi 10.1093/oxfordjournals.aje.a112408",
+   "Jiang and VanderWeele 2015, AJE 181(1)"
+  ],
+  "searched": "refuter: OpenAlex + web, 2026-12-13; Copeland text not read"
+ },
+ "links": {
+  "setup": [
+   "A.no_overreport"
+  ],
+  "outside": [
+   "Copeland et al. 1977 AJE",
+   "Jiang and VanderWeele 2015 AJE"
+  ],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.bounded_liars"
+   ]
+  }
+ },
+ "source": {
+  "idea": "EST2",
+  "files": [
+   "list-idea-agents/estimands/ideas.json",
+   "list-idea-agents/estimands/NOTES.md",
+   "list-idea-agents/refute-contrasts/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

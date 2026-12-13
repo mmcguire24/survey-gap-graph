@@ -1,0 +1,62 @@
+{
+ "id": "LE.ei1.projection_bootstrap_oversize",
+ "kind": "challenge",
+ "statement": "EI1's projection-onto-the-null parametric bootstrap (GMS with zero slackness) over-rejects: drawing from the least-favourable configuration (z independent of y0) and running EI1's own test at nominal 5% (B=100, 150 replications) gave 13% (GKMON12 margins), 8.7% (MPY14_2), 10.7% (LPS16_1) and 4.7% (ACCG15_1). A Bonferroni delta-method test on adjacent contrasts is conservative (0.7-4.7%); in an independent check (J=4, Bin(4,.45) controls, n=1000/arm, 400 reps) it rejected at 5.5%. The EI1 docstring's statistic (excess eps_min) differs from the code's (eps_min under BI+MIV).",
+ "plain": "The original test rejects up to about twice too often when nothing is wrong.",
+ "values": {
+  "size_max": 0.13,
+  "size_min": 0.047
+ },
+ "scope": "EI1's test as coded; size measured on four lists' margins and one binomial design",
+ "depends_on": [
+  "LE.ei1.miv_down_rejected"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "refuter",
+   "where": "refute-EI1/NOTES.md sec. 1, scripts/refute.py",
+   "result": "size 4.7-13% at nominal 5%",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "simulation",
+   "where": "checks ei_checks.out (b)",
+   "result": "Bonferroni alternative: 5.5% at the least-favourable null",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/ei_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Andrews and Soares 2010 (GMS); zero-slackness projection is known to be invalid"
+  ],
+  "searched": "not searched further"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LT.design_effect_test"
+   ]
+  }
+ },
+ "source": {
+  "idea": "EI1",
+  "files": [
+   "list-idea-agents/econ-imports/ideas.json",
+   "list-idea-agents/econ-imports/NOTES.md",
+   "list-idea-agents/refute-EI1/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

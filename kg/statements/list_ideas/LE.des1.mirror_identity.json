@@ -1,0 +1,71 @@
+{
+ "id": "LE.des1.mirror_identity",
+ "kind": "theorem",
+ "statement": "Mirror-arm identity. Let T+ show the J controls plus 'I did X' and T- the same controls (same order and position) plus 'I did NOT do X'. With sP = 1 if a respondent counts 'I did X' in T+ and cM = 1 if they count 'I did NOT do X' in T-, (muP - muM + 1)/2 = [E sP + E(1 - cM)]/2 + (E yP - E yM)/2 exactly, where yP, yM are the control counts under each framing. So the mirror estimator equals the reported share E s with no condition on the design effect against the plain control list (eps), but only if (a) the mean control count is equal across framings (E yP = E yM, the mean form of framing invariance kappa = 0) and (b) the negated item is read as the exact complement (1 - cM has the meaning of sP). No control arm is needed for the point estimate. Liars who are inconsistent across framings do no harm to the identity.",
+ "plain": "Asking 'did X' to one half and 'did NOT do X' to the other cancels any shared shift of the control answers, provided both framings shift them equally and the negation is read as the opposite.",
+ "scope": "Standard list with a second treated arm carrying the negated item; any J; point identification of the reported share; prevalence needs further liar assumptions",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/designs/NOTES.md (DES1) and list-idea-agents/refute-DES1/NOTES.md section 1",
+   "result": "Two-line algebra: T+ = yP + sP, T- = yM + cM, so muP - muM = E yP - E yM + E sP - E cM; checked line by line by the refuter and again by hand in this pass",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "simulation",
+   "where": "checks des1_mirror_estimator.py",
+   "result": "Population check: mirror estimate 0.2850 = target E s 0.285 under 4% topic-driven deflation and 5% liars (difference in means 0.2465)",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/des1_mirror_estimator.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Chaudhuri and Christofides 2006/2007, J. Statistical Planning and Inference 137(2):589-593, doi 10.1016/j.jspi.2006.01.004 (two samples, item 'A or F' vs its complement, no control group)",
+   "Warner 1965 randomized response (complement pairing)"
+  ],
+  "searched": "refuter ~8 searches (OpenAlex semantic, web, two full texts); DOI confirmed in OpenAlex 2026-12-13. The pure A / not-A pair with a design-effect argument was not found; randomising both framings of a list item was not found."
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LQ.prevalence",
+    "LA.randomization",
+    "LX.dim"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R5"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "DES1",
+  "files": [
+   "list-idea-agents/designs/ideas.json",
+   "list-idea-agents/designs/NOTES.md",
+   "list-idea-agents/refute-DES1/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

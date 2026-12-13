@@ -1,0 +1,57 @@
+{
+ "id": "LE.dx3.field_test",
+ "kind": "computed",
+ "statement": "Field level: 14 of 31 lists have eps_min > 0 against 6.9 expected under an independence null (p = 0.0007), and 13 have a negative floor cell against 4.6 (p = 3e-5); but a Stouffer combination of studentized floor cells, valid at the least-favourable null pi(0,1) = 0, gives z = +2.18 (p = 0.985; 28 independent lists +1.67, p = 0.95). The excess reflects the independence null, not design effects: the field data neither show nor rule out systematic design effects.",
+ "plain": "Counting how many lists fail the test says nothing about design effects across the field.",
+ "values": {
+  "expected_pos": 6.94,
+  "observed_pos": 14,
+  "stouffer_lf": 2.18,
+  "p_lf": 0.985
+ },
+ "scope": "31 lists; pairs sharing a control arm handled by the 28-list subset",
+ "depends_on": [
+  "LE.dx3.invisible_design_effects"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "diagnostics/d3_power.py part C and d3b_field_floor.py re-run 2026-12-13",
+   "result": "6.938 / 14, p 0.0007; Stouffer 2.1766, p 0.985 reproduced",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [],
+  "searched": "idea agent: 2 OpenAlex semantic + 1 web, 2026-12-13; not found"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LT.design_effect_test"
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "DX3",
+  "files": [
+   "list-idea-agents/diagnostics/ideas.json",
+   "list-idea-agents/diagnostics/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "id": "LE.est4.association_fragile",
+ "kind": "computed",
+ "statement": "Sharp LP bounds show the both-items identification is fragile (simulation rho .6, truth P(both) 0.166, cov 0.079): with item-specific design effects of 2.5% the covariance bound is [-0.073, 0.206] (sign lost); with a design effect common to the three treated arms the sign survives eps 0.1 at kappa 0 (cov [0.005, 0.143]) but not kappa 0.01 ([-0.021, 0.164]). On real pairs without a both-items arm (KCG97, eps 0.025) P(both) is [0, 0.143].",
+ "plain": "The joint prevalence of two sensitive traits is lost at small design effects unless the arms share one.",
+ "values": {
+  "cov_k0_lower": 0.005,
+  "cov_k001_lower": -0.021
+ },
+ "scope": "simulated four-arm design, J=4; liar caps 0 or 0.1; plug-in",
+ "depends_on": [
+  "LE.est4.both_items_moment"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "estimands/e4_joint_traits.py, e4b_common_de.py re-run 2026-12-13",
+   "result": "all quoted intervals reproduced",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Tamhane 1981"
+  ],
+  "searched": "as LE.est4.both_items_moment"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.multi_sensitive",
+    "LQ.joint_prevalence",
+    "LA.bounded_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "EST4",
+  "files": [
+   "list-idea-agents/estimands/ideas.json",
+   "list-idea-agents/estimands/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

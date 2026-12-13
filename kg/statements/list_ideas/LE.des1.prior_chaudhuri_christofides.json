@@ -1,0 +1,64 @@
+{
+ "id": "LE.des1.prior_chaudhuri_christofides",
+ "kind": "fact",
+ "statement": "Prior design: Chaudhuri and Christofides (2006 online, J. Statistical Planning and Inference 137(2) 2007) give two samples the same innocuous items plus 'A or F' in one and its complement 'A^c or F^c' in the other (F innocuous with known prevalence), with no control group; the control items cancel in N1 - N2 and the estimator is N1 - N2 + 1 - pi_F. A three-sample variant appears in Chaudhuri and Christofides (2013). DES1's 'not found' is therefore wrong as a design claim; what is new is the pure A / not-A pair (slope 2), the design-effect argument and the bound analysis. Separately, 9 of the 31 lists in bounds/data/lists.json (HM09, MPY14_1, MPY14_2, FGMR16_1, FGMR16_2, LPS16_1, LPS16_2, RIS16, Eady17) field a negatively coded sensitive item, but no study found randomises both framings.",
+ "plain": "A list design pairing a sensitive item with its complement, without a control group, was published in 2006-2007.",
+ "scope": "Design history",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/refute-DES1/NOTES.md section 2",
+   "result": "design described from Imsirevic's JKU thesis pp. 26-30",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "literature",
+   "where": "OpenAlex W2046974906, doi 10.1016/j.jspi.2006.01.004",
+   "result": "exists; 63 citations; in the field corpus tiered 'applied', status open",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "hand_check",
+   "where": "bounds/data/lists.json",
+   "result": "9 of 31 main lists have affirmative = false",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Chaudhuri and Christofides 2006/2007 JSPI, doi 10.1016/j.jspi.2006.01.004",
+   "Chaudhuri and Christofides 2013 (three-sample variant, not checked here)"
+  ],
+  "searched": "OpenAlex resolve_references and semantic search, web search, 2026-12-13 (short search); DOI resolved"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "DES1",
+  "files": [
+   "list-idea-agents/designs/ideas.json",
+   "list-idea-agents/designs/NOTES.md",
+   "list-idea-agents/refute-DES1/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

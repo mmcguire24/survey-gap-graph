@@ -1,0 +1,70 @@
+{
+ "id": "LE.est3.kappa_link_bounds",
+ "kind": "computed",
+ "statement": "Sharp bounds on sensitivity bias S with the admitter link |E[y1-y0 | d=0] - E[y1-y0 | d=1]| <= kappa (simulation: pi .40, P(d=1) .20, true S .20, 15% of hidden holders lie on the list, 6% one-item deflation). Design effect among everyone, eps 0.05, delta 0.1: kappa 0 [0.171, 0.212], kappa 0.05 [0.131, 0.257] (truth inside; Aronow et al. point 0.126). With no liars (delta 0) kappa 0.05 gives [0.131, 0.211]. Failure: a design effect only among deniers passes the admitter placebo test exactly (DiM 1.000) and puts the truth outside the kappa 0.05 bound [0.075, 0.195]; a design effect only among holders puts the truth outside at kappa 0.05 too ([0.213, 0.336]; true kappa 0.104).",
+ "plain": "The admitter link narrows sensitivity-bias bounds a lot, but fails when the design effect falls on deniers or holders only.",
+ "values": {
+  "S_true": 0.2,
+  "k005_lower": 0.131,
+  "k005_upper": 0.257
+ },
+ "scope": "simulated populations only; no real joint direct x list data run (ACCG15 microdata not fetched)",
+ "depends_on": [
+  "LE.est3.admitter_calibration_point"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "estimands/e3_sensitivity_bias.py re-run 2026-12-13",
+   "result": "all M2 bounds reproduced",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Aronow et al. 2015",
+   "Eady 2017 (joint misreporting model)"
+  ],
+  "searched": "idea agent web, 2026-12-13"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.paired_direct",
+    "LQ.sensitivity_bias",
+    "LA.dq_no_false_admission",
+    "LA.dq_list_consistency",
+    "LA.bounded_design_effect",
+    "LA.bounded_liars"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2020103480",
+     "ref": "R4"
+    },
+    {
+     "paper": "le-W2020103480",
+     "ref": "R5"
+    }
+   ]
+  }
+ },
+ "source": {
+  "idea": "EST3",
+  "files": [
+   "list-idea-agents/estimands/ideas.json",
+   "list-idea-agents/estimands/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

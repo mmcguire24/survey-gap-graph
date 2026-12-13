@@ -1,0 +1,103 @@
+{
+ "id": "LE.le_c2.ahlquist",
+ "kind": "computed",
+ "statement": "Applying LE-C2 to the public Ahlquist lists: the two with counts in bounds/data/lists.json are the voter-impersonation lists AMJ14_1 (2012) and AMJ14_2 (2013), J = 4, where 2.47% and 2.68% of treated respondents answer the maximum (the record says 2.5% and 2.7%). Their eps_min is 0.0501 and 0.0201, so the ceiling/floor-liar plus top-biased-error model is refuted at the plug-in level and the sharp set is empty; the formula would print [0, 0.179] and [0, 0.257] (DiM -0.041 and -0.012). The alien-abduction and texting lists (2.4%, 3.3%) have no counts here. The card's proposed application therefore gives no set without a design effect.",
+ "plain": "On the Ahlquist lists with counts the LE-C2 model is refuted, so the bound is empty.",
+ "values": {
+  "p1_top_amj14_1": 0.0247,
+  "p1_top_amj14_2": 0.0268,
+  "eps_min_amj14_1": 0.0501,
+  "eps_min_amj14_2": 0.0201
+ },
+ "depends_on": [
+  "LE.le_c2.closed_form",
+  "LE.le_c2.consistency_condition"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "core_le_c2.py; core_engine.py",
+   "result": "AMJ14_1, AMJ14_2 refuted under ceiling/floor liars with or without error",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_le_c2.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_design_effect",
+   "A.no_meas_error"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.prevalence",
+    "LA.ceiling_floor_liars_only",
+    "LA.error_model_known_form",
+    "LA.no_design_effect"
+   ],
+   "cards": [
+    "LE-C2"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2781040951",
+     "ref": "R5"
+    },
+    {
+     "paper": "le-W2781040951",
+     "ref": "Q2"
+    }
+   ],
+   "leads": [
+    "F1|LQ.prevalence|liars+response_error"
+   ]
+  }
+ },
+ "source": {
+  "idea": "LE-C2",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "bounds/data/lists.json",
+   "fields/list_experiments/records/le-W2781040951.json"
+  ],
+  "group": "core"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "AMJ14_1",
+  "assumptions": [
+   [
+    "NoDesignEffect"
+   ],
+   [
+    "NoFalseConfessions"
+   ],
+   [
+    "LiarsOnlyAt",
+    [
+     0,
+     4
+    ]
+   ]
+  ],
+  "expect": {
+   "refuted": true
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "id": "LE.dx3.power",
+ "kind": "computed",
+ "statement": "Rejection rates at 5% (1000 reps): a Bonferroni test over the 2J Blair-Imai inequalities (ict.test stand-in) and an eps_min statistic with a GMS bootstrap have power <= 0.005 against the invisible patterns up to n = 2000 per arm. Floor-seeking (y0 >= 1 -> 0) at 5%, J = 3: Bonferroni 0.72 vs eps-GMS 0.13 at n = 500, 1.00 vs 0.97 at n = 2000; at J = 4 (GKMON12 controls) power is only 0.02-0.05. Boundary-null size at n = 2000: Bonferroni 0.006-0.008, eps-GMS 0.049.",
+ "plain": "Even large samples do not detect the common design-effect patterns.",
+ "scope": "simulated, trait independent of control count; stand-in tests, not ict.test or the M15 CLR interval",
+ "depends_on": [
+  "LE.dx3.invisible_design_effects"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "diagnostics/d3_power.py re-run 2026-12-13",
+   "result": "population part and J=4 floor-seeking power reproduced",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Blair and Imai 2012 R6 (zero-power region)",
+   "Andrews and Soares 2010"
+  ],
+  "searched": "idea agent, 2026-12-13"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LT.design_effect_test",
+    "LT.power"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R6"
+    }
+   ]
+  }
+ },
+ "source": {
+  "idea": "DX3",
+  "files": [
+   "list-idea-agents/diagnostics/ideas.json",
+   "list-idea-agents/diagnostics/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

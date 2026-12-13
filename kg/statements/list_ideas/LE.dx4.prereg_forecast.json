@@ -1,0 +1,68 @@
+{
+ "id": "LE.dx4.prereg_forecast",
+ "kind": "computed",
+ "statement": "Pre-registration forecast: from a control arm q0 and an anticipated prevalence pi, predict q1 = (1-pi) q0 + pi shift(q0) (no design effect, no liars, trait independent of control count) and run the engine. With the oracle pi = DiM on 29 lists, the forecast lower bound at eps 0.05 (no liars) has corr 0.975, MAE 0.027 with the realised one (conservative: mean 0.159 vs 0.185); with pi misguessed by -0.05 the MAE is 0.061. Quick refuter check: the oracle prevalence alone does almost as well (corr(DiM, real L) = 0.951; the naive forecast max(0, DiM - 0.12) has MAE 0.032), so the forecast's value is mainly the anticipated prevalence; its added skill is about 0.005 MAE.",
+ "plain": "Bounds can be forecast before fielding, but mostly because the forecast is told the right prevalence.",
+ "values": {
+  "corr_forecast": 0.975,
+  "mae_forecast": 0.027,
+  "corr_dim_only": 0.951,
+  "mae_naive": 0.032
+ },
+ "scope": "29 lists with DiM > 0 and a feasible bound; oracle prevalence",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks dx_checks.out (DX4)",
+   "result": "corr 0.975 MAE 0.027 reproduced; DiM-only corr 0.951, naive MAE 0.032",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/dx_checks.py"
+  },
+  {
+   "type": "reanalysis",
+   "where": "diagnostics/d4_prereg.py re-run 2026-12-13",
+   "result": "validation table reproduced",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Glynn 2013",
+   "Blair, Coppock and Moor 2020 (variance guidance)"
+  ],
+  "searched": "idea agent 2 OpenAlex semantic; web search 'list experiment design pilot control group predict bounds before fielding' 2026-12-13: nothing found"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LQ.prevalence",
+    "LA.bounded_design_effect",
+    "LA.no_liars",
+    "LT.power"
+   ]
+  }
+ },
+ "source": {
+  "idea": "DX4",
+  "files": [
+   "list-idea-agents/diagnostics/ideas.json",
+   "list-idea-agents/diagnostics/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

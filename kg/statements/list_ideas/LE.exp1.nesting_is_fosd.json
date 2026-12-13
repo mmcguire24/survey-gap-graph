@@ -1,0 +1,71 @@
+{
+ "id": "LE.exp1.nesting_is_fosd",
+ "kind": "theorem",
+ "statement": "Threshold (nested-item) lists: K treated arms share one control arm and item k is 1{V >= p_k}, so z_1 >= ... >= z_K. Under Blair-Imai (no design effect, no liars, no false confessions) the sharp nesting restriction is equivalent to first-order stochastic dominance of adjacent treated count distributions, F_{1k}(y) <= F_{1,k+1}(y); the control arm drops out. Under no-design-effect relaxations (liar cap 0.1 or false-confession cap 0.1) nesting refutes data that per-arm models accept in 22 of 256 cells, all with treated means rising in the threshold.",
+ "plain": "Ordering threshold lists only says the treated counts must fall as the threshold rises.",
+ "scope": "threshold lists, population plug-in; simulated threshold arms on real control margins",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "list-idea-agents/round2/expand/x1b_binding.py",
+   "result": "re-run 2026-12-13 on a copy: identical JSON; 22 REFUTED-ONLY-NESTED rows, all under no-design-effect sets",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "hand_check",
+   "where": "r2b",
+   "result": "under Blair-Imai Y1k = Y0 + z_k with z nested pointwise, so Y1k >= Y1,k+1 pointwise, which gives FOSD; the converse is the agent's sharpness construction (comonotone coupling), not checked step by step",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "List 2025 SSRN 10.2139/ssrn.5096019",
+   "Peterson-Wilhelm 2025 (le-W7216671835)"
+  ],
+  "searched": "expand agent (web, OpenAlex): List 2025, Peterson-Wilhelm 2025, Chuang et al. 2021; FOSD form not found in a short search"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.prevalence",
+    "LA.no_design_effect",
+    "LT.design_effect_test"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W7216671835",
+     "ref": "Q1"
+    }
+   ],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "EXP1",
+  "files": [
+   "list-idea-agents/round2/expand/NOTES.md",
+   "list-idea-agents/round2/expand/ideas.json",
+   "list-idea-agents/round2/expand/nested.py",
+   "list-idea-agents/round2/expand/x1_nested_sim.py",
+   "list-idea-agents/round2/expand/x1b_binding.py",
+   "list-idea-agents/round2/expand/x1c_fosd_power.py"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

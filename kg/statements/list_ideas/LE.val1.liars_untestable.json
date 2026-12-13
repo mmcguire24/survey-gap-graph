@@ -1,0 +1,89 @@
+{
+ "id": "LE.val1.liars_untestable",
+ "kind": "theorem",
+ "statement": "For a single standard list, under no design effect every respondent's treated count is y0 or y0+1 whatever their trait, lying or false confessing, so the count margins are consistent with {no design effect} iff with {no design effect, no liars, no false confessions} iff with {no design effect, no false confessions}. Liars are observationally equivalent to a lower prevalence; no test on the two count distributions has power against liars, and no liars can be tested only with outside information (a truth, a direct question, admitters). Engine check: 0 disagreements among the three feasibility checks on the 32 engine lists (15 refuted) and 2000 random tables (1910 refuted).",
+ "plain": "Count data alone can never show that people lied about the sensitive item.",
+ "values": {
+  "lists": 32,
+  "lists_bi_refuted": 15,
+  "random_tables": 2000,
+  "disagreements": 0
+ },
+ "scope": "single list, standard design, no design effect; fails for trait-dependent design effects, an assumed Y(0) independent of Z, and double lists (see LE.val1.relabel_limits)",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/round2/f5-claims/NOTES.md (Main proof)",
+   "result": "relabelling map (y0,y1,1,1)->(y0,y1,0,0), (y0,y1,0,1)->(y0,y1,1,0) leaves both observed laws unchanged; checked step by step",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/val_checks.py",
+   "result": "0 disagreements on 32 lists (15 BI-refuted) and 2000 random J=2..5 tables (1910 refuted); round 2 reported 0 of 32 and 0 of 2000 (1230 refuted, different generator)",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/val_checks.py"
+  },
+  {
+   "type": "literature",
+   "where": "Blair and Imai 2012; Li 2019 (refute-error read both)",
+   "result": "both state it for single lists",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Blair and Imai 2012 (JASA), sec. 3.1.1: 'the violation of Assumption 2 alone does not lead to negative proportions'",
+   "Li 2019 (Political Analysis 27(4)): 'liars are observationally equivalent to respondents who do not favor the sensitive item'"
+  ],
+  "searched": "round-2 refuter read BI 2012, Li 2019 thesis chapter, BCI 2019, Ahlquist 2018 (2026-12-13)"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_design_effect",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.no_liars",
+    "LA.no_design_effect",
+    "LT.design_effect_test",
+    "LD.standard"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R5"
+    },
+    {
+     "paper": "le-W2092564267",
+     "ref": "R8"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_liars",
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "VAL1",
+  "files": [
+   "list-idea-agents/round2/validation/ideas.json",
+   "list-idea-agents/round2/validation/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

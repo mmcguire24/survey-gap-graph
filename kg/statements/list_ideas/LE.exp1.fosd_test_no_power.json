@@ -1,0 +1,61 @@
+{
+ "id": "LE.exp1.fosd_test_no_power",
+ "kind": "computed",
+ "statement": "The testable content of nesting is tiny: across the population DGPs with violations the largest population CDF gap is 0.0022, the KS FOSD test rejects in at most 0.3% of samples at n = 10000 per arm, and an ordered-means test in at most 2% at n = 2000 (yea-saying 0 to 15 points). Idea verdict: dead as a tightening and as a test.",
+ "plain": "A test of the threshold ordering would almost never detect misreporting.",
+ "values": {
+  "max_cdf_gap": 0.0022,
+  "ks_power_n10000": 0.003
+ },
+ "scope": "simulated threshold arms on GKMON12, RIS16, KCG97_1 control margins",
+ "depends_on": [
+  "LE.exp1.nesting_is_fosd"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round2/expand/x1c_fosd_power.py",
+   "result": "re-run 2026-12-13 on a copy: identical JSON",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [],
+  "searched": "expand agent (web, OpenAlex): List 2025, Peterson-Wilhelm 2025, Chuang et al. 2021; FOSD form not found in a short search"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.prevalence",
+    "LT.power"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "EXP1",
+  "files": [
+   "list-idea-agents/round2/expand/NOTES.md",
+   "list-idea-agents/round2/expand/ideas.json",
+   "list-idea-agents/round2/expand/nested.py",
+   "list-idea-agents/round2/expand/x1_nested_sim.py",
+   "list-idea-agents/round2/expand/x1b_binding.py",
+   "list-idea-agents/round2/expand/x1c_fosd_power.py"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

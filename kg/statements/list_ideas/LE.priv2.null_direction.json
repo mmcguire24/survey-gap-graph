@@ -1,0 +1,66 @@
+{
+ "id": "LE.priv2.null_direction",
+ "kind": "computed",
+ "statement": "The down shape is what sampling noise mostly produces: projecting each list's treated distribution onto the Blair-Imai set (L1) and resampling at the real arm sizes (2000 draws per list), 10.9 of the violations are expected to be down and 2.8 up; observed 13 down, 1 up; P(down >= 13) = 0.24. So the floor-shaped violations are no evidence that floor movers are holders.",
+ "plain": "Too many low counts is the usual look of chance violations, so it does not show privacy-seeking holders.",
+ "values": {
+  "expected_down": 10.88,
+  "observed_down": 13,
+  "p": 0.24
+ },
+ "scope": "31 lists; parametric bootstrap under the projected null",
+ "depends_on": [
+  "LE.priv2.floor_shaped_violations"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "checks priv2_null_direction.py (cleaned copy of privacy/floorseek_null.py)",
+   "result": "13 / 10.88 / p 0.2384",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/priv2_null_direction.py"
+  },
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/privacy/floorseek_null.py",
+   "result": "rerun 2026-12-13 on a copy (python3 -I); every number in the results json identical",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": ""
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LT.design_effect_test",
+    "LA.no_design_effect"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "PRIV2",
+  "files": [
+   "list-idea-agents/privacy/ideas.json",
+   "list-idea-agents/privacy/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "id": "LE.priv4.hybrid_ldp",
+ "kind": "computed",
+ "statement": "Forced-count hybrid: with probability rho each respondent reports a count drawn from uniform g on 0..J+1. All LRs become finite, so the design is (eps, 0)-private in both directions, and the deconvolution q = (q_obs - rho g)/(1 - rho) carries every engine bound over unchanged in the population. Smallest rho giving every LR <= 3: RIS16 design 0.312 (agent 0.32), GLYNN13 0.486 (0.49); the one-sided and two-sided requirements coincide for both.",
+ "plain": "Mixing in random forced counts makes a list truly differentially private, but a third to a half of answers must be forced.",
+ "values": {
+  "rho_RIS16": 0.312,
+  "rho_GLYNN13": 0.486
+ },
+ "scope": "Control pmf as observed; uniform forcing distribution",
+ "depends_on": [
+  "LE.priv3.geometric_optimum"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks r1a_engine_checks.py (PRIV4)",
+   "result": "bisection on rho: 0.312, 0.486",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/r1a_engine_checks.py"
+  },
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/privacy/hybrid.py",
+   "result": "rho 0.32 / 0.49 on its grid; rerun 2026-12-13 on a copy (python3 -I); every number in the results json identical",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Alavi, Nayyeri and Akhoond 2020 J. Statistical Sciences (randomized item count model)",
+   "Christofides and Manoli 2019 Comm. Stat. (ICT with no floor and ceiling effects)",
+   "Shaw and Pal 2024"
+  ],
+  "searched": "OpenAlex resolve_references and semantic search, web search, 2026-12-13 (short search); Alavi et al. and Christofides and Manoli resolved"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.combined_indirect",
+    "LA.known_design"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "PRIV4",
+  "files": [
+   "list-idea-agents/privacy/ideas.json",
+   "list-idea-agents/privacy/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

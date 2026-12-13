@@ -1,0 +1,119 @@
+{
+ "id": "LE.des5.placebo_silent_failure",
+ "kind": "computed",
+ "statement": "When the sensitive topic itself deflates control answers (4% of everyone lower their count by 1 on the sensitive list only; J = 4, p = .2/.4/.6/.8, pi = 0.30, no liars), a placebo list (Riambau and Ostwald) is answered like the control list, so the placebo transfer at kappa = 0 is the no-design-effect model: the data do not refute it (eps_min 0) and it point-identifies 0.2615, excluding the truth 0.30. With 5% liars and a liar cap of 0.10 (no design effect, which kappa = 0 implies here) the set is [0.247, 0.274], also excluding 0.30.",
+ "plain": "A placebo item cannot see a design effect caused by the sensitive topic, and then gives a confident wrong answer.",
+ "values": {
+  "point_noliar": 0.2615,
+  "truth": 0.3
+ },
+ "scope": "Topic-driven (not length-driven) design effect; population",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks r1a_engine_checks.py (DES5)",
+   "result": "Blair-Imai feasible, [0.2615, 0.2615]; LiarCap 0.1: [0.2465, 0.2739]",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/r1a_engine_checks.py"
+  },
+  {
+   "type": "engine",
+   "where": "list-idea-agents/designs/d1_mirror.py",
+   "result": "placebo k0 under deflation [0.262, 0.291] (no liars, delta .1) and [0.247, 0.274]; rerun 2026-12-13 on a copy (python3 -I); every number in the results json identical",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Riambau and Ostwald 2020/2021 PSRM placebo statements (le-W3025393907)",
+   "Agerberg and Tannenberg 2021",
+   "Kiewiet de Jonge and Nickerson 2014"
+  ],
+  "searched": "agent; the silent-failure example is new but small"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect",
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.placebo",
+    "LQ.prevalence",
+    "LA.placebo_prevalence_known",
+    "LA.no_design_effect",
+    "LA.no_liars"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W3025393907",
+     "ref": "R5"
+    },
+    {
+     "paper": "le-W3025393907",
+     "ref": "R1"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "DES5",
+  "files": [
+   "list-idea-agents/designs/ideas.json",
+   "list-idea-agents/designs/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": {
+   "J": 4,
+   "n0": [
+    0.03839999999999999,
+    0.2464,
+    0.43040000000000006,
+    0.24640000000000006,
+    0.03840000000000001
+   ],
+   "n1": [
+    0.033779199999999995,
+    0.19210879999999997,
+    0.372256,
+    0.29356800000000005,
+    0.09722880000000002,
+    0.011059200000000002
+   ],
+   "affirmative": true
+  },
+  "assumptions": [
+   [
+    "NoDesignEffect"
+   ],
+   [
+    "NoLiars"
+   ],
+   [
+    "NoFalseConfessions"
+   ]
+  ],
+  "expect": {
+   "lower": 0.2615,
+   "upper": 0.2615
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

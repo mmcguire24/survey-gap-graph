@@ -1,0 +1,102 @@
+{
+ "id": "LE.des4.mississippi_eps_noliars",
+ "kind": "computed",
+ "statement": "Mississippi 2011 personhood referendum list (RIS16, NO coding, official NO share 0.653 in the 19 sampled counties): with no liars and no false confessions, the official share is consistent with the counts only if at least 5.90% of respondents' control answers moved (eps needed 0.0590), against eps_min 0.0306 with prevalence free. Any other item on that control list would need a design-effect allowance of that order.",
+ "plain": "On the one list with a known truth, matching the truth needs about 6% of people's control answers to have moved.",
+ "values": {
+  "eps_needed": 0.059,
+  "eps_min": 0.0306
+ },
+ "scope": "RIS16 counts in bounds/data/lists.json; population plug-in",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "bounds/listlp.py min_design_effect with PrevalenceAtLeast(0.653)",
+   "result": "0.0590 (eps_min free 0.0306)",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/r1a_engine_checks.py"
+  },
+  {
+   "type": "engine",
+   "where": "list-idea-agents/designs/d4_benchmark.py",
+   "result": "delta=0: 0.0590; rerun 2026-12-13 on a copy (python3 -I); every number in the results json identical",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Rosenfeld, Imai and Shapiro 2016 AJPS validation (le-W1935171624)",
+   "Chou, Imai and Rosenfeld 2017 SMR (le-W2773298992)"
+  ],
+  "searched": "agent searches; refs confirmed in OpenAlex 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LQ.prevalence",
+    "LA.bounded_design_effect",
+    "LA.no_liars",
+    "LT.validation"
+   ],
+   "cards": [
+    "LE-C1"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W1935171624",
+     "ref": "L1"
+    },
+    {
+     "paper": "le-W1935171624",
+     "ref": "R5"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "DES4",
+  "files": [
+   "list-idea-agents/designs/ideas.json",
+   "list-idea-agents/designs/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "RIS16",
+  "assumptions": [
+   [
+    "NoLiars"
+   ],
+   [
+    "NoFalseConfessions"
+   ],
+   [
+    "PrevalenceAtLeast",
+    0.653
+   ]
+  ],
+  "expect": {
+   "eps_min": 0.059
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

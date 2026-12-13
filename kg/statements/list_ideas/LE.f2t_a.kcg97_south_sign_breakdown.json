@@ -1,0 +1,75 @@
+{
+ "id": "LE.f2t_a.kcg97_south_sign_breakdown",
+ "kind": "computed",
+ "statement": "KCG97 race and affirmative-action lists split by south (CRAN list data), no liars: the sign of the south vs non-south prevalence contrast survives a design effect up to 0.056 (race) and 0.076 (affirm) with the budget local to each cell, and up to 0.050 and 0.058 with a population budget; affirm needs local eps >= 0.034 vs global >= 0.014 to fit at all. A small-cell simulation (12% cell, a quarter of it deflating; pooled eps 0.029) gives a local-eps bound [0.101, 0.175] that excludes the cell truth 0.30 while the global bound [0.014, 0.816] covers it; the exclusion is built into that DGP.",
+ "plain": "Subgroup contrasts from list experiments lose their sign at design effects of about 5 to 8 points.",
+ "values": {
+  "race_local": 0.0558,
+  "race_global": 0.0495,
+  "affirm_local": 0.0762,
+  "affirm_global": 0.0582
+ },
+ "scope": "KCG97_1/2 microdata by south; population plug-in; no liars",
+ "depends_on": [
+  "LE.f2t_a.eps_over_s_law"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "list-idea-agents/round2/f2-transfer/scripts/a_subgroups.py",
+   "result": "re-run 2026-12-13 on a copy: results JSON identical to the agent's",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-practice/NOTES.md",
+   "result": "the simulation's exclusion of the truth is guaranteed by construction (illustration, not a test)",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Hatz and Randahl 2024"
+  ],
+  "searched": "f2-transfer and refute-practice (web, OpenAlex): Hatz and Randahl 2024 (simulation only), Kreider and Pepper 2007 (global error budget, conditional rates); the 1/s arithmetic for list experiments not found in a short search"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.subgroup_prevalence",
+    "LA.bounded_design_effect",
+    "LA.no_liars",
+    "LX.ols_interaction"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": [
+    "F1|LQ.subgroup_prevalence|design_effect+response_error"
+   ]
+  }
+ },
+ "source": {
+  "idea": "F2T-A",
+  "files": [
+   "list-idea-agents/round2/f2-transfer/NOTES.md",
+   "list-idea-agents/round2/f2-transfer/ideas.json",
+   "list-idea-agents/round2/f2-transfer/scripts/a_subgroups.py",
+   "list-idea-agents/round2/refute-practice/NOTES.md",
+   "list-idea-agents/round2/refute-practice/code/r_subgroup.py"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

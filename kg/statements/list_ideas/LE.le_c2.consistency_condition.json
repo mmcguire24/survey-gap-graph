@@ -1,0 +1,102 @@
+{
+ "id": "LE.le_c2.consistency_condition",
+ "kind": "challenge",
+ "statement": "The LE-C2 card states the set as [(DiM - m)/(1 - m), U_BI] 'truncated to [0,1]' without the condition that the counts satisfy the Blair-Imai inequalities. Neither top-biased error nor ceiling/floor liars can rescue a violated inequality: in 54 random populations perturbed to violate one, the LP was infeasible every time, and on 11 of the 23 YES-coded entries in bounds/data/lists.json the model is refuted while the formula prints an interval (e.g. KCG97_2 [0.336, 0.657], CRAN_mis [0.446, 0.506]). The card's existing check generated only consistent populations.",
+ "plain": "The card's formula needs a consistency condition; on inconsistent data the set is empty.",
+ "values": {
+  "perturbed_infeasible": 54,
+  "refuted_entries": 11
+ },
+ "depends_on": [
+  "LE.le_c2.closed_form"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "core_le_c2.py",
+   "result": "54/54 perturbed populations infeasible; 11 refuted real entries",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_le_c2.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_design_effect",
+   "A.no_meas_error"
+  ],
+  "outside": [
+   "Blair and Imai 2012 App. A.3",
+   "Blair, Chou and Imai 2019"
+  ],
+  "field": {
+   "setup": [
+    "LQ.prevalence",
+    "LA.ceiling_floor_liars_only",
+    "LA.error_model_known_form",
+    "LA.no_design_effect"
+   ],
+   "cards": [
+    "LE-C2"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R8"
+    },
+    {
+     "paper": "le-W2946312248",
+     "ref": "Q1"
+    }
+   ],
+   "leads": [
+    "F1|LQ.prevalence|liars+response_error"
+   ]
+  }
+ },
+ "source": {
+  "idea": "LE-C2",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "fields/list_experiments/gapcards/cards.json"
+  ],
+  "group": "core"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "KCG97_2",
+  "assumptions": [
+   [
+    "NoDesignEffect"
+   ],
+   [
+    "NoFalseConfessions"
+   ],
+   [
+    "LiarsOnlyAt",
+    [
+     0,
+     3
+    ]
+   ]
+  ],
+  "expect": {
+   "refuted": true
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "id": "LE.f5_1.err_bounded_de_merged",
+ "kind": "challenge",
+ "statement": "Graph error (profile.json): LA.bounded_design_effect formal merges two non-nested restrictions under one level: 'share of respondents whose control-item count differs between arms is at most delta, or |E[control count | t] - E[Y(0)]| <= delta'. At the same delta the identified sets are not nested: RIS16, delta 0.05, no liars, no false confessions: share (TV) bound [0.3939, 0.6184], mean bound [0.3684, 0.4684]; HM09 delta 0.05: TV [0.1669, 0.4503], mean [0.2642, 0.3642]. A share bound delta implies a mean bound J*delta, not delta, and a mean bound implies no share bound, so 'covers' between results at this level can be wrong. Fix: split into LA.bounded_design_effect_share and LA.bounded_design_effect_mean with share(delta) implies mean(J delta).",
+ "plain": "One profile term mixes two different design-effect limits that give different answers.",
+ "scope": "",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/graph_errors.py",
+   "result": "E3 TV and mean bounds on RIS16, KCG97_1, HM09",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/graph_errors.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "graph correction"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.bounded_design_effect"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W1935171624",
+     "ref": "L1"
+    }
+   ],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "F5-1 / VAL5 (graph errors)",
+  "files": [
+   "list-idea-agents/round2/f5-claims/NOTES.md",
+   "list-idea-agents/round2/validation/NOTES.md",
+   "fields/list_experiments/profile.json"
+  ],
+  "group": "r2a"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "RIS16",
+  "assumptions": [
+   [
+    "DesignEffectMean",
+    0.05
+   ],
+   [
+    "NoLiars"
+   ],
+   [
+    "NoFalseConfessions"
+   ]
+  ],
+  "expect": {
+   "lower": 0.3684,
+   "upper": 0.4684
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

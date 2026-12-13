@@ -1,0 +1,60 @@
+{
+ "id": "LE.priv4.rmse_dominated",
+ "kind": "computed",
+ "statement": "Simulation (pi 0.2, N 1000, privacy-rational liars who drop the item when their truthful report's posterior exceeds a threshold ~ U(0.3, 1)): the hybrid at e^eps <= 3 cuts holders' lying from 17-39% (plain real designs) to 3-6%, but its RMSE 0.117 (RIS16) and 0.166 (GLYNN13) is worse than plain lists (0.068-0.094) and one-sided RR (0.037 at e^eps 2, 0.060 at 3). At e^eps 5 the RIS16 hybrid (0.091) roughly ties one-sided RR (0.093) but still loses to the plain list (0.071). Dead as a design.",
+ "plain": "The private hybrid list loses more to noise than it gains from honesty.",
+ "scope": "One behavioural model only",
+ "depends_on": [
+  "LE.priv4.hybrid_ldp"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "checks priv4_hybrid.py (cleaned copy of privacy/hybrid.py)",
+   "result": "as stated",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/priv4_hybrid.py"
+  },
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/privacy/hybrid.py",
+   "result": "rerun 2026-12-13 on a copy (python3 -I); every number in the results json identical",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "see LE.priv4.hybrid_ldp"
+  ],
+  "searched": "agent"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.combined_indirect",
+    "LX.dim"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "PRIV4",
+  "files": [
+   "list-idea-agents/privacy/ideas.json",
+   "list-idea-agents/privacy/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

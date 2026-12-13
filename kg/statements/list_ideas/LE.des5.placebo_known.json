@@ -1,0 +1,64 @@
+{
+ "id": "LE.des5.placebo_known",
+ "kind": "fact",
+ "statement": "Known: placebo items (Riambau and Ostwald 2020/2021) fix list-length inflation (Singapore 5-item placebo 1.85 vs 4-item control 1.72; meta-analytic inflation about 0.08 items) and are recommended to be recognisably false and orthogonal to the topic. They calibrate length effects only.",
+ "plain": "Placebo items to correct the longer-list effect are an existing design.",
+ "scope": "Literature",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "fields/list_experiments/records/le-W3025393907.json R1, R4, R5",
+   "result": "record read",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Riambau and Ostwald, PSRM, doi 10.1017/psrm.2020.18"
+  ],
+  "searched": "OpenAlex resolve_references and semantic search, web search, 2026-12-13 (short search)"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.placebo",
+    "LA.placebo_prevalence_known"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W3025393907",
+     "ref": "R1"
+    },
+    {
+     "paper": "le-W3025393907",
+     "ref": "R4"
+    },
+    {
+     "paper": "le-W3025393907",
+     "ref": "R5"
+    }
+   ],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "DES5",
+  "files": [
+   "list-idea-agents/designs/ideas.json",
+   "list-idea-agents/designs/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

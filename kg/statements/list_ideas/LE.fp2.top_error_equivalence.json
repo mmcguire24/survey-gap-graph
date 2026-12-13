@@ -1,0 +1,67 @@
+{
+ "id": "LE.fp2.top_error_equivalence",
+ "kind": "theorem",
+ "statement": "Top-biased error with share at most a and the error respondents' trait left free is the same model as false confessions allowed only at the raw ceiling (control J, treated J+1), share at most a of everyone, in YES-coded lists, and as liars allowed only at the mirrored floor (control 0, treated 0) in NO-coded lists: each error respondent's report pair is exactly that of one such misreporting type. Sharp sets computed both ways agree to 1e-9 on the 32 lists. So in NO-coded lists a validated misreport rate identifies only liars plus top-biased error.",
+ "plain": "Answering the maximum is indistinguishable from a ceiling false confession, or from a floor lie in reverse-coded lists.",
+ "scope": "model identity; error trait free",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "hand",
+   "result": "type identity: report (J, J+1) = type (y0 = J, y1 = J, z = 0, w = 1); mirrored: (0, 0) = (0, 0, 1, 1)",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "list-idea-agents/round2/f1-pairs/e5_equivalence.py (re-run 2026-12-13, not copied: evaluated at eps_min)",
+   "result": "max |difference| 1.0e-9",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Kuhn and Vivyan 2021/2022 (partition validation cannot separate nonstrategic misreporters)"
+  ],
+  "searched": "refuter: mostly a formalization of known statements"
+ },
+ "links": {
+  "setup": [
+   "A.truthful_reports",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.error_model_known_form",
+    "LA.ceiling_floor_liars_only",
+    "LQ.misreport_rate"
+   ],
+   "cards": [
+    "LE-C2"
+   ],
+   "anchors": [],
+   "leads": [
+    "F1|LQ.misreport_rate|liars+response_error",
+    "F1|LQ.prevalence|liars+response_error"
+   ]
+  }
+ },
+ "source": {
+  "idea": "FP2",
+  "files": [
+   "list-idea-agents/round2/f1-pairs/ideas.json",
+   "list-idea-agents/round2/f1-pairs/NOTES.md",
+   "list-idea-agents/round2/refute-error/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

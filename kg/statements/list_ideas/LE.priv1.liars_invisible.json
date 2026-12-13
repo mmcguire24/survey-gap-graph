@@ -1,0 +1,91 @@
+{
+ "id": "LE.priv1.liars_invisible",
+ "kind": "theorem",
+ "statement": "With no design effect, every respondent's treated report is y0 + s with s in {0, 1} whatever liars do, so Y0 <= Y1 <= Y0 + 1 holds pointwise and the Blair-Imai shares cannot be pushed negative or repaired by liars: liars can neither cause nor repair a Blair-Imai violation, and any liar-placement model is untestable by fit (it only moves upper bounds). Engine check: on all 31 lists the no-design-effect model is refuted with liars forbidden exactly when it is refuted with liars free (14 refuted in both).",
+ "plain": "Lying holders leave no trace in the counts when control answers do not move.",
+ "scope": "No design effect, no false confessions; any J",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/privacy/NOTES.md finding 1",
+   "result": "pointwise sandwich; checked by hand",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "checks r1a_engine_checks.py (PRIV1)",
+   "result": "refutation identical on 31/31 lists",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/r1a_engine_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Blair and Imai 2012 (identification of ceiling/floor liars needs extra assumptions; le-W2092564267 R7, R8)"
+  ],
+  "searched": "agent searches; short web search 2026-12-13 found no explicit statement"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect",
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.no_design_effect",
+    "LA.bounded_liars",
+    "LT.design_effect_test"
+   ],
+   "cards": [
+    "LE-C2"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R5"
+    },
+    {
+     "paper": "le-W2092564267",
+     "ref": "R8"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_liars"
+   ]
+  }
+ },
+ "source": {
+  "idea": "PRIV1",
+  "files": [
+   "list-idea-agents/privacy/ideas.json",
+   "list-idea-agents/privacy/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "RIS16",
+  "assumptions": [
+   [
+    "NoDesignEffect"
+   ],
+   [
+    "NoFalseConfessions"
+   ]
+  ],
+  "expect": {
+   "refuted": true
+  }
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

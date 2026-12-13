@@ -1,0 +1,74 @@
+{
+ "id": "LE.f5_1.err_diag_mapping",
+ "kind": "challenge",
+ "statement": "Graph error (profile.json, unchanged since 633f98f): LT.design_effect_test has tests [LA.no_design_effect, LA.no_liars] and its definition says a negative share 'rejects no design effect and no liars jointly'; LT.ceiling_floor_check has tests [LA.no_liars]; LA.no_liars.tested_by lists both. Both are false: the design-effect test has zero power against liars (LE.val1.liars_untestable; 0 feasibility disagreements on 32 lists), and the ceiling/floor check is an exposure measure that rejects nothing (le-W2946312248 L4 is coded 'rejected' from a descriptive table). Fix: LT.design_effect_test.tests = [LA.no_design_effect] (and note arm-differential nonstrategic error), LT.ceiling_floor_check.tests = [], LA.no_liars.tested_by = [LT.validation] (a conjunction test). Effect: F4|LA.no_liars loses 9 of its 24 entries.",
+ "plain": "The profile says the design-effect test and the ceiling check detect liars; they cannot.",
+ "scope": "",
+ "depends_on": [
+  "LE.val1.liars_untestable"
+ ],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "LE.val1.liars_untestable",
+   "result": "relabelling",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/graph_errors.py",
+   "result": "E1: 0 disagreements on 32 lists; the L4 table as printed has a Blair-Imai share of -0.0022 and is infeasible under no design effect with or without ceiling/floor liars, so its coding cannot be a liar rejection",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/graph_errors.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "graph correction"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LT.design_effect_test",
+    "LT.ceiling_floor_check",
+    "LA.no_liars",
+    "LT.validation"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2946312248",
+     "ref": "L4"
+    },
+    {
+     "paper": "le-W2092564267",
+     "ref": "R5"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_liars"
+   ]
+  }
+ },
+ "source": {
+  "idea": "F5-1 / VAL5 (graph errors)",
+  "files": [
+   "list-idea-agents/round2/f5-claims/NOTES.md",
+   "list-idea-agents/round2/validation/NOTES.md",
+   "fields/list_experiments/profile.json"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

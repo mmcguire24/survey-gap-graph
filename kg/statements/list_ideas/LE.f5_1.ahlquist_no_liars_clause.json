@@ -1,0 +1,73 @@
+{
+ "id": "LE.f5_1.ahlquist_no_liars_clause",
+ "kind": "challenge",
+ "statement": "le-W2781040951 R1 (Ahlquist 2018 sec. 4.1, as recorded) says the difference in means is unbiased if measurement error is uncorrelated with treatment and 'does not need the no-liars assumption'. The first half holds under Cov(T, e) = 0; the second is false: a liar share lambda of holders biases the difference in means by exactly -lambda*pi, because liars act only in the treatment arm. Top-biased and uniform error also break Cov(T, e) = 0: bias p(1 - pi) and p(1/2 - pi).",
+ "plain": "The difference in means does need the no-liars assumption.",
+ "scope": "",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "hand",
+   "result": "E[R(t)] - E[R(c)] = pi - lambda*pi under no design effect",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/c_ahlquist_dim.py",
+   "result": "exact on Bin(4,.5) and designed controls",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/c_ahlquist_dim.py"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Blair, Chou and Imai 2019 Appendix A (error bias formulas)"
+  ],
+  "searched": "refute-error read BCI 2019"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LX.dim",
+    "LA.no_liars",
+    "LA.error_model_known_form"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2781040951",
+     "ref": "R1"
+    },
+    {
+     "paper": "le-W2781040951",
+     "ref": "R4"
+    }
+   ],
+   "leads": [
+    "F5|le-W2781040951|R1"
+   ]
+  }
+ },
+ "source": {
+  "idea": "F5-1",
+  "files": [
+   "list-idea-agents/round2/f5-claims/ideas.json",
+   "list-idea-agents/round2/f5-claims/NOTES.md",
+   "list-idea-agents/round2/refute-error/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

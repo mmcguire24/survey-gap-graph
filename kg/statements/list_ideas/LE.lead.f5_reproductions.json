@@ -1,0 +1,66 @@
+{
+ "id": "LE.lead.f5_reproductions",
+ "kind": "conjecture",
+ "statement": "Rejection 'not a gap': the 35 F5 checkable claims are estimators or conditions asserted without proof, and checking them is a reproduction of the paper's own method, not a new result. Round 2's f5-claims agent checked them and found corrective results: Ahlquist 2018 R1's clause that difference in means 'does not need the no-liars assumption' is false (liars bias it by exactly minus the liar share; hand check: each liar holder adds 0 instead of 1); Blair, Coppock and Moor's variance Eq. 2 is a fixed-sample variance (15 times, 30,700, on the population estimand, against the paper's 14 times and 28,000); and several graph errors (design-effect test tagged as testing no liars, ceiling/floor ML recorded as a pure relaxation). Reproduction can yield corrections, so the rejection is disputed.",
+ "plain": "Checking asserted claims found real errors, so F5 leads are not all empty.",
+ "status": "disputed",
+ "evidence": [
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/f5-claims/NOTES.md",
+   "result": "verdict table, read not rerun",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "hand_check",
+   "where": "DiM under liars, no design effect, no false confessions",
+   "result": "DiM = prevalence - P(liar)",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "anchors": [
+    {
+     "paper": "le-W2781040951",
+     "ref": "R1"
+    },
+    {
+     "paper": "le-W3047349512",
+     "ref": "R3"
+    }
+   ],
+   "leads": [
+    "F5|le-W2781040951|R1",
+    "F5|le-W3047349512|R3",
+    "F5|le-W2092564267|R9"
+   ]
+  }
+ },
+ "source": {
+  "idea": "rejected lead: F5 claims",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "list-idea-agents/round2/f5-claims/NOTES.md",
+   "fields/list_experiments/gapcards/cards.json"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

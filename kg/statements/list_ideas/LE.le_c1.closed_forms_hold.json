@@ -1,0 +1,87 @@
+{
+ "id": "LE.le_c1.closed_forms_hold",
+ "kind": "theorem",
+ "statement": "LE-C1's three closed forms hold, with two qualifications. (a) Identified set mu +/- Delta: correct and sharp for any convex study weighting (see exp2.identified_set_mu_pm_eta). (b) Breakdown Delta* = |mu_hat| - 1.96 se: correct as the point where mu_hat +/- (Delta + 1.96 se) first contains 0; it is conservative as a test (Armstrong-Kolesar bias-aware critical value at Delta/se = 1 is 2.65 vs 2.96), and for BCM's Bayesian model se is replaced by the posterior quantile. (c) Coverage Phi(1.96 - e/se) - Phi(-1.96 - e/se) for a constant shift e: reproduced by re-running checks/le_c1_coverage.py (0.580 vs 0.584 at K 100, e 1.5 pp; 0.534 vs 0.527 at K 264, e 1 pp; DL under-covers at K 30). Qualification: Delta is the total per-study list bias (design effect plus liars, ceiling/floor answers, careless error and list/direct mismatch), so the card's setup need not assume LA.no_liars; the bound covers liars inside Delta.",
+ "plain": "The card's formulas are right; its numbers and its 'design effect only' framing need fixing.",
+ "scope": "any meta-analysis of list-minus-direct differences with bounded per-study list bias",
+ "depends_on": [
+  "LE.exp2.identified_set_mu_pm_eta",
+  "LE.exp2.coverage_collapse"
+ ],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-meta/NOTES.md",
+   "result": "sharpness of mu +/- eta; AK critical values 2.181 / 2.646 / 3.645 at eta/se 0.5 / 1 / 2",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "simulation",
+   "where": "fields/list_experiments/checks/le_c1_coverage.py",
+   "result": "re-run 2026-12-13: identical to the card's verification text",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "hand_check",
+   "where": "r2b",
+   "result": "list_k = pi_k + m_k + noise with m_k the sum of all list biases; the bound uses only |m_k| <= Delta",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Turner, Spiegelhalter, Smith and Thompson 2009 JRSS-A (bias modelling in evidence synthesis)",
+   "Mathur and VanderWeele 2020 JASA; Mathur, multibiasmeta R package (severity of internal bias needed to attenuate to the null)",
+   "Manski 2019 NBER w25504 (meta-analysis with bounded study bias)",
+   "Armstrong and Kolesar 2020 (bias-aware intervals)"
+  ],
+  "searched": "web searches 2026-12-13: 'Mathur VanderWeele sensitivity analysis internal bias meta-analysis multibiasmeta' (found the multibiasmeta package and Mathur's internal-bias sensitivity papers); 'list experiment meta-analysis sensitivity bias design effect breakdown reanalysis Blair Coppock Moor 2020' (only BCM itself and arXiv 2409.17195); refute-meta's searches (Turner et al. 2009, Manski 2019, Mathur and VanderWeele 2020)"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.sensitivity_bias",
+    "LD.paired_direct",
+    "LA.bounded_design_effect",
+    "LA.randomization"
+   ],
+   "cards": [
+    "LE-C1"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W3047349512",
+     "ref": "R5"
+    },
+    {
+     "paper": "le-W3047349512",
+     "ref": "R4"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "LE-C1 reconciliation",
+  "files": [
+   "list-idea-agents/round2/expand/downloads/bcm2020/bcm_appendixG.csv (untrusted transcription, read as data)",
+   "list-idea-agents/round2/refute-meta/NOTES.md",
+   "list-idea-agents/round2/expand/NOTES.md"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

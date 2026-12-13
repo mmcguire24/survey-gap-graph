@@ -1,0 +1,82 @@
+{
+ "id": "LE.f5_3.ratio_15_not_14",
+ "kind": "computed",
+ "statement": "On BCM's example inputs (N 2000, pi* 0.5, delta 0.1, V(Y0) 0.75, cov 0.025) Eq. 2 gives list SE 4.09 points, a variance ratio of 13.96 to the direct question ('14') and 27,917 subjects ('28,000') to match direct precision; on the population estimand the SE is 4.24, the ratio 15.0 and the sample size 30,000. The RMSE-indifference bias moves from 7.89 to 8.20 (N 500), 5.58 to 5.80 (N 1000) and 3.94 to 4.10 points (N 2000). The F5-3 agent's '15.3' and '30,700' came from its own simulated population with V above 0.75 and are not BCM's numbers.",
+ "plain": "The list needs about 15 times the direct question's sample, not 14; a rounding-scale correction for BCM's example.",
+ "values": {
+  "eq2_se_pts": 4.09,
+  "pop_se_pts": 4.24,
+  "ratio_eq2": 13.96,
+  "ratio_pop": 14.99,
+  "n_eq2": 27917,
+  "n_pop": 29985
+ },
+ "scope": "BCM's numerical example",
+ "depends_on": [
+  "LE.f5_3.eq2_fixed_sample"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "f5_3_bcm_eq2.py",
+   "result": "closed forms on BCM's inputs",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2b/f5_3_bcm_eq2.py"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-practice/NOTES.md",
+   "result": "15.0 / 30,000; RMSE crossings 7.89->8.19, 5.57->5.79, 3.94->4.09 (BCM errata item 10 gives 5.57)",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "textbook finite vs superpopulation variance"
+  ],
+  "searched": "f5-claims and refute-practice: BCM PDF, supplement and errata read; Neyman, Imbens and Rubin ch. 6, Gerber and Green 2012 ch. 3 for the mechanism; no published critique found in a short search"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.srs"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.sensitivity_bias",
+    "LX.dim",
+    "LA.iid_sampling"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W3047349512",
+     "ref": "R3"
+    }
+   ],
+   "leads": [
+    "F5|le-W3047349512|R3"
+   ]
+  }
+ },
+ "source": {
+  "idea": "F5-3",
+  "files": [
+   "list-idea-agents/round2/f5-claims/NOTES.md",
+   "list-idea-agents/round2/f5-claims/ideas.json",
+   "list-idea-agents/round2/f5-claims/code/c_bcm_variance.py",
+   "list-idea-agents/round2/refute-practice/NOTES.md",
+   "list-idea-agents/round2/refute-practice/code/r_bcm.py"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

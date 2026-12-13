@@ -1,0 +1,58 @@
+{
+ "id": "LE.priv3.rival_leaks_more",
+ "kind": "challenge",
+ "statement": "The rival design matches only the two worst-case summaries (max interior LR and f(J)) and lowers Var(Y0) by pushing every interior report to the worst-case LR, so it leaks more on average: holders' mean posterior (prior 0.2) rises on 31 of 31 lists in engine coordinates (median 0.380 -> 0.469). The refuter's 29 of 31 (median 0.378 -> 0.490) used the raw control counts, which for the 9 'no'-coded lists measures the wrong group. GLYNN13's rival puts 100% of holders at posterior >= 0.8 vs 36.6%.",
+ "plain": "The cheaper-variance rival designs give away more about the average holder, so the real lists are not dominated.",
+ "scope": "Prior 0.2; trait independent of controls",
+ "depends_on": [
+  "LE.priv3.dominance_claim"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks priv3_privacy_check.py",
+   "result": "31/31 mirrored, 29/31 raw",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/priv3_privacy_check.py"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/refute-PRIV3/real_frontier.py",
+   "result": "29/31, GLYNN13 100% vs 36.6%; rerun 2026-12-13 on a copy (python3 -I); every number in the results json identical",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": ""
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "PRIV3",
+  "files": [
+   "list-idea-agents/refute-PRIV3/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

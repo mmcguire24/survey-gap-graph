@@ -1,0 +1,76 @@
+{
+ "id": "LE.val2.means_only_demands",
+ "kind": "computed",
+ "statement": "Means-only validation lists (crude, mean scale, no design effect unless stated): Austria 2008 turnout gap on nonvoting -0.066 (z -0.74, not a rejection); Austria 2013 FPOe list 0.072 vs official 0.205: liars alone need 65% of FPOe voters lying, or a mean design effect of 0.133; Swiss zero-prevalence donated-organ item 0.096: an over-report liars cannot explain (needs false confessions 0.096 or an upward design effect); Rajasthan abortion and Spain paying for sex against a direct-question lower bound: liars alone need at least 100% of holders.",
+ "plain": "Several published validation failures cannot be explained by liars at all.",
+ "scope": "arm means only; population truths for Austria include sample selection",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "list-idea-agents/round2/validation/analyze.py means_analysis",
+   "result": "arithmetic re-done from the records' printed means",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [],
+  "searched": "not searched beyond round 2"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.external_known"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LT.validation",
+    "LA.bounded_liars"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2294293221",
+     "ref": "L1"
+    },
+    {
+     "paper": "le-W2294293221",
+     "ref": "L3"
+    },
+    {
+     "paper": "le-W3215582806",
+     "ref": "L2"
+    },
+    {
+     "paper": "le-W2913316735",
+     "ref": "L1"
+    },
+    {
+     "paper": "le-W7223705709",
+     "ref": "L1"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_liars",
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "VAL2",
+  "files": [
+   "list-idea-agents/round2/validation/ideas.json",
+   "list-idea-agents/round2/validation/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

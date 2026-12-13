@@ -1,0 +1,60 @@
+{
+ "id": "LE.des1.kappa_le_2eps",
+ "kind": "theorem",
+ "statement": "If the control answers move for at most a share eps of respondents in each framing relative to the plain control list (P(yP != y0) <= eps and P(yM != y0) <= eps), then P(yP != yM) <= 2 eps by the union bound. So framing slack kappa = 2 eps is implied by the standard bounded design effect, and any gain of the mirror arm beyond that rests on the new assumption kappa < 2 eps, which the T+, T-, C arms cannot test (smallest consistent kappa is 0 in every population examined).",
+ "plain": "The mirror arm only helps if one believes the two framings move control answers less than the design effect itself.",
+ "scope": "TV design-effect model; any J",
+ "depends_on": [
+  "LE.des1.mirror_identity"
+ ],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/designs/NOTES.md (DES1)",
+   "result": "Union bound {yP != yM} subset {yP != y0} union {y0 != yM}; checked by hand",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/refute-DES1/NOTES.md",
+   "result": "kappa_min about 0 (0.0006 to 0.003) in every misspecified population, so the data cannot test kappa",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "elementary"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.bounded_design_effect"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "DES1",
+  "files": [
+   "list-idea-agents/designs/ideas.json",
+   "list-idea-agents/designs/NOTES.md",
+   "list-idea-agents/refute-DES1/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

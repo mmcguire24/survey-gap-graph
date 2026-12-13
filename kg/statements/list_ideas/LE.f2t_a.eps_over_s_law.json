@@ -1,0 +1,74 @@
+{
+ "id": "LE.f2t_a.eps_over_s_law",
+ "kind": "theorem",
+ "statement": "Cells g with known shares s_g, no liars, no false confessions, and a population design-effect budget sum_g s_g P(y1 != y0 | g) <= eps. The sharp bounds for cell prevalence pi_g equal the single-list bounds for that cell at eps_g = min(1, (eps - sum_{h != g} s_h eps_min_h) / s_g); eps/s_g when the other cells need no design effect. So an eps calibrated on the pooled sample must be divided by the cell share before it is used for a cell. The formula is for an eps-only global budget; with a global liar budget the cells couple through pi_h and it is not covered.",
+ "plain": "A design-effect budget for the whole sample can sit entirely in one small subgroup, multiplied by one over its share.",
+ "scope": "any list, cells with known shares, eps-only population budget",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/round2/refute-practice/NOTES.md",
+   "result": "cells are separable LPs joined by one linear budget; all slack can go to cell g, so the cell bound is the single-cell bound at the residual budget",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-practice/code/r_subgroup.py",
+   "result": "re-run 2026-12-13: 594 bound comparisons on random 2-3 cell designs, max difference 4.4e-16, reproduced",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Kreider and Pepper 2007 JASA (global misreporting budget with conditional estimands)",
+   "Hatz and Randahl 2024 arXiv 2409.17195"
+  ],
+  "searched": "f2-transfer and refute-practice (web, OpenAlex): Hatz and Randahl 2024 (simulation only), Kreider and Pepper 2007 (global error budget, conditional rates); the 1/s arithmetic for list experiments not found in a short search"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.subgroup_prevalence",
+    "LA.bounded_design_effect",
+    "LA.no_liars",
+    "LX.bounds"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R1"
+    }
+   ],
+   "leads": [
+    "F1|LQ.subgroup_prevalence|design_effect+response_error"
+   ]
+  }
+ },
+ "source": {
+  "idea": "F2T-A",
+  "files": [
+   "list-idea-agents/round2/f2-transfer/NOTES.md",
+   "list-idea-agents/round2/f2-transfer/ideas.json",
+   "list-idea-agents/round2/f2-transfer/scripts/a_subgroups.py",
+   "list-idea-agents/round2/refute-practice/NOTES.md",
+   "list-idea-agents/round2/refute-practice/code/r_subgroup.py"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

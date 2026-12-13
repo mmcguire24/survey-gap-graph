@@ -1,0 +1,62 @@
+{
+ "id": "LE.f5_2.ml_bias_sign",
+ "kind": "computed",
+ "statement": "Under 3% top-biased error the binomial ICT-MLE large-sample limit with Bin(4, .5) control counts is biased downward (-0.0096 at pi = .05, -0.097 at pi = .2), while the difference in means is biased upward by p(1 - pi): the sign of the ML bias depends on the control distribution (Ahlquist's simulated lists showed upward ML bias).",
+ "plain": "Top-biased error can push the ML estimate down even though it pushes the simple estimate up.",
+ "scope": "one control law; the designed low-variance rows of the script are misspecified ML, not error effects",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "fields/list_experiments/checks/claims/r2a/c_ahlquist_dim.py",
+   "result": "large-sample profile limit re-run; Bin(4,.5) only (other control laws did not finish in round 2)",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/c_ahlquist_dim.py"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Ahlquist 2018 (simulated upward ML bias)"
+  ],
+  "searched": "round 2 short search"
+ },
+ "links": {
+  "setup": [
+   "A.truthful_reports"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LX.ml",
+    "LA.error_model_known_form"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2781040951",
+     "ref": "R4"
+    }
+   ],
+   "leads": [
+    "F5|le-W2781040951|R1"
+   ]
+  }
+ },
+ "source": {
+  "idea": "F5-2",
+  "files": [
+   "list-idea-agents/round2/f5-claims/ideas.json",
+   "list-idea-agents/round2/f5-claims/NOTES.md",
+   "list-idea-agents/round2/refute-error/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

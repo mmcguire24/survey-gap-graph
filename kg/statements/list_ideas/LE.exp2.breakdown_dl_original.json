@@ -1,0 +1,86 @@
+{
+ "id": "LE.exp2.breakdown_dl_original",
+ "kind": "computed",
+ "statement": "EXP2's original breakdown values (DerSimonian-Laird, all transcribed rows, one-sided z = 1.645): vote buying Delta* = 0.0465 (mu -0.0827, se 0.0220, 19 rows), turnout over-reporting 0.0141 (mu 0.0682, se 0.0329, 10 rows), religious prejudice 0. The arithmetic reproduces, but the values use an estimator BCM did not use, keep two duplicated vote-buying rows, and a test level different from LE-C1's; superseded by the per-topic statements of LE-C1.",
+ "plain": "The first-pass breakdown values (4.7 points vote buying, 1.4 points turnout) overstate robustness.",
+ "values": {
+  "vote_buying": 0.0465,
+  "turnout": 0.0141,
+  "religious": 0.0
+ },
+ "scope": "BCM 2020 appendix G rows as transcribed (G.1, G.4, G.6)",
+ "depends_on": [],
+ "status": "superseded",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "le_c1_bcm_breakdown.py",
+   "result": "DL one-sided: 0.0465, 0.0141, 0 reproduced; see LE.le_c1.* for corrected values",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2b/le_c1_bcm_breakdown.py"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-meta/NOTES.md",
+   "result": "BCM's estimator is Bayesian; duplicates in G.1",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Turner, Spiegelhalter, Smith and Thompson 2009 JRSS-A (bias modelling in evidence synthesis)",
+   "Mathur and VanderWeele 2020 JASA; Mathur, multibiasmeta R package (severity of internal bias needed to attenuate to the null)",
+   "Manski 2019 NBER w25504 (meta-analysis with bounded study bias)"
+  ],
+  "searched": "web searches 2026-12-13: 'Mathur VanderWeele sensitivity analysis internal bias meta-analysis multibiasmeta' (found the multibiasmeta package and Mathur's internal-bias sensitivity papers); 'list experiment meta-analysis sensitivity bias design effect breakdown reanalysis Blair Coppock Moor 2020' (only BCM itself and arXiv 2409.17195); refute-meta's searches (Turner et al. 2009, Manski 2019, Mathur and VanderWeele 2020)"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.sensitivity_bias",
+    "LD.paired_direct",
+    "LA.bounded_design_effect",
+    "LA.randomization"
+   ],
+   "cards": [
+    "LE-C1"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W3047349512",
+     "ref": "R5"
+    },
+    {
+     "paper": "le-W3047349512",
+     "ref": "R4"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "EXP2",
+  "files": [
+   "list-idea-agents/round2/expand/NOTES.md",
+   "list-idea-agents/round2/expand/ideas.json",
+   "list-idea-agents/round2/expand/x2_meta.py",
+   "list-idea-agents/round2/refute-meta/NOTES.md",
+   "list-idea-agents/round2/refute-meta/r1_check.py"
+  ],
+  "group": "r2b"
+ },
+ "superseded_by": "LE.le_c1.breakdown_by_topic",
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

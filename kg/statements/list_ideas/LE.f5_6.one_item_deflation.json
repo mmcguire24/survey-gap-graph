@@ -1,0 +1,64 @@
+{
+ "id": "LE.f5_6.one_item_deflation",
+ "kind": "computed",
+ "statement": "Sharp bounds with no liars, no false confessions and a design effect of at most one item downward (y1 in {y0 - 1, y0}), le-W2092564267 Q1: 13 of the 15 BI-refuted lists fit (MPY14_1 and RIS16_yes do not, nor under any deflation); the lower bound is DiM when Blair-Imai fits and above it otherwise; upper bounds are 0.67 to 1.0, almost the same as sign-only deflation; AMJ14_1 needs 7.9% deflaters under the one-item rule against 5.0% unrestricted. So R9's point estimates rest on Y(0) independent of Z plus the parametric model (LE.f5_1.err_independence_unrecorded).",
+ "plain": "Allowing one-item deflation alone leaves prevalence almost unbounded above.",
+ "scope": "weak; design effect alone",
+ "depends_on": [
+  "LE.f5_1.err_independence_unrecorded"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "fields/list_experiments/checks/claims/r2a/c_bi_q1_oneitem.py",
+   "result": "reproduced",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/c_bi_q1_oneitem.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "our own sign-only deflation bounds (paper-research channel)"
+  ],
+  "searched": "n/a"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.monotone_design_effect",
+    "LQ.prevalence"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R9"
+    }
+   ],
+   "leads": [
+    "F5|le-W2092564267|R9"
+   ]
+  }
+ },
+ "source": {
+  "idea": "F5-6",
+  "files": [
+   "list-idea-agents/round2/f5-claims/ideas.json",
+   "list-idea-agents/round2/f5-claims/NOTES.md",
+   "list-idea-agents/round2/refute-error/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

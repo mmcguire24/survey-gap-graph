@@ -1,0 +1,69 @@
+{
+ "id": "LE.ei1.miv_up_narrowing_no_liars",
+ "kind": "computed",
+ "statement": "With no liars, no false confessions and a design-effect budget eps = max(0.05, eps_min), adding MIV-up (r(y) nondecreasing in analysis coordinates) narrows the sharp prevalence interval by 11.6% on average (median 6.7%) over 28 lists; MIV-up is refuted at that budget on Coppock17, FGMR16_1 and GKN15. The largest narrowing, GKMON12 [0.118, 0.396] -> [0.162, 0.240] (72%), occurs where MIV-up alone already needs a design effect of 0.044, close to the 0.05 budget, and where MIV-down is also rejected: the gain comes from an assumption near refutation.",
+ "plain": "Assuming holders give more same-direction control answers tightens no-liar bounds by about a tenth, most where the assumption barely fits.",
+ "values": {
+  "mean_reduction": 0.116,
+  "median_reduction": 0.067,
+  "max_reduction_GKMON12": 0.717
+ },
+ "scope": "31 lists, no liars, TV design effect eps = max(0.05, eps_min); plug-in",
+ "depends_on": [
+  "LE.ei1.miv_down_rejected"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks ei_checks.out (c)",
+   "result": "mean 0.116, median 0.067, max 0.717 GKMON12, 3 lists refuted",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/ei_checks.py"
+  },
+  {
+   "type": "reanalysis",
+   "where": "econ-imports/results/idea1_miv.json",
+   "result": "agent's delta0 mean 0.116, median 0.067 reproduced",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Manski and Pepper 2000"
+  ],
+  "searched": "idea agent: OpenAlex semantic + 3 web searches; refuter: web + OpenAlex semantic (MIV / monotone treatment selection in list experiments), 2026-12-13; no list-experiment use of MIV found"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LQ.prevalence",
+    "LA.bounded_design_effect",
+    "LA.no_liars",
+    "LX.bounds"
+   ]
+  }
+ },
+ "source": {
+  "idea": "EI1",
+  "files": [
+   "list-idea-agents/econ-imports/ideas.json",
+   "list-idea-agents/econ-imports/NOTES.md",
+   "list-idea-agents/refute-EI1/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

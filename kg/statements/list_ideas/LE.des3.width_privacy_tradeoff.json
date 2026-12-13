@@ -1,0 +1,118 @@
+{
+ "id": "LE.des3.width_privacy_tradeoff",
+ "kind": "computed",
+ "statement": "Design effect only (eps = 0.05, no liars, no false confessions, pi = 0.30 independent of controls): concentrated control counts and short lists narrow the sharp prevalence set (J = 4: independent p = .5 items 0.362, concentrated t = -0.8 0.213; J = 3 0.287 vs J = 6 0.472), but across all 70 four-item lists from an 8-item pool (two mutually exclusive pairs, a correlated triple, one independent item) width and privacy loss I(Z; Y treated) correlate -0.90; the narrowest list (two exclusive pairs, width 0.195) has a constant count and leaks 0.647 bits vs 0.144 for four independent items. The agent's delta = 0.1 numbers (0.417 -> 0.260, J3 0.338 vs J6 0.534, r = -0.90) are held out; the delta = 0 recomputation keeps the same pattern.",
+ "plain": "Control lists that make the robust interval narrow are the ones that make each answer more revealing.",
+ "values": {
+  "J4_indep": 0.362,
+  "J4_conc": 0.213,
+  "J3": 0.287,
+  "J6": 0.472,
+  "pool_corr": -0.9
+ },
+ "scope": "One-parameter dispersion family and the 8-item pool; trait independent of controls; population",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks r1a_engine_checks.py (DES3)",
+   "result": "J4 0.362 / 0.213, J3 0.287, J6 0.472, pool r = -0.90, best 0.195 at 0.647 bits",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/r1a_engine_checks.py"
+  },
+  {
+   "type": "engine",
+   "where": "list-idea-agents/designs/d3_control_design.py",
+   "result": "delta=0 column of part (a) matches; rerun 2026-12-13 on a copy (python3 -I); every number in the results json identical",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Glynn 2013 POQ (negatively correlated controls)",
+   "Blair and Imai 2012 (ceiling/floor advice)",
+   "Agerberg and Tannenberg 2021 Research & Politics",
+   "Ahlquist 2018 Political Analysis (le-W2781040951)"
+  ],
+  "searched": "agent web search; OpenAlex semantic search 2026-12-13 (control-list choice vs privacy): no width-privacy frontier found"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LQ.prevalence",
+    "LA.bounded_design_effect",
+    "LA.no_liars"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2781040951",
+     "ref": "R2"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "DES3",
+  "files": [
+   "list-idea-agents/designs/ideas.json",
+   "list-idea-agents/designs/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": {
+   "J": 4,
+   "n0": [
+    0.0625,
+    0.25,
+    0.375,
+    0.25,
+    0.0625
+   ],
+   "n1": [
+    0.04375,
+    0.19375,
+    0.3375,
+    0.2875,
+    0.11875,
+    0.01875
+   ],
+   "affirmative": true
+  },
+  "assumptions": [
+   [
+    "NoFalseConfessions"
+   ],
+   [
+    "NoLiars"
+   ],
+   [
+    "DesignEffectTV",
+    0.05
+   ]
+  ],
+  "expect": {
+   "lower": 0.1313,
+   "upper": 0.4937
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

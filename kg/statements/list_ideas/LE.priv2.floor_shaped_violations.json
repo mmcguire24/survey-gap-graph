@@ -1,0 +1,72 @@
+{
+ "id": "LE.priv2.floor_shaped_violations",
+ "kind": "computed",
+ "statement": "Of the 31 lists, 14 refute no design effect + no liars (Blair-Imai); 13 of the 14 do so only through a negative pi(y, 1) = F0(y) - F1(y) (excess low treated counts, 'down') and 1 through a negative pi(y, 0) ('up'). A design effect confined to non-holders deflating to 0 (no liars) fits all 13 down lists at eps_min, as does the floor-seeker model.",
+ "plain": "Lists that fail the standard check nearly all fail by having too many low counts in the treated group.",
+ "scope": "31 lists in bounds/data/lists.json; plug-in",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks r1a_engine_checks.py (PRIV2)",
+   "result": "14 refuted, 13 down only, 1 up",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1a/r1a_engine_checks.py"
+  },
+  {
+   "type": "engine",
+   "where": "list-idea-agents/privacy/floorseek.py",
+   "result": "FS_nh fits 13 at eps_min; rerun 2026-12-13 on a copy (python3 -I); every number in the results json identical",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Blair and Imai 2012 test (le-W2092564267 R5)",
+   "Ahlquist 2018 non-strategic error"
+  ],
+  "searched": "short web search 2026-12-13 for holders suppressing control items to reach the zero report: none found"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect",
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LT.design_effect_test",
+    "LT.ceiling_floor_check",
+    "LA.no_design_effect",
+    "LA.no_liars"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R5"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "PRIV2",
+  "files": [
+   "list-idea-agents/privacy/ideas.json",
+   "list-idea-agents/privacy/NOTES.md"
+  ],
+  "group": "r1a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r1a)"
+  }
+ ]
+}

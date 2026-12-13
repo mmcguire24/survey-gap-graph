@@ -1,0 +1,80 @@
+{
+ "id": "LE.le_c2.real_lists",
+ "kind": "computed",
+ "statement": "On the 12 consistent YES-coded entries in bounds/data/lists.json, with p_bar = 1 (only the data cap m = min(P0(J), P1(J+1))), LE-C2 lowers the Blair-Imai lower bound (DiM) by 0.008 (GKN15, m 0.010) to 0.145 (ACCG15_1, m 0.273), median about 0.040; the upper bound U_BI is unchanged. Example: Coppock17, m 0.053, [0.2764, 0.4688] against [0.3149, 0.4688] without error.",
+ "plain": "Allowing top-biased error up to what the data permit lowers the lower bound by 1 to 15 points.",
+ "values": {
+  "drop_min": 0.008,
+  "drop_max": 0.145,
+  "drop_median": 0.04
+ },
+ "depends_on": [
+  "LE.le_c2.closed_form"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "core_le_c2.py",
+   "result": "exact LP equals formula on all 12",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_le_c2.py"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "not applicable (programme or graph statement)"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_design_effect",
+   "A.no_meas_error"
+  ],
+  "outside": [
+   "Blair and Imai 2012 App. A.3",
+   "Blair, Chou and Imai 2019"
+  ],
+  "field": {
+   "setup": [
+    "LQ.prevalence",
+    "LA.ceiling_floor_liars_only",
+    "LA.error_model_known_form",
+    "LA.no_design_effect"
+   ],
+   "cards": [
+    "LE-C2"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R8"
+    },
+    {
+     "paper": "le-W2946312248",
+     "ref": "Q1"
+    }
+   ],
+   "leads": [
+    "F1|LQ.prevalence|liars+response_error"
+   ]
+  }
+ },
+ "source": {
+  "idea": "LE-C2",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "bounds/data/lists.json"
+  ],
+  "group": "core"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

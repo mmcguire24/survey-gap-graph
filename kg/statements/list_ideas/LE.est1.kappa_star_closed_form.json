@@ -1,0 +1,73 @@
+{
+ "id": "LE.est1.kappa_star_closed_form",
+ "kind": "theorem",
+ "statement": "With no liars and no false confessions, piA - piB = (E[Y_A] - E[Y_B]) - E[y1A - y1B], and |E[y1A - y1B]| <= J P(y1A != y1B) = J kappa, so the sharp contrast is Delta +- J kappa (Delta = DiM_A - DiM_B), point identified at kappa = 0 for any per-item design effect eps, and its sign survives iff kappa < kappa* = Delta / J: KCG97 0.4269/3 = 0.142, MPY14 0.0393/3 = 0.0131, AALL 0.1403/4 = 0.0351. kappa is a cross-world quantity (each respondent sees one list), so it is untestable; every joint model has kappa <= 2 eps.",
+ "plain": "Without liars, the difference between two items is robust exactly up to a differential design effect of the observed gap divided by the number of control items.",
+ "values": {
+  "kappa_star_KCG97": 0.1423,
+  "kappa_star_MPY14": 0.0131,
+  "kappa_star_AALL": 0.0351
+ },
+ "scope": "two lists sharing a control arm; no liars, no false confessions; any eps",
+ "depends_on": [
+  "LE.est1.gluing"
+ ],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "this statement and refute-contrasts/NOTES.md",
+   "result": "one-line bound; LP shows it is attained",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "checks est_checks.out (c)",
+   "result": "Delta/J = 0.1423, 0.0131, 0.0351",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/est_checks.py"
+  },
+  {
+   "type": "reanalysis",
+   "where": "estimands/e1b_differential.py re-run",
+   "result": "MPY14 kappa* 0.0131, AALL 0.0350 at delta 0",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Riambau and Ostwald 2021"
+  ],
+  "searched": "idea agent + refuter web search, 2026-12-13; not found"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.multi_sensitive",
+    "LA.bounded_design_effect",
+    "LA.no_liars"
+   ]
+  }
+ },
+ "source": {
+  "idea": "EST1",
+  "files": [
+   "list-idea-agents/estimands/ideas.json",
+   "list-idea-agents/estimands/NOTES.md",
+   "list-idea-agents/refute-contrasts/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "id": "LE.lead.no_liars_untestable",
+ "kind": "theorem",
+ "statement": "Count data alone cannot reject no liars. Relabel every liar (z=1, w=1) as a truthful non-holder (z=0, w=0) and every false confessor (z=0, w=1) as a truthful holder (z=1, w=0): both arms' observed counts and every restriction on (y0, y1) are unchanged. So a model with liars (and any restriction on the design effect) fits the counts exactly when the same model with no liars and no false confessions fits. Hence the Blair-Imai test and the ceiling/floor check have no power against liars; F4's '24 lists reject no liars' counts design-effect-test and validation rejections as liar rejections. On the 32 engine entries, eps_min with NoLiars equals eps_min without it, and no-design-effect models with ceiling/floor liars or liars anywhere are refuted on exactly the lists where Blair and Imai's model is.",
+ "plain": "List counts can never show that liars exist; only outside truth can.",
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/round2/f5-claims/NOTES.md 'Main proof (F5-1)'",
+   "result": "relabelling argument checked step by step 2026-12-13",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "engine",
+   "where": "bounds/data/lists.json, 32 entries",
+   "result": "NoLiars never changes eps_min; liar models refuted exactly where BI is",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/core/core_engine.py"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Blair and Imai 2012 (test framed as a joint null)",
+   "round-2 f5-claims and validation agents (likely folklore)"
+  ],
+  "searched": "round-2 agents' short searches; none here"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.no_liars",
+    "LT.design_effect_test",
+    "LT.ceiling_floor_check"
+   ],
+   "leads": [
+    "F4|LA.no_liars"
+   ]
+  }
+ },
+ "source": {
+  "idea": "rejected lead: F4 no liars",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "list-idea-agents/round2/f5-claims/NOTES.md",
+   "list-idea-agents/round2/validation/NOTES.md"
+  ],
+  "group": "core"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "RIS16",
+  "assumptions": [
+   [
+    "NoLiars"
+   ]
+  ],
+  "expect": {
+   "eps_min": 0.0306
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

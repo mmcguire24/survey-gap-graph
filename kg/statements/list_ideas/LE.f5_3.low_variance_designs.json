@@ -1,0 +1,78 @@
+{
+ "id": "LE.f5_3.low_variance_designs",
+ "kind": "computed",
+ "statement": "The understatement grows for the low-variance control lists BCM recommend: the variance ratio is understated by 1.29x at V(Y0) 0.15 (cov 0), 1.55x at V 0.10 with cov -0.05 (a Glynn-type negatively correlated list), and tends to 2x as 4V + 4cov goes to 0.",
+ "plain": "For well-designed low-variance lists the published formula understates the list's variance by up to half.",
+ "values": {
+  "V015": 1.29,
+  "V010_covm005": 1.55
+ },
+ "scope": "balanced design, pi* 0.5, N 2000",
+ "depends_on": [
+  "LE.f5_3.eq2_fixed_sample"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "f5_3_bcm_eq2.py",
+   "result": "1.29x and 1.55x",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2b/f5_3_bcm_eq2.py"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round2/refute-practice/NOTES.md",
+   "result": "1.29x and 1.56x",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "textbook finite vs superpopulation variance"
+  ],
+  "searched": "f5-claims and refute-practice: BCM PDF, supplement and errata read; Neyman, Imbens and Rubin ch. 6, Gerber and Green 2012 ch. 3 for the mechanism; no published critique found in a short search"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.srs"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LQ.sensitivity_bias",
+    "LX.dim",
+    "LA.iid_sampling"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W3047349512",
+     "ref": "R3"
+    }
+   ],
+   "leads": [
+    "F5|le-W3047349512|R3"
+   ]
+  }
+ },
+ "source": {
+  "idea": "F5-3",
+  "files": [
+   "list-idea-agents/round2/f5-claims/NOTES.md",
+   "list-idea-agents/round2/f5-claims/ideas.json",
+   "list-idea-agents/round2/f5-claims/code/c_bcm_variance.py",
+   "list-idea-agents/round2/refute-practice/NOTES.md",
+   "list-idea-agents/round2/refute-practice/code/r_bcm.py"
+  ],
+  "group": "r2b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked (group r2b)"
+  }
+ ]
+}

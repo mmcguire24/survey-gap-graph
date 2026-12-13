@@ -1,0 +1,69 @@
+{
+ "id": "LE.dx1.field_fragility",
+ "kind": "computed",
+ "statement": "Fragility on 31 published lists (plug-in): existence claims (25 lists with DiM/se > 1.96) have median RV 0.152 and 19 of 25 exceed 0.10; design effects alone can never erase them (the treated J+1 cell is positive). 'At least half the estimate is real' (29 lists): median RV 0.049, 14 of 29 exceed 0.05 plug-in (agent: 4 of 29 at the bootstrap 5th percentile, not re-run).",
+ "plain": "Existence findings survive large violations; magnitude findings fall at about 5%.",
+ "values": {
+  "median_RV_existence": 0.152,
+  "median_RV_half": 0.049
+ },
+ "scope": "31 lists, plug-in; bootstrap counts not re-run",
+ "depends_on": [
+  "LE.dx1.fragility_lp"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks dx_checks.out",
+   "result": "medians 0.1521 and 0.0492; 19 of 25, 14 of 29",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/dx_checks.py"
+  },
+  {
+   "type": "reanalysis",
+   "where": "diagnostics/d1_results.json",
+   "result": "bootstrap p05 counts are the agent's (B=200)",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Blair, Coppock and Moor 2020 (field-wide sensitivity bias, point estimates)"
+  ],
+  "searched": "as LE.dx1.fragility_lp"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LQ.prevalence",
+    "LA.bounded_design_effect",
+    "LA.no_liars"
+   ],
+   "cards": [
+    "LE-C1"
+   ]
+  }
+ },
+ "source": {
+  "idea": "DX1",
+  "files": [
+   "list-idea-agents/diagnostics/ideas.json",
+   "list-idea-agents/diagnostics/NOTES.md",
+   "list-idea-agents/refute-contrasts/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

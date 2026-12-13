@@ -1,0 +1,71 @@
+{
+ "id": "LE.val1.de_test_is_de_only",
+ "kind": "corollary",
+ "statement": "The Blair-Imai design-effect test (all identified type shares non-negative) is a test of no design effect alone, not of no design effect and no liars jointly: a negative type share can only come from movers between arms (a design effect, or nonstrategic error that differs by arm), never from liars or false confessions.",
+ "plain": "A failed design-effect test says nothing about liars.",
+ "scope": "",
+ "depends_on": [
+  "LE.val1.liars_untestable"
+ ],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "follows from LE.val1.liars_untestable",
+   "result": "the test statistic is a function of the two observed laws only",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "literature",
+   "where": "Blair and Imai 2012 sec. 3.1.1",
+   "result": "the paper itself says the test 'attempts to detect violation of Assumption 1' (no design effect)",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "known",
+  "refs": [
+   "Blair and Imai 2012 (JASA) sec. 3.1.1 and 3.1.4"
+  ],
+  "searched": "refute-error read the paper 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect",
+   "A.no_liars"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LT.design_effect_test",
+    "LA.no_design_effect",
+    "LA.no_liars"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R5"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_liars",
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "VAL1",
+  "files": [
+   "list-idea-agents/round2/validation/ideas.json",
+   "list-idea-agents/round2/validation/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

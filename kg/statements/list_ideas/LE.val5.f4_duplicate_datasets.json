@@ -1,0 +1,69 @@
+{
+ "id": "LE.val5.f4_duplicate_datasets",
+ "kind": "challenge",
+ "statement": "build.py's F4 rule counts list entries, not datasets: the 1991 National Race and Politics Survey list is le-W2092564267 L1 and le-W2954474928 L1 (Tsai's kict replication), and the Mississippi 2011 personhood survey is le-W1935171624 L1 and le-W2773298992 L1. Both F4 leads are inflated by 2 entries; the rejected_leads note in gapcards/cards.json ('solved' for F4|LA.no_liars, citing 24 lists that reject no liars) inherits the artefact: no list rejects no liars by itself.",
+ "plain": "Two surveys are counted twice in the F4 leads.",
+ "scope": "",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "records le-W2092564267, le-W2954474928, le-W1935171624, le-W2773298992",
+   "result": "same topics, years and samples (NRPS 1991 n 1213 after deletion; Mississippi n 1352 / 1325)",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": "internal"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LT.design_effect_test",
+    "LT.validation"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "L1"
+    },
+    {
+     "paper": "le-W2954474928",
+     "ref": "L1"
+    },
+    {
+     "paper": "le-W1935171624",
+     "ref": "L1"
+    },
+    {
+     "paper": "le-W2773298992",
+     "ref": "L1"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_liars",
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "VAL5 (F4 recount, 52 records)",
+  "files": [
+   "fields/list_experiments/build.py",
+   "fields/list_experiments/gapcards/cards.json"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

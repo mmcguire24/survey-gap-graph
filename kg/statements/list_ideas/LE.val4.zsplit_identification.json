@@ -1,0 +1,64 @@
+{
+ "id": "LE.val4.zsplit_identification",
+ "kind": "conjecture",
+ "statement": "With individual validated truth z, count tables by arm and z separate liars (z=1) from false confessions (z=0), but a design effect confined to one z group is observationally equivalent to misreporting in that group except through the floor and ceiling cells; assuming the design effect independent of the trait separates them. Population LP on NZ control law, p1=0.06: FC 5% among z=0 -> only false confessions fit (0.050, via the ceiling cell); upward DE 5% among z=0 -> DE-only (eps 0.028) and FC-only (0.047) both fit, DE-only excluded once DE is independent of z; liars 30% -> only liars fit (0.300, floor cell); downward DE 30% among z=1 -> DE-only (0.011) and liars-only (0.2965) both fit. Recommendation: validation studies should publish arm x count x validated-status tables.",
+ "plain": "Individual validation tells liars from false confessions, but not a design effect from misreporting.",
+ "scope": "population DGPs only; not run on real z-split tables (KV microdata unreachable); thin floor/ceiling cells make separation weak",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "fields/list_experiments/checks/claims/r2a/partition_lp.py",
+   "result": "five DGPs re-run, identical numbers",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r2a/partition_lp.py"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Kuhn and Vivyan 2022 (partition validation assumes no design effect)"
+  ],
+  "searched": "WebSearch 2026-12-13 (partition validation design effect identification): only KV 2022; not found in a short search"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LT.validation",
+    "LD.paired_direct"
+   ],
+   "cards": [],
+   "anchors": [
+    {
+     "paper": "le-W3156234285",
+     "ref": "L1"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_liars",
+    "F4|LA.no_design_effect"
+   ]
+  }
+ },
+ "source": {
+  "idea": "VAL4",
+  "files": [
+   "list-idea-agents/round2/validation/ideas.json",
+   "list-idea-agents/round2/validation/NOTES.md"
+  ],
+  "group": "r2a"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from round-2 idea agents (r2a group), rechecked"
+  }
+ ]
+}

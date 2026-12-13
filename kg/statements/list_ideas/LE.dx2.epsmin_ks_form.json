@@ -1,0 +1,72 @@
+{
+ "id": "LE.dx2.epsmin_ks_form",
+ "kind": "theorem",
+ "statement": "eps_min (least design-effect share consistent with the data, no liars, no false confessions) equals two one-sided Kolmogorov-Smirnov dominance gaps: max_y (F1(y) - F0(y))_+ + max_{y>=1} (F0(y-1) - F1(y))_+ in engine coordinates. Agrees with the LP on all 32 lists and 930 bootstrap draws; probably the same as the M15 closed form (not checked against the M15 text).",
+ "plain": "The minimum design effect is the sum of two stochastic-dominance gaps between the arms.",
+ "scope": "standard list, population; no proof written, only computation",
+ "depends_on": [
+  "LE.dx2.liars_untestable"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "checks dx_checks.out",
+   "result": "32 of 32 equal to 1e-7",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/dx_checks.py"
+  },
+  {
+   "type": "engine",
+   "where": "diagnostics/_check_closed.py",
+   "result": "930 bootstrap draws, 0 disagreements (agent)",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "M15 joint-bound replication closed forms (bounds/README.md)",
+   "Barrett and Donald 2003"
+  ],
+  "searched": "idea agent, 2026-12-13"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LT.design_effect_test",
+    "LA.bounded_design_effect",
+    "LA.no_liars"
+   ]
+  }
+ },
+ "source": {
+  "idea": "DX2",
+  "files": [
+   "list-idea-agents/diagnostics/ideas.json",
+   "list-idea-agents/diagnostics/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "RIS16",
+  "assumptions": [],
+  "expect": {
+   "eps_min": 0.0306
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}

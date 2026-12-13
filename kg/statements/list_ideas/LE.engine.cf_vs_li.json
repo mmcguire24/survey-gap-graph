@@ -1,0 +1,84 @@
+{
+ "id": "LE.engine.cf_vs_li",
+ "kind": "computed",
+ "statement": "findings.py finding 2, read without a design effect: on the 17 lists where Li's (2019) model fits, eps_min = 0, so its 'at eps_min' comparison is a no-design-effect comparison. The Blair-Imai ceiling/floor-liar upper bound is tighter than Li's upper bound on 10 lists and looser on 7 (lower bounds both equal DiM), so the two liar assumptions do not nest. Example: Eady17 ceiling/floor 0.2127 against Li 0.9965; RTF10 0.5690 against 0.3448. Reproduced with NoDesignEffect in place of DesignEffectTV(eps_min + 1e-9): same 10 and 7.",
+ "plain": "Ceiling/floor liars and Li's monotone liars give different, non-nested upper bounds.",
+ "values": {
+  "cf_tighter": 10,
+  "cf_looser": 7
+ },
+ "scope": "17 lists with eps_min = 0; no design effect",
+ "depends_on": [
+  "LE.engine.bi_r8",
+  "LE.idea2.li_match"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "python bounds/findings.py; rerun with NoDesignEffect",
+   "result": "10 tighter, 7 looser",
+   "date": "2026-12-13"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Li 2019",
+   "Blair and Imai 2012"
+  ],
+  "searched": "not searched beyond the round-2 agents"
+ },
+ "links": {
+  "setup": [
+   "A.no_design_effect",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.ceiling_floor_liars_only",
+    "LA.bounded_liars"
+   ]
+  }
+ },
+ "source": {
+  "idea": "bounds engine",
+  "docs": [
+   "Doc 'Narrowing the gap graph to list experiments: big ideas' (claude.ai artifact NGaXGoPXGNVHRTVhN1kTmL), 2026-12-13"
+  ],
+  "files": [
+   "bounds/findings.py"
+  ],
+  "group": "core"
+ },
+ "check": {
+  "engine": "listlp",
+  "list": "Eady17",
+  "assumptions": [
+   [
+    "NoDesignEffect"
+   ],
+   [
+    "NoFalseConfessions"
+   ],
+   [
+    "LiarsOnlyAt",
+    [
+     0,
+     4
+    ]
+   ]
+  ],
+  "expect": {
+   "upper": 0.2127
+  },
+  "tol": 0.0001
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from the big-ideas Doc and the field graph, rechecked"
+  }
+ ]
+}

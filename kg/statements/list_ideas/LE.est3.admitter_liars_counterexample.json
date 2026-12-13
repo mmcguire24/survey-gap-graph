@@ -1,0 +1,64 @@
+{
+ "id": "LE.est3.admitter_liars_counterexample",
+ "kind": "challenge",
+ "statement": "Quick refuter check: the calibration assumes admitters never hide the item on the list. If a share r of admitters leaves it out of their list answer (no design effect anywhere), their contrast is 1 - r, read as a design effect m_1 = -r and transferred to deniers, so the admitter-calibrated S is biased up by P(d=0) r: with P(d=1) .2, pi .4, true S .200, r = 0.05, 0.10, 0.20 give 0.240, 0.280, 0.360, while the uncorrected combined estimator stays at 0.200. Admitter list-lying and an admitter design effect are observationally equivalent, so the correction is only as good as the 'admitters do not hide' assumption.",
+ "plain": "If some people who admit directly still leave the item out on the list, the correction over-corrects.",
+ "values": {
+  "bias_r010": 0.08
+ },
+ "scope": "paired direct design, no design effect, admitter list-liars at rate r",
+ "depends_on": [
+  "LE.est3.admitter_calibration_point"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "checks est_checks.out (EST3)",
+   "result": "closed form; bias +0.04, +0.08, +0.16",
+   "date": "2026-12-13",
+   "script": "fields/list_experiments/checks/claims/r1b/est_checks.py"
+  }
+ ],
+ "novelty": {
+  "status": "open",
+  "refs": [
+   "Aronow et al. 2015 (placebo test assumes no liars among admitters)"
+  ],
+  "searched": "not searched beyond EST3's search"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.paired_direct",
+    "LQ.sensitivity_bias",
+    "LA.dq_list_consistency"
+   ],
+   "anchors": [
+    {
+     "paper": "le-W2020103480",
+     "ref": "R4"
+    }
+   ],
+   "leads": [
+    "F4|LA.dq_list_consistency"
+   ]
+  }
+ },
+ "source": {
+  "idea": "EST3",
+  "files": [
+   "list-idea-agents/estimands/ideas.json",
+   "list-idea-agents/estimands/NOTES.md"
+  ],
+  "group": "r1b"
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "event": "added from idea agents, rechecked"
+  }
+ ]
+}
