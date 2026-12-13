@@ -1,0 +1,139 @@
+{
+ "paper_id": "le-W3025393907",
+ "main_id": null,
+ "short": "Placebo-control lists in Singapore show mechanical inflation of J+1 vs J counts among low-education respondents; reanalysis of Ahlquist et al. 2014",
+ "depth": "full",
+ "kind": "applied",
+ "read_method": "full text extracted by script, read in full by list-reader (main text only; supplementary materials not in the file)",
+ "source_url": "https://diposit.ub.edu/bitstreams/856eae7a-80e1-4662-961b-a74894edbbdf/download",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "belief in ballot secrecy (only the 4-item control and 5-item placebo arms are analysed)",
+   "country": "Singapore",
+   "year_fielded": "2016-2017",
+   "design": "LD.placebo",
+   "features": {
+    "J": 4,
+    "control_correlation": "not_stated",
+    "allocation": "not_stated",
+    "sensitive_position": "not_stated",
+    "mode": "interviewer_face",
+    "direct_question": "none",
+    "sample": "probability"
+   },
+   "n": {"control": 757, "treatment": 492, "total": 1249},
+   "estimators": ["LX.dim", "LX.ols_interaction"],
+   "estimands": ["LQ.misreport_rate"],
+   "estimate": "mean count 1.72 (4-item control) vs 1.85 (5-item placebo), one-sided p = 0.0096; none/primary education 1.49 vs 2.08 (p = 0.0005); college 1.74 vs 1.74 (p = 0.4950)",
+   "diagnostics": {"LT.ceiling_floor_check": "not_rejected"},
+   "data": {"public": false, "doi": null, "form": "none", "where": "not stated in main text; full dataset has 3,480 responses, 1,249 in the two control groups"}
+  },
+  {
+   "id": "L2",
+   "topic": "reanalysis of Ahlquist, Mayer and Jackman 2014 placebo arms",
+   "country": "United States",
+   "year_fielded": "not stated",
+   "design": "LD.placebo",
+   "features": {
+    "J": 4,
+    "control_correlation": "not_stated",
+    "allocation": "not_stated",
+    "sensitive_position": "not_stated",
+    "mode": "self_web",
+    "direct_question": "none",
+    "sample": "not_stated"
+   },
+   "n": {"control": null, "treatment": null, "total": 3000},
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.misreport_rate"],
+   "estimate": "5-item placebo mean 0.07 above 4-item control, conventionally significant; larger among elderly and low-education respondents",
+   "diagnostics": {},
+   "data": {"public": true, "doi": null, "form": "microdata", "where": "Harvard Dataverse (Ahlquist et al. 2014 replication data)"}
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "empirical",
+   "text": "In the Singapore sample the 5-item placebo group reports more true statements than the 4-item control (1.85 vs 1.72, p = 0.0096), i.e. mechanical inflation from the longer list; effect concentrated among low education (2.08 vs 1.49), low political knowledge, low income and age 61+, absent for college educated",
+   "designs": ["LD.placebo"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.misreport_rate"],
+   "assumes": ["LA.randomization", "LA.placebo_prevalence_known"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 3, Table 1"
+  },
+  {
+   "id": "R2",
+   "type": "empirical",
+   "text": "OLS with placebo-by-covariate interactions (district fixed effects, clustered SE): education is the strongest predictor of inflation (interaction -0.042, SE 0.012 without controls; -0.033 with controls); age, political knowledge and income not robustly significant",
+   "designs": ["LD.placebo"],
+   "estimators": ["LX.ols_interaction"],
+   "estimands": ["LQ.misreport_rate"],
+   "assumes": ["LA.randomization", "LA.placebo_prevalence_known", "LA.sensitive_linear"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Table 2, Figure 1"
+  },
+  {
+   "id": "R3",
+   "type": "empirical",
+   "text": "Reanalysis of Ahlquist et al. 2014 (n = 3,000 online US): placebo arm 0.07 above control; inflation larger for elderly and low education; income inconclusive",
+   "designs": ["LD.placebo"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.misreport_rate"],
+   "assumes": ["LA.randomization", "LA.placebo_prevalence_known"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 3, supplementary Section 3.3"
+  },
+  {
+   "id": "R4",
+   "type": "meta",
+   "text": "Meta-analysis of placebo studies (Ahlquist 2014, Holbrook and Krosnick 2010, Kiewiet de Jong and Nickerson 2014, this paper): inflation more likely than not, about 0.08 points pooled and weighted by observations",
+   "designs": ["LD.placebo"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.misreport_rate"],
+   "assumes": ["LA.placebo_prevalence_known"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Conclusion, supplementary Section 4"
+  },
+  {
+   "id": "R5",
+   "type": "design",
+   "text": "Recommendation: add a placebo item false for (nearly) all respondents to the control list so both arms have J+1 items; placebo should be recognisably false, orthogonal to other items, not disruptive; orthogonality checkable by randomly alternating placebo statements",
+   "designs": ["LD.placebo"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.placebo_prevalence_known"],
+   "relaxes": [{"drop": "LA.no_design_effect", "to": null, "relative_to": "standard J/J+1 difference in means"}],
+   "status": "asserted",
+   "where": "Introduction, Conclusion"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Show when the J+1/J+1 placebo difference in means identifies prevalence given a subgroup-specific satisficing inflation, and what bound holds if the placebo is true for a known small share",
+   "relaxes": ["LA.no_design_effect"],
+   "designs": ["LD.placebo"],
+   "estimands": ["LQ.prevalence"],
+   "anchors": ["R1", "R5"],
+   "stakes": "The paper recommends the placebo as costless but gives no formal identification argument or treatment of a placebo not exactly false",
+   "known": "Paper only reports that a placebo true for nearly all respondents inflates by significantly less than 1 (Kiewiet de Jong and Nickerson 2014)"
+  }
+ ],
+ "notes": [
+  "[reader note] Supplementary materials (frequency distributions, power calculations, Table 4 nonlinear model, meta-analysis details, Ahlquist replication) not in the text file.",
+  "[reader note] Text is a 2019 working-paper version; published as PSRM 2020. Title and authors (Ostwald, Riambau) match the corpus entry.",
+  "[reader note] The Singapore list has no sensitive arm in the analysed data; the ballot-secrecy treatment arm is not used. L1 n.total is the two control groups only (1,249 of 3,480).",
+  "[reader note] Table 2 note says 1247 observations versus 1,249 in the text.",
+  "[reader note] Ceiling/floor shares: 11.62% at 0 or 4 in control, 11.99% at 0, 4 or 5 in placebo; recorded as ceiling_floor_check not_rejected by reading, no formal test.",
+  "[reader note] (profile proposal: estimand design-effect/satisficing inflation, nearest LQ.misreport_rate)",
+  "[reader note] (profile proposal: design feature sample for Ahlquist US online, not stated, left not_stated)"
+ ]
+}
