@@ -25,6 +25,11 @@ experiments: big ideas" doc (ideas 1, 3, 4 and 6 are built here; 2, the LP ident
 | `build.py` | Builds `build/`: graph, coverage table, data catalog, leads, seeds, report | yes |
 | `build/` | Generated; rebuild after every pull | no |
 | `decisions.json` | Optional: `{"leads": {key: {decision: card, parked, rejected or holdout; reason; reopen}}}` | yes, when added |
+| `fetch_url.py`, `found_sources.json` | Saves a legal full text found by hand or web search (strict title check, no shadow libraries or ResearchGate/Academia); the log of where each came from | yes |
+| `cards_le1.py` | Gap pass LE1: writes `gapcards/cards.json` (cards in the broad card schema with field ids, plus rejected lead groups with reopen conditions) | yes |
+| `gapcards/cards.json` | The field's gap cards | yes |
+| `cards_check.py` | Seven closability checks, reach, tier, value, and lead coverage for the field cards | yes |
+| `checks/` | Numerical checks of the formulas on the cards (`le_c2_lp.py` needs scipy) | yes |
 | `tests/` | `python -m unittest discover -s fields/list_experiments/tests` | yes |
 | `../../.claude/agents/list-reader.md` | Sonnet reader: one paper, full or light, writes its record | yes |
 
@@ -123,3 +128,16 @@ and from which papers. Do not put that result, or questions about it, into recor
     - An order-effect check.
     - Estimands: a false-positive rate, and a willingness-to-pay share.
     - A Glynn piecewise truncation estimator.
+- Gap pass LE1 (2026-12-13, `cards_le1.py`): 2 cards, both tier A. All 229 leads are covered by a card or a
+  recorded rejection.
+  - LE-C1 (value 10, reach 40): a design-effect breakdown value and the 95% coverage formula for the Blair,
+    Coppock and Moor meta-analysis. It can be checked on their public replication data (ISPS D157).
+  - LE-C2 (value 7): the sharp prevalence set under ceiling and floor liars plus top-biased error. It is
+    [(DiM - m)/(1 - m), U_BI] with m = min(p_bar, P(Y=J|T=0), P(Y=J+1|T=1)). A linear program confirms the set.
+  - Rejections:
+    - Design effect + liars: parked as the holdout.
+    - Design effect + response error: parked next to it.
+    - Pairs with sampling or conditional randomization: textbook compositions.
+    - No liars rejected but assumed: solved by Li 2019 and Blair and Imai 2012 R8.
+    - All 161 F2 transfers: co-occurrence artifacts.
+    - All F5 checkable claims: reproductions of the papers' own methods, not new results.

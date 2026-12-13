@@ -1,0 +1,542 @@
+{
+ "schema": "kg/gapcards/cards.json card schema, field ids (see cards_le1.py)",
+ "created": "2026-12-13",
+ "notes": "List-experiment field graph gap pass LE1. Value rubric and closability checks as in PROCESS.md Step 5; reach is computed by cards_check.py from the field records.",
+ "cards": [
+  {
+   "id": "LE-C1",
+   "title": "How much design effect the list-experiment meta-analysis can absorb before its sensitivity-bias findings flip",
+   "result": "If each list in the Blair-Coppock-Moor meta-analysis may carry a design effect up to Delta, the pooled sensitivity bias is identified only within mu_hat +/- Delta, its sign survives iff Delta < |mu_hat| - 1.96 se, and a constant effect e leaves 95% coverage Phi(1.96 - e/se) - Phi(-1.96 - e/se)",
+   "contribution": "theory",
+   "anchors": [
+    {
+     "paper": "le-W3047349512",
+     "ref": "R5"
+    },
+    {
+     "paper": "le-W3047349512",
+     "ref": "R1"
+    },
+    {
+     "paper": "le-W3047349512",
+     "ref": "Q1"
+    },
+    {
+     "paper": "le-W4414058531",
+     "ref": "Q1"
+    },
+    {
+     "paper": "le-W4327605330",
+     "ref": "Q1"
+    },
+    {
+     "paper": "le-W3025393907",
+     "ref": "R5"
+    }
+   ],
+   "leads": [
+    "F4|LA.no_design_effect"
+   ],
+   "setup": {
+    "estimand": "LQ.sensitivity_bias",
+    "assumptions": [
+     "LA.randomization",
+     "LA.no_liars",
+     "LA.iid_sampling"
+    ],
+    "relaxes": [
+     "LA.no_design_effect"
+    ],
+    "transfers": []
+   },
+   "proof_route": [
+    {
+     "technique": "Each study's list-minus-direct difference estimates delta_i - e_i, so the weighted pooled mean shifts by the weighted mean of e_i, at most Delta in absolute value",
+     "ref": "linearity of the random-effects mean"
+    },
+    {
+     "technique": "Breakdown value Delta* = |mu_hat| - 1.96 se for each topic subgroup, as in sensitivity analysis for unmeasured bias",
+     "ref": "Rosenbaum 2002; Cinelli and Hazlett 2020 robustness value"
+    },
+    {
+     "technique": "Coverage of muhat +/- 1.96 se when the estimator is shifted by e: normal shift formula",
+     "ref": "standard"
+    }
+   ],
+   "verification": {
+    "mode": "reanalysis_public",
+    "access": "ISPS Data Archive D157 (Blair, Coppock and Moor 2020 replication: per-study list and direct estimates and SEs)",
+    "also": "coverage formula checked by a DerSimonian-Laird simulation (checks/le_c1_coverage.py): at 100 studies and a 1.5-point constant design effect, simulated 0.580 vs formula 0.584, at 264 studies and 1 point 0.534 vs 0.527; at 30 studies DL itself under-covers (0.819 vs 0.839)",
+    "needs_new_data": false
+   },
+   "size": {
+    "open_lemmas": 0,
+    "scope": "short note with a breakdown table by topic"
+   },
+   "novelty": {
+    "status": "open",
+    "refs": [
+     "Blair, Coppock and Moor 2020 APSR (the meta-analysis; treats lists as unbiased)",
+     "arXiv 2409.17195 (2024): sensitivity bias that varies in sign across subgroups"
+    ],
+    "gap": "No reanalysis of the meta-analysis that bounds per-study design effects or reports breakdown values was found in a quick web search (2026-12-13); the same direction was reached independently by an idea agent run on this graph the same day"
+   },
+   "kinds": [
+    "bounds",
+    "audit"
+   ],
+   "value": {
+    "consequence": 2,
+    "formal_core": 1,
+    "demonstrable": 2,
+    "usable_output": 2,
+    "corrective": 1,
+    "corrective_note": "Qualifies the meta-analysis's domain-level conclusions where Delta* is below the design effects implied by placebo or negative-estimate lists (25 lists in the graph reject no design effect)"
+   },
+   "batch": "LE1"
+  },
+  {
+   "id": "LE-C2",
+   "title": "Top-biased response error lowers only the lower Blair-Imai bound for lists with ceiling and floor liars",
+   "result": "Under ceiling and floor liars plus top-biased error, where a share p at most p_bar answers the maximum regardless of truth, the sharp set for prevalence is [(DiM - m)/(1 - m), U_BI] truncated to [0,1], with m = min(p_bar, P(Y=J|T=0), P(Y=J+1|T=1)) and U_BI the Blair-Imai upper bound",
+   "contribution": "theory",
+   "anchors": [
+    {
+     "paper": "le-W2092564267",
+     "ref": "R8"
+    },
+    {
+     "paper": "le-W2946312248",
+     "ref": "R1"
+    },
+    {
+     "paper": "le-W2946312248",
+     "ref": "Q1"
+    },
+    {
+     "paper": "le-W2781040951",
+     "ref": "Q2"
+    },
+    {
+     "paper": "le-W2781040951",
+     "ref": "R5"
+    },
+    {
+     "paper": "le-W4407558319",
+     "ref": "R2"
+    }
+   ],
+   "leads": [
+    "F1|LQ.prevalence|liars+response_error",
+    "F1|LQ.subgroup_prevalence|liars+response_error"
+   ],
+   "setup": {
+    "estimand": "LQ.prevalence",
+    "assumptions": [
+     "LA.randomization",
+     "LA.no_design_effect",
+     "LA.ceiling_floor_liars_only",
+     "LA.error_model_known_form"
+    ],
+    "relaxes": [
+     "LA.no_response_error"
+    ],
+    "transfers": []
+   },
+   "proof_route": [
+    {
+     "technique": "For fixed p the observed arm distributions map one-to-one to error-free ones: P*(y|t) = (P(y|t) - p 1{y = J+t})/(1-p); admissible iff p <= min(P(Y=J|T=0), P(Y=J+1|T=1))",
+     "ref": "Blair, Chou and Imai 2019 top-biased error model"
+    },
+    {
+     "technique": "Apply the sharp ceiling/floor bounds (Blair and Imai 2012, eq. A19) to the corrected laws: both ends become g_p(x) = (x - p)/(1 - p), decreasing in p for x < 1; the middle terms and the A19 consistency constraints scale by 1/(1-p), so admissibility does not depend on them",
+     "ref": "Blair and Imai 2012 Appendix A.3"
+    },
+    {
+     "technique": "The union over admissible p of sharp sets for each p is sharp and, by continuity in p, an interval",
+     "ref": "Manski 2003 partial identification"
+    }
+   ],
+   "verification": {
+    "mode": "proof",
+    "also": "closed form checked against a linear program over latent types, liar masses and p on 300 random populations with J=3 (checks/le_c2_lp.py): largest gap 0.00074, the grid step on p, and the true prevalence inside the bounds every time; can be applied to the public Ahlquist lists, where 2.4-3.3% of treated respondents answer the maximum, which caps m without any prior p_bar",
+    "needs_new_data": false
+   },
+   "size": {
+    "open_lemmas": 0,
+    "scope": "short note"
+   },
+   "novelty": {
+    "status": "open",
+    "refs": [
+     "Blair and Imai 2012 (sharp bounds with liars, no error)",
+     "Blair, Chou and Imai 2019 (bias and estimators under top-biased error, no liar bounds)",
+     "Li 2019 (bounds under a weaker no-liars assumption, no response error)",
+     "Ahlquist 2018 (top-biased error by simulation)"
+    ],
+    "gap": "No source deriving bounds under liars and nonstrategic error together was found in a quick web search (2026-12-13); Blair, Chou and Imai list such bounds as future work (Q1)"
+   },
+   "kinds": [
+    "bounds",
+    "closed_form"
+   ],
+   "value": {
+    "consequence": 1,
+    "formal_core": 2,
+    "demonstrable": 2,
+    "usable_output": 2,
+    "corrective": 0
+   },
+   "batch": "LE1"
+  }
+ ],
+ "rejected_leads": [
+  {
+   "reason": "holdout",
+   "note": "design effect and liars relaxed together is the blind test of rule F1 (README, Holdout); the graph found it from Blair and Imai 2012 R8 and R9; no card is written so none states or sketches the held-out result",
+   "leads": [
+    "F1|LQ.prevalence|design_effect+liars",
+    "F1|LQ.misreport_rate|design_effect+liars",
+    "F1|LQ.coefficients|design_effect+liars",
+    "F1|LQ.subgroup_prevalence|design_effect+liars"
+   ],
+   "reopen": {
+    "kind": "statement",
+    "when": "the holdout test is scored and the user's own joint result is added as a statement",
+    "anchors": [
+     {
+      "paper": "le-W2092564267",
+      "ref": "R8"
+     },
+     {
+      "paper": "le-W2092564267",
+      "ref": "R9"
+     }
+    ]
+   }
+  },
+  {
+   "reason": "textbook",
+   "note": "relaxing iid sampling to a known design replaces sample means by Horvitz-Thompson means in any moment-based list result (le-W4294691826 R2, le-W4363676797 R1), so pairing it with another relaxation composes without a new argument",
+   "leads": [
+    "F1|LQ.prevalence|response_error+sampling",
+    "F1|LQ.prevalence|liars+sampling",
+    "F1|LQ.prevalence|design_effect+sampling",
+    "F1|LQ.prevalence|randomization+sampling",
+    "F1|LQ.misreport_rate|liars+sampling",
+    "F1|LQ.misreport_rate|design_effect+sampling",
+    "F1|LQ.misreport_rate|response_error+sampling"
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows a list bound or estimator whose sharpness fails under unequal inclusion probabilities"
+   }
+  },
+  {
+   "reason": "textbook",
+   "note": "relaxing randomization to randomization given covariates composes with any other relaxation by applying the result within covariate cells and averaging",
+   "leads": [
+    "F1|LQ.prevalence|liars+randomization",
+    "F1|LQ.prevalence|randomization+response_error",
+    "F1|LQ.coefficients|control_model+randomization",
+    "F1|LQ.prevalence|design_effect+randomization",
+    "F1|LQ.subgroup_prevalence|control_model+randomization",
+    "F1|LQ.coefficients|randomization+response_error",
+    "F1|LQ.subgroup_prevalence|randomization+response_error",
+    "F1|LQ.coefficients|design_effect+randomization",
+    "F1|LQ.coefficients|liars+randomization",
+    "F1|LQ.subgroup_prevalence|design_effect+randomization",
+    "F1|LQ.subgroup_prevalence|liars+randomization"
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "a statement shows a list result that does not survive cell-wise averaging"
+   }
+  },
+  {
+   "reason": "no narrow result found",
+   "note": "design effect with nonstrategic error: the natural result (sharp bounds under a bounded or monotone design effect plus top-biased error) sits next to the held-out design-effect work, so it is parked until the holdout is scored",
+   "leads": [
+    "F1|LQ.prevalence|design_effect+response_error",
+    "F1|LQ.coefficients|design_effect+response_error",
+    "F1|LQ.subgroup_prevalence|design_effect+response_error",
+    "F1|LQ.misreport_rate|design_effect+response_error"
+   ],
+   "reopen": {
+    "kind": "statement",
+    "when": "the holdout is scored; then the LE-C2 argument (correct the laws for p, apply the bounds) can be tried with the design-effect bounds",
+    "target": "sharp prevalence bounds under a monotone design effect plus top-biased error"
+   }
+  },
+  {
+   "reason": "no narrow result found",
+   "note": "liars with response error for regression coefficients or the misreport rate: LE-C2 gives prevalence (and subgroup prevalence cell by cell); bounds on logit coefficients need a different argument",
+   "leads": [
+    "F1|LQ.coefficients|liars+response_error",
+    "F1|LQ.misreport_rate|liars+response_error"
+   ],
+   "reopen": {
+    "kind": "new_card",
+    "when": "a card gives coefficient bounds from the LE-C2 cell bounds",
+    "target": "bounds on the logit coefficients of the sensitive item under liars and top-biased error"
+   }
+  },
+  {
+   "reason": "no narrow result found",
+   "note": "control-count model with conditional randomization: the NLS estimator (le-W2094397907 R2) already needs only the control mean given X, so the pair adds no new identification question",
+   "leads": [
+    "F1|LQ.coefficients|control_model+randomization",
+    "F1|LQ.subgroup_prevalence|control_model+randomization"
+   ],
+   "reopen": {
+    "kind": "statement",
+    "when": "a statement shows NLS fails without a control-count model under some conditional design"
+   }
+  },
+  {
+   "reason": "solved",
+   "note": "no liars rejected but assumed: Li 2019 (Political Analysis 27(4)) bounds prevalence under a weaker truthfulness assumption and applies the bounds to a broad set of published list experiments; Blair and Imai 2012 R8 gives the sharp ceiling/floor bounds; le-W4407558319 already applies Li's bounds",
+   "leads": [
+    "F4|LA.no_liars"
+   ],
+   "reopen": {
+    "kind": "refutation",
+    "when": "Li 2019 is read (no legal copy yet) and its reanalysis turns out not to cover the 24 lists that reject no liars here"
+   }
+  },
+  {
+   "reason": "no narrow result found",
+   "note": "direct admitters answer the list truthfully (Aronow et al. 2015) is rejected in 3 lists; the combined estimator's dependence on it is not spelled out in the records",
+   "leads": [
+    "F4|LA.dq_list_consistency"
+   ],
+   "reopen": {
+    "kind": "statement",
+    "when": "a statement gives the bias of the combined list-direct estimator when a share of direct admitters answer the list inconsistently",
+    "target": "bias of the Aronow et al. combined estimator under a share s of inconsistent admitters",
+    "anchors": [
+     {
+      "paper": "le-W2020103480",
+      "ref": "R1"
+     }
+    ]
+   }
+  },
+  {
+   "reason": "method-transfer artifact",
+   "note": "design and estimand transfers come from co-occurrence of a design and an estimand in the catalog, not from a stated limitation; none of the 161 is anchored to a question or limitation that asks for the transfer",
+   "leads": [
+    "F2|design|LD.combined_indirect|LQ.prevalence|response_error=LA.error_model_known_form",
+    "F2|design|LD.double_list|LQ.prevalence|response_error=LA.error_model_known_form",
+    "F2|design|LD.item_sum|LQ.prevalence|response_error=LA.error_model_known_form",
+    "F2|design|LD.listit|LQ.prevalence|response_error=LA.error_model_known_form",
+    "F2|design|LD.multi_sensitive|LQ.prevalence|response_error=LA.error_model_known_form",
+    "F2|design|LD.placebo|LQ.prevalence|response_error=LA.error_model_known_form",
+    "F2|design|LD.repeated|LQ.prevalence|response_error=LA.error_model_known_form",
+    "F2|estimand|LD.standard|LQ.joint_prevalence|response_error=LA.error_model_known_form",
+    "F2|estimand|LD.standard|LQ.treatment_effect|response_error=LA.error_model_known_form",
+    "F2|design|LD.placebo|LQ.coefficients|control_model=none",
+    "F2|design|LD.repeated|LQ.coefficients|control_model=none",
+    "F2|estimand|LD.standard|LQ.joint_prevalence|control_model=none",
+    "F2|estimand|LD.standard|LQ.treatment_effect|control_model=none",
+    "F2|design|LD.combined_indirect|LQ.coefficients|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.combined_indirect|LQ.coefficients|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.combined_indirect|LQ.coefficients|randomization=LA.randomization_conditional",
+    "F2|design|LD.combined_indirect|LQ.coefficients|response_error=LA.error_model_known_form",
+    "F2|design|LD.combined_indirect|LQ.misreport_rate|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.combined_indirect|LQ.misreport_rate|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.combined_indirect|LQ.misreport_rate|liars=LA.one_sided_liars",
+    "F2|design|LD.combined_indirect|LQ.prevalence|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.combined_indirect|LQ.prevalence|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.combined_indirect|LQ.prevalence|liars=LA.one_sided_liars",
+    "F2|design|LD.combined_indirect|LQ.prevalence|response_error=none",
+    "F2|design|LD.combined_indirect|LQ.prevalence|sampling=LA.known_design",
+    "F2|design|LD.combined_indirect|LQ.subgroup_prevalence|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.combined_indirect|LQ.subgroup_prevalence|randomization=LA.randomization_conditional",
+    "F2|design|LD.double_list|LQ.coefficients|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.double_list|LQ.coefficients|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.double_list|LQ.coefficients|randomization=LA.randomization_conditional",
+    "F2|design|LD.double_list|LQ.coefficients|response_error=LA.error_model_known_form",
+    "F2|design|LD.double_list|LQ.misreport_rate|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.double_list|LQ.misreport_rate|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.double_list|LQ.misreport_rate|liars=LA.one_sided_liars",
+    "F2|design|LD.double_list|LQ.prevalence|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.double_list|LQ.prevalence|response_error=none",
+    "F2|design|LD.double_list|LQ.subgroup_prevalence|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.double_list|LQ.subgroup_prevalence|randomization=LA.randomization_conditional",
+    "F2|design|LD.item_sum|LQ.coefficients|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.item_sum|LQ.coefficients|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.item_sum|LQ.coefficients|randomization=LA.randomization_conditional",
+    "F2|design|LD.item_sum|LQ.coefficients|response_error=LA.error_model_known_form",
+    "F2|design|LD.item_sum|LQ.misreport_rate|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.item_sum|LQ.misreport_rate|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.item_sum|LQ.misreport_rate|liars=LA.one_sided_liars",
+    "F2|design|LD.item_sum|LQ.prevalence|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.item_sum|LQ.prevalence|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.item_sum|LQ.prevalence|liars=LA.one_sided_liars",
+    "F2|design|LD.item_sum|LQ.prevalence|response_error=none",
+    "F2|design|LD.item_sum|LQ.prevalence|sampling=LA.known_design",
+    "F2|design|LD.item_sum|LQ.subgroup_prevalence|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.item_sum|LQ.subgroup_prevalence|randomization=LA.randomization_conditional",
+    "F2|design|LD.listit|LQ.coefficients|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.listit|LQ.coefficients|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.listit|LQ.coefficients|randomization=LA.randomization_conditional",
+    "F2|design|LD.listit|LQ.coefficients|response_error=LA.error_model_known_form",
+    "F2|design|LD.listit|LQ.misreport_rate|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.listit|LQ.misreport_rate|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.listit|LQ.misreport_rate|liars=LA.one_sided_liars",
+    "F2|design|LD.listit|LQ.prevalence|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.listit|LQ.prevalence|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.listit|LQ.prevalence|liars=LA.one_sided_liars",
+    "F2|design|LD.listit|LQ.prevalence|response_error=none",
+    "F2|design|LD.listit|LQ.prevalence|sampling=LA.known_design",
+    "F2|design|LD.listit|LQ.subgroup_prevalence|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.listit|LQ.subgroup_prevalence|randomization=LA.randomization_conditional",
+    "F2|design|LD.multi_sensitive|LQ.coefficients|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.multi_sensitive|LQ.coefficients|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.multi_sensitive|LQ.coefficients|randomization=LA.randomization_conditional",
+    "F2|design|LD.multi_sensitive|LQ.coefficients|response_error=LA.error_model_known_form",
+    "F2|design|LD.multi_sensitive|LQ.misreport_rate|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.multi_sensitive|LQ.misreport_rate|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.multi_sensitive|LQ.misreport_rate|liars=LA.one_sided_liars",
+    "F2|design|LD.multi_sensitive|LQ.prevalence|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.multi_sensitive|LQ.prevalence|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.multi_sensitive|LQ.prevalence|liars=LA.one_sided_liars",
+    "F2|design|LD.multi_sensitive|LQ.prevalence|response_error=none",
+    "F2|design|LD.multi_sensitive|LQ.prevalence|sampling=LA.known_design",
+    "F2|design|LD.multi_sensitive|LQ.subgroup_prevalence|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.multi_sensitive|LQ.subgroup_prevalence|randomization=LA.randomization_conditional",
+    "F2|design|LD.paired_direct|LQ.coefficients|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.paired_direct|LQ.coefficients|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.paired_direct|LQ.coefficients|randomization=LA.randomization_conditional",
+    "F2|design|LD.paired_direct|LQ.coefficients|response_error=LA.error_model_known_form",
+    "F2|design|LD.paired_direct|LQ.misreport_rate|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.paired_direct|LQ.misreport_rate|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.paired_direct|LQ.misreport_rate|liars=LA.one_sided_liars",
+    "F2|design|LD.paired_direct|LQ.prevalence|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.paired_direct|LQ.prevalence|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.paired_direct|LQ.prevalence|liars=LA.one_sided_liars",
+    "F2|design|LD.paired_direct|LQ.prevalence|response_error=none",
+    "F2|design|LD.paired_direct|LQ.subgroup_prevalence|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.paired_direct|LQ.subgroup_prevalence|randomization=LA.randomization_conditional",
+    "F2|design|LD.placebo|LQ.coefficients|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.placebo|LQ.coefficients|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.placebo|LQ.coefficients|randomization=LA.randomization_conditional",
+    "F2|design|LD.placebo|LQ.coefficients|response_error=LA.error_model_known_form",
+    "F2|design|LD.placebo|LQ.misreport_rate|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.placebo|LQ.misreport_rate|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.placebo|LQ.misreport_rate|liars=LA.one_sided_liars",
+    "F2|design|LD.placebo|LQ.prevalence|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.placebo|LQ.prevalence|liars=LA.one_sided_liars",
+    "F2|design|LD.placebo|LQ.prevalence|response_error=none",
+    "F2|design|LD.placebo|LQ.prevalence|sampling=LA.known_design",
+    "F2|design|LD.placebo|LQ.subgroup_prevalence|control_model=none",
+    "F2|design|LD.placebo|LQ.subgroup_prevalence|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.placebo|LQ.subgroup_prevalence|randomization=LA.randomization_conditional",
+    "F2|design|LD.repeated|LQ.coefficients|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.repeated|LQ.coefficients|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.repeated|LQ.coefficients|randomization=LA.randomization_conditional",
+    "F2|design|LD.repeated|LQ.coefficients|response_error=LA.error_model_known_form",
+    "F2|design|LD.repeated|LQ.misreport_rate|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.repeated|LQ.misreport_rate|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.repeated|LQ.misreport_rate|liars=LA.one_sided_liars",
+    "F2|design|LD.repeated|LQ.prevalence|design_effect=LA.monotone_design_effect",
+    "F2|design|LD.repeated|LQ.prevalence|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.repeated|LQ.prevalence|liars=LA.one_sided_liars",
+    "F2|design|LD.repeated|LQ.prevalence|response_error=none",
+    "F2|design|LD.repeated|LQ.prevalence|sampling=LA.known_design",
+    "F2|design|LD.repeated|LQ.subgroup_prevalence|control_model=none",
+    "F2|design|LD.repeated|LQ.subgroup_prevalence|liars=LA.ceiling_floor_liars_only",
+    "F2|design|LD.repeated|LQ.subgroup_prevalence|randomization=LA.randomization_conditional",
+    "F2|estimand|LD.double_list|LQ.joint_prevalence|liars=LA.one_sided_liars+sampling=LA.known_design",
+    "F2|estimand|LD.double_list|LQ.joint_prevalence|sampling=LA.known_design",
+    "F2|estimand|LD.double_list|LQ.sensitivity_bias|liars=LA.one_sided_liars+sampling=LA.known_design",
+    "F2|estimand|LD.double_list|LQ.sensitivity_bias|sampling=LA.known_design",
+    "F2|estimand|LD.double_list|LQ.subgroup_prevalence|liars=LA.one_sided_liars+sampling=LA.known_design",
+    "F2|estimand|LD.double_list|LQ.subgroup_prevalence|sampling=LA.known_design",
+    "F2|estimand|LD.double_list|LQ.treatment_effect|liars=LA.one_sided_liars+sampling=LA.known_design",
+    "F2|estimand|LD.double_list|LQ.treatment_effect|sampling=LA.known_design",
+    "F2|estimand|LD.listit|LQ.joint_prevalence|direct_question=none",
+    "F2|estimand|LD.listit|LQ.trait_as_predictor|direct_question=none",
+    "F2|estimand|LD.listit|LQ.treatment_effect|direct_question=none",
+    "F2|estimand|LD.paired_direct|LQ.joint_prevalence|direct_question=none",
+    "F2|estimand|LD.paired_direct|LQ.joint_prevalence|sampling=LA.known_design",
+    "F2|estimand|LD.paired_direct|LQ.sensitivity_bias|sampling=LA.known_design",
+    "F2|estimand|LD.paired_direct|LQ.subgroup_prevalence|sampling=LA.known_design",
+    "F2|estimand|LD.paired_direct|LQ.treatment_effect|direct_question=none",
+    "F2|estimand|LD.paired_direct|LQ.treatment_effect|sampling=LA.known_design",
+    "F2|estimand|LD.standard|LQ.joint_prevalence|design_effect=LA.monotone_design_effect",
+    "F2|estimand|LD.standard|LQ.joint_prevalence|liars=LA.ceiling_floor_liars_only",
+    "F2|estimand|LD.standard|LQ.joint_prevalence|liars=LA.one_sided_liars",
+    "F2|estimand|LD.standard|LQ.joint_prevalence|response_error=none",
+    "F2|estimand|LD.standard|LQ.joint_prevalence|sampling=LA.known_design",
+    "F2|estimand|LD.standard|LQ.sensitivity_bias|design_effect=LA.monotone_design_effect",
+    "F2|estimand|LD.standard|LQ.sensitivity_bias|liars=LA.ceiling_floor_liars_only",
+    "F2|estimand|LD.standard|LQ.sensitivity_bias|liars=LA.one_sided_liars",
+    "F2|estimand|LD.standard|LQ.sensitivity_bias|response_error=none",
+    "F2|estimand|LD.standard|LQ.sensitivity_bias|sampling=LA.known_design",
+    "F2|estimand|LD.standard|LQ.subgroup_prevalence|liars=LA.one_sided_liars",
+    "F2|estimand|LD.standard|LQ.subgroup_prevalence|response_error=none",
+    "F2|estimand|LD.standard|LQ.subgroup_prevalence|sampling=LA.known_design",
+    "F2|estimand|LD.standard|LQ.trait_as_predictor|design_effect=LA.monotone_design_effect",
+    "F2|estimand|LD.standard|LQ.trait_as_predictor|liars=LA.ceiling_floor_liars_only",
+    "F2|estimand|LD.standard|LQ.trait_as_predictor|randomization=LA.randomization_conditional",
+    "F2|estimand|LD.standard|LQ.trait_as_predictor|response_error=LA.error_model_known_form",
+    "F2|estimand|LD.standard|LQ.treatment_effect|design_effect=LA.monotone_design_effect",
+    "F2|estimand|LD.standard|LQ.treatment_effect|liars=LA.ceiling_floor_liars_only",
+    "F2|estimand|LD.standard|LQ.treatment_effect|liars=LA.one_sided_liars",
+    "F2|estimand|LD.standard|LQ.treatment_effect|response_error=none",
+    "F2|estimand|LD.standard|LQ.treatment_effect|sampling=LA.known_design"
+   ],
+   "reopen": {
+    "kind": "rule_change",
+    "when": "F2 is rebuilt so a transfer needs a record question or limitation naming the target design or estimand"
+   }
+  },
+  {
+   "reason": "not a gap",
+   "note": "checkable claims are estimators or conditions the paper asserts without proof; checking them is a reproduction of the paper's own method, not a new result (le-W4417478273 R3 was checked by hand: under top-biased or uniform error a difference in means cannot exceed 1)",
+   "leads": [
+    "F5|le-W2061295882|R2",
+    "F5|le-W2061295882|R3",
+    "F5|le-W2092564267|R1",
+    "F5|le-W2092564267|R2",
+    "F5|le-W2092564267|R4",
+    "F5|le-W2092564267|R7",
+    "F5|le-W2092564267|R9",
+    "F5|le-W2097414408|R2",
+    "F5|le-W2097414408|R3",
+    "F5|le-W2155630254|R1",
+    "F5|le-W2773298992|R1",
+    "F5|le-W2773298992|R2",
+    "F5|le-W2781040951|R1",
+    "F5|le-W2888221931|R2",
+    "F5|le-W2910397683|R1",
+    "F5|le-W2910397683|R2",
+    "F5|le-W2910397683|R3",
+    "F5|le-W2913316735|R3",
+    "F5|le-W2946312248|R5",
+    "F5|le-W2954474928|R2",
+    "F5|le-W2954474928|R3",
+    "F5|le-W3047349512|R1",
+    "F5|le-W3047349512|R3",
+    "F5|le-W3156234285|R7",
+    "F5|le-W4294691826|R2",
+    "F5|le-W4386649242|R1",
+    "F5|le-W4395674487|R1",
+    "F5|le-W4417478273|R3",
+    "F5|le-W4417478273|R5",
+    "F5|le-W654777745|R2",
+    "F5|le-W7124448000|R1",
+    "F5|le-W7124448000|R3",
+    "F5|le-W7241984361|R1",
+    "F5|le-W7241984361|R2",
+    "F5|le-W7241984361|R3"
+   ],
+   "reopen": {
+    "kind": "public_data",
+    "when": "a public dataset lets a reproduction show one of the asserted estimators fails"
+   }
+  }
+ ]
+}
