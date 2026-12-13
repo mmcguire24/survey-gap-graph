@@ -1,0 +1,300 @@
+{
+ "paper_id": "le-W2094397907",
+ "main_id": null,
+ "short": "NLS and EM maximum likelihood regression estimators for the standard list experiment, applied to the 1991 National Race and Politics list",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script (author page copy, accepted version), read in full by list-reader; title and abstract confirmed as Imai 2011 JASA",
+ "source_url": "https://imai.fas.harvard.edu/research/files/list.pdf",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "anti-black prejudice (a black family moving next door), South vs non-South whites",
+   "country": "United States",
+   "year_fielded": "1991",
+   "design": "LD.standard",
+   "features": {
+    "J": 3,
+    "sensitive_position": "last",
+    "direct_question": "none",
+    "sample": "probability"
+   },
+   "n": {
+    "control": null,
+    "treatment": null,
+    "total": 1213
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.ols_interaction",
+    "LX.nls",
+    "LX.ml"
+   ],
+   "estimands": [
+    "LQ.coefficients",
+    "LQ.subgroup_prevalence"
+   ],
+   "estimate": "South coefficient in sensitive-item model (Table 1): linear 0.202 (SE 0.118); NLS 2.490 (1.268); constrained ML 1.675 (0.559); unconstrained ML 1.379 (0.820). Constrained vs unconstrained ML likelihood ratio test p = 0.760.",
+   "diagnostics": {},
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "none",
+    "where": "Paper names no archive for the 1991 National Race and Politics data"
+   }
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "identification",
+   "text": "Under randomization and no design effect, Y(1)-Y(0)=Z_{J+1}(1), so the difference in means is unbiased for the sensitive-item prevalence; the joint law of (Z, Y(0)) is identified via Pr(Z=1|Y(0)=y) = [Pr(Y<=y|T=0) - Pr(Y<=y|T=1)] / Pr(Y=y|T=0) (Glynn 2010 result restated)",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.iid_sampling"
+   ],
+   "relaxes": [],
+   "status": "proven",
+   "where": "Section 2.2, Eqs. 1-4"
+  },
+  {
+   "id": "R2",
+   "type": "estimator",
+   "text": "Two-step nonlinear least squares estimator for Y = f(X,gamma) + T g(X,delta) + e: fit gamma on the control arm, then delta on the treatment arm; consistent if the conditional mean functions are correct; nests difference in means and linear interaction regression; asymptotic variance given for logistic f and g by method of moments",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.nls",
+    "LX.dim",
+    "LX.ols_interaction"
+   ],
+   "estimands": [
+    "LQ.coefficients",
+    "LQ.subgroup_prevalence"
+   ],
+   "assumes": [
+    "LA.randomization_conditional",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.control_binomial_mean",
+    "LA.sensitive_logit",
+    "LA.iid_sampling"
+   ],
+   "relaxes": [
+    {
+     "drop": "LA.randomization",
+     "to": "LA.randomization_conditional",
+     "relative_to": "stratum-by-stratum difference in means"
+    }
+   ],
+   "status": "proven",
+   "where": "Section 2.3 and Appendix"
+  },
+  {
+   "id": "R3",
+   "type": "estimator",
+   "text": "Observed-data likelihood for the standard list from the joint law of (Y(0), Z) with Z treated as missing data; EM algorithm with E-step weight w_i (Eq. 8) and M-step as separable weighted logistic and weighted beta-binomial regressions; Bayesian data augmentation sketched",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.ml",
+    "LX.bayes"
+   ],
+   "estimands": [
+    "LQ.coefficients",
+    "LQ.subgroup_prevalence"
+   ],
+   "assumes": [
+    "LA.randomization_conditional",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.control_betabinomial",
+    "LA.sensitive_logit",
+    "LA.iid_sampling"
+   ],
+   "relaxes": [],
+   "status": "proven",
+   "where": "Sections 2.4 and 2.5, Eqs. 7-8"
+  },
+  {
+   "id": "R4",
+   "type": "test",
+   "text": "Within the ML framework a likelihood ratio test of the constraint h0 = h1 (control count distribution does not depend on the sensitive answer given X); in the application p = 0.760, not rejected",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.ml"
+   ],
+   "estimands": [
+    "LQ.coefficients"
+   ],
+   "assumes": [
+    "LA.randomization_conditional",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.control_binomial_mean",
+    "LA.sensitive_logit"
+   ],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 3.1"
+  },
+  {
+   "id": "R5",
+   "type": "empirical",
+   "text": "Reanalysis of the 1991 National Race and Politics list (1213 white respondents, 285 Southern): Southern whites more likely to be angered by a black neighbor after adjusting for age, gender, college; significant under NLS and constrained ML, not under linear or unconstrained ML; constrained ML standard errors much smaller than NLS",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.ols_interaction",
+    "LX.nls",
+    "LX.ml"
+   ],
+   "estimands": [
+    "LQ.coefficients",
+    "LQ.subgroup_prevalence"
+   ],
+   "assumes": [
+    "LA.randomization_conditional",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.control_binomial_mean",
+    "LA.sensitive_logit"
+   ],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 3.1, Table 1, Figure 1"
+  },
+  {
+   "id": "R6",
+   "type": "simulation",
+   "text": "No covariates (n = 500, 1000, 2500; 5000 draws; true prevalence 0.154): ML and difference in means nearly unbiased, ML has smaller RMSE, 90% interval coverage near nominal at large n",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.ml",
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.control_binomial_mean"
+   ],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Section 3.2, Figure 2"
+  },
+  {
+   "id": "R7",
+   "type": "simulation",
+   "text": "With covariates (n = 1000, 2500, 5000; 5000 draws; beta-binomial truth, rho = 0.25, constraint h0 = h1): ML beats NLS in bias and RMSE, especially at small n; both have near-nominal 90% coverage; gain relies on a correct distributional model; no misspecification run",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.ml",
+    "LX.nls"
+   ],
+   "estimands": [
+    "LQ.coefficients"
+   ],
+   "assumes": [
+    "LA.randomization_conditional",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.control_betabinomial",
+    "LA.sensitive_logit"
+   ],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Section 3.2, Figure 3"
+  },
+  {
+   "id": "R8",
+   "type": "software",
+   "text": "Open-source R package list (CRAN) implementing the NLS and ML estimators",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.nls",
+    "LX.ml"
+   ],
+   "estimands": [
+    "LQ.coefficients"
+   ],
+   "assumes": [],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Abstract, Section 1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Efficiency and consistency of the ML estimator when the control-count model (binomial or beta-binomial) is misspecified, versus the NLS estimator that needs only the mean; derive the pseudo-true limit and its bias for the sensitive-item coefficients",
+   "relaxes": [
+    "LA.control_betabinomial"
+   ],
+   "designs": [
+    "LD.standard"
+   ],
+   "estimands": [
+    "LQ.coefficients"
+   ],
+   "anchors": [
+    "R3",
+    "R7"
+   ],
+   "stakes": "R7 shows the ML gain only when the model is right; misspecified-model behaviour decides when NLS should be preferred",
+   "known": "Paper simulates only a correctly specified model and states ML is efficient in that case"
+  },
+  {
+   "id": "Q2",
+   "text": "Identification and estimation of the regression of the sensitive item when the no-design-effect or no-liars assumption fails",
+   "relaxes": [
+    "LA.no_design_effect",
+    "LA.no_liars"
+   ],
+   "designs": [
+    "LD.standard"
+   ],
+   "estimands": [
+    "LQ.coefficients"
+   ],
+   "anchors": [
+    "R2",
+    "R3"
+   ],
+   "stakes": "Both estimators rest on Assumptions 2 and 3; the paper defers violations to later work",
+   "known": "Paper points to Blair and Imai 2010 and Glynn 2010 and gives no results itself"
+  }
+ ],
+ "notes": [
+  "[reader note] Corpus flags LD.combined_indirect and LD.paired_direct do not match this paper: it fields only a standard list with no direct question and no other indirect method. Flags LX.ml and LX.nls match.",
+  "[reader note] Arm sizes for the 1991 list not printed; only total 1213 white respondents (285 Southern). Mode and item position are not stated beyond the printed list (sensitive item last), so mode is omitted.",
+  "[reader note] Section 2.1 assumes Assumption 1 randomization unconditionally; covariate-conditional randomization is tagged for the regression results since the model conditions on X.",
+  "[reader note] R3 beta-binomial control model allows overdispersion but profile lists it as implying the binomial-mean term, so no relaxes entry recorded (profile proposal: none)."
+ ]
+}

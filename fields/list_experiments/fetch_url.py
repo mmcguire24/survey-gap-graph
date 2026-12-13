@@ -7,7 +7,7 @@ and refuses shadow libraries and social-network uploads (ResearchGate, Academia.
 often breach publisher terms. On success writes fulltext/<id>.txt (gitignored) and records the source
 in fields/list_experiments/found_sources.json, which is committed so the provenance of each read is kept.
 """
-import argparse, fcntl, json, os, sys, time
+import argparse, fcntl, json, os, re, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -19,8 +19,19 @@ import fetch_fulltext as FF  # noqa: E402
 LOG = os.path.join(HERE, "found_sources.json")
 REFUSED = ("sci-hub", "scihub", "libgen", "library.lol", "z-lib", "zlibrary", "booksc", "annas-archive",
            "researchgate.net", "academia.edu", "scribd.com", "dokumen.pub", "pdfcoffee", "vdoc.pub")
+# catalog record pages: long HTML (navigation, related items) but no paper body
+RECORD_PAGES = ("ideas.repec.org", "econpapers.repec.org", "papers.ssrn.com/sol3/papers.cfm", "scholar.archive.org",
+                "semanticscholar.org/paper", "philpapers.org/rec", "europepmc.org/abstract", "pubmed.ncbi")
 KINDS = ("author_page", "university_repository", "preprint_server", "working_paper", "data_archive",
          "open_access_publisher", "thesis_repository", "government_or_ngo", "other_legal")
+
+
+DIGITS = {w: str(i) for i, w in enumerate("zero one two three four five six seven eight nine".split())}
+
+
+def fix_glyphs(text):
+    """Some publisher PDFs (Cambridge) extract digits as glyph names: /two.pnum -> 2."""
+    return re.sub(r"/(zero|one|two|three|four|five|six|seven|eight|nine)\.(?:pnum|tnum|lf|osf)", lambda m: DIGITS[m.group(1)], text)
 
 
 def strict_title(title, text, share=0.8):
@@ -43,6 +54,11 @@ def strict_title(title, text, share=0.8):
                 best = max(best, k)
             if best >= need:
                 return True
+        # extraction can split words ("V alidation"): compare letters with spaces removed
+        tj, hj = "".join(t), "".join(h)
+        k = int(share * len(tj) + 0.999)
+        if tj[:k] in hj or tj[-k:] in hj:
+            return True
     return False
 
 
@@ -62,16 +78,27 @@ def main():
     url = a.url.strip()
     if any(h in url.lower() for h in REFUSED) or FF.blocked(url):
         sys.exit(f"REFUSED {url}: not a source this project uses")
-    r = FF.get(url)
-    if r is None or not r.ok:
-        sys.exit(f"FAIL {url}: HTTP {r.status_code if r is not None else 'error'}")
-    if any(h in r.url.lower() for h in REFUSED) or FF.blocked(r.url):
-        sys.exit(f"REFUSED {r.url}: redirected to a source this project does not use")
-    try:
-        is_pdf = "pdf" in r.headers.get("content-type", "") or r.content[:5] == b"%PDF-"
-        text = FF.pdf_text(r.content) if is_pdf else FF.html_text(r.content)
-    except Exception as e:
-        sys.exit(f"FAIL {url}: parse error {type(e).__name__}")
+    m = re.fullmatch(r"(?i)(?:.*/)?(PMC\d+)/?", url)
+    if m:   # PubMed Central: read through the Europe PMC API (direct PMC pages answer 403 here)
+        text = FF.europepmc(m.group(1))
+        final = url = f"https://europepmc.org/article/PMC/{m.group(1)}"
+        if not text:
+            sys.exit(f"FAIL {url}: Europe PMC has no full text XML")
+    else:
+        r = FF.get(url)
+        if r is None or not r.ok:
+            sys.exit(f"FAIL {url}: HTTP {r.status_code if r is not None else 'error'}")
+        final = r.url
+        if any(h in r.url.lower() for h in REFUSED) or FF.blocked(r.url):
+            sys.exit(f"REFUSED {r.url}: redirected to a source this project does not use")
+        try:
+            is_pdf = "pdf" in r.headers.get("content-type", "") or r.content[:5] == b"%PDF-"
+            if not is_pdf and any(h in final.lower() for h in RECORD_PAGES):
+                sys.exit(f"FAIL {url}: catalog record page, not the paper; follow its PDF link instead")
+            text = FF.pdf_text(r.content) if is_pdf else FF.html_text(r.content)
+        except Exception as e:
+            sys.exit(f"FAIL {url}: parse error {type(e).__name__}")
+    text = fix_glyphs(text or "")
     if not text or len(text) < FF.MIN_CHARS:
         sys.exit(f"FAIL {url}: too short ({len(text or '')} chars), probably an abstract or landing page")
     if FF.SUPP.search(text.lstrip()[:200]):
@@ -88,7 +115,7 @@ def main():
     with open(LOG + ".lock", "w") as lk:      # several searchers may write at once
         fcntl.flock(lk, fcntl.LOCK_EX)
         log = json.load(open(LOG)) if os.path.exists(LOG) else {}
-        log[a.paper_id] = dict(url=url, final_url=r.url, kind=a.kind, version=a.version, chars=len(body),
+        log[a.paper_id] = dict(url=url, final_url=final, kind=a.kind, version=a.version, chars=len(body),
                                found=time.strftime("%Y-%m-%d"), note=a.note)
         tmp = LOG + ".tmp"
         json.dump(log, open(tmp, "w"), indent=1, sort_keys=True)
