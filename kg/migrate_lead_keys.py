@@ -9,6 +9,7 @@ agreement, before a vocabulary review renames or splits terms, so no lead key de
 no current lead (stale) are left as they are.
 """
 import json, glob, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gapcards import key_resolver, HERE
 
 g = json.load(open(os.path.join(HERE, "graph.json")))

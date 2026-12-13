@@ -7,6 +7,19 @@ def load(path):
 graph = load(os.path.join(ROOT, 'kg', 'graph.json'))
 graph_ids = {n['id'][6:] for n in graph['nodes'] if n['type'] == 'paper'}
 cards = load(os.path.join(ROOT, 'kg', 'gapcards_ranked.json'))
+# card status from the claims graph (kg/statements.py) and group membership (kg/groups.py); both optional
+_prog_path = os.path.join(ROOT, 'kg', 'card_progress.json')
+_prog = {c['id']: c for c in load(_prog_path)['cards']} if os.path.exists(_prog_path) else {}
+_groups_path = os.path.join(ROOT, 'kg', 'groups_built.json')
+groups = load(_groups_path)['groups'] if os.path.exists(_groups_path) else []
+_in_group = {}
+for _g in groups:
+    if _g['level'] == 'medium':
+        for _c in _g['cards']: _in_group.setdefault(_c, []).append(_g['id'])
+for _c in cards:
+    _p = _prog.get(_c['id'], {})
+    _c['status'] = _p.get('status', 'open'); _c['status_why'] = _p.get('why', '')
+    _c['statements'] = _p.get('statements', []); _c['groups'] = _in_group.get(_c['id'], [])
 encoded = {}
 for path in glob.glob(os.path.join(ROOT, 'reading_records', '*.md')):
     raw = open(path, encoding='utf-8').read()
@@ -119,7 +132,9 @@ uncovered_path = os.path.join(ROOT, 'kg', 'gapcards_uncovered.json')
 uncovered = load(uncovered_path) if os.path.exists(uncovered_path) else []
 meta = {'generated': datetime.date.today().isoformat(), 'papers_encoded': graph['stats']['papers'],
         'leads_total': len(graph.get('ranked', [])), 'leads_uncovered': len(uncovered),
-        'shortlisted': sum(1 for c in cards if c.get('shortlisted')), 'catalogue_rows': len(papers)}
-for name, data in [('graph.json', graph), ('gapcards.json', cards), ('papers.json', papers), ('encoded_papers.json', list(encoded.values())), ('meta.json', meta)]:
+        'shortlisted': sum(1 for c in cards if c.get('shortlisted')), 'catalogue_rows': len(papers),
+        'card_status': {st: sum(1 for c in cards if c['status'] == st) for st in sorted({c['status'] for c in cards})},
+        'statements': graph['stats'].get('statements', 0)}
+for name, data in [('graph.json', graph), ('gapcards.json', cards), ('papers.json', papers), ('encoded_papers.json', list(encoded.values())), ('meta.json', meta), ('groups.json', groups)]:
     with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f: json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
 print(f"Exported {len(graph['nodes'])} nodes, {len(graph['edges'])} edges, {len(cards)} gap cards, {len(papers)} catalogue rows; {len(encoded)} reading records")

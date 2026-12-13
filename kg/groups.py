@@ -13,7 +13,6 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REG = os.path.join(HERE, "gapcards", "groups.json")
 STATUSES = {"active", "retired", "merged"}
-CLOSED = {"closed", "superseded"}
 
 
 def load(path=REG):
@@ -47,9 +46,11 @@ def find(reg, gid):
 
 
 def rollup(statuses):
+    """Group status from its cards' (or members') status; superseded cards were folded into another and are skipped."""
+    statuses = [s for s in statuses if s != "superseded"]
     if not statuses: return "open"
-    if all(s in CLOSED for s in statuses): return "closed"
-    if any(s in CLOSED | {"partly_answered"} for s in statuses): return "partly_answered"
+    if all(s == "closed" for s in statuses): return "closed"
+    if any(s in ("closed", "partly_answered") for s in statuses): return "partly_answered"
     if any(s == "in_progress" for s in statuses): return "in_progress"
     return "open"
 
