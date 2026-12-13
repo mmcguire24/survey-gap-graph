@@ -1,0 +1,63 @@
+{
+ "statements": [
+  {
+   "id": "EX.ris16.eps_min",
+   "kind": "computed",
+   "statement": "In the Mississippi 2011 list experiment (Rosenfeld, Imai and Shapiro 2016), NO coding, at least 3.06% of respondents must change their control-item answer when the sensitive item is added for the counts to fit, whatever the liars and false confessions.",
+   "plain": "Example of a computed statement that bounds/check_statements.py re-runs. Not part of any statement set.",
+   "status": "computed",
+   "links": {
+    "setup": [
+     "A.no_overreport"
+    ],
+    "cards": [],
+    "anchors": []
+   },
+   "check": {
+    "engine": "listlp",
+    "list": "RIS16",
+    "assumptions": [],
+    "expect": {
+     "eps_min": 0.0306
+    },
+    "tol": 0.0001
+   }
+  },
+  {
+   "id": "EX.ris16.bounds_eps05_delta10",
+   "kind": "computed",
+   "statement": "Same list: with at most 5% of control answers moving, no false confessions and liars capped at 10% of holders, the NO share lies in [0.394, 0.687].",
+   "plain": "Example of a computed statement that bounds/check_statements.py re-runs. Not part of any statement set.",
+   "status": "computed",
+   "links": {
+    "setup": [
+     "A.no_overreport"
+    ],
+    "cards": [],
+    "anchors": []
+   },
+   "check": {
+    "engine": "listlp",
+    "list": "RIS16",
+    "assumptions": [
+     [
+      "NoFalseConfessions"
+     ],
+     [
+      "DesignEffectTV",
+      0.05
+     ],
+     [
+      "LiarCap",
+      0.1
+     ]
+    ],
+    "expect": {
+     "lower": 0.3939,
+     "upper": 0.6871
+    },
+    "tol": 0.0001
+   }
+  }
+ ]
+}
