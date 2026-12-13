@@ -1,0 +1,6186 @@
+[
+ {
+  "paper": "le-W1539027214",
+  "id": "R1",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "UCT difference-in-means gave 2-6% prevalence of transactional sex items (similar to national surveys) but several estimates were negative (3 of 5 statements in each mode); UCT did not exceed the direct SAQ except for sexually active (paper mode)",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4.2.2, Tables 2-5"
+ },
+ {
+  "paper": "le-W1539027214",
+  "id": "R2",
+  "type": "empirical",
+  "status": "asserted",
+  "text": "Negative difference-in-means estimates are attributed to compromised randomisation (some participants reassigned to equalise cell sizes), small cells (about 50 per condition), and respondent misreading or reacting against the sensitive item; discussed, not tested",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 5.3.1"
+ },
+ {
+  "paper": "le-W2020103480",
+  "id": "R1",
+  "type": "identification",
+  "status": "proven",
+  "text": "Prevalence mu = E[Y] + E[1-Y](E[V|Z=1,Y=0]-E[V|Z=0,Y=0]), combining direct answers and list difference among direct-question non-admitters; needs monotonicity of direct answers and treatment independence of (W,X,Y)",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.combined_direct"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": "LA.dq_list_consistency",
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Lemma 1"
+ },
+ {
+  "paper": "le-W2020103480",
+  "id": "R2",
+  "type": "estimator",
+  "status": "proven",
+  "text": "Nonparametric combined estimator mu-hat = Ybar + (1-Ybar)(V10bar - V00bar), root-n consistent, asymptotic normal, with plug-in variance and Wald CIs with asymptotic coverage",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.combined_direct"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": "LA.dq_no_false_admission",
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Propositions 1-2"
+ },
+ {
+  "paper": "le-W2020103480",
+  "id": "R3",
+  "type": "estimator",
+  "status": "proven",
+  "text": "Combined estimator has strictly smaller asymptotic variance than difference in means under the assumptions",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.combined_direct"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": "LA.dq_no_false_admission",
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Proposition 3"
+ },
+ {
+  "paper": "le-W2020103480",
+  "id": "R4",
+  "type": "test",
+  "status": "proven",
+  "text": "Placebo Test I: among direct-question admitters the list difference in means equals 1 under the joint null of monotonicity, no liars, no design effect, treatment independence; normal-approximation p-value",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.misreport_rate"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": "LA.dq_list_consistency",
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4.1, Proposition 4"
+ },
+ {
+  "paper": "le-W2020103480",
+  "id": "R5",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "Monte Carlo power of Placebo Test I varying admitter count, false confessors, liars, design-affected share and control variance",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.misreport_rate"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": "LA.dq_no_false_admission",
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Appendix C (not in text)"
+ },
+ {
+  "paper": "le-W2020103480",
+  "id": "R6",
+  "type": "test",
+  "status": "proven",
+  "text": "Placebo Test II: direct answer independent of list treatment (delta = 0); a rejection shows treatment independence fails; holds automatically if the direct question precedes the list",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.misreport_rate"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4.2, Proposition 5"
+ },
+ {
+  "paper": "le-W2020103480",
+  "id": "R7",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Combined estimator reduced estimated variance 14% to 67% (Study A) and 16% to 65% (Study B) relative to difference in means in 10 lists on MTurk",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.combined_direct"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": "LA.dq_no_false_admission",
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Tables 3 and 6"
+ },
+ {
+  "paper": "le-W2020103480",
+  "id": "R8",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Placebo Test I rejected for 2 of 5 lists when direct questions came first and 0 of 5 when lists came first; Placebo Test II rejected for 2 of 5 (nuclear power, CNN) when lists came first, indicating order effects; replication on 1,012 further subjects similar",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.misreport_rate"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Tables 4,5,7,8; Section 5.4"
+ },
+ {
+  "paper": "le-W2092564267",
+  "id": "R1",
+  "type": "estimator",
+  "status": "asserted",
+  "text": "ML estimator (EM) for several sensitive items sharing one control list: model control count marginally and each sensitive item given control count, giving efficiency over item-by-item NLS",
+  "designs": [
+   "LD.multi_sensitive"
+  ],
+  "estimators": [
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.coefficients",
+   "LQ.subgroup_prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": "LA.control_binomial_mean",
+   "sensitive_model": "LA.sensitive_logit",
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 2.3, eqs 9-14; likelihood in Supplementary Materials 1"
+ },
+ {
+  "paper": "le-W2092564267",
+  "id": "R2",
+  "type": "estimator",
+  "status": "asserted",
+  "text": "NLS (two-step, robust SEs) and exact Poisson-Binomial ML (EM) estimators for the design where control items are asked directly in the control arm; exact likelihood replaces Corstange's binomial approximation",
+  "designs": [
+   "LD.listit"
+  ],
+  "estimators": [
+   "LX.listit",
+   "LX.nls",
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.coefficients",
+   "LQ.subgroup_prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": "LA.control_items_independent",
+   "sensitive_model": "LA.sensitive_logit",
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 2.4, Appendix A.1; SEs in Supplementary Materials 2"
+ },
+ {
+  "paper": "le-W2092564267",
+  "id": "R3",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "LISTIT-design simulation: ML beats NLS beats LISTIT (Corstange) in bias, RMSE and 90% coverage, gaps larger at small n; all similar at n=1500 (n 500-1500, J 3 or 4, 10,000 draws)",
+  "designs": [
+   "LD.listit"
+  ],
+  "estimators": [
+   "LX.listit",
+   "LX.nls",
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.coefficients"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": "LA.control_items_independent",
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 2.6, Fig. 4"
+ },
+ {
+  "paper": "le-W2092564267",
+  "id": "R4",
+  "type": "estimator",
+  "status": "asserted",
+  "text": "Regression estimand for social desirability bias S(x) = direct-question prevalence minus list prevalence given covariates, by fitting a list-experiment model and a direct-question logit separately; extends to multiple-item and listit designs",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.combined_direct",
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": "LA.sensitive_logit",
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 2.2, eq 8"
+ },
+ {
+  "paper": "le-W2092564267",
+  "id": "R5",
+  "type": "test",
+  "status": "asserted",
+  "text": "Design-effect test: H0 is that all type proportions pi_yz >= 0, i.e. two stochastic-dominance relations between arm CDFs; LRT with chi-bar-square p values (Kudo, Perlman), Bonferroni across the two relations, GMS moment selection (Andrews and Soares); extends to multiple items and listit design. Failure to reject is not evidence of no design effect, and offsetting design effects can go undetected",
+  "designs": [
+   "LD.standard",
+   "LD.multi_sensitive",
+   "LD.listit"
+  ],
+  "estimators": [],
+  "estimands": [
+   "LQ.misreport_rate"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 3.1, eqs 18-20, Appendix A.2"
+ },
+ {
+  "paper": "le-W2092564267",
+  "id": "R6",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "Power of the design-effect test depends on prevalence of the sensitive item and mean control count; power zero in a region that does not shrink with n (n 500-2000, J=3); largest when prevalence is extreme",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [],
+  "estimands": [
+   "LQ.misreport_rate"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 3.5, Fig. 5"
+ },
+ {
+  "paper": "le-W2092564267",
+  "id": "R7",
+  "type": "estimator",
+  "status": "asserted",
+  "text": "ML estimator allowing ceiling and floor liars: models probabilities q-bar(x) (answer J instead of J+1) and q(x) (answer 0 instead of 1); identified by adding independence of control count and trait given X (eq 23), which adds the constraints needed beyond the just-identified types",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml_ceiling_floor"
+  ],
+  "estimands": [
+   "LQ.coefficients",
+   "LQ.misreport_rate",
+   "LQ.subgroup_prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.misreport_rate",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.ceiling_floor_liars_only",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": "LA.sensitive_logit",
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "liars": "LA.ceiling_floor_liars_only"
+  },
+  "relative_to": [
+   "Imai 2011 ML estimator"
+  ],
+  "where": "Section 3.2.2-3.2.3, eqs 21-29; likelihood in Supplementary Materials 3"
+ },
+ {
+  "paper": "le-W2092564267",
+  "id": "R8",
+  "type": "bound",
+  "status": "proven",
+  "text": "Sharp bounds on prevalence with ceiling and floor liars and no further restriction: lower bound sum_y{P(Y<=y|T=0)-P(Y<=y|T=1)} (the difference-in-means value), upper bound P(Y=0|T=0)+sum_{y=1}^{J-1}{...}+P(Y=J|T=0); ceiling and floor lying therefore only bias the standard estimate downward",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.bounds"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.ceiling_floor_liars_only",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "liars": "LA.ceiling_floor_liars_only"
+  },
+  "relative_to": [
+   "difference-in-means estimator"
+  ],
+  "where": "Section 3.2.2, Appendix A.3, eq A19"
+ },
+ {
+  "paper": "le-W2092564267",
+  "id": "R9",
+  "type": "estimator",
+  "status": "asserted",
+  "text": "Same likelihood approach adapted to a negative design effect of at most one item (parameters r0(x), r1(x)), under independence of control count and trait given X",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.monotone_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": "LA.sensitive_logit",
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "design_effect": "LA.monotone_design_effect"
+  },
+  "relative_to": [
+   "Imai 2011 ML estimator"
+  ],
+  "where": "Section 3.3, Table 5"
+ },
+ {
+  "paper": "le-W2092564267",
+  "id": "R10",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "1991 NRPS: ML on two sensitive items finds South and age x South effects; generational change slower among southern whites; gender effect disappears after covariates; design-effect test rejects for the black-family item but not for affirmative action; South gap for affirmative action robust to ceiling and floor adjustment",
+  "designs": [
+   "LD.multi_sensitive"
+  ],
+  "estimators": [
+   "LX.ml",
+   "LX.ml_ceiling_floor"
+  ],
+  "estimands": [
+   "LQ.coefficients",
+   "LQ.subgroup_prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Sections 2.5, 3.4, Tables 3, 6, 7"
+ },
+ {
+  "paper": "le-W2092564267",
+  "id": "R11",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "1994 MIS: social desirability bias on affirmative action is largest among Democrats and non-college respondents after adjusting for age, gender, South, college",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.combined_direct"
+  ],
+  "estimands": [
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 2.5.2, Fig. 3"
+ },
+ {
+  "paper": "le-W2092564267",
+  "id": "R12",
+  "type": "software",
+  "status": "asserted",
+  "text": "Methods implemented in the R package list (CRAN)",
+  "designs": [
+   "LD.standard",
+   "LD.multi_sensitive",
+   "LD.listit"
+  ],
+  "estimators": [
+   "LX.ml",
+   "LX.nls",
+   "LX.ml_ceiling_floor"
+  ],
+  "estimands": [
+   "LQ.coefficients"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Introduction"
+ },
+ {
+  "paper": "le-W2112046477",
+  "id": "R1",
+  "type": "estimator",
+  "status": "proven",
+  "text": "Posterior distribution, posterior mean and posterior variance in closed form (sums of Beta functions) for the prevalence in the single-sample improved ICT (each item is an OR of an innocuous characteristic and the sensitive one, equal innocuous prevalence so the count is binomial), under Beta, uniform, Haldane, mixture-of-Beta and elicited-Beta priors",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.bayes"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": "LA.control_binomial_mean",
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 3, equations (9)-(24)"
+ },
+ {
+  "paper": "le-W2112046477",
+  "id": "R2",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "Numerical comparison of posterior means and variances across priors for g=3 and g=7 at fixed sums of responses and n=20..50; posterior variances under all priors are below the variance of the ML (moment) estimator for g=7, theta_F=0.143 and sums 30, 60, 90; simple Beta and elicited Beta are preferred by minimum variance depending on n, g and the sum of responses; posterior undefined when n*g <= n*ybar for some priors",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.bayes",
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": "LA.control_binomial_mean",
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4, Tables 1-13"
+ },
+ {
+  "paper": "le-W2112046477",
+  "id": "R3",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Application to 50 students with g=3 red/white card boxes (theta_F=0.33) as innocuous items; Bayesian estimates of prevalence 0.386-0.415",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.bayes"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 5, Tables 14-15"
+ },
+ {
+  "paper": "le-W2155630254",
+  "id": "R1",
+  "type": "estimator",
+  "status": "asserted",
+  "text": "LISTIT: if control items are also asked individually in the control arm, the treatment count is binomial with mean probability (p* + sum of control-item probabilities)/K, the control-item logits are estimated on the control arm, and the sensitive-item logit coefficients beta* are obtained by joint maximum likelihood (log-likelihood and score given); multivariate modelling of list data replaces difference in means",
+  "designs": [
+   "LD.listit"
+  ],
+  "estimators": [
+   "LX.listit"
+  ],
+  "estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": "LA.control_items_independent",
+   "sensitive_model": "LA.sensitive_logit",
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4.1, equations 2-11"
+ },
+ {
+  "paper": "le-W2155630254",
+  "id": "R2",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "Monte Carlo (1000 reps, beta1 = 1): LISTIT coefficients are centred on the truth across sample sizes, control shares, list sizes and control-item probabilities; reported standard errors match the sampling SD; SEs are smallest near 50% control share, grow roughly linearly with list size, and are largest when control items are 50/50; breakdown or nonconvergence in about 150 of 1000 reps at N=100, rare by N about 1000; N of 1000 to 2000 advised",
+  "designs": [
+   "LD.listit"
+  ],
+  "estimators": [
+   "LX.listit"
+  ],
+  "estimands": [
+   "LQ.coefficients"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": "LA.control_items_independent",
+   "sensitive_model": "LA.sensitive_logit",
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4.2, Figures 1-4"
+ },
+ {
+  "paper": "le-W2155630254",
+  "id": "R3",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Lebanon application: direct-question logit finds a large Shia effect, whereas LISTIT finds no community effect and a significant electricity-deprivation effect, so inference reverses once sensitivity is addressed",
+  "designs": [
+   "LD.listit"
+  ],
+  "estimators": [
+   "LX.listit"
+  ],
+  "estimands": [
+   "LQ.coefficients",
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.sensitivity_bias",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": "LA.sensitive_logit",
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 5, Table 1"
+ },
+ {
+  "paper": "le-W2294293221",
+  "id": "R1",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "In all three Austrian experiments the list estimate is no better than the direct question: turnout is overestimated more than by direct self-report (85.4% and 97.9% vs official 78.8% and 74.9%), and FPOe voting is underestimated (7.2% vs direct 23.3% and official 20.5%), so the 'less-is-better' and 'more-is-better' expectations fail for high-incidence behavior",
+  "designs": [
+   "LD.standard",
+   "LD.paired_direct",
+   "LD.listit"
+  ],
+  "estimators": [
+   "LX.dim",
+   "LX.dim_weighted"
+  ],
+  "estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Results, Table 2"
+ },
+ {
+  "paper": "le-W2294293221",
+  "id": "R2",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Design-effect test (Blair and Imai) is significant for Study A (below alpha/2 = .025) but not for Studies B and C; the authors keep the no-design-effect assumption implicitly and judge the effect in A likely small",
+  "designs": [
+   "LD.listit"
+  ],
+  "estimators": [
+   "LX.dim_weighted"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Footnote 13"
+ },
+ {
+  "paper": "le-W2294293221",
+  "id": "R3",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Least-squares estimates match the difference in means (A 85.4%, B 98.0%, C 7.2%); the ML estimator did not converge; the poor performance does not change across question format (Corstange vs traditional), sample size, or mode (phone vs online); spillover from the direct question is judged not to explain it",
+  "designs": [
+   "LD.standard",
+   "LD.listit"
+  ],
+  "estimators": [
+   "LX.dim",
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Table 2 note a, footnotes 8 and 11"
+ },
+ {
+  "paper": "le-W2300531665",
+  "id": "R1",
+  "type": "estimator",
+  "status": "proven",
+  "text": "Observed-data likelihood of the list experiment as an incomplete categorical data problem; Oakes (1999) identity gives the observed-data score and information matrix from the EM Q-function, so Newton-Raphson replaces the M-step (about 15 iterations, under 1 s versus 150 M-step iterations, 12 s for EM) and gives an explicit variance matrix I(theta)^-1 instead of numerical differentiation",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": "LA.sensitive_logit",
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 3.1, equations (8)-(12)"
+ },
+ {
+  "paper": "le-W2300531665",
+  "id": "R2",
+  "type": "identification",
+  "status": "proven",
+  "text": "With no covariates and a saturated model (multinomial Z, Z dependent on Y), the ML estimator equals the difference in means and the control-count probabilities have closed forms (14)-(15); any efficiency gain of ML over the difference in means therefore arises only if Z and Y are assumed independent, not from the categorical-data formulation",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim",
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 3.2, equations (14)-(15)"
+ },
+ {
+  "paper": "le-W2300531665",
+  "id": "R3",
+  "type": "estimator",
+  "status": "proven",
+  "text": "Generalised model for the control count: unrestricted multinomial distribution for Z (multinomial or ordinal logistic in covariates) instead of binomial or beta-binomial, with Z allowed to depend on Y and on covariates different from those of the Y model; nested specifications compared by likelihood ratio tests",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml",
+   "LX.ml_flexible"
+  ],
+  "estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": "LA.sensitive_logit",
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "control_model": null
+  },
+  "relative_to": [
+   "Imai 2011 ML estimator (binomial or beta-binomial control count)"
+  ],
+  "where": "Section 3.2, Appendix A"
+ },
+ {
+  "paper": "le-W2300531665",
+  "id": "R4",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "1000 datasets, n=2400 (1200 per arm), J=5, true prevalence 0.1: estimators are approximately unbiased when the control model is correct or overparametrised and badly biased otherwise (e.g. binomial independent model gives mean 0.289 when truth is multinomial independent); forcing Z dependent on Y costs little efficiency when Z is binomial but much when Z is multinomial (RMSE 0.028 versus 0.053 for the multinomial logistic)",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml",
+   "LX.ml_flexible"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 3.2, Table 2"
+ },
+ {
+  "paper": "le-W2300531665",
+  "id": "R5",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "On the Euro-Justis list the prevalence estimate ranges from 1.7% to 14.9% depending on the control-count model; independence of Z and Y is rejected under every model; only the multinomial-based models with Z dependent on Y fit (chi-square p 0.91 and 0.67); financial need predicts buying stolen goods, moral judgement and its interaction do not significantly",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim",
+   "LX.ml",
+   "LX.ml_flexible"
+  ],
+  "estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 5, Tables 3-4"
+ },
+ {
+  "paper": "le-W2300531665",
+  "id": "R6",
+  "type": "design",
+  "status": "asserted",
+  "text": "Design guidance: ideal control items give every respondent the same count z with 0<z<J, varying across respondents, which satisfies validity and makes Z independent of Y (most efficient); ceiling effect is shown by the share of counts J in the control arm; the floor effect argument is weak; the stochastic-dominance conditions on the arm CDFs (Blair and Imai test) partly check the no-design-effect assumption, but a failure is not correctable",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4"
+ },
+ {
+  "paper": "le-W2472449864",
+  "id": "R1",
+  "type": "design",
+  "status": "asserted",
+  "text": "Alternative modified ICT: one SRSWR sample, each respondent counts applicable items on a list of innocuous items plus one sensitive item, then reports either the distance of the count from a fixed number (if sensitive item applies) or the count itself (if not), following Christofides 2003; no control arm, claimed full privacy protection",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": "LA.control_items_independent",
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 3"
+ },
+ {
+  "paper": "le-W2472449864",
+  "id": "R2",
+  "type": "estimator",
+  "status": "proven",
+  "text": "Two unbiased estimators of the sensitive proportion from the single sample, with variances (3.4)-(3.5) and (3.9)-(3.10)",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": "LA.control_items_independent",
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Sections 3.1-3.2"
+ },
+ {
+  "paper": "le-W2472449864",
+  "id": "R3",
+  "type": "estimator",
+  "status": "proven",
+  "text": "The first proposed estimator has smaller variance than the second for all parameter values (weighted-mean property); Table 1 reports relative efficiency, with sample size having no significant effect",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4, Table 1"
+ },
+ {
+  "paper": "le-W2472449864",
+  "id": "R4",
+  "type": "estimator",
+  "status": "proven",
+  "text": "First proposed estimator is more efficient than the usual two-sample ICT estimator of Droitcour et al. 1991 for all parameter values",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 5.1, eqs 5.1-5.4"
+ },
+ {
+  "paper": "le-W2472449864",
+  "id": "R5",
+  "type": "estimator",
+  "status": "empirical",
+  "text": "Efficiency of first estimator versus Hussain et al. 2012 ICT is numerical (Tables 2-3): better for some parameter ranges, worse for others, approximately equal in the equal-probability case; the abstract's claim of uniform superiority is stronger than the text",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 5.2, Tables 2-3"
+ },
+ {
+  "paper": "le-W2472449864",
+  "id": "R6",
+  "type": "design",
+  "status": "proven",
+  "text": "Optimal sample size minimising the variance of the first estimator under a linear cost constraint, by Lagrange multipliers; closed form (6.8)",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 6"
+ },
+ {
+  "paper": "le-W2779002779",
+  "id": "R1",
+  "type": "test",
+  "status": "empirical",
+  "text": "Blair-Imai likelihood ratio test for no design effect on List A (J = 3) does not reject (p = 0.18); one of the treatment-minus-control differences in 'at least j' proportions is slightly negative (-0.009 at j = 1)",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [],
+  "estimands": [
+   "LQ.misreport_rate"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Results, Table 2"
+ },
+ {
+  "paper": "le-W2779002779",
+  "id": "R2",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Four regression estimators (linear with interactions, NLS, constrained ML, unconstrained ML) give an inverse association between education and lifetime abortion, adjusted OR 0.32 to 0.42 for high school vs none; constrained ML most precise; LR test of constrained vs unconstrained ML rejects (p = 0.02)",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ols_interaction",
+   "LX.nls",
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.coefficients"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": "LA.control_betabinomial",
+   "sensitive_model": "LA.sensitive_logit",
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Results, Table 3, Fig. 2"
+ },
+ {
+  "paper": "le-W2781040951",
+  "id": "R1",
+  "type": "identification",
+  "status": "asserted",
+  "text": "DiM is unbiased for prevalence if measurement error in the count is uncorrelated with treatment (random assignment suffices); it does not need the no-liars assumption",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.error_model_known_form",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "response_error": "LA.error_model_known_form"
+  },
+  "relative_to": [
+   "no-error analysis of DiM"
+  ],
+  "where": "Section 1.1, Eq. 4"
+ },
+ {
+  "paper": "le-W2781040951",
+  "id": "R2",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "With control lists built to Kuklinski/Glynn design advice (designed lists), the expected count in the J+1 cell for N=1000 falls to 0.8-4.7, against 2.2-38.9 for Blair-Imai independent lists (Table 1)",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Table 1"
+ },
+ {
+  "paper": "le-W2781040951",
+  "id": "R3",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "ICT-MLE is computationally unstable (EM failures, wild b1 estimates) and biased for designed lists with low or moderate prevalence even with no error; DiM is stable throughout",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml",
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 2.1.1-2.1.3, Figures 1, 2, 7, 8, Table 2"
+ },
+ {
+  "paper": "le-W2781040951",
+  "id": "R4",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "3% top-biased error (replacement by J or J+1) biases both estimators upward at low and mid prevalence, ICT-MLE more than DiM (about 15 points at low prevalence for Blair-Imai lists, DiM under half that), and ICT-MLE standard errors are too narrow so coverage of nominal 90% intervals falls; error also masks ICT-MLE instability",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml",
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.error_model_known_form",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "response_error": "LA.error_model_known_form"
+  },
+  "relative_to": [
+   "Blair and Imai 2012 simulations"
+  ],
+  "where": "Section 2.1, Figures 2-8"
+ },
+ {
+  "paper": "le-W2781040951",
+  "id": "R5",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "In three Ahlquist-Mayer-Jackman lists the share of treated answering the maximum is stable at 2.4-3.3% across low- and high-prevalence items (including alien abduction), ICT-MLE gives large estimates for voter impersonation and abduction where DiM is near zero, even though design-effect and ceiling/floor tests do not reject; implies at least about 60% of the abduction J+1 answers are erroneous",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml",
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 3, Figure 9, Table 3"
+ },
+ {
+  "paper": "le-W2781040951",
+  "id": "R6",
+  "type": "meta",
+  "status": "asserted",
+  "text": "Advice: use DiM first, compare with ICT-MLE, check the count in the top cell (ICT-MLE poor below about 20-25), ask direct and indirect questions, add calibration lists; a Hausman-type DiM versus ICT-MLE comparison is argued to be uninformative because ICT-MLE bias and variance are unreliable; larger N does not fix constant-rate error",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim",
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4"
+ },
+ {
+  "paper": "le-W2803663273",
+  "id": "R1",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "For total n = 200, lambda in {1.5, 2, 2.5}, pi in {0.05,...,0.40}, the RMSE-minimising treatment-group size of the EM ML estimator is about 105-122 (Table 1), above the 100-104 minimising the moment-estimator variance formula; a balanced split is not within the tolerance range for ML at Delta = 0.001, so slightly more of the sample should go to treatment",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml",
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4, Tables 1 and 2, Figures 1-4"
+ },
+ {
+  "paper": "le-W2803663273",
+  "id": "R2",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "RMSE of the moment estimator is roughly symmetric in the treatment-group size, whereas for ML a too-small treatment group costs more than a too-small control group; RMSE is very large for extremely small n2 (ML) and for extremely small n2 or n1 (moments)",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml",
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4, Figures 1-2"
+ },
+ {
+  "paper": "le-W2803663273",
+  "id": "R3",
+  "type": "design",
+  "status": "simulated",
+  "text": "Allocation-interval criterion: the set of treatment sizes whose RMSE is within absolute Delta (or relative delta) of the optimum for every parameter pair, intersected over parameters; reported intervals e.g. ML [110,115] at Delta = 0.001 versus moments [94,109]",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml",
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 3 formulas (7)-(8), Table 2"
+ },
+ {
+  "paper": "le-W2886805920",
+  "id": "R1",
+  "type": "estimator",
+  "status": "proven",
+  "text": "One-sample item sum design: every respondent reports the total of g items, each adding the sensitive quantity S to a non-sensitive Ti; mu_s is estimated by (ybar - sum mu_ti)/g, unbiased, with variance sigma_s^2/n + sum sigma_ti^2/(n g^2), and finite-population form (1-f)/(n g^2) (g^2 sigma_s^2 + sum sigma_ti^2). Needs known means (and variances for inference) of the non-sensitive items and no control arm.",
+  "designs": [
+   "LD.item_sum"
+  ],
+  "estimators": [
+   "LX.item_sum"
+  ],
+  "estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "covers_estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "level": {
+   "randomization": null,
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.known_design",
+   "external": "LA.auxiliary_known",
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "randomization": null,
+   "sampling": "LA.known_design"
+  },
+  "relative_to": [
+   "Trappmann et al. 2014 two-sample item sum estimator"
+  ],
+  "where": "Section 2, eqs 2.1-2.5"
+ },
+ {
+  "paper": "le-W2886805920",
+  "id": "R2",
+  "type": "estimator",
+  "status": "proven",
+  "text": "The one-sample estimator has smaller variance than the usual two-sample IST difference of means for any n1, n2 (algebraic inequality, sign of each term); PRE tabulated for fixed parameters",
+  "designs": [
+   "LD.item_sum"
+  ],
+  "estimators": [
+   "LX.item_sum"
+  ],
+  "estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "covers_estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 2.1, Tables 1-3"
+ },
+ {
+  "paper": "le-W2886805920",
+  "id": "R3",
+  "type": "estimator",
+  "status": "proven",
+  "text": "Searls-type shrinkage estimator lambda*mu_sP and prior-guess estimator K*mu_sP+(1-K)mu_s0: bias, MSE, ranges of lambda or K that beat mu_sP, optimum values and relative efficiency 1+Var/mu_s^2 (resp. 1+Var/(w^2 mu_s^2)); optimum values depend on unknown mu_s",
+  "designs": [
+   "LD.item_sum"
+  ],
+  "estimators": [
+   "LX.item_sum"
+  ],
+  "estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "covers_estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 3, eqs 3.1-3.17, Tables 4-10"
+ },
+ {
+  "paper": "le-W2886805920",
+  "id": "R4",
+  "type": "estimator",
+  "status": "proven",
+  "text": "Ratio, product, regression (one auxiliary x) and regression with second raw moment of x estimators of the sensitive mean, with population mean of x known; MSE/variance formulas and conditions under which each beats the one-sample estimator (regression beats it iff rho_sx > 0; moment version always at least as efficient as regression)",
+  "designs": [
+   "LD.item_sum"
+  ],
+  "estimators": [
+   "LX.item_sum",
+   "LX.auxiliary"
+  ],
+  "estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "covers_estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": "LA.auxiliary_known",
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4, eqs 4.1-4.20"
+ },
+ {
+  "paper": "le-W2886805920",
+  "id": "R5",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Application: class-absence mean estimated by usual and one-sample IST; proposed gives narrower CI. Single sample of 100, no replication",
+  "designs": [
+   "LD.item_sum"
+  ],
+  "estimators": [
+   "LX.item_sum"
+  ],
+  "estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "covers_estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 2.1"
+ },
+ {
+  "paper": "le-W2888221931",
+  "id": "R1",
+  "type": "design",
+  "status": "asserted",
+  "text": "Item sum double-list design: two random subsamples each answer one long list (sensitive quantitative item plus one innocuous item) and one short list with a different innocuous item, so both arms inform on the sensitive item",
+  "designs": [
+   "LD.item_sum",
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.item_sum"
+  ],
+  "estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "covers_estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 2"
+ },
+ {
+  "paper": "le-W2888221931",
+  "id": "R2",
+  "type": "estimator",
+  "status": "asserted",
+  "text": "Mean estimator of the sensitive item as the average of two long-minus-short mean differences, with variance from the joint variance matrix of the four means; regression version averages beta from two least-squares models (SUR), plus a bivariate-normal ML estimator with constrained beta",
+  "designs": [
+   "LD.item_sum",
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.item_sum"
+  ],
+  "estimands": [
+   "LQ.coefficients",
+   "LQ.item_sum_mean"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.item_sum_mean",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": "LA.sensitive_linear",
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 2"
+ },
+ {
+  "paper": "le-W2888221931",
+  "id": "R3",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Double-list standard errors are smaller than either single-list estimate (sexual partners 0.24 vs 0.50 and 0.32); for sexual partners the ISDLT SE is below the direct-question SE (0.24 vs 0.31, with a larger ISDLT sample)",
+  "designs": [
+   "LD.item_sum"
+  ],
+  "estimators": [
+   "LX.item_sum"
+  ],
+  "estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "covers_estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4.1, Tables 2 and 3"
+ },
+ {
+  "paper": "le-W2888221931",
+  "id": "R4",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Pornography item: ISDLT estimate is essentially zero and significantly below the direct-question estimate, which is impossible for a non-negative item under no design effect; control items had much larger means and variances than the sensitive item (about tenfold SD ratio)",
+  "designs": [
+   "LD.item_sum"
+  ],
+  "estimators": [
+   "LX.item_sum"
+  ],
+  "estimands": [
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Sections 4.2 and 4.3, Tables 3 and 4"
+ },
+ {
+  "paper": "le-W2888221931",
+  "id": "R5",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Share of zero answers to a control item is significantly larger in the long list than the short list for the holiday-length item, taken as evidence of underreporting in the long list, i.e. a design effect; the efficiency/privacy trade-off depends on control-item variance and covariance with the sensitive item",
+  "designs": [
+   "LD.item_sum"
+  ],
+  "estimators": [
+   "LX.item_sum"
+  ],
+  "estimands": [
+   "LQ.misreport_rate"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4.3, Table 5"
+ },
+ {
+  "paper": "le-W2888221931",
+  "id": "R6",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Gender gap in reported sexual partners shrinks under ISDLT (4.04-2.57=1.47 vs 5.44-2.84=2.6 under direct questioning), but the difference-in-differences is -1.13 (SE 0.83, p=0.17); regression gender gap difference between DQ and ISDLT has p=0.07",
+  "designs": [
+   "LD.item_sum"
+  ],
+  "estimators": [
+   "LX.item_sum"
+  ],
+  "estimands": [
+   "LQ.coefficients",
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.sensitivity_bias",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Sections 4.1 and 4.4, Table 6"
+ },
+ {
+  "paper": "le-W2910397683",
+  "id": "R1",
+  "type": "estimator",
+  "status": "asserted",
+  "text": "Longitudinal item count estimator: each respondent gets the list with the sensitive item in one wave and without it in the other (order balanced across two random groups); prevalence is the mean of within-person differences, with variance Var(d) of the individual differences; uses full sample and gives an individual-level indicator if items are time invariant",
+  "designs": [
+   "LD.repeated"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Methodology section, eqs 2-3"
+ },
+ {
+  "paper": "le-W2910397683",
+  "id": "R2",
+  "type": "estimator",
+  "status": "asserted",
+  "text": "Two-List LICT: average of the two within-person list-pair estimates, with Biemer and Brown variance including the correlation between the two estimators",
+  "designs": [
+   "LD.repeated",
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.double_pooled"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Methodology section, eqs 6-7"
+ },
+ {
+  "paper": "le-W2910397683",
+  "id": "R3",
+  "type": "identification",
+  "status": "asserted",
+  "text": "Stated condition for LICT validity: no trend in list items across waves (time invariance of items is not necessary, only that change is balanced across order groups); a trend confounds the within-person difference with change over time",
+  "designs": [
+   "LD.repeated"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Introduction"
+ },
+ {
+  "paper": "le-W2910397683",
+  "id": "R4",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "In the UKHLS Innovation Panel, LICT standard errors are smaller than ICT in every comparison (0.02-0.03 versus 0.04-0.08) and LICT estimates vary less across lists within a dimension; but identity lists E and F give negative LICT estimates (-0.03, -0.09), attributed to the 2016 EU referendum trend in the British and European items",
+  "designs": [
+   "LD.repeated"
+  ],
+  "estimators": [
+   "LX.dim",
+   "LX.double_pooled"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Tables 3-4"
+ },
+ {
+  "paper": "le-W2913316735",
+  "id": "R1",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "The double list estimate of lifetime abortion (1.8% after truncating negative joint proportions) is significantly below the direct-question estimate (3.5%); the list experiment did not improve validity",
+  "designs": [
+   "LD.double_list",
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.double_pooled",
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Tables 3 and 4"
+ },
+ {
+  "paper": "le-W2913316735",
+  "id": "R2",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Design-effect (negative joint proportion) tests reject for several subgroups, more on list B, and among women admitting abortion directly only 67.8% (41.1% list A, 94.5% list B) are recovered by the list, indicating non-honest or differently enumerated responses",
+  "designs": [
+   "LD.double_list",
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.bounds"
+  ],
+  "estimands": [
+   "LQ.misreport_rate"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": "LA.dq_no_false_admission",
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Tables 5, 6a, 6b"
+ },
+ {
+  "paper": "le-W2913316735",
+  "id": "R3",
+  "type": "estimator",
+  "status": "asserted",
+  "text": "Application of the Glynn (2013)/Blair-Imai piecewise estimator (truncate negative joint proportions at zero, sum) to each list of a double list design and average over lists, with clustered stratified bootstrap CIs for the list-minus-direct difference",
+  "designs": [
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.double_pooled",
+   "LX.bounds"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.one_sided_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.known_design",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "liars": "LA.one_sided_liars",
+   "sampling": "LA.known_design"
+  },
+  "relative_to": [],
+  "where": "Analysis section, equations 3-4"
+ },
+ {
+  "paper": "le-W2947010083",
+  "id": "R1",
+  "type": "meta",
+  "status": "asserted",
+  "text": "Qualitative review of the list experiment for abortion incidence: difference in means of treatment and control counts; double list averages the two list-specific estimates; strengths are anonymity, subgroup estimates; limits are cognitive burden, distrust of anonymity, no multiple abortions, no timing detail",
+  "designs": [
+   "LD.standard",
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section List experiment; Table 1"
+ },
+ {
+  "paper": "le-W2947010083",
+  "id": "R2",
+  "type": "meta",
+  "status": "asserted",
+  "text": "Proposed validity checks without a gold standard: apply the list to other sensitive behaviours with known prevalence (e.g. contraceptive prevalence versus DHS), and test sensitivity of the list estimate to the choice of non-sensitive items",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section on assessing validity"
+ },
+ {
+  "paper": "le-W2994871416",
+  "id": "R1",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "In cognitive interviews, 17 of 19 academics could correctly state the ICT, crosswise and triangular instructions; fewer understood the purpose, the protection mechanism and the analysis (about 12 of 17, 11, 7), so understanding drops as cognitive demand rises",
+  "designs": [
+   "LD.combined_indirect"
+  ],
+  "estimators": [],
+  "estimands": [],
+  "covers_estimands": [],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 6.1, Figure 2a"
+ },
+ {
+  "paper": "le-W2994871416",
+  "id": "R2",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Stated honesty (own and expected for others) shows no increase with level of comprehension (8/16, 7/12, 6/11, 4/7 at successive levels), and about half the sample doubted others would answer truthfully, which is evidence against the standard no-liars premise in these formats",
+  "designs": [
+   "LD.combined_indirect"
+  ],
+  "estimators": [],
+  "estimands": [],
+  "covers_estimands": [],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Sections 6.2-6.3, Figure 2b"
+ },
+ {
+  "paper": "le-W3047349512",
+  "id": "R1",
+  "type": "identification",
+  "status": "asserted",
+  "text": "Sensitivity bias defined as delta = pi - pi* (direct-question prevalence minus latent prevalence); the list-minus-direct difference estimates it only under the list assumptions plus no differential nonresponse, no order effects, no wording effects, and list and direct asked of the same population",
+  "designs": [
+   "LD.paired_direct",
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Theory section; Meta-analysis research design"
+ },
+ {
+  "paper": "le-W3047349512",
+  "id": "R2",
+  "type": "design",
+  "status": "asserted",
+  "text": "Social reference theory: sensitivity bias is likely when respondents have a social referent, believe it can infer the answer, believe it prefers an answer, and expect costs for the dispreferred answer",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [],
+  "estimands": [
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Theory section; Discussion"
+ },
+ {
+  "paper": "le-W3047349512",
+  "id": "R3",
+  "type": "estimator",
+  "status": "asserted",
+  "text": "Variance of direct-question estimator (Eq. 1) and of balanced-design list estimator (Eq. 2: [pi*(1-pi*)+4V(Y(0))+4cov(Y(0),D*)]/(N-1)); with N=2000, pi*=0.5, delta=0.1, V(Y(0))=0.75, cov=0.025 the list SE is 4.09 points against 1.10 for direct, about 14 times the variance, so 28,000 subjects are needed to match direct at 2,000; RMSE and power indifference curves in bias and sample size",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Trade-offs section, Eq. 1-2, Figure 2; derivations in supplementary materials (not in text)"
+ },
+ {
+  "paper": "le-W3047349512",
+  "id": "R4",
+  "type": "meta",
+  "status": "empirical",
+  "text": "Census of list experiments to end of 2017: 487 experiments in 154 papers found; 285 with both list and direct estimates; 264 (92 papers) with a sensitive item predicted to be over- or underreported analysed. Data collected by cascade: replication data, else crosstab by arm (difference in means computed), else reported estimate and SE (SE imputed by regression when missing). Direct estimates taken from original authors",
+  "designs": [
+   "LD.standard",
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Meta-analysis research design"
+ },
+ {
+  "paper": "le-W3047349512",
+  "id": "R5",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Bayesian random-effects meta-analysis (y ~ N(delta, sigma), delta ~ N(mu, tau), SE of difference sqrt(SE_list^2+SE_direct^2) treating list and direct as independent, conservative if positively correlated). Average bias mu (SE): vote buying -0.08 (0.02, 19 studies); turnout +0.07 (0.04, 10); racial prejudice +0.04 (0.03, 9); religious -0.01 (0.03, 12); sexual orientation underreporting -0.01 (0.03, 16), overreporting -0.02 (0.09, 5); authoritarian support underreporting -0.08 (0.04, 13), overreporting +0.14 (0.03, 21); all studies underreporting -0.04 (0.01, 196), overreporting +0.12 (0.02, 68). Biases typically under 10 points, near zero for prejudice",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Table 4, Figure 4"
+ },
+ {
+  "paper": "le-W3047349512",
+  "id": "R6",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Of 264 studies, 98 lie below the RMSE indifference curve (direct question likely closer to truth), 107 between curves, 59 above both; of 166 list experiments with sufficient information, 160 pass the Blair-Imai design-effect test",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Figure 5; Summary of empirical results"
+ },
+ {
+  "paper": "le-W3047349512",
+  "id": "R7",
+  "type": "meta",
+  "status": "asserted",
+  "text": "Variance reductions from alternative designs: double list 50%, control item advice 0-55%, list plus endorsement 12%, list plus direct question 12-50%, auxiliary information 88% (effective sample size gains 14% to 733%); cited from earlier work, not derived",
+  "designs": [
+   "LD.double_list",
+   "LD.combined_indirect",
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.double_pooled",
+   "LX.combined_direct",
+   "LX.auxiliary"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Table 3"
+ },
+ {
+  "paper": "le-W3082335168",
+  "id": "R1",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "List prevalence exceeds direct-question prevalence for IPV and is below it for condom use: misreporting of 16.8-17.5 points (condom use) and 16.1-20.7 points (IPV), Wald tests reject zero difference",
+  "designs": [
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4.3, Table 1"
+ },
+ {
+  "paper": "le-W3082335168",
+  "id": "R2",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Internal consistency: the two lists given to the same respondents give statistically equal prevalence overall and in 7 subgroups per country (e.g. 0.800 vs 0.793, p=0.942; 0.215 vs 0.261, p=0.352)",
+  "designs": [
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.dim",
+   "LX.ols_interaction"
+  ],
+  "estimands": [
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4.4.1, Table 2"
+ },
+ {
+  "paper": "le-W3082335168",
+  "id": "R3",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Pooling the two lists with respondent-clustered standard errors cuts standard errors by 34.5-41.7% overall and by 30.9-45.1% across subgroups relative to a single list",
+  "designs": [
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.double_pooled"
+  ],
+  "estimands": [
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4.5.1, Table 3"
+ },
+ {
+  "paper": "le-W3082335168",
+  "id": "R4",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Using the Blair et al. 2018 bias-variance criterion with observed bias 14.1-51.5%, the sample size needed for the list to beat the direct question is below the survey sample size in every case",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4.5.2, Table 4, Appendix A3"
+ },
+ {
+  "paper": "le-W3082335168",
+  "id": "R5",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Assumption checks: covariate balance across arms, Blair-Imai design-effect tests (Bonferroni-corrected minimum p-values do not reject), control-arm floor 2.4-4.9% and ceiling 1.9-9.7%",
+  "designs": [
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4.2, Tables A1-A3"
+ },
+ {
+  "paper": "le-W3082335168",
+  "id": "R6",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "A noisy polling-box question (not fully confidential) gives 88% condom use, higher than the list estimate of about 80%",
+  "designs": [
+   "LD.combined_indirect"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4.4.2, Table A4"
+ },
+ {
+  "paper": "le-W3156234285",
+  "id": "R1",
+  "type": "identification",
+  "status": "proven",
+  "text": "Partition validation: with true scores X*, the list difference in means within true defiers gives the true-positive rate (1 minus it gives false negatives) and within true compliers gives the false-positive rate, so a list confusion matrix and accuracy are identified and comparable with the direct question",
+  "designs": [
+   "LD.standard",
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.misreport_rate"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4, equations 1-4"
+ },
+ {
+  "paper": "le-W3156234285",
+  "id": "R2",
+  "type": "identification",
+  "status": "proven",
+  "text": "Nonstrategic misreporting S* (share lambda) biases the list difference in means: if S* is independent of X*, E(DiM) = (1-lambda)pi + lambda E(DiM|S*=1), so bias is positive or negative depending on whether E(DiM|S*=1) exceeds pi; any process with E(DiM|S*=1) in (0,1) gives both false negatives among defiers and false positives among compliers (uniform draw gives 0.5)",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": null,
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "response_error": null
+  },
+  "relative_to": [
+   "difference-in-means estimator under no misreporting; Ahlquist 2018 and Blair, Chou and Imai 2019 treat only top-biased and uniform processes"
+  ],
+  "where": "Section 2.2"
+ },
+ {
+  "paper": "le-W3156234285",
+  "id": "R3",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "In both turnout lists standard diagnostics (balance, design-effect tests, ceiling/floor, Aronow et al. placebo test, Blair et al. 2019 misspecification test) and standard comparative and population prevalence validation favour the list, but partition validation shows no reduction in false negatives among nonvoters and more false positives among voters (7.3 points NZ, CI 2.1,12.5; 6.4 points London, CI -1.4,14.2), so list accuracy is 7 (NZ) and 8 (London) points below the direct question",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.misreport_rate",
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate",
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Sections 6.1-6.3, Table 2, Figures 1-2"
+ },
+ {
+  "paper": "le-W3156234285",
+  "id": "R4",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Implied share of list nonstrategic misreporters is 0.07 (only false positives attributed, misreporters give positives only) or 0.14 (positives and negatives at equal rates) in both surveys, versus 0.03 assumed in existing simulations; partition validation alone does not identify the share",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.misreport_rate"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.error_model_known_form",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "response_error": "LA.error_model_known_form"
+  },
+  "relative_to": [],
+  "where": "Section 6.3"
+ },
+ {
+  "paper": "le-W3156234285",
+  "id": "R5",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "In London, probable satisficers (failed recall of first and last list item and bottom-quartile response time, 12 percent) have clearly lower list accuracy than nonsatisficers, and list accuracy is below direct accuracy among satisficers",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.misreport_rate"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 6.4, Figure 3"
+ },
+ {
+  "paper": "le-W3156234285",
+  "id": "R6",
+  "type": "design",
+  "status": "proven",
+  "text": "Indifference function: under S* independent of X* and E(DiM|S*=1)=0.5, the share theta of defiers misreporting on the direct question at which expected list and direct accuracy are equal, as a function of pi and lambda; with pi=0.09 and lambda=0.07 the list wins only if theta > 0.39 (0.78 at lambda=0.14); list gains with higher pi",
+  "designs": [
+   "LD.standard",
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.error_model_known_form",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "response_error": "LA.error_model_known_form"
+  },
+  "relative_to": [],
+  "where": "Section 7, Figure 4, online Appendix H (derivation not in text)"
+ },
+ {
+  "paper": "le-W3156234285",
+  "id": "R7",
+  "type": "identification",
+  "status": "asserted",
+  "text": "A placebo item in the control list does not remove nonstrategic misreporting errors, since misreporters who are true defiers still give false negatives, but allows signing the prevalence bias as negative under some assumptions",
+  "designs": [
+   "LD.placebo"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": "LA.placebo_prevalence_known",
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Conclusion, online Appendix I (not in text)"
+ },
+ {
+  "paper": "le-W3176039175",
+  "id": "R1",
+  "type": "meta",
+  "status": "empirical",
+  "text": "Pooled random-effects estimate of ICT minus direct-question prevalence (signed by expected social-desirability direction) over 303 effects, 124 samples, 89 articles is 0.086 (DL, SE 0.006), 0.085 (two-level RVE, SE 0.010), 0.085 (three-level REML, SE 0.011); all p<0.001",
+  "designs": [
+   "LD.standard",
+   "LD.paired_direct",
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Table 1"
+ },
+ {
+  "paper": "le-W3176039175",
+  "id": "R2",
+  "type": "meta",
+  "status": "empirical",
+  "text": "Heterogeneity: I2 0.925 to 0.948, tau2 0.008 to 0.010; 95% prediction intervals (-0.093, 0.266), (-0.112, 0.281), (-0.106, 0.276) all include zero, so a future ICT study may not beat direct questioning",
+  "designs": [
+   "LD.standard",
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Table 1"
+ },
+ {
+  "paper": "le-W3176039175",
+  "id": "R3",
+  "type": "meta",
+  "status": "empirical",
+  "text": "No evidence of publication bias inflating the ICT effect: funnel plot, trim-and-fill (no imputed studies on the left), Egger z=0.59 p=0.553; Begg rank test Kendall tau=-0.11 p=0.006 points to underestimation",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Publication bias section, Figure 2"
+ },
+ {
+  "paper": "le-W3176039175",
+  "id": "R4",
+  "type": "meta",
+  "status": "empirical",
+  "text": "RVE meta-regression of the ICT-DQ difference: larger for over-reporting items (b -0.067 for under-reporting dummy, full model), smaller for double list than classic (about -0.05, only 10 percent bivariate), smaller when control items are themselves sensitive (about -0.07), no significant effect of survey mode, sample type or PCT versus classic, list length negative in bivariate model only, item sensitivity negative in bivariate model only, inverted-U in baseline ICT prevalence (b 0.733, squared -0.760)",
+  "designs": [
+   "LD.standard",
+   "LD.double_list",
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Table 2, Meta-regression section"
+ },
+ {
+  "paper": "le-W3215582806",
+  "id": "R1",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "ICT (short vs long list) gives no significant false positives for zero-prevalence items in five of six item-by-survey tests; the exception is received donated organ in the Swiss panel (9.6 percent). Global ICT test not different from zero.",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.misreport_rate"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Results, Figure 2"
+ },
+ {
+  "paper": "le-W3215582806",
+  "id": "R2",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "CM yields false positives of 5.2 to 14.7 percent on zero-prevalence items (pooled 10.7 percent, SE 1.02); caused by speeding and by unrelated-question prevalence deviating from assumed values; Schnapp random-clicker adjustment does not fix it",
+  "designs": [
+   "LD.combined_indirect"
+  ],
+  "estimators": [],
+  "estimands": [
+   "LQ.misreport_rate"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Results, Figures 2-4, Table 3"
+ },
+ {
+  "paper": "le-W3215582806",
+  "id": "R3",
+  "type": "meta",
+  "status": "asserted",
+  "text": "Argues the more-is-better validation criterion is misleading when false positives exist, so comparisons of techniques need designs that can detect false positives",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [],
+  "estimands": [
+   "LQ.misreport_rate"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Introduction and Discussion"
+ },
+ {
+  "paper": "le-W4294691826",
+  "id": "R1",
+  "type": "test",
+  "status": "asserted",
+  "text": "Wald/Z test of H0: pi_L = 0 for the share of direct-question liars, pi_L = pi_A - pi_H, where pi_A is the list (ICT) prevalence and pi_H the direct-question yes share; for the two-sample ICT the estimator is the treatment-arm mean of (count minus direct answer) minus the control-arm mean count, with variance sigma_V1^2/n1 + sigma_X2^2/n2 and asymptotic normality via CLT and Slutsky",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.misreport_rate",
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate",
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": "LA.dq_no_false_admission",
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Sections 2 and 3.3, eq. (9)-(10)"
+ },
+ {
+  "paper": "le-W4294691826",
+  "id": "R2",
+  "type": "estimator",
+  "status": "asserted",
+  "text": "Horvitz-Thompson-type unbiased estimators of pi_A and pi_L for the two-sample ICT under a general sampling design with unbiased variance estimator, extending the SRSWR results",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.dim_weighted"
+  ],
+  "estimands": [
+   "LQ.misreport_rate",
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate",
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": "LA.dq_no_false_admission",
+   "sampling": "LA.known_design",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "sampling": "LA.known_design"
+  },
+  "relative_to": [
+   "SRSWR version of the liar test in Section 3"
+  ],
+  "where": "Section 4"
+ },
+ {
+  "paper": "le-W4294691826",
+  "id": "R3",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "Two-sample ICT with G=5 independent control items, n1=800, n2=500, pi_H=0.1, pi_A in {0.35,0.30,0.25}, B=10000: mean estimates of pi_A, pi_H, pi_L match the truth, estimates are normal (Jarque-Bera not rejected); the ICT confidence interval for pi_L is the widest (length 0.214-0.260 vs 0.072-0.152 for UQM, TM, Warner/CWM)",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.misreport_rate"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": "LA.dq_no_false_admission",
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 5.1, Table 3"
+ },
+ {
+  "paper": "le-W4363676797",
+  "id": "R1",
+  "type": "estimator",
+  "status": "proven",
+  "text": "Horvitz-Thompson difference-in-means estimator of prevalence for the single and double list under general probability sampling, with its design variance and unbiased variance estimator (covariance term for the double list in Appendix 1)",
+  "designs": [
+   "LD.standard",
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.dim_weighted",
+   "LX.double_pooled"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.known_design",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "sampling": "LA.known_design"
+  },
+  "relative_to": [
+   "simple-random-sampling difference-in-means (Droitcour 1991; Tian et al.)"
+  ],
+  "where": "Section 2, Eqs. 3-11, Appendix 1"
+ },
+ {
+  "paper": "le-W4363676797",
+  "id": "R2",
+  "type": "estimator",
+  "status": "proven",
+  "text": "Modified list: when the population mean of the count of F1 of the G non-key items is known (register data), those items are dropped from the control list (E1=G-F1 remain) and the known mean is subtracted; unbiased estimator with variance V(z)+V(x[E1]), which falls as F1 approaches G; F1=G needs no control arm (single sample count technique, whole sample on the treatment list)",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.auxiliary",
+   "LX.dim_weighted"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.known_design",
+   "external": "LA.auxiliary_known",
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "sampling": "LA.known_design"
+  },
+  "relative_to": [
+   "Petroczi et al. and Groenitz single sample count technique (SRS, independent non-key items)"
+  ],
+  "where": "Section 3, Eqs. 12-24"
+ },
+ {
+  "paper": "le-W4363676797",
+  "id": "R3",
+  "type": "estimator",
+  "status": "proven",
+  "text": "Double list combined with known non-key item means (F1, F2): average of the two modified estimates, with variance formula including a covariance term; a control sample is theoretically unneeded when F1 or F2 equals G, but the paper advises against giving one arm two long lists with the same key item",
+  "designs": [
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.auxiliary",
+   "LX.double_pooled"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.known_design",
+   "external": "LA.auxiliary_known",
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "sampling": "LA.known_design"
+  },
+  "relative_to": [],
+  "where": "Section 3, Eqs. 25-27, Table 4"
+ },
+ {
+  "paper": "le-W4363676797",
+  "id": "R4",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "Numerical comparison under SRS on Shaw's imaginary population (G=5, p=0.479, n1=n2=500): relative variance reduction versus the original list is 49.2 percent for the plain double list, 72.7 percent for the single sample version with all five means known, and rises with every additional known mean (Table 5)",
+  "designs": [
+   "LD.standard",
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.auxiliary",
+   "LX.double_pooled"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": "LA.auxiliary_known",
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4, Table 5, Appendix 2"
+ },
+ {
+  "paper": "le-W4363676797",
+  "id": "R5",
+  "type": "identification",
+  "status": "proven",
+  "text": "Threshold q0 for the probability q that a true holder denies the trait on the direct question, above which the list estimator has smaller variance than the direct estimator has MSE; q0 = 0.144 original list, 0.070 single sample with all means known (Table 6); derived in Appendix 3 under one-sided direct denial",
+  "designs": [
+   "LD.standard",
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.dim_weighted"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": "LA.dq_no_false_admission",
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4, Eq. 30, Table 6, Appendix 3"
+ },
+ {
+  "paper": "le-W4386649242",
+  "id": "R1",
+  "type": "estimator",
+  "status": "asserted",
+  "text": "Class of linear unbiased item-sum estimators T of the current-move sensitive mean in two-move successive sampling (matched and unmatched long-list/short-list samples), using non-sensitive auxiliary variable x via functions g, h with Srivastava-Jhajj regularity conditions; unbiasedness imposed by zeta1+zeta2=0, zeta3+zeta4=1",
+  "designs": [
+   "LD.item_sum",
+   "LD.repeated"
+  ],
+  "estimators": [
+   "LX.item_sum",
+   "LX.auxiliary"
+  ],
+  "estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "covers_estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Sections 3-5, equations (1)-(6)"
+ },
+ {
+  "paper": "le-W4386649242",
+  "id": "R2",
+  "type": "identification",
+  "status": "proven",
+  "text": "First-order (Taylor) variance of T under general (equal split) and optimum (Perri et al. 2018) long-list/short-list allocation, as a function of zeta1, zeta3, matching fraction and correlations with x",
+  "designs": [
+   "LD.item_sum",
+   "LD.repeated"
+  ],
+  "estimators": [
+   "LX.item_sum"
+  ],
+  "estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "covers_estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Theorem 5.1; large-population first-order approximation"
+ },
+ {
+  "paper": "le-W4386649242",
+  "id": "R3",
+  "type": "design",
+  "status": "proven",
+  "text": "Optimum constants zeta1, zeta3, minimum variance, and optimum fraction of fresh sample mu under both allocation designs (closed forms)",
+  "designs": [
+   "LD.item_sum",
+   "LD.repeated"
+  ],
+  "estimators": [
+   "LX.item_sum"
+  ],
+  "estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "covers_estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 6, Tables 3-5, equation (13)"
+ },
+ {
+  "paper": "le-W4386649242",
+  "id": "R4",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "Monte Carlo (5,000 samples, n=24, u/n from 0.125 to 0.916) on 51 US states abortion rates (2005, 2008) with non-sensitive rates of residents as t and x: percent relative efficiency of T over the estimator without auxiliary information is 461-716 percent, higher under optimum than general allocation; Table 7 gives 656.6 (general) and 726.9 (optimum). Note: the sensitive variable is real data but no list was fielded, responses are constructed as y+t",
+  "designs": [
+   "LD.item_sum",
+   "LD.repeated"
+  ],
+  "estimators": [
+   "LX.item_sum",
+   "LX.auxiliary"
+  ],
+  "estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "covers_estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 8.1, Table 6, Table 7, Figure 1"
+ },
+ {
+  "paper": "le-W4386649242",
+  "id": "R5",
+  "type": "bound",
+  "status": "empirical",
+  "text": "Loss of precision from using the item sum technique relative to direct questioning: direct-to-IST efficiency ratio 33.4 (general) and 42.0 (optimum) percent on the same population",
+  "designs": [
+   "LD.item_sum"
+  ],
+  "estimators": [
+   "LX.item_sum"
+  ],
+  "estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "covers_estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 9, Table 8"
+ },
+ {
+  "paper": "le-W4386833686",
+  "id": "R1",
+  "type": "test",
+  "status": "asserted",
+  "text": "Difference-in-differences test of equal single-list differences in means across treatment schedules (sensitive item first vs second) in a double list, detecting carryover design effects; p-values by randomization inference or clustered regression",
+  "designs": [
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.double_pooled"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Statistical tests, equations 1-2"
+ },
+ {
+  "paper": "le-W4386833686",
+  "id": "R2",
+  "type": "test",
+  "status": "asserted",
+  "text": "Stephenson signed rank test (m=10) on paired responses Y1-Y2 across treatment schedules to detect response deflation; one-sided, can be positive under inflation or nonzero prevalence so false positives under inflation",
+  "designs": [
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.double_pooled"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Signed rank test, equations 3-4"
+ },
+ {
+  "paper": "le-W4386833686",
+  "id": "R3",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "Power of both tests rises with the share of respondents altering responses, with n=1000, 4 baseline items, 15% prevalence, rank correlation 0, 0.4, 0.8; DiD has more power under deflation than inflation and less as list correlation rises; signed rank improves with correlation under deflation and is unreliable under inflation",
+  "designs": [
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.double_pooled"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Simulation, Figure 2"
+ },
+ {
+  "paper": "le-W4386833686",
+  "id": "R4",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Reanalysis of Alvarez et al. 2019: for Organization Y, evidence of deflation (DiD -0.268, p=0.082, not rejected at 0.05); for Organization X none; signed rank p=1 for both",
+  "designs": [
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.double_pooled"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Application, Table 4"
+ },
+ {
+  "paper": "le-W4391483691",
+  "id": "R1",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "Simulated sampling error of the difference-in-means list estimate (1000 samples of 1000, 500 per arm) versus a direct-question estimate, varying J+1 statements s=2,4,6, prevalence p=0.5,0.1,0.05 and inter-item correlation r=0,0.1,0.2. Best case (p=0.5, s=2, r=0): SE 0.04 vs 0.02; s=4: 0.06; s=6: 0.08 vs 0.02; p=0.05, s=6: 0.07 vs 0.01; r=0.1: 0.09; r=0.2: 0.10 vs 0.01 (about ten times). The 95% interval at p=0.05, s=6, r=0.2 runs from -11% to 22%. Direct question assumed unbiased in the simulation (no sensitivity bias).",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Methods, Results, Figure 1"
+ },
+ {
+  "paper": "le-W4391483691",
+  "id": "R2",
+  "type": "meta",
+  "status": "asserted",
+  "text": "Advice: use the fewest control statements that preserve anonymity, uncorrelated statements and larger samples; list data cannot be analysed at the individual level (difference in means gives prevalence only)",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Conclusion"
+ },
+ {
+  "paper": "le-W4394916715",
+  "id": "R1",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Double list estimates of support for a transgender manager (73 percent) and for employment non-discrimination protection (73.7 percent) are significantly below direct-question shares (80.1 and 79.5 percent), i.e. concealment of anti-transgender views",
+  "designs": [
+   "LD.double_list",
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.double_pooled",
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4.1, Figure 1, Table B3"
+ },
+ {
+  "paper": "le-W4394916715",
+  "id": "R2",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Estimates are robust to covariate adjustment (OLS with controls, Table 3), to using list A or list B alone (difference not distinguishable from zero), to stratification-adjusted SEs, and to dropping fast/slow or constant responders",
+  "designs": [
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.double_pooled",
+   "LX.ols_interaction"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization_conditional",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "randomization": "LA.randomization_conditional"
+  },
+  "relative_to": [],
+  "where": "Section 4.1, Table 3, Table B3"
+ },
+ {
+  "paper": "le-W4394916715",
+  "id": "R3",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Quality checks: Blair-Imai design-effect test does not reject for lists 1A, 1B, 2A, 2B (two of ten estimated probabilities slightly negative in list 2B, not significant); ceiling and floor shares negligible; arm balance except sex; no-liars assumption stated as untestable",
+  "designs": [
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Online Appendix A.2"
+ },
+ {
+  "paper": "le-W4395674487",
+  "id": "R1",
+  "type": "estimator",
+  "status": "asserted",
+  "text": "BGREG: Bayesian version of the GREG regression estimator for item sum data (two sensitive quantitative items, innocuous items, one auxiliary variable) using a Normal-Gamma conjugate prior on regression coefficients and error precision, applied to the difference y = z - w of arm scores",
+  "designs": [
+   "LD.item_sum"
+  ],
+  "estimators": [
+   "LX.bayes",
+   "LX.item_sum"
+  ],
+  "estimands": [
+   "LQ.coefficients",
+   "LQ.item_sum_mean"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.item_sum_mean",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": "LA.sensitive_linear",
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Methodology, eqs 5-14; Theorem 1"
+ },
+ {
+  "paper": "le-W4395674487",
+  "id": "R2",
+  "type": "identification",
+  "status": "proven",
+  "text": "Theorem 1: under normal likelihood and Normal-Gamma prior the posterior is Normal-Gamma, the marginal posterior of beta is t, and Var(h | m) = 2 S^-2 / v for precision h = sigma^-2",
+  "designs": [
+   "LD.item_sum"
+  ],
+  "estimators": [
+   "LX.bayes"
+  ],
+  "estimands": [
+   "LQ.coefficients"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": "LA.sensitive_linear",
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Theorem 1 (proof is a conjugate-update sketch, with notational errors)"
+ },
+ {
+  "paper": "le-W4395674487",
+  "id": "R3",
+  "type": "estimator",
+  "status": "proven",
+  "text": "Lemmas 1-2: in a two-stage cluster item sum design the between-cluster sample variance s2^2 is unbiased for sigma2^2 while s1^2 overestimates sigma1^2 by a factor involving (1-f2)/m",
+  "designs": [
+   "LD.item_sum"
+  ],
+  "estimators": [
+   "LX.item_sum"
+  ],
+  "estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "covers_estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.known_design",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "sampling": "LA.known_design"
+  },
+  "relative_to": [],
+  "where": "Lemma 1, Lemma 2"
+ },
+ {
+  "paper": "le-W4395674487",
+  "id": "R4",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "Simulation (n = 10 to 1000, gamma sensitive and normal innocuous variables): BGREG has lower AIC, BIC and MSE than GREG and calibration at small and large n, and standard errors shrink with n",
+  "designs": [
+   "LD.item_sum"
+  ],
+  "estimators": [
+   "LX.bayes",
+   "LX.item_sum"
+  ],
+  "estimands": [
+   "LQ.coefficients"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Tables 1-3, Figures 1-2"
+ },
+ {
+  "paper": "le-W4395674487",
+  "id": "R5",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "On 75 Nigerian student respondents BGREG gives lower AIC, BIC and MSE than GREG and calibration for both sensitive variables",
+  "designs": [
+   "LD.item_sum"
+  ],
+  "estimators": [
+   "LX.bayes"
+  ],
+  "estimands": [
+   "LQ.coefficients"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Results, Table 6"
+ },
+ {
+  "paper": "le-W4407558319",
+  "id": "R1",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Double-list difference-in-means (covariate-adjusted OLS, SE clustered by respondent) shows two-thirds or more of respondents count Muslims as a threat to LGBTQ+ people in all four countries (Germany 70, Netherlands 66 per cent); no significant difference between LGBT+ and non-LGBT+ respondents; causal forest finds no covariate cell with insignificant effect",
+  "designs": [
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.double_pooled",
+   "LX.ols_interaction",
+   "LX.ml_flexible"
+  ],
+  "estimands": [
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Figs 1-3, Appendices F, H"
+ },
+ {
+  "paper": "le-W4407558319",
+  "id": "R2",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Sensitivity of the prevalence to violations of no liars using Li (2019) bounds does not change the substantive conclusion; no design effect found in any country; no carry-over between lists except a small, non-significant (p<0.10) DiD of 0.23 in the Netherlands",
+  "designs": [
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.bounds"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.bounded_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "liars": "LA.bounded_liars"
+  },
+  "relative_to": [],
+  "where": "Appendix G.1-G.3 (summarised in main text)"
+ },
+ {
+  "paper": "le-W4414208267",
+  "id": "R1",
+  "type": "design",
+  "status": "asserted",
+  "text": "Variant Poisson ICT: two groups both report X + Q(i), where X is a Poisson count item and Q(i) combines the sensitive item with a known-probability non-sensitive birth-month item (triangular model); every respondent informs pi, and the floor answer 0 occurs only when the respondent is non-sensitive and meets the non-sensitive condition",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.misreport_rate",
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate",
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.one_sided_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "liars": "LA.one_sided_liars"
+  },
+  "relative_to": [
+   "Poisson item count technique (PICT)"
+  ],
+  "where": "Section 2.1, Equation (1)"
+ },
+ {
+  "paper": "le-W4414208267",
+  "id": "R2",
+  "type": "identification",
+  "status": "proven",
+  "text": "Moment identification of pi: E(Y1)=lambda+1-[(1-p)(1-pi)+pi*theta], E(Y2)=lambda+1-[p(1-pi)+pi*theta], so pi-hat_MOM = 1-(ybar1-ybar2)/(2p-1) for p not 1/2 (as printed); may fall outside [0,1]",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.one_sided_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "liars": "LA.one_sided_liars"
+  },
+  "relative_to": [],
+  "where": "Section 2.2 and Appendix A"
+ },
+ {
+  "paper": "le-W4414208267",
+  "id": "R3",
+  "type": "estimator",
+  "status": "proven",
+  "text": "EM algorithm with closed-form E and M steps for the MLE of (pi, theta, lambda), initialised at the moment estimate; bootstrap percentile CIs from the stochastic representation (Wald CIs may leave [0,1])",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.misreport_rate",
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate",
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.one_sided_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "liars": "LA.one_sided_liars"
+  },
+  "relative_to": [
+   "PICT MLE and Imai 2011 ML estimator"
+  ],
+  "where": "Sections 2.2-2.3, Appendix B"
+ },
+ {
+  "paper": "le-W4414208267",
+  "id": "R4",
+  "type": "test",
+  "status": "asserted",
+  "text": "Likelihood ratio test of H0: pi = pi0 (chi-square 1 df) and of H0: theta = 0 against theta > 0 using the 50:50 chi-square(0)/chi-square(1) mixture reference because theta is on the boundary",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.misreport_rate",
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate",
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.one_sided_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "liars": "LA.one_sided_liars"
+  },
+  "relative_to": [],
+  "where": "Section 3 (asymptotics cited from Self and Liang, not proved)"
+ },
+ {
+  "paper": "le-W4414208267",
+  "id": "R5",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "With n1=n2=1000, p=0.2, lambda=2, theta 0.3 or 0.4, 1000 replications: MLE near unbiased and bootstrap CI coverage 92.6 to 97.5 percent for pi from 0.05 to 0.4, with larger bias, wider CIs and lower coverage at pi=0.05",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.misreport_rate",
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate",
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.one_sided_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "liars": "LA.one_sided_liars"
+  },
+  "relative_to": [],
+  "where": "Section 4.1, Tables 1-2"
+ },
+ {
+  "paper": "le-W4414208267",
+  "id": "R6",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "The theta=0 test holds nominal 5 percent type I error across pi (n=1000) and n from 100 to 2000, but power of 0.8 for theta=0.3 needs about 5000 or more respondents",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.misreport_rate"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.one_sided_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "liars": "LA.one_sided_liars"
+  },
+  "relative_to": [],
+  "where": "Section 4.2, Figures 1-3"
+ },
+ {
+  "paper": "le-W4414208267",
+  "id": "R7",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Application with 400 students: estimated prevalence 0.193 (CI 0 to 0.7256) versus 0.0057 by direct question, and estimated non-compliance 0.404 among users; paper cautions samples are too small for adequate power",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.misreport_rate",
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.misreport_rate",
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.one_sided_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "liars": "LA.one_sided_liars"
+  },
+  "relative_to": [],
+  "where": "Section 5, Tables 3-4"
+ },
+ {
+  "paper": "le-W654777745",
+  "id": "R1",
+  "type": "design",
+  "status": "asserted",
+  "text": "Item sum technique: long-list respondents report the sum of a sensitive quantity and an innocuous quantity, short-list respondents report the innocuous quantity; mean of the sensitive item is estimated by the long-minus-short difference in means, with variance the sum of group variances; one innocuous item suggested",
+  "designs": [
+   "LD.item_sum"
+  ],
+  "estimators": [
+   "LX.item_sum"
+  ],
+  "estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "covers_estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 3.1"
+ },
+ {
+  "paper": "le-W654777745",
+  "id": "R2",
+  "type": "estimator",
+  "status": "asserted",
+  "text": "Regression and ML estimators for item sum data with covariates (interaction of list indicator with covariates), extended to a third direct-questioning arm so that the interaction estimates the negative of the social desirability bias; ITT and IV (LATE) estimators for noncompliance when assigned item sum respondents opt for direct questioning",
+  "designs": [
+   "LD.item_sum",
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.item_sum",
+   "LX.ols_interaction"
+  ],
+  "estimands": [
+   "LQ.coefficients",
+   "LQ.item_sum_mean",
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.item_sum_mean",
+   "LQ.prevalence",
+   "LQ.sensitivity_bias",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": "LA.control_items_independent",
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Appendix B.1; Section 3.3.1"
+ },
+ {
+  "paper": "le-W654777745",
+  "id": "R3",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Item sum yielded significantly higher monthly earnings from undeclared work than direct questioning in both samples (more-is-better), but no significant difference for weekly hours; no significant differential effects by benefit receipt, age or education",
+  "designs": [
+   "LD.item_sum"
+  ],
+  "estimators": [
+   "LX.item_sum"
+  ],
+  "estimands": [
+   "LQ.item_sum_mean",
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.item_sum_mean",
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Tables 3.4-3.6"
+ },
+ {
+  "paper": "le-W654777745",
+  "id": "R4",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Double-list ICT against direct questioning for undeclared work: significantly higher for company work, lower and nonsignificant for private-person work; ICT intervals much wider, attributed to the smaller sample",
+  "designs": [
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.double_pooled"
+  ],
+  "estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 2.2.1, Figures 2.1-2.2"
+ },
+ {
+  "paper": "le-W654777745",
+  "id": "R5",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "Preliminary simulations (not shown): item sum has lower MSE than direct questioning when direct-question bias is at least half an SD of the sensitive variable (30 percent with doubled item sum sample), when the innocuous SD is about five times the sensitive SD; power about 97 percent to detect a relative difference like that seen for earnings",
+  "designs": [
+   "LD.item_sum"
+  ],
+  "estimators": [
+   "LX.item_sum"
+  ],
+  "estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "covers_estimands": [
+   "LQ.item_sum_mean"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 3.4, footnotes 5 and 9"
+ },
+ {
+  "paper": "le-W7124448000",
+  "id": "R1",
+  "type": "estimator",
+  "status": "asserted",
+  "text": "Fully Bayesian regression models for list experiments (sensitive-item outcome, predictor and misreporting models) in which informative priors on the sensitive-item coefficients or prevalence come from direct items, auxiliary aggregates, repeated or double lists, or other indirect questions; sequential updating combines sources and is order-invariant; implemented in R package bayeslist",
+  "designs": [
+   "LD.standard",
+   "LD.paired_direct",
+   "LD.double_list",
+   "LD.combined_indirect"
+  ],
+  "estimators": [
+   "LX.bayes",
+   "LX.auxiliary"
+  ],
+  "estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": "LA.control_betabinomial",
+   "sensitive_model": "LA.sensitive_logit",
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Sections 3.2, 4.1; Supplementary Material A, F, G"
+ },
+ {
+  "paper": "le-W7124448000",
+  "id": "R2",
+  "type": "identification",
+  "status": "proven",
+  "text": "Normal-normal conjugacy: posterior precision of the difference-in-means prevalence equals N times list precision plus prior precision, so any finite-variance normal prior raises precision; stated not to carry over to beta prior with binomial likelihood",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.bayes"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Equation 6; Supplementary Material B (standard result, derivation)"
+ },
+ {
+  "paper": "le-W7124448000",
+  "id": "R3",
+  "type": "estimator",
+  "status": "simulated",
+  "text": "Conjugate-distance prior: prior mean from the biased direct-item coefficient, prior variance max[(delta_D - delta_S)^2, sigma_D^2], so a larger gap between direct and list estimates widens the prior; allows use of direct items known to be biased by social desirability",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.bayes",
+   "LX.combined_direct"
+  ],
+  "estimands": [
+   "LQ.coefficients"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": "LA.sensitive_logit",
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "direct_question": null
+  },
+  "relative_to": [
+   "Aronow et al. 2015 combined estimator and unscaled direct-item priors"
+  ],
+  "where": "Section 3.4, Equations 9-10, Figure 1; Supplementary Material D, E"
+ },
+ {
+  "paper": "le-W7124448000",
+  "id": "R4",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "Estimates with conjugate-distance priors remain unbiased on average as the direct-item misreport proportion rises from 0 to 0.9, in outcome, predictor and misreporting models (true coefficient 1)",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.bayes"
+  ],
+  "estimands": [
+   "LQ.coefficients"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Figure 1; Supplementary Material D"
+ },
+ {
+  "paper": "le-W7124448000",
+  "id": "R5",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Nicaragua vote buying: direct-item priors reduce posterior variance (45%, 75%, 82%) and reverse the original conclusion that partisan support does not predict being offered a gift; with conjugate-distance priors FSLN supporters are more likely targeted and PLC misreport more on the direct question",
+  "designs": [
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.bayes"
+  ],
+  "estimands": [
+   "LQ.coefficients",
+   "LQ.misreport_rate",
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.misreport_rate",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4, Figures 2 and 3"
+ },
+ {
+  "paper": "le-W7135384903",
+  "id": "R1",
+  "type": "meta",
+  "status": "empirical",
+  "text": "Of 121 experiments in 79 papers (Scopus and PsycINFO, 2017-2021, Western countries), list experiments were the most common SDB-reduction method (29 experiments in 20 papers); about half (52%) significantly reduced SDB versus direct questioning, about a third mixed or unclear, about one fifth no support",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [],
+  "estimands": [
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Sections 3.4 and 4.2"
+ },
+ {
+  "paper": "le-W7216671835",
+  "id": "R1",
+  "type": "identification",
+  "status": "proven",
+  "text": "When a respondent's budget is binding in a priced list (answer limited to floor(B/p) items), the answer depends on list length and so on arm, which violates no design effect; the list is valid for demand only where the budget does not bind",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 2.2.1, Eq. 2.2 (short derivation and example, no formal proposition)"
+ },
+ {
+  "paper": "le-W7216671835",
+  "id": "R2",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Direct questioning overstates adherence to vitamin A feeding advice by 23 pp relative to the pooled double-list estimate",
+  "designs": [
+   "LD.double_list",
+   "LD.paired_direct"
+  ],
+  "estimators": [
+   "LX.double_pooled"
+  ],
+  "estimands": [
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 1.4, Table 1.5"
+ },
+ {
+  "paper": "le-W7216671835",
+  "id": "R3",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Each of the two lists of the double list gives statistically equivalent prevalence of the key item, used as a validity check (after Chuang et al. 2021)",
+  "designs": [
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.double_pooled"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 1.4, Figure 1.4"
+ },
+ {
+  "paper": "le-W7216671835",
+  "id": "R4",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Subgroup bias estimates by program exposure, need and household characteristics from the Imai nonlinear least squares model; mostly underpowered",
+  "designs": [
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.nls"
+  ],
+  "estimands": [
+   "LQ.sensitivity_bias",
+   "LQ.subgroup_prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": "LA.control_binomial_mean",
+   "sensitive_model": "LA.sensitive_logit",
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 1.4.1, Tables 1.6, 1.7"
+ },
+ {
+  "paper": "le-W7216671835",
+  "id": "R5",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Blair-Imai design-effect test on priced lists: rejected at 600 LKR, not rejected at 150, 1050, 1500; read by the author as the price where the budget binds; direct WTP exceeds list WTP by about 30 percent at 150 LKR",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 2.5, Tables 2.5-2.7"
+ },
+ {
+  "paper": "le-W7241984361",
+  "id": "R1",
+  "type": "estimator",
+  "status": "asserted",
+  "text": "Bayesian saturated model: separate multinomial count distributions per arm, prevalence as the difference in expected counts, with priors; Bayesian analogue of difference in means with no parametric control-count assumption, allowing tau outside [0,1]",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.bayes"
+  ],
+  "estimands": [
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 3.3"
+ },
+ {
+  "paper": "le-W7241984361",
+  "id": "R2",
+  "type": "estimator",
+  "status": "asserted",
+  "text": "Bayesian parsimonious model: proportional-odds (multinomial) model for the control count with logistic model for the sensitive item, control count independent of sensitive status given X; does not require independent control items; survey-weighted poststratified prevalence",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.bayes"
+  ],
+  "estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.coefficients",
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": "LA.sensitive_logit",
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {
+   "control_model": null
+  },
+  "relative_to": [
+   "Imai 2011 / Blair and Imai 2012 ML estimator and Lu and Traunmuller bayeslist (binomial or beta-binomial control counts)",
+   "Imai 2011 / Blair and Imai 2012 ML estimator"
+  ],
+  "where": "Sections 3.3-3.5, 3.8"
+ },
+ {
+  "paper": "le-W7241984361",
+  "id": "R3",
+  "type": "estimator",
+  "status": "asserted",
+  "text": "Extension of both Bayesian models to the double list design: product likelihood of the two list counts (conditionally independent given covariates), average of the two list-specific prevalences per posterior draw",
+  "designs": [
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.bayes"
+  ],
+  "estimands": [
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": "LA.sensitive_logit",
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 3.7"
+ },
+ {
+  "paper": "le-W7241984361",
+  "id": "R4",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "Single list, 20 scenarios (J 2-4, incidence 0.05-0.5, 200 samples of 1000): saturated and parsimonious models have negligible bias and coverage mostly 0.92-0.99, while binomial ML and Bayesian binomial are biased with coverage near 0 in many scenarios (a-n); parsimonious has lowest RMSE in the scenarios based on real control distributions (e-l); binomial does well with four independent items (q-t) and scenario p",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.bayes",
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4.2.1, Tables 1, 3, 4, Figure 1"
+ },
+ {
+  "paper": "le-W7241984361",
+  "id": "R5",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "Double list, 4 scenarios (J=3, incidence 0.05-0.5, control distributions from Survey of Women): binomial model biased with coverage 0.00-0.01; saturated and parsimonious near nominal (parsimonious 0.85 at incidence 0.05); parsimonious lowest RMSE",
+  "designs": [
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.bayes"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4.2.2, Tables 2, 6, 7, Figure 2"
+ },
+ {
+  "paper": "le-W7241984361",
+  "id": "R6",
+  "type": "meta",
+  "status": "simulated",
+  "text": "ELPD (LOO) can be computed for list data and is far lower for the binomial model than for saturated or parsimonious when the binomial is biased, but is not sufficient to select an estimator (scenario p: binomial worse ELPD yet lower RMSE 0.03 vs 0.05)",
+  "designs": [
+   "LD.standard",
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.bayes"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 4.2, Tables 5 and 8, Section 6"
+ },
+ {
+  "paper": "le-W7241984361",
+  "id": "R7",
+  "type": "empirical",
+  "status": "empirical",
+  "text": "Survey of Women reanalysis: parsimonious model fits best by ELPD; Hispanic/Other vs non-Hispanic White difference is detectable (0.11, CI 0.05 to 0.18) under parsimonious but not saturated (0.04, CI -0.07 to 0.14); binomial gives about 0.27 for Black women versus about 0.40 for the others",
+  "designs": [
+   "LD.double_list"
+  ],
+  "estimators": [
+   "LX.bayes"
+  ],
+  "estimands": [
+   "LQ.subgroup_prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.subgroup_prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": "LA.sensitive_logit",
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Section 5, Table 9, Figure 3"
+ },
+ {
+  "paper": "le-W7248813547",
+  "id": "R1",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "Difference-in-means is unbiased (abs bias <= 0.005) with 95% Wald coverage 0.936-0.965 in all 60 conditions (prevalence 5-40%, N 300-3000, control correlation 0, -0.3, -0.6; J=4, 1:1)",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Results, Bias and Coverage"
+ },
+ {
+  "paper": "le-W7248813547",
+  "id": "R2",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "RMSE of difference-in-means is nearly independent of prevalence (0.114-0.121 at N=300 to 0.023-0.027 at N=3000); negatively correlated controls cut RMSE by 9-20% (rho=-0.3) and 29-39% (rho=-0.6), equal to 1.4 and 2.2-2.4 times the sample; estimates fall below zero in 25-33% of replications at 5% prevalence, N=300",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Tables 1-2"
+ },
+ {
+  "paper": "le-W7248813547",
+  "id": "R3",
+  "type": "design",
+  "status": "simulated",
+  "text": "Required total sample size for 80% power to detect list prevalence above a direct-question prevalence (pi/2, pi/1.5, pi/1.25), from the variance (z95+z80)^2[2(1+rho)+pi(1-pi)]/(pi-piDQ)^2 per group; e.g. 1188 at pi=.20, rho=-.6, piDQ=.10; 27514 at pi=.10, piDQ=.08; analytic values agree with simulation; the direct-question proportion is treated as fixed so power is overstated",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.sensitivity_bias"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence",
+   "LQ.sensitivity_bias"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Method (power formula), Table 3, Figure 1"
+ },
+ {
+  "paper": "le-W7248813547",
+  "id": "R4",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "Negatively correlated controls cut disclosure at the ceiling (0.3-2.5% to 0.05-0.40%) and floor (3.7-6.0% to 0.6-1.0%) in the treatment arm",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Results, Disclosed Responses"
+ },
+ {
+  "paper": "le-W7248813547",
+  "id": "R5",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "Binomial ML (ictreg) is unbiased and more efficient than difference-in-means with independent controls (RMSE 0.021 vs 0.039 at pi=.05, N=3000) but its CIs undercover at small N and low prevalence (0.52 at N=300, pi=.05)",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml",
+   "LX.dim"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": "LA.control_items_independent",
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Table 4, Results, DiM and ML estimators"
+ },
+ {
+  "paper": "le-W7248813547",
+  "id": "R6",
+  "type": "simulation",
+  "status": "simulated",
+  "text": "Binomial ML systematically underestimates prevalence when controls are negatively correlated (mean estimate 18-85% of truth at rho=-0.3, 3-29% at rho=-0.6), bias does not shrink with N, coverage falls to 0-0.50 at N=3000, and estimation or CI fails in up to 6% and 25% of replications; the large-sample limit of the ML estimator, computed by maximizing the expected log-likelihood, matches the simulated ratios (0.23-0.77 and 0.05-0.18)",
+  "designs": [
+   "LD.standard"
+  ],
+  "estimators": [
+   "LX.ml"
+  ],
+  "estimands": [
+   "LQ.prevalence"
+  ],
+  "covers_estimands": [
+   "LQ.prevalence"
+  ],
+  "level": {
+   "randomization": "LA.randomization",
+   "design_effect": "LA.no_design_effect",
+   "liars": "LA.no_liars",
+   "response_error": "LA.no_response_error",
+   "control_model": null,
+   "sensitive_model": null,
+   "direct_question": null,
+   "sampling": "LA.iid_sampling",
+   "external": null,
+   "order": "LA.no_order_effect",
+   "outcome": null
+  },
+  "moves": {},
+  "relative_to": [],
+  "where": "Table 4, Table 5, Discussion"
+ }
+]

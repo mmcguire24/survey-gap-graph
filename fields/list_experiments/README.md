@@ -76,18 +76,29 @@ and from which papers. Do not put that result, or questions about it, into recor
 
 - Census: 861 works from OpenAlex, of which 752 are open to read. That is 20 core, 82 methods and 650 applied after
   removing 30 duplicates, plus 70 datasets and 9 unscreened works (registrations and other).
-- Records: 11. These are 8 core papers read in full by Sonnet list-readers on 2026-12-13 (Corstange 2009, Blair and
-  Imai 2012, Aronow et al. 2015, Ahlquist 2017, Krumpal et al. 2018, Blair, Coppock and Moor 2020, Kuhn and Vivyan
-  2021, Diaz 2023), plus 3 light records for the Survey Research Methods 20(3) lists. Together they hold 53
-  results and 27 lists, 9 of them with public microdata or count tables.
-- Leads: 10 F1, 53 F2, 1 F3, 3 F4, 11 F5. F1 already proposes prevalence with the design effect and liars relaxed
-  together, from Blair and Imai 2012 alone (R8 relaxes liars, R9 the design effect, never both). This counts
-  toward the blind test, but Li 2019 and Blair, Chou and Imai 2019 are unread. The strongest F4 lead: no design
-  effect is rejected in 7 lists and still assumed by every estimator used.
-- Review fixes made by hand: question relaxation tags on Ahlquist and Krumpal et al., and Corstange's data status.
-  Unmerged profile proposals from readers: a carryover design-effect test for double lists, top-biased error as
-  its own term, control count independent of the trait, Aronow et al.'s Placebo Test II, and an ML/NLS
-  misspecification test.
+- Records: 40, all read by Sonnet list-readers on 2026-12-13 and reviewed in the main session. They are 8 core
+  papers (Corstange 2009, Blair and Imai 2012, Aronow et al. 2015, Ahlquist 2017, Krumpal et al. 2018, Blair, Coppock
+  and Moor 2020, Kuhn and Vivyan 2021, Diaz 2023), the 29 methods papers with legal full text, and 3 light records
+  for the Survey Research Methods 20(3) lists. Together they hold 168 results and 63 lists, 15 of them with public
+  microdata or count tables. The other 53 methods papers had no legal text by script and are marked skipped.
+- Leads: 19 F1, 114 F2 (76 design, 38 estimand), 0 F3, 3 F4, 24 F5. The top leads are F4: no design effect is
+  rejected in 13 lists and no liars in 11, and both are still assumed by the estimators used. F1 still proposes
+  prevalence with the design effect and liars relaxed together. Its modest open cells are now monotone design
+  effect with ceiling/floor liars or with bounded liars, since the methods papers added one-sided (variant Poisson
+  ICT) and bounded (Li bounds applied) liar levels. Li 2019 and Blair, Chou and Imai 2019 are still unread.
+- Review fixes made by hand: question relaxation tags on Ahlquist, Krumpal et al. and Imai-type control models
+  (le-W2300531665 Q1); Corstange's data status. Unsupported relaxations were removed: a Glynn truncation application
+  (le-W2913316735 R3), a simulation (le-W4395674487 R4), a Bayesian-prior paper's sampling claim (le-W7124448000 R1)
+  and a control-independence claim (le-W4363676797 R2). LA.auxiliary_known was added to le-W2886805920 R1.
+  Misprints were confirmed against the text: Study B arm means in le-W2294293221 Table 2, and Table 4's 0.0 vs 1.8
+  in le-W2913316735.
+- Unmerged profile proposals from readers. From the core papers: a carryover design-effect test for double lists,
+  top-biased error as its own term, control count independent of the trait, Aronow et al.'s Placebo Test II, and an
+  ML/NLS misspecification test. From the methods papers: Poisson item count terms (design, Poisson control model, EM
+  estimator), single-sample designs (count plus distance, OR items) and their moment estimator, a multinomial control
+  model, known control-item means, more-is-better as a validation assumption, a no-trend-across-waves assumption
+  for longitudinal lists, an order-effect check, a false-positive-rate estimand, a willingness-to-pay share,
+  and a Glynn piecewise truncation estimator.
 - Legal full text for the core by script: 8 of 20. Closed or unusable: Droitcour et al., Tsuchiya et al., Imai 2011,
   Trappmann et al., Blair, Imai and Lyall, Rosenfeld et al., Imai, Park and Greene, Chou et al., Blair, Chou and
   Imai, Li 2019, Riambau and Ostwald. Glynn 2013 is publisher-only (OUP). Several of these are on authors' own
