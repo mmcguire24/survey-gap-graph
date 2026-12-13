@@ -1,0 +1,126 @@
+{
+ "_comment": "Format example only. The paper, numbers and results below are invented to show every field; this is not a reading of any paper.",
+ "paper_id": "le-W0000000000",
+ "main_id": null,
+ "short": "Bounds on prevalence in a standard list when liars may only conceal, with an application to one public list",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by list-reader",
+ "source_url": "https://example.org/paper.pdf",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "vote buying",
+   "country": "Country X",
+   "year_fielded": "2015",
+   "design": "LD.standard",
+   "features": {
+    "J": 4,
+    "control_correlation": "negative",
+    "allocation": "1:1",
+    "sensitive_position": "last",
+    "mode": "interviewer_face",
+    "direct_question": "none",
+    "sample": "probability"
+   },
+   "n": {
+    "control": 500,
+    "treatment": 498,
+    "total": 998
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.bounds"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "estimate": "difference in means 0.12 (SE 0.05); bounds [0.12, 0.31]",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected",
+    "LT.ceiling_floor_check": "not_rejected"
+   },
+   "data": {
+    "public": true,
+    "doi": "10.7910/DVN/EXAMPLE",
+    "form": "microdata",
+    "where": "Harvard Dataverse"
+   }
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "bound",
+   "text": "Sharp bounds on prevalence in a standard list when respondents may conceal but never falsely claim the sensitive item",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.bounds"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.one_sided_liars"
+   ],
+   "relaxes": [
+    {
+     "drop": "LA.no_liars",
+     "to": "LA.one_sided_liars",
+     "relative_to": "difference-in-means estimator"
+    }
+   ],
+   "diagnostics": [],
+   "status": "proven",
+   "where": "Proposition 1"
+  },
+  {
+   "id": "R2",
+   "type": "simulation",
+   "text": "Coverage of the bound's confidence interval is nominal at n = 1000 across the simulated designs",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.bounds"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.one_sided_liars"
+   ],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Section 5"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Sharp bounds with one-sided concealment for the double-list design, where each respondent answers both lists",
+   "relaxes": [
+    "LA.no_liars"
+   ],
+   "designs": [
+    "LD.double_list"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "anchors": [
+    "R1"
+   ],
+   "stakes": "The bound in R1 is for a single list; whether pooling two lists narrows it decides which design to recommend",
+   "known": "The paper treats the single list only"
+  }
+ ],
+ "notes": [
+  "[reader note] Appendix B (proof of sharpness) not in the text file."
+ ]
+}

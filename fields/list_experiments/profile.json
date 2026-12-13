@@ -1,0 +1,1193 @@
+{
+ "field": "list_experiments",
+ "label": "List experiments (item count technique)",
+ "version": "0.1",
+ "date": "2026-12-13",
+ "note": "Field profile that sits under the broad vocabulary (kg/vocab.json). Every term names its nearest broad term in `broad`, so a field record can be projected onto the broad graph. References in `seed_refs` are where the term comes from as far as we know before reading; the census reading confirms or corrects them. Ids: LD designs, LX estimators, LQ estimands, LA assumptions, LT diagnostics. Estimand `extends`: a result for the extended estimand implies one for the base (subgroup prevalence extends prevalence), so a result on the base with no counterpart on the extension is a transfer lead. Design `generalizes` works the same way.",
+ "response_model": "Respondent i has a latent control count Y_i(0) in {0..J}, a latent sensitive status Z_i in {0,1}, and a reported count in each arm: R_i(c) in the control arm and R_i(t) in the treatment arm (0..J+1). The standard analysis assumes R_i(c) = Y_i(0) and R_i(t) = Y_i(0) + Z_i. Each assumption below is a restriction on the joint distribution of (Y(0), Z, R(c), R(t), T, X), written in `formal` so it can be turned into a linear constraint on response types.",
+ "designs": [
+  {
+   "id": "LD.standard",
+   "label": "Standard (single) list",
+   "definition": "Control arm sees J non-sensitive items; treatment arm sees the same J items plus the sensitive item; respondents report only how many apply.",
+   "generalizes": [],
+   "broad": [
+    "S.experiment",
+    "MEAS.sensitive"
+   ],
+   "keywords": [
+    "list experiment",
+    "item count technique",
+    "unmatched count"
+   ],
+   "seed_refs": [
+    "Miller 1984",
+    "Raghavarao and Federer 1979"
+   ]
+  },
+  {
+   "id": "LD.double_list",
+   "label": "Double list",
+   "definition": "Two control lists A and B; every respondent answers both, with the sensitive item appended to A for one random half and to B for the other, so each respondent is in a treatment arm once.",
+   "generalizes": [
+    "LD.standard"
+   ],
+   "broad": [
+    "S.experiment",
+    "MEAS.sensitive"
+   ],
+   "keywords": [
+    "double list"
+   ],
+   "seed_refs": [
+    "Droitcour et al. 1991",
+    "Glynn 2013"
+   ]
+  },
+  {
+   "id": "LD.placebo",
+   "label": "Placebo-controlled list",
+   "definition": "The control list carries a placebo item of known (usually zero) prevalence in place of the sensitive item, so both arms have J+1 items.",
+   "generalizes": [
+    "LD.standard"
+   ],
+   "broad": [
+    "S.experiment",
+    "MEAS.sensitive"
+   ],
+   "keywords": [
+    "placebo"
+   ],
+   "seed_refs": [
+    "Riambau and Ostwald 2021"
+   ]
+  },
+  {
+   "id": "LD.item_sum",
+   "label": "Item sum technique",
+   "definition": "Items are quantities (hours, amounts) rather than yes/no; respondents report the sum, and the sensitive item is a quantity.",
+   "generalizes": [
+    "LD.standard"
+   ],
+   "broad": [
+    "S.experiment",
+    "MEAS.sensitive"
+   ],
+   "keywords": [
+    "item sum"
+   ],
+   "seed_refs": [
+    "Trappmann, Krumpal, Kirchner and Jann 2014"
+   ]
+  },
+  {
+   "id": "LD.multi_sensitive",
+   "label": "Several sensitive items",
+   "definition": "Several treatment arms share one control list, each arm adding a different sensitive item, or one treatment list carries several sensitive items.",
+   "generalizes": [
+    "LD.standard"
+   ],
+   "broad": [
+    "S.experiment",
+    "MEAS.sensitive"
+   ],
+   "keywords": [
+    "multiple sensitive items"
+   ],
+   "seed_refs": [
+    "Imai 2011",
+    "Blair and Imai 2012"
+   ]
+  },
+  {
+   "id": "LD.paired_direct",
+   "label": "List plus direct question",
+   "definition": "The sensitive item is also asked directly, to the control arm, to everyone after the list, or to a separate random group, so list and direct answers can be combined or compared.",
+   "generalizes": [
+    "LD.standard"
+   ],
+   "broad": [
+    "S.experiment",
+    "MEAS.sensitive"
+   ],
+   "keywords": [
+    "direct question",
+    "direct questioning"
+   ],
+   "seed_refs": [
+    "Aronow, Coppock, Crawford and Green 2015"
+   ]
+  },
+  {
+   "id": "LD.combined_indirect",
+   "label": "List combined with another indirect method",
+   "definition": "The same sensitive trait is measured by the list and by an endorsement experiment, randomized response or crosswise question in the same survey, and the estimators are joined.",
+   "generalizes": [
+    "LD.standard"
+   ],
+   "broad": [
+    "S.experiment",
+    "MEAS.sensitive"
+   ],
+   "keywords": [
+    "endorsement experiment",
+    "randomized response",
+    "crosswise"
+   ],
+   "seed_refs": [
+    "Blair, Imai and Lyall 2014"
+   ]
+  },
+  {
+   "id": "LD.listit",
+   "label": "Control items asked directly in the control arm",
+   "definition": "Control-arm respondents answer each control item separately, treatment-arm respondents give the count, so the control-item distribution is observed item by item.",
+   "generalizes": [
+    "LD.standard"
+   ],
+   "broad": [
+    "S.experiment",
+    "MEAS.sensitive"
+   ],
+   "keywords": [
+    "listit"
+   ],
+   "seed_refs": [
+    "Corstange 2009"
+   ]
+  },
+  {
+   "id": "LD.repeated",
+   "label": "Repeated or panel list",
+   "definition": "The same list experiment is fielded to the same respondents in several waves or to repeated cross-sections, to measure change in the sensitive trait.",
+   "generalizes": [
+    "LD.standard"
+   ],
+   "broad": [
+    "S.experiment",
+    "MEAS.sensitive",
+    "S.latent"
+   ],
+   "keywords": [
+    "panel",
+    "longitudinal",
+    "repeated"
+   ],
+   "seed_refs": []
+  },
+  {
+   "id": "LD.embedded_experiment",
+   "label": "List as the outcome of an outer experiment",
+   "definition": "An outer randomized treatment (information, framing, a policy) is crossed with the list arms, so the list measures the treatment's effect on the sensitive trait.",
+   "generalizes": [
+    "LD.standard"
+   ],
+   "broad": [
+    "S.experiment",
+    "MEAS.sensitive"
+   ],
+   "keywords": [
+    "treatment effect",
+    "factorial"
+   ],
+   "seed_refs": []
+  }
+ ],
+ "design_features": [
+  {
+   "id": "J",
+   "label": "Number of control items",
+   "values": "integer"
+  },
+  {
+   "id": "control_correlation",
+   "label": "Control items chosen to be negatively correlated",
+   "values": [
+    "negative",
+    "unplanned",
+    "not_stated"
+   ]
+  },
+  {
+   "id": "allocation",
+   "label": "Share of the sample in the treatment arm",
+   "values": "number or ratio as printed"
+  },
+  {
+   "id": "sensitive_position",
+   "label": "Position of the sensitive item in the list",
+   "values": [
+    "last",
+    "random",
+    "fixed_other",
+    "not_stated"
+   ]
+  },
+  {
+   "id": "mode",
+   "label": "Administration mode",
+   "values": [
+    "self_web",
+    "self_paper",
+    "interviewer_face",
+    "interviewer_phone",
+    "mixed",
+    "not_stated"
+   ]
+  },
+  {
+   "id": "direct_question",
+   "label": "Direct question on the same trait",
+   "values": [
+    "none",
+    "control_arm",
+    "all_before_list",
+    "all_after_list",
+    "separate_group",
+    "other"
+   ]
+  },
+  {
+   "id": "sample",
+   "label": "Sample type",
+   "values": [
+    "probability",
+    "opt_in_panel",
+    "convenience",
+    "student",
+    "crowdsourced",
+    "other"
+   ]
+  }
+ ],
+ "estimators": [
+  {
+   "id": "LX.dim",
+   "label": "Difference in means",
+   "definition": "Treatment-arm mean count minus control-arm mean count.",
+   "designs": [
+    "LD.standard",
+    "LD.paired_direct",
+    "LD.multi_sensitive",
+    "LD.embedded_experiment"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.subgroup_prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.iid_sampling"
+   ],
+   "broad": [
+    "EST"
+   ],
+   "keywords": [
+    "difference in means",
+    "difference-in-means"
+   ],
+   "seed_refs": [
+    "Miller 1984"
+   ]
+  },
+  {
+   "id": "LX.dim_weighted",
+   "label": "Design-weighted difference in means",
+   "definition": "Difference in weighted means with design-based variance (strata, clusters, weights).",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.subgroup_prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.known_design"
+   ],
+   "broad": [
+    "EST.weight"
+   ],
+   "keywords": [
+    "weighted",
+    "complex sample",
+    "survey weights"
+   ],
+   "seed_refs": []
+  },
+  {
+   "id": "LX.ols_interaction",
+   "label": "Linear regression with arm-by-covariate interactions",
+   "definition": "OLS of the count on covariates, the treatment indicator and their interactions; interaction coefficients estimate covariate effects on the sensitive trait.",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimands": [
+    "LQ.coefficients",
+    "LQ.subgroup_prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.sensitive_linear",
+    "LA.iid_sampling"
+   ],
+   "broad": [
+    "EST.model.glm"
+   ],
+   "keywords": [
+    "linear regression",
+    "ols",
+    "interaction"
+   ],
+   "seed_refs": [
+    "Holbrook and Krosnick 2010",
+    "Imai 2011"
+   ]
+  },
+  {
+   "id": "LX.nls",
+   "label": "Nonlinear least squares (Imai)",
+   "definition": "Two-step or joint nonlinear least squares with a logistic model for the sensitive trait and a binomial-mean model for the control count.",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimands": [
+    "LQ.coefficients",
+    "LQ.subgroup_prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.sensitive_logit",
+    "LA.control_binomial_mean",
+    "LA.iid_sampling"
+   ],
+   "broad": [
+    "EST.model.glm"
+   ],
+   "keywords": [
+    "nonlinear least squares"
+   ],
+   "seed_refs": [
+    "Imai 2011"
+   ]
+  },
+  {
+   "id": "LX.ml",
+   "label": "Maximum likelihood via EM (Imai)",
+   "definition": "Likelihood for the joint distribution of control count and sensitive trait given covariates, binomial or beta-binomial for the control count and logistic for the trait, maximised by EM.",
+   "designs": [
+    "LD.standard",
+    "LD.multi_sensitive"
+   ],
+   "estimands": [
+    "LQ.coefficients",
+    "LQ.subgroup_prevalence",
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.sensitive_logit",
+    "LA.control_betabinomial",
+    "LA.iid_sampling"
+   ],
+   "broad": [
+    "EST.model.latent"
+   ],
+   "keywords": [
+    "maximum likelihood",
+    "em algorithm",
+    "ictreg"
+   ],
+   "seed_refs": [
+    "Imai 2011",
+    "Blair and Imai 2012"
+   ]
+  },
+  {
+   "id": "LX.ml_ceiling_floor",
+   "label": "ML with ceiling and floor liars",
+   "definition": "The ML model extended with latent shares of respondents who hide the trait at the ceiling (Y(0)=J) or floor (Y(0)=0).",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimands": [
+    "LQ.coefficients",
+    "LQ.prevalence",
+    "LQ.misreport_rate"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.ceiling_floor_liars_only",
+    "LA.sensitive_logit",
+    "LA.control_betabinomial",
+    "LA.iid_sampling"
+   ],
+   "broad": [
+    "EST.model.latent"
+   ],
+   "keywords": [
+    "ceiling",
+    "floor"
+   ],
+   "seed_refs": [
+    "Blair and Imai 2012"
+   ]
+  },
+  {
+   "id": "LX.ml_response_error",
+   "label": "ML robust to nonstrategic response error",
+   "definition": "The ML model extended with a top-biased or uniform error process in the reported count.",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimands": [
+    "LQ.coefficients",
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.error_model_known_form",
+    "LA.sensitive_logit",
+    "LA.control_betabinomial",
+    "LA.iid_sampling"
+   ],
+   "broad": [
+    "EST.meas_error"
+   ],
+   "keywords": [
+    "measurement error",
+    "top-biased",
+    "uniform error",
+    "nonstrategic"
+   ],
+   "seed_refs": [
+    "Blair, Chou and Imai 2019",
+    "Ahlquist 2018"
+   ]
+  },
+  {
+   "id": "LX.bayes",
+   "label": "Bayesian model",
+   "definition": "Posterior inference for the list model, possibly with informative priors on prevalence or covariate effects.",
+   "designs": [
+    "LD.standard",
+    "LD.multi_sensitive"
+   ],
+   "estimands": [
+    "LQ.coefficients",
+    "LQ.subgroup_prevalence",
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.sensitive_logit",
+    "LA.control_betabinomial",
+    "LA.iid_sampling"
+   ],
+   "broad": [
+    "COMP.mcmc"
+   ],
+   "keywords": [
+    "bayesian",
+    "posterior",
+    "prior"
+   ],
+   "seed_refs": [
+    "Blair and Imai 2012"
+   ]
+  },
+  {
+   "id": "LX.combined_direct",
+   "label": "Combined list and direct estimator",
+   "definition": "Prevalence among direct-question deniers estimated from the list, added to direct admitters, weighted to minimise variance.",
+   "designs": [
+    "LD.paired_direct"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.dq_no_false_admission",
+    "LA.iid_sampling"
+   ],
+   "broad": [
+    "EST"
+   ],
+   "keywords": [
+    "combined list",
+    "combining list",
+    "combine list and direct"
+   ],
+   "seed_refs": [
+    "Aronow, Coppock, Crawford and Green 2015"
+   ]
+  },
+  {
+   "id": "LX.double_pooled",
+   "label": "Pooled double-list estimator",
+   "definition": "Average of the two difference-in-means estimates from the double list.",
+   "designs": [
+    "LD.double_list"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.iid_sampling"
+   ],
+   "broad": [
+    "EST"
+   ],
+   "keywords": [
+    "double list"
+   ],
+   "seed_refs": [
+    "Droitcour et al. 1991",
+    "Glynn 2013"
+   ]
+  },
+  {
+   "id": "LX.bounds",
+   "label": "Partial-identification bounds",
+   "definition": "Sharp or valid bounds on prevalence or coefficients when a point-identifying assumption is dropped or weakened.",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.subgroup_prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.iid_sampling"
+   ],
+   "broad": [
+    "EST.partialid"
+   ],
+   "keywords": [
+    "bounds",
+    "partial identification",
+    "sharp"
+   ],
+   "seed_refs": [
+    "Li 2019"
+   ]
+  },
+  {
+   "id": "LX.auxiliary",
+   "label": "Estimation constrained by auxiliary aggregates",
+   "definition": "List model estimated subject to known external aggregates of the trait (official totals, validation records).",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimands": [
+    "LQ.coefficients",
+    "LQ.subgroup_prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.auxiliary_known",
+    "LA.sensitive_logit",
+    "LA.control_betabinomial"
+   ],
+   "broad": [
+    "EST.weight.calibration"
+   ],
+   "keywords": [
+    "auxiliary information",
+    "auxiliary data"
+   ],
+   "seed_refs": [
+    "Chou, Imai and Rosenfeld 2020"
+   ]
+  },
+  {
+   "id": "LX.trait_as_predictor",
+   "label": "Latent trait as a predictor",
+   "definition": "Joint model in which the unobserved sensitive trait enters an outcome regression as an explanatory variable.",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimands": [
+    "LQ.trait_as_predictor"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.sensitive_logit",
+    "LA.control_betabinomial",
+    "LA.outcome_model"
+   ],
+   "broad": [
+    "EST.model.latent"
+   ],
+   "keywords": [
+    "explanatory variable",
+    "predictor"
+   ],
+   "seed_refs": [
+    "Imai, Park and Greene 2015"
+   ]
+  },
+  {
+   "id": "LX.listit",
+   "label": "LISTIT model",
+   "definition": "Model that uses the item-by-item control answers to estimate each control item's probability and the sensitive trait.",
+   "designs": [
+    "LD.listit"
+   ],
+   "estimands": [
+    "LQ.coefficients",
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.control_items_independent",
+    "LA.sensitive_logit"
+   ],
+   "broad": [
+    "EST.model.glm"
+   ],
+   "keywords": [
+    "listit"
+   ],
+   "seed_refs": [
+    "Corstange 2009"
+   ]
+  },
+  {
+   "id": "LX.item_sum",
+   "label": "Item-sum mean difference or regression",
+   "definition": "Difference in mean sums, or regression of the sum on arm and covariates, for a quantitative sensitive item.",
+   "designs": [
+    "LD.item_sum"
+   ],
+   "estimands": [
+    "LQ.item_sum_mean",
+    "LQ.coefficients"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.iid_sampling"
+   ],
+   "broad": [
+    "EST"
+   ],
+   "keywords": [
+    "item sum"
+   ],
+   "seed_refs": [
+    "Trappmann et al. 2014"
+   ]
+  },
+  {
+   "id": "LX.multilevel",
+   "label": "Multilevel or poststratified model",
+   "definition": "Hierarchical model for small-area or subgroup prevalence, possibly with poststratification.",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimands": [
+    "LQ.subgroup_prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.sensitive_logit"
+   ],
+   "broad": [
+    "EST.model.multilevel"
+   ],
+   "keywords": [
+    "multilevel",
+    "hierarchical",
+    "mrp",
+    "poststratification"
+   ],
+   "seed_refs": []
+  },
+  {
+   "id": "LX.ml_flexible",
+   "label": "Flexible or machine-learning heterogeneity",
+   "definition": "Nonparametric or machine-learning estimates of how prevalence varies with covariates.",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimands": [
+    "LQ.subgroup_prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.iid_sampling"
+   ],
+   "broad": [
+    "EST.model.ml"
+   ],
+   "keywords": [
+    "machine learning",
+    "random forest",
+    "nonparametric"
+   ],
+   "seed_refs": []
+  }
+ ],
+ "estimands": [
+  {
+   "id": "LQ.prevalence",
+   "label": "Population prevalence of the sensitive trait",
+   "broad": "E.composition",
+   "extends": []
+  },
+  {
+   "id": "LQ.subgroup_prevalence",
+   "label": "Prevalence in subgroups or small areas",
+   "broad": "E.composition",
+   "extends": [
+    "LQ.prevalence"
+   ]
+  },
+  {
+   "id": "LQ.coefficients",
+   "label": "Coefficients of a model for the sensitive trait given covariates",
+   "broad": "E.association",
+   "extends": [
+    "LQ.subgroup_prevalence"
+   ]
+  },
+  {
+   "id": "LQ.sensitivity_bias",
+   "label": "Sensitivity bias: list prevalence minus direct-question prevalence",
+   "broad": "E.effect",
+   "extends": [
+    "LQ.prevalence"
+   ]
+  },
+  {
+   "id": "LQ.treatment_effect",
+   "label": "Effect of an outer randomized treatment on the sensitive trait",
+   "broad": "E.treatment_effect",
+   "extends": [
+    "LQ.prevalence"
+   ]
+  },
+  {
+   "id": "LQ.trait_as_predictor",
+   "label": "Effect of the latent sensitive trait on another outcome",
+   "broad": "E.association",
+   "extends": [
+    "LQ.coefficients"
+   ]
+  },
+  {
+   "id": "LQ.misreport_rate",
+   "label": "Share of liars or size of the design effect",
+   "broad": "E.parameter",
+   "extends": []
+  },
+  {
+   "id": "LQ.item_sum_mean",
+   "label": "Mean of a quantitative sensitive item",
+   "broad": "E.fp_mean",
+   "extends": []
+  },
+  {
+   "id": "LQ.joint_prevalence",
+   "label": "Joint distribution of several sensitive traits",
+   "broad": "E.distribution",
+   "extends": [
+    "LQ.prevalence"
+   ]
+  }
+ ],
+ "dimensions": [
+  {
+   "id": "randomization",
+   "label": "Arm assignment",
+   "standard": "LA.randomization"
+  },
+  {
+   "id": "design_effect",
+   "label": "Design effect (adding the sensitive item changes control answers)",
+   "standard": "LA.no_design_effect"
+  },
+  {
+   "id": "liars",
+   "label": "Strategic misreporting of the sensitive item under the list",
+   "standard": "LA.no_liars"
+  },
+  {
+   "id": "response_error",
+   "label": "Nonstrategic error in the reported count",
+   "standard": "LA.no_response_error"
+  },
+  {
+   "id": "control_model",
+   "label": "Model for the control count",
+   "standard": null
+  },
+  {
+   "id": "sensitive_model",
+   "label": "Model for the sensitive trait given covariates",
+   "standard": null
+  },
+  {
+   "id": "direct_question",
+   "label": "Behaviour on the paired direct question",
+   "standard": null
+  },
+  {
+   "id": "sampling",
+   "label": "Sampling and dependence",
+   "standard": "LA.iid_sampling"
+  },
+  {
+   "id": "external",
+   "label": "Known external quantities",
+   "standard": null
+  },
+  {
+   "id": "order",
+   "label": "Order and context effects",
+   "standard": "LA.no_order_effect"
+  },
+  {
+   "id": "outcome",
+   "label": "Outcome model when the trait is a predictor",
+   "standard": null
+  }
+ ],
+ "assumptions": [
+  {
+   "id": "LA.randomization",
+   "dimension": "randomization",
+   "label": "Arm assignment independent of latent counts, trait and covariates",
+   "formal": "T independent of (Y(0), Z, R(c), R(t), X)",
+   "implies": [
+    "LA.randomization_conditional"
+   ],
+   "broad": "A.random_assignment"
+  },
+  {
+   "id": "LA.randomization_conditional",
+   "dimension": "randomization",
+   "label": "Arm assignment independent within strata of covariates",
+   "formal": "T independent of (Y(0), Z, R(c), R(t)) given X",
+   "implies": [],
+   "broad": "A.random_assignment"
+  },
+  {
+   "id": "LA.no_design_effect",
+   "dimension": "design_effect",
+   "label": "No design effect",
+   "formal": "P(R(t) - Z = Y(0)) = 1 under no liars; generally, the treatment list does not change answers to the control items",
+   "implies": [
+    "LA.bounded_design_effect",
+    "LA.monotone_design_effect"
+   ],
+   "broad": "A.no_design_effect",
+   "tested_by": [
+    "LT.design_effect_test",
+    "LT.placebo_split"
+   ]
+  },
+  {
+   "id": "LA.bounded_design_effect",
+   "dimension": "design_effect",
+   "label": "Design effect bounded by a known amount",
+   "formal": "share of respondents whose control-item count differs between arms is at most delta, or |E[control count | t] - E[Y(0)]| <= delta",
+   "implies": [],
+   "broad": "A.no_design_effect"
+  },
+  {
+   "id": "LA.monotone_design_effect",
+   "dimension": "design_effect",
+   "label": "Design effect of known sign",
+   "formal": "control-item count in the treatment arm is never above (or never below) Y(0)",
+   "implies": [],
+   "broad": "A.no_design_effect"
+  },
+  {
+   "id": "LA.no_liars",
+   "dimension": "liars",
+   "label": "No liars",
+   "formal": "R(t) = Y(0) + Z for every respondent (given no design effect)",
+   "implies": [
+    "LA.ceiling_floor_liars_only",
+    "LA.one_sided_liars",
+    "LA.bounded_liars"
+   ],
+   "broad": "A.no_liars",
+   "tested_by": [
+    "LT.design_effect_test",
+    "LT.ceiling_floor_check"
+   ]
+  },
+  {
+   "id": "LA.ceiling_floor_liars_only",
+   "dimension": "liars",
+   "label": "Liars only at the ceiling or floor",
+   "formal": "R(t) differs from Y(0) + Z only if Z = 1 and Y(0) = J (answer J) or Y(0) = 0 (answer 0)",
+   "implies": [
+    "LA.one_sided_liars"
+   ],
+   "broad": "A.no_overreport"
+  },
+  {
+   "id": "LA.one_sided_liars",
+   "dimension": "liars",
+   "label": "One-sided misreporting (concealment only)",
+   "formal": "R(t) <= Y(0) + Z, and R(t) = Y(0) when Z = 0",
+   "implies": [],
+   "broad": "A.no_overreport"
+  },
+  {
+   "id": "LA.bounded_liars",
+   "dimension": "liars",
+   "label": "Share of liars bounded by a known amount",
+   "formal": "P(R(t) != Y(0) + Z) <= lambda",
+   "implies": [],
+   "broad": "A.no_liars"
+  },
+  {
+   "id": "LA.no_response_error",
+   "dimension": "response_error",
+   "label": "No nonstrategic response error",
+   "formal": "reported count equals the latent count up to strategic misreporting",
+   "implies": [
+    "LA.error_model_known_form"
+   ],
+   "broad": "A.truthful_reports"
+  },
+  {
+   "id": "LA.error_model_known_form",
+   "dimension": "response_error",
+   "label": "Nonstrategic error of a known form (top-biased or uniform)",
+   "formal": "with probability p the reported count is drawn from a stated distribution (point mass at J+1, or uniform), independent of the truth",
+   "implies": [],
+   "broad": "A.distribution_family"
+  },
+  {
+   "id": "LA.control_binomial_mean",
+   "dimension": "control_model",
+   "label": "Control count mean follows a binomial-logit model",
+   "formal": "E[Y(0) | X] = J * logit^-1(X'psi)",
+   "implies": [],
+   "broad": "A.functional_form"
+  },
+  {
+   "id": "LA.control_betabinomial",
+   "dimension": "control_model",
+   "label": "Control count is beta-binomial given covariates and trait",
+   "formal": "Y(0) | X, Z ~ beta-binomial(J, logit^-1(X'psi_Z), rho)",
+   "implies": [
+    "LA.control_binomial_mean"
+   ],
+   "broad": "A.distribution_family"
+  },
+  {
+   "id": "LA.control_items_independent",
+   "dimension": "control_model",
+   "label": "Control items independent of each other given covariates",
+   "formal": "control item answers mutually independent given X (and Z)",
+   "implies": [],
+   "broad": "A.distribution_family"
+  },
+  {
+   "id": "LA.sensitive_logit",
+   "dimension": "sensitive_model",
+   "label": "Logistic model for the sensitive trait",
+   "formal": "P(Z = 1 | X) = logit^-1(X'beta)",
+   "implies": [],
+   "broad": "A.functional_form"
+  },
+  {
+   "id": "LA.sensitive_linear",
+   "dimension": "sensitive_model",
+   "label": "Linear probability model for the sensitive trait",
+   "formal": "E[Z | X] = X'beta",
+   "implies": [],
+   "broad": "A.functional_form"
+  },
+  {
+   "id": "LA.dq_no_false_admission",
+   "dimension": "direct_question",
+   "label": "No false admission on the direct question",
+   "formal": "direct answer D = 1 implies Z = 1",
+   "implies": [],
+   "broad": "A.no_overreport"
+  },
+  {
+   "id": "LA.dq_list_consistency",
+   "dimension": "direct_question",
+   "label": "Direct admitters answer the list truthfully",
+   "formal": "D = 1 implies R(t) = Y(0) + 1",
+   "implies": [],
+   "broad": "A.no_liars"
+  },
+  {
+   "id": "LA.iid_sampling",
+   "dimension": "sampling",
+   "label": "Independent draws from the target population",
+   "formal": "respondents are iid draws (simple random sampling, no clustering)",
+   "implies": [
+    "LA.known_design"
+   ],
+   "broad": "A.srs"
+  },
+  {
+   "id": "LA.known_design",
+   "dimension": "sampling",
+   "label": "Complex design with known weights and clusters",
+   "formal": "inclusion probabilities and clusters known; inference is design-based",
+   "implies": [],
+   "broad": "A.independent_units"
+  },
+  {
+   "id": "LA.auxiliary_known",
+   "dimension": "external",
+   "label": "External aggregate of the trait known",
+   "formal": "a population or subgroup prevalence of Z is known without error",
+   "implies": [],
+   "broad": "A.external_known"
+  },
+  {
+   "id": "LA.placebo_prevalence_known",
+   "dimension": "external",
+   "label": "Placebo item prevalence known",
+   "formal": "the placebo item's prevalence (usually 0) is known",
+   "implies": [],
+   "broad": "A.external_known"
+  },
+  {
+   "id": "LA.no_order_effect",
+   "dimension": "order",
+   "label": "No order or context effects",
+   "formal": "answers do not depend on the position of the sensitive item or on the order of list and direct questions",
+   "implies": [],
+   "broad": "A.no_carryover"
+  },
+  {
+   "id": "LA.outcome_model",
+   "dimension": "outcome",
+   "label": "Correct model for the outcome given the latent trait",
+   "formal": "E[V | Z, X] follows the stated model",
+   "implies": [],
+   "broad": "A.functional_form"
+  }
+ ],
+ "diagnostics": [
+  {
+   "id": "LT.design_effect_test",
+   "label": "Design-effect test (Blair and Imai)",
+   "tests": [
+    "LA.no_design_effect",
+    "LA.no_liars"
+   ],
+   "definition": "Tests whether the implied response-type proportions are all non-negative; a negative estimate rejects no design effect and no liars jointly.",
+   "seed_refs": [
+    "Blair and Imai 2012"
+   ]
+  },
+  {
+   "id": "LT.ceiling_floor_check",
+   "label": "Ceiling and floor check",
+   "tests": [
+    "LA.no_liars"
+   ],
+   "definition": "Share of control respondents at 0 or J; large shares make ceiling or floor liars likely.",
+   "seed_refs": [
+    "Blair and Imai 2012"
+   ]
+  },
+  {
+   "id": "LT.placebo_split",
+   "label": "Direct-question split check",
+   "tests": [
+    "LA.no_design_effect",
+    "LA.dq_list_consistency"
+   ],
+   "definition": "List estimate among direct-question admitters, who should show prevalence 1.",
+   "seed_refs": []
+  },
+  {
+   "id": "LT.balance",
+   "label": "Covariate balance across arms",
+   "tests": [
+    "LA.randomization"
+   ],
+   "definition": "Balance tests on pre-treatment covariates.",
+   "seed_refs": []
+  },
+  {
+   "id": "LT.validation",
+   "label": "Validation against known truth",
+   "tests": [
+    "LA.no_liars",
+    "LA.no_design_effect"
+   ],
+   "definition": "List estimate compared with a validated or known prevalence (records, partition validation).",
+   "seed_refs": [
+    "Rosenfeld, Imai and Shapiro 2016",
+    "Kuhn and Vivyan 2022"
+   ]
+  },
+  {
+   "id": "LT.power",
+   "label": "Power or precision analysis",
+   "tests": [],
+   "definition": "Prospective power or a comparison of list and direct-question error before fielding.",
+   "seed_refs": [
+    "Blair, Coppock and Moor 2020"
+   ]
+  }
+ ],
+ "result_types": [
+  "identification",
+  "estimator",
+  "test",
+  "design",
+  "bound",
+  "simulation",
+  "software",
+  "empirical",
+  "meta"
+ ],
+ "data_forms": [
+  "microdata",
+  "count_table",
+  "arm_means",
+  "summary_only",
+  "none"
+ ]
+}

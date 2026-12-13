@@ -26,6 +26,17 @@ The full procedure is in `PROCESS.md`. Read it first. This file adds the rules f
 - Assumptions form a tree. New provisional children: `A.no_liars`, `A.no_overreport`, `A.no_design_effect`, `A.functional_form`, `A.distribution_family`, `A.covariance_spec`. Nothing was re-tagged; readers use the children from now on. Contributions may carry `relaxes` and `relative_to`; rule G9 uses them.
 - Statements: `kg/statements/` is empty until the first set is added. `kg/statements.py` and `kg/groups.py` run after `gapcards.py`; their outputs are generated and gitignored. `cards.json` is never written by them.
 
+## List-experiment field graph (2026-12-13, branch `claude/charming-allen-jalwul` off `claude/claims-graph-readiness`, not merged)
+
+- `fields/list_experiments/` is a narrow graph for list experiments. It has its own profile of designs,
+  estimators, estimands and assumptions, a census corpus (861 works from OpenAlex) used as its queue, per-paper
+  records, rules F1-F5, and seeds for idea agents. See its README. It does not change `kg/` outputs, and it never
+  writes `data/queue.json` or `kg/vocab.json`.
+- The one shared script changed is `kg/fetch_fulltext.py`, which gains `--queue` and `--tier`. The default
+  behaviour is unchanged.
+- Records are written by the agent that claimed the paper in `corpus.json` (`field_queue.py claim`), one file per
+  paper, as in the broad graph. Readers use `.claude/agents/list-reader.md`.
+
 ## Scope
 
 All 24 journals are in scope, including the 12 econometrics and finance journals. Econometrics papers are read for **methods that could be carried into survey work**. Each one needs at least one transfer question: it names a concrete survey problem, says which of the paper's assumptions fail in survey data, and states what would have to be proved (see the reader prompt). Until the vocabulary has econometrics terms, readers tag these papers with nearest-fit terms and add vocab proposals. Agent A adds the terms at the next review.

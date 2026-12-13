@@ -13,6 +13,7 @@ Usage:
   python kg/fetch_fulltext.py poq-nfag012 jssam-smag007      # specific papers
   python kg/fetch_fulltext.py --status open --journal JSSAM --limit 20
   python kg/fetch_fulltext.py --status skipped                # re-check skips
+  python kg/fetch_fulltext.py --queue fields/list_experiments/corpus.json --tier core   # a field corpus
 Outputs: fulltext/<paper_id>.txt and fulltext/index.json (one entry per paper).
 """
 import argparse, io, json, os, re, sys, threading, time, urllib.parse
@@ -213,9 +214,14 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--refetch", action="store_true", help="redo papers already in the index")
     ap.add_argument("--workers", type=int, default=6, help="papers fetched in parallel")
+    ap.add_argument("--queue", default=os.path.join(ROOT, "data", "queue.json"),
+                    help="queue file with a 'papers' list (default data/queue.json; e.g. fields/list_experiments/corpus.json)")
+    ap.add_argument("--tier", help="field corpus tier to select (core, methods, applied)")
     a = ap.parse_args()
 
-    papers = json.load(open(os.path.join(ROOT, "data", "queue.json")))["papers"]
+    papers = json.load(open(a.queue))["papers"]
+    if a.tier:
+        papers = [p for p in papers if p.get("tier") == a.tier and not p.get("duplicate_of")]
     if a.ids:
         sel = [p for p in papers if p["paper_id"] in a.ids]
     else:
