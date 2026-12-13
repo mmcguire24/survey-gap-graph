@@ -1,0 +1,149 @@
+{
+ "paper_id": "le-W3215582806",
+ "main_id": null,
+ "short": "Zero-prevalence false positives in the crosswise model and item count technique versus direct questions, two online surveys",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, read in full by list-reader",
+ "source_url": "http://hdl.handle.net/20.500.11850/522504",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "zero-prevalence health items (dengue fever, received donated organ, Chagas disease), CM and DQ arms in same survey",
+   "country": "Germany",
+   "year_fielded": "2019",
+   "design": "LD.combined_indirect",
+   "features": {
+    "J": 4,
+    "control_correlation": "not_stated",
+    "allocation": "p=0.283 per ICT group (short/long), p=0.13 DQ, p=0.3 CM",
+    "sensitive_position": "random",
+    "mode": "self_web",
+    "direct_question": "separate_group",
+    "sample": "student"
+   },
+   "n": {
+    "control": 772,
+    "treatment": 754,
+    "total": 2607
+   },
+   "estimators": [
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.misreport_rate"
+   ],
+   "estimate": "No significant false positive for any of three items; global ICT test not different from zero; numeric estimates in Figure 2 not in text",
+   "diagnostics": {
+    "LT.validation": "not_rejected"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "summary_only",
+    "where": "estimates in Figure 2 and Supplementary Material; no archive named"
+   }
+  },
+  {
+   "id": "L2",
+   "topic": "zero-prevalence health items (dengue fever, received donated organ, Chagas disease), CM and DQ arms in same survey",
+   "country": "Switzerland",
+   "year_fielded": "2019",
+   "design": "LD.combined_indirect",
+   "features": {
+    "J": 4,
+    "control_correlation": "not_stated",
+    "allocation": "p=0.283 per ICT group (short/long), p=0.13 DQ, p=0.3 CM",
+    "sensitive_position": "random",
+    "mode": "self_web",
+    "direct_question": "separate_group",
+    "sample": "opt_in_panel"
+   },
+   "n": {
+    "control": 873,
+    "treatment": 908,
+    "total": 3203
+   },
+   "estimators": [
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.misreport_rate"
+   ],
+   "estimate": "ICT donated-organ item 9.6 percent (false positive); other two items not significant; global ICT test not different from zero",
+   "diagnostics": {
+    "LT.validation": "rejected"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "summary_only",
+    "where": "estimates in Figure 2 and Supplementary Material; no archive named"
+   }
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "empirical",
+   "text": "ICT (short vs long list) gives no significant false positives for zero-prevalence items in five of six item-by-survey tests; the exception is received donated organ in the Swiss panel (9.6 percent). Global ICT test not different from zero.",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.misreport_rate"
+   ],
+   "assumes": [
+    "LA.randomization"
+   ],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Results, Figure 2"
+  },
+  {
+   "id": "R2",
+   "type": "empirical",
+   "text": "CM yields false positives of 5.2 to 14.7 percent on zero-prevalence items (pooled 10.7 percent, SE 1.02); caused by speeding and by unrelated-question prevalence deviating from assumed values; Schnapp random-clicker adjustment does not fix it",
+   "designs": [
+    "LD.combined_indirect"
+   ],
+   "estimators": [],
+   "estimands": [
+    "LQ.misreport_rate"
+   ],
+   "assumes": [
+    "LA.randomization"
+   ],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Results, Figures 2-4, Table 3"
+  },
+  {
+   "id": "R3",
+   "type": "meta",
+   "text": "Argues the more-is-better validation criterion is misleading when false positives exist, so comparisons of techniques need designs that can detect false positives",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [],
+   "estimands": [
+    "LQ.misreport_rate"
+   ],
+   "assumes": [],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Introduction and Discussion"
+  }
+ ],
+ "questions": [],
+ "notes": [
+  "[reader note] The ICT list estimates per item are only in Figure 2 and the Supplementary Material, not in the text; diagnostics and alternative ICT estimators (Blair-Imai) are mentioned as in the Supplement only, so estimators list only LX.dim (assumed).",
+  "[reader note] Arm sizes taken from Table 2 (n by question format): short-list = control (J=4), long-list = treatment (J=4 plus sensitive item). Table 2 n for ICT are 772/754 and 873/908.",
+  "[reader note] Design tagged LD.combined_indirect because CM and ICT measure the same traits in the same survey (random split across groups); a DQ group is also present. Estimand tagged LQ.misreport_rate as nearest to false-positive rate (profile proposal: false_positive_rate, nearest LQ.misreport_rate).",
+  "[reader note] L2 validation tagged rejected because one of three items was significantly above zero; the global test was not rejected."
+ ]
+}
