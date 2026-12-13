@@ -1,0 +1,125 @@
+{
+ "paper_id": "le-W7124448000",
+ "main_id": null,
+ "short": "Informative Bayesian priors (direct items, auxiliary prevalence, other lists) and conjugate-distance priors for regression models of list experiments, illustrated on Nicaraguan vote buying",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by list-reader; Supplementary Material A-G (likelihoods, derivations, simulation set-up, auxiliary-prevalence and double-list applications) not in the text file",
+ "source_url": "https://doi.org/10.1017/psrm.2025.10084",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "vote buying (individual gift offered for vote), reanalysis of Gonzalez-Ocantos et al. 2012",
+   "country": "Nicaragua",
+   "year_fielded": null,
+   "design": "LD.paired_direct",
+   "features": {
+    "J": null,
+    "control_correlation": "not_stated",
+    "allocation": "not_stated",
+    "sensitive_position": "not_stated",
+    "mode": "not_stated",
+    "direct_question": "other",
+    "sample": "other"
+   },
+   "n": {"control": null, "treatment": null, "total": null},
+   "estimators": ["LX.bayes", "LX.auxiliary"],
+   "estimands": ["LQ.coefficients", "LQ.prevalence", "LQ.misreport_rate"],
+   "estimate": "Original list prevalence about 24%; direct 'individual gifts' under 3%, 'neighborhood gifts' about 18% (as reported by original study). Posterior variance of prevalence cut by 45% (individual-gift prior), 75% (neighborhood-gift prior), 82% (both, sequential). List-only coefficients: FSLN -0.36 [-1.51, 0.078], PLC -1.05 [-3.30, 0.87]; with informative priors PLC 0.75 [0.34, 1.14] and both parties positive; with conjugate-distance priors FSLN 0.36 [0.02, 0.70], PLC -0.82 [-1.94, 0.15]",
+   "diagnostics": {},
+   "data": {
+    "public": true,
+    "doi": "10.7910/DVN/QE1XNM",
+    "form": "microdata",
+    "where": "Harvard Dataverse replication material of the paper (original list data from Gonzalez-Ocantos et al. 2012)"
+   }
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "estimator",
+   "text": "Fully Bayesian regression models for list experiments (sensitive-item outcome, predictor and misreporting models) in which informative priors on the sensitive-item coefficients or prevalence come from direct items, auxiliary aggregates, repeated or double lists, or other indirect questions; sequential updating combines sources and is order-invariant; implemented in R package bayeslist",
+   "designs": ["LD.standard", "LD.paired_direct", "LD.double_list", "LD.combined_indirect"],
+   "estimators": ["LX.bayes", "LX.auxiliary"],
+   "estimands": ["LQ.coefficients", "LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.sensitive_logit", "LA.control_betabinomial"],
+   "relaxes": [
+    {"drop": "LA.iid_sampling", "to": null, "relative_to": "Aronow et al. 2015 combined estimator (direct and list answered by the same respondents, prevalence only)"}
+   ],
+   "diagnostics": [],
+   "status": "asserted",
+   "where": "Sections 3.2, 4.1; Supplementary Material A, F, G"
+  },
+  {
+   "id": "R2",
+   "type": "identification",
+   "text": "Normal-normal conjugacy: posterior precision of the difference-in-means prevalence equals N times list precision plus prior precision, so any finite-variance normal prior raises precision; stated not to carry over to beta prior with binomial likelihood",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.bayes"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "diagnostics": [],
+   "status": "proven",
+   "where": "Equation 6; Supplementary Material B (standard result, derivation)"
+  },
+  {
+   "id": "R3",
+   "type": "estimator",
+   "text": "Conjugate-distance prior: prior mean from the biased direct-item coefficient, prior variance max[(delta_D - delta_S)^2, sigma_D^2], so a larger gap between direct and list estimates widens the prior; allows use of direct items known to be biased by social desirability",
+   "designs": ["LD.paired_direct"],
+   "estimators": ["LX.bayes", "LX.combined_direct"],
+   "estimands": ["LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.sensitive_logit"],
+   "relaxes": [
+    {"drop": "LA.dq_list_consistency", "to": null, "relative_to": "Aronow et al. 2015 combined estimator and unscaled direct-item priors"}
+   ],
+   "diagnostics": [],
+   "status": "simulated",
+   "where": "Section 3.4, Equations 9-10, Figure 1; Supplementary Material D, E"
+  },
+  {
+   "id": "R4",
+   "type": "simulation",
+   "text": "Estimates with conjugate-distance priors remain unbiased on average as the direct-item misreport proportion rises from 0 to 0.9, in outcome, predictor and misreporting models (true coefficient 1)",
+   "designs": ["LD.paired_direct"],
+   "estimators": ["LX.bayes"],
+   "estimands": ["LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Figure 1; Supplementary Material D"
+  },
+  {
+   "id": "R5",
+   "type": "empirical",
+   "text": "Nicaragua vote buying: direct-item priors reduce posterior variance (45%, 75%, 82%) and reverse the original conclusion that partisan support does not predict being offered a gift; with conjugate-distance priors FSLN supporters are more likely targeted and PLC misreport more on the direct question",
+   "designs": ["LD.paired_direct"],
+   "estimators": ["LX.bayes"],
+   "estimands": ["LQ.coefficients", "LQ.prevalence", "LQ.misreport_rate"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 4, Figures 2 and 3"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Frequentist or exact coverage guarantee of credible intervals under the conjugate-distance prior (data-dependent prior variance) when the direct item is biased and the prior is not centred on the truth",
+   "relaxes": ["LA.dq_list_consistency"],
+   "designs": ["LD.paired_direct"],
+   "estimands": ["LQ.coefficients"],
+   "anchors": ["R3", "R4"],
+   "stakes": "Unbiasedness is only shown by simulation; whether the empirical-Bayes variance inflation gives valid interval coverage decides when the efficiency claim can be trusted",
+   "known": "Paper argues double use of data is benign (Supplementary E) and shows mean unbiasedness in simulation only; no coverage result"
+  }
+ ],
+ "notes": [
+  "[reader note] Supplementary Material A-G not in the text file; likelihoods, derivation of Eq. 6, simulation set-up, auxiliary-prevalence and double-list applications could not be read.",
+  "[reader note] Arm sizes, J, year, mode and allocation of the Nicaragua list are not printed in the main text; two direct items (individual and neighborhood gifts) are available. The main text lists three applications (vote buying, auxiliary prevalence, double list in Supplementary F and G) but only vote buying is described; the other two are not recorded as lists.",
+  "[reader note] (profile proposal: LA term for 'direct answers are biased but informative about the list coefficients', nearest LA.dq_list_consistency; the paper does not require D=1 implies list affirmation.)"
+ ]
+}
