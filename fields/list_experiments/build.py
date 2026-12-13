@@ -25,10 +25,11 @@ estimand or one that extends it, and its level in each moved dimension is at lea
 Rules
   F1 untried relaxation pair   for an estimand, two moves in different dimensions each made by some result, with no
                                result covering both (the lattice version of G9; one lead per dimension pair)
-  F2 design transfer           a result (estimand, moves) exists for design A, and a design B that generalizes A
-                               and is used in the field has no result covering it; also estimand transfer
-                               (a result for an estimand but none for an estimand that extends it, same design)
-  F3 test without a bound      a diagnostic for assumption a is used with design d, and no result for d moves
+  F2 design transfer           a result that relaxes something (estimand, moves) exists for design A, and a design B
+                               that generalizes A and is fielded in some catalog list has no result covering it; also
+                               estimand transfer (none for the next estimand up that extends it, same design)
+  F3 test without a bound      a diagnostic for assumption a (not randomization) rejected in some list or proposed
+                               by a result is used with design d, and no result for d or a base design moves
                                a's dimension below a (nothing says what is learned when the test rejects)
   F4 rejected but assumed      a diagnostic rejected assumption a in 2+ catalog lists while lists keep using
                                estimators that assume a
@@ -116,10 +117,11 @@ def main(base=HERE, OUT=None, quiet=False):
                  made_alone={d: {lvl_name(l): sorted(cite(x) for x in v) for l, v in seen[d].items()} for d in (d1, d2)})
 
     # ---------- F2 design and estimand transfer ----------
-    used_designs = {L["design"] for r in recs for L in r.get("lists", [])} | {d for row in rows for d in row["designs"]}
+    used_designs = {L["design"] for r in recs for L in r.get("lists", [])}   # designs actually fielded
     f2 = defaultdict(set)
     for row in rows:
         if row["type"] not in ("identification", "estimator", "bound", "test"): continue
+        if not row["moves"]: continue   # a transfer carries a relaxation; plain estimator coverage is not a lead
         for q in row["estimands"]:
             cell = dict(row["moves"])
             for a in row["designs"]:
@@ -152,6 +154,7 @@ def main(base=HERE, OUT=None, quiet=False):
     for t, by_d in t_used.items():
         for a in p["_by"][t]["tests"]:
             dim = p["_dim_of"][a]
+            if dim == "randomization": continue   # failed randomization is a fielding failure, not an identification gap
             for d, ps in by_d.items():
                 n_rej = sum(1 for (x, _, tt) in rejects[a] if tt == t)
                 if not n_rej and t not in proposed: continue   # routine checks that never failed are not leads

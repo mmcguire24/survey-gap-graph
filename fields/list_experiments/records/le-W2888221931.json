@@ -23,12 +23,26 @@
     "direct_question": "separate_group",
     "sample": "probability"
    },
-   "n": {"control": null, "treatment": null, "total": 6530},
-   "estimators": ["LX.item_sum"],
-   "estimands": ["LQ.item_sum_mean", "LQ.sensitivity_bias"],
+   "n": {
+    "control": null,
+    "treatment": null,
+    "total": 6530
+   },
+   "estimators": [
+    "LX.item_sum"
+   ],
+   "estimands": [
+    "LQ.item_sum_mean",
+    "LQ.sensitivity_bias"
+   ],
    "estimate": "ML double-list estimate 3.24 (SE 0.24) all; males 4.04 (0.40); females 2.57 (0.27). Single-list estimates 3.28 (0.50) and 3.22 (0.32). Direct questioning 4.02 (0.31); ISDLT minus DQ -0.78 (SE 0.39) all, -1.40 (0.76) males, -0.26 (0.33) females",
    "diagnostics": {},
-   "data": {"public": true, "doi": null, "form": "microdata", "where": "LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website"}
+   "data": {
+    "public": true,
+    "doi": null,
+    "form": "microdata",
+    "where": "LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website"
+   }
   },
   {
    "id": "L2",
@@ -45,12 +59,26 @@
     "direct_question": "separate_group",
     "sample": "probability"
    },
-   "n": {"control": null, "treatment": null, "total": 6533},
-   "estimators": ["LX.item_sum"],
-   "estimands": ["LQ.item_sum_mean", "LQ.sensitivity_bias"],
+   "n": {
+    "control": null,
+    "treatment": null,
+    "total": 6533
+   },
+   "estimators": [
+    "LX.item_sum"
+   ],
+   "estimands": [
+    "LQ.item_sum_mean",
+    "LQ.sensitivity_bias"
+   ],
    "estimate": "ML double-list estimate -0.04 (SE 0.38) all; males 0.22 (0.64); females -0.28 (0.43). Single-list estimates -0.13 (0.55) and 0.03 (0.51). Direct questioning 0.82 (0.06); ISDLT minus DQ -0.86 (SE 0.38) all, -1.42 (0.66) males, -0.41 (0.43) females",
    "diagnostics": {},
-   "data": {"public": true, "doi": null, "form": "microdata", "where": "LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website"}
+   "data": {
+    "public": true,
+    "doi": null,
+    "form": "microdata",
+    "where": "LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website"
+   }
   }
  ],
  "results": [
@@ -58,10 +86,20 @@
    "id": "R1",
    "type": "design",
    "text": "Item sum double-list design: two random subsamples each answer one long list (sensitive quantitative item plus one innocuous item) and one short list with a different innocuous item, so both arms inform on the sensitive item",
-   "designs": ["LD.item_sum", "LD.double_list"],
-   "estimators": ["LX.item_sum"],
-   "estimands": ["LQ.item_sum_mean"],
-   "assumes": ["LA.randomization", "LA.no_design_effect"],
+   "designs": [
+    "LD.item_sum",
+    "LD.double_list"
+   ],
+   "estimators": [
+    "LX.item_sum"
+   ],
+   "estimands": [
+    "LQ.item_sum_mean"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect"
+   ],
    "relaxes": [],
    "status": "asserted",
    "where": "Section 2"
@@ -70,10 +108,23 @@
    "id": "R2",
    "type": "estimator",
    "text": "Mean estimator of the sensitive item as the average of two long-minus-short mean differences, with variance from the joint variance matrix of the four means; regression version averages beta from two least-squares models (SUR), plus a bivariate-normal ML estimator with constrained beta",
-   "designs": ["LD.item_sum", "LD.double_list"],
-   "estimators": ["LX.item_sum"],
-   "estimands": ["LQ.item_sum_mean", "LQ.coefficients"],
-   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.sensitive_linear"],
+   "designs": [
+    "LD.item_sum",
+    "LD.double_list"
+   ],
+   "estimators": [
+    "LX.item_sum"
+   ],
+   "estimands": [
+    "LQ.item_sum_mean",
+    "LQ.coefficients"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.sensitive_linear"
+   ],
    "relaxes": [],
    "status": "asserted",
    "where": "Section 2"
@@ -82,10 +133,19 @@
    "id": "R3",
    "type": "empirical",
    "text": "Double-list standard errors are smaller than either single-list estimate (sexual partners 0.24 vs 0.50 and 0.32); for sexual partners the ISDLT SE is below the direct-question SE (0.24 vs 0.31, with a larger ISDLT sample)",
-   "designs": ["LD.item_sum"],
-   "estimators": ["LX.item_sum"],
-   "estimands": ["LQ.item_sum_mean"],
-   "assumes": ["LA.randomization", "LA.no_design_effect"],
+   "designs": [
+    "LD.item_sum"
+   ],
+   "estimators": [
+    "LX.item_sum"
+   ],
+   "estimands": [
+    "LQ.item_sum_mean"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect"
+   ],
    "relaxes": [],
    "status": "empirical",
    "where": "Section 4.1, Tables 2 and 3"
@@ -94,10 +154,18 @@
    "id": "R4",
    "type": "empirical",
    "text": "Pornography item: ISDLT estimate is essentially zero and significantly below the direct-question estimate, which is impossible for a non-negative item under no design effect; control items had much larger means and variances than the sensitive item (about tenfold SD ratio)",
-   "designs": ["LD.item_sum"],
-   "estimators": ["LX.item_sum"],
-   "estimands": ["LQ.sensitivity_bias"],
-   "assumes": ["LA.randomization"],
+   "designs": [
+    "LD.item_sum"
+   ],
+   "estimators": [
+    "LX.item_sum"
+   ],
+   "estimands": [
+    "LQ.sensitivity_bias"
+   ],
+   "assumes": [
+    "LA.randomization"
+   ],
    "relaxes": [],
    "status": "empirical",
    "where": "Sections 4.2 and 4.3, Tables 3 and 4"
@@ -106,10 +174,18 @@
    "id": "R5",
    "type": "empirical",
    "text": "Share of zero answers to a control item is significantly larger in the long list than the short list for the holiday-length item, taken as evidence of underreporting in the long list, i.e. a design effect; the efficiency/privacy trade-off depends on control-item variance and covariance with the sensitive item",
-   "designs": ["LD.item_sum"],
-   "estimators": ["LX.item_sum"],
-   "estimands": ["LQ.misreport_rate"],
-   "assumes": ["LA.randomization"],
+   "designs": [
+    "LD.item_sum"
+   ],
+   "estimators": [
+    "LX.item_sum"
+   ],
+   "estimands": [
+    "LQ.misreport_rate"
+   ],
+   "assumes": [
+    "LA.randomization"
+   ],
    "relaxes": [],
    "status": "empirical",
    "where": "Section 4.3, Table 5"
@@ -118,10 +194,20 @@
    "id": "R6",
    "type": "empirical",
    "text": "Gender gap in reported sexual partners shrinks under ISDLT (4.04-2.57=1.47 vs 5.44-2.84=2.6 under direct questioning), but the difference-in-differences is -1.13 (SE 0.83, p=0.17); regression gender gap difference between DQ and ISDLT has p=0.07",
-   "designs": ["LD.item_sum"],
-   "estimators": ["LX.item_sum"],
-   "estimands": ["LQ.sensitivity_bias", "LQ.coefficients"],
-   "assumes": ["LA.randomization", "LA.no_design_effect"],
+   "designs": [
+    "LD.item_sum"
+   ],
+   "estimators": [
+    "LX.item_sum"
+   ],
+   "estimands": [
+    "LQ.sensitivity_bias",
+    "LQ.coefficients"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect"
+   ],
    "relaxes": [],
    "status": "empirical",
    "where": "Sections 4.1 and 4.4, Table 6"
@@ -132,19 +218,35 @@
    "id": "Q1",
    "text": "Variance of the ISDLT mean estimator and the optimal weighting of the two single-list estimates (versus the plain average) as a function of control-item variances and covariance with the sensitive item, and the resulting efficiency gain over the single list",
    "relaxes": [],
-   "designs": ["LD.item_sum"],
-   "estimands": ["LQ.item_sum_mean"],
-   "anchors": ["R2", "R3"],
+   "designs": [
+    "LD.item_sum"
+   ],
+   "estimands": [
+    "LQ.item_sum_mean"
+   ],
+   "anchors": [
+    "R2",
+    "R3"
+   ],
    "stakes": "The paper says averaging may not be most efficient and advises matching control and sensitive variances, but gives no closed form for optimal weights or the efficiency ratio",
    "known": "Variance obtained numerically from the joint variance matrix; efficiency gain shown only empirically"
   },
   {
    "id": "Q2",
    "text": "Bounds on the sensitive mean when long-list answers may be underreported (one-sided misreporting of the sum), using the non-negativity of the sensitive item",
-   "relaxes": ["LA.no_design_effect"],
-   "designs": ["LD.item_sum"],
-   "estimands": ["LQ.item_sum_mean"],
-   "anchors": ["R4", "R5"],
+   "relaxes": [
+    "LA.no_liars"
+   ],
+   "designs": [
+    "LD.item_sum"
+   ],
+   "estimands": [
+    "LQ.item_sum_mean"
+   ],
+   "anchors": [
+    "R4",
+    "R5"
+   ],
    "stakes": "The pornography result shows the mean estimator can fall below zero; bounds would give valid inference under underreporting",
    "known": "Paper only diagnoses underreporting through zero-answer shares and offers no corrected estimator"
   }

@@ -76,10 +76,18 @@ and from which papers. Do not put that result, or questions about it, into recor
 
 - Census: 861 works from OpenAlex, of which 752 are open to read. That is 20 core, 82 methods and 650 applied after
   removing 30 duplicates, plus 70 datasets and 9 unscreened works (registrations and other).
-- Records: 3 light records for the Survey Research Methods 20(3) lists, derived from their broad-graph reading
-  records. These papers produce 8 F3 leads and 2 F4 leads. Both F4 leads say the same thing: no design effect and
-  no liars were rejected in 2 of 3 lists, yet every list used difference in means. With no methods paper read, F1
-  and F2 have nothing to work on yet.
+- Records: 11. These are 8 core papers read in full by Sonnet list-readers on 2026-12-13 (Corstange 2009, Blair and
+  Imai 2012, Aronow et al. 2015, Ahlquist 2017, Krumpal et al. 2018, Blair, Coppock and Moor 2020, Kuhn and Vivyan
+  2021, Diaz 2023), plus 3 light records for the Survey Research Methods 20(3) lists. Together they hold 53
+  results and 27 lists, 9 of them with public microdata or count tables.
+- Leads: 10 F1, 53 F2, 1 F3, 3 F4, 11 F5. F1 already proposes prevalence with the design effect and liars relaxed
+  together, from Blair and Imai 2012 alone (R8 relaxes liars, R9 the design effect, never both). This counts
+  toward the blind test, but Li 2019 and Blair, Chou and Imai 2019 are unread. The strongest F4 lead: no design
+  effect is rejected in 7 lists and still assumed by every estimator used.
+- Review fixes made by hand: question relaxation tags on Ahlquist and Krumpal et al., and Corstange's data status.
+  Unmerged profile proposals from readers: a carryover design-effect test for double lists, top-biased error as
+  its own term, control count independent of the trait, Aronow et al.'s Placebo Test II, and an ML/NLS
+  misspecification test.
 - Legal full text for the core by script: 8 of 20. Closed or unusable: Droitcour et al., Tsuchiya et al., Imai 2011,
   Trappmann et al., Blair, Imai and Lyall, Rosenfeld et al., Imai, Park and Greene, Chou et al., Blair, Chou and
   Imai, Li 2019, Riambau and Ostwald. Glynn 2013 is publisher-only (OUP). Several of these are on authors' own
