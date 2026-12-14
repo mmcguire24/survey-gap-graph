@@ -156,6 +156,22 @@ class TestComparator(unittest.TestCase):
         self.assertEqual(len(d.q1), d.J + 2)
         self.assertEqual(d.q1[-1], 0)
 
+    def test_placebo_splits_independent_across_lists(self):
+        # one seed shared by all lists made splits lean the same way (mean pairwise correlation 0.34 over 40 seeds)
+        import numpy as np
+        import artefact_check as A
+        keys = D.datasets()[:12]
+
+        def lean(k, s):
+            d = A.placebo_split(k, s)
+            y = np.arange(d.J + 1)
+            return y @ np.array(d.q1[:-1]) - y @ np.array(d.q0)
+
+        M = np.array([[lean(k, s) for s in range(30)] for k in keys])
+        M = (M - M.mean(1, keepdims=True)) / M.std(1, keepdims=True)
+        C = M @ M.T / M.shape[1]
+        self.assertLess(C[np.triu_indices(len(keys), 1)].mean(), 0.1)
+
 
 if __name__ == "__main__":
     unittest.main()

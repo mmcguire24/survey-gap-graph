@@ -1,0 +1,82 @@
+{
+ "id": "LE.r4.exact_bounded_null_tests",
+ "kind": "computed",
+ "statement": "No design effect as a bounded null on individual list effects (each respondent's effect in {0,1}): exact Fisher cell tests (Bonferroni over 2J cells) reject at 5% in 1 of 31 datasets (RIS16, p = 0.016) against 2 of 31 for the ict.test port (KCG97_1 0.044, RIS16 0.003, both matching the published values); the exact 95% lower bound on the number of sample respondents with an effect outside {0,1} is 3 of 1319 on RIS16 and 0 elsewhere. The exact test holds its level (null rejection 0.021-0.025 at a harder null, second agent), but the lower bound is loose (about 4.6 with 40 true movers). Cut: 'exactness costs power' - exactness explains about 35-45% of the power gap to ict.test (0.125 vs 0.142 vs 0.173; second agent 0.122/0.144/0.175), the rest comes from how ict.test combines cells.",
+ "plain": "An exact test confirms a design effect only in the Mississippi list, and says at least 3 of its 1319 respondents moved.",
+ "scope": "31 datasets; standard lists",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round4/b2/results (scripts: list-idea-agents/round4/b2/scripts)",
+   "result": "1 of 31 vs 2 of 31; LCB 3 of 1319",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round4/refute/r2/verdicts.json (scripts: list-idea-agents/round4/refute/r2/work)",
+   "result": "survives_cut: power attribution cut",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round4/rerun/A/results.json (second agent, own code)",
+   "result": "C1 partly (same split), C2 confirmed 0.021",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Caughey, Dafoe, Li and Miratrix 2023 (bounded nulls)",
+   "Rosenbaum 2001 (attributable effects)",
+   "Blair and Imai 2012"
+  ],
+  "searched": "round 4 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-13; both agents: partly known"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.randomization",
+    "LA.no_liars",
+    "LT.design_effect_test"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.r3.bi_test_published",
+    "relation": "related"
+   }
+  ]
+ },
+ "source": {
+  "idea": "B2-RI",
+  "files": [
+   "list-idea-agents/round4/b2/ideas.json",
+   "list-idea-agents/round4/refute/r2/verdicts.json"
+  ],
+  "group": "r4"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 4 idea agents, refuted and re-run (group r4)"
+  }
+ ],
+ "values": {
+  "reject_exact": 1,
+  "reject_ict": 2,
+  "lcb_RIS16": 3,
+  "n_RIS16": 1319
+ }
+}

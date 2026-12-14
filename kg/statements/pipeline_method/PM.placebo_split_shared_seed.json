@@ -1,0 +1,69 @@
+{
+ "id": "PM.placebo_split_shared_seed",
+ "kind": "fact",
+ "statement": "Up to round 4, artefact_check.placebo_split seeded every list's split with the same seed, so splits of different lists leaned the same way (mean pairwise correlation of the split's mean difference across 31 lists over 40 seeds 0.34; 0.01 after seeding with the list key too). Placebo null rates pooled over lists were therefore not over independent splits: a refuter found Bonferroni's type-share test fires on 2.4% of 620 independent splits, not 5.8%, and a second agent got 1.8% (MC error 0.5%). Placebo rates computed with the old function, including those in LE.r3.epsmin_lcb, may shift; they were not recomputed.",
+ "plain": "The placebo check reused one random draw across lists, which made its false-alarm rates less reliable; it is fixed now.",
+ "scope": "fields/list_experiments/pipeline/artefact_check.py; rounds 1-4",
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "fields/list_experiments/tests/test_pipeline.py test_placebo_splits_independent_across_lists",
+   "script": "fields/list_experiments/tests/test_pipeline.py",
+   "result": "correlation 0.34 before, 0.01 after",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round4/refute/r4/NOTES.md; list-idea-agents/round4/rerun/A/results.json (C10)",
+   "result": "Bonferroni placebo rate 0.024 (refuter), 0.0177 (second agent)",
+   "date": "2026-12-14"
+  }
+ ],
+ "values": {
+  "corr_before": 0.34,
+  "corr_after": 0.013,
+  "bonf_old": 0.058,
+  "bonf_independent": 0.024
+ },
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": ""
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.r3.epsmin_lcb",
+    "relation": "qualifies"
+   },
+   {
+    "id": "LE.r4.robust_bayes_lists",
+    "relation": "qualifies"
+   }
+  ]
+ },
+ "source": {
+  "docs": [
+   "list-idea-agents/round4/refute/r4/NOTES.md"
+  ],
+  "files": [
+   "fields/list_experiments/pipeline/artefact_check.py"
+  ],
+  "group": "r4"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added after round 4"
+  }
+ ]
+}

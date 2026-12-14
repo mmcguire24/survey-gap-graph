@@ -1,0 +1,79 @@
+{
+ "id": "LE.r4.factorial_weighing_lists",
+ "kind": "computed",
+ "statement": "A 2^K factorial inclusion of K sensitive items in one list attains the spring-balance bound and beats the shared-control multi-item design by (1+sqrt K)^2/4 in per-item variance (1.457 at K = 2), with gains 1.13-1.34 on the three fielded two-item studies; a 50/50 single-list split keeps at least 0.967 of the attainable efficiency in 31 of 31 datasets. The gain needs an extra assumption, no design effect in multi-item cells; a 10% deflation in the both-items cell biases each item by -0.048 and the built-in additivity check detects it about 21-25% of the time at n = 1800. Cut: at equal assumptions the Blair-Imai multi-item design is better (factorial/BI per-item variance ratio 0.729 at K = 2, exact; real two-item studies about 0.74-0.77, confirmed by a second agent, which notes the refuter's real-data figures were total over both items, not per item).",
+ "plain": "Putting several sensitive items in one list in a factorial pattern saves sample only if people answer the combined lists the same way, which the data can rarely check.",
+ "scope": "multi-item lists; three fielded two-item studies (AALL, KCG97, MPY14) and 31 datasets for allocation",
+ "depends_on": [
+  "LE.r3.factorial_designs_compared"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round4/b3/results (scripts: list-idea-agents/round4/b3/scripts)",
+   "result": "(1+sqrt K)^2/4; 1.13-1.34",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round4/refute/r3/verdicts.json (scripts: list-idea-agents/round4/refute/r3/work)",
+   "result": "survives_cut: gain needs no design effect in multi-item cells",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round4/rerun/B/results.json (second agent, own code)",
+   "result": "C20 partly (equal-variance exact; real-data label)",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Raghavarao and Federer 1979 (block total response)",
+   "Smith and Street 2003",
+   "Katulska 1989 (biased spring balance designs)",
+   "Mood 1946 (weighing problem)"
+  ],
+  "searched": "round 4 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-13; both agents: partly known"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.multi_sensitive",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LQ.prevalence"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "B3-2",
+  "files": [
+   "list-idea-agents/round4/b3/ideas.json",
+   "list-idea-agents/round4/refute/r3/verdicts.json"
+  ],
+  "group": "r4"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 4 idea agents, refuted and re-run (group r4)"
+  }
+ ],
+ "values": {
+  "gain_K2": 1.457,
+  "real_gain": "1.13-1.34",
+  "equal_assumption_ratio": 0.729,
+  "detect": 0.23
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "id": "LE.r4.independent_items_privacy_floor",
+ "kind": "theorem",
+ "statement": "If the J control items are independent in the population (the control count is Poisson-binomial; more generally ultra-log-concave of order J), the trait is independent of the control count, and nobody misreports or shifts, then some interior treated answer y in 1..J moves the odds of holding the trait by a factor of at least J: eps_int = max_y |log q(y-1)/q(y)| >= log J, with equality only for J fair-coin items (proof by Newton's inequalities). On the privacy frontier with ceiling/floor exposure delta, independence costs 0.33-0.66 nats at J = 4 and 0.38-0.65 at J = 5 against the best dependent law. 5 of 28 distinct control arms (AALL1, AMJ14_2, BIL14, FGMR16_2, RTF10) lie outside the independent-item region at 95%; all five are overdispersed (lower 95% variance ratio 1.26-1.87, confirmed by a second agent). Cut: 'negatively dependent items are necessary' fails above delta = 2^-J (at J = 4, delta = 0.15 a positively dependent law reaches eps_int 0.322 against log 4 = 1.386, confirmed); and independence must be at the population level, because items i.i.d. given a uniform latent rate give a uniform count with eps_int = 0 (confirmed).",
+ "plain": "A list made of independent control items always leaves some answer that shifts the odds a lot; mixing in dependent items is what buys privacy, though not always negatively dependent ones.",
+ "scope": "standard lists with J control items; 28 distinct control arms of the 31 datasets",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round4/b1/results (scripts: list-idea-agents/round4/b1/scripts)",
+   "result": "theorem check, frontiers, audit 5 of 28",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round4/refute/r1/verdicts.json (scripts: list-idea-agents/round4/refute/r1/work)",
+   "result": "survives_cut: necessity wording and within-respondent wording refuted",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round4/rerun/B/results.json (second agent, own code)",
+   "result": "C11-C13 confirmed (0, 0.3224, 1.747-1.873)",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Bhaskar et al. 2011 (noiseless database privacy)",
+   "Liggett 1997 (ultra-log-concavity)",
+   "Tang and Tang 2022 (Poisson binomial review)",
+   "Glynn 2013 (negatively correlated control items)"
+  ],
+  "searched": "round 4 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-13; both agents: partly known"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.control_items_independent",
+    "LQ.prevalence"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "B1-PRIV",
+  "files": [
+   "list-idea-agents/round4/b1/ideas.json",
+   "list-idea-agents/round4/refute/r1/verdicts.json"
+  ],
+  "group": "r4"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 4 idea agents, refuted and re-run (group r4)"
+  }
+ ],
+ "values": {
+  "eps_floor": "log J",
+  "arms_outside": 5,
+  "arms_total": 28,
+  "counter_delta": 0.15,
+  "counter_eps": 0.322
+ }
+}

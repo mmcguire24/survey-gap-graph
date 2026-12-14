@@ -1,0 +1,79 @@
+{
+ "id": "LE.r4.w1_budget_bounds",
+ "kind": "theorem",
+ "statement": "With no liars and no false confessions, a design-effect budget on the average number of items moved per respondent (Wasserstein-1, w) gives closed-form sharp prevalence bounds for any J; the least budget W1min equals the sum of negative Blair-Imai type shares. The closed form matches an independent coupling LP on 31 datasets, 600 random laws (J = 1-6) and 24 edge cases. At equal budget the W1 bounds equal the mean-shift bounds on 20 of 31 datasets. Cut: a TV budget (share of movers) gives intervals a median 2.8 times as wide as one-item moves (TV(eps) is about as wide as W1(2.8 eps)), but this is not 'a property of TV, not of lists' (random no-design-effect laws give medians 1.7-3.7; second agent 1.65) and is not bounded by about J (12 of 31 datasets exceed J at slack 0.01, max 11.5; confirmed).",
+ "plain": "Measuring a design effect by how far answers move, not how many people move, gives simple exact bounds that are much tighter.",
+ "scope": "standard lists; 31 datasets and random count laws",
+ "depends_on": [
+  "LE.r3.epsmin_exact_form"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round4/b4/results (scripts: list-idea-agents/round4/b4/scripts)",
+   "result": "closed form = LP on 31; 20 of 31 equal mean-shift",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round4/refute/r4/verdicts.json (scripts: list-idea-agents/round4/refute/r4/work)",
+   "result": "survives: TV-ratio wording cut",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round4/rerun/A/results.json (second agent, own code)",
+   "result": "C5 confirmed 1.65, C6 confirmed 12 of 31",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "del Barrio et al. 2018 (optimal transport for similarity)",
+   "Ekeland, Galichon and Henry 2010 (optimal transport and falsifiability)",
+   "Blair and Imai 2012",
+   "Levis et al. 2024 (Wasserstein sensitivity models)"
+  ],
+  "searched": "round 4 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-13; agents split: A partly known, B found nothing close"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.bounded_design_effect",
+    "LA.no_liars",
+    "LQ.prevalence",
+    "LX.bounds"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "b4-OT1",
+  "files": [
+   "list-idea-agents/round4/b4/ideas.json",
+   "list-idea-agents/round4/refute/r4/verdicts.json"
+  ],
+  "group": "r4"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 4 idea agents, refuted and re-run (group r4)"
+  }
+ ],
+ "values": {
+  "equal_mean_shift": 20,
+  "tv_ratio": 2.8,
+  "above_J": 12
+ }
+}

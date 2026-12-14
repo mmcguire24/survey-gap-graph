@@ -13,7 +13,8 @@ K5 'true by construction', 7 cases).
     import artefact_check as A
     A.null_rate(lambda d: L.min_design_effect(d) > 0.02, A.D.datasets(), reps=20)
 """
-import os, sys
+import os, sys, zlib
+
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -29,7 +30,9 @@ def placebo_split(key, seed=0):
     raw = D.load(key, "raw")
     n0 = np.asarray(raw["n0"], int)
     people = np.repeat(np.arange(len(n0)), n0)
-    rng = np.random.default_rng(seed)
+    # seed the stream with the list key too: one seed shared by all lists gave splits that leaned the same way
+    # across lists (round 4 refuter r4), so null rates over many lists were not over independent splits
+    rng = np.random.default_rng([seed, zlib.crc32(key.encode())])
     rng.shuffle(people)
     half = len(people) // 2
     a = np.bincount(people[:half], minlength=len(n0))

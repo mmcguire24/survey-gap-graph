@@ -1,0 +1,77 @@
+{
+ "id": "LE.r4.revelation_identification",
+ "kind": "theorem",
+ "statement": "For one treated arm that aggregates a pool of answers, a channel identifies prevalence by randomization alone exactly when it has an additive potential (Theorem 1 is the classical estimability criterion), and every identifying channel has a report given only by holders (5892 of 5892 and 3348 of 3348 enumerated channels); non-revealing channels (top merge, cyclic, OR/group test, crosswise) have an identification gap of at least exp(-J*eps), proved for top merge, cyclic and OR. On real data, removing the ceiling report costs a median 0.110 of respondents in control ceiling share. Cut: the price holds for one treated arm only - a three-arm design (control, top-merge arm, cyclic arm) identifies prevalence exactly with no holder-only report (recovery error under 2e-15 at J = 2-5), at a variance cost of median 1.32 (range 1.05-1.56) over the 50/50 list; and the cyclic merge is cheaper than the top merge in 2 of 18 datasets where both are feasible, not 9 of 31 (all confirmed by a second agent).",
+ "plain": "A single list design that identifies prevalence must expose some holders, but two different coarsened arms together can avoid that at about a third more variance.",
+ "scope": "standard lists and coarsened variants; enumeration J <= 4 and 31 datasets",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round4/b3/results (scripts: list-idea-agents/round4/b3/scripts)",
+   "result": "enumeration 5892/5892; frontier exp(-J eps)",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round4/refute/r3/verdicts.json (scripts: list-idea-agents/round4/refute/r3/work)",
+   "result": "survives_cut: price claim limited to one arm; cyclic 2 of 18",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round4/rerun/B/results.json (second agent, own code)",
+   "result": "C17-C19 confirmed",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Scheffe estimability criterion (classical)",
+   "Gastwirth and Hammick 1989 (anonymous group testing)",
+   "Leysieffer and Warner 1976 (respondent jeopardy)",
+   "Jaworski and Zielinski 2024"
+  ],
+  "searched": "round 4 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-13; agents split: A partly known, B found nothing close"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LQ.prevalence"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "B3-1",
+  "files": [
+   "list-idea-agents/round4/b3/ideas.json",
+   "list-idea-agents/round4/refute/r3/verdicts.json"
+  ],
+  "group": "r4"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 4 idea agents, refuted and re-run (group r4)"
+  }
+ ],
+ "values": {
+  "three_arm_var_ratio": 1.32,
+  "cyclic_cheaper": 2,
+  "both_feasible": 18
+ }
+}

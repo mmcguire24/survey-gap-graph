@@ -1,0 +1,76 @@
+{
+ "id": "LE.r4.control_shape_tests",
+ "kind": "computed",
+ "statement": "The control arm alone tests the binomial-mixture and independent-item models behind list ML estimators: the binomial moment cone (all conditionally i.i.d. item models) is rejected in 12 of 28 distinct control arms and population-level item independence (real-rootedness) in 14 of 28 (Holm over 28, conservative chi2_J bound), at least one in 21 of 28; 21 of 31 treated arms reject independence of all J+1 items; 11 of 28 variance-ratio intervals exclude 1. The two tests have opposite blind spots (overdispersion vs underdispersion). Cut: the cone does not cover 'any exchangeable-items model', since finitely exchangeable items need not give a binomial mixture (Diaconis 1977): exactly two of four exchangeable items true lies outside the cone (KL 0.981, confirmed by a second agent).",
+ "plain": "Half the fielded control arms already contradict the binomial model that list regression software assumes, before any sensitive item is asked.",
+ "scope": "28 distinct control arms and 31 treated arms of the 31 datasets",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round4/b1/results (scripts: list-idea-agents/round4/b1/scripts)",
+   "result": "12, 14, 21 of 28 control arms",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round4/refute/r1/verdicts.json (scripts: list-idea-agents/round4/refute/r1/work)",
+   "result": "survives_cut: exchangeable wording too broad; holds for conditionally i.i.d. items",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round4/rerun/B/results.json (second agent, own code)",
+   "result": "C14 confirmed (KL 0.981)",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Wood 1992 (binomial mixtures and finite exchangeability)",
+   "Lindsay 1983 (geometry of mixture likelihoods)",
+   "Acharya and Daskalakis 2015 (testing Poisson binomial)",
+   "Tarone 1979 (binomial goodness of fit)",
+   "Diaconis 1977"
+  ],
+  "searched": "round 4 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-13; both agents: partly known"
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.control_binomial_mean",
+    "LA.control_betabinomial",
+    "LA.control_items_independent",
+    "LT.validation"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "B1-SHAPE",
+  "files": [
+   "list-idea-agents/round4/b1/ideas.json",
+   "list-idea-agents/round4/refute/r1/verdicts.json"
+  ],
+  "group": "r4"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 4 idea agents, refuted and re-run (group r4)"
+  }
+ ],
+ "values": {
+  "cone_reject": 12,
+  "indep_reject": 14,
+  "either": 21,
+  "arms": 28
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "id": "LE.r4.double_list_joint_identified",
+ "kind": "theorem",
+ "statement": "Under randomization, no design effect, no liars and no false confessions, a double list (two lists, each respondent gets the sensitive item on one) point-identifies the full trait x control-count-A x control-count-B table; this holds in 36 of 36 cases with J_A, J_B in 1..6, with J_A + J_B + 1 equal-law-of-the-total equalities. Cut: these equalities are not its only testable implication, because nonnegativity of the joint table adds inequalities: a J_A = J_B = 1 table pair meeting every equality gives u(0,0) = -0.05, and about 17.5% of random valid table pairs at J = 3 have no nonnegative joint law (confirmed by a second agent). Overlap with round 1 DES2 (double list under design effects and liars) not judged; only its title was available.",
+ "plain": "A double list recovers the whole joint table, and it can be tested both by equal totals and by whether the recovered table is nonnegative.",
+ "scope": "double lists; synthetic identification check, no fielded double list in the 31 datasets",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round4/b1/results (scripts: list-idea-agents/round4/b1/scripts)",
+   "result": "36 of 36 identified",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round4/refute/r1/verdicts.json (scripts: list-idea-agents/round4/refute/r1/work)",
+   "result": "survives_cut: 'only testable implication' refuted",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round4/rerun/B/results.json (second agent, own code)",
+   "result": "C15 confirmed (u00 = -0.05); C16 rate 0.175 confirmed",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Diaz 2023 (carryover tests in double lists)",
+   "Allman, Matias and Rhodes 2009",
+   "Kruskal 1977"
+  ],
+  "searched": "round 4 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-13; agents split: A partly known, B found nothing close"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.double_list",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.randomization",
+    "LQ.joint_prevalence"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "B1-DBL",
+  "files": [
+   "list-idea-agents/round4/b1/ideas.json",
+   "list-idea-agents/round4/refute/r1/verdicts.json"
+  ],
+  "group": "r4"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 4 idea agents, refuted and re-run (group r4)"
+  }
+ ],
+ "values": {
+  "cases": 36,
+  "counter_u00": -0.05,
+  "infeasible_share": 0.175
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "id": "LE.r4.anytime_valid_list_tests",
+ "kind": "computed",
+ "statement": "Design-based anytime-valid e-processes for list experiments keep their level under optional stopping (null rejection 0.016-0.026 at hard nulls), while checking a fixed-n z test every 50 respondents gives about 24% false positives (a known effect of peeking). Refuted: the headline that the e-process needs only 0.53 of the fixed-n sample; that ratio holds only because 15 of 25 datasets have about 99.5% power at the fielded size. At equal 80% power the median ratio is 1.16-1.18 (range about 1.02-1.50, 0 of 25 below 1), and a 5-look Pocock group-sequential design needs 0.79 of fixed n (0.43 at 99.5% power), both confirmed by a second agent. Design-effect monitoring by e-process is weak (mean power 0.030 vs 0.122 for ict.test at fixed n).",
+ "plain": "Anytime-valid tests let a list survey stop early without false alarms, but they cost more sample than a fixed design or a standard group-sequential plan.",
+ "scope": "31 datasets (25 with an observed one-sided effect)",
+ "depends_on": [],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round4/b2/results (scripts: list-idea-agents/round4/b2/scripts)",
+   "result": "0.53 median ratio; 24% peeking false positives",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round4/refute/r2/verdicts.json (scripts: list-idea-agents/round4/refute/r2/work)",
+   "result": "survives_cut: 0.53 headline refuted",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round4/rerun/A/results.json (second agent, own code)",
+   "result": "C3 confirmed 1.159, C4 confirmed Pocock 0.787 / 0.426",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Waudby-Smith et al. 2024 (anytime-valid off-policy inference)",
+   "Ham et al. 2022 (design-based confidence sequences)",
+   "Howard et al. 2021",
+   "Waudby-Smith and Ramdas 2023 (betting)"
+  ],
+  "searched": "round 4 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-13; both agents: partly known"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.randomization",
+    "LA.no_liars",
+    "LA.no_design_effect",
+    "LQ.prevalence",
+    "LT.power"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "B2-AV",
+  "files": [
+   "list-idea-agents/round4/b2/ideas.json",
+   "list-idea-agents/round4/refute/r2/verdicts.json"
+  ],
+  "group": "r4"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 4 idea agents, refuted and re-run (group r4)"
+  }
+ ],
+ "values": {
+  "ratio_equal_power": 1.18,
+  "pocock_80": 0.79,
+  "peek_fp": 0.24
+ }
+}

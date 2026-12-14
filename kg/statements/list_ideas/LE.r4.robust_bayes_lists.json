@@ -1,0 +1,80 @@
+{
+ "id": "LE.r4.robust_bayes_lists",
+ "kind": "computed",
+ "statement": "Giacomini-Kitagawa robust Bayes for list experiments with a W1 design-effect budget (no liars, no false confessions): the 95% robust credible region under-covers the true prevalence set where Blair-Imai type shares are zero (pooled 0.82 at w = 0, 0.89 at 0.02, 0.90 at 0.05 on kinked DGMs; that real lists sit at such kinks is an assumption of the simulation). Refuted: the Gamma-tail formula P(Gamma(m,1) > log 20) for GK's posterior refutation rate (AMJ14_1 gives about 0.59-0.62 and AMJ14_2 0.28 against 0.42 at m = 3; placebo splits at J = 4 give 0.33-0.36 against 0.65). Cut: '6 of 31 vs Bonferroni 1 of 31' is not an equal-level comparison; calibrated to a 5% placebo rate GK flags 1 of 31 (RIS16), the same as Bonferroni (fragile: depends on the number of posterior draws). With independent placebo seeds Bonferroni's placebo rate is about 2%, not 5.8%.",
+ "plain": "A Bayesian version of the design-effect bounds is easy to compute but its intervals miss too often at the edges, and it finds no more design effects than a simple test once both are held to the same false-alarm rate.",
+ "scope": "standard lists; 31 datasets, placebo splits with independent seeds",
+ "depends_on": [
+  "LE.r4.w1_budget_bounds"
+ ],
+ "status": "computed",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round4/b4/results (scripts: list-idea-agents/round4/b4/scripts)",
+   "result": "coverage 0.82/0.89/0.90; 6 of 31",
+   "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round4/refute/r4/verdicts.json (scripts: list-idea-agents/round4/refute/r4/work)",
+   "result": "survives: Gamma formula refuted, 6 vs 1 not equal level",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round4/rerun/A/results.json (second agent, own code)",
+   "result": "C7-C10 confirmed (C9 fragile)",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Giacomini and Kitagawa 2021 (robust Bayes for set-identified models)",
+   "Kitagawa, Montiel Olea, Payne and Velez 2020 (posteriors of nondifferentiable functions)",
+   "Moon and Schorfheide 2012"
+  ],
+  "searched": "round 4 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-13; both agents: partly known"
+ },
+ "links": {
+  "setup": [
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.bounded_design_effect",
+    "LA.no_liars",
+    "LQ.prevalence",
+    "LX.bayes",
+    "LT.design_effect_test",
+    "LT.placebo_split"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "b4-RB1",
+  "files": [
+   "list-idea-agents/round4/b4/ideas.json",
+   "list-idea-agents/round4/refute/r4/verdicts.json"
+  ],
+  "group": "r4"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 4 idea agents, refuted and re-run (group r4)"
+  }
+ ],
+ "values": {
+  "coverage_w0": 0.82,
+  "gk_flags_calibrated": 1,
+  "bonf_placebo": 0.02
+ }
+}

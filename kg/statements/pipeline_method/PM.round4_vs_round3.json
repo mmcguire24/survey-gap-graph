@@ -1,0 +1,75 @@
+{
+ "id": "PM.round4_vs_round3",
+ "kind": "aggregate",
+ "statement": "Round 4 (4 idea agents aimed at 8 mechanisms no earlier round had imported, 9 ideas) against round 3 (8 ideas): every idea passed the headline lint and got a refuter (9 of 9; round 3 8 of 8), and every refuter ran known-answer tests first. 0 ideas were refuted (round 3: 0); all 9 survived with at least one headline cut or corrected (round 3: 7 cut, 1 whole). Of 28 headlines 12 survived, 14 were cut or corrected and 2 stood refuted (round 3: 15, 14, 0 of 29): the anytime-valid sample saving (0.53 of fixed n; 1.16-1.18 at equal 80% power) and the Gamma-tail formula for robust-Bayes false alarms. A second agent confirmed 18 of 20 verdict-changing numbers and partly confirmed 2 (round 3: 4 of 5). Two independent prior-work agents found 0 of 9 outright known (round 3: 0 of 8); agent A rated all 9 partly known through methods from other fields, agent B rated 6 partly known and found nothing close for 3 (double-list joint identification, revelation-identification for coarsened lists, W1-budget bounds); they named the same closest paper for 6 of 9 (round 3: 4 of 8). Refuters also found a shared-seed bug in the placebo-split check. No new holdout exposure: guard hits on round 4 files were coincidental power values. Two refuters and the first re-run were stopped by the 5-hour usage limit and rerun from saved work. Small numbers, different agents and topics in each round; this is a description, not an effect estimate.",
+ "plain": "Round 4 ideas all held up in part, two headline numbers fell, and one prior-work agent found three ideas with nothing close in print.",
+ "scope": "List-experiment research pipeline, rounds 3-4 (2026-12-13 to 2026-12-14)",
+ "depends_on": [
+  "PM.round3_vs_round2"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "list-idea-agents/round4/refute/r1-r4/verdicts.json; list-idea-agents/round4/novelty/pwA, pwB/verdicts.json; list-idea-agents/round4/rerun/A, B/results.json",
+   "result": "counts tallied from the verdict files",
+   "date": "2026-12-14"
+  }
+ ],
+ "values": {
+  "ideas": 9,
+  "refuter_coverage": "9/9",
+  "refuted": 0,
+  "survive_cut": 9,
+  "headlines": 28,
+  "headlines_survive": 12,
+  "headlines_cut": 14,
+  "headlines_refuted": 2,
+  "flip_confirmed": "18/20 (2 partly)",
+  "outright_known": 0,
+  "pwB_not_found": 3,
+  "closest_agree": "6/9"
+ },
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": ""
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "PM.round3_vs_round2",
+    "relation": "qualifies"
+   },
+   {
+    "id": "PM.refuter_coverage",
+    "relation": "qualifies"
+   },
+   {
+    "id": "PM.novelty_shift_with_seeding",
+    "relation": "qualifies"
+   }
+  ]
+ },
+ "source": {
+  "docs": [
+   "list-idea-agents/round4/ROUND4.md"
+  ],
+  "files": [],
+  "group": "r4"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added after round 4"
+  }
+ ]
+}
