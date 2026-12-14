@@ -1,0 +1,80 @@
+{
+ "id": "LE.r5.verified_control_records",
+ "kind": "theorem",
+ "statement": "Holding no liars and no false confessions, with the design effect the assumption examined: verifying the sensitive trait for each respondent reduces the variance of a mean design-effect check only by (Var Y1 + Var Y0)/(2 E Var(y0 | z)), median 1.24 over 31 lists, because the control count's own variance is what hides design effects. Record-verified control items (record count r per respondent) remove that variance: with an official prevalence the mean design effect is estimated with 10.6 times (median; 5.4-88.5) less variance than with the official prevalence alone. With records but no trait truth the sharp prevalence interval under a TV budget eps has width at most 2 eps - m_out (m_out the share of treated answers with Y - r outside {0, 1}): at eps = 0.05 at most 0.10, against a median 0.26 for the standard design. Records alone cannot see holders moving down or non-holders moving up (the moves that mimic the other trait status); some sensitive truth restores them. Mississippi (RIS16): the smallest mean design effect detectable with 80% power is 0.17 items with the official result alone, 0.15 with individual truth, 0.05 with verified controls plus the official result; the truth demands about -0.22 (-0.23 for the counts in lists.json, -0.215 for the paper's Table 1 sample). Cut: (1) with exact records and no design effect, Y - r = z for every treated respondent, so the design reveals each treated respondent's answer to the analyst; its gains hold only for exact records and respondents who do not know or suspect the records exist, which is also when no liars is plausible; (2) power against 6% of respondents moved by one item with verified controls plus an official prevalence is 0.80-0.91 for two of four directional patterns and 0.68-0.78 for the other two, and at size against mean-zero moves; (3) the moves records cannot see are not 'exactly the moves that bias the difference in means' (every move biases it).",
+ "plain": "Checking the harmless list items against records makes design-effect checks far sharper, but it also reveals each person's answer to the analyst.",
+ "scope": "31 datasets in listdata (variance and width); simulation calibrated to RIS16",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "list-idea-agents/round5/c3/results (scripts: list-idea-agents/round5/c3/c3_1_verified_controls.py, c3_1_sim.py)",
+   "result": "10.6x median; width <= 2 eps - m_out on 600 random LPs (scipy shim)",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round5/refute/r2/verdicts.json (scripts: list-idea-agents/round5/refute/r2/work)",
+   "result": "survives_cut: re-run with real scipy, every number reproduced; privacy (Y - r = z), power range and 'moves that bias the DiM' cut",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Quatember 2023 (register means of innocuous items)",
+   "Chou, Imai and Rosenfeld 2017 (aggregate truth)",
+   "Kuhn and Vivyan 2022 (individual validation)",
+   "Corstange 2009 (LISTIT)",
+   "Tian et al. 2014 (innocuous variable of known distribution)",
+   "Kowalczyk et al. 2021"
+  ],
+  "searched": "round 5 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-14; both agents partly known; individual record verification of control items not found by either"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_liars",
+   "A.no_overreport",
+   "A.external_known"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.no_liars",
+    "LA.bounded_design_effect",
+    "LA.auxiliary_known",
+    "LT.design_effect_test",
+    "LT.validation",
+    "LQ.prevalence",
+    "LX.bounds"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "c3-1",
+  "files": [
+   "list-idea-agents/round5/c3/ideas.json",
+   "list-idea-agents/round5/refute/r2/verdicts.json"
+  ],
+  "group": "r5"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 5 idea agents, refuted and re-run (group r5)"
+  }
+ ],
+ "values": {
+  "variance_gain_median": 10.6,
+  "individual_truth_gain": 1.24,
+  "width_eps05": 0.1,
+  "standard_width_median": 0.26,
+  "mde_items": "0.17 / 0.15 / 0.05"
+ }
+}

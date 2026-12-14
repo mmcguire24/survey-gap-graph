@@ -1,0 +1,71 @@
+{
+ "id": "LE.r5.self_inclusion_visibility",
+ "kind": "theorem",
+ "statement": "In a network scale-up question ('how many people you know have X'), randomizing half the sample to count 'you and the people you know' turns the question into a list whose control items are the respondent's contacts. With the respondent's tie count d also asked, the handshake identity gives tau = E[A]/E[dZ], E[dZ] being the d-weighted difference in means, so the transmission (visibility) rate tau is identified from a general-population sample without anyone disclosing their own status, separately from the degree ratio delta. The published comparison-ratio method (scale-up over an indirect prevalence estimate, read as the visibility factor) converges to tau*delta, which is the decomposition of Feehan and Salganik 2016. Simulation (homophily 2, mean degree 4, pi 0.15, 40% of holders concealing): the ratio method tends to 0.30 while tau = 0.456; self-inclusion median 0.455, Fieller coverage 0.958 at n = 20000 (an independent graph generator agrees). Precision is the price: the sample for a relative SE of 0.25 is about 21,000 (confidant networks), 9,900 (households) and 14.6 million (acquaintance networks of about 150). Test of tau = 1: size 0.05; power 0.54, or 0.83 Lin-adjusted with size 0.070, at n = 20000. Homophily makes the contacts a positively associated control list (largest likelihood ratio 19-21 vs 4.9 without). Simulation only; exact d, symmetric ties, frame = population and no design effect from self-inclusion are built into every DGP and untested.",
+ "plain": "Asking some people to count themselves along with their contacts measures how often a hidden trait is known to others, without anyone revealing their own status.",
+ "scope": "network scale-up surveys; simulation only (Chung-Lu graphs), no list data",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round5/c6/results (scripts: list-idea-agents/round5/c6/scripts/selfinc_v2.py)",
+   "result": "median 0.455 for tau 0.456",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round5/refute/r4/verdicts.json (scripts: list-idea-agents/round5/refute/r4/work)",
+   "result": "survives: identities exact by enumeration; own SBM generator; comparator is the comparison-ratio method, whose limit is Feehan and Salganik's decomposition",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Feehan and Salganik 2016 (reporting identity; degree ratio x true-positive rate)",
+   "Salganik et al. 2011 (game of contacts)",
+   "Jing et al. 2018 (randomized response inside a scale-up survey)",
+   "Haghdoost et al. 2018 (visibility-factor methods)",
+   "Lubbers, Volker and Bojanowski 2026 (review of 301 scale-up studies)"
+  ],
+  "searched": "round 5 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-14; both agents partly known; randomized self-inclusion not found by either"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.embedded_experiment",
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "C6-1",
+  "files": [
+   "list-idea-agents/round5/c6/ideas.json",
+   "list-idea-agents/round5/refute/r4/verdicts.json"
+  ],
+  "group": "r5"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 5 idea agents, refuted and re-run (group r5)"
+  }
+ ],
+ "values": {
+  "tau": 0.456,
+  "ratio_limit": 0.3,
+  "median_estimate": 0.455,
+  "n_rse025_confidant": 21000
+ }
+}

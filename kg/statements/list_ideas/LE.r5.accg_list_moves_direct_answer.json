@@ -1,0 +1,69 @@
+{
+ "id": "LE.r5.accg_list_moves_direct_answer",
+ "kind": "fact",
+ "statement": "In ACCG 2015 (respondent files, both waves), among respondents who answered the list before the direct question, the list treatment moved the direct answer: main-wave list 5, share answering yes 0.56 in treatment vs 0.43 in control (z 3.03; Fisher p 0.0028; Holm over the 6 neutral list-waves p 0.015, the only one of 6 to survive); replication-wave list 5 z 2.08 (nominal only, Holm 0.19); main-wave list 1 z -1.94. So for list-first respondents the direct answer is post-treatment, and analyses that condition on it pooled over block order (admitter-stratum placebo tests, design-effect gaps by direct answer) are not valid for that half; only directs-first respondents give a pre-treatment direct answer. This is ACCG's own Placebo Test II read list by list; it says nothing about which of the two answers is right.",
+ "plain": "In one study, being shown the list changed how people later answered the direct question, so their direct answers cannot be treated as fixed.",
+ "scope": "ACCG 2015 main and replication respondent files (pandas, not listdata), neutral lists 1, 2, 5, list-first halves",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round5/refute/r2/verdicts.json (scripts: list-idea-agents/round5/refute/r2/work)",
+   "result": "c2-2 headline 4 refuted: balance z 3.03 on main list 5",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round5/rerun/results.json items 2 (second agent, own code; scripts: list-idea-agents/round5/rerun/scripts)",
+   "result": "confirmed: 0.562 vs 0.429, z 3.03, Holm 0.015 (Fisher 0.0028); 1 of 6 survives Holm",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Aronow, Coppock, Crawford and Green 2015 (Placebo Test II)"
+  ],
+  "searched": "round 5 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-14; not searched separately; Placebo Test II is the published check"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.paired_direct",
+    "LA.randomization",
+    "LA.dq_list_consistency",
+    "LT.balance"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "c2-2 (refuter r2)",
+  "files": [
+   "list-idea-agents/round5/refute/r2/verdicts.json",
+   "list-idea-agents/round5/refute/r2/NOTES.md",
+   "list-idea-agents/round5/rerun/results.json"
+  ],
+  "group": "r5"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 5 idea agents, refuted and re-run (group r5)"
+  }
+ ],
+ "values": {
+  "treated_share": 0.56,
+  "control_share": 0.43,
+  "z": 3.03,
+  "holm_p": 0.015,
+  "holm_significant": "1/6"
+ }
+}

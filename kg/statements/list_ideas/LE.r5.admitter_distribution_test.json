@@ -1,0 +1,100 @@
+{
+ "id": "LE.r5.admitter_distribution_test",
+ "kind": "computed",
+ "statement": "With the direct question asked before the list, and holding no liars, no false confessions, no false admission on the direct question and randomization (design effect relaxed alone), admitters are holders and W = Y - T has law L(Y0 | D=1) in control and L(Y1 | D=1) in treatment: no design effect among admitters is exactly W independent of T given D = 1, testable exactly by permutation, and the identified admitter design-effect share is the TV distance between the two laws. The sharp testable content adds the 2J Blair-Imai inequalities among deniers, but they add little power (at most 0.19 over 48 simulated alternatives; full-content test size 0.019-0.025; a z-based version gives 0.21, so this is not an artefact of the exact construction). Aronow et al. 2015 Placebo Test I tests only the mean: against a mean-preserving spread among admitters the permutation test has power 0.44 vs 0.06 (n = 1000, P(D) = 0.5) and 0.83 vs 0.05 (300 admitters, J = 3; 0.35 vs 0.05 at J = 4), while the mean test is stronger against inflation or a pure shift (0.54 vs 0.41; 0.63 vs 0.52). Placebo Test I is reproduced in 10 of 10 published cells in each wave. On ACCG, over the 10 directs-first item-wave cells (the valid family: in lists-first cells the direct answer comes after the list treatment, LE.r5.accg_list_moves_direct_answer), the permutation test rejects 1 of 10 after Holm (nuclear power, main wave: p 0.0006-0.0012 over four runs, Holm at most 0.0125) where the published mean test passes it (p 0.57); the mean test rejects 0 of 10; the flagged cell does not replicate in the replication wave (p 0.16-0.17). Two round 5 agents found this result independently.",
+ "plain": "Checking the whole answer distribution of people who admitted the item directly finds design effects that the published average-based check misses.",
+ "scope": "list plus a prior direct question; simulation, ACCG 2015 respondent files (pandas, not listdata)",
+ "depends_on": [
+  "LE.r5.accg_list_moves_direct_answer"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round5/c1/results, list-idea-agents/round5/c5/results (scripts: list-idea-agents/round5/c1/scripts/sim_adm.py, list-idea-agents/round5/c5/scripts/sim_adm.py)",
+   "result": "0.444 vs 0.058 (c1); 0.831 vs 0.051 (c5)",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round5/c1/results, list-idea-agents/round5/c5/results (scripts: real_adm.py, reproduce_aronow.py, real_accg.py)",
+   "result": "Placebo Test I reproduced 10 of 10; nuclear main directs-first p 0.0012 (c1), 0.0006 (c5)",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round5/refute/r1/verdicts.json (scripts: list-idea-agents/round5/refute/r1/work)",
+   "result": "c1-ADM survives; own code p 0.00073 (B = 200000), Holm <= 0.015",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round5/refute/r4/verdicts.json (scripts: list-idea-agents/round5/refute/r4/work)",
+   "result": "C5-ADM survives; restated with the 10 directs-first cells as the family: 1 of 10, Holm 0.0125",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Aronow, Coppock, Crawford and Green 2015 (Placebo Test I; a distributional test mentioned in words)",
+   "Blair and Imai 2012 (denier-stratum inequalities)",
+   "Kwon and Roth 2026 (share affected)",
+   "Caughey, Dafoe, Li and Miratrix 2023 (randomisation inference)",
+   "Rosenbaum 2002 (randomization inference)",
+   "Kitagawa 2015"
+  ],
+  "searched": "round 5 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-14; both agents partly known for both ideas; B rates C5-ADM the closest to known of the 14 (Aronow et al. 2015 state the distributional implication)"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.paired_direct",
+    "LA.randomization",
+    "LA.no_liars",
+    "LA.dq_no_false_admission",
+    "LA.bounded_design_effect",
+    "LT.design_effect_test",
+    "LT.power"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.f2t_b.aronow_placebo",
+    "relation": "related"
+   }
+  ]
+ },
+ "source": {
+  "idea": "c1-ADM + C5-ADM",
+  "files": [
+   "list-idea-agents/round5/c1/ideas.json",
+   "list-idea-agents/round5/c5/ideas.json",
+   "list-idea-agents/round5/refute/r1/verdicts.json",
+   "list-idea-agents/round5/refute/r4/verdicts.json"
+  ],
+  "group": "r5"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 5 idea agents, refuted and re-run (group r5)"
+  }
+ ],
+ "values": {
+  "power_spread_perm": 0.44,
+  "power_spread_mean": 0.06,
+  "accg_directs_first_holm": "1/10",
+  "flagged_p": 0.0012,
+  "replication_p": 0.16
+ }
+}

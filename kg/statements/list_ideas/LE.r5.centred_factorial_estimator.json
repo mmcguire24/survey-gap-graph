@@ -1,0 +1,88 @@
+{
+ "id": "LE.r5.centred_factorial_estimator",
+ "kind": "theorem",
+ "statement": "IC[(Y_A - m_A)(Y_B - m_B)] = IC[Y_A Y_B] - m_A IC[Y_B] - m_B IC[Y_A], so under the factorial assumptions the doubly centred interaction contrast identifies the joint prevalence like the raw one; with A answered first, IC[Y_A] = 0 holds by the order, and centring A at E[Y_A | z_A = 1] turns the bias under arm-interacting spillover from E[Y_A Delta] into Cov(Y_A, Delta). SE 0.072 vs 0.232 for the raw contrast at n = 2000 with the same bias and coverage; ACCG SE ratio median 3.35 (2.15-4.07) over 20 pair-waves; bias 0.0006 vs -0.058 under arm-interacting spillover unrelated to A's count, -0.041 vs -0.094 when related; under two-directional additive spillover both are biased by about +0.17 and the centred interval covers only 41% (raw 88%). Qualified: the centred estimator is the standard control-variate / regression adjustment on two contrasts that are zero by design (Lin 2013; Lu 2016), and plug-in optimal coefficients give the same SE (0.0704 vs 0.0705); the gain measures how poor the raw plug-in is. Cut: the ACCG joint prevalence of lists 3 and 4. The main-wave point estimate 0.195 exceeds min(p3, p4) = 0.089, and the association's logical maximum (0.077 main, 0.063 replication) is far below the reported interval tops (0.40, 0.25); reported within these Frechet limits the data say little.",
+ "plain": "Centring each list's count before multiplying cuts the joint estimate's error about threefold, a standard adjustment, but in real data the estimate must be kept within logical limits.",
+ "scope": "two cross-randomized lists; simulation (n = 2000), ACCG 2015 respondent files (pandas, not listdata)",
+ "depends_on": [
+  "LE.r3.factorial_joint_identified",
+  "LE.r5.spillover_harm_decomposition"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round5/c4/results (scripts: list-idea-agents/round5/c4/scripts/c4_1_sim.py, c4_1_real.py)",
+   "result": "SE 0.0716 vs 0.232; ACCG ratio 3.35",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round5/refute/r3/verdicts.json (scripts: list-idea-agents/round5/refute/r3/work)",
+   "result": "survives_cut: it is the control-variate adjustment; ACCG joint estimate violates the Frechet bound",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round5/rerun/results.json items 5 (second agent, own code; scripts: list-idea-agents/round5/rerun/scripts)",
+   "result": "confirmed: 0.195 > 0.0888; logical maximum 0.077 / 0.063; 85% of bootstrap draws above it",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Lin 2013 (regression adjustment)",
+   "Lu 2016 (adjustment in 2^K factorials)",
+   "Fox and Tracy 1984 (association from randomized responses)",
+   "Kraemer 1980",
+   "Drane 1976",
+   "Bourke 1982 (joint law from independent masked responses)",
+   "Christofides 2005"
+  ],
+  "searched": "round 5 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-14; both agents partly known"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_design_effect",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.multi_sensitive",
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LQ.joint_prevalence"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "c4-3",
+  "files": [
+   "list-idea-agents/round5/c4/ideas.json",
+   "list-idea-agents/round5/refute/r3/verdicts.json",
+   "list-idea-agents/round5/rerun/results.json"
+  ],
+  "group": "r5"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 5 idea agents, refuted and re-run (group r5)"
+  }
+ ],
+ "values": {
+  "se_ratio_sim": 3.24,
+  "se_ratio_accg_median": 3.35,
+  "accg_joint_main": 0.195,
+  "min_p3_p4": 0.089,
+  "assoc_logical_max": 0.077
+ }
+}

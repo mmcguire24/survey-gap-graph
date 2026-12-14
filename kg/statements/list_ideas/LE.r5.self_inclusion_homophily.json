@@ -1,0 +1,89 @@
+{
+ "id": "LE.r5.self_inclusion_homophily",
+ "kind": "theorem",
+ "statement": "In the self-inclusion design of LE.r5.self_inclusion_visibility (Y = A + T Z), the second factorial moment W = Y(Y-1)/2 satisfies E[W | T=1] - E[W | T=0] = E[AZ], so r = E[AZ]/E[A] (the share of reported holder contacts whose reporter is a holder) and, with q = E[dZ]/E[d], the homophily index H = r - q are identified without anyone disclosing their own status. H does not depend on alter visibility that is unrelated to the alter's own holder ties (exact by enumeration; holds on an independent generator, fails when visibility is tied to position, as the idea states). Simulation (homophily 2, 41% of holders concealing at random): self-inclusion mean 0.164 for H = 0.159 (coverage 0.957); a direct-report index (everyone reports A and own status) has mean 0.099, attenuated by about the concealment share. Precision: SE 0.040 vs 0.0068, about 35 times the sample for equal SE. Cut: that the self-inclusion test is robust where the direct test fails when concealment is tied to network position (1.0 vs 0.095 rejection of a true null). The contrast is mostly precision: at equal SE the direct test rejects about 0.18 vs 0.09-0.10 (n = 5000) and 0.50-0.54 vs 0.17-0.20 (n = 20000), so self-inclusion is less distorted but both tests are oversized. Maintained and untestable: visibility unrelated to an alter's holder ties, and transmission not depending on the reporter's own status (if holders recognise holder contacts 1.6 times as often, the test rejects a true null at 0.32-0.59, n = 5000); no power in acquaintance networks (0.05). Simulation only.",
+ "plain": "The same self-counting question can show whether people with a hidden trait know each other more than chance would give, though it needs large samples.",
+ "scope": "network scale-up surveys; simulation only (Chung-Lu graphs), no list data",
+ "depends_on": [
+  "LE.r5.self_inclusion_visibility"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round5/c6/results (scripts: list-idea-agents/round5/c6/scripts/selfinc_mixing.py)",
+   "result": "0.164 for H 0.159; SE 0.040 vs 0.0068",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round5/refute/r4/verdicts.json (scripts: list-idea-agents/round5/refute/r4/work)",
+   "result": "survives_cut: robustness contrast at unequal precision cut (equal SE 0.18 vs 0.10)",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round5/rerun/results.json items 6 (second agent, own code; scripts: list-idea-agents/round5/rerun/scripts)",
+   "result": "confirmed: equal SE 0.18 vs 0.09 (n = 5000), 0.54 vs 0.20 (n = 20000)",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "DiPrete, Gelman, McCormick, Teitler and Zheng 2011 (segregation from scale-up data)",
+   "McCormick, Salganik and Zheng 2010",
+   "Krivitsky and Morris 2017 (egocentric mixing)",
+   "Crawford, Aronow, Zeng and Li 2018 (homophily in respondent-driven sampling)",
+   "Feehan and Salganik 2016",
+   "Blair and Imai 2012 (joint law of trait and control count)"
+  ],
+  "searched": "round 5 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-14; both agents partly known; a homophily index with masked ego status not found by either"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.embedded_experiment",
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.ei1.r_identified_under_bi",
+    "relation": "related"
+   }
+  ]
+ },
+ "source": {
+  "idea": "C6-2",
+  "files": [
+   "list-idea-agents/round5/c6/ideas.json",
+   "list-idea-agents/round5/refute/r4/verdicts.json",
+   "list-idea-agents/round5/rerun/results.json"
+  ],
+  "group": "r5"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 5 idea agents, refuted and re-run (group r5)"
+  }
+ ],
+ "values": {
+  "H_est": 0.164,
+  "H_true": 0.159,
+  "direct_index": 0.099,
+  "sample_factor": 35,
+  "equal_se_direct": 0.18,
+  "equal_se_self": 0.1
+ }
+}

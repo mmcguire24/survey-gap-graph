@@ -1,0 +1,78 @@
+{
+ "id": "PM.round5_vs_round4",
+ "kind": "aggregate",
+ "statement": "Round 5 (6 idea agents on three questions about the assumptions lists rest on: how to check each one with valid inference, which designs remove or verify it, and out-of-the-box ideas from neighbouring measurement problems; 14 ideas) against round 4 (4 agents, 9 ideas): every idea got a refuter (14 of 14; round 4 9 of 9), and every refuter ran known-answer tests first (all passed). 0 ideas were refuted (round 4: 0); 5 survived whole and 9 with at least one headline cut (round 4: 0 and 9). Of 54 headlines 40 survived, 13 were cut and 1 was refuted (round 4: 12, 14, 2 of 28): a design-effect gap 'Holm-significant in 3 of 6' ACCG list-waves, because among list-first respondents the list treatment moved the direct answer (LE.r5.accg_list_moves_direct_answer). Two pairs of agents reached the same result independently (c1-ADM and C5-ADM; c1-SPILL and c4-1); each pair is one statement. A second agent confirmed 5 of 6 verdict-changing numbers and partly confirmed 1 (AMJ identification: 11 of 13 parameters only under c4's model as written, 3 of 13 with one free order shift per list) (round 4: 18 of 20, 2 partly). Two independent prior-work agents found 0 of 14 outright known (round 4: 0 of 9): agent A rated 13 partly known and found nothing close for 1 (c1-SPILL), agent B rated all 14 partly known; their first-named closest paper agreed for 8 of 14 (round 4: 6 of 9). Refuters found a privacy cost the agent had not named (record-verified control items reveal each treated respondent's answer to the analyst; LE.r5.verified_control_records) and a wrong stored result (LE.exp2.single_list_detects_deflation_only, corrected). The 5-hour usage limit stopped agents three times; each resumed from saved work. scipy was missing for c2, c3 and c5, which used hand-written solvers or skipped engine checks; refuters r2 and r4 reproduced every number with scipy and ran the skipped checks. Under the held-out rule one real-data clause (C5-HYB) was cut and c2-2's AMJ readings were left to LE.val2.amj14_false_confessions. Small numbers, different agents and topics in each round; this is a description, not an effect estimate.",
+ "plain": "Round 5 ideas all held up at least in part, one headline fell to a post-treatment problem, and two pairs of agents found the same result on their own.",
+ "scope": "List-experiment research pipeline, rounds 4-5 (2026-12-13 to 2026-12-14)",
+ "depends_on": [
+  "PM.round4_vs_round3"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "list-idea-agents/round5/refute/r1-r4/verdicts.json; list-idea-agents/round5/novelty/pwA, pwB/verdicts.json; list-idea-agents/round5/rerun/results.json; list-idea-agents/round5/*/NOTES.md",
+   "result": "counts tallied from the verdict files",
+   "date": "2026-12-14"
+  }
+ ],
+ "values": {
+  "ideas": 14,
+  "refuter_coverage": "14/14",
+  "refuted": 0,
+  "survive_whole": 5,
+  "survive_cut": 9,
+  "headlines": 54,
+  "headlines_survive": 40,
+  "headlines_cut": 13,
+  "headlines_refuted": 1,
+  "flip_confirmed": "5/6 (1 partly)",
+  "outright_known": 0,
+  "pwA_not_found": 1,
+  "closest_agree": "8/14",
+  "duplicate_pairs": 2,
+  "usage_limit_stops": 3
+ },
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": ""
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "PM.round4_vs_round3",
+    "relation": "qualifies"
+   },
+   {
+    "id": "PM.refuter_coverage",
+    "relation": "qualifies"
+   },
+   {
+    "id": "PM.novelty_shift_with_seeding",
+    "relation": "qualifies"
+   }
+  ]
+ },
+ "source": {
+  "docs": [
+   "list-idea-agents/round5/BRIEF.md"
+  ],
+  "files": [],
+  "group": "r5"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added after round 5"
+  }
+ ]
+}

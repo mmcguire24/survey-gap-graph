@@ -1,0 +1,87 @@
+{
+ "id": "LE.r5.certain_impossible_ratio",
+ "kind": "theorem",
+ "statement": "Under reading A (design effect allowed; no liars and no false confessions on every added item) and group-wise transport (respondents for whom the sensitive item is false have the design effect of an impossible-item arm P, those for whom it is true that of a certain-item arm K), prevalence is identified by the ratio (S - P)/(K - P), while the usual additive placebo correction S - P identifies pi(1 + gamma), gamma the holder-minus-non-holder design-effect gap (exact population check: additive bias = pi*gamma, ratio bias 0 when transport holds). gamma = 0 becomes testable as K - P = 1 (size 0.043-0.056, power 0.99 against gamma about -0.22 at n = 1000 per arm). Under that holder attenuation at pi = 0.3 the additive correction has bias -0.067 and coverage 0.75, the ratio -0.0004 to -0.006 and 0.956. The (impossible, certain) pair is the optimal known-share pair: at optimal allocation it has no first-order variance cost against the two-arm additive design at gamma = 0 (closed form 1.000; simulated 1.007 and 1.034), while interior pairs cost 1.43-1.93; this holds at gamma = 0 with allocation at the true pi. Group-wise transport itself is untestable. Cut: the claim that no test of gamma = 0 from list data exists (Kiewiet de Jonge and Nickerson 2014 test a certain item against 1, as does ACCG Placebo Test I among admitters; what is new is that the impossible arm cancels the common length effect), and the sentence that topic-driven design effects stay silent for both estimators (repeats LE.des5.placebo_silent_failure).",
+ "plain": "Adding a list with an item everyone has, next to one with an item no one has, corrects a design effect that differs between people with and without the trait, at almost no cost in precision.",
+ "scope": "three-arm placebo design; algebra for any J; simulation only (J = 4, n = 1000 per arm)",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/round5/c2/ideas.json (formal)",
+   "result": "ratio identity; closed-form optimal variance",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round5/c2/results (scripts: list-idea-agents/round5/c2/scripts/sim_calibration.py, design_variance.py)",
+   "result": "bias -0.067 vs -0.0004; SD ratio 1.007 / 1.034",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round5/refute/r2/verdicts.json (scripts: list-idea-agents/round5/refute/r2/work)",
+   "result": "survives_cut: comparator 'none' and the silent-failure sentence cut; exact population means by own quadrature confirm",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Riambau and Ostwald 2021 (always-false placebo arm)",
+   "Kiewiet de Jonge and Nickerson 2014 (near-always-true item)",
+   "Rogan and Gladen 1978 (two-point correction)",
+   "Agerberg and Tannenberg 2021",
+   "Atsusaka and Stevenson 2023 (known-prevalence anchor)"
+  ],
+  "searched": "round 5 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-14; both agents partly known; A notes the last sentence repeats LE.des5.placebo_silent_failure"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.placebo",
+    "LA.randomization",
+    "LA.no_liars",
+    "LA.bounded_design_effect",
+    "LA.placebo_prevalence_known",
+    "LQ.prevalence"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.des5.placebo_silent_failure",
+    "relation": "corroborates"
+   }
+  ]
+ },
+ "source": {
+  "idea": "c2-1",
+  "files": [
+   "list-idea-agents/round5/c2/ideas.json",
+   "list-idea-agents/round5/refute/r2/verdicts.json"
+  ],
+  "group": "r5"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 5 idea agents, refuted and re-run (group r5)"
+  }
+ ],
+ "values": {
+  "additive_bias": -0.067,
+  "additive_coverage": 0.75,
+  "ratio_coverage": 0.956,
+  "sd_ratio_closed_form": 1.0
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "id": "LE.r5.verified_strata_misreport_profiles",
+ "kind": "theorem",
+ "statement": "Holding no design effect, for respondents whose trait status is verified before treatment the Blair-Imai type shares become misreport profiles by control count: among verified holders the liar mass at control count y is m_y = F_T(y) - F_C(y-1), so the liar rate m_y/p_y is point-identified at each y with p_y > 0 (engine LP agrees on 200 random populations; without verification the same masses are only bounded), and among verified non-holders the false-confession rates likewise. Ceiling-only liars (Blair and Imai 2012), uniform liars and the Li (2019) cap become testable restrictions. On the AMJ impossible-event list, read under no design effect only, false-confession rates by control count are 0.01, 0.01, 0.13, 0.47, 0.87; a uniform rate is rejected (Wald p 1.8e-9; also by an exact check: at the 99.9% upper bounds the expected count at 5 is at most 12 against 37 observed), ceiling-only is not (p 0.13). About 1000 verified holders give 0.81-0.94 power against ceiling-only liars when the true rate is 0.15 at every count, and 0.80-0.99 against uniform liars when only the top stratum lies; 300 give 0.39-0.53 and 0.15-0.73 (size 0.042-0.064). On ACCG direct admitters (directs-first, 10 lists, 24 structure tests) 2 reject after Holm, both on one list (main wave, nuclear power) whose top-stratum rate is negative: a strain of the maintained model, not evidence on either structure.",
+ "plain": "If you know who truly has a trait, list answers show at which counts people misreport, so common assumptions about misreporting can be tested.",
+ "scope": "verified-status strata; AMJ 2013 wave 2 list 4 and ACCG 2015 directs-first admitters (pandas, not listdata); simulation",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "engine",
+   "where": "list-idea-agents/round5/c3/results (scripts: list-idea-agents/round5/c3/c3_2_identification.py, c3_2_sim.py, c3_2_real.py)",
+   "result": "per-count rates; uniform rejected p 1.8e-9",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round5/refute/r2/verdicts.json (scripts: list-idea-agents/round5/refute/r2/work)",
+   "result": "survives: scipy chi-square tails agree; exact Poisson check; overall admitter rate reproduces ACCG Placebo Test I",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Kuhn and Vivyan 2022 (partition validation)",
+   "Blair, Chou and Imai 2019 (top-biased and uniform error)",
+   "Ahlquist 2018",
+   "Blair and Imai 2012"
+  ],
+  "searched": "round 5 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-14; both agents partly known; neither found per-count misreport rates from verified strata"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.no_design_effect",
+    "LA.ceiling_floor_liars_only",
+    "LA.bounded_liars",
+    "LQ.misreport_rate",
+    "LT.validation"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  }
+ },
+ "source": {
+  "idea": "c3-2",
+  "files": [
+   "list-idea-agents/round5/c3/ideas.json",
+   "list-idea-agents/round5/refute/r2/verdicts.json"
+  ],
+  "group": "r5"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 5 idea agents, refuted and re-run (group r5)"
+  }
+ ],
+ "values": {
+  "amj_rates": "0.01, 0.01, 0.13, 0.47, 0.87",
+  "uniform_p": 1.8e-09,
+  "ceiling_only_p": 0.13,
+  "accg_holm": "2/24"
+ }
+}

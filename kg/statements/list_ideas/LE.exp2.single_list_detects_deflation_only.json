@@ -1,8 +1,8 @@
 {
  "id": "LE.exp2.single_list_detects_deflation_only",
  "kind": "theorem",
- "statement": "With no liars and no false confessions, prevalence is nonnegative, so the mean design effect m = E[y1 - y0] (raw item coordinates) satisfies m <= DiM; a single list identifies a nonzero mean design effect only when its DiM is negative, i.e. only deflation, never the inflation that threatens low-prevalence under-reported items. Of 31 engine count lists exactly the 2 with negative DiM do so: AMJ14_1 (m <= -0.065 in the agent's coordinates; DiM -0.041) and AMJ14_2 (m <= -0.039; DiM -0.012), in-sample point values, not significant.",
- "plain": "A single list can reveal that the sensitive item pulled control answers down, never that it pushed them up.",
+ "statement": "With no liars and no false confessions, prevalence is nonnegative, so the mean design effect m = E[y1 - y0] (raw item coordinates) satisfies m <= DiM; through its mean a single list identifies a nonzero mean design effect only when its DiM is negative, i.e. only deflation. Of 31 engine count lists exactly the 2 with negative DiM do so: AMJ14_1 (m <= -0.065 in the agent's coordinates; DiM -0.041) and AMJ14_2 (m <= -0.039; DiM -0.012), in-sample point values, not significant. Corrected 2026-12-14: this does not mean a single list can never reveal upward movement. Under no liars and no false confessions a single list can reveal movement of control counts in either direction: F1(v) <= F0(v) fails only if counts moved down (by more than the holders at v), F0(v) <= F1(v+1) only if they moved up (by more than the non-holders at v+1); a one-item rise among non-holders or a one-item fall among holders is undetectable. For a uniform one-item shift independent of the trait, upward shifts need far more respondents to show (median 66% vs 7% over 31 lists, sensitive-answer coordinates), so in practice low-prevalence lists detect mainly deflation (LE.r5.single_list_detects_both_directions).",
+ "plain": "Through its average a single list can only show that the sensitive item pulled answers down; its full answer distribution can also show upward moves, but these need many more people to move.",
  "scope": "any single standard list, no liars, no false confessions",
  "depends_on": [],
  "status": "proved",
@@ -18,6 +18,12 @@
    "where": "list-idea-agents/round2/expand/x2_meta.py",
    "result": "re-run 2026-12-13 on a copy: identical JSON (2 of 31 lists)",
    "date": "2026-12-13"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round5/refute/r1/verdicts.json (scripts: list-idea-agents/round5/refute/r1/work/r1scripts/dir_check.py)",
+   "result": "The old wording ('never ... pushed them up') was contradicted in substance: J = 2 example with up-family violation 0.10; J = 4, W(0) ~ Bin(4, 0.45), prevalence 0.2, every holder up by one: up-family violation 0.0073 > 0. The mean bound m <= DiM stands. Corrected wording from r1.",
+   "date": "2026-12-14"
   }
  ],
  "novelty": {
@@ -45,7 +51,13 @@
    "leads": [
     "F4|LA.no_design_effect"
    ]
-  }
+  },
+  "bears_on": [
+   {
+    "id": "LE.r5.single_list_detects_both_directions",
+    "relation": "qualifies"
+   }
+  ]
  },
  "source": {
   "idea": "EXP2",
@@ -62,6 +74,10 @@
   {
    "date": "2026-12-13",
    "event": "added from idea agents, rechecked (group r2b)"
+  },
+  {
+   "date": "2026-12-14",
+   "event": "wording corrected after round 5 refuter r1: a single list can reveal upward movement; the mean bound (m <= DiM) is unchanged and stays proved; see LE.r5.single_list_detects_both_directions"
   }
  ]
 }

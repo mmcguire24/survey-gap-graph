@@ -3361,7 +3361,7 @@
    "read": "abstract",
    "read_where": "round 4 prior-work agent A, 2026-12-13",
    "patterns": [
-    "Lu[^|]*2026"
+    "(?<![A-Za-z])Lu and Traunm(ue|ü)ller 2026"
    ],
    "mechanisms": [
     "design_effect"
@@ -3432,6 +3432,538 @@
    ],
    "mechanisms": [],
    "url": "https://arxiv.org/abs/2411.14285"
+  },
+  {
+   "key": "transue2009",
+   "cite": "Transue, Lee and Aldrich 2009, Treatment spillover effects across survey experiments, Political Analysis 17(2)",
+   "area": "survey",
+   "establishes": "Earlier survey experiments' treatments can bias later ones; a simple spillover test; randomize experiments independently",
+   "read": "abstract",
+   "read_where": "round 5 prior-work agent A, 2026-12-14",
+   "patterns": [
+    "Transue[^|]*2009"
+   ],
+   "mechanisms": [
+    "spillover"
+   ],
+   "doi": "10.1093/pan/mpn012"
+  },
+  {
+   "key": "freeman1989",
+   "cite": "Freeman 1989, The performance of the two-stage analysis of two-treatment, two-period crossover trials, Statistics in Medicine 8(12)",
+   "area": "stats",
+   "establishes": "A carry-over pretest in crossover trials performs poorly; the two-stage procedure is biased",
+   "read": "metadata",
+   "read_where": "round 5 prior-work agents A and B, 2026-12-14",
+   "patterns": [
+    "Freeman 1989"
+   ],
+   "mechanisms": [
+    "carryover",
+    "pretest"
+   ],
+   "doi": "10.1002/sim.4780081202"
+  },
+  {
+   "key": "tang2010",
+   "cite": "Tang, Agarwal, O'Brien and Meyer 2010, Overlapping experiment infrastructure, KDD",
+   "area": "stats",
+   "establishes": "Independently randomized overlapping experiment layers",
+   "read": "metadata",
+   "read_where": "round 5 prior-work agent A, 2026-12-14",
+   "patterns": [
+    "Tang, Agarwal[^|]*2010"
+   ],
+   "mechanisms": [
+    "spillover"
+   ],
+   "doi": "10.1145/1835804.1835810"
+  },
+  {
+   "key": "kahan2013",
+   "cite": "Kahan 2013, Bias in randomised factorial trials, Statistics in Medicine 32(26)",
+   "area": "stats",
+   "establishes": "Interaction between factorial arms biases main-effect estimates; an interaction pretest does not fix it",
+   "read": "abstract",
+   "read_where": "round 5 prior-work agents A and B, 2026-12-14",
+   "patterns": [
+    "Kahan 2013"
+   ],
+   "mechanisms": [
+    "factorial interaction"
+   ],
+   "doi": "10.1002/sim.5869"
+  },
+  {
+   "key": "jeng2023",
+   "cite": "Jeng 2023, A/B interactions: a call to relax, Microsoft Experimentation Platform article",
+   "area": "stats",
+   "establishes": "Concurrent A/B tests assigned independently; interactions are rare; isolate experiments when suspected",
+   "read": "full",
+   "read_where": "round 5 prior-work agent A, 2026-12-14",
+   "patterns": [
+    "Jeng 2023"
+   ],
+   "mechanisms": [
+    "spillover"
+   ],
+   "url": "https://www.microsoft.com/en-us/research/articles/a-b-interactions-a-call-to-relax"
+  },
+  {
+   "key": "kitagawa2015",
+   "cite": "Kitagawa 2015, A test for instrument validity, Econometrica 83(5)",
+   "area": "pi",
+   "establishes": "The sharp testable implication of instrument validity is nonnegativity of the identified complier densities; a KS-type test",
+   "read": "abstract",
+   "read_where": "round 5 prior-work agents A and B, 2026-12-14",
+   "patterns": [
+    "(?<!Giacomini and )Kitagawa 2015"
+   ],
+   "mechanisms": [
+    "inequality test"
+   ],
+   "doi": "10.3982/ecta11974"
+  },
+  {
+   "key": "rogan_gladen1978",
+   "cite": "Rogan and Gladen 1978, Estimating prevalence from the results of a screening test, American Journal of Epidemiology 107(1)",
+   "area": "epi",
+   "establishes": "Affine correction of apparent prevalence with known sensitivity and specificity (two-point calibration)",
+   "read": "metadata",
+   "read_where": "round 5 prior-work agent A, 2026-12-14",
+   "patterns": [
+    "Rogan and Gladen 1978"
+   ],
+   "mechanisms": [
+    "response_error"
+   ],
+   "doi": "10.1093/oxfordjournals.aje.a112510"
+  },
+  {
+   "key": "hoglinger_jann2018",
+   "cite": "Hoeglinger and Jann 2018, More is not always better: an experimental individual-level validation of the randomized response technique and the crosswise model, PLoS ONE 13(8)",
+   "area": "rr",
+   "establishes": "Individual-level validation; zero-prevalence items reveal false positives of randomized response and crosswise designs",
+   "read": "abstract",
+   "read_where": "round 5 prior-work agent A, 2026-12-14",
+   "patterns": [
+    "H(o|ö|oe)glinger and Jann 2018"
+   ],
+   "mechanisms": [
+    "validation",
+    "response_error"
+   ],
+   "doi": "10.1371/journal.pone.0201770"
+  },
+  {
+   "key": "wolter_diekmann2021",
+   "cite": "Wolter and Diekmann 2021, False positives and the more-is-better assumption in sensitive question research, Public Opinion Quarterly",
+   "area": "rr",
+   "establishes": "False positives in special questioning techniques (search result only)",
+   "read": "abstract",
+   "read_where": "round 5 prior-work agent A, 2026-12-14",
+   "patterns": [
+    "Wolter and Diekmann 2021"
+   ],
+   "mechanisms": [
+    "response_error"
+   ],
+   "doi": "10.1093/poq/nfab043"
+  },
+  {
+   "key": "corstange2009",
+   "cite": "Corstange 2009, Sensitive questions, truthful answers? Modeling the list experiment with LISTIT, Political Analysis 17(1)",
+   "area": "list",
+   "establishes": "Control items asked directly in the control group to model the count",
+   "read": "abstract",
+   "read_where": "round 5 prior-work agent A, 2026-12-14",
+   "patterns": [
+    "Corstange 2009"
+   ],
+   "mechanisms": [
+    "design"
+   ],
+   "doi": "10.1093/pan/mpn013"
+  },
+  {
+   "key": "lipsitch2010",
+   "cite": "Lipsitch, Tchetgen Tchetgen and Cohen 2010, Negative controls, Epidemiology 21(3)",
+   "area": "epi",
+   "establishes": "Negative-control outcomes and exposures to detect bias",
+   "read": "metadata",
+   "read_where": "round 5 prior-work agents A and B, 2026-12-14",
+   "patterns": [
+    "Lipsitch[^|]*2010"
+   ],
+   "mechanisms": [
+    "negative control"
+   ],
+   "doi": "10.1097/ede.0b013e3181d61eeb"
+  },
+  {
+   "key": "lu2016",
+   "cite": "Lu 2016, Covariate adjustment in randomization-based causal inference for 2^K factorial designs, Statistics & Probability Letters",
+   "area": "stats",
+   "establishes": "Covariate adjustment reduces the variance of factorial effect estimators",
+   "read": "metadata",
+   "read_where": "round 5 prior-work agent A, 2026-12-14",
+   "patterns": [
+    "(?<![A-Za-z])Lu 2016"
+   ],
+   "mechanisms": [
+    "variance"
+   ],
+   "doi": "10.1016/j.spl.2016.07.010"
+  },
+  {
+   "key": "lin2013",
+   "cite": "Lin 2013, Agnostic notes on regression adjustments to experimental data, Annals of Applied Statistics 7(1)",
+   "area": "stats",
+   "establishes": "Regression adjustment (with centring) reduces variance in randomized experiments",
+   "read": "metadata",
+   "read_where": "round 5 prior-work agents A and B, 2026-12-14",
+   "patterns": [
+    "(?<![A-Za-z])Lin 2013"
+   ],
+   "mechanisms": [
+    "variance"
+   ],
+   "doi": "10.1214/12-aoas583"
+  },
+  {
+   "key": "kraemer1980",
+   "cite": "Kraemer 1980, Estimation and testing of bivariate association using data generated by the randomized response technique, Psychological Bulletin 87(2)",
+   "area": "rr",
+   "establishes": "Estimating and testing bivariate association from randomized-response data",
+   "read": "metadata",
+   "read_where": "round 5 prior-work agent A, 2026-12-14",
+   "patterns": [
+    "Kraemer 1980"
+   ],
+   "mechanisms": [
+    "randomized_response"
+   ],
+   "doi": "10.1037/0033-2909.87.2.304"
+  },
+  {
+   "key": "drane1976",
+   "cite": "Drane 1976, On the theory of randomized responses to two sensitive questions, Communications in Statistics",
+   "area": "rr",
+   "establishes": "Two randomized-response traits are independent if and only if the randomized responses are",
+   "read": "abstract",
+   "read_where": "round 5 prior-work agent A, 2026-12-14",
+   "patterns": [
+    "Drane 1976"
+   ],
+   "mechanisms": [
+    "randomized_response"
+   ],
+   "doi": "10.1080/03610927608827375"
+  },
+  {
+   "key": "dejong_pieters2019",
+   "cite": "de Jong and Pieters 2019, Assessing sensitive consumer behavior using the item count response technique, Journal of Marketing Research",
+   "area": "list",
+   "establishes": "Single-sample item-count model with a latent trait; a direct-question group on a separate subsample",
+   "read": "part",
+   "read_where": "round 5 prior-work agent A, 2026-12-14",
+   "patterns": [
+    "de Jong and Pieters 2019"
+   ],
+   "mechanisms": [
+    "design",
+    "direct_question"
+   ],
+   "doi": "10.1177/0022243718821312"
+  },
+  {
+   "key": "feehan_salganik2016",
+   "cite": "Feehan and Salganik 2016, Generalizing the network scale-up method, Sociological Methodology 46(1)",
+   "area": "survey",
+   "establishes": "Reporting identity (out-reports equal in-reports); the basic scale-up estimator is off by frame ratio, degree ratio and true-positive rate; visibility from a hidden-population sample",
+   "read": "part",
+   "read_where": "round 5 prior-work agents A and B, 2026-12-14",
+   "patterns": [
+    "Feehan and Salganik 2016"
+   ],
+   "mechanisms": [
+    "network_scale_up"
+   ],
+   "doi": "10.1177/0081175016665425"
+  },
+  {
+   "key": "jing2018",
+   "cite": "Jing, Lu, Cui, Yu and Wang 2018, Combining the randomized response technique and the network scale-up method, Public Health 160:81-86",
+   "area": "rr",
+   "establishes": "Randomized response used inside a scale-up survey, for response bias",
+   "read": "abstract",
+   "read_where": "round 5 prior-work agents A and B, 2026-12-14",
+   "patterns": [
+    "Jing[^|]*2018"
+   ],
+   "mechanisms": [
+    "network_scale_up",
+    "randomized_response"
+   ],
+   "doi": "10.1016/j.puhe.2018.04.002"
+  },
+  {
+   "key": "salganik2011",
+   "cite": "Salganik et al. 2011, The game of contacts: estimating the social visibility of groups, Social Networks 33(2)",
+   "area": "survey",
+   "establishes": "Visibility estimated from a sample of hidden-population members",
+   "read": "abstract",
+   "read_where": "round 5 prior-work agents A and B, 2026-12-14",
+   "patterns": [
+    "Salganik et al\\. 2011"
+   ],
+   "mechanisms": [
+    "network_scale_up"
+   ],
+   "doi": "10.1016/j.socnet.2010.10.006"
+  },
+  {
+   "key": "haghdoost2018",
+   "cite": "Haghdoost et al. 2018, review of visibility-factor estimation methods, Epidemiology and Health",
+   "area": "review",
+   "establishes": "Review of methods for the visibility factor in network scale-up (abstract)",
+   "read": "abstract",
+   "read_where": "round 5 prior-work agent A, 2026-12-14",
+   "patterns": [
+    "Haghdoost[^|]*2018"
+   ],
+   "mechanisms": [
+    "network_scale_up"
+   ],
+   "doi": "10.4178/epih.e2018041"
+  },
+  {
+   "key": "mccormick2010",
+   "cite": "McCormick, Salganik and Zheng 2010, How many people do you know? Efficiently estimating personal network size, JASA 105(489)",
+   "area": "survey",
+   "establishes": "Latent non-random mixing model for aggregated relational data",
+   "read": "abstract",
+   "read_where": "round 5 prior-work agent A, 2026-12-14",
+   "patterns": [
+    "McCormick[^|]*2010"
+   ],
+   "mechanisms": [
+    "network_scale_up"
+   ],
+   "doi": "10.1198/jasa.2009.ap08518"
+  },
+  {
+   "key": "diprete2011",
+   "cite": "DiPrete, Gelman, McCormick, Teitler and Zheng 2011, Segregation in social networks based on acquaintanceship and trust, American Journal of Sociology 116(4)",
+   "area": "survey",
+   "establishes": "Segregation estimated from aggregated relational data by respondent group",
+   "read": "metadata",
+   "read_where": "round 5 prior-work agent A, 2026-12-14",
+   "patterns": [
+    "DiPrete[^|]*2011"
+   ],
+   "mechanisms": [
+    "network_scale_up"
+   ],
+   "doi": "10.1086/659100"
+  },
+  {
+   "key": "krivitsky_morris2017",
+   "cite": "Krivitsky and Morris 2017, Inference for social network models from egocentrically sampled data, Annals of Applied Statistics 11(1)",
+   "area": "stats",
+   "establishes": "Mixing inference from egocentric samples with observed ego traits",
+   "read": "metadata",
+   "read_where": "round 5 prior-work agent A, 2026-12-14",
+   "patterns": [
+    "Krivitsky and Morris 2017"
+   ],
+   "mechanisms": [
+    "network"
+   ],
+   "doi": "10.1214/16-aoas1010"
+  },
+  {
+   "key": "khan2018",
+   "cite": "Khan, Lee, Fellows and Dombrowski 2018, respondent-driven capture-recapture with anonymity, PLoS ONE 13(4)",
+   "area": "survey",
+   "establishes": "Network population size by respondent-driven capture-recapture (opened while checking a hit; not relevant)",
+   "read": "abstract",
+   "read_where": "round 5 prior-work agent A, 2026-12-14",
+   "patterns": [
+    "Khan[^|]*2018"
+   ],
+   "mechanisms": [
+    "network_scale_up"
+   ],
+   "doi": "10.1371/journal.pone.0195959"
+  },
+  {
+   "key": "lubbers2026",
+   "cite": "Lubbers, Volker and Bojanowski 2026, From hidden populations to social structure (review of scale-up and ARD studies), Social Networks 86",
+   "area": "review",
+   "establishes": "Review of 301 network scale-up / ARD studies; no randomized self-inclusion design or list-experiment combination found",
+   "read": "part",
+   "read_where": "round 5 prior-work agent B, 2026-12-14",
+   "patterns": [
+    "Lubbers[^|]*2026"
+   ],
+   "mechanisms": [
+    "network_scale_up"
+   ],
+   "url": "https://ddd.uab.cat/pub/artpub/2026/328264/socialnet_a2026v86p273.pdf"
+  },
+  {
+   "key": "crawford2018",
+   "cite": "Crawford, Aronow, Zeng and Li 2018, Identification of homophily and preferential recruitment in respondent-driven sampling, American Journal of Epidemiology 187(1)",
+   "area": "survey",
+   "establishes": "A homophily index relative to random mixing identified from respondent-driven sampling",
+   "read": "abstract",
+   "read_where": "round 5 prior-work agent B, 2026-12-14",
+   "patterns": [
+    "Crawford, Aronow[^|]*2018"
+   ],
+   "mechanisms": [
+    "homophily"
+   ],
+   "doi": "10.1093/aje/kwx208"
+  },
+  {
+   "key": "atsusaka_stevenson2023",
+   "cite": "Atsusaka and Stevenson 2023, A bias-corrected estimator for the crosswise model with inattentive respondents, Political Analysis 31(1)",
+   "area": "rr",
+   "establishes": "A known-prevalence anchor question for design-based bias correction",
+   "read": "abstract",
+   "read_where": "round 5 prior-work agent B, 2026-12-14",
+   "patterns": [
+    "Atsusaka and Stevenson 2023"
+   ],
+   "mechanisms": [
+    "crosswise",
+    "calibration anchor"
+   ],
+   "doi": "10.1017/pan.2021.43"
+  },
+  {
+   "key": "bourke1982",
+   "cite": "Bourke 1982, Randomized response multivariate designs for categorical data, Communications in Statistics - Theory and Methods 11",
+   "area": "rr",
+   "establishes": "Independent randomized-response trials per variate (Kronecker design matrix); joint distribution by inversion",
+   "read": "abstract",
+   "read_where": "round 5 prior-work agent B, 2026-12-14",
+   "patterns": [
+    "Bourke 1982"
+   ],
+   "mechanisms": [
+    "randomized_response",
+    "joint distribution"
+   ],
+   "doi": "10.1080/03610928208828430"
+  },
+  {
+   "key": "borusyak2014",
+   "cite": "Borusyak 2014, Bounding the population shares affected by treatments, SSRN",
+   "area": "causal",
+   "establishes": "Bounds on the share of units affected by a treatment from the marginal distributions",
+   "read": "metadata",
+   "read_where": "round 5 prior-work agent B, 2026-12-14",
+   "patterns": [
+    "Borusyak 2014"
+   ],
+   "mechanisms": [
+    "share affected"
+   ],
+   "doi": "10.2139/ssrn.2473827"
+  },
+  {
+   "key": "sayed2024",
+   "cite": "Sayed, Cruyff and van der Heijden 2024, Modeling evasive response bias in randomized response, Psychometrika 89(4)",
+   "area": "rr",
+   "establishes": "Cheater detection vs self-protective no-saying in randomized response; no list experiment",
+   "read": "part",
+   "read_where": "round 5 prior-work agent B, 2026-12-14",
+   "patterns": [
+    "Sayed[^|]*2024"
+   ],
+   "mechanisms": [
+    "randomized_response"
+   ],
+   "url": "https://www.cambridge.org/core/product/365c2345c4ea512fadb98020e7ae312e/core-reader"
+  },
+  {
+   "key": "gregori2024",
+   "cite": "Gregori, De Jong and Pieters 2024, The crosswise model for surveys on sensitive topics: item selection and analysis, Psychometrika 89(3)",
+   "area": "rr",
+   "establishes": "Crosswise framework; list experiments only as alternatives",
+   "read": "part",
+   "read_where": "round 5 prior-work agent B, 2026-12-14",
+   "patterns": [
+    "Gregori[^|]*2024"
+   ],
+   "mechanisms": [
+    "crosswise"
+   ],
+   "url": "https://www.cambridge.org/core/product/f011650a6b8eac6ea1b1e517a13ec461/core-reader"
+  },
+  {
+   "key": "huber_mellace2015",
+   "cite": "Huber and Mellace 2015, Testing instrument validity for LATE identification based on inequality moment constraints, Review of Economics and Statistics 97(2)",
+   "area": "pi",
+   "establishes": "Inequality moment constraints as testable implications of instrument validity",
+   "read": "abstract",
+   "read_where": "round 5 prior-work agent B, 2026-12-14",
+   "patterns": [
+    "Huber and Mellace 2015"
+   ],
+   "mechanisms": [
+    "inequality test"
+   ],
+   "doi": "10.1162/rest_a_00450"
+  },
+  {
+   "key": "roth2022",
+   "cite": "Roth 2022, Pretest with caution: event-study estimates after testing for parallel trends, AER: Insights 4(3)",
+   "area": "causal",
+   "establishes": "Conventional pretests can have low power against the bias they guard against, and conditioning on passing distorts inference",
+   "read": "abstract",
+   "read_where": "round 5 prior-work agent B, 2026-12-14",
+   "patterns": [
+    "(?<![A-Za-z-])Roth 2022"
+   ],
+   "mechanisms": [
+    "pretest power"
+   ],
+   "doi": "10.1257/aeri.20210236"
+  },
+  {
+   "key": "balke_pearl1997",
+   "cite": "Balke and Pearl 1997, Bounds on treatment effects from studies with imperfect compliance, JASA 92",
+   "area": "pi",
+   "establishes": "Sharp bounds by linear programming over response types",
+   "read": "metadata",
+   "read_where": "round 5 prior-work agent B, 2026-12-14",
+   "patterns": [
+    "Balke and Pearl 1997"
+   ],
+   "mechanisms": [
+    "linear programming bounds"
+   ],
+   "doi": "10.1080/01621459.1997.10474074"
+  },
+  {
+   "key": "duterte_appendix",
+   "cite": "Online appendix to 'Pretending to support? Duterte's popularity and democratic backsliding in the Philippines'",
+   "area": "list",
+   "establishes": "Applies the Aronow et al. placebo tests and the Blair-Imai test separately on the full sample; no distributional or non-admitter test",
+   "read": "part",
+   "read_where": "round 5 prior-work agent B, 2026-12-14",
+   "patterns": [
+    "Duterte"
+   ],
+   "mechanisms": [
+    "placebo test",
+    "design_effect"
+   ],
+   "url": "https://static.cambridge.org/content/id/urn%3acambridge.org%3aid%3aarticle%3as1598240823000188/resource/name/s1598240823000188sup002.pdf"
   }
  ]
 }

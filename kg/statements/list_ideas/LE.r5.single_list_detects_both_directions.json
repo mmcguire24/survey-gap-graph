@@ -1,0 +1,85 @@
+{
+ "id": "LE.r5.single_list_detects_both_directions",
+ "kind": "theorem",
+ "statement": "Holding no liars and no false confessions (design effect relaxed alone), with V(0) = W(0) and V(1) = W(1) + X, exactly F1(v) - F0(v) = [P(W1 <= v) - P(W0 <= v)] - P(W1 = v, X = 1) and F0(v) - F1(v+1) = [P(W0 <= v) - P(W1 <= v)] - P(W1 = v+1, X = 0). So a violation of the first Blair-Imai family proves net downward movement of control counts across v larger than the holders at v, and a violation of the second proves net upward movement larger than the non-holders at v+1: a single list can reveal movement in either direction. A one-item rise among non-holders or a one-item fall among holders is invisible to both families, and recoding the item (counts mirrored) swaps the two families. Examples: J = 2, W(0) = 1 and X = 1 for everyone, 10% move to 2: up-family violation 0.10; J = 4, W(0) ~ Bin(4, 0.45), prevalence 0.2, every holder's control count up by one: up-family violation 0.0073, down family not violated (refuter). For a uniform one-item shift independent of the trait, upward shifts need far more movers to show: median minimal share 0.66 up vs 0.07 down over 31 lists in sensitive-answer coordinates, up harder in 28 of 31 (0.63 vs 0.09 and 23 of 31 in raw item coordinates), because non-holders are usually the majority; in practice low-prevalence lists detect mainly deflation. Directional one-sided tests (exact Fisher per v, Bonferroni over J): 0 of 31 down and 0 of 31 up after Holm over 62; the one nominal 'up' signal (RIS16, p 0.008, Holm 0.50) is NO-coded and is a downward signal in sensitive-answer coordinates. Corrects the wording of LE.exp2.single_list_detects_deflation_only.",
+ "plain": "One list can show that a sensitive item moved other answers up as well as down, though upward moves need many more people to show.",
+ "scope": "any single standard list, no liars, no false confessions; 31 datasets in listdata",
+ "depends_on": [],
+ "status": "proved",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/round5/c1/ideas.json (formal)",
+   "result": "identities checked to 3e-16 on 2000 random laws (c1); re-derived by r1",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "engine",
+   "where": "list-idea-agents/round5/c1/results (scripts: list-idea-agents/round5/c1/scripts/direction.py, field_direction.py)",
+   "result": "0.632 up vs 0.091 down (raw); 0 of 62 after Holm",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round5/refute/r1/verdicts.json (scripts: list-idea-agents/round5/refute/r1/work)",
+   "result": "survives; thresholds by closed form 0.660 vs 0.074 in engine coordinates, 28 of 31; holder-up example 0.0073; contradicts LE.exp2.single_list_detects_deflation_only as worded",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Blair and Imai 2012 (two inequality families; qualitative power asymmetry, Sec. 3.1.1)",
+   "Kitagawa 2015 (testable implications as nonnegative densities)",
+   "Blair, Coppock and Moor 2020"
+  ],
+  "searched": "round 5 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-14; both agents partly known; agent A notes it restricts LE.exp2.single_list_detects_deflation_only"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.standard",
+    "LA.no_liars",
+    "LA.bounded_design_effect",
+    "LT.design_effect_test",
+    "LT.power"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.exp2.single_list_detects_deflation_only",
+    "relation": "qualifies"
+   }
+  ]
+ },
+ "source": {
+  "idea": "c1-DIR",
+  "files": [
+   "list-idea-agents/round5/c1/ideas.json",
+   "list-idea-agents/round5/refute/r1/verdicts.json"
+  ],
+  "group": "r5"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 5 idea agents, refuted and re-run (group r5)"
+  }
+ ],
+ "values": {
+  "median_share_up": 0.66,
+  "median_share_down": 0.07,
+  "up_harder": "28/31",
+  "example_violation": 0.1,
+  "holm_rejections": 0
+ }
+}

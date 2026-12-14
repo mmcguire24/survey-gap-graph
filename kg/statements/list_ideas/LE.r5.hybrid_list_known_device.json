@@ -1,0 +1,93 @@
+{
+ "id": "LE.r5.hybrid_list_known_device",
+ "kind": "theorem",
+ "statement": "Under randomization and no liars and no false confessions on both components (design effect relaxed alone), a second answer R from the same respondent with known P(R = 1 | Z) = a + bZ (forced-response randomized response, crosswise, or a truthful direct question with b = 1) identifies in each arm P(Y = y, Z = 1 | T = t) = ((1-a) P(Y=y, R=1 | t) - a P(Y=y, R=0 | t))/b, hence the laws of Y0 and Y1 within each trait status; eps_hyb = sum_z P(Z=z) TV(L(Y1 | z), L(Y0 | z)) is the sharp minimal design-effect share and is at least the list-only one. For design effects whose list law satisfies the Blair-Imai inequalities every level-alpha list-only test has power at most alpha at every n, while the hybrid tests are consistent: against a compensating design effect (eps_hyb 0.066, list-only 0, engine-confirmed) the full test has power 0.90 at n = 2000 with b = 1 (an independent likelihood-ratio test 0.89) and the hybrid mean test 0.05. The privacy price is roughly 1/b^2 in sample size (power 0.999, 0.87, 0.61, 0.40 at n = 4000 for b = 1, 0.75, 0.6, 0.5; below the rule at b = 0.5). Size 0.037-0.080 over 24 null cells; the full Wald test is oversized (0.08) in one sparse crosswise cell. On ACCG directs-first halves, with the direct question as the b = 1 component, the full within-trait permutation test rejects 1 of 6 primary list-waves after Holm (nuclear power, main wave, p 0.0015-0.0025, Holm at most 0.015), driven by the admitter stratum (admitter-only p 0.0012; the same cell as LE.r5.admitter_distribution_test), and does not replicate (p 0.14); the hybrid mean and trait tests do not reject. Caveat: the full statistic includes cells with treated non-admitters at J+1 or treated admitters at 0 (1-5 respondents in 7 of 10 directs-first list-waves; about 2.5 of 22 in the flagged cell's statistic). One clause of the real-data headline was cut under the held-out rule.",
+ "plain": "Asking about the same item again through a known-probability device lets a survey see design effects that no list-only check can ever detect, at a cost in sample size.",
+ "scope": "list crossed with a known-probability device; simulation (2000 reps per cell); ACCG 2015 directs-first halves (pandas, not listdata)",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/round5/c5/ideas.json (identification)",
+   "result": "re-derived by hand by r4",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round5/c5/results (scripts: list-idea-agents/round5/c5/scripts/sim_hyb.py, real_accg.py)",
+   "result": "power 0.902 vs list-only <= 0.05; nuclear main p 0.0015",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round5/refute/r4/verdicts.json (scripts: list-idea-agents/round5/refute/r4/work)",
+   "result": "survives_cut: engine eps_list = 0, coupling LP eps_hyb = c5's, independent EM LR test; closing clause of the real-data headline cut (held-out rule)",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Aronow, Coppock, Crawford and Green 2015 (list and direct question on the same respondents)",
+   "de Jong and Pieters 2019",
+   "Bourke 1982 (inverting known randomized-response designs)",
+   "Borusyak 2014 (share affected)",
+   "Kwon and Roth 2026",
+   "Huang, Fang, Hanley and Rosenblum 2016",
+   "Atsusaka and Stevenson 2023",
+   "Blair and Imai 2012"
+  ],
+  "searched": "round 5 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-14; both agents partly known by components; the within-respondent design itself not found by either"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.combined_indirect",
+    "LD.paired_direct",
+    "LA.randomization",
+    "LA.no_liars",
+    "LA.bounded_design_effect",
+    "LA.known_design",
+    "LT.design_effect_test",
+    "LT.power"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.dx3.invisible_design_effects",
+    "relation": "qualifies"
+   }
+  ]
+ },
+ "source": {
+  "idea": "C5-HYB",
+  "files": [
+   "list-idea-agents/round5/c5/ideas.json",
+   "list-idea-agents/round5/refute/r4/verdicts.json"
+  ],
+  "group": "r5"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 5 idea agents, refuted and re-run (group r5)"
+  }
+ ],
+ "values": {
+  "power_full_b1": 0.902,
+  "list_only_power_max": 0.05,
+  "eps_hyb": 0.066,
+  "accg_holm": "1/6",
+  "flagged_p": 0.0015
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "id": "LE.r5.shared_draw_order_bias",
+ "kind": "theorem",
+ "statement": "With K lists answered in an order and one-directional spillover of list j's treatment onto list k's control count (mean sigma_jk), holding no liars, no false confessions and no within-list design effect, DiM_k = p_k + sum over earlier j of rho_jk sigma_jk, rho_jk = E[z_j | z_k=1] - E[z_j | z_k=0]; for any spillover form the bias is zero when z_k is independent of the earlier draws (simulated -0.1298 vs predicted -0.130 for one shared draw; largest bias 0.0022 with independent draws). So independent draws (ACCG) need no order design for prevalence, while a shared draw (AMJ, rho = +-1) needs each list to come first for some respondents and then uses only those, at about twice the variance for two block orders (2.06, 1.98). In AMJ's one-draw block-order design the 8 differences in means identify 3 of 13 parameters (p1, p3 and the spillover of list 3 onto list 4), not p2. Cut and partly confirmed: from all 16 arm-by-order means, 11 of 13 are identified (all but p2 and one spillover) under c4's model as written, in which control-count levels do not depend on block order; with one free order shift per list (a pure order effect on control counts, which differences in means remove) it falls back to 3 of 13 (1 of 13 under the other within-block reading). Either way the identifying combinations for p1 and p3 are the first-position differences in means. If lists keep their numbered order within a block, the placebo list's difference in means where it follows list 3 is minus that spillover plus the impossible item's own design effect: 0.112 (SE 0.051) vs 0.011 (0.049) in the other order, Holm 0.17 over 6, not a finding; the within-block order is documented neither in the data nor in the papers. ACCG direct-block order: differences in means between block orders 0 of 10 after Holm.",
+ "plain": "When several lists share one random draw, carry-over between them turns into bias, so each list can be trusted only where it comes first; separate draws avoid this.",
+ "scope": "multi-list designs; simulation (AMJ-like, n = 3000), AMJ 2013 wave 2 and ACCG 2015 respondent files (pandas)",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round5/c4/results (scripts: list-idea-agents/round5/c4/scripts/c4_2_sim.py, c4_2_real.py)",
+   "result": "bias formula; variance price 2.06 / 1.98; AMJ rank check 3 of 13",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round5/refute/r3/verdicts.json (scripts: list-idea-agents/round5/refute/r3/work)",
+   "result": "survives_cut: AMJ identification count understated (11 of 13 from all means)",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round5/rerun/results.json items 4 (second agent, own code; scripts: list-idea-agents/round5/rerun/scripts)",
+   "result": "partly: 11 of 13 only with no order-level effect on control counts; 3 of 13 with a free order shift per list (R1), 1 of 13 (R2)",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Transue, Lee and Aldrich 2009",
+   "Diaz 2023 (carryover design effects in double lists)",
+   "Grizzle 1965 (first-period analysis)",
+   "Tang, Agarwal, O'Brien and Meyer 2010 (independent overlapping experiments)",
+   "Jeng 2023 (independent concurrent A/B tests)"
+  ],
+  "searched": "round 5 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-14; both agents partly known (independent randomization as the fix is standard)"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.multi_sensitive",
+    "LD.placebo",
+    "LA.randomization",
+    "LA.no_order_effect",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LQ.prevalence"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.f2t_d.pooled_bias_decomposition",
+    "relation": "related"
+   },
+   {
+    "id": "LE.des2.prior_diaz",
+    "relation": "related"
+   }
+  ]
+ },
+ "source": {
+  "idea": "c4-2",
+  "files": [
+   "list-idea-agents/round5/c4/ideas.json",
+   "list-idea-agents/round5/refute/r3/verdicts.json",
+   "list-idea-agents/round5/rerun/results.json"
+  ],
+  "group": "r5"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 5 idea agents, refuted and re-run (group r5)"
+  }
+ ],
+ "values": {
+  "bias_sim": -0.1298,
+  "bias_pred": -0.13,
+  "variance_price": 2.06,
+  "amj_from_dims": "3/13",
+  "amj_from_all_means": "11/13 without order-level effects; 3/13 with one free shift per list",
+  "placebo_holm": 0.17
+ }
+}

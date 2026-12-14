@@ -1,0 +1,92 @@
+{
+ "id": "LE.r5.placebo_forbidden_cells",
+ "kind": "theorem",
+ "statement": "Under reading A (design effect allowed; no liars and no false confessions on the added item) an impossible-item arm cannot show count J+1 and a known-true arm cannot show 0, so those cells give an exact one-sided test of the reading, and a placebo built with such cells can fail visibly instead of silently. On the AMJ impossible-event list this is LE.val2.amj14_false_confessions and Ahlquist 2018 (not restated here); the only addition is that the share at J+1 does not vary with the item's position (permutation p 0.73). On ACCG's three neutral lists, with the direct answer as the item's truth, the holder-minus-non-holder design-effect gap gamma (which an impossible placebo cannot see) has negative point estimates in all six list-waves (-0.06 to -0.40). Refuted: 'Holm-significant in 3 of 6' (pooled over block order): among list-first respondents the direct answer is post-treatment (LE.r5.accg_list_moves_direct_answer), so pooled gamma is not identified; on directs-first respondents 1 of 6 survives Holm (main list 2: -0.40, SE 0.13, Holm p 0.016), and the others keep their sign with half the sample (main list 5 -0.46, replication list 2 -0.27), so 1 of 6 is not evidence that gamma is zero elsewhere. Caveat: every list-wave has 1-8 respondents in the forbidden cells (non-admitters at J+1, admitters at 0; 4 of 6 list-waves among directs-first respondents, and two pooled list-waves rest on one respondent). The AMJ second reading (no design effect held) is left out: it repeats Blair, Chou and Imai 2019 and Ahlquist 2018, and one list is not read under both models here.",
+ "plain": "A placebo item that no one has, or that everyone has, can show when the usual placebo reading breaks; in one study the design-effect gap it targets held up in one of six list-waves once post-treatment answers were set aside.",
+ "scope": "AMJ 2013 wave 2 list 4 and ACCG 2015 neutral lists (respondent files via pandas, not listdata)",
+ "depends_on": [
+  "LE.r5.accg_list_moves_direct_answer"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round5/c2/results (scripts: list-idea-agents/round5/c2/scripts/real_data.py)",
+   "result": "position p 0.73; gamma by list-wave",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round5/refute/r2/verdicts.json (scripts: list-idea-agents/round5/refute/r2/work)",
+   "result": "survives_cut: AMJ parts known; headline 4 (3 of 6) refuted, 1 of 6 on directs-first",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round5/rerun/results.json items 2 (second agent, own code; scripts: list-idea-agents/round5/rerun/scripts)",
+   "result": "confirmed: pooled 3 of 6, directs-first 1 of 6 (main list 2, -0.400, Holm 0.016)",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Ahlquist 2018 (the same 2.4% at the maximum)",
+   "Blair, Chou and Imai 2019",
+   "Ahlquist, Mayer and Jackman 2014",
+   "Hoeglinger and Jann 2018 (zero-prevalence items)",
+   "Aronow, Coppock, Crawford and Green 2015"
+  ],
+  "searched": "round 5 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-14; both agents partly known; A and B: the AMJ part repeats LE.val2.amj14_false_confessions and Ahlquist 2018 Sec. 3"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.placebo",
+    "LD.paired_direct",
+    "LA.no_liars",
+    "LA.bounded_design_effect",
+    "LT.validation"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.val2.amj14_false_confessions",
+    "relation": "corroborates"
+   },
+   {
+    "id": "LE.r5.certain_impossible_ratio",
+    "relation": "related"
+   }
+  ]
+ },
+ "source": {
+  "idea": "c2-2",
+  "files": [
+   "list-idea-agents/round5/c2/ideas.json",
+   "list-idea-agents/round5/refute/r2/verdicts.json",
+   "list-idea-agents/round5/rerun/results.json"
+  ],
+  "group": "r5"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 5 idea agents, refuted and re-run (group r5)"
+  }
+ ],
+ "values": {
+  "gamma_directs_first_holm": "1/6",
+  "gamma_main_list2": -0.4,
+  "position_p": 0.73
+ }
+}

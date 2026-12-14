@@ -1,0 +1,112 @@
+{
+ "id": "LE.r5.spillover_harm_decomposition",
+ "kind": "theorem",
+ "statement": "Two lists with independently randomized arms, answered by the same respondents, identify the joint prevalence by the 2x2 interaction contrast of the product of the two counts (LE.r3.factorial_joint_identified). Holding within each list no design effect, no liars and no false confessions, and writing cross-list spillover as Y_j(a,b) = W_j + a Z_j + b A_j + a b B_j (a own arm, b other arm), the contrast's bias is exactly E[A_j A_k] + E[(W_j+Z_j+A_j) B_k] + E[B_j (W_k+Z_k+A_k)] + E[B_j B_k] (two agents independently; re-derived by hand, Monte Carlo with n = 4e6 agrees). So one-way additive spillover leaves the contrast unbiased whatever its size; only spillover that interacts with the receiving list's arm, or additive spillover in both directions on the same respondents, biases it, and a fixed order with no way back rules out the two-directional term. Simulated bias: -0.005 under additive spillover on 35% of respondents, -0.094 under arm-interacting spillover on 2.3% (closed form -0.095), +0.174 under two-directional spillover on 17%. In an LP on a population calibrated to ACCG lists 3 and 4, the sign of the association is lost at 1.3% of respondents (unrestricted one-directional budget) and 1.2% (arm-interacting budget) in the strongest-association scenario, at 0.2-0.3% in weaker ones, with the two budgets equal in every scenario, and never under additive spillover (identified-set width 0 in 6 of 6). Cut: that the usual check (effect of the other list's arm, pooled over this list's arm) targets the harmless form and that a dedicated interaction test improves on it. Against interaction spillover the pooled check has the same noncentrality as the interaction test (signal halved, SE halved; exact power 0.299 vs 0.304), against two-way additive spillover only the pooled check has power (0.81 vs 0.05), and on one list two-way additive spillover has the same law as the harmless one-way form, so only checks on both lists can tell them apart. None of the checks sees harmful spillover of realistic size: with arm-interacting spillover giving a raw bias of -0.094 (about 1.6 times the true joint prevalence 0.06) at n = 2000, the control-cell, pooled and interaction checks reject at 0.05, 0.06 and 0.06. On ACCG a spillover that biases the contrast by one of its SEs gives any of these checks a z of about 1.4 (power about 0.3; ratio 1.03-2.53, median 1.45 over 40 ordered list pairs). ACCG shows no detected spillover (0 of 10 receiving lists and 0 of 40 forward pairs after Holm), which cannot rule out bias-relevant spillover; its backward-pair negative controls assume a within-block list order the paper does not document.",
+ "plain": "Carry-over from one list to another only spoils the joint estimate when it depends on both lists being shown, and the usual checks are too weak to see that kind.",
+ "scope": "two cross-randomized lists; simulation (J = 4, ACCG-calibrated control laws), LP on one ACCG-calibrated population, ACCG 2015 respondent files (pandas, not listdata)",
+ "depends_on": [
+  "LE.r3.factorial_joint_identified"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/round5/c1/ideas.json (formal); list-idea-agents/round5/c4/ideas.json (identities)",
+   "result": "coefficient of ab in the product; re-derived by refuters r1 and r3",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round5/c1/results, list-idea-agents/round5/c4/results (scripts: list-idea-agents/round5/c1/scripts, list-idea-agents/round5/c4/scripts)",
+   "result": "bias 0 / 0.384 / 0.18 by spillover form (c1); -0.005 / -0.094 / +0.174 (c4); LP sign loss 0.013 / 0.012",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round5/refute/r1/verdicts.json (scripts: list-idea-agents/round5/refute/r1/work)",
+   "result": "c1-SPILL survives_cut: 'usual check targets the harmless form' cut (pooled 0.304 vs interaction 0.306)",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round5/refute/r3/verdicts.json (scripts: list-idea-agents/round5/refute/r3/work)",
+   "result": "c4-1 survives_cut: ACCG 'no spillover' cut (checks reject 0.049-0.068 in D2)",
+   "date": "2026-12-14"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round5/rerun/results.json items 1 and 3 (second agent, own code; scripts: list-idea-agents/round5/rerun/scripts)",
+   "result": "item 1 confirmed (exact 0.299 vs 0.304; two-way additive 0.811 vs 0.050); item 3 confirmed (bias -0.0947; checks 0.050 / 0.059 / 0.059)",
+   "date": "2026-12-14"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Transue, Lee and Aldrich 2009 (spillover across survey experiments)",
+   "Kahan 2013 (bias from interaction in factorial trials)",
+   "Freeman 1989 (carry-over pretest in crossover trials)",
+   "Roth 2022 (power of pretests against the bias they guard)",
+   "Diaz 2023 (carryover design effects in double lists)",
+   "Lipsitch, Tchetgen Tchetgen and Cohen 2010 (negative controls)",
+   "Tang, Agarwal, O'Brien and Meyer 2010 (overlapping experiments)",
+   "Balke and Pearl 1997 (LP bounds)",
+   "Christofides 2005 (two sensitive traits)"
+  ],
+  "searched": "round 5 prior-work agents A and B (independent; B saw only the neutral restatement), OpenAlex, web, arXiv, 2026-12-14; A: c1-SPILL not found (components partly known), c4-1 partly known; B: both partly known; the two ideas are the same decomposition, found independently"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LD.multi_sensitive",
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LQ.joint_prevalence",
+    "LX.bounds",
+    "LT.power"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.r3.factorial_designs_compared",
+    "relation": "qualifies"
+   }
+  ]
+ },
+ "source": {
+  "idea": "c1-SPILL + c4-1",
+  "files": [
+   "list-idea-agents/round5/c1/ideas.json",
+   "list-idea-agents/round5/c4/ideas.json",
+   "list-idea-agents/round5/refute/r1/verdicts.json",
+   "list-idea-agents/round5/refute/r3/verdicts.json",
+   "list-idea-agents/round5/rerun/results.json"
+  ],
+  "group": "r5"
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "event": "added from round 5 idea agents, refuted and re-run (group r5)"
+  }
+ ],
+ "values": {
+  "rho_median": 1.45,
+  "pooled_power": 0.299,
+  "interaction_power": 0.304,
+  "d2_bias": -0.094,
+  "d2_check_power_max": 0.06,
+  "sign_loss_eps": "0.012-0.013",
+  "accg_holm_rejections": 0
+ }
+}
