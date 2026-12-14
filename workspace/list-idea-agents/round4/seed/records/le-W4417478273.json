@@ -1,0 +1,223 @@
+{
+  "paper_id": "le-W4417478273",
+  "main_id": null,
+  "short": "Egypt corruption list experiment whose difference in means (1.472) exceeds 1, read as a one-sided design effect from control-arm cognitive load",
+  "depth": "full",
+  "kind": "applied",
+  "read_method": "full text extracted by script, read in full by list-reader",
+  "source_url": "https://nsd.pku.edu.cn/docs/20251020153052631679.pdf",
+  "read_date": "2026-12-13",
+  "lists": [
+    {
+      "id": "L1",
+      "topic": "being asked to pay a bribe to a public official (past 12 months)",
+      "country": "Egypt (Cairo, Alexandria, Suez, Asyut)",
+      "year_fielded": "not stated",
+      "design": "LD.paired_direct",
+      "features": {
+        "J": 4,
+        "control_correlation": "unplanned",
+        "allocation": "250:250",
+        "sensitive_position": "last",
+        "mode": "interviewer_face",
+        "direct_question": "all_before_list",
+        "sample": "convenience"
+      },
+      "n": {
+        "control": 250,
+        "treatment": 250,
+        "total": 500
+      },
+      "estimators": [
+        "LX.dim"
+      ],
+      "estimands": [
+        "LQ.prevalence",
+        "LQ.subgroup_prevalence",
+        "LQ.sensitivity_bias"
+      ],
+      "estimate": "control mean 1.844 (SE 0.072), treatment mean 3.316; difference in means 1.472 (HC2 SE 0.109), above the theoretical maximum 1; by education: low 1.350 (0.217, n=120), mid 1.729 (0.132, n=309), high 0.822 (0.291, n=71); direct questions: 71.2% witnessed or experienced corruption, 64.4% paid extra money or gift for a public service",
+      "diagnostics": {
+        "LT.design_effect_test": "rejected",
+        "LT.balance": "not_rejected",
+        "LT.ceiling_floor_check": "not_run"
+      },
+      "data": {
+        "public": false,
+        "doi": null,
+        "form": "arm_means",
+        "where": "Table 3 gives arm means and subgroup estimates; no archive named"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "R1",
+      "type": "empirical",
+      "text": "Difference in means of 1.472 (HC2 SE 0.109) for bribe-request experience, above the logical maximum of 1 (t-test of beta<1 gives p<0.0001); balance t-tests on demographics do not reject",
+      "designs": [
+        "LD.standard"
+      ],
+      "estimators": [
+        "LX.dim"
+      ],
+      "estimands": [
+        "LQ.prevalence"
+      ],
+      "assumes": [
+        "LA.randomization",
+        "LA.no_liars"
+      ],
+      "relaxes": [],
+      "diagnostics": [
+        "LT.balance"
+      ],
+      "status": "empirical",
+      "where": "Table 1, Table 3"
+    },
+    {
+      "id": "R2",
+      "type": "test",
+      "text": "Blair-Imai design-effect test rejects no design effect for the full sample (p<0.0001) and for the low and mid education groups (p=0.0164, p<0.0001); it does not reject for the high education group (p=1)",
+      "designs": [
+        "LD.standard"
+      ],
+      "estimators": [
+        "LX.dim"
+      ],
+      "estimands": [
+        "LQ.misreport_rate"
+      ],
+      "assumes": [
+        "LA.randomization"
+      ],
+      "relaxes": [],
+      "diagnostics": [
+        "LT.design_effect_test"
+      ],
+      "status": "empirical",
+      "where": "Section Paradoxical Results, Table 3"
+    },
+    {
+      "id": "R3",
+      "type": "bound",
+      "text": "With inattentive respondents answering at random, the difference-in-means bias is p(e - tau), at most 1, so inattention cannot produce an estimate of 1.472",
+      "designs": [
+        "LD.standard"
+      ],
+      "estimators": [
+        "LX.dim"
+      ],
+      "estimands": [
+        "LQ.prevalence"
+      ],
+      "assumes": [
+        "LA.randomization",
+        "LA.error_model_known_form"
+      ],
+      "relaxes": [
+        {
+          "drop": "LA.no_response_error",
+          "to": "LA.error_model_known_form",
+          "relative_to": "difference-in-means estimator"
+        }
+      ],
+      "diagnostics": [],
+      "status": "asserted",
+      "where": "Section Possible Reasons for the Design Effect"
+    },
+    {
+      "id": "R4",
+      "type": "empirical",
+      "text": "Subgroup difference-in-means estimates are at or above 1 for nearly all age, gender, income and city groups; those not distinguishable from 1 are younger, female, high-income and Asyut",
+      "designs": [
+        "LD.standard"
+      ],
+      "estimators": [
+        "LX.dim"
+      ],
+      "estimands": [
+        "LQ.subgroup_prevalence"
+      ],
+      "assumes": [
+        "LA.randomization",
+        "LA.no_liars"
+      ],
+      "relaxes": [],
+      "diagnostics": [],
+      "status": "empirical",
+      "where": "Table 4"
+    },
+    {
+      "id": "R5",
+      "type": "identification",
+      "text": "Hypothesis that control-arm cognitive load (unrelated control items after corruption questions) makes less educated control respondents undercount, a one-sided design effect that inflates the estimate; no timing data, only enumerator reports, so not tested",
+      "designs": [
+        "LD.standard"
+      ],
+      "estimators": [
+        "LX.dim"
+      ],
+      "estimands": [
+        "LQ.misreport_rate"
+      ],
+      "assumes": [
+        "LA.randomization",
+        "LA.monotone_design_effect",
+        "LA.no_order_effect"
+      ],
+      "relaxes": [],
+      "diagnostics": [],
+      "status": "asserted",
+      "where": "Section Possible Reasons; Concluding Remarks"
+    },
+    {
+      "id": "R6",
+      "type": "design",
+      "text": "Practical advice: use a separate sample for the direct question, choose control items on the survey theme, give respondents pen and paper or cartoons, and consider LISTIT to balance cognitive load across arms",
+      "designs": [
+        "LD.standard",
+        "LD.listit"
+      ],
+      "estimators": [
+        "LX.dim"
+      ],
+      "estimands": [
+        "LQ.prevalence"
+      ],
+      "assumes": [],
+      "relaxes": [],
+      "diagnostics": [],
+      "status": "asserted",
+      "where": "Concluding Remarks"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "Bounds on prevalence when the design effect is one-sided (control arm only undercounts), so the difference in means is an upper bound; combine with the logical maximum 1 and the observed counts",
+      "relaxes": [
+        "LA.no_design_effect"
+      ],
+      "designs": [
+        "LD.standard"
+      ],
+      "estimands": [
+        "LQ.prevalence"
+      ],
+      "anchors": [
+        "R5",
+        "L1"
+      ],
+      "stakes": "An estimate above 1 would still give an informative interval instead of being discarded",
+      "known": "The paper only diagnoses the violation and offers no corrected estimate or bound"
+    }
+  ],
+  "notes": [
+    "[reader note] Year fielded not stated. Source is a Peking University working paper (E2025008); the corpus DOI is the later China Economic Journal version.",
+    "[reader note] Authors are Momtaz and Liu, matching the corpus entry.",
+    "[reader note] Direct questions came before the list (Q1-Q9) but are not paired with the sensitive item in the same arm design; LD.paired_direct is the nearest design.",
+    "[reader note] Table 3 low and mid education estimates are given as p-values 0.0164 and <0.0001 from the Blair-Imai test.",
+    "[review] R3 bounds the bias from inattentive random answering, a nonstrategic response error, so it relaxes LA.no_response_error to a known error form, not the design effect. R5 is a stated hypothesis, not a result; its relaxation is removed."
+  ]
+}

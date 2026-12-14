@@ -1,0 +1,96 @@
+{
+ "paper_id": "le-W3014448506",
+ "main_id": null,
+ "short": "Five-method comparison of abortion incidence in Ghana in which a double list experiment and a practice list both fail validity checks",
+ "depth": "full",
+ "kind": "applied",
+ "read_method": "full text extracted by script (europepmc), read in full by list-reader",
+ "source_url": "https://europepmc.org/article/PMC/PMC7245387",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "induced abortion in the past 12 months",
+   "country": "Ghana",
+   "year_fielded": "2018",
+   "design": "LD.double_list",
+   "features": {
+    "J": 4,
+    "control_correlation": "not_stated",
+    "allocation": "1:1",
+    "sensitive_position": "not_stated",
+    "mode": "interviewer_face",
+    "direct_question": "all_after_list",
+    "sample": "probability"
+   },
+   "n": {"control": null, "treatment": null, "total": null},
+   "estimators": ["LX.dim_weighted"],
+   "estimands": ["LQ.prevalence"],
+   "estimate": "List A: difference in means 0.014 (95% CI 0.000 to 0.060), 14 per 1000 (0 to 60); List B: 0.057 (0.000 to 0.117), 57 per 1000 (0 to 117); Northern zone estimate -2 per 1000",
+   "diagnostics": {
+    "LT.validation": "rejected"
+   },
+   "data": {"public": false, "doi": null, "form": "none", "where": "analysis plan pre-registered at OSF (https://osf.io/285ew); no data archive named"}
+  },
+  {
+   "id": "L2",
+   "topic": "practice list: eaten koose in the past week",
+   "country": "Ghana",
+   "year_fielded": "2018",
+   "design": "LD.standard",
+   "features": {
+    "J": null,
+    "control_correlation": "not_stated",
+    "allocation": "not_stated",
+    "sensitive_position": "not_stated",
+    "mode": "interviewer_face",
+    "direct_question": "all_after_list",
+    "sample": "probability"
+   },
+   "n": {"control": null, "treatment": null, "total": null},
+   "estimators": ["LX.dim_weighted"],
+   "estimands": ["LQ.prevalence", "LQ.sensitivity_bias"],
+   "estimate": "list estimate 29% against 43% from the direct question; CIs do not overlap (data not shown)",
+   "diagnostics": {
+    "LT.validation": "rejected"
+   },
+   "data": {"public": false, "doi": null, "form": "none", "where": "data not shown"}
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "empirical",
+   "text": "Double list estimates of national abortion incidence differ between list A (14 per 1000) and list B (57), with CIs reaching 0, and the Northern zone estimate is negative, so the list is judged unreliable and dropped from the five-method comparison",
+   "designs": ["LD.double_list"],
+   "estimators": ["LX.dim_weighted"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.known_design"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Results, Table 2"
+  },
+  {
+   "id": "R2",
+   "type": "empirical",
+   "text": "A practice list on a non-sensitive event (koose eaten) gives 29% against 43% on the direct question with non-overlapping CIs, read as evidence respondents misunderstood the list format in a low-numeracy setting",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim_weighted"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "diagnostics": ["LT.validation"],
+   "status": "empirical",
+   "where": "Results, paragraph 1 (data not shown)"
+  }
+ ],
+ "questions": [],
+ "notes": [
+  "[reader note] Number of respondents in each list arm (group 1 and group 2) is not printed; CBS total is 4722 women (4713 unweighted in direct reporting), not recorded as list n.",
+  "[reader note] Allocation 'two equal-sized groups' recorded as 1:1; each group is treated on one list, so the 1:1 refers to the double-list group split.",
+  "[reader note] Practice list J, arm sizes and the estimate table are not shown ('data not shown'); the sensitive item position (fifth item) is stated for the abortion list but the position was not randomised per the text, recorded as not_stated.",
+  "[reader note] No formal design-effect test or ceiling/floor check reported; the negative Northern-zone estimate is used informally as invalidity. Paper attributes failure to poor comprehension/low numeracy, not to liars.",
+  "[reader note] List estimate was compared with a direct question on the practice item, so L2 is a validation against a direct report, not a known truth (profile proposal: validation against direct question on placebo/practice item, nearest LT.validation).",
+  "[reader note] Analysis uses poststratification weights and Stata svyset; recorded as LX.dim_weighted. Data availability not stated beyond OSF pre-registration."
+ ]
+}

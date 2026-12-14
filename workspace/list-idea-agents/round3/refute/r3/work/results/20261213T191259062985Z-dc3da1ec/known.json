@@ -1,0 +1,53 @@
+[
+ {
+  "name": "blair_imai RIS16",
+  "pass_": true,
+  "detail": "BI refuted on RIS16 (engine returns None; closed-form min share = -eps_min_counts), consistent",
+  "bi_min": -0.030611869288744514
+ },
+ {
+  "name": "blair_imai AALL1",
+  "pass_": true,
+  "detail": "max abs diff 1.39e-16"
+ },
+ {
+  "name": "blair_imai AALL2",
+  "pass_": true,
+  "detail": "max abs diff 6.94e-17"
+ },
+ {
+  "name": "blair_imai ACCG15_1",
+  "pass_": true,
+  "detail": "max abs diff 5.55e-17"
+ },
+ {
+  "name": "li2019 AALL1",
+  "pass_": true,
+  "detail": "engine lam=0.31783 [0.36313,0.53232] hand lam=0.31783 [0.36313,0.53232]"
+ },
+ {
+  "name": "li2019 AALL2",
+  "pass_": true,
+  "detail": "engine lam=0.43313 [0.22286,0.39314] hand lam=0.43313 [0.22286,0.39314]"
+ },
+ {
+  "name": "RIS16 engine = hand-mirrored counts",
+  "pass_": true,
+  "detail": ""
+ },
+ {
+  "name": "RIS16 + RIS16_yes DiM sum to 1",
+  "pass_": true,
+  "detail": "RIS16 (NO, mirrored) DiM=0.41841; RIS16_yes (YES, raw) DiM=0.58159; sum=1.000000000000"
+ },
+ {
+  "name": "truth coding",
+  "pass_": true,
+  "detail": "RIS16 affirmative=False truth=0.653 (official NO share in the sampled counties); RIS16_yes affirmative=True truth=0.347 (official YES share). Treated item (Chou-Imai-Rosenfeld): 'Voted yes on the personhood initiative', so raw counts count YES; raw DiM 0.5816 estimates the YES share against 0.347; engine RIS16 targets NO (0.653) with DiM 0.4184. Same gap 0.2346 in both."
+ },
+ {
+  "name": "m15_summary.csv / validate.py",
+  "pass_": null,
+  "detail": "m15_summary.csv present: False; bounds/validate.py present: False. Not run; replaced by the hand Li computation above."
+ }
+]

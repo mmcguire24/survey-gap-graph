@@ -1,0 +1,1638 @@
+{
+ "about": "Known results from the claims graph, by statement id. Built by seed_pack.py; items the holdout guard flags are left out.",
+ "left_out": 1,
+ "results": [
+  {
+   "id": "LE.des1.complement_assumption",
+   "status": "checked",
+   "plain": "The negated version only works if people who did not do X reliably say so to 'I did NOT do X'.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.des1.de_test_power",
+   "status": "computed",
+   "plain": "The control arm adds a design-effect check to the mirror design, but it would rarely detect a realistic effect at usual sample sizes.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.des1.kappa_le_2eps",
+   "status": "proved",
+   "plain": "The mirror arm only helps if one believes the two framings move control answers less than the design effect itself.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.des1.mirror_identity",
+   "status": "proved",
+   "plain": "Asking 'did X' to one half and 'did NOT do X' to the other cancels any shared shift of the control answers, provided both framings shift them equally and the negation is read as the opposite.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.des1.negation_misresponse_bias",
+   "status": "checked",
+   "plain": "If some people misread 'did NOT', or agree with everything, or are neither for nor against, the mirror estimate is off by about half that share times (1 - 2 x prevalence).",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.des1.prior_chaudhuri_christofides",
+   "status": "checked",
+   "plain": "A list design pairing a sensitive item with its complement, without a control group, was published in 2006-2007.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.des1.variance_gain",
+   "status": "checked",
+   "plain": "In this example the mirror estimator has about 70% less sampling variance than the usual difference in means and is not pulled down by the shared deflation.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.des2.prior_diaz",
+   "status": "checked",
+   "plain": "Checking whether a double list is consistent across its two orders is already published.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.des3.shortest_list_frontier",
+   "status": "computed",
+   "plain": "For the same leakage, shorter lists give the narrower robust interval in every search tried.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.des3.tail_predictor",
+   "status": "computed",
+   "plain": "The rule of thumb for which lists are robust fails for lists piled at 0 and J, though the privacy trade-off still holds.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.des3.width_privacy_tradeoff",
+   "status": "computed",
+   "plain": "Control lists that make the robust interval narrow are the ones that make each answer more revealing.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.des4.benchmark_truth_sensitivity",
+   "status": "computed",
+   "plain": "If the 'known' benchmark share is off by 3 points, the design effect it implies changes by about 15%.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.des4.mississippi_eps_noliars",
+   "status": "computed",
+   "plain": "On the one list with a known truth, matching the truth needs about 6% of people's control answers to have moved.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.des4.prior_auxiliary_truth",
+   "status": "checked",
+   "plain": "Using a known true share to check or improve a list estimate is published; using it to calibrate another item is not found.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.des5.placebo_known",
+   "status": "checked",
+   "plain": "Placebo items to correct the longer-list effect are an existing design.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.des5.placebo_silent_failure",
+   "status": "computed",
+   "plain": "A placebo item cannot see a design effect caused by the sensitive topic, and then gives a confident wrong answer.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.dx1.direct_claims_artefact",
+   "status": "computed",
+   "plain": "The 'fragile' list-versus-direct claims are just tiny, non-significant gaps rescaled.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.dx1.field_fragility",
+   "status": "computed",
+   "plain": "Existence findings survive large violations; magnitude findings fall at about 5%.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.dx1.fragility_lp",
+   "status": "proved",
+   "plain": "How many respondents must misbehave for a published claim to fail.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.dx2.epsmin_ks_form",
+   "status": "refuted",
+   "plain": "The minimum design effect is the sum of two stochastic-dominance gaps between the arms.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.dx2.liars_untestable",
+   "status": "proved",
+   "plain": "A single list can only ever reject the no-design-effect assumption, never the no-liars one.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.dx2.rejection_location",
+   "status": "checked",
+   "plain": "Failed design-effect tests say which way answers moved, not who moved them.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.dx3.field_test",
+   "status": "checked",
+   "plain": "Counting how many lists fail the test says nothing about design effects across the field.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.dx3.invisible_design_effects",
+   "status": "computed",
+   "plain": "A passed design-effect test is not evidence that there is no design effect.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.dx3.power",
+   "status": "checked",
+   "plain": "Even large samples do not detect the common design-effect patterns.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.dx4.design_tradeoff",
+   "status": "checked",
+   "plain": "More control items buy privacy at a cost in robustness; negatively correlated items do better on both.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.dx4.prereg_forecast",
+   "status": "computed",
+   "plain": "Bounds can be forecast before fielding, but mostly because the forecast is told the right prevalence.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.ei1.miv_down_rejected",
+   "status": "checked",
+   "plain": "The data often reject that holders give fewer 'yes' control answers, but mostly through the top control cell, which is also where response errors pile up.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.ei1.miv_up_narrowing_no_liars",
+   "status": "computed",
+   "plain": "Assuming holders give more same-direction control answers tightens no-liar bounds by about a tenth, most where the assumption barely fits.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.ei1.projection_bootstrap_oversize",
+   "status": "checked",
+   "plain": "The original test rejects up to about twice too often when nothing is wrong.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.ei1.r_identified_under_bi",
+   "status": "proved",
+   "plain": "Under the standard assumptions the trait rate at each control count is known, so testing monotonicity is a test of J inequalities on known ratios.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.ei1.top_biased_mimics_miv",
+   "status": "checked",
+   "plain": "A few percent of respondents answering the maximum is enough to produce the 'association' EI1 reports.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.ei2.cell_epsmin_superadditive",
+   "status": "proved",
+   "plain": "Looking within covariate cells can reveal design effects that cancel out in the pooled data.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.ei3.nondiff_ceiling_liars",
+   "status": "proved",
+   "plain": "If ceiling liars lie at the same rate in every demographic group, the group with the smallest room for liars caps the lying rate for everyone.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.ei4.mississippi_eps_star_no_liars",
+   "status": "computed",
+   "plain": "If nobody lied, about 6% of Mississippi respondents must have changed their control answers for the list to match the referendum.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.ei4.mississippi_yes_framing",
+   "status": "computed",
+   "plain": "The YES framing needs the same 6% design effect.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.ei4.transport_no_liars",
+   "status": "computed",
+   "plain": "If other lists carried Mississippi's design effect, six of them would no longer show a prevalence above 10%.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.engine.bi_r8",
+   "status": "computed",
+   "plain": "The engine reproduces the published ceiling/floor bounds.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.engine.bi_shares",
+   "status": "computed",
+   "plain": "The engine recovers Blair and Imai's identified type shares.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.engine.ris16_design_effect_only",
+   "status": "computed",
+   "plain": "Mississippi needs about 6% of respondents to change their control answer for the list to match the official result without liars.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.engine.validation",
+   "status": "computed",
+   "plain": "The engine reproduces the earlier replication's numbers exactly.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.est1.gluing",
+   "status": "proved",
+   "plain": "Sharing a control group does not help bound the difference between two sensitive items unless you assume something that links the items.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.est1.kappa_star_closed_form",
+   "status": "proved",
+   "plain": "Without liars, the difference between two items is robust exactly up to a differential design effect of the observed gap divided by the number of control items.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.est1.pair_contrast_bounds",
+   "status": "computed",
+   "plain": "The published KCG97 contrast is robust; the MPY14 and AALL contrasts need nearly identical misreporting on the two items.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.est2.group_contrast_bounds",
+   "status": "computed",
+   "plain": "Group comparisons are signed only if misreporting is proportional and the design effect is common.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.est2.ratio_identity",
+   "status": "proved",
+   "plain": "If both groups under-report by the same proportion, the ratio of list estimates is the true ratio.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.est3.admitter_calibration_point",
+   "status": "proved",
+   "plain": "People who admit the behaviour directly show how much the list itself shifts answers, and that shift can be subtracted for everyone else.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.est3.admitter_liars_counterexample",
+   "status": "checked",
+   "plain": "If some people who admit directly still leave the item out on the list, the correction over-corrects.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.est3.kappa_link_bounds",
+   "status": "checked",
+   "plain": "The admitter link narrows sensitivity-bias bounds a lot, but fails when the design effect falls on deniers or holders only.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.est4.association_fragile",
+   "status": "checked",
+   "plain": "The joint prevalence of two sensitive traits is lost at small design effects unless the arms share one.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.est4.both_items_moment",
+   "status": "proved",
+   "plain": "Adding an arm with both sensitive items gives their joint prevalence by a simple formula, if nothing else goes wrong.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.exp1.fosd_test_no_power",
+   "status": "computed",
+   "plain": "A test of the threshold ordering would almost never detect misreporting.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.exp1.nesting_is_fosd",
+   "status": "checked",
+   "plain": "Ordering threshold lists only says the treated counts must fall as the threshold rises.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.exp2.careless_inflation_erases",
+   "status": "checked",
+   "plain": "One percent of treated respondents ticking every item would be enough to manufacture the vote-buying result.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.exp2.coverage_collapse",
+   "status": "computed",
+   "plain": "More studies make a biased meta-analysis more confidently wrong.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.exp2.identified_set_mu_pm_eta",
+   "status": "proved",
+   "plain": "A bounded bias in every list shifts the pooled result by at most that bound, however many studies are pooled.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.exp2.single_list_detects_deflation_only",
+   "status": "proved",
+   "plain": "A single list can reveal that the sensitive item pulled control answers down, never that it pushed them up.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.exp3.spurious_ceiling_effect",
+   "status": "computed",
+   "plain": "An outer treatment that shifts the control items can create a small fake effect through ceiling lying.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.exp4.poisson_fragility",
+   "status": "computed",
+   "plain": "Poisson-style list designs give up little robustness for their privacy gain.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.exp4.tv_lemma",
+   "status": "computed",
+   "plain": "How much misreporting is needed to explain away a list result entirely is the total variation distance between the arms.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.f2t_a.eps_over_s_law",
+   "status": "proved",
+   "plain": "A design-effect budget for the whole sample can sit entirely in one small subgroup, multiplied by one over its share.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.f2t_a.kcg97_south_sign_breakdown",
+   "status": "computed",
+   "plain": "Subgroup contrasts from list experiments lose their sign at design effects of about 5 to 8 points.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.f2t_a.london_cell_bias",
+   "status": "checked",
+   "plain": "Validated turnout data show cell-level list errors of varied size, all consistent with noise.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.f2t_b.aronow_placebo",
+   "status": "checked",
+   "plain": "The assumption that buys point identification is not supported in three datasets, though the tests are noisy.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.f2t_b.joint_list_dq_set",
+   "status": "computed",
+   "plain": "Asking the direct question too mostly raises the lower bound to the admitted share; the joint table adds a little.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.f2t_c.mrse_six_eps",
+   "status": "computed",
+   "plain": "An outer treatment's effect on a list outcome must exceed about six times the allowed design effect to be signed.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.f2t_d.pooled_bias_decomposition",
+   "status": "computed",
+   "plain": "A double list halves the bias only when the effect carries into the next list, which is exactly when its test fires.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.f5_1.ahlquist_no_liars_clause",
+   "status": "proved",
+   "plain": "The difference in means does need the no-liars assumption.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.f5_1.ceiling_floor_no_rescue",
+   "status": "computed",
+   "plain": "Ceiling and floor liars never fix a failed list; they only raise the upper bound.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.f5_1.err_betabinomial_implies",
+   "status": "proved",
+   "plain": "The profile wrongly says the beta-binomial control model implies the NLS control-mean model.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.f5_1.err_bounded_de_merged",
+   "status": "computed",
+   "plain": "One profile term mixes two different design-effect limits that give different answers.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.f5_1.err_diag_mapping",
+   "status": "proved",
+   "plain": "The profile says the design-effect test and the ceiling check detect liars; they cannot.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.f5_1.err_independence_unrecorded",
+   "status": "computed",
+   "plain": "Three results labelled as relaxations quietly add an assumption.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.f5_1.err_liar_levels_y0",
+   "status": "computed",
+   "plain": "The profile's definition of 'no liars' also forbids any design effect.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.f5_1.relabel_trait_agnostic",
+   "status": "proved",
+   "plain": "Whatever design effect you allow, adding liars never changes whether the data fit.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.f5_2.closed_form_bounds",
+   "status": "disputed",
+   "plain": "The closed-form error bounds are right only for top-biased error independent of the trait.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.f5_2.error_cannot_cause_rejection",
+   "status": "proved",
+   "plain": "Random top or uniform answers cannot make a list fail the design-effect test.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.f5_2.le_c2_needs_independence",
+   "status": "computed",
+   "plain": "LE-C2's lower bound silently assumes the error is unrelated to the trait.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.f5_2.ml_bias_sign",
+   "status": "checked",
+   "plain": "Top-biased error can push the ML estimate down even though it pushes the simple estimate up.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.f5_3.eq2_fixed_sample",
+   "status": "proved",
+   "plain": "The paper compares a fixed-sample list variance with a sampling variance for the direct question.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.f5_3.low_variance_designs",
+   "status": "computed",
+   "plain": "For well-designed low-variance lists the published formula understates the list's variance by up to half.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.f5_3.ratio_15_not_14",
+   "status": "computed",
+   "plain": "The list needs about 15 times the direct question's sample, not 14; a rounding-scale correction for BCM's example.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.f5_4.lict_crossover",
+   "status": "checked",
+   "plain": "Panel list experiments are crossover designs: trends cancel, carryover does not.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.f5_5.conjugate_distance_bias",
+   "status": "checked",
+   "plain": "The data-dependent prior biases the list estimate when the direct question is moderately biased.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.f5_6.one_item_deflation",
+   "status": "computed",
+   "plain": "Allowing one-item deflation alone leaves prevalence almost unbounded above.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.fp1.arm_differential_rescue",
+   "status": "computed",
+   "plain": "Error that differs by arm, or depends on item order, can produce a failed design-effect test.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.fp1.symmetric_error_masks_only",
+   "status": "proved",
+   "plain": "Random answering in both arms can hide a design effect but cannot fake one.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.fp2.top_error_equivalence",
+   "status": "proved",
+   "plain": "Answering the maximum is indistinguishable from a ceiling false confession, or from a floor lie in reverse-coded lists.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.fp2.units_artifact",
+   "status": "computed",
+   "plain": "The 3%-versus-10% comparison is an artefact of measuring one per holder and the other per respondent.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.fp3.breakoff_cannot_explain_rejections",
+   "status": "refuted",
+   "plain": "Nonresponse in general can explain design-effect rejections as cheaply as a design effect; only treated-only breakoff cannot.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.fp3.breakoff_widening",
+   "status": "computed",
+   "plain": "Each point of treated-arm breakoff widens the prevalence interval by about 3 points and biases the DiM without warning.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.fp3.lp_vs_lee",
+   "status": "computed",
+   "plain": "A list-aware version of Lee bounds is 15-30% narrower and equals Lee plus the list's count-order constraints.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.fp3.monotone_breakoff_rmin",
+   "status": "computed",
+   "plain": "Treated-only breakoff would have to be about 19 times larger than a design effect to explain the rejections.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.fp3.nonmonotone_silent_miss",
+   "status": "checked",
+   "plain": "When the control arm also loses respondents, FP3's bounds can silently exclude the truth.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.fp3.two_sided_nonresponse",
+   "status": "computed",
+   "plain": "Selective 'don't know' answers in both arms can mimic a design effect at about the same size.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.fp4.weighted_lp_identification",
+   "status": "proved",
+   "plain": "Clustered or weighted samples change only the inputs to the bounds, not the bounds problem.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.idea1.grain",
+   "status": "computed",
+   "plain": "The broad vocabulary merges about a quarter of the field's distinct assumption sets.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.idea1.pair_count",
+   "status": "computed",
+   "plain": "The lattice is small and the rule keeps only 30 of the possible pair cells.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.idea1.profile_size",
+   "status": "computed",
+   "plain": "The field model was built, a little smaller in designs and assumptions and larger in estimators than the Doc guessed.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.idea2.built",
+   "status": "checked",
+   "plain": "The LP engine exists and validates; it does not do inference.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.idea2.li_match",
+   "status": "computed",
+   "plain": "Li's bounds are reproduced on the 17 lists where his model fits; on the other 14 the model is refuted.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.idea2.linear_claim",
+   "status": "refuted",
+   "plain": "Claim that every common assumption is linear in the type shares.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.idea2.nonlinear_assumptions",
+   "status": "checked",
+   "plain": "Independence and Li's monotone liars need a sweep of LPs, not one LP.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.idea2.timing",
+   "status": "computed",
+   "plain": "The LPs solve in a few milliseconds up to J = 10.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.idea3.bcm_census",
+   "status": "checked",
+   "plain": "The 2017 census counts quoted in the Doc match the paper's record.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.idea3.field_size",
+   "status": "checked",
+   "plain": "The field is about 775 indexed works (465 articles); the census corpus adds citers to reach 861.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.idea3.methods_core_size",
+   "status": "computed",
+   "plain": "The methods core is about 77 to 102 papers, within the Doc's guess; half is still unread.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.idea4.catalog",
+   "status": "computed",
+   "plain": "Count data are available for 31 engine lists and about 24 catalogued lists; the census estimates are not loaded.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.idea4.only_mississippi",
+   "status": "computed",
+   "plain": "Only Mississippi rejects the design-effect test among the 31 lists, as the Doc said.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.idea4.plugin_refutation",
+   "status": "computed",
+   "plain": "Fourteen lists break the no-design-effect inequalities in their point estimates, but only Mississippi does so significantly.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.idea5.benchmark_status",
+   "status": "checked",
+   "plain": "The simulation benchmark is not built.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.idea6.rules_built",
+   "status": "computed",
+   "plain": "Four of the Doc's gap rules exist; F3 finds nothing and technique transfer is not built.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.idea7.priv3_instance",
+   "status": "checked",
+   "plain": "Design-space search is not automated; the geometric-list privacy result is one hand-found instance.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.idea8.practice",
+   "status": "computed",
+   "plain": "Applied practice is not yet measured; the methods-paper lists give a first count.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.le_c1.bcm_model_reproduced",
+   "status": "computed",
+   "plain": "Our recomputation matches the published meta-analysis, which used a Bayesian model, not DerSimonian-Laird.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.le_c1.breakdown_by_topic",
+   "status": "computed",
+   "plain": "The card's numbers came from a different estimator, a looser test and two double-counted studies; corrected, only vote buying keeps a sign, at about 2 to 3 points.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.le_c1.breakdown_religious",
+   "status": "computed",
+   "plain": "The religious-prejudice null carries no signed conclusion to lose.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.le_c1.breakdown_turnout",
+   "status": "computed",
+   "plain": "Turnout over-reporting is erased by a fraction of a point of list bias; at the card's level it is not signed at all.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.le_c1.breakdown_vote_buying",
+   "status": "computed",
+   "plain": "Vote buying survives about 2.3 points of list bias per study on BCM's own model and rule (3.1 one-sided), not 4.7.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.le_c1.closed_forms_hold",
+   "status": "proved",
+   "plain": "The card's formulas are right; its numbers and its 'design effect only' framing need fixing.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.le_c1.duplicate_rows",
+   "status": "checked",
+   "plain": "Two of the 19 vote-buying studies in the meta-analysis are the same surveys counted twice.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.le_c2.ahlquist",
+   "status": "computed",
+   "plain": "On the Ahlquist lists with counts the LE-C2 model is refuted, so the bound is empty.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.le_c2.closed_form",
+   "status": "proved",
+   "plain": "With ceiling/floor liars and top-biased error, only the lower bound moves, to (DiM - m)/(1 - m); inconsistent data stay inconsistent.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.le_c2.consistency_condition",
+   "status": "computed",
+   "plain": "The card's formula needs a consistency condition; on inconsistent data the set is empty.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.le_c2.lp_check",
+   "status": "computed",
+   "plain": "Two independent LPs reproduce the closed form.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.le_c2.real_lists",
+   "status": "computed",
+   "plain": "Allowing top-biased error up to what the data permit lowers the lower bound by 1 to 15 points.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.lead.dq_consistency_not_needed",
+   "status": "proved",
+   "plain": "The combined list-direct estimator does not use admitters' list answers, so their consistency does not matter for it.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.lead.f2_artefacts",
+   "status": "refuted",
+   "plain": "Claim that no F2 transfer is asked for by any paper.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.lead.f5_reproductions",
+   "status": "disputed",
+   "plain": "Checking asserted claims found real errors, so F5 leads are not all empty.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.lead.li2019_solved",
+   "status": "checked",
+   "plain": "Li 2019 already gives bounds with liars across published lists.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.lead.nls_control_mean",
+   "status": "checked",
+   "plain": "NLS needs only the conditional means, so conditional randomization adds nothing new.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.lead.no_liars_untestable",
+   "status": "proved",
+   "plain": "List counts can never show that liars exist; only outside truth can.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.lead.randomization_cellwise",
+   "status": "refuted",
+   "plain": "Claim that conditional randomization composes by cell-wise averaging for every relaxation.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.lead.randomization_challenge",
+   "status": "computed",
+   "plain": "A design-effect budget shared across covariate cells is not handled by averaging cell bounds.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.lead.sampling_ht",
+   "status": "checked",
+   "plain": "Known sampling designs compose for identification; inference for the bounds still needs work.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.priv1.liars_invisible",
+   "status": "proved",
+   "plain": "Lying holders leave no trace in the counts when control answers do not move.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.priv1.monotone_closed_form",
+   "status": "computed",
+   "plain": "If people lie more where a truthful answer would reveal more, the upper bound has a closed form that is slightly tighter than Li's.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.priv2.amj14_noliar_bounds",
+   "status": "computed",
+   "plain": "Baseline robust intervals at the smallest design effect that fits two lists.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.priv2.floor_shaped_violations",
+   "status": "computed",
+   "plain": "Lists that fail the standard check nearly all fail by having too many low counts in the treated group.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.priv2.null_direction",
+   "status": "checked",
+   "plain": "Too many low counts is the usual look of chance violations, so it does not show privacy-seeking holders.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.priv3.dominance_claim",
+   "status": "refuted",
+   "plain": "Every real list was claimed to be beatable for free on variance at the same privacy.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.priv3.efficiency_gap_ml",
+   "status": "computed",
+   "plain": "Analysed efficiently, a privacy-matched list needs about 2-3 times the sample of randomized response, not 3-5 times.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.priv3.f_known_equivalence",
+   "status": "computed",
+   "plain": "Privacy-optimal lists are one-sided randomized response with an unknown device; learning the device is what costs sample.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.priv3.geometric_optimum",
+   "status": "proved",
+   "plain": "A list can never fully protect all holders; the least exposure comes from a geometric control-count distribution.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.priv3.posterior_privacy_known",
+   "status": "checked",
+   "plain": "Measuring how much a list answer reveals is already in the item count literature; the differential-privacy framing is not.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.priv3.real_audit",
+   "status": "computed",
+   "plain": "Real lists typically fully reveal about a tenth of the holders who answer truthfully.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.priv3.rival_leaks_more",
+   "status": "computed",
+   "plain": "The cheaper-variance rival designs give away more about the average holder, so the real lists are not dominated.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.priv3.variance_minimal_design",
+   "status": "checked",
+   "plain": "The lowest-variance design at a given privacy level has a geometric shape.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.priv4.hybrid_ldp",
+   "status": "computed",
+   "plain": "Mixing in random forced counts makes a list truly differentially private, but a third to a half of answers must be forced.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.priv4.rmse_dominated",
+   "status": "checked",
+   "plain": "The private hybrid list loses more to noise than it gains from honesty.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.priv5.crosslist_null",
+   "status": "computed",
+   "plain": "More revealing list designs do not show more signs of misreporting across studies, but the test could not have shown much.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.r3.bi_test_published",
+   "status": "computed",
+   "plain": "The standard design-effect test's verdict on the Kansas City list depends on an implementation detail of the R package.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.r3.breakdown_ci",
+   "status": "computed",
+   "plain": "About half of the list results that look robust to a small design effect stop looking robust once sampling noise is counted.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.r3.cox_shi_prevalence_set",
+   "status": "computed",
+   "plain": "A ready-made moment-inequality test gives slightly shorter valid intervals for list prevalence and more power than the standard design-effect test in simulations, though on real lists both flag the same two.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.r3.demand_curve_shape",
+   "status": "computed",
+   "plain": "How much design effect a benchmark demands is a convex, kinked function of the benchmark, so benchmark errors push it more one way than the other.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.r3.epsmin_exact_form",
+   "status": "computed",
+   "plain": "The quick two-gap formula for the minimal design effect is exact only up to 3 control items; with 4 or more it can understate, and the exact answer is a taut-string path.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.r3.epsmin_lcb",
+   "status": "computed",
+   "plain": "Once sampling noise is handled properly, only the Mississippi list shows a design effect of measurable size; the plug-in count of 14 lists is mostly noise.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.r3.factorial_designs_compared",
+   "status": "computed",
+   "plain": "Only the factorial design pins down the overlap; the others barely beat knowing the two margins, and a little spillover between lists already hides the direction of the link.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.r3.factorial_joint_identified",
+   "status": "proved",
+   "plain": "Randomizing two lists independently of each other identifies how many people hold both sensitive traits, not just each one.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.r3.truth_mean_shift",
+   "status": "computed",
+   "plain": "Knowing the true turnout pins down how far control answers shifted on average in Mississippi, and forces either many small shifts or a few large ones.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.r3.vpict_poisson_information",
+   "status": "computed",
+   "plain": "Most of the precision in the Poisson item count design comes from assuming the Poisson shape, not from randomization.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.r3.vpict_table3",
+   "status": "computed",
+   "plain": "On the published data, the refusal estimate rests on the Poisson assumption alone; the data cannot tell.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.r3.vpict_theta_sharp_set",
+   "status": "proved",
+   "plain": "In the Poisson-style item count design, randomization pins down prevalence but says almost nothing about how many holders refuse; the refusal share needs an extra independence assumption.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.val1.de_test_is_de_only",
+   "status": "proved",
+   "plain": "A failed design-effect test says nothing about liars.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.val1.liars_untestable",
+   "status": "proved",
+   "plain": "Count data alone can never show that people lied about the sensitive item.",
+   "novelty": "known"
+  },
+  {
+   "id": "LE.val1.relabel_limits",
+   "status": "computed",
+   "plain": "Liars become visible in counts only if you add an assumption linking the control items to the trait, or use two lists.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.val2.amj14_false_confessions",
+   "status": "computed",
+   "plain": "Near-zero items need yes-to-everything answers; no design effect alone can explain them.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.val2.kv_sample_vs_population",
+   "status": "computed",
+   "plain": "Compared with the validated sample the list over-counts nonvoters; compared with the population it under-counts them.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.val2.means_only_demands",
+   "status": "checked",
+   "plain": "Several published validation failures cannot be explained by liars at all.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.val2.ris16_truth_demand",
+   "status": "computed",
+   "plain": "The Mississippi gap can be closed by a design effect of about 6% but not by liars alone.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "LE.val2.wl14_nonbinding",
+   "status": "computed",
+   "plain": "These validation lists cannot test misreporting because their truth is only a floor.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.val3.eps_min_distribution",
+   "status": "computed",
+   "plain": "Counts alone rarely demand more than a 2-3% design effect; validation truths demand more.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.val4.zsplit_identification",
+   "status": "checked",
+   "plain": "Individual validation tells liars from false confessions, but not a design effect from misreporting.",
+   "novelty": "open"
+  },
+  {
+   "id": "LE.val5.f4_duplicate_datasets",
+   "status": "checked",
+   "plain": "Two surveys are counted twice in the F4 leads.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.val5.f4_no_de_recount",
+   "status": "computed",
+   "plain": "Ten distinct lists reject 'no design effect' from their counts alone; the lead stands.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "LE.val5.f4_no_liars_recount",
+   "status": "computed",
+   "plain": "No list in the graph shows that liars caused a failure; the lead is mostly a mapping artefact.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PM.aggregation_amplifies",
+   "status": "checked",
+   "plain": "One wrong graph edge turned into the graph's top lead; corrected, the count fell from 11 to 0.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PM.coding_recurrence",
+   "status": "checked",
+   "plain": "Coding and dependence slips recurred across agents until the data carried the conventions.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PM.de_tv_mean_not_nested",
+   "status": "computed",
+   "plain": "A cap on how many people's answers move and a cap on how much the average moves are different assumptions; neither contains the other.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PM.failure_kinds",
+   "status": "checked",
+   "plain": "The pipeline's misses, counted by kind.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "PM.headlines_cut_no_algebra",
+   "status": "checked",
+   "plain": "Every refuted idea's headline number was cut, and none for a maths error: the comparisons were wrong, not the derivations.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "PM.holdout_exposure",
+   "status": "checked",
+   "plain": "The blind test's held-out result leaked five ways: four through files, and once when an agent re-derived it unprompted.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "PM.implication_table",
+   "status": "computed",
+   "plain": "Which list-experiment assumptions contain which, checked by linear programming, with a counterexample for every pair that does not.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "PM.novelty_shift_with_seeding",
+   "status": "checked",
+   "plain": "Seeding moved novelty misses into neighbouring fields rather than removing them.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "PM.refuter_coverage",
+   "status": "checked",
+   "plain": "Most ideas never met a refuter, and one refuter in eight made its own coding error.",
+   "novelty": "partly_known"
+  },
+  {
+   "id": "PM.round3_vs_round2",
+   "status": "checked",
+   "plain": "The new checks gave every idea a reviewer, removed outright repeats and caught an implementation error, but ideas are still mostly known methods from other fields.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.alizadeh2026",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Alizadeh, Mosleh, Gilardi, Kasirzadeh and Tucker 2026, arXiv 2606.11447.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.alvarez_esteban2012",
+   "status": "checked",
+   "plain": "Prior work in statistics: Alvarez-Esteban, del Barrio, Cuesta-Albertos and Matran 2012, Bernoulli 18(2), Similarity of samples and trimming.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.alvarez_esteban2016",
+   "status": "checked",
+   "plain": "Prior work in statistics: Alvarez-Esteban, del Barrio, Cuesta-Albertos and Matran 2016, TEST (arXiv 1412.1920).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.andrews_kasy2019",
+   "status": "checked",
+   "plain": "Prior work in meta-analysis: Andrews and Kasy 2019, American Economic Review.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.anthropic_flt2026",
+   "status": "checked",
+   "plain": "Prior work in formal statement graphs: Anthropic 2026, Formalizing Fermat's Last Theorem.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.armstrong_kolesar2021",
+   "status": "checked",
+   "plain": "Prior work in meta-analysis: Armstrong and Kolesar 2021, Quantitative Economics 12(1).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.bao2026",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Bao, Wu, Liu, Li, Cao and Evans 2026, arXiv 2606.08251.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.bcm2020",
+   "status": "checked",
+   "plain": "Prior work in list experiments: Blair, Coppock and Moor 2020, APSR 114(4).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.beel2025",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Beel, Kan and Baumgart 2025, arXiv 2502.14297.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.bertran2026",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Bertran, Fogliato and Wu 2026, arXiv 2602.18710.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.bockenholt2007",
+   "status": "checked",
+   "plain": "Prior work in randomized response and indirect questioning: Boeckenholt and van der Heijden 2007, Psychometrika.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.bonvini_kennedy2022",
+   "status": "checked",
+   "plain": "Prior work in causal sensitivity analysis: Bonvini and Kennedy 2022, JASA.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.canay_shaikh2017",
+   "status": "checked",
+   "plain": "Prior work in partial identification: Canay and Shaikh 2017, in Advances in Economics and Econometrics.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.cho_russell2023",
+   "status": "checked",
+   "plain": "Prior work in partial identification: Cho and Russell 2023, Journal of Business & Economic Statistics.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.clark_desharnais1998",
+   "status": "checked",
+   "plain": "Prior work in randomized response and indirect questioning: Clark and Desharnais 1998, Psychological Methods.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.clr2013",
+   "status": "checked",
+   "plain": "Prior work in partial identification: Chernozhukov, Lee and Rosen 2013, Econometrica 81(2).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.comparator",
+   "status": "checked",
+   "plain": "Prior work in formal statement graphs: leanprover/comparator (README).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.coscientist2025",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Gottweis et al. 2025, AI co-scientist, arXiv 2502.18864.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.cox_shi_shimizu2025",
+   "status": "checked",
+   "plain": "Prior work in partial identification: Cox, Shi and Shimizu 2025, arXiv 2510.27633.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.cunningham2026",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Cunningham, Barker, Hitchcock, Venkat and Esbenshade 2026, arXiv 2612.16805.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.del_barrio_inouzhe_matran2020",
+   "status": "checked",
+   "plain": "Prior work in statistics: del Barrio, Inouzhe and Matran 2020, JOTA, Box-constrained monotone approximations.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.du2026",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Du et al. 2026, arXiv 2611.19037.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.ehler2021",
+   "status": "checked",
+   "plain": "Prior work in list experiments: Ehler, Wolter and Junkermann 2021, Public Opinion Quarterly.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.eldridge2026",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Eldridge, Faltyn and Nguyen 2026, arXiv 2612.15333.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.etp2025",
+   "status": "checked",
+   "plain": "Prior work in formal statement graphs: Equational Theories Project, arXiv 2512.07087.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.fang2023",
+   "status": "checked",
+   "plain": "Prior work in partial identification: Fang, Santos, Shaikh and Torgovitsky 2023, Econometrica (arXiv 2009.08568).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.fei2026",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Fei et al. 2026, arXiv 2608.14905.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.giacomini_kitagawa2021",
+   "status": "checked",
+   "plain": "Prior work in partial identification: Giacomini and Kitagawa 2021, Econometrica.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.grs2012",
+   "status": "checked",
+   "plain": "Prior work in differential privacy: Ghosh, Roughgarden and Sundararajan 2012, SIAM J. Computing.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.gunsilius2026",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Gunsilius, Van Dijcke and Wuthrich 2026, arXiv 2611.23174.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.gupta_pruthi2025",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Gupta and Pruthi 2025, ACL (arXiv 2502.16487).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.han_mccloskey2024",
+   "status": "checked",
+   "plain": "Prior work in partial identification: Han and McCloskey 2024, arXiv 2403.00422.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.heinze2023",
+   "status": "checked",
+   "plain": "Prior work in methods for simulation studies: Heinze et al. 2023, Biometrical Journal.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.ho_rosen2017",
+   "status": "checked",
+   "plain": "Prior work in partial identification: Ho and Rosen 2017, in Advances in Economics and Econometrics.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.horowitz_manski1995",
+   "status": "checked",
+   "plain": "Prior work in partial identification: Horowitz and Manski 1995, Econometrica 63(2).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.hu2026",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Hu et al. 2026, arXiv 2610.12822.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.huang2026",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Huang et al. 2026, arXiv 2609.28614.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.huang_rosenblum2016",
+   "status": "checked",
+   "plain": "Prior work in causal sensitivity analysis: Huang, Fang, Hanley and Rosenblum 2016, Biostatistics 18(2).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.imai_park_greene2015",
+   "status": "checked",
+   "plain": "Prior work in list experiments: Imai, Park and Greene 2015, Political Analysis 23(2).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.imbens_manski2004",
+   "status": "checked",
+   "plain": "Prior work in partial identification: Imbens and Manski 2004, Econometrica 72(6).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.kairouz2014",
+   "status": "checked",
+   "plain": "Prior work in differential privacy: Kairouz, Oh and Viswanath 2014 (NeurIPS; JMLR 2016).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.kennedy_units",
+   "status": "checked",
+   "plain": "Prior work in formal statement graphs: Kennedy, Units of measure in F#.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.kirgis2026",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Kirgis, Kapoor et al. 2026, arXiv 2605.08545.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.kitamura_stoye2018",
+   "status": "checked",
+   "plain": "Prior work in partial identification: Kitamura and Stoye 2018, Econometrica.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.kline_santos2013",
+   "status": "checked",
+   "plain": "Prior work in partial identification: Kline and Santos 2013, Quantitative Economics 4(2).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.kline_tamer2023",
+   "status": "checked",
+   "plain": "Prior work in partial identification: Kline and Tamer 2023, Annual Review of Economics.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.kosmos2025",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Mitchener et al. 2025, Kosmos, arXiv 2511.02824.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.kwon_roth2026",
+   "status": "checked",
+   "plain": "Prior work in partial identification: Kwon and Roth 2026, Review of Economic Studies, Testing Mechanisms.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.lean_units2025",
+   "status": "checked",
+   "plain": "Prior work in formal statement graphs: Dimensional analysis in Lean, arXiv 2509.13142.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.leanarchitect2026",
+   "status": "checked",
+   "plain": "Prior work in formal statement graphs: LeanArchitect, arXiv 2601.22554.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.leanblueprint",
+   "status": "checked",
+   "plain": "Prior work in formal statement graphs: leanblueprint (PyPI).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.lepine2020",
+   "status": "checked",
+   "plain": "Prior work in list experiments: Lepine, Treibich and D'Exelle 2020, Social Science & Medicine 266:113326.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.leysieffer_warner1976",
+   "status": "checked",
+   "plain": "Prior work in randomized response and indirect questioning: Leysieffer and Warner 1976, JASA.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.liu2026",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Liu 2026, arXiv 2611.04070.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.luo2025",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Luo, Kasirzadeh and Shah 2025, arXiv 2509.08713.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.masten_poirier2020",
+   "status": "checked",
+   "plain": "Prior work in partial identification: Masten and Poirier 2020, Quantitative Economics 11(1).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.mathur_vw2020",
+   "status": "checked",
+   "plain": "Prior work in meta-analysis: Mathur and VanderWeele 2020, JASA 115(529).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.miao2026",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Miao, Pritchard and Zou 2026, arXiv 2607.01507.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.micropub2014",
+   "status": "checked",
+   "plain": "Prior work in formal statement graphs: Clark, Ciccarese and Goble 2014, Micropublications, arXiv 1305.3506.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.molinari2008",
+   "status": "checked",
+   "plain": "Prior work in partial identification: Molinari 2008, Journal of Econometrics.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.molinari2020",
+   "status": "checked",
+   "plain": "Prior work in partial identification: Molinari 2020, Handbook of Econometrics 7A, Microeconometrics with partial identification.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.morris2019",
+   "status": "checked",
+   "plain": "Prior work in methods for simulation studies: Morris, White and Crowther 2019, Statistics in Medicine.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.mourifie_wan2017",
+   "status": "checked",
+   "plain": "Prior work in causal sensitivity analysis: Mourifie and Wan 2017, Review of Economics and Statistics 99(2).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.nanopub2018",
+   "status": "checked",
+   "plain": "Prior work in formal statement graphs: Kuhn et al., Nanopublications with trusty URIs, arXiv 1809.06532.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.noack2021",
+   "status": "checked",
+   "plain": "Prior work in causal sensitivity analysis: Noack 2021, arXiv 2106.06421.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.orkg2020",
+   "status": "checked",
+   "plain": "Prior work in formal statement graphs: Jaradeh et al., Open Research Knowledge Graph, arXiv 2006.01747.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.palomba2026",
+   "status": "checked",
+   "plain": "Prior work in partial identification: Palomba 2026, arXiv 2611.05584, Sensitivity analysis in population shares.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.paperbench2025",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Starace et al. 2025, PaperBench, arXiv 2504.01848.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.pawel2023",
+   "status": "checked",
+   "plain": "Prior work in methods for simulation studies: Pawel, Kook and Reeve 2023, Biometrical Journal.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.popper2025",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Huang, Jin, Li, Li, Candes and Leskovec 2025, POPPER, arXiv 2502.09858.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.prove2me2026",
+   "status": "checked",
+   "plain": "Prior work in formal statement graphs: Prove2Me 2026, alphaXiv 2608.28433.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.reiczigel2017",
+   "status": "checked",
+   "plain": "Prior work in statistics: Reiczigel, Ispany, Tusnady, Michaletzky and Marozzi 2017, BJMSP 71(3).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.rudas_clogg_lindsay1994",
+   "status": "checked",
+   "plain": "Prior work in statistics: Rudas, Clogg and Lindsay 1994, JRSS-B 56(4).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.semanteq2026",
+   "status": "checked",
+   "plain": "Prior work in formal statement graphs: SemantEq 2026, alphaXiv 2610.32919.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.si2024",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Si, Yang and Hashimoto 2024, arXiv 2409.04109.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.si2025",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Si, Hashimoto and Yang 2025, arXiv 2506.20803.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.sinhahajari2026",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Sinhahajari, Majumder and Poria 2026, arXiv 2606.12071.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.sternlicht2026",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Sternlicht et al. 2026, arXiv 2610.02022.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.stoye2021",
+   "status": "checked",
+   "plain": "Prior work in partial identification: Stoye 2021, CeMMAP WP, never-empty CI.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.tamer2010",
+   "status": "checked",
+   "plain": "Prior work in partial identification: Tamer 2010, Annual Review of Economics.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.tang_yang2026",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Tang and Yang 2026, arXiv 2605.27905.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.turner2009",
+   "status": "checked",
+   "plain": "Prior work in meta-analysis: Turner, Spiegelhalter, Smith and Thompson 2009, JRSS A 172(1).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.vandenhout2010",
+   "status": "checked",
+   "plain": "Prior work in randomized response and indirect questioning: van den Hout, Boeckenholt and van der Heijden 2010, JRSS C.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.wu_tang2016",
+   "status": "checked",
+   "plain": "Prior work in list experiments: Wu and Tang 2016, Statistical Methods in Medical Research 25(6).",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.wu_tang_fung_tian2020",
+   "status": "checked",
+   "plain": "Prior work in list experiments: Wu, Tang, Fung and Tian 2020, Statistics in Medicine, Poisson item count techniques with noncompliance.",
+   "novelty": "not_applicable"
+  },
+  {
+   "id": "PW.zubeldia2026",
+   "status": "checked",
+   "plain": "Prior work in AI agents doing research: Zubeldia, Bolliet, Villaescusa-Navarro, Villanueva-Domingo and Cranmer 2026, arXiv 2611.17052.",
+   "novelty": "not_applicable"
+  }
+ ]
+}

@@ -1,0 +1,671 @@
+{
+ "agent": "A",
+ "ideas": [
+  {
+   "id": "c1-SPILL",
+   "mechanism_names": [
+    "list experiments: cross-list spillover / design effect between two cross-randomized lists, joint prevalence by factorial interaction contrast",
+    "causal inference / online experimentation: interference or interaction between concurrent (overlapping) experiments on the same units",
+    "clinical trials: carryover in crossover designs and the two-stage pretest for carryover (preliminary test whose power is low relative to the bias it guards against)",
+    "econometrics: exclusion violation of one randomized instrument on the other outcome; pretest / bias-aware inference (bias in SE units)",
+    "survey methodology: question-order / context effects across experiments embedded in one questionnaire"
+   ],
+   "verdict": "not found in a search of OpenAlex (semantic+keyword), web and alphaXiv for a paper that decomposes the bias of the factorial joint-prevalence (interaction-of-product) contrast by spillover form or relates the spillover test's signal to that bias; components are partly known (see closest). Overlaps idea c4-1: the same decomposition (one-way additive cross-effect is harmless; bias only from the arm-interacting part) is c4-1 (i); c1-SPILL adds the rho detectability ratio.",
+   "closest": [
+    {
+     "cite": "Transue, Lee and Aldrich 2009, Political Analysis 17(2), Treatment spillover effects across survey experiments",
+     "doi_or_url": "10.1093/pan/mpn012",
+     "section": "abstract (test of whether an earlier experiment's treatment shifts a later experiment's outcome; mean and inference bias)",
+     "read": "abstract",
+     "what_it_has": "The standard cross-experiment spillover check (does earlier treatment shift later outcome) and the bias it can cause for a later experiment's own effect.",
+     "difference": "No list experiments, no joint-prevalence estimand; does not show that the additive spillover it tests for is harmless for an interaction-of-product estimand, nor the rho ratio."
+    },
+    {
+     "cite": "Seed LE.r3.factorial_joint_identified / LE.r3.factorial_designs_compared (claims graph round 3)",
+     "doi_or_url": "seed/known_results.json",
+     "section": "statements",
+     "read": "full",
+     "what_it_has": "Independent randomization of two lists identifies p_AB by the interaction contrast; association sign lost at about 1% spillover.",
+     "difference": "Population statement under one spillover form; no exact decomposition by form or detectability ratio."
+    },
+    {
+     "cite": "Freeman 1989, Statistics in Medicine 8(12), The performance of the two-stage analysis of two-treatment, two-period crossover trials",
+     "doi_or_url": "10.1002/sim.4780081202",
+     "section": "whole paper (preliminary carryover test, Grizzle 1965 procedure)",
+     "read": "metadata",
+     "what_it_has": "Classic result in another field that the pretest for carryover has low power relative to the bias it is meant to remove, so the two-stage procedure is biased.",
+     "difference": "Crossover AB/BA trial, treatment-effect estimand; same spirit as the rho ratio (signal of the check vs bias in SE units) but no list/joint-prevalence setting and no closed-form ratio."
+    },
+    {
+     "cite": "Tang, Agarwal, O'Brien and Meyer 2010, KDD, Overlapping experiment infrastructure",
+     "doi_or_url": "10.1145/1835804.1835810",
+     "section": "layers / orthogonal randomization",
+     "read": "metadata",
+     "what_it_has": "Overlapping experiments randomized independently so interactions average out; interaction checks between concurrent experiments.",
+     "difference": "Marginal effects of each experiment; not a product/interaction estimand of two latent traits."
+    },
+    {
+     "cite": "Kahan 2013, Statistics in Medicine 32(26), Bias in randomised factorial trials",
+     "doi_or_url": "10.1002/sim.5869",
+     "section": "abstract (two-stage analysis: interaction test then pooled analysis)",
+     "read": "abstract",
+     "what_it_has": "In factorial trials the interaction pretest is used to guard against interaction bias and the two-stage procedure stays biased; same spirit as relating the check's signal to the bias.",
+     "difference": "Main-effect estimands in trials; no list joint-prevalence estimand, no rho ratio."
+    }
+   ],
+   "queries": [
+    "OpenAlex semantic 2026-12-14: estimating correlation or joint prevalence of two sensitive behaviours from two item count (list) experiments with cross-randomized treatment, product of counts",
+    "OpenAlex keyword 2026-12-14: (\"item count\" OR \"list experiment\" OR \"unmatched count\") AND (correlation OR association OR \"joint distribution\" OR \"two sensitive\")",
+    "OpenAlex semantic 2026-12-14: spillover between multiple survey experiments embedded in the same questionnaire ... test for cross-experiment interaction",
+    "web 2026-12-14: concurrent A/B tests interaction between overlapping experiments independent randomization bias detection test power",
+    "web 2026-12-14: item count technique estimate association between two sensitive characteristics joint prevalence two lists cross design",
+    "alphaXiv 2026-12-14: joint prevalence/correlation of two sensitive traits by two list experiments with spillover",
+    "OpenAlex resolve: Freeman 1989; Transue 2009; Tang 2010",
+    "OpenAlex semantic 2026-12-14 (shared with c4-1): 2x2 factorial ... interaction contrast of the product of two outcomes ..."
+   ]
+  },
+  {
+   "id": "c1-DIR",
+   "mechanism_names": [
+    "list experiments: design effect detectable by the Blair-Imai inequality families; inflation vs deflation",
+    "econometrics: testable implications of instrument validity / exclusion restriction (nonnegative complier densities, Kitagawa 2015); which violations are observable",
+    "statistics: stochastic-dominance (CDF ordering) inequalities and minimal contamination for approximate stochastic order",
+    "psychometrics/survey: context effect shifting a count up or down (net crossings of thresholds)"
+   ],
+   "verdict": "partly_known: Blair and Imai 2012 (Political Analysis 20(1)) Sec. 3.1.1 eq. (19) give the two families and state that power depends on the sign of the average design effect and on prevalence; they do not map each family to a direction, give the net-crossing identities or the mirror/recoding swap. Not found in a search of OpenAlex, web and the seed: the exact identities linking each family to a direction. Note it qualifies the seed result LE.exp2.single_list_detects_deflation_only ('a single list can never show upward movement').",
+   "closest": [
+    {
+     "cite": "Blair and Imai 2012, Political Analysis 20(1):47-77, Statistical analysis of list experiments",
+     "doi_or_url": "10.1093/pan/mpr048",
+     "section": "Sec. 3.1.1 (eq. 19 and power discussion), Sec. 3.1.4 (limitations)",
+     "read": "part",
+     "what_it_has": "The two inequality families (treated count larger, but by at most one); the test rejects more easily for a positive average design effect and power depends on prevalence; cancelling design effects can be missed.",
+     "difference": "No identity tying each family to downward vs upward net crossings at given levels, no recoding swap, no quantified asymmetry (63% vs 9%) across real lists; their sign statement is about power in simulations."
+    },
+    {
+     "cite": "Kitagawa 2015, Econometrica 83(5), A test for instrument validity",
+     "doi_or_url": "10.3982/ECTA11974",
+     "section": "abstract / Sec. 2 (nonnegativity of complier densities as strongest testable implication)",
+     "read": "abstract",
+     "what_it_has": "Same mechanism in IV language: the sharp testable content of an exclusion restriction is a set of density/CDF inequalities, and violations that keep them satisfied are undetectable.",
+     "difference": "IV/LATE setting; no directional decomposition of which inequality detects which sign of violation."
+    },
+    {
+     "cite": "Alvarez-Esteban, del Barrio, Cuesta-Albertos and Matran 2016, TEST (seed alvarez_esteban2016)",
+     "doi_or_url": "arXiv 1412.1920",
+     "section": "seed record",
+     "read": "cited",
+     "what_it_has": "Minimal contamination needed for approximate stochastic order equals the sup of a CDF difference.",
+     "difference": "Generic two-sample order; no list model, no directional reading."
+    },
+    {
+     "cite": "Seed LE.exp2.single_list_detects_deflation_only and LE.dx2.epsmin_ks_form",
+     "doi_or_url": "seed/known_results.json",
+     "section": "statements",
+     "read": "full",
+     "what_it_has": "Claims graph says a single list reveals only downward movement (status proved, novelty open); eps_min as two dominance gaps (refuted).",
+     "difference": "c1-DIR says both directions are detectable and the asymmetry is prevalence-driven; it contradicts or restricts LE.exp2's statement rather than repeating it."
+    }
+   ],
+   "queries": [
+    "OpenAlex semantic 2026-12-14: which violations of the exclusion restriction can be detected by testable implications of instrument validity; direction of violation detectable by stochastic dominance inequalities",
+    "web 2026-12-14: Blair Imai 2012 Statistical Analysis of List Experiments pdf design effect test cannot detect inequalities",
+    "web 2026-12-14: list experiment design effect test asymmetric detect deflation inflation stochastic dominance inequalities direction of design effect",
+    "WebFetch Cambridge PDF of Blair-Imai 2012, Sec. 3.1"
+   ]
+  },
+  {
+   "id": "c1-ADM",
+   "mechanism_names": [
+    "list experiments: design effect among direct admitters (Placebo Test I), liars/no-false-admission assumption",
+    "econometrics/causal inference: testable implications of an exclusion restriction within a principal stratum whose type is revealed (always-takers), sharp testable content of an instrument model",
+    "statistics: two-sample shift (location) null tested by permutation; stochastic-ordering inequalities for the unrevealed stratum (Blair-Imai)",
+    "multiple testing: union-intersection / Bonferroni combination of stratum tests"
+   ],
+   "verdict": "partly_known: Aronow, Coppock, Crawford and Green 2015 (JSSAM 3(1)), Placebo Test I and Proposition 3, test the admitter-stratum restriction by a difference in means (=1) and state in words that any valid test of distributional equality could be used. The denier-stratum restriction is the Blair-Imai 2012 inequality set. What differs: the statement that the conjunction of the exact admitter shift and the denier BI inequalities is the sharp testable content, the exact permutation implementation, the finding that the denier part adds little power, and the 20-comparison application. Not found in a search of OpenAlex (semantic, full text), web and seed for a paper doing the distributional or sharp joint test. Overlaps C5-ADM (same shift-by-one permutation test among admitters; c1-ADM adds the denier inequalities and sharpness, C5-ADM adds the TV admitter design-effect share).",
+   "closest": [
+    {
+     "cite": "Aronow, Coppock, Crawford and Green 2015, JSSAM 3(1):43-66, Combining list experiment and direct question estimates of sensitive behavior prevalence",
+     "doi_or_url": "10.1093/jssam/smu023",
+     "section": "Placebo Test I (Proposition 3); Placebo Test II (Proposition 4)",
+     "read": "part",
+     "what_it_has": "Under no design effect and truthful admitters, treated-minus-control mean among direct admitters is 1; 'tests of distributional equality are appropriate ... any valid test of distributional equality' (words only); no test on deniers.",
+     "difference": "Mean test only; no distributional/permutation test, no denier inequalities, no sharp characterization, no power comparison."
+    },
+    {
+     "cite": "Blair and Imai 2012, Political Analysis 20(1)",
+     "doi_or_url": "10.1093/pan/mpr048",
+     "section": "Sec. 3.1.1, eq. 19",
+     "read": "part",
+     "what_it_has": "The inequality families that characterise a single list's testable content (used here for deniers).",
+     "difference": "Whole sample, no admitter stratification."
+    },
+    {
+     "cite": "Kwon and Roth 2026, Review of Economic Studies, Testing mechanisms (seed kwon_roth2026)",
+     "doi_or_url": "seed/prior_work.json",
+     "section": "seed record",
+     "read": "cited",
+     "what_it_has": "Other-field analogue: testable implications and sharp bound on the share of always-takers affected by an instrument outside the treatment channel.",
+     "difference": "Mechanism-test setting in IV; not list experiments, no shift-by-one structure."
+    }
+   ],
+   "queries": [
+    "OpenAlex semantic 2026-12-14: list experiment respondents who admit ... distribution of item counts in treatment should equal control shifted by one; permutation or distributional test of design effect among admitters",
+    "OpenAlex full-text keyword 2026-12-14: \"list experiment\" AND (\"direct question\" OR \"direct questioning\") AND (placebo OR \"design effect\") AND (distribution OR admitters OR monotonicity)",
+    "WebFetch PMC5589210 (ACCG 2015) placebo test sections",
+    "OpenAlex semantic 2026-12-14 (shared with c1-DIR): testable implications of instrument validity"
+   ]
+  },
+  {
+   "id": "C5-ADM",
+   "mechanism_names": [
+    "list experiments: Placebo Test I among direct admitters (design effect where the trait is known)",
+    "causal inference: exact Fisher randomization test of a sharp null after subtracting the hypothesised effect (constant additive effect of 1)",
+    "econometrics: exclusion restriction tested in the always-taker stratum; share of units affected bounded by total variation (maximal coupling)",
+    "nonparametric statistics: two-sample tests of distributional equality (chi-square, KS) vs mean tests; mean-preserving spread alternatives"
+   ],
+   "verdict": "partly_known: Aronow, Coppock, Crawford and Green 2015 (JSSAM) Placebo Test I gives the null among admitters (mean difference = 1) and says in words that any valid test of distributional equality is appropriate; testing a sharp constant-shift null by subtracting the shift and permuting is textbook (Fisher/Rosenbaum randomization inference). What differs: the explicit distribution-level shift-by-one null with the infeasible cell P(Y=0|T=1,D=1)=0, the identified admitter design-effect share as a TV distance (coupling; analogue of Kwon-Roth's share of always-takers affected), the demonstration that the published mean test is blind to mean-preserving design effects, and the 20-cell application. Overlaps c1-ADM (same admitter permutation test).",
+   "closest": [
+    {
+     "cite": "Aronow, Coppock, Crawford and Green 2015, JSSAM 3(1)",
+     "doi_or_url": "10.1093/jssam/smu023",
+     "section": "Placebo Test I, Proposition 3",
+     "read": "part",
+     "what_it_has": "Admitter-stratum null and mean test; sentence that distributional-equality tests are appropriate.",
+     "difference": "No distributional test implemented, no TV share, no blindness result."
+    },
+    {
+     "cite": "Kwon and Roth 2026, Review of Economic Studies, Testing mechanisms (seed kwon_roth2026)",
+     "doi_or_url": "seed/prior_work.json",
+     "section": "seed record",
+     "read": "cited",
+     "what_it_has": "Sharp lower bound on the share of always-takers affected by the instrument through another channel; tests of zero.",
+     "difference": "IV mechanisms setting; not lists; the admitter TV bound here is the simple coupling case."
+    },
+    {
+     "cite": "Caughey, Dafoe, Li and Miratrix 2023, JRSS-B, Randomisation inference beyond the sharp null (seed caughey2023)",
+     "doi_or_url": "seed/prior_work.json",
+     "section": "Sec. 5.4-5.5 (seed record)",
+     "read": "cited",
+     "what_it_has": "Exact randomization tests and counts of units with effects above a threshold.",
+     "difference": "General; not the list admitter stratum."
+    }
+   ],
+   "queries": [
+    "(shared with c1-ADM) OpenAlex semantic and full-text searches on admitter distributional tests, 2026-12-14",
+    "WebFetch PMC5589210 ACCG 2015 placebo test sections"
+   ]
+  },
+  {
+   "id": "c2-1",
+   "mechanism_names": [
+    "list experiments: placebo item / longer-list (J+1) design effect, holder-specific design effect",
+    "epidemiology/diagnostics: Rogan-Gladen correction of apparent prevalence with sensitivity and specificity; positive and negative controls",
+    "measurement/instrumentation: two-point (zero-and-span) calibration of a linear instrument",
+    "randomized response: unrelated-question design with known innocuous prevalence (Greenberg et al. 1969), rescaling by a known-probability device"
+   ],
+   "verdict": "partly_known: the false-for-all placebo arm is Riambau and Ostwald 2021 (PSRM), and a true-for-nearly-all item that raises counts by significantly less than 1 is Kiewiet de Jonge and Nickerson 2014 (Political Behavior), reported but not used for correction (Riambau-Ostwald footnote 12). The ratio (target - false)/(true - false) is the two-point calibration / Rogan-Gladen form in another field. That a topic-driven shift remains undetectable repeats seed LE.des5.placebo_silent_failure. Not found in a search of OpenAlex, web and the seed: a three-arm list design using a certain item to identify prevalence under a holder-specific (gamma) design effect, the gamma=0 test, or the allocation result.",
+   "closest": [
+    {
+     "cite": "Riambau and Ostwald 2021, Political Science Research and Methods (online 2020), Placebo statements in list experiments",
+     "doi_or_url": "10.1017/psrm.2020.18",
+     "section": "design section, Table 1, footnote 12, conclusion",
+     "read": "full",
+     "what_it_has": "Control (J) vs placebo (J+1, false for all) arms; difference in means measures the longer-list inflation; footnote cites a true-for-nearly-all placebo raising counts by less than 1.",
+     "difference": "Only false-for-all placebo; additive correction; no certain-item arm, no ratio estimator, no gamma or allocation."
+    },
+    {
+     "cite": "Kiewiet de Jonge and Nickerson 2014, Political Behavior 36(3):659-682, Artificial inflation or deflation?",
+     "doi_or_url": "10.1007/s11109-013-9249-x",
+     "section": "(per Riambau-Ostwald fn 12) true-for-nearly-all placebo",
+     "read": "metadata",
+     "what_it_has": "Empirical evidence that an item true for nearly everyone raises counts by significantly less than one (gamma < 0).",
+     "difference": "Diagnostic only; no correction or identification argument."
+    },
+    {
+     "cite": "Rogan and Gladen 1978, American Journal of Epidemiology 107(1), Estimating prevalence from the results of a screening test",
+     "doi_or_url": "10.1093/oxfordjournals.aje.a112510",
+     "section": "estimator",
+     "read": "metadata",
+     "what_it_has": "Apparent-prevalence rescaling (p - (1-Sp))/(Se+Sp-1): the same affine two-point correction in diagnostics.",
+     "difference": "Binary test with known error rates; here the 'error rates' are estimated from always-false and always-true list arms and the noise is a count."
+    },
+    {
+     "cite": "Seed LE.des5.placebo_known, LE.des5.placebo_silent_failure, LE.est3.admitter_calibration_point",
+     "doi_or_url": "seed/known_results.json",
+     "section": "statements",
+     "read": "full",
+     "what_it_has": "Placebo items correcting the longer-list effect are known; a placebo cannot see a topic-driven design effect.",
+     "difference": "c2-1's last sentence repeats placebo_silent_failure; the certain-item arm and gamma identification are not in the seed."
+    }
+   ],
+   "queries": [
+    "OpenAlex semantic 2026-12-14: list experiment with an additional treatment group receiving an item true for all respondents ... and an item false for all ... ratio estimator of prevalence",
+    "web 2026-12-14: item count technique three samples known item always true / true for everyone calibration sensitive item estimator inflation correction",
+    "WebFetch Riambau-Ostwald PDF (diposit.ub.edu) design and footnotes",
+    "OpenAlex get_work W2029466943; resolve Rogan-Gladen 1978, KdJ-N 2014, R-O 2021"
+   ]
+  },
+  {
+   "id": "c2-2",
+   "mechanism_names": [
+    "list experiments: placebo / impossible item, top-biased nonstrategic error, design effect (shift-only) model",
+    "survey/psychometrics: bogus or infrequency items and zero-prevalence items to detect careless responding and false positives",
+    "econometrics/statistics: support restrictions as the testable content of a model; exact (Clopper-Pearson) bound on the share violating it",
+    "epidemiology: false positives / specificity of a sensitive-question method (zero-prevalence validation)"
+   ],
+   "verdict": "partly_known: the AMJ part repeats seed LE.val2.amj14_false_confessions (near-zero items need yes-to-everything answers; no design effect alone can explain them), and Ahlquist 2018 Sec. 3 reports the same cell (2.4% of 1,528 treated at the maximum for the alien-abduction item, '36' or '37') and calls those answers 'almost entirely error' without a formal impossibility argument or test. Zero-prevalence items to detect false positives are known (Hoeglinger and Jann 2018; Wolter and Diekmann 2021). What differs: stating the top cell (always-false item) and bottom cell (always-true item) as the exact one-sided testable content of the shift-only reading with a Clopper-Pearson bound, the occupied cells in all six ACCG neutral list-waves, the reading-B false-confession inequalities, and the holder-minus-non-holder gap gamma with multiplicity. Not found in a search of OpenAlex, web and seed for those parts.",
+   "closest": [
+    {
+     "cite": "Ahlquist 2018, Political Analysis 26(1), List experiment design, non-strategic respondent error, and item count technique estimators",
+     "doi_or_url": "10.1017/pan.2017.31",
+     "section": "Sec. 3 'An example' (Table 3), Sec. 4.2",
+     "read": "part",
+     "what_it_has": "Same AMJ data; reports 2.4% of treated at the maximum with the impossible item; informal estimate that at least 60% of top responses are erroneous; BI test finds no design effect; says no tools yet for levels and structure of nonstrategic error.",
+     "difference": "Does not state that a design effect cannot produce the cell, no exact test, no true-item bottom cell, no ACCG application, no gamma."
+    },
+    {
+     "cite": "Seed LE.val2.amj14_false_confessions (claims graph)",
+     "doi_or_url": "seed/known_results.json",
+     "section": "statement",
+     "read": "full",
+     "what_it_has": "Near-zero items need yes-to-everything answers; no design effect alone can explain them.",
+     "difference": "Same core claim for AMJ; c2-2 adds the exact test framing, the bottom cell, ACCG and gamma."
+    },
+    {
+     "cite": "Hoeglinger and Jann 2018, PLoS ONE 13(8), More is not always better: individual-level validation of RRT and crosswise model",
+     "doi_or_url": "10.1371/journal.pone.0201770",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Zero-prevalence / known-truth items reveal false positives of indirect questioning methods.",
+     "difference": "Randomized response and crosswise, not the list's support cells; no design-effect reading."
+    },
+    {
+     "cite": "Aronow, Coppock, Crawford and Green 2015, JSSAM 3(1)",
+     "doi_or_url": "10.1093/jssam/smu023",
+     "section": "Placebo Tests I/II",
+     "read": "part",
+     "what_it_has": "Admitter-based mean placebo test on the same ACCG data.",
+     "difference": "Means only; no forbidden-cell check."
+    }
+   ],
+   "queries": [
+    "OpenAlex semantic 2026-12-14: list experiment with an impossible or false-for-everyone item: respondents reporting the maximum count are logically impossible ... test of item count model support",
+    "WebFetch Ahlquist 2018 Cambridge PDF Sec. 3",
+    "(shared with c2-1) Riambau-Ostwald PDF and placebo searches"
+   ]
+  },
+  {
+   "id": "c3-1",
+   "mechanism_names": [
+    "list experiments: design effect detection and prevalence bounds with outside truth (validation), control items with known answers",
+    "survey sampling: auxiliary information from registers / sampling frame (known population means of innocuous items) to improve ICT estimators",
+    "causal inference / online experiments: variance reduction by subtracting a pre-treatment covariate (CUPED, regression adjustment, gain scores)",
+    "econometrics: partial identification under a misclassification/manipulation budget eps (Kreider-Pepper style) with an observed proxy",
+    "record linkage / validation studies: individual-level verification of survey answers"
+   ],
+   "verdict": "partly_known: Quatember 2023 (METRON 81:5-19) uses register-known population means of innocuous items to modify the ICT estimator (aggregate only: 'the researcher never knows individual answers'); Chou-Imai-Rosenfeld 2017 and Rosenfeld-Imai-Shapiro 2016 use aggregate sensitive truth, Kuhn-Vivyan 2022 individual sensitive truth; subtracting a perfectly predictive covariate is regression adjustment/CUPED in general. Not found in a search of OpenAlex, web and seed: a list design in which control-item answers are verified from records at the individual level without asking, or the comparison of what control-item vs sensitive-item verification identify (records bound prevalence within 2 eps but cannot see the holder-down/non-holder-up shift).",
+   "closest": [
+    {
+     "cite": "Quatember 2023, METRON 81:5-19, Efficient item count techniques with one or two lists",
+     "doi_or_url": "10.1007/s40300-023-00240-9",
+     "section": "estimator p(F1) = z_HT - (x[E1]_HT + mu_x(F1)); appendix",
+     "read": "part",
+     "what_it_has": "Known register means of non-key items replace part or all of the control sample.",
+     "difference": "Aggregate means, not individual records; no design-effect detection or bounds."
+    },
+    {
+     "cite": "Seed LE.r3.truth_mean_shift; Chou, Imai and Rosenfeld 2017 (SMR); Kuhn and Vivyan 2022 (PA)",
+     "doi_or_url": "seed/known_results.json; seed/prior_work.json",
+     "section": "statements/records",
+     "read": "cited",
+     "what_it_has": "Aggregate sensitive truth pins the mean design effect; individual sensitive truth used for partition validation.",
+     "difference": "Truth on the sensitive item, not on the control items."
+    },
+    {
+     "cite": "Corstange 2009, Political Analysis 17(1), LISTIT",
+     "doi_or_url": "10.1093/pan/mpn013",
+     "section": "design (control items asked directly in control group)",
+     "read": "abstract",
+     "what_it_has": "Control-item answers observed individually (asked directly of controls) to model the count.",
+     "difference": "Answers come from the respondent and only in the control arm; here records cover treated respondents without the respondent knowing."
+    }
+   ],
+   "queries": [
+    "OpenAlex semantic 2026-12-14: item count technique or list experiment where the answers to the non-sensitive control items are known to the researcher for each respondent from administrative records or the sampling frame",
+    "web 2026-12-14: list experiment control items linked to administrative records register data known individual answers variance reduction item count technique",
+    "WebFetch Quatember 2023 METRON PDF (auxiliary information)"
+   ]
+  },
+  {
+   "id": "c3-2",
+   "mechanism_names": [
+    "list experiments: liars (ceiling/floor liar models) and false confessions, partition validation against known truth",
+    "epidemiology: internal validation subsample estimating misclassification (sensitivity/specificity) as a function of a covariate, i.e. differential misclassification",
+    "econometrics: misclassification with prior restrictions on where errors occur (Molinari 2008), contaminated data",
+    "randomized response / psychometrics: cheating or self-protective responding profiles (Clark-Desharnais, Boeckenholt-van der Heijden)"
+   ],
+   "verdict": "partly_known: Kuhn and Vivyan 2022 (Political Analysis 30(3)) partition validation computes the list DiM within known-truth strata (true-positive and false-positive rates), checks ceiling/floor shares, and states that partition validation alone does not identify the misreporter share; they do not estimate rates at each control count or test top-only vs constant structures. The per-count formula is the Blair-Imai 2012 type-share identity read inside a verified stratum. Not found in a search of OpenAlex, web and seed: per-stratum identification of the misreport profile by a CDF difference and tests of the structured (top-only, constant) liar/false-confession models from verified respondents.",
+   "closest": [
+    {
+     "cite": "Kuhn and Vivyan 2022, Political Analysis 30(3):381-402, The misreporting trade-off between list experiments and direct questions in practice: partition validation",
+     "doi_or_url": "10.1017/pan.2021.10",
+     "section": "partition validation section; ceiling/floor diagnostics; misreporter share discussion",
+     "read": "part",
+     "what_it_has": "DiM within true-status partitions gives TPR/FPR; ceiling and floor shares checked; misreporter share not identified by partition validation; top-biased rule mentioned but not tested.",
+     "difference": "Aggregate within partition; no per-count profile, no test of where misreporting occurs."
+    },
+    {
+     "cite": "Blair and Imai 2012, Political Analysis 20(1)",
+     "doi_or_url": "10.1093/pan/mpr048",
+     "section": "Sec. 2 type shares; ceiling/floor liar models",
+     "read": "part",
+     "what_it_has": "Type-share identities (difference of CDFs) and ceiling/floor liar models assumed for bounds.",
+     "difference": "Whole sample under no liars; liar structure assumed, not tested with verified respondents."
+    },
+    {
+     "cite": "Seed LE.val4.zsplit_identification; LE.val2.amj14_false_confessions",
+     "doi_or_url": "seed/known_results.json",
+     "section": "statements",
+     "read": "full",
+     "what_it_has": "Individual validation separates liars from false confessions; false confessions need yes-to-everything answers.",
+     "difference": "No per-count misreport profile or structured-model tests."
+    }
+   ],
+   "queries": [
+    "OpenAlex semantic 2026-12-14: individual-level validation of a list experiment: misreporting rate of the sensitive item as a function of the respondent's control-item count; testing ceiling effect liars versus constant misreporting",
+    "web 2026-12-14: Kuhn Vivyan partition validation list experiment true positive false positive rate ceiling effects misreporting validated turnout",
+    "WebFetch Durham repository accepted manuscript of Kuhn-Vivyan 2022"
+   ]
+  },
+  {
+   "id": "c4-1",
+   "mechanism_names": [
+    "list experiments: cross-list design effect / carry-over between two cross-randomized lists, joint prevalence by factorial interaction contrast",
+    "clinical trials: carryover in crossover designs; interaction bias in factorial trials and the two-stage interaction pretest",
+    "causal inference: interference between experiments on the same unit; negative-control outcomes (effects that are impossible by timing)",
+    "econometrics: partial identification (LP bounds) of an association under a spillover budget; breakdown of the sign",
+    "randomized response: joint/marginal proportions of two sensitive attributes from a crossed design (Lee-Sedory-Singh 2013)"
+   ],
+   "verdict": "partly_known: identification of p_AB by the interaction contrast is seed LE.r3.factorial_joint_identified, sign loss at about 1% spillover is LE.r3.factorial_designs_compared; the algebra that terms depending on one factor cancel in an interaction contrast is textbook; reverse-order shifts as negative controls are the negative-control logic of Lipsitch et al. 2010; interaction bias in factorial trials is Kahan 2013. Not found in a search of OpenAlex, web, alphaXiv and seed: the split of the factorial joint-prevalence bias into additive (free), arm-interacting and two-directional parts, or LP bounds by spillover class. Overlaps c1-SPILL: c4-1 (i) is the same decomposition as c1-SPILL (one-way additive spillover harmless; bias = E[(c_A+s_A) x differential shift]); c4-1 adds the two-directional product term, LP bounds and reverse-order negative controls, c1-SPILL adds the rho detectability ratio.",
+   "closest": [
+    {
+     "cite": "Seed LE.r3.factorial_joint_identified / LE.r3.factorial_designs_compared",
+     "doi_or_url": "seed/known_results.json",
+     "section": "statements",
+     "read": "full",
+     "what_it_has": "Factorial cross-randomization identifies p_AB; small spillover hides the sign.",
+     "difference": "One spillover model, no decomposition by class, no order restriction."
+    },
+    {
+     "cite": "Transue, Lee and Aldrich 2009, Political Analysis 17(2)",
+     "doi_or_url": "10.1093/pan/mpn012",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Spillover of an earlier survey experiment onto a later one and a test for it.",
+     "difference": "Marginal effects of separate experiments; no joint estimand or decomposition."
+    },
+    {
+     "cite": "Kahan 2013, Statistics in Medicine 32(26), Bias in randomised factorial trials",
+     "doi_or_url": "10.1002/sim.5869",
+     "section": "abstract (two-stage analysis with interaction test)",
+     "read": "abstract",
+     "what_it_has": "Interaction between factorial arms biases main-effect estimates; the interaction pretest does not remove the bias.",
+     "difference": "Treatment-effect trials; not a product-of-outcomes joint-prevalence estimand or spillover across outcomes."
+    },
+    {
+     "cite": "Lipsitch, Tchetgen Tchetgen and Cohen 2010, Epidemiology 21(3), Negative controls",
+     "doi_or_url": "10.1097/EDE.0b013e3181d61eeb",
+     "section": "negative control outcomes",
+     "read": "metadata",
+     "what_it_has": "Use of outcomes that cannot be affected (e.g. by timing) to detect bias.",
+     "difference": "General; c4-1 applies it to reverse-order list shifts."
+    }
+   ],
+   "queries": [
+    "(shared with c1-SPILL) OpenAlex semantic and keyword searches on two list experiments joint prevalence and survey-experiment spillover, web A/B interaction search, alphaXiv",
+    "OpenAlex semantic 2026-12-14: 2x2 factorial randomization of two masking devices; interaction contrast of the product of two outcomes identifies the joint probability of two latent binary traits; bias when one factor affects the other outcome",
+    "OpenAlex resolve: Lipsitch 2010; Lee-Sedory-Singh 2013 (no match in OpenAlex; seed record used)"
+   ]
+  },
+  {
+   "id": "c4-2",
+   "mechanism_names": [
+    "list experiments: carry-over/design effect from earlier lists onto later lists; double-list and multi-list designs with one shared randomization",
+    "experimental design: aliasing (confounding) of effects in fractional factorial and crossover designs; carryover confounded with treatment when assignment is shared",
+    "online experimentation: interaction between concurrent A/B tests; independent (orthogonal) vs isolated/correlated assignment",
+    "survey methodology: treatment spillover across survey experiments and question-order context effects"
+   ],
+   "verdict": "partly_known: that independent randomization turns cross-experiment interaction into noise while shared/correlated assignment turns it into bias, with the advice to randomize independently, is standard (Transue, Lee and Aldrich 2009; overlapping-experiment practice, Tang et al. 2010; Microsoft ExP, Jeng 2023), and in design-of-experiments terms a shared randomization aliases carry-over with treatment (crossover: Grizzle 1965, seed). Not found in a search of OpenAlex, web and seed: the list-specific rho x sigma bias formula for a later list's DiM, the identification count (row-space argument) for the four-list AMJ design, or the order-specific reading of its placebo list. Overlaps the seed's F2T-D / LE.f2t_d.pooled_bias_decomposition and LE.des2.prior_diaz (order consistency of double lists, known).",
+   "closest": [
+    {
+     "cite": "Transue, Lee and Aldrich 2009, Political Analysis 17(2), Treatment spillover effects across survey experiments",
+     "doi_or_url": "10.1093/pan/mpn012",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Earlier survey experiments' treatments bias later experiments (mean and inference bias); simple test; randomize experiments independently.",
+     "difference": "Not list experiments; no DiM bias formula in terms of assignment correlation; no identification count."
+    },
+    {
+     "cite": "Jeng 2023, Microsoft Experimentation Platform article 'A/B interactions: a call to relax'",
+     "doi_or_url": "https://www.microsoft.com/en-us/research/articles/a-b-interactions-a-call-to-relax/",
+     "section": "whole article",
+     "read": "full",
+     "what_it_has": "Independent assignment of concurrent tests; interactions rare and averaged; isolation when interaction suspected.",
+     "difference": "Practice note; no formula, no list setting."
+    },
+    {
+     "cite": "Tang, Agarwal, O'Brien and Meyer 2010, KDD, Overlapping experiment infrastructure",
+     "doi_or_url": "10.1145/1835804.1835810",
+     "section": "layers",
+     "read": "metadata",
+     "what_it_has": "Orthogonal layers of independently randomized experiments.",
+     "difference": "Engineering design; no bias algebra."
+    },
+    {
+     "cite": "Seed LE.f2t_d.pooled_bias_decomposition, LE.des2.prior_diaz, LE.f5_4.lict_crossover, Grizzle 1965",
+     "doi_or_url": "seed/known_results.json",
+     "section": "statements",
+     "read": "full",
+     "what_it_has": "Double-list carry-over vs its test; order consistency check published; panel lists as crossover (carryover does not cancel).",
+     "difference": "Two-list or panel settings; not the multi-list shared-randomization identification count."
+    }
+   ],
+   "queries": [
+    "OpenAlex semantic 2026-12-14: multiple list experiments in the same survey: order effects, contamination of later lists by earlier sensitive items, same respondents assigned to treatment in all lists versus independent assignment",
+    "WebFetch Microsoft ExP 'A/B interactions: a call to relax'",
+    "(shared with c1-SPILL) OpenAlex semantic spillover across survey experiments; web concurrent A/B tests interaction search"
+   ]
+  },
+  {
+   "id": "c4-3",
+   "mechanism_names": [
+    "list experiments: joint prevalence of two sensitive traits from cross-randomized lists (interaction contrast of the product of counts)",
+    "causal inference: regression / covariate adjustment and centring to reduce variance of factorial (interaction) estimators (Lin 2013, Lu 2016)",
+    "randomized response: bivariate association from the covariance of two randomized responses (Drane 1976, Kraemer 1980, Fox-Tracy 1984)",
+    "statistics: covariance by centred cross-products vs raw second moments; control variates"
+   ],
+   "verdict": "partly_known: centring before a contrast is regression adjustment/control variates (Lin 2013; Lu 2016 for 2^K factorials), and estimating association of two masked sensitive traits through the covariance of the masked responses is old in randomized response (Drane 1976; Kraemer 1980; Fox and Tracy 1984). Not found in a search of OpenAlex, web and seed: the centred interaction contrast for the joint prevalence of cross-randomized lists, the order argument that makes the second centring free, or the reduction of differential-shift bias by centring the earlier list.",
+   "closest": [
+    {
+     "cite": "Lu 2016, Statistics & Probability Letters, Covariate adjustment in randomization-based causal inference for 2^K factorial designs",
+     "doi_or_url": "10.1016/j.spl.2016.07.010",
+     "section": "abstract",
+     "read": "metadata",
+     "what_it_has": "Variance reduction of factorial effect estimators by adjustment.",
+     "difference": "Adjusts by pre-treatment covariates; here the 'covariate' is an outcome centred at arm means and the estimand is a latent joint prevalence."
+    },
+    {
+     "cite": "Fox and Tracy 1984, Social Science Research 13(3), Measuring associations with randomized response",
+     "doi_or_url": "10.1016/0049-089X(84)90020-6",
+     "section": "(not read)",
+     "read": "metadata",
+     "what_it_has": "Association between two RR variables via the covariance of the randomized responses.",
+     "difference": "RR devices with known parameters, no cross-randomized control arms; not lists."
+    },
+    {
+     "cite": "Kraemer 1980, Psychological Bulletin 87(2), Estimation and testing of bivariate association using data generated by the randomized response technique",
+     "doi_or_url": "10.1037/0033-2909.87.2.304",
+     "section": "(not read)",
+     "read": "metadata",
+     "what_it_has": "Bivariate association from RR data.",
+     "difference": "As above."
+    },
+    {
+     "cite": "Seed LE.r3.factorial_joint_identified, LE.est4.both_items_moment",
+     "doi_or_url": "seed/known_results.json",
+     "section": "statements",
+     "read": "full",
+     "what_it_has": "Raw interaction-contrast closed form; both-items arm moment formula.",
+     "difference": "No centring or variance comparison."
+    }
+   ],
+   "queries": [
+    "OpenAlex semantic 2026-12-14: estimating the correlation or covariance between two sensitive variables measured by randomized response or item count technique using the covariance of the two randomized responses",
+    "OpenAlex resolve: Lu 2016; Fox-Tracy 1984; Lin 2013",
+    "(shared) item count AND correlation keyword search; alphaXiv joint prevalence search; factorial product semantic search"
+   ]
+  },
+  {
+   "id": "C5-HYB",
+   "mechanism_names": [
+    "list experiments: design effect within trait groups; combined list + direct-question designs (ACCG); observational equivalence of design-effect and no-design-effect laws",
+    "randomized response: known-probability randomizing device (forced response, Warner, crosswise) whose misclassification matrix is inverted",
+    "epidemiology: matrix method / known sensitivity-specificity correction of a misclassified covariate to recover a joint table",
+    "causal inference / optimal transport: sharp lower bound on the share of units affected = total variation distance (maximal coupling), fraction affected bounds"
+   ],
+   "verdict": "partly_known: each piece has a known counterpart (ACCG 2015 list plus direct question on the same respondents, whose Placebo Test II is the b=1 balance condition; inverting a known RR device / misclassification matrix; TV coupling bound on the share affected as in Kwon-Roth 2026 and Huang et al. 2016; list-only tests being blind to design effects that keep the BI shares nonnegative, seed LE.dx3.invisible_design_effects). Not found in a search of OpenAlex, web and seed: a within-respondent list x known-randomization-device design used to identify the within-trait design-effect laws, the eps_hyb = sum_z P(z) TV formula, or the nested trait-specific tests.",
+   "closest": [
+    {
+     "cite": "Aronow, Coppock, Crawford and Green 2015, JSSAM 3(1)",
+     "doi_or_url": "10.1093/jssam/smu023",
+     "section": "design, Placebo Tests I and II",
+     "read": "part",
+     "what_it_has": "List and direct question asked of the same respondents; admitter mean test; D-by-T balance test.",
+     "difference": "Direct question (b=1) assumed truthful for admitters only, deniers unrestricted; no RR device, no within-trait laws, no TV share."
+    },
+    {
+     "cite": "de Jong and Pieters 2019, Journal of Marketing Research 56(3), Assessing sensitive consumer behavior using the item count response technique",
+     "doi_or_url": "10.1177/0022243718821312",
+     "section": "design and model",
+     "read": "part",
+     "what_it_has": "Single-sample item-count model linking baseline items to a latent trait; direct-question group for differential item functioning.",
+     "difference": "Separate subsamples and parametric latent-trait model; no RR device on the same respondent, no design-effect identification."
+    },
+    {
+     "cite": "Seed kwon_roth2026; huang_rosenblum2016; LE.dx3.invisible_design_effects",
+     "doi_or_url": "seed/prior_work.json; seed/known_results.json",
+     "section": "records",
+     "read": "cited",
+     "what_it_has": "Sharp LP/TV bounds on the share affected; a passed design-effect test is not evidence of no design effect.",
+     "difference": "Not combined with a list x device design."
+    },
+    {
+     "cite": "Rosenfeld, Imai and Shapiro 2016 (AJPS); Blair, Imai and Zhou 2015 (JASA)",
+     "doi_or_url": "seed/prior_work.json",
+     "section": "records",
+     "read": "cited",
+     "what_it_has": "List and RR in separate samples; RR design and analysis.",
+     "difference": "Not on the same respondents; no design-effect identification."
+    }
+   ],
+   "queries": [
+    "OpenAlex semantic 2026-12-14: same respondents answer both a list experiment and a randomized response question about the same sensitive item; combining item count technique with randomized response to test assumptions or design effects",
+    "web 2026-12-14: \"list experiment\" \"randomized response\" same respondents within-subject combined design identify design effect joint distribution control count sensitive trait",
+    "WebFetch de Jong-Pieters 2019 accepted manuscript (repub.eur.nl)"
+   ]
+  },
+  {
+   "id": "C6-1",
+   "mechanism_names": [
+    "network sampling / sociology: network scale-up method (aggregated relational data), visibility or transmission error, degree ratio, reporting identity (out-reports = in-reports)",
+    "graph theory: handshake identity (sum over egos of trait-holding alters = sum of trait-holders' degrees), friendship-paradox degree weighting",
+    "list experiments / randomized response: randomized self-inclusion adds the respondent's own hidden trait to a count (difference in means identifies a degree-weighted prevalence)",
+    "epidemiology: multiplier and visibility-factor correction methods for hidden-population size"
+   ],
+   "verdict": "partly_known: Feehan and Salganik 2016 (Sociological Methodology 46) state the reporting identity (total out-reports equal total in-reports) and decompose the basic scale-up estimator's error into frame ratio, degree ratio delta and true-positive rate tau, with tau estimated from a sample of the hidden population ('game of contacts'); so the result that the competing ratio converges to tau x delta is that decomposition. Jing et al. 2018 (Public Health) combine randomized response with NSUM, for response bias, not visibility. Not found in a search of OpenAlex, web and the visibility-factor review: randomizing self-inclusion into the scale-up question to estimate E[dZ] (the in-report total) from a general-population sample, the resulting tau estimator, or its Fieller inference and privacy likelihood ratio.",
+   "closest": [
+    {
+     "cite": "Feehan and Salganik 2016, Sociological Methodology 46(1), Generalizing the network scale-up method",
+     "doi_or_url": "10.1177/0081175016665425",
+     "section": "Eq. 2 (reporting identity); adjustment factors (frame ratio, degree ratio, true positive rate); enriched ARD from hidden-population sample",
+     "read": "part",
+     "what_it_has": "Identity out-reports = in-reports; decomposition of basic scale-up bias into phi, delta, tau; visibility from a sample of the hidden population.",
+     "difference": "Visibility needs a hidden-population sample; no randomized self-inclusion, no general-population estimator of E[dZ]."
+    },
+    {
+     "cite": "Jing, Lu, Cui, Yu and Wang 2018, Public Health 160:81-86, Combining the randomized response technique and the network scale-up method",
+     "doi_or_url": "10.1016/j.puhe.2018.04.002",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "RRT inside an NSUM survey to adjust response bias.",
+     "difference": "Does not randomize self-inclusion or use the handshake identity to estimate visibility."
+    },
+    {
+     "cite": "Salganik et al. 2011, Social Networks 33(2), The game of contacts; Haghdoost et al. 2018, Epidemiology and Health, review of visibility-factor methods",
+     "doi_or_url": "10.1016/j.socnet.2010.10.006; 10.4178/epih.e2018041",
+     "section": "abstracts",
+     "read": "abstract",
+     "what_it_has": "Visibility estimated by asking hidden-population members how many contacts know; review lists comparison-with-other-method ratios (crosswise, proxy, multiplier).",
+     "difference": "Ratio approaches converge to tau x delta per the idea; no self-inclusion design."
+    }
+   ],
+   "queries": [
+    "OpenAlex semantic 2026-12-14: network scale-up method combined with randomized response or list experiment; respondents randomly asked to include themselves in the count ...; estimating visibility factor from a general population sample",
+    "OpenAlex keyword 2026-12-14: (\"scale-up\" OR \"aggregated relational data\" OR \"how many X do you know\") AND (\"randomized response\" OR \"list experiment\" OR \"item count\" OR \"crosswise\")",
+    "web 2026-12-14: network scale-up randomized response combined estimator Jing 2018 hidden population size visibility list experiment self-inclusion",
+    "WebFetch PMC5783650 (Feehan-Salganik 2016)",
+    "OpenAlex get_work W2803714492 (Jing 2018)"
+   ]
+  },
+  {
+   "id": "C6-2",
+   "mechanism_names": [
+    "network sociology: homophily / assortative mixing / segregation index from aggregated relational data (non-random mixing)",
+    "egocentric network inference: mixing matrices from ego-alter reports with ego trait observed",
+    "list experiments / RR: joint law of hidden trait and control count (factorial-moment identity Y(Y-1)/2 under randomized self-inclusion)",
+    "measurement: invariance of a mixing index to alter-specific visibility (nondifferential recognition); concealment bias of direct self-report"
+   ],
+   "verdict": "partly_known: estimating mixing/segregation from ARD with the respondent's own group observed is DiPrete, Gelman, McCormick, Teitler and Zheng 2011 (AJS) and McCormick, Salganik and Zheng 2010 (JASA), and egocentric mixing with observed ego traits is Krivitsky and Morris 2017 (AOAS); on the list side the joint law of trait and control count is identified under standard assumptions (seed LE.ei1.r_identified_under_bi), so the identification is a functional of a known object. Not found in a search of OpenAlex, web and seed: a homophily index for a hidden trait whose ego status is masked by randomized self-inclusion, its invariance to alter-specific visibility, or its comparison with a direct-report index under concealment.",
+   "closest": [
+    {
+     "cite": "DiPrete, Gelman, McCormick, Teitler and Zheng 2011, American Journal of Sociology 116(4), Segregation in social networks based on acquaintanceship and trust",
+     "doi_or_url": "10.1086/659100",
+     "section": "metadata",
+     "read": "metadata",
+     "what_it_has": "Segregation/mixing from ARD by respondent group.",
+     "difference": "Ego group observed directly; groups not hidden; no visibility invariance."
+    },
+    {
+     "cite": "Krivitsky and Morris 2017, Annals of Applied Statistics 11(1), Inference for social network models from egocentrically sampled data",
+     "doi_or_url": "10.1214/16-AOAS1010",
+     "section": "metadata",
+     "read": "metadata",
+     "what_it_has": "Mixing (homophily) inference from egocentric samples with observed ego and alter attributes.",
+     "difference": "Ego trait observed; no masking."
+    },
+    {
+     "cite": "McCormick, Salganik and Zheng 2010, JASA 105(489), How many people do you know?",
+     "doi_or_url": "10.1198/jasa.2009.ap08518",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Latent non-random mixing model for ARD.",
+     "difference": "Mixing by respondent characteristics observed; no hidden ego trait."
+    },
+    {
+     "cite": "Seed LE.ei1.r_identified_under_bi",
+     "doi_or_url": "seed/known_results.json",
+     "section": "statement",
+     "read": "full",
+     "what_it_has": "Under standard list assumptions the trait rate at each control count is identified.",
+     "difference": "List control items, not network alters; no homophily reading."
+    }
+   ],
+   "queries": [
+    "OpenAlex semantic 2026-12-14: estimating homophily or non-random mixing for a stigmatized hidden trait from aggregated relational data when respondents' own membership is unobserved or concealed",
+    "OpenAlex resolve: DiPrete 2011; Krivitsky-Morris 2017; Salganik 2011 AJE",
+    "(shared with C6-1) NSUM + RR/list keyword and semantic searches"
+   ]
+  }
+ ]
+}

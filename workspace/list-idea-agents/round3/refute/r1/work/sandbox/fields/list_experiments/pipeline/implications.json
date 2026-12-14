@@ -1,0 +1,2786 @@
+{
+ "about": "Data-free implications between engine assumptions (compare.py). implies=true: every latent type distribution allowed by A is allowed by B. witness: type shares (y0, y1, z, w) allowed by A that break B, a counterexample. Regenerate with python compare.py --write; check_all.py re-runs it.",
+ "rows": [
+  {
+   "J": 3,
+   "A": "NoDesignEffect",
+   "B": "DesignEffectTV(0.05)",
+   "implies": true,
+   "witness": null
+  },
+  {
+   "J": 3,
+   "A": "NoDesignEffect",
+   "B": "DesignEffectMean(0.05)",
+   "implies": true,
+   "witness": null
+  },
+  {
+   "J": 3,
+   "A": "NoDesignEffect",
+   "B": "DesignEffectSign(down)",
+   "implies": true,
+   "witness": null
+  },
+  {
+   "J": 3,
+   "A": "NoDesignEffect",
+   "B": "NoLiars",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoDesignEffect",
+   "B": "LiarCap(0.1, global)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoDesignEffect",
+   "B": "LiarCap(0.1, stratum)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoDesignEffect",
+   "B": "LiarsOnlyAt(ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoDesignEffect",
+   "B": "LiarsOnlyAt(floor+ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(1, 1, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoDesignEffect",
+   "B": "NoFalseConfessions",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoDesignEffect",
+   "B": "FalseConfessionCap(0.1)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectTV(0.05)",
+   "B": "NoDesignEffect",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 0.05,
+    "shares": {
+     "(0, 0, 0, 0)": 0.95,
+     "(0, 1, 0, 0)": 0.05
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectTV(0.05)",
+   "B": "DesignEffectMean(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.1,
+    "shares": {
+     "(0, 0, 0, 0)": 0.95,
+     "(0, 3, 0, 0)": 0.05
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectTV(0.05)",
+   "B": "DesignEffectSign(down)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 0.05,
+    "shares": {
+     "(0, 0, 0, 0)": 0.95,
+     "(0, 1, 0, 0)": 0.05
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectTV(0.05)",
+   "B": "NoLiars",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectTV(0.05)",
+   "B": "LiarCap(0.1, global)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectTV(0.05)",
+   "B": "LiarCap(0.1, stratum)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectTV(0.05)",
+   "B": "LiarsOnlyAt(ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectTV(0.05)",
+   "B": "LiarsOnlyAt(floor+ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(1, 1, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectTV(0.05)",
+   "B": "NoFalseConfessions",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectTV(0.05)",
+   "B": "FalseConfessionCap(0.1)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectMean(0.05)",
+   "B": "NoDesignEffect",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 3, 0, 0)": 0.2625,
+     "(1, 0, 0, 0)": 0.7375
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectMean(0.05)",
+   "B": "DesignEffectTV(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.95,
+    "shares": {
+     "(0, 3, 0, 0)": 0.2625,
+     "(1, 0, 0, 0)": 0.7375
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectMean(0.05)",
+   "B": "DesignEffectSign(down)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 0.7625,
+    "shares": {
+     "(0, 1, 0, 0)": 0.7625,
+     "(3, 0, 0, 0)": 0.2375
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectMean(0.05)",
+   "B": "NoLiars",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 3, 1, 1)": 0.2625,
+     "(1, 0, 1, 1)": 0.7375
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectMean(0.05)",
+   "B": "LiarCap(0.1, global)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 3, 1, 1)": 0.2625,
+     "(1, 0, 1, 1)": 0.7375
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectMean(0.05)",
+   "B": "LiarCap(0.1, stratum)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 0.95,
+     "(1, 0, 1, 1)": 0.05
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectMean(0.05)",
+   "B": "LiarsOnlyAt(ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 1, 1)": 0.475,
+     "(1, 0, 1, 1)": 0.525
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectMean(0.05)",
+   "B": "LiarsOnlyAt(floor+ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(1, 1, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectMean(0.05)",
+   "B": "NoFalseConfessions",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 3, 0, 1)": 0.2625,
+     "(1, 0, 0, 1)": 0.7375
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectMean(0.05)",
+   "B": "FalseConfessionCap(0.1)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 3, 0, 1)": 0.2625,
+     "(1, 0, 0, 1)": 0.7375
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectSign(down)",
+   "B": "NoDesignEffect",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(1, 0, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectSign(down)",
+   "B": "DesignEffectTV(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.95,
+    "shares": {
+     "(1, 0, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectSign(down)",
+   "B": "DesignEffectMean(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 1",
+    "by": 2.95,
+    "shares": {
+     "(3, 0, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectSign(down)",
+   "B": "NoLiars",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectSign(down)",
+   "B": "LiarCap(0.1, global)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectSign(down)",
+   "B": "LiarCap(0.1, stratum)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectSign(down)",
+   "B": "LiarsOnlyAt(ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectSign(down)",
+   "B": "LiarsOnlyAt(floor+ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(1, 1, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectSign(down)",
+   "B": "NoFalseConfessions",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "DesignEffectSign(down)",
+   "B": "FalseConfessionCap(0.1)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoLiars",
+   "B": "NoDesignEffect",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoLiars",
+   "B": "DesignEffectTV(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.95,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoLiars",
+   "B": "DesignEffectMean(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 2.95,
+    "shares": {
+     "(0, 3, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoLiars",
+   "B": "DesignEffectSign(down)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoLiars",
+   "B": "LiarCap(0.1, global)",
+   "implies": true,
+   "witness": null
+  },
+  {
+   "J": 3,
+   "A": "NoLiars",
+   "B": "LiarCap(0.1, stratum)",
+   "implies": true,
+   "witness": null
+  },
+  {
+   "J": 3,
+   "A": "NoLiars",
+   "B": "LiarsOnlyAt(ceiling)",
+   "implies": true,
+   "witness": null
+  },
+  {
+   "J": 3,
+   "A": "NoLiars",
+   "B": "LiarsOnlyAt(floor+ceiling)",
+   "implies": true,
+   "witness": null
+  },
+  {
+   "J": 3,
+   "A": "NoLiars",
+   "B": "NoFalseConfessions",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoLiars",
+   "B": "FalseConfessionCap(0.1)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarCap(0.1, global)",
+   "B": "NoDesignEffect",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarCap(0.1, global)",
+   "B": "DesignEffectTV(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.95,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarCap(0.1, global)",
+   "B": "DesignEffectMean(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 2.95,
+    "shares": {
+     "(0, 3, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarCap(0.1, global)",
+   "B": "DesignEffectSign(down)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarCap(0.1, global)",
+   "B": "NoLiars",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 0.1,
+    "shares": {
+     "(0, 0, 1, 0)": 0.9,
+     "(0, 0, 1, 1)": 0.1
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarCap(0.1, global)",
+   "B": "LiarCap(0.1, stratum)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.09,
+    "shares": {
+     "(0, 0, 1, 1)": 0.1,
+     "(0, 1, 1, 0)": 0.9
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarCap(0.1, global)",
+   "B": "LiarsOnlyAt(ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 0.1,
+    "shares": {
+     "(0, 0, 1, 0)": 0.9,
+     "(0, 0, 1, 1)": 0.1
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarCap(0.1, global)",
+   "B": "LiarsOnlyAt(floor+ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 0.1,
+    "shares": {
+     "(0, 0, 1, 0)": 0.9,
+     "(0, 1, 1, 1)": 0.1
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarCap(0.1, global)",
+   "B": "NoFalseConfessions",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarCap(0.1, global)",
+   "B": "FalseConfessionCap(0.1)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarCap(0.1, stratum)",
+   "B": "NoDesignEffect",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarCap(0.1, stratum)",
+   "B": "DesignEffectTV(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.95,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarCap(0.1, stratum)",
+   "B": "DesignEffectMean(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 2.95,
+    "shares": {
+     "(0, 3, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarCap(0.1, stratum)",
+   "B": "DesignEffectSign(down)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarCap(0.1, stratum)",
+   "B": "NoLiars",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 0.1,
+    "shares": {
+     "(0, 0, 1, 0)": 0.9,
+     "(0, 0, 1, 1)": 0.1
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarCap(0.1, stratum)",
+   "B": "LiarCap(0.1, global)",
+   "implies": true,
+   "witness": null
+  },
+  {
+   "J": 3,
+   "A": "LiarCap(0.1, stratum)",
+   "B": "LiarsOnlyAt(ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 0.1,
+    "shares": {
+     "(0, 0, 1, 0)": 0.9,
+     "(0, 0, 1, 1)": 0.1
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarCap(0.1, stratum)",
+   "B": "LiarsOnlyAt(floor+ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 0.1,
+    "shares": {
+     "(0, 1, 1, 0)": 0.9,
+     "(0, 1, 1, 1)": 0.1
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarCap(0.1, stratum)",
+   "B": "NoFalseConfessions",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarCap(0.1, stratum)",
+   "B": "FalseConfessionCap(0.1)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarsOnlyAt(ceiling)",
+   "B": "NoDesignEffect",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarsOnlyAt(ceiling)",
+   "B": "DesignEffectTV(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.95,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarsOnlyAt(ceiling)",
+   "B": "DesignEffectMean(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 2.95,
+    "shares": {
+     "(0, 3, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarsOnlyAt(ceiling)",
+   "B": "DesignEffectSign(down)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarsOnlyAt(ceiling)",
+   "B": "NoLiars",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 3, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarsOnlyAt(ceiling)",
+   "B": "LiarCap(0.1, global)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 3, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarsOnlyAt(ceiling)",
+   "B": "LiarCap(0.1, stratum)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 3",
+    "by": 0.9,
+    "shares": {
+     "(0, 3, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarsOnlyAt(ceiling)",
+   "B": "LiarsOnlyAt(floor+ceiling)",
+   "implies": true,
+   "witness": null
+  },
+  {
+   "J": 3,
+   "A": "LiarsOnlyAt(ceiling)",
+   "B": "NoFalseConfessions",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarsOnlyAt(ceiling)",
+   "B": "FalseConfessionCap(0.1)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarsOnlyAt(floor+ceiling)",
+   "B": "NoDesignEffect",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarsOnlyAt(floor+ceiling)",
+   "B": "DesignEffectTV(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.95,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarsOnlyAt(floor+ceiling)",
+   "B": "DesignEffectMean(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 2.95,
+    "shares": {
+     "(0, 3, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarsOnlyAt(floor+ceiling)",
+   "B": "DesignEffectSign(down)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarsOnlyAt(floor+ceiling)",
+   "B": "NoLiars",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarsOnlyAt(floor+ceiling)",
+   "B": "LiarCap(0.1, global)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarsOnlyAt(floor+ceiling)",
+   "B": "LiarCap(0.1, stratum)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarsOnlyAt(floor+ceiling)",
+   "B": "LiarsOnlyAt(ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarsOnlyAt(floor+ceiling)",
+   "B": "NoFalseConfessions",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "LiarsOnlyAt(floor+ceiling)",
+   "B": "FalseConfessionCap(0.1)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoFalseConfessions",
+   "B": "NoDesignEffect",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoFalseConfessions",
+   "B": "DesignEffectTV(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.95,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoFalseConfessions",
+   "B": "DesignEffectMean(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 2.95,
+    "shares": {
+     "(0, 3, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoFalseConfessions",
+   "B": "DesignEffectSign(down)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoFalseConfessions",
+   "B": "NoLiars",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoFalseConfessions",
+   "B": "LiarCap(0.1, global)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoFalseConfessions",
+   "B": "LiarCap(0.1, stratum)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoFalseConfessions",
+   "B": "LiarsOnlyAt(ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoFalseConfessions",
+   "B": "LiarsOnlyAt(floor+ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "NoFalseConfessions",
+   "B": "FalseConfessionCap(0.1)",
+   "implies": true,
+   "witness": null
+  },
+  {
+   "J": 3,
+   "A": "FalseConfessionCap(0.1)",
+   "B": "NoDesignEffect",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "FalseConfessionCap(0.1)",
+   "B": "DesignEffectTV(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.95,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "FalseConfessionCap(0.1)",
+   "B": "DesignEffectMean(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 2.95,
+    "shares": {
+     "(0, 3, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "FalseConfessionCap(0.1)",
+   "B": "DesignEffectSign(down)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "FalseConfessionCap(0.1)",
+   "B": "NoLiars",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "FalseConfessionCap(0.1)",
+   "B": "LiarCap(0.1, global)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "FalseConfessionCap(0.1)",
+   "B": "LiarCap(0.1, stratum)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "FalseConfessionCap(0.1)",
+   "B": "LiarsOnlyAt(ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "FalseConfessionCap(0.1)",
+   "B": "LiarsOnlyAt(floor+ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 3,
+   "A": "FalseConfessionCap(0.1)",
+   "B": "NoFalseConfessions",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 0.1,
+    "shares": {
+     "(0, 0, 0, 0)": 0.9,
+     "(0, 0, 0, 1)": 0.1
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoDesignEffect",
+   "B": "DesignEffectTV(0.05)",
+   "implies": true,
+   "witness": null
+  },
+  {
+   "J": 4,
+   "A": "NoDesignEffect",
+   "B": "DesignEffectMean(0.05)",
+   "implies": true,
+   "witness": null
+  },
+  {
+   "J": 4,
+   "A": "NoDesignEffect",
+   "B": "DesignEffectSign(down)",
+   "implies": true,
+   "witness": null
+  },
+  {
+   "J": 4,
+   "A": "NoDesignEffect",
+   "B": "NoLiars",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoDesignEffect",
+   "B": "LiarCap(0.1, global)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoDesignEffect",
+   "B": "LiarCap(0.1, stratum)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoDesignEffect",
+   "B": "LiarsOnlyAt(ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoDesignEffect",
+   "B": "LiarsOnlyAt(floor+ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(1, 1, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoDesignEffect",
+   "B": "NoFalseConfessions",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoDesignEffect",
+   "B": "FalseConfessionCap(0.1)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectTV(0.05)",
+   "B": "NoDesignEffect",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 0.05,
+    "shares": {
+     "(0, 0, 0, 0)": 0.95,
+     "(0, 1, 0, 0)": 0.05
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectTV(0.05)",
+   "B": "DesignEffectMean(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.15,
+    "shares": {
+     "(0, 0, 0, 0)": 0.95,
+     "(0, 4, 0, 0)": 0.05
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectTV(0.05)",
+   "B": "DesignEffectSign(down)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 0.05,
+    "shares": {
+     "(0, 0, 0, 0)": 0.95,
+     "(0, 1, 0, 0)": 0.05
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectTV(0.05)",
+   "B": "NoLiars",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectTV(0.05)",
+   "B": "LiarCap(0.1, global)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectTV(0.05)",
+   "B": "LiarCap(0.1, stratum)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectTV(0.05)",
+   "B": "LiarsOnlyAt(ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectTV(0.05)",
+   "B": "LiarsOnlyAt(floor+ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(1, 1, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectTV(0.05)",
+   "B": "NoFalseConfessions",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectTV(0.05)",
+   "B": "FalseConfessionCap(0.1)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectMean(0.05)",
+   "B": "NoDesignEffect",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 3, 0, 0)": 0.2625,
+     "(1, 0, 0, 0)": 0.7375
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectMean(0.05)",
+   "B": "DesignEffectTV(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.95,
+    "shares": {
+     "(0, 3, 0, 0)": 0.2625,
+     "(1, 0, 0, 0)": 0.7375
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectMean(0.05)",
+   "B": "DesignEffectSign(down)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 0.81,
+    "shares": {
+     "(0, 1, 0, 0)": 0.81,
+     "(4, 0, 0, 0)": 0.19
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectMean(0.05)",
+   "B": "NoLiars",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 3, 1, 1)": 0.2625,
+     "(1, 0, 1, 1)": 0.7375
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectMean(0.05)",
+   "B": "LiarCap(0.1, global)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 3, 1, 1)": 0.2625,
+     "(1, 0, 1, 1)": 0.7375
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectMean(0.05)",
+   "B": "LiarCap(0.1, stratum)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 0.95,
+     "(1, 0, 1, 1)": 0.05
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectMean(0.05)",
+   "B": "LiarsOnlyAt(ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 3, 1, 1)": 0.2625,
+     "(1, 0, 1, 1)": 0.7375
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectMean(0.05)",
+   "B": "LiarsOnlyAt(floor+ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 2, 1, 1)": 0.316667,
+     "(2, 1, 1, 1)": 0.683333
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectMean(0.05)",
+   "B": "NoFalseConfessions",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 3, 0, 1)": 0.2625,
+     "(1, 0, 0, 1)": 0.7375
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectMean(0.05)",
+   "B": "FalseConfessionCap(0.1)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 3, 0, 1)": 0.2625,
+     "(1, 0, 0, 1)": 0.7375
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectSign(down)",
+   "B": "NoDesignEffect",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(1, 0, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectSign(down)",
+   "B": "DesignEffectTV(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.95,
+    "shares": {
+     "(1, 0, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectSign(down)",
+   "B": "DesignEffectMean(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 1",
+    "by": 3.95,
+    "shares": {
+     "(4, 0, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectSign(down)",
+   "B": "NoLiars",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectSign(down)",
+   "B": "LiarCap(0.1, global)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectSign(down)",
+   "B": "LiarCap(0.1, stratum)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectSign(down)",
+   "B": "LiarsOnlyAt(ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectSign(down)",
+   "B": "LiarsOnlyAt(floor+ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(1, 1, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectSign(down)",
+   "B": "NoFalseConfessions",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "DesignEffectSign(down)",
+   "B": "FalseConfessionCap(0.1)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoLiars",
+   "B": "NoDesignEffect",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoLiars",
+   "B": "DesignEffectTV(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.95,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoLiars",
+   "B": "DesignEffectMean(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 3.95,
+    "shares": {
+     "(0, 4, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoLiars",
+   "B": "DesignEffectSign(down)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoLiars",
+   "B": "LiarCap(0.1, global)",
+   "implies": true,
+   "witness": null
+  },
+  {
+   "J": 4,
+   "A": "NoLiars",
+   "B": "LiarCap(0.1, stratum)",
+   "implies": true,
+   "witness": null
+  },
+  {
+   "J": 4,
+   "A": "NoLiars",
+   "B": "LiarsOnlyAt(ceiling)",
+   "implies": true,
+   "witness": null
+  },
+  {
+   "J": 4,
+   "A": "NoLiars",
+   "B": "LiarsOnlyAt(floor+ceiling)",
+   "implies": true,
+   "witness": null
+  },
+  {
+   "J": 4,
+   "A": "NoLiars",
+   "B": "NoFalseConfessions",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoLiars",
+   "B": "FalseConfessionCap(0.1)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarCap(0.1, global)",
+   "B": "NoDesignEffect",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarCap(0.1, global)",
+   "B": "DesignEffectTV(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.95,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarCap(0.1, global)",
+   "B": "DesignEffectMean(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 3.95,
+    "shares": {
+     "(0, 4, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarCap(0.1, global)",
+   "B": "DesignEffectSign(down)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarCap(0.1, global)",
+   "B": "NoLiars",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 0.1,
+    "shares": {
+     "(0, 0, 1, 0)": 0.9,
+     "(0, 0, 1, 1)": 0.1
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarCap(0.1, global)",
+   "B": "LiarCap(0.1, stratum)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.09,
+    "shares": {
+     "(0, 0, 1, 1)": 0.1,
+     "(0, 1, 1, 0)": 0.9
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarCap(0.1, global)",
+   "B": "LiarsOnlyAt(ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 0.1,
+    "shares": {
+     "(0, 0, 1, 0)": 0.9,
+     "(0, 0, 1, 1)": 0.1
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarCap(0.1, global)",
+   "B": "LiarsOnlyAt(floor+ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 0.1,
+    "shares": {
+     "(0, 0, 1, 0)": 0.9,
+     "(0, 1, 1, 1)": 0.1
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarCap(0.1, global)",
+   "B": "NoFalseConfessions",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarCap(0.1, global)",
+   "B": "FalseConfessionCap(0.1)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarCap(0.1, stratum)",
+   "B": "NoDesignEffect",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarCap(0.1, stratum)",
+   "B": "DesignEffectTV(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.95,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarCap(0.1, stratum)",
+   "B": "DesignEffectMean(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 3.95,
+    "shares": {
+     "(0, 4, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarCap(0.1, stratum)",
+   "B": "DesignEffectSign(down)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarCap(0.1, stratum)",
+   "B": "NoLiars",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 0.1,
+    "shares": {
+     "(0, 3, 1, 0)": 0.9,
+     "(0, 3, 1, 1)": 0.1
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarCap(0.1, stratum)",
+   "B": "LiarCap(0.1, global)",
+   "implies": true,
+   "witness": null
+  },
+  {
+   "J": 4,
+   "A": "LiarCap(0.1, stratum)",
+   "B": "LiarsOnlyAt(ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 0.1,
+    "shares": {
+     "(0, 0, 1, 0)": 0.9,
+     "(0, 0, 1, 1)": 0.1
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarCap(0.1, stratum)",
+   "B": "LiarsOnlyAt(floor+ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 0.1,
+    "shares": {
+     "(0, 1, 1, 0)": 0.9,
+     "(0, 1, 1, 1)": 0.1
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarCap(0.1, stratum)",
+   "B": "NoFalseConfessions",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarCap(0.1, stratum)",
+   "B": "FalseConfessionCap(0.1)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarsOnlyAt(ceiling)",
+   "B": "NoDesignEffect",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarsOnlyAt(ceiling)",
+   "B": "DesignEffectTV(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.95,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarsOnlyAt(ceiling)",
+   "B": "DesignEffectMean(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 3.95,
+    "shares": {
+     "(0, 4, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarsOnlyAt(ceiling)",
+   "B": "DesignEffectSign(down)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarsOnlyAt(ceiling)",
+   "B": "NoLiars",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 4, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarsOnlyAt(ceiling)",
+   "B": "LiarCap(0.1, global)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 4, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarsOnlyAt(ceiling)",
+   "B": "LiarCap(0.1, stratum)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 4",
+    "by": 0.9,
+    "shares": {
+     "(0, 4, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarsOnlyAt(ceiling)",
+   "B": "LiarsOnlyAt(floor+ceiling)",
+   "implies": true,
+   "witness": null
+  },
+  {
+   "J": 4,
+   "A": "LiarsOnlyAt(ceiling)",
+   "B": "NoFalseConfessions",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarsOnlyAt(ceiling)",
+   "B": "FalseConfessionCap(0.1)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarsOnlyAt(floor+ceiling)",
+   "B": "NoDesignEffect",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarsOnlyAt(floor+ceiling)",
+   "B": "DesignEffectTV(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.95,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarsOnlyAt(floor+ceiling)",
+   "B": "DesignEffectMean(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 3.95,
+    "shares": {
+     "(0, 4, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarsOnlyAt(floor+ceiling)",
+   "B": "DesignEffectSign(down)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarsOnlyAt(floor+ceiling)",
+   "B": "NoLiars",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarsOnlyAt(floor+ceiling)",
+   "B": "LiarCap(0.1, global)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarsOnlyAt(floor+ceiling)",
+   "B": "LiarCap(0.1, stratum)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarsOnlyAt(floor+ceiling)",
+   "B": "LiarsOnlyAt(ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarsOnlyAt(floor+ceiling)",
+   "B": "NoFalseConfessions",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "LiarsOnlyAt(floor+ceiling)",
+   "B": "FalseConfessionCap(0.1)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 0, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoFalseConfessions",
+   "B": "NoDesignEffect",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoFalseConfessions",
+   "B": "DesignEffectTV(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.95,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoFalseConfessions",
+   "B": "DesignEffectMean(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 3.95,
+    "shares": {
+     "(0, 4, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoFalseConfessions",
+   "B": "DesignEffectSign(down)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoFalseConfessions",
+   "B": "NoLiars",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoFalseConfessions",
+   "B": "LiarCap(0.1, global)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoFalseConfessions",
+   "B": "LiarCap(0.1, stratum)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoFalseConfessions",
+   "B": "LiarsOnlyAt(ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoFalseConfessions",
+   "B": "LiarsOnlyAt(floor+ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "NoFalseConfessions",
+   "B": "FalseConfessionCap(0.1)",
+   "implies": true,
+   "witness": null
+  },
+  {
+   "J": 4,
+   "A": "FalseConfessionCap(0.1)",
+   "B": "NoDesignEffect",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "FalseConfessionCap(0.1)",
+   "B": "DesignEffectTV(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.95,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "FalseConfessionCap(0.1)",
+   "B": "DesignEffectMean(0.05)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 3.95,
+    "shares": {
+     "(0, 4, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "FalseConfessionCap(0.1)",
+   "B": "DesignEffectSign(down)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 0, 0)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "FalseConfessionCap(0.1)",
+   "B": "NoLiars",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "FalseConfessionCap(0.1)",
+   "B": "LiarCap(0.1, global)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "FalseConfessionCap(0.1)",
+   "B": "LiarCap(0.1, stratum)",
+   "implies": false,
+   "witness": {
+    "violation": "B row 0",
+    "by": 0.9,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "FalseConfessionCap(0.1)",
+   "B": "LiarsOnlyAt(ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 0, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "FalseConfessionCap(0.1)",
+   "B": "LiarsOnlyAt(floor+ceiling)",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 1.0,
+    "shares": {
+     "(0, 1, 1, 1)": 1.0
+    }
+   }
+  },
+  {
+   "J": 4,
+   "A": "FalseConfessionCap(0.1)",
+   "B": "NoFalseConfessions",
+   "implies": false,
+   "witness": {
+    "violation": "share on types B rules out",
+    "by": 0.1,
+    "shares": {
+     "(0, 0, 0, 0)": 0.9,
+     "(0, 0, 0, 1)": 0.1
+    }
+   }
+  }
+ ]
+}

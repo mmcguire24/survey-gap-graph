@@ -1,0 +1,54 @@
+
+none: pi 0.300 | single-list DiM 0.285 | pooled DL 0.285 (A 0.285, B 0.285) | fixed-order pooled 0.285 | carryover DiD +0.000 | single eps_min 0.0000
+  single list (eps 0.05, delta 0.1)  [0.155, 0.483] w=0.328
+  DL free carryover                [0.155, 0.483] w=0.328
+  DL no carryover (kc=0)           [0.155, 0.483] w=0.328
+  DL link rho=0                    [0.285, 0.317] w=0.032
+  DL link rho=0.02                 [0.225, 0.383] w=0.158
+  fixed-order DL free carryover    [0.155, 0.483] w=0.328
+  fixed-order DL kc=0              [0.155, 0.483] w=0.328
+
+topic deflation 4% (same-list = carryover): pi 0.300 | single-list DiM 0.249 | pooled DL 0.267 (A 0.267, B 0.267) | fixed-order pooled 0.267 | carryover DiD +0.036 | single eps_min 0.0000
+  single list (eps 0.05, delta 0.1)  [0.131, 0.444] w=0.313
+  DL free carryover                [0.131, 0.444] w=0.313
+  DL no carryover (kc=0)           refuted
+  DL link rho=0                    [0.285, 0.317] w=0.032
+  DL link rho=0.02                 [0.225, 0.383] w=0.158
+  fixed-order DL free carryover    [0.131, 0.444] w=0.313
+  fixed-order DL kc=0              [0.146, 0.444] w=0.297
+
+same-list deflation 4% only: pi 0.300 | single-list DiM 0.249 | pooled DL 0.250 (A 0.249, B 0.250) | fixed-order pooled 0.250 | carryover DiD +0.000 | single eps_min 0.0000
+  single list (eps 0.05, delta 0.1)  [0.131, 0.444] w=0.313
+  DL free carryover                [0.131, 0.444] w=0.313
+  DL no carryover (kc=0)           [0.131, 0.444] w=0.313
+  DL link rho=0                    [0.250, 0.277] w=0.027
+  DL link rho=0.02                 [0.191, 0.344] w=0.153
+  fixed-order DL free carryover    [0.131, 0.444] w=0.313
+  fixed-order DL kc=0              [0.131, 0.444] w=0.313
+
+carryover inflation 4% only: pi 0.300 | single-list DiM 0.285 | pooled DL 0.267 (A 0.267, B 0.267) | fixed-order pooled 0.267 | carryover DiD -0.036 | single eps_min 0.0000
+  single list (eps 0.05, delta 0.1)  [0.155, 0.483] w=0.328
+  DL free carryover                [0.155, 0.483] w=0.328
+  DL no carryover (kc=0)           refuted
+  DL link rho=0                    [0.250, 0.277] w=0.027
+  DL link rho=0.02                 [0.190, 0.344] w=0.154
+  fixed-order DL free carryover    [0.155, 0.483] w=0.328
+  fixed-order DL kc=0              [0.155, 0.444] w=0.289
+
+carryover deflation 4% only: pi 0.300 | single-list DiM 0.285 | pooled DL 0.303 (A 0.303, B 0.303) | fixed-order pooled 0.303 | carryover DiD +0.036 | single eps_min 0.0000
+  single list (eps 0.05, delta 0.1)  [0.155, 0.483] w=0.328
+  DL free carryover                [0.155, 0.483] w=0.328
+  DL no carryover (kc=0)           refuted
+  DL link rho=0                    [0.321, 0.356] w=0.035
+  DL link rho=0.02                 [0.261, 0.422] w=0.162
+  fixed-order DL free carryover    [0.155, 0.483] w=0.328
+  fixed-order DL kc=0              [0.171, 0.483] w=0.313
+
+topic deflation 4%, correlated lists: pi 0.300 | single-list DiM 0.249 | pooled DL 0.267 (A 0.267, B 0.267) | fixed-order pooled 0.267 | carryover DiD +0.036 | single eps_min 0.0000
+  single list (eps 0.05, delta 0.1)  [0.145, 0.444] w=0.299
+  DL free carryover                [0.145, 0.444] w=0.299
+  DL no carryover (kc=0)           refuted
+  DL link rho=0                    [0.285, 0.317] w=0.032
+  DL link rho=0.02                 [0.225, 0.383] w=0.158
+  fixed-order DL free carryover    [0.145, 0.444] w=0.299
+  fixed-order DL kc=0              [0.163, 0.444] w=0.281

@@ -1,0 +1,128 @@
+{
+ "paper_id": "le-W1935171624",
+ "main_id": null,
+ "short": "Validation of direct question, list, endorsement and randomized response against the official 2011 Mississippi personhood referendum result in 19 counties",
+ "depth": "full",
+ "kind": "applied",
+ "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by list-reader; supporting information not in the text",
+ "source_url": "https://imai.fas.harvard.edu/research/files/validate.pdf",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "vote against the 2011 Mississippi personhood amendment (item printed as having voted YES; the validated quantity is the NO share)",
+   "country": "United States (Mississippi, 19 counties)",
+   "year_fielded": "2011",
+   "design": "LD.standard",
+   "features": {
+    "J": 4,
+    "control_correlation": "negative",
+    "allocation": "666 treatment, 686 control",
+    "sensitive_position": "not_stated",
+    "mode": "interviewer_phone",
+    "direct_question": "all_after_list",
+    "sample": "probability"
+   },
+   "n": {
+    "control": 686,
+    "treatment": 666,
+    "total": 1352
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.dim_weighted",
+    "LX.ml",
+    "LX.bayes"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.subgroup_prevalence",
+    "LQ.sensitivity_bias"
+   ],
+   "estimate": "Table 1 raw means: treatment 2.106, control 1.544. Difference-in-means estimate of the NO share 43.8% (unweighted 95% CI [30.7, 57.0]; weighted 43.8% [29.8, 57.8]) against an actual NO share of 65.3% across the 19 counties. ML and random-intercept estimates (Figures 3-5) are shown only graphically; the paper says the list estimate is less biased than the direct question (direct NO share about 30%) but more biased than endorsement and randomized response. County-level bias and RMSE only in Figure 4 (for the list experiment, pooled-like estimates; DiM correlation with actual county shares 0.382, p = .107)",
+   "diagnostics": {
+    "LT.design_effect_test": "rejected",
+    "LT.ceiling_floor_check": "not_rejected",
+    "LT.validation": "rejected"
+   },
+   "data": {
+    "public": true,
+    "doi": "10.7910/DVN/29911",
+    "form": "microdata",
+    "where": "AJPS Data Archive on Harvard Dataverse"
+   }
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "empirical",
+   "text": "The direct question underestimates the NO vote by 20 or more points in most counties (30% admit NO against 65.3% actual; about 20% nonresponse); weighting and regression adjustment barely change this",
+   "designs": ["LD.paired_direct"],
+   "estimators": [],
+   "estimands": ["LQ.prevalence"],
+   "assumes": [],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Table 1, Figures 2-3"
+  },
+  {
+   "id": "R2",
+   "type": "empirical",
+   "text": "The list experiment (ML and difference in means) is less biased than the direct question but more biased than endorsement and randomized response; difference-in-means gives 43.8% against 65.3% actual with a wide interval, and the random-intercept ML model returns essentially the pooled estimate for all counties",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.ml", "LX.bayes", "LX.dim"],
+   "estimands": ["LQ.prevalence", "LQ.subgroup_prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.sensitive_logit", "LA.control_betabinomial"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Figures 3-5, footnote 15"
+  },
+  {
+   "id": "R3",
+   "type": "test",
+   "text": "The Blair-Imai test rejects no design effect and no liars jointly for this list (Bonferroni p = .003): estimated share of truthful NO and control count 4 is -0.03 (SE 0.01); ceiling and floor effects do not explain it",
+   "designs": ["LD.standard"],
+   "estimators": [],
+   "estimands": ["LQ.misreport_rate"],
+   "assumes": ["LA.randomization"],
+   "relaxes": [],
+   "diagnostics": ["LT.design_effect_test", "LT.ceiling_floor_check"],
+   "status": "empirical",
+   "where": "Diagnostics section"
+  },
+  {
+   "id": "R4",
+   "type": "empirical",
+   "text": "Equal-size subsamples (940 each) show the list experiment is noisier than the direct question and randomized response, with the single-item endorsement experiment noisiest",
+   "designs": ["LD.standard", "LD.combined_indirect"],
+   "estimators": ["LX.ml"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Efficiency comparison, Figure 6"
+  },
+  {
+   "id": "R5",
+   "type": "empirical",
+   "text": "Validation design: county-level official vote shares in 19 selected counties used as ground truth for list, endorsement, randomized response and direct question in one nested telephone survey of voters sampled from the voter file",
+   "designs": ["LD.standard", "LD.paired_direct", "LD.combined_indirect"],
+   "estimators": [],
+   "estimands": ["LQ.prevalence", "LQ.sensitivity_bias"],
+   "assumes": [],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Design section"
+  }
+ ],
+ "questions": [],
+ "notes": [
+  "[reader note] Supporting information (order-effect chi-square tests, nonresponse regressions, Figure 8) not in the text file; the paper reports no order effects across conditions.",
+  "[reader note] Pooled and county-level ML list estimates and bias/RMSE are plotted only (Figures 3-5); the text does not print them, so none are copied.",
+  "[reader note] Table 1 header order is Treatment, Control and the sample size row reads 666, 686 for the list; control and treatment sizes follow that order. The list item was worded as voting YES, while the direct question and validated quantity are the NO share.",
+  "[reader note] Respondents received one or two indirect methods then a direct question; indirect questions were never asked after the direct question. Sensitive item position in the list is not stated explicitly.",
+  "[reader note] Also reports randomized response coin-flip check (56% heads), endorsement and randomized response results; not recorded as lists.",
+  "[reader note] LT.validation marked rejected because the list estimate differs from the actual share (DiM CI excludes 65.3%); the paper does not phrase it as a test."
+ ]
+}

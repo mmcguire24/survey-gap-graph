@@ -1,0 +1,246 @@
+{
+ "paper_id": "le-W2910397683",
+ "main_id": null,
+ "short": "Longitudinal item count technique: within-person list difference across waves, applied to sexual orientation in Understanding Society IP",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, read in full by list-reader",
+ "source_url": "https://repository.essex.ac.uk/23817/1/document.pdf",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "same-sex sexual attraction (lists A, B)",
+   "country": "Great Britain",
+   "year_fielded": "2015-2016 (IP8 and IP9; IP9 summer 2016)",
+   "design": "LD.repeated",
+   "features": {
+    "J": 4,
+    "control_correlation": "not_stated",
+    "allocation": "1:1",
+    "sensitive_position": "random",
+    "mode": "mixed",
+    "direct_question": "none",
+    "sample": "probability"
+   },
+   "n": {
+    "control": null,
+    "treatment": null,
+    "total": 1370
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.double_pooled"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "estimate": "LICT list A 0.04 (SE 0.03), list B 0.07 (0.03); IP8 ICT A 0.12 (0.06), B -0.08 (0.08); IP9 ICT A -0.05 (0.07), B 0.21 (0.08); Two-List LICT 0.06 (0.04), IP8 Two-List ICT 0.02 (0.05), IP9 0.08 (0.05)",
+   "diagnostics": {
+    "LT.balance": "not_rejected",
+    "LT.design_effect_test": "not_run"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "summary_only",
+    "where": "Understanding Society Innovation Panel waves 8-9 (University of Essex 2018); archive not named for list data in text"
+   }
+  },
+  {
+   "id": "L2",
+   "topic": "same-sex sexual experience (lists C, D)",
+   "country": "Great Britain",
+   "year_fielded": "2015-2016 (IP8 and IP9; IP9 summer 2016)",
+   "design": "LD.repeated",
+   "features": {
+    "J": 4,
+    "control_correlation": "not_stated",
+    "allocation": "1:1",
+    "sensitive_position": "random",
+    "mode": "mixed",
+    "direct_question": "none",
+    "sample": "probability"
+   },
+   "n": {
+    "control": null,
+    "treatment": null,
+    "total": 1370
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.double_pooled"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "estimate": "LICT C 0.09 (0.03), D 0.09 (0.03); IP8 ICT C 0.15 (0.06), D 0.07 (0.07); IP9 ICT C 0.05 (0.06), D 0.09 (0.08); Two-List LICT 0.09 (0.03), IP8 Two-List ICT 0.11 (0.05), IP9 0.07 (0.05)",
+   "diagnostics": {
+    "LT.balance": "not_rejected",
+    "LT.design_effect_test": "not_run"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "summary_only",
+    "where": "Understanding Society Innovation Panel waves 8-9 (University of Essex 2018); archive not named for list data in text"
+   }
+  },
+  {
+   "id": "L3",
+   "topic": "self-identification as gay, lesbian or bisexual (lists E, F)",
+   "country": "Great Britain",
+   "year_fielded": "2015-2016 (IP8 and IP9; IP9 summer 2016)",
+   "design": "LD.repeated",
+   "features": {
+    "J": 4,
+    "control_correlation": "not_stated",
+    "allocation": "1:1",
+    "sensitive_position": "random",
+    "mode": "mixed",
+    "direct_question": "separate_group",
+    "sample": "probability"
+   },
+   "n": {
+    "control": null,
+    "treatment": null,
+    "total": 1370
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.double_pooled"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "estimate": "LICT E -0.03 (0.02), F -0.09 (0.03); IP8 ICT E -0.01 (0.04), F -0.20 (0.06); IP9 ICT E -0.04 (0.04), F 0.02 (0.06); Two-List LICT -0.06 (0.03), IP8 Two-List ICT -0.11 (0.04), IP9 -0.01 (0.04); direct question 2.7%-3.5% non-heterosexual",
+   "diagnostics": {
+    "LT.balance": "not_rejected",
+    "LT.design_effect_test": "not_run"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "summary_only",
+    "where": "Understanding Society Innovation Panel waves 8-9 (University of Essex 2018); archive not named for list data in text"
+   }
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "estimator",
+   "text": "Longitudinal item count estimator: each respondent gets the list with the sensitive item in one wave and without it in the other (order balanced across two random groups); prevalence is the mean of within-person differences, with variance Var(d) of the individual differences; uses full sample and gives an individual-level indicator if items are time invariant",
+   "designs": [
+    "LD.repeated"
+   ],
+   "estimators": [
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.no_order_effect"
+   ],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Methodology section, eqs 2-3"
+  },
+  {
+   "id": "R2",
+   "type": "estimator",
+   "text": "Two-List LICT: average of the two within-person list-pair estimates, with Biemer and Brown variance including the correlation between the two estimators",
+   "designs": [
+    "LD.repeated",
+    "LD.double_list"
+   ],
+   "estimators": [
+    "LX.double_pooled"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.no_order_effect"
+   ],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Methodology section, eqs 6-7"
+  },
+  {
+   "id": "R3",
+   "type": "identification",
+   "text": "Stated condition for LICT validity: no trend in list items across waves (time invariance of items is not necessary, only that change is balanced across order groups); a trend confounds the within-person difference with change over time",
+   "designs": [
+    "LD.repeated"
+   ],
+   "estimators": [
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.no_order_effect"
+   ],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Introduction"
+  },
+  {
+   "id": "R4",
+   "type": "empirical",
+   "text": "In the UKHLS Innovation Panel, LICT standard errors are smaller than ICT in every comparison (0.02-0.03 versus 0.04-0.08) and LICT estimates vary less across lists within a dimension; but identity lists E and F give negative LICT estimates (-0.03, -0.09), attributed to the 2016 EU referendum trend in the British and European items",
+   "designs": [
+    "LD.repeated"
+   ],
+   "estimators": [
+    "LX.dim",
+    "LX.double_pooled"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.no_order_effect"
+   ],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Tables 3-4"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Bounds or a test for the LICT prevalence when the no-trend assumption fails by at most a stated amount (non-sensitive item means drift between waves), which would separate real prevalence from drift",
+   "relaxes": [
+    "LA.no_order_effect"
+   ],
+   "designs": [
+    "LD.repeated"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "anchors": [
+    "R3",
+    "R4"
+   ],
+   "stakes": "Negative LICT estimates for identity lists are explained by trend only informally; a partial-identification statement would decide when such lists are usable",
+   "known": "The paper states the no-trend condition and discusses it verbally; no bound or test given"
+  }
+ ],
+ "notes": [
+  "[reader note] Arm sizes not printed per list; analytic sample 1370 respondents (same-mode, answered all lists), two random groups (Table 1). Direct sexual-identity question randomised across two protocols (UKHLS web/CASI, IHS face-to-face); ICT lists separated from it in the questionnaire.",
+  "[reader note] Balance check reported on age, sex, marital status, education, urbanicity: no difference at p<0.05. Ceiling/floor distributions shown in Figures 1-2 (mixed evidence); no formal test, so not recorded as a diagnostic. No design-effect test run.",
+  "[reader note] Years inferred: IP8 and IP9 are 12 months apart, IP9 fielded summer 2016. Mixed-mode (web/CAPI) design. Data archive for the list items not named in the text; marked not public.",
+  "[reader note] No-trend assumption has no exact LA term (profile proposal: LA.no_trend_across_waves, nearest LA.no_order_effect). Design is a within-person repeated list (profile proposal: LD.longitudinal_within_person, nearest LD.repeated). Direct question coded separate_group for L3 as crossed random protocol allocation."
+ ]
+}

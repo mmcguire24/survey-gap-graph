@@ -1,0 +1,55 @@
+{
+ "paper_id": "le-W7223703935",
+ "main_id": "srm-v20i3-unveiling-the-truth-lessons-from",
+ "short": "Failed list experiment on household wartime sexual violence in Kosovo: negative insignificant list estimate against 2% by direct question; self-completion broke down and interviewer-completed counts were higher",
+ "depth": "light",
+ "kind": "applied",
+ "read_method": "derived from the full-text reading record reading_records/srm-v20i3-unveiling-the-truth-lessons-from.md (read in full in batch A9, 2026-12-11); not reread",
+ "source_url": "https://ojs.ub.uni-konstanz.de/srm/article/download/8546/7985",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "wartime sexual violence in the household",
+   "country": "Kosovo",
+   "year_fielded": "2023",
+   "design": "LD.paired_direct",
+   "features": {
+    "J": 4,
+    "control_correlation": "not_stated",
+    "allocation": "765 of 1573 treated",
+    "sensitive_position": "not_stated",
+    "mode": "mixed",
+    "direct_question": "all_after_list",
+    "sample": "other"
+   },
+   "n": {
+    "control": null,
+    "treatment": 765,
+    "total": 1573
+   },
+   "estimators": [
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "estimate": "mean count 2.31 short list, 2.25 long list (unweighted); treatment -0.055 (se 0.059); direct question 2%",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected",
+    "LT.balance": "not_rejected"
+   },
+   "data": {
+    "public": null,
+    "doi": null,
+    "form": "arm_means",
+    "where": "arm means in the paper; survey data from the authors, access not stated"
+   }
+  }
+ ],
+ "results": [],
+ "notes": [
+  "[reader note] Analysis used the kict Stata package (Tsai 2019); which of its estimators gave the regression estimates is not recorded in the reading record, so only difference in means is tagged.",
+  "[reader note] Only 51% of list answers were self-completed as planned; mode was largely an interviewer trait. Treated as mode 'mixed'."
+ ]
+}

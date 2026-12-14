@@ -1,0 +1,368 @@
+[
+ {
+  "id": "FP1",
+  "title": "Nonstrategic error cannot explain a rejection of 'no design effect'; it can only hide one",
+  "angle": "design effect + response error (three-way with liars)",
+  "tag": "extend",
+  "statement": "Blair-Chou-Imai top-biased and uniform error, applied at the same rate in both arms, never lowers the smallest design-effect share the data need (eps_min). So none of the 15 lists that refute Blair-Imai (no design effect, no liars, no false confessions) can be rescued by any amount of such error, and a fixed error share raises eps_min. Error does lower the power of the design-effect test by filling negative cells. Rejections can only come from a design effect or from error that differs by arm, which is a design effect under another name.",
+  "formal": "Types (y0,y1,z,w) plus error types e in {top, unif} with free z; control margin q0, treated margin q1 are mixtures (1-a-b)*truthful + a*h_top + b*h_unif. Proposition: let A be any set of assumptions that are linear and homogeneous in the type shares, and let h be an error process whose (control, treated) report pair is A-consistent with zero movers. Then eps_min_A((1-a)q* + a h) <= (1-a) eps_min_A(q*), because the LP value is convex in its right-hand side. So the minimum over error shares is reached at a = 0, and at a fixed a the movers needed among truthful respondents rise to at least eps_min/(1-a). BCI top error = type (J,J) with report (J,J+1); BCI uniform error has positive Blair-Imai cells b(y+1)/((J+1)(J+2)) and b(J+1-y)/((J+1)(J+2)), so both are A-consistent for A = Blair-Imai. The condition fails for MIV-type assumptions, which is why round 1 found top error triggering the EI1 test.",
+  "estimand": "eps_min (misreport/design-effect size) and prevalence",
+  "leads": [
+   "F1|LQ.prevalence|design_effect+response_error",
+   "F4|LA.no_design_effect",
+   "F1|LQ.misreport_rate|liars+response_error"
+  ],
+  "builds_on": [
+   "le-W2781040951 R4/Q2",
+   "le-W3156234285 R2",
+   "le-W2092564267 (Blair-Imai design-effect test)",
+   "our joint design-effect x liars bound (known_extra.md)",
+   "refute-EI1 (top error triggers MIV test)"
+  ],
+  "test": "e1_error_no_rescue.py (32 lists, 6 error settings, liars both off and free); e1b_sim.py (J=4 DGPs with design effects and with symmetric or treated-only error, n=1000/arm, 2000 reps, Bonferroni Blair-Imai cell test).",
+  "numbers": {
+   "lists_refuting_BI": 15,
+   "cases_where_error_lowers_eps_min": 0,
+   "eps_min_KCG97_1_no_error_vs_unif_exact_.05": [
+    0.016866374994558356,
+    0.019366374994558355
+   ],
+   "sim": {
+    "S0 clean": {
+     "pop_eps_min": 0.0,
+     "reject_rate": 0.0,
+     "DiM": 0.2999999999999998
+    },
+    "S1 top 3% both arms (BCI)": {
+     "pop_eps_min": 0.0,
+     "reject_rate": 0.0005,
+     "DiM": 0.3210000000000006
+    },
+    "S2 uniform 5% both arms (BCI)": {
+     "pop_eps_min": 0.0,
+     "reject_rate": 0.0,
+     "DiM": 0.31000000000000005
+    },
+    "S3 deflation DE 10%": {
+     "pop_eps_min": 0.005520000000000004,
+     "reject_rate": 0.0315,
+     "DiM": 0.20319999999999938
+    },
+    "S4 = S3 + uniform 10%": {
+     "pop_eps_min": 0.0016346666666666662,
+     "reject_rate": 0.0085,
+     "DiM": 0.23288000000000064
+    },
+    "S5 = S3 + top 5%": {
+     "pop_eps_min": 0.005244000000000009,
+     "reject_rate": 0.0295,
+     "DiM": 0.2430399999999997
+    },
+    "S6 top 5% treated arm only": {
+     "pop_eps_min": 0.015679999999999906,
+     "reject_rate": 0.1675,
+     "DiM": 0.4299999999999997
+    },
+    "S7 top 10% treated arm only": {
+     "pop_eps_min": 0.06495999999999995,
+     "reject_rate": 0.9985,
+     "DiM": 0.56
+    }
+   }
+  },
+  "known_check": "Ahlquist 2018 (PA 26:34-53) shows diagnostics can miss top-biased error and that it biases ML. Kuhn and Vivyan 2021 find lists that pass the design-effect checks despite error. Blair, Chou and Imai 2019 propose an ML-vs-NLS misspecification test (abstract read only, not full text). Diaz 2023 sets nonstrategic error aside. Round 1 refute-EI1 found top error triggers the MIV test, which is consistent with the condition here. No statement that symmetric error cannot cause, and can only mask, Blair-Imai rejections was found in a short search (web plus OpenAlex). The BCI full text was not read.",
+  "paper_claim": "The 13 to 15 published rejections of no design effect cannot be blamed on inattentive or top-biased respondents unless their error differs by arm. Error corrections (BCI ML with error) cannot repair a list that fails the Blair-Imai test.",
+  "risk": "BCI's full text may already say this. Only the abstract and Ahlquist were read. The arm-symmetric condition is untestable, and longer treated lists may plausibly cause more top-biased answers (treated-only error at 5% gives a 17% rejection rate in simulation).",
+  "verdict": "survives"
+ },
+ {
+  "id": "FP2",
+  "title": "Liars plus nonstrategic error: top-biased error equals a ceiling false confession (YES-coded lists) or a floor lie (NO-coded lists), and joint bounds are additive",
+  "angle": "liars + response error, prevalence and misreport rate",
+  "tag": "fill",
+  "statement": "When the error respondents' true trait is left free, a top-biased error share of at most a is observationally identical to false confessions allowed only at control count J (share at most a of everyone) in YES-coded lists, and to liars allowed only at the mirrored floor in NO-coded lists. Both sharp sets agree to 1e-9 on all 32 lists. In YES coding, top error moves only the lower bound and liars move only the upper bound, so joint bounds are the sum of the two widenings. In NO coding, top error and liars substitute one for one. A validated misreport rate therefore identifies only liars plus top error.",
+  "formal": "As FP1, with liars capped globally at delta, or ceiling liars uncapped, at each list's eps_min. Error trait is either free or independent of the error (exact shares on a grid, union taken). Data caps: top share <= min(q0[J], q1[J+1]); uniform share <= (J+1) min q0 and (J+2) min q1.",
+  "estimand": "prevalence; liar share (misreport rate)",
+  "leads": [
+   "F1|LQ.prevalence|liars+response_error",
+   "F1|LQ.misreport_rate|liars+response_error"
+  ],
+  "builds_on": [
+   "le-W2781040951 R4/Q2 (asks for bounds with a bounded top-biased error share)",
+   "le-W2092564267 ceiling/floor liars",
+   "le-W3156234285 Q1",
+   "Li 2019 (bounded liars)",
+   "our joint bound"
+  ],
+  "test": "e2_liars_error.py (32 lists), e2b_ris16.py (Mississippi validation), e5_equivalence.py (equivalence check).",
+  "numbers": {
+   "median_width_increase": {
+    "L liars<=.10": 0.028912747105725625,
+    "T top<=.03 free": 0.029999999999999957,
+    "U unif<=.05 free": 0.005446638593682038,
+    "LT liars<=.10 + top<=.03": 0.05891274710572564,
+    "LU liars<=.10 + unif<=.05": 0.06115739391323595,
+    "C ceiling liars (uncapped)": 0.03863839735507552,
+    "CT ceiling liars + top<=.03": 0.06682182289631741,
+    "Ti top<=.03 indep": 0.014928275943139807,
+    "LTi liars<=.10 + top<=.03 indep": 0.04922984554100686
+   },
+   "interaction_joint_minus_sum": {
+    "median": 1.3877787807814457e-17,
+    "min": -9.99999430484344e-10,
+    "max": 1.000000082740371e-09
+   },
+   "interaction_indep": {
+    "median": 4.163336342344337e-17,
+    "min": -2.220446049250313e-16,
+    "max": 0.0015875730570577562
+   },
+   "ceiling_liars_extra_width_from_top_.03": {
+    "median": 0.029999999999999957,
+    "max": 0.03000000000000025
+   },
+   "lower_bound_to_near_zero_under_top_.03": [
+    "AMJ14_1",
+    "AMJ14_2"
+   ],
+   "AMJ14_lower_bounds_B0_vs_top.03": {
+    "AMJ14_1": [
+     0.038,
+     0.014
+    ],
+    "AMJ14_2": [
+     0.03,
+     0.004
+    ]
+   },
+   "RIS16_min_liar_share_to_reach_truth_at_eps_min_by_top_cap": {
+    "eps=0.0306 top<=None": {
+     "min_liar_share_of_pop": 0.11214543084100954,
+     "as_share_of_holders": 0.17173879148699778
+    },
+    "eps=0.0306 top<=0.01": {
+     "min_liar_share_of_pop": 0.10214543084100959,
+     "as_share_of_holders": 0.15642485580552767
+    },
+    "eps=0.0306 top<=0.021": {
+     "min_liar_share_of_pop": 0.09143537166941197,
+     "as_share_of_holders": 0.14002354007566914
+    },
+    "eps=0.0500 top<=None": {
+     "min_liar_share_of_pop": 0.03459330799598764,
+     "as_share_of_holders": 0.05297596936598414
+    },
+    "eps=0.0500 top<=0.01": {
+     "min_liar_share_of_pop": 0.024593307995987607,
+     "as_share_of_holders": 0.037662033684513936
+    },
+    "eps=0.0500 top<=0.021": {
+     "min_liar_share_of_pop": 0.013883248824389988,
+     "as_share_of_holders": 0.021260717954655412
+    }
+   },
+   "equivalence_max_abs_diff": 1e-09
+  },
+  "known_check": "Ahlquist 2018 notes that top-biased error biases upward and ceiling effects downward (directional contrast only) and calls the error rate unidentified. Ahlquist Q2 asks for exactly these bounds. BCI 2019 model error parametrically by ML. Li 2019 bounds liars without error. Kuhn and Vivyan 2021 say partition validation cannot separate nonstrategic misreporters. No paper giving the equivalence or joint sharp bounds was found in a short search.",
+  "paper_claim": "A 3% top-biased error budget costs as much interval width as a 10% liar cap. It erases the lower bound of the two voter-impersonation lists (AMJ14). In NO-coded lists it is indistinguishable from lying, so validation studies of misreporting cannot tell lying from yes-to-everything answers.",
+  "risk": "Mostly fill. The equivalence follows from the type model once stated. Value depends on the coding remark (direction flips with YES/NO coding), which is practice-relevant but simple.",
+  "verdict": "survives"
+ },
+ {
+  "id": "FP3",
+  "title": "Treated-arm breakoff in list experiments: Lee (2009) bounds, sharpened by the type LP, and breakoff as an explanation of rejections",
+  "angle": "liars + randomization (differential attrition/breakoff)",
+  "tag": "import",
+  "statement": "Monotone breakoff (the sensitive item can only make people quit) with share r of everyone. Leavers' types are free or holders only. Sharp bounds come from an LP with a stayer flag. The LP is 15%, 25% and 30% narrower than Lee trimming bounds at r = .02, .05 and .10 on the 17 lists consistent with Blair-Imai, and Lee's interval always contains it. Breakoff is an implausible explanation of Blair-Imai rejections: the breakoff share needed is a median 19 times the design-effect share, and no list is rescued by a breakoff no larger than its observed arm deficit. Breakoff silently biases the difference in means and widens bounds fast: 2% breakoff by holders widens the population interval by a median 0.058, twice what a 10% liar cap does.",
+  "formal": "Types (y0,y1,z,w,s), where s = 0 means the respondent quits if treated. Control margin over all types equals q0. Treated margin over s = 1 equals t*q1, with t = P(s=1) >= 1-r. Optional constraint: s = 0 only if z = 1. Estimands: P(z=1) (randomized population) or P(z=1 | s=1) (always-responders, Lee's estimand). r_min is the smallest r at which the Blair-Imai model fits (a Kline-Santos style breakdown).",
+  "estimand": "prevalence (population and always-responders)",
+  "leads": [
+   "F1|LQ.prevalence|liars+randomization"
+  ],
+  "builds_on": [
+   "Lee 2009 trimming bounds",
+   "Kline and Santos 2013 (breakdown for missing-data assumptions)",
+   "Li 2019",
+   "our joint bound"
+  ],
+  "test": "e3_attrition.py (32 lists), e3b_lee.py (Lee vs LP), e3c_sim.py (monotone and non-monotone breakoff DGPs, population level).",
+  "numbers": {
+   "summary": {
+    "lists_refuting_BI": 15,
+    "rescued_by_breakoff_free_r<=deficit": [],
+    "rescued_by_holder_breakoff_r<=deficit": [],
+    "r_min_free_over_eps_min_median": 19.48484848484851,
+    "r_min_holders_infeasible": [],
+    "median_width_r02_free_minus_BI": 0.0757830862292077,
+    "median_width_r02_hold_minus_BI": 0.05795994934156058,
+    "median_width_r05_hold_minus_BI": 0.12287512332708764,
+    "interaction_L_r02hold": 0.0050396634310768545
+   },
+   "lee_vs_lp": {
+    "0.02": {
+     "median_lee_width": 0.06326939593472725,
+     "median_lp_width": 0.06122448979591838,
+     "median_lp_holders_width": 0.06122448979591838,
+     "median_ratio_lp_over_lee": 0.850596688379488,
+     "lp_refuted": [],
+     "n_consistent": 17,
+     "lee_contains_lp_all_consistent": true,
+     "lee_lower_negative": [
+      "AMJ14_1",
+      "AMJ14_2"
+     ]
+    },
+    "0.05": {
+     "median_lee_width": 0.15789473684210575,
+     "median_lp_width": 0.13106880785459474,
+     "median_lp_holders_width": 0.13106880785459474,
+     "median_ratio_lp_over_lee": 0.7543440140283749,
+     "lp_refuted": [],
+     "n_consistent": 17,
+     "lee_contains_lp_all_consistent": true,
+     "lee_lower_negative": [
+      "KCG97_1",
+      "GLYNN13",
+      "BIL14",
+      "AMJ14_1",
+      "AMJ14_2"
+     ]
+    },
+    "0.1": {
+     "median_lee_width": 0.33333333333333326,
+     "median_lp_width": 0.23303774727914617,
+     "median_lp_holders_width": 0.23303774727914617,
+     "median_ratio_lp_over_lee": 0.7002986602426292,
+     "lp_refuted": [],
+     "n_consistent": 17,
+     "lee_contains_lp_all_consistent": true,
+     "lee_lower_negative": [
+      "KCG97_1",
+      "GLYNN13",
+      "BIL14",
+      "AMJ14_1",
+      "AMJ14_2",
+      "FGMR16_2",
+      "Eady17",
+      "AALL2",
+      "ACCG15_3",
+      "ACCG15_4"
+     ]
+    }
+   },
+   "sims": {
+    "A holders break off when treated (8%), monotone": {
+     "r_from_arm_sizes": 0.023999999999999688,
+     "DiM": 0.28278688524590123,
+     "truth_stayers": 0.2827868852459016,
+     "truth_all": 0.30000000000000004,
+     "eps_min_ignoring_breakoff": 0.0,
+     "lp_stayers": [
+      0.24590163934426273,
+      0.32950819672131104
+     ],
+     "lp_all": [
+      0.2400000000000005,
+      0.3455999999999993
+     ],
+     "covers_stayers": true,
+     "covers_all": true
+    },
+    "B count-driven treated breakoff, monotone": {
+     "r_from_arm_sizes": 0.04799999999999971,
+     "DiM": 0.278571428571428,
+     "truth_stayers": 0.2955882352941176,
+     "truth_all": 0.30000000000000004,
+     "eps_min_ignoring_breakoff": 0.0,
+     "lp_stayers": [
+      0.21302521008403383,
+      0.3607563025210086
+     ],
+     "lp_all": [
+      0.20280000000000029,
+      0.39143999999999995
+     ],
+     "covers_stayers": true,
+     "covers_all": true
+    },
+    "C non-monotone: control loses 4% of y0=J, treated holders 8%": {
+     "r_from_arm_sizes": 0.022122475152292043,
+     "DiM": 0.286441902879758,
+     "truth_stayers": 0.2827868852459016,
+     "truth_all": 0.30000000000000004,
+     "eps_min_ignoring_breakoff": 0.0,
+     "lp_stayers": [
+      0.25180327868852503,
+      0.3295081967213108
+     ],
+     "lp_all": [
+      0.24623276691247245,
+      0.344341134979159
+     ],
+     "covers_stayers": true,
+     "covers_all": true
+    },
+    "D non-monotone: control loses 5% of non-holders, treated 5% of holders": {
+     "r_from_arm_sizes": -0.020725388601036343,
+     "DiM": 0.28934010152284273,
+     "truth_stayers": 0.2893401015228427,
+     "truth_all": 0.30000000000000004,
+     "eps_min_ignoring_breakoff": 0.0,
+     "lp_stayers": [
+      0.28934010152284256,
+      0.28934010152284256
+     ],
+     "lp_all": [
+      0.28934010152284256,
+      0.28934010152284256
+     ],
+     "covers_stayers": true,
+     "covers_all": false
+    }
+   }
+  },
+  "known_check": "Lee 2009 and Kline-Santos 2013 are general. Huber 2012 covers forms of attrition in experiments. Survey breakoff literature (Peytchev 2009). No list-experiment paper using Lee or sharp bounds for breakoff, or asking whether breakoff explains design-effect rejections, was found in a short search (web plus OpenAlex). The 40 graph records hold no attrition result.",
+  "paper_claim": "Online list experiments should report completion by arm. Each point of treated-arm breakoff widens the sharp prevalence interval by about 3 points. The list-structured bound beats generic Lee trimming by 15 to 30%. Breakoff cannot plausibly account for published design-effect rejections.",
+  "risk": "None of the 32 lists report breakoff. Arm-size deficits are confounded with unequal assignment (MPY14, MGJ15 have larger treated arms). When control also loses respondents (non-monotone), the bound can miss: in DGP D, arm sizes reverse, the method sets r = 0 and reports 0.289 against a truth of 0.300.",
+  "verdict": "survives (needs a dataset with arm-level breakoff to matter in practice)"
+ },
+ {
+  "id": "FP4",
+  "title": "Liars plus clustered/weighted sampling: identification is the weighted LP; the inferential problem is plug-in bias, not clustering",
+  "angle": "liars + sampling",
+  "tag": "fill",
+  "statement": "Under a known design, the sharp set for population prevalence with liars is the engine applied to design-weighted count distributions, so there is nothing new to identify. The simulation checks inference: 40 clusters of 30, with cluster-level trait and control variation and individual randomization inside clusters. One-sided 95% percentile bootstrap coverage of the population bounds (eps .02, liars <= .1) is about the same for iid and cluster resampling: lower bound 0.90 vs 0.89, upper bound 0.93 vs 0.93. The shortfall comes from the non-smooth plug-in LP bound, not from clustering, because randomization within clusters cancels most cluster variance.",
+  "formal": "Engine bounds on Horvitz-Thompson weighted q0, q1. Inference by percentile bootstrap (iid vs cluster).",
+  "estimand": "prevalence",
+  "leads": [
+   "F1|LQ.prevalence|liars+sampling",
+   "F1|LQ.misreport_rate|liars+sampling"
+  ],
+  "builds_on": [
+   "le-W4363676797 (general probability sampling)",
+   "le-W3082335168 R3 (clustered SEs)",
+   "Imbens-Manski / Stoye inference for partially identified parameters"
+  ],
+  "test": "e4_cluster.py (R=150, B=150).",
+  "numbers": {
+   "population_bounds": [
+    0.25220666666666974,
+    0.4580074074074109
+   ],
+   "coverage": {
+    "iid_lower": 0.9,
+    "cluster_lower": 0.8866666666666667,
+    "iid_upper": 0.9333333333333333,
+    "cluster_upper": 0.9333333333333333
+   },
+   "R": 150,
+   "B": 150,
+   "G": 40,
+   "M": 30
+  },
+  "known_check": "Inference for partially identified parameters (Imbens-Manski 2004, Stoye 2009, Chernozhukov-Hong-Tamer 2007) already covers this. Weighted lists are routine. Nothing new.",
+  "paper_claim": "None worth a paper. A methods note at most: use bias-aware CIs for LP bounds; clustering matters only with cluster randomization.",
+  "risk": "Small R (coverage SE about 0.025). Only one DGP.",
+  "verdict": "weak"
+ }
+]

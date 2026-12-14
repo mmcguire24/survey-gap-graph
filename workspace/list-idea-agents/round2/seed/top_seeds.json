@@ -1,0 +1,2609 @@
+[
+ {
+  "key": "F4|LA.no_design_effect",
+  "rule": "F4 rejected but assumed",
+  "gap": "No design effect is rejected in 13 lists but still assumed by the estimators used",
+  "score": 25.4,
+  "decision": "open",
+  "anchors": [
+   "le-W1539027214: Master's dissertation comparing UCT list experiment with self-administered questionnaire (paper and computer) for transactional sex among female students in South Africa",
+   "le-W2020103480: Combined list and direct-question estimator of prevalence, more efficient than difference in means, with two placebo tests, applied to MTurk lists",
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists",
+   "le-W2112046477: Bayesian posterior means and variances for the single-sample improved item count technique under five priors, with a 50-student application",
+   "le-W2155630254: LISTIT: logit model for the sensitive item in a list experiment whose control arm answers each control item separately, with Monte Carlo and a Lebanon application",
+   "le-W2294293221: Three Austrian list experiments (turnout 2008, turnout 2013, FPOe vote 2013) compared with direct self-reports and official results; the list does not beat direct questions for high-incidence behavior",
+   "le-W2300531665: Newton-Raphson ML with explicit variance for list experiments, flexible multinomial/ordinal control-count models and dependence of control count on the sensitive trait, applied to buying stolen goods",
+   "le-W2779002779: Applies the Blair-Imai design-effect test and Imai's linear, NLS and ML regression estimators to List A of a Liberian double list experiment on lifetime abortion",
+   "le-W2781040951: Monte Carlo evidence that the ICT-MLE is sensitive to control-list design and to small top-biased nonstrategic error, unlike difference in means; illustrated on three Ahlquist-Mayer-Jackman lists",
+   "le-W2886805920: One-sample item sum technique with known non-sensitive means, shrinkage and auxiliary-variable estimators of a sensitive mean, with a small class-absence application",
+   "le-W2888221931: Item sum double-list technique: estimators for a quantitative sensitive item, with an online application to sexual partners and pornography use",
+   "le-W2910397683: Longitudinal item count technique: within-person list difference across waves, applied to sexual orientation in Understanding Society IP",
+   "le-W2913316735: Double list experiment on lifetime abortion in Rajasthan compared with direct questions, with piecewise (Glynn 2013) correction for design-effect violations",
+   "le-W3082335168: Double-list experiments on condom use among Senegalese sex workers and physical IPV in rural Burkina Faso: bias reduction, internal consistency of the two lists, standard-error gain",
+   "le-W3156234285: Partition validation of two turnout list experiments against official records shows nonstrategic misreporting that makes the list less accurate than the direct question",
+   "le-W3215582806: Zero-prevalence false positives in the crosswise model and item count technique versus direct questions, two online surveys",
+   "le-W4386833686: Two tests for carryover design effects in double list experiments, with reanalysis of anti-immigration organization lists",
+   "le-W4394916715: Applied double list experiment on US workplace attitudes toward transgender people, compared with direct questions",
+   "le-W4395674487: Bayesian generalized regression (BGREG, Normal-Gamma) estimator for the item sum technique, compared with GREG and calibration by simulation and one small Nigerian student survey",
+   "le-W4407558319: Double-list experiment in four countries on the stereotype that Muslims threaten LGBTQ+ people (applied)",
+   "le-W4414208267: Variant Poisson item count technique: two-group triangular-model design with a Poisson count item, EM likelihood estimation of prevalence and non-compliance rate, and an application to drug use among Chinese high school students",
+   "le-W654777745: Dissertation on sensitive questions in labor market surveys: item sum technique for continuous sensitive items, and double-list ICT versus RRT and direct questioning for undeclared work in Germany",
+   "le-W7124448000: Informative Bayesian priors (direct items, auxiliary prevalence, other lists) and conjugate-distance priors for regression models of list experiments, illustrated on Nicaraguan vote buying",
+   "le-W7216671835: Dissertation (Peterson-Wilhelm 2025): double list on social desirability bias in a Sri Lanka nutrition program; single price-varied lists for willingness to pay, with a budget-constraint design-effect argument",
+   "le-W7223667245: Failed pre-registered list experiment on bribery among Ukrainian grant applicants: negative prevalence and design-effect rejection, concentrated among grantees; public OSF data",
+   "le-W7223703935: Failed list experiment on household wartime sexual violence in Kosovo: negative insignificant list estimate against 2% by direct question; self-completion broke down and interviewer-completed counts were higher",
+   "le-W7223705709: Failed list experiment on paying for sex in a Spanish opt-in panel: zero or negative list prevalence against 10% by direct question; design-effect test and direct-question split both reject",
+   "le-W7241984361: Bayesian saturated (multinomial) and parsimonious (proportional-odds) models for single and double list experiments, with simulations and a double-list abortion application"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W4327605330 [methods] Frye et al. 2023: Is Putin\u2019s popularity (still) real? A cautionary note on using list experiments to measure popularity in authoritarian regimes (doi 10.1080/1060586x.2023.2187195)",
+   "le-W3086924729 [methods] Wu et al. 2020: Poisson item count techniques with noncompliance (doi 10.1002/sim.8736)",
+   "le-W4414058531 [methods] Kotsadam and L\u00f8vgren 2025: Is it Time to Put a Moratorium on List Experiments for Domestic Violence Elicitation? (doi 10.1177/00491241251372542)",
+   "le-W4417478273 [methods] Momtaz and Liu 2025: Design effects in the developing context: lessons from a paradoxical list experiment on corruption in Egypt (doi 10.1080/17538963.2025.2604946)",
+   "le-W2937545369 [applied] Travers et al. 2019: Understanding complex drivers of wildlife crime to design effective conservation interventions (doi 10.1111/cobi.13330)",
+   "le-W3112523718 [applied] Huber\u2010Krum et al. 2020: An Application of the List Experiment to Estimate Abortion Prevalence in Karachi, Pakistan (doi 10.1363/46e0520)",
+   "le-W7165744217 [applied] Miura 2026: When negative media attitudes are overreported: comparing direct and list-experiment measures in Japan (doi 10.1093/ijpor/edag013)"
+  ],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.no_design_effect"
+  ],
+  "detail": {
+   "assumption": "LA.no_design_effect",
+   "rejected_in": [
+    "le-W2020103480 L2",
+    "le-W2020103480 L5",
+    "le-W2092564267 L1",
+    "le-W2294293221 L1",
+    "le-W2294293221 L2",
+    "le-W2294293221 L3",
+    "le-W2913316735 L1",
+    "le-W3156234285 L1",
+    "le-W3156234285 L2",
+    "le-W3215582806 L2",
+    "le-W7216671835 L3",
+    "le-W7223667245 L1",
+    "le-W7223705709 L1"
+   ],
+   "assumed_by_lists": 62
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F4|LA.no_liars",
+  "rule": "F4 rejected but assumed",
+  "gap": "No liars is rejected in 11 lists but still assumed by the estimators used",
+  "score": 23.4,
+  "decision": "open",
+  "anchors": [
+   "le-W1539027214: Master's dissertation comparing UCT list experiment with self-administered questionnaire (paper and computer) for transactional sex among female students in South Africa",
+   "le-W2020103480: Combined list and direct-question estimator of prevalence, more efficient than difference in means, with two placebo tests, applied to MTurk lists",
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists",
+   "le-W2112046477: Bayesian posterior means and variances for the single-sample improved item count technique under five priors, with a 50-student application",
+   "le-W2155630254: LISTIT: logit model for the sensitive item in a list experiment whose control arm answers each control item separately, with Monte Carlo and a Lebanon application",
+   "le-W2294293221: Three Austrian list experiments (turnout 2008, turnout 2013, FPOe vote 2013) compared with direct self-reports and official results; the list does not beat direct questions for high-incidence behavior",
+   "le-W2300531665: Newton-Raphson ML with explicit variance for list experiments, flexible multinomial/ordinal control-count models and dependence of control count on the sensitive trait, applied to buying stolen goods",
+   "le-W2779002779: Applies the Blair-Imai design-effect test and Imai's linear, NLS and ML regression estimators to List A of a Liberian double list experiment on lifetime abortion",
+   "le-W2781040951: Monte Carlo evidence that the ICT-MLE is sensitive to control-list design and to small top-biased nonstrategic error, unlike difference in means; illustrated on three Ahlquist-Mayer-Jackman lists",
+   "le-W2886805920: One-sample item sum technique with known non-sensitive means, shrinkage and auxiliary-variable estimators of a sensitive mean, with a small class-absence application",
+   "le-W2888221931: Item sum double-list technique: estimators for a quantitative sensitive item, with an online application to sexual partners and pornography use",
+   "le-W2910397683: Longitudinal item count technique: within-person list difference across waves, applied to sexual orientation in Understanding Society IP",
+   "le-W2913316735: Double list experiment on lifetime abortion in Rajasthan compared with direct questions, with piecewise (Glynn 2013) correction for design-effect violations",
+   "le-W3082335168: Double-list experiments on condom use among Senegalese sex workers and physical IPV in rural Burkina Faso: bias reduction, internal consistency of the two lists, standard-error gain",
+   "le-W3156234285: Partition validation of two turnout list experiments against official records shows nonstrategic misreporting that makes the list less accurate than the direct question",
+   "le-W3215582806: Zero-prevalence false positives in the crosswise model and item count technique versus direct questions, two online surveys",
+   "le-W4386833686: Two tests for carryover design effects in double list experiments, with reanalysis of anti-immigration organization lists",
+   "le-W4394916715: Applied double list experiment on US workplace attitudes toward transgender people, compared with direct questions",
+   "le-W4395674487: Bayesian generalized regression (BGREG, Normal-Gamma) estimator for the item sum technique, compared with GREG and calibration by simulation and one small Nigerian student survey",
+   "le-W4407558319: Double-list experiment in four countries on the stereotype that Muslims threaten LGBTQ+ people (applied)",
+   "le-W4414208267: Variant Poisson item count technique: two-group triangular-model design with a Poisson count item, EM likelihood estimation of prevalence and non-compliance rate, and an application to drug use among Chinese high school students",
+   "le-W654777745: Dissertation on sensitive questions in labor market surveys: item sum technique for continuous sensitive items, and double-list ICT versus RRT and direct questioning for undeclared work in Germany",
+   "le-W7124448000: Informative Bayesian priors (direct items, auxiliary prevalence, other lists) and conjugate-distance priors for regression models of list experiments, illustrated on Nicaraguan vote buying",
+   "le-W7216671835: Dissertation (Peterson-Wilhelm 2025): double list on social desirability bias in a Sri Lanka nutrition program; single price-varied lists for willingness to pay, with a budget-constraint design-effect argument",
+   "le-W7223667245: Failed pre-registered list experiment on bribery among Ukrainian grant applicants: negative prevalence and design-effect rejection, concentrated among grantees; public OSF data",
+   "le-W7223703935: Failed list experiment on household wartime sexual violence in Kosovo: negative insignificant list estimate against 2% by direct question; self-completion broke down and interviewer-completed counts were higher",
+   "le-W7223705709: Failed list experiment on paying for sex in a Spanish opt-in panel: zero or negative list prevalence against 10% by direct question; design-effect test and direct-question split both reject",
+   "le-W7241984361: Bayesian saturated (multinomial) and parsimonious (proportional-odds) models for single and double list experiments, with simulations and a double-list abortion application"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W4206416426 [methods] Kowalczyk et al. 2021: Item Count Technique with a Continuous or Count Control Variable for Analyzing Sensitive Questions in Surveys (doi 10.1093/jssam/smab043)",
+   "le-W2913366742 [methods] Wolter 2019: A New Version of the Item Count Technique for Asking Sensitive Questions: Testing the Performance of the Person Count Technique (doi 10.12758/mda.2018.04)",
+   "le-W2912589679 [methods] Christofides and Manoli 2019: Item count technique with no floor and ceiling effects (doi 10.1080/03610926.2018.1563165)",
+   "le-W3086924729 [methods] Wu et al. 2020: Poisson item count techniques with noncompliance (doi 10.1002/sim.8736)",
+   "le-W4414058531 [methods] Kotsadam and L\u00f8vgren 2025: Is it Time to Put a Moratorium on List Experiments for Domestic Violence Elicitation? (doi 10.1177/00491241251372542)",
+   "le-W3006465765 [methods] Trisandhya et al. 2020: Application of item sum technique for estimating quantitative sensitive mean on successive moves using auxiliary information (doi 10.1080/03610918.2020.1722839)"
+  ],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.no_liars"
+  ],
+  "detail": {
+   "assumption": "LA.no_liars",
+   "rejected_in": [
+    "le-W2092564267 L1",
+    "le-W2294293221 L1",
+    "le-W2294293221 L2",
+    "le-W2294293221 L3",
+    "le-W2913316735 L1",
+    "le-W3156234285 L1",
+    "le-W3156234285 L2",
+    "le-W3215582806 L2",
+    "le-W7216671835 L3",
+    "le-W7223667245 L1",
+    "le-W7223705709 L1"
+   ],
+   "assumed_by_lists": 62
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F1|LQ.prevalence|liars+response_error",
+  "rule": "F1 untried relaxation pair",
+  "gap": "Population prevalence of the sensitive trait: relax strategic misreporting of the sensitive item under the list and nonstrategic error in the reported count together",
+  "score": 6.0,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists",
+   "le-W2781040951: Monte Carlo evidence that the ICT-MLE is sensitive to control-list design and to small top-biased nonstrategic error, unlike difference in means; illustrated on three Ahlquist-Mayer-Jackman lists",
+   "le-W2913316735: Double list experiment on lifetime abortion in Rajasthan compared with direct questions, with piecewise (Glynn 2013) correction for design-effect violations",
+   "le-W3156234285: Partition validation of two turnout list experiments against official records shows nonstrategic misreporting that makes the list less accurate than the direct question",
+   "le-W4407558319: Double-list experiment in four countries on the stereotype that Muslims threaten LGBTQ+ people (applied)",
+   "le-W4414208267: Variant Poisson item count technique: two-group triangular-model design with a Poisson count item, EM likelihood estimation of prevalence and non-compliance rate, and an application to drug use among Chinese high school students"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W4206416426 [methods] Kowalczyk et al. 2021: Item Count Technique with a Continuous or Count Control Variable for Analyzing Sensitive Questions in Surveys (doi 10.1093/jssam/smab043)",
+   "le-W2913366742 [methods] Wolter 2019: A New Version of the Item Count Technique for Asking Sensitive Questions: Testing the Performance of the Person Count Technique (doi 10.12758/mda.2018.04)",
+   "le-W2912589679 [methods] Christofides and Manoli 2019: Item count technique with no floor and ceiling effects (doi 10.1080/03610926.2018.1563165)",
+   "le-W3086924729 [methods] Wu et al. 2020: Poisson item count techniques with noncompliance (doi 10.1002/sim.8736)",
+   "le-W4414058531 [methods] Kotsadam and L\u00f8vgren 2025: Is it Time to Put a Moratorium on List Experiments for Domestic Violence Elicitation? (doi 10.1177/00491241251372542)",
+   "le-W3006465765 [methods] Trisandhya et al. 2020: Application of item sum technique for estimating quantitative sensitive mean on successive moves using auxiliary information (doi 10.1080/03610918.2020.1722839)"
+  ],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.no_liars",
+   "A.truthful_reports",
+   "E.composition"
+  ],
+  "detail": {
+   "estimand": "LQ.prevalence",
+   "dimensions": [
+    "liars",
+    "response_error"
+   ],
+   "cells": [
+    {
+     "liars": "LA.ceiling_floor_liars_only",
+     "response_error": "LA.error_model_known_form"
+    },
+    {
+     "liars": "LA.ceiling_floor_liars_only",
+     "response_error": "none"
+    },
+    {
+     "liars": "LA.one_sided_liars",
+     "response_error": "LA.error_model_known_form"
+    },
+    {
+     "liars": "LA.one_sided_liars",
+     "response_error": "none"
+    },
+    {
+     "liars": "LA.bounded_liars",
+     "response_error": "LA.error_model_known_form"
+    },
+    {
+     "liars": "LA.bounded_liars",
+     "response_error": "none"
+    }
+   ],
+   "aim_first": [
+    {
+     "liars": "LA.ceiling_floor_liars_only",
+     "response_error": "LA.error_model_known_form"
+    },
+    {
+     "liars": "LA.bounded_liars",
+     "response_error": "LA.error_model_known_form"
+    }
+   ],
+   "made_alone": {
+    "liars": {
+     "LA.ceiling_floor_liars_only": [
+      "Blair and Imai 2012"
+     ],
+     "LA.one_sided_liars": [
+      "Bell and Bishai 2019",
+      "Tang et al. 2025"
+     ],
+     "LA.bounded_liars": [
+      "Turnbull-Dugarte et al. 2025"
+     ]
+    },
+    "response_error": {
+     "LA.error_model_known_form": [
+      "Ahlquist 2017",
+      "Kuhn and Vivyan 2021"
+     ],
+     "none": [
+      "Kuhn and Vivyan 2021"
+     ]
+    }
+   }
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F1|LQ.prevalence|liars+sampling",
+  "rule": "F1 untried relaxation pair",
+  "gap": "Population prevalence of the sensitive trait: relax strategic misreporting of the sensitive item under the list and sampling and dependence together",
+  "score": 6.0,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists",
+   "le-W2913316735: Double list experiment on lifetime abortion in Rajasthan compared with direct questions, with piecewise (Glynn 2013) correction for design-effect violations",
+   "le-W4294691826: Test and estimator for the share of direct-question liars using a direct question plus an indirect technique (ICT, RRT, crosswise, triangular); ICT only simulated, empirical studies use crosswise/triangular",
+   "le-W4363676797: Using known population means of some non-key items to cut variance, and the control arm, in single and double lists under general probability sampling",
+   "le-W4407558319: Double-list experiment in four countries on the stereotype that Muslims threaten LGBTQ+ people (applied)",
+   "le-W4414208267: Variant Poisson item count technique: two-group triangular-model design with a Poisson count item, EM likelihood estimation of prevalence and non-compliance rate, and an application to drug use among Chinese high school students"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W4206416426 [methods] Kowalczyk et al. 2021: Item Count Technique with a Continuous or Count Control Variable for Analyzing Sensitive Questions in Surveys (doi 10.1093/jssam/smab043)",
+   "le-W2913366742 [methods] Wolter 2019: A New Version of the Item Count Technique for Asking Sensitive Questions: Testing the Performance of the Person Count Technique (doi 10.12758/mda.2018.04)",
+   "le-W2912589679 [methods] Christofides and Manoli 2019: Item count technique with no floor and ceiling effects (doi 10.1080/03610926.2018.1563165)",
+   "le-W3086924729 [methods] Wu et al. 2020: Poisson item count techniques with noncompliance (doi 10.1002/sim.8736)",
+   "le-W4414058531 [methods] Kotsadam and L\u00f8vgren 2025: Is it Time to Put a Moratorium on List Experiments for Domestic Violence Elicitation? (doi 10.1177/00491241251372542)",
+   "le-W3006465765 [methods] Trisandhya et al. 2020: Application of item sum technique for estimating quantitative sensitive mean on successive moves using auxiliary information (doi 10.1080/03610918.2020.1722839)"
+  ],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.no_liars",
+   "A.srs",
+   "E.composition"
+  ],
+  "detail": {
+   "estimand": "LQ.prevalence",
+   "dimensions": [
+    "liars",
+    "sampling"
+   ],
+   "cells": [
+    {
+     "liars": "LA.bounded_liars",
+     "sampling": "LA.known_design"
+    }
+   ],
+   "aim_first": [
+    {
+     "liars": "LA.bounded_liars",
+     "sampling": "LA.known_design"
+    }
+   ],
+   "made_alone": {
+    "liars": {
+     "LA.ceiling_floor_liars_only": [
+      "Blair and Imai 2012"
+     ],
+     "LA.one_sided_liars": [
+      "Bell and Bishai 2019",
+      "Tang et al. 2025"
+     ],
+     "LA.bounded_liars": [
+      "Turnbull-Dugarte et al. 2025"
+     ]
+    },
+    "sampling": {
+     "LA.known_design": [
+      "Bell and Bishai 2019",
+      "Perri et al. 2022",
+      "Quatember 2023"
+     ]
+    }
+   }
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F1|LQ.prevalence|liars+randomization",
+  "rule": "F1 untried relaxation pair",
+  "gap": "Population prevalence of the sensitive trait: relax strategic misreporting of the sensitive item under the list and arm assignment together",
+  "score": 5.0,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists",
+   "le-W2913316735: Double list experiment on lifetime abortion in Rajasthan compared with direct questions, with piecewise (Glynn 2013) correction for design-effect violations",
+   "le-W4394916715: Applied double list experiment on US workplace attitudes toward transgender people, compared with direct questions",
+   "le-W4407558319: Double-list experiment in four countries on the stereotype that Muslims threaten LGBTQ+ people (applied)",
+   "le-W4414208267: Variant Poisson item count technique: two-group triangular-model design with a Poisson count item, EM likelihood estimation of prevalence and non-compliance rate, and an application to drug use among Chinese high school students"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W4206416426 [methods] Kowalczyk et al. 2021: Item Count Technique with a Continuous or Count Control Variable for Analyzing Sensitive Questions in Surveys (doi 10.1093/jssam/smab043)",
+   "le-W2913366742 [methods] Wolter 2019: A New Version of the Item Count Technique for Asking Sensitive Questions: Testing the Performance of the Person Count Technique (doi 10.12758/mda.2018.04)",
+   "le-W2912589679 [methods] Christofides and Manoli 2019: Item count technique with no floor and ceiling effects (doi 10.1080/03610926.2018.1563165)",
+   "le-W3086924729 [methods] Wu et al. 2020: Poisson item count techniques with noncompliance (doi 10.1002/sim.8736)",
+   "le-W4414058531 [methods] Kotsadam and L\u00f8vgren 2025: Is it Time to Put a Moratorium on List Experiments for Domestic Violence Elicitation? (doi 10.1177/00491241251372542)",
+   "le-W3006465765 [methods] Trisandhya et al. 2020: Application of item sum technique for estimating quantitative sensitive mean on successive moves using auxiliary information (doi 10.1080/03610918.2020.1722839)"
+  ],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.no_liars",
+   "A.random_assignment",
+   "E.composition"
+  ],
+  "detail": {
+   "estimand": "LQ.prevalence",
+   "dimensions": [
+    "liars",
+    "randomization"
+   ],
+   "cells": [
+    {
+     "liars": "LA.ceiling_floor_liars_only",
+     "randomization": "LA.randomization_conditional"
+    },
+    {
+     "liars": "LA.one_sided_liars",
+     "randomization": "LA.randomization_conditional"
+    },
+    {
+     "liars": "LA.bounded_liars",
+     "randomization": "LA.randomization_conditional"
+    }
+   ],
+   "aim_first": [
+    {
+     "liars": "LA.ceiling_floor_liars_only",
+     "randomization": "LA.randomization_conditional"
+    },
+    {
+     "liars": "LA.bounded_liars",
+     "randomization": "LA.randomization_conditional"
+    }
+   ],
+   "made_alone": {
+    "liars": {
+     "LA.ceiling_floor_liars_only": [
+      "Blair and Imai 2012"
+     ],
+     "LA.one_sided_liars": [
+      "Bell and Bishai 2019",
+      "Tang et al. 2025"
+     ],
+     "LA.bounded_liars": [
+      "Turnbull-Dugarte et al. 2025"
+     ]
+    },
+    "randomization": {
+     "LA.randomization_conditional": [
+      "Aksoy et al. 2024"
+     ]
+    }
+   }
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F1|LQ.prevalence|response_error+sampling",
+  "rule": "F1 untried relaxation pair",
+  "gap": "Population prevalence of the sensitive trait: relax nonstrategic error in the reported count and sampling and dependence together",
+  "score": 5.0,
+  "decision": "open",
+  "anchors": [
+   "le-W2781040951: Monte Carlo evidence that the ICT-MLE is sensitive to control-list design and to small top-biased nonstrategic error, unlike difference in means; illustrated on three Ahlquist-Mayer-Jackman lists",
+   "le-W2913316735: Double list experiment on lifetime abortion in Rajasthan compared with direct questions, with piecewise (Glynn 2013) correction for design-effect violations",
+   "le-W3156234285: Partition validation of two turnout list experiments against official records shows nonstrategic misreporting that makes the list less accurate than the direct question",
+   "le-W4294691826: Test and estimator for the share of direct-question liars using a direct question plus an indirect technique (ICT, RRT, crosswise, triangular); ICT only simulated, empirical studies use crosswise/triangular",
+   "le-W4363676797: Using known population means of some non-key items to cut variance, and the control arm, in single and double lists under general probability sampling"
+  ],
+  "related_read": [],
+  "read_next": [],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.srs",
+   "A.truthful_reports",
+   "E.composition"
+  ],
+  "detail": {
+   "estimand": "LQ.prevalence",
+   "dimensions": [
+    "response_error",
+    "sampling"
+   ],
+   "cells": [
+    {
+     "response_error": "LA.error_model_known_form",
+     "sampling": "LA.known_design"
+    },
+    {
+     "response_error": "none",
+     "sampling": "LA.known_design"
+    }
+   ],
+   "aim_first": [
+    {
+     "response_error": "LA.error_model_known_form",
+     "sampling": "LA.known_design"
+    }
+   ],
+   "made_alone": {
+    "response_error": {
+     "LA.error_model_known_form": [
+      "Ahlquist 2017",
+      "Kuhn and Vivyan 2021"
+     ],
+     "none": [
+      "Kuhn and Vivyan 2021"
+     ]
+    },
+    "sampling": {
+     "LA.known_design": [
+      "Bell and Bishai 2019",
+      "Perri et al. 2022",
+      "Quatember 2023"
+     ]
+    }
+   }
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F1|LQ.prevalence|design_effect+liars",
+  "rule": "F1 untried relaxation pair",
+  "gap": "Population prevalence of the sensitive trait: relax design effect (adding the sensitive item changes control answers) and strategic misreporting of the sensitive item under the list together",
+  "score": 4.0,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists",
+   "le-W2913316735: Double list experiment on lifetime abortion in Rajasthan compared with direct questions, with piecewise (Glynn 2013) correction for design-effect violations",
+   "le-W4407558319: Double-list experiment in four countries on the stereotype that Muslims threaten LGBTQ+ people (applied)",
+   "le-W4414208267: Variant Poisson item count technique: two-group triangular-model design with a Poisson count item, EM likelihood estimation of prevalence and non-compliance rate, and an application to drug use among Chinese high school students"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W4327605330 [methods] Frye et al. 2023: Is Putin\u2019s popularity (still) real? A cautionary note on using list experiments to measure popularity in authoritarian regimes (doi 10.1080/1060586x.2023.2187195)",
+   "le-W4206416426 [methods] Kowalczyk et al. 2021: Item Count Technique with a Continuous or Count Control Variable for Analyzing Sensitive Questions in Surveys (doi 10.1093/jssam/smab043)",
+   "le-W2913366742 [methods] Wolter 2019: A New Version of the Item Count Technique for Asking Sensitive Questions: Testing the Performance of the Person Count Technique (doi 10.12758/mda.2018.04)",
+   "le-W2912589679 [methods] Christofides and Manoli 2019: Item count technique with no floor and ceiling effects (doi 10.1080/03610926.2018.1563165)",
+   "le-W3086924729 [methods] Wu et al. 2020: Poisson item count techniques with noncompliance (doi 10.1002/sim.8736)",
+   "le-W4414058531 [methods] Kotsadam and L\u00f8vgren 2025: Is it Time to Put a Moratorium on List Experiments for Domestic Violence Elicitation? (doi 10.1177/00491241251372542)"
+  ],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.no_design_effect",
+   "A.no_liars",
+   "E.composition"
+  ],
+  "detail": {
+   "estimand": "LQ.prevalence",
+   "dimensions": [
+    "design_effect",
+    "liars"
+   ],
+   "cells": [
+    {
+     "design_effect": "LA.monotone_design_effect",
+     "liars": "LA.ceiling_floor_liars_only"
+    },
+    {
+     "design_effect": "LA.monotone_design_effect",
+     "liars": "LA.one_sided_liars"
+    },
+    {
+     "design_effect": "LA.monotone_design_effect",
+     "liars": "LA.bounded_liars"
+    }
+   ],
+   "aim_first": [
+    {
+     "design_effect": "LA.monotone_design_effect",
+     "liars": "LA.ceiling_floor_liars_only"
+    },
+    {
+     "design_effect": "LA.monotone_design_effect",
+     "liars": "LA.bounded_liars"
+    }
+   ],
+   "made_alone": {
+    "design_effect": {
+     "LA.monotone_design_effect": [
+      "Blair and Imai 2012"
+     ]
+    },
+    "liars": {
+     "LA.ceiling_floor_liars_only": [
+      "Blair and Imai 2012"
+     ],
+     "LA.one_sided_liars": [
+      "Bell and Bishai 2019",
+      "Tang et al. 2025"
+     ],
+     "LA.bounded_liars": [
+      "Turnbull-Dugarte et al. 2025"
+     ]
+    }
+   }
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F1|LQ.prevalence|design_effect+sampling",
+  "rule": "F1 untried relaxation pair",
+  "gap": "Population prevalence of the sensitive trait: relax design effect (adding the sensitive item changes control answers) and sampling and dependence together",
+  "score": 4.0,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists",
+   "le-W2913316735: Double list experiment on lifetime abortion in Rajasthan compared with direct questions, with piecewise (Glynn 2013) correction for design-effect violations",
+   "le-W4294691826: Test and estimator for the share of direct-question liars using a direct question plus an indirect technique (ICT, RRT, crosswise, triangular); ICT only simulated, empirical studies use crosswise/triangular",
+   "le-W4363676797: Using known population means of some non-key items to cut variance, and the control arm, in single and double lists under general probability sampling"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W4327605330 [methods] Frye et al. 2023: Is Putin\u2019s popularity (still) real? A cautionary note on using list experiments to measure popularity in authoritarian regimes (doi 10.1080/1060586x.2023.2187195)",
+   "le-W3086924729 [methods] Wu et al. 2020: Poisson item count techniques with noncompliance (doi 10.1002/sim.8736)",
+   "le-W4414058531 [methods] Kotsadam and L\u00f8vgren 2025: Is it Time to Put a Moratorium on List Experiments for Domestic Violence Elicitation? (doi 10.1177/00491241251372542)",
+   "le-W4417478273 [methods] Momtaz and Liu 2025: Design effects in the developing context: lessons from a paradoxical list experiment on corruption in Egypt (doi 10.1080/17538963.2025.2604946)",
+   "le-W2937545369 [applied] Travers et al. 2019: Understanding complex drivers of wildlife crime to design effective conservation interventions (doi 10.1111/cobi.13330)",
+   "le-W3112523718 [applied] Huber\u2010Krum et al. 2020: An Application of the List Experiment to Estimate Abortion Prevalence in Karachi, Pakistan (doi 10.1363/46e0520)",
+   "le-W7165744217 [applied] Miura 2026: When negative media attitudes are overreported: comparing direct and list-experiment measures in Japan (doi 10.1093/ijpor/edag013)"
+  ],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.no_design_effect",
+   "A.srs",
+   "E.composition"
+  ],
+  "detail": {
+   "estimand": "LQ.prevalence",
+   "dimensions": [
+    "design_effect",
+    "sampling"
+   ],
+   "cells": [
+    {
+     "design_effect": "LA.monotone_design_effect",
+     "sampling": "LA.known_design"
+    }
+   ],
+   "aim_first": [
+    {
+     "design_effect": "LA.monotone_design_effect",
+     "sampling": "LA.known_design"
+    }
+   ],
+   "made_alone": {
+    "design_effect": {
+     "LA.monotone_design_effect": [
+      "Blair and Imai 2012"
+     ]
+    },
+    "sampling": {
+     "LA.known_design": [
+      "Bell and Bishai 2019",
+      "Perri et al. 2022",
+      "Quatember 2023"
+     ]
+    }
+   }
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F1|LQ.prevalence|randomization+sampling",
+  "rule": "F1 untried relaxation pair",
+  "gap": "Population prevalence of the sensitive trait: relax arm assignment and sampling and dependence together",
+  "score": 4.0,
+  "decision": "open",
+  "anchors": [
+   "le-W2913316735: Double list experiment on lifetime abortion in Rajasthan compared with direct questions, with piecewise (Glynn 2013) correction for design-effect violations",
+   "le-W4294691826: Test and estimator for the share of direct-question liars using a direct question plus an indirect technique (ICT, RRT, crosswise, triangular); ICT only simulated, empirical studies use crosswise/triangular",
+   "le-W4363676797: Using known population means of some non-key items to cut variance, and the control arm, in single and double lists under general probability sampling",
+   "le-W4394916715: Applied double list experiment on US workplace attitudes toward transgender people, compared with direct questions"
+  ],
+  "related_read": [],
+  "read_next": [],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.random_assignment",
+   "A.srs",
+   "E.composition"
+  ],
+  "detail": {
+   "estimand": "LQ.prevalence",
+   "dimensions": [
+    "randomization",
+    "sampling"
+   ],
+   "cells": [
+    {
+     "randomization": "LA.randomization_conditional",
+     "sampling": "LA.known_design"
+    }
+   ],
+   "aim_first": [
+    {
+     "randomization": "LA.randomization_conditional",
+     "sampling": "LA.known_design"
+    }
+   ],
+   "made_alone": {
+    "randomization": {
+     "LA.randomization_conditional": [
+      "Aksoy et al. 2024"
+     ]
+    },
+    "sampling": {
+     "LA.known_design": [
+      "Bell and Bishai 2019",
+      "Perri et al. 2022",
+      "Quatember 2023"
+     ]
+    }
+   }
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F1|LQ.misreport_rate|liars+response_error",
+  "rule": "F1 untried relaxation pair",
+  "gap": "Share of liars or size of the design effect: relax strategic misreporting of the sensitive item under the list and nonstrategic error in the reported count together",
+  "score": 3.0,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists",
+   "le-W3156234285: Partition validation of two turnout list experiments against official records shows nonstrategic misreporting that makes the list less accurate than the direct question",
+   "le-W4414208267: Variant Poisson item count technique: two-group triangular-model design with a Poisson count item, EM likelihood estimation of prevalence and non-compliance rate, and an application to drug use among Chinese high school students"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W4206416426 [methods] Kowalczyk et al. 2021: Item Count Technique with a Continuous or Count Control Variable for Analyzing Sensitive Questions in Surveys (doi 10.1093/jssam/smab043)",
+   "le-W2913366742 [methods] Wolter 2019: A New Version of the Item Count Technique for Asking Sensitive Questions: Testing the Performance of the Person Count Technique (doi 10.12758/mda.2018.04)",
+   "le-W2912589679 [methods] Christofides and Manoli 2019: Item count technique with no floor and ceiling effects (doi 10.1080/03610926.2018.1563165)",
+   "le-W3086924729 [methods] Wu et al. 2020: Poisson item count techniques with noncompliance (doi 10.1002/sim.8736)",
+   "le-W4414058531 [methods] Kotsadam and L\u00f8vgren 2025: Is it Time to Put a Moratorium on List Experiments for Domestic Violence Elicitation? (doi 10.1177/00491241251372542)",
+   "le-W3006465765 [methods] Trisandhya et al. 2020: Application of item sum technique for estimating quantitative sensitive mean on successive moves using auxiliary information (doi 10.1080/03610918.2020.1722839)"
+  ],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.no_liars",
+   "A.truthful_reports",
+   "E.parameter"
+  ],
+  "detail": {
+   "estimand": "LQ.misreport_rate",
+   "dimensions": [
+    "liars",
+    "response_error"
+   ],
+   "cells": [
+    {
+     "liars": "LA.ceiling_floor_liars_only",
+     "response_error": "LA.error_model_known_form"
+    },
+    {
+     "liars": "LA.one_sided_liars",
+     "response_error": "LA.error_model_known_form"
+    }
+   ],
+   "aim_first": [
+    {
+     "liars": "LA.ceiling_floor_liars_only",
+     "response_error": "LA.error_model_known_form"
+    }
+   ],
+   "made_alone": {
+    "liars": {
+     "LA.ceiling_floor_liars_only": [
+      "Blair and Imai 2012"
+     ],
+     "LA.one_sided_liars": [
+      "Tang et al. 2025"
+     ]
+    },
+    "response_error": {
+     "LA.error_model_known_form": [
+      "Kuhn and Vivyan 2021"
+     ]
+    }
+   }
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F1|LQ.misreport_rate|liars+sampling",
+  "rule": "F1 untried relaxation pair",
+  "gap": "Share of liars or size of the design effect: relax strategic misreporting of the sensitive item under the list and sampling and dependence together",
+  "score": 3.0,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists",
+   "le-W4294691826: Test and estimator for the share of direct-question liars using a direct question plus an indirect technique (ICT, RRT, crosswise, triangular); ICT only simulated, empirical studies use crosswise/triangular",
+   "le-W4414208267: Variant Poisson item count technique: two-group triangular-model design with a Poisson count item, EM likelihood estimation of prevalence and non-compliance rate, and an application to drug use among Chinese high school students"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W4206416426 [methods] Kowalczyk et al. 2021: Item Count Technique with a Continuous or Count Control Variable for Analyzing Sensitive Questions in Surveys (doi 10.1093/jssam/smab043)",
+   "le-W2913366742 [methods] Wolter 2019: A New Version of the Item Count Technique for Asking Sensitive Questions: Testing the Performance of the Person Count Technique (doi 10.12758/mda.2018.04)",
+   "le-W2912589679 [methods] Christofides and Manoli 2019: Item count technique with no floor and ceiling effects (doi 10.1080/03610926.2018.1563165)",
+   "le-W3086924729 [methods] Wu et al. 2020: Poisson item count techniques with noncompliance (doi 10.1002/sim.8736)",
+   "le-W4414058531 [methods] Kotsadam and L\u00f8vgren 2025: Is it Time to Put a Moratorium on List Experiments for Domestic Violence Elicitation? (doi 10.1177/00491241251372542)",
+   "le-W3006465765 [methods] Trisandhya et al. 2020: Application of item sum technique for estimating quantitative sensitive mean on successive moves using auxiliary information (doi 10.1080/03610918.2020.1722839)"
+  ],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.no_liars",
+   "A.srs",
+   "E.parameter"
+  ],
+  "detail": {
+   "estimand": "LQ.misreport_rate",
+   "dimensions": [
+    "liars",
+    "sampling"
+   ],
+   "cells": [
+    {
+     "liars": "LA.ceiling_floor_liars_only",
+     "sampling": "LA.known_design"
+    },
+    {
+     "liars": "LA.one_sided_liars",
+     "sampling": "LA.known_design"
+    }
+   ],
+   "aim_first": [
+    {
+     "liars": "LA.ceiling_floor_liars_only",
+     "sampling": "LA.known_design"
+    }
+   ],
+   "made_alone": {
+    "liars": {
+     "LA.ceiling_floor_liars_only": [
+      "Blair and Imai 2012"
+     ],
+     "LA.one_sided_liars": [
+      "Tang et al. 2025"
+     ]
+    },
+    "sampling": {
+     "LA.known_design": [
+      "Perri et al. 2022"
+     ]
+    }
+   }
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F1|LQ.prevalence|design_effect+response_error",
+  "rule": "F1 untried relaxation pair",
+  "gap": "Population prevalence of the sensitive trait: relax design effect (adding the sensitive item changes control answers) and nonstrategic error in the reported count together",
+  "score": 3.0,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists",
+   "le-W2781040951: Monte Carlo evidence that the ICT-MLE is sensitive to control-list design and to small top-biased nonstrategic error, unlike difference in means; illustrated on three Ahlquist-Mayer-Jackman lists",
+   "le-W3156234285: Partition validation of two turnout list experiments against official records shows nonstrategic misreporting that makes the list less accurate than the direct question"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W4327605330 [methods] Frye et al. 2023: Is Putin\u2019s popularity (still) real? A cautionary note on using list experiments to measure popularity in authoritarian regimes (doi 10.1080/1060586x.2023.2187195)",
+   "le-W3086924729 [methods] Wu et al. 2020: Poisson item count techniques with noncompliance (doi 10.1002/sim.8736)",
+   "le-W4414058531 [methods] Kotsadam and L\u00f8vgren 2025: Is it Time to Put a Moratorium on List Experiments for Domestic Violence Elicitation? (doi 10.1177/00491241251372542)",
+   "le-W4417478273 [methods] Momtaz and Liu 2025: Design effects in the developing context: lessons from a paradoxical list experiment on corruption in Egypt (doi 10.1080/17538963.2025.2604946)",
+   "le-W2937545369 [applied] Travers et al. 2019: Understanding complex drivers of wildlife crime to design effective conservation interventions (doi 10.1111/cobi.13330)",
+   "le-W3112523718 [applied] Huber\u2010Krum et al. 2020: An Application of the List Experiment to Estimate Abortion Prevalence in Karachi, Pakistan (doi 10.1363/46e0520)",
+   "le-W7165744217 [applied] Miura 2026: When negative media attitudes are overreported: comparing direct and list-experiment measures in Japan (doi 10.1093/ijpor/edag013)"
+  ],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.no_design_effect",
+   "A.truthful_reports",
+   "E.composition"
+  ],
+  "detail": {
+   "estimand": "LQ.prevalence",
+   "dimensions": [
+    "design_effect",
+    "response_error"
+   ],
+   "cells": [
+    {
+     "design_effect": "LA.monotone_design_effect",
+     "response_error": "LA.error_model_known_form"
+    },
+    {
+     "design_effect": "LA.monotone_design_effect",
+     "response_error": "none"
+    }
+   ],
+   "aim_first": [
+    {
+     "design_effect": "LA.monotone_design_effect",
+     "response_error": "LA.error_model_known_form"
+    }
+   ],
+   "made_alone": {
+    "design_effect": {
+     "LA.monotone_design_effect": [
+      "Blair and Imai 2012"
+     ]
+    },
+    "response_error": {
+     "LA.error_model_known_form": [
+      "Ahlquist 2017",
+      "Kuhn and Vivyan 2021"
+     ],
+     "none": [
+      "Kuhn and Vivyan 2021"
+     ]
+    }
+   }
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F1|LQ.prevalence|randomization+response_error",
+  "rule": "F1 untried relaxation pair",
+  "gap": "Population prevalence of the sensitive trait: relax arm assignment and nonstrategic error in the reported count together",
+  "score": 3.0,
+  "decision": "open",
+  "anchors": [
+   "le-W2781040951: Monte Carlo evidence that the ICT-MLE is sensitive to control-list design and to small top-biased nonstrategic error, unlike difference in means; illustrated on three Ahlquist-Mayer-Jackman lists",
+   "le-W3156234285: Partition validation of two turnout list experiments against official records shows nonstrategic misreporting that makes the list less accurate than the direct question",
+   "le-W4394916715: Applied double list experiment on US workplace attitudes toward transgender people, compared with direct questions"
+  ],
+  "related_read": [],
+  "read_next": [],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.random_assignment",
+   "A.truthful_reports",
+   "E.composition"
+  ],
+  "detail": {
+   "estimand": "LQ.prevalence",
+   "dimensions": [
+    "randomization",
+    "response_error"
+   ],
+   "cells": [
+    {
+     "randomization": "LA.randomization_conditional",
+     "response_error": "LA.error_model_known_form"
+    },
+    {
+     "randomization": "LA.randomization_conditional",
+     "response_error": "none"
+    }
+   ],
+   "aim_first": [
+    {
+     "randomization": "LA.randomization_conditional",
+     "response_error": "LA.error_model_known_form"
+    }
+   ],
+   "made_alone": {
+    "randomization": {
+     "LA.randomization_conditional": [
+      "Aksoy et al. 2024"
+     ]
+    },
+    "response_error": {
+     "LA.error_model_known_form": [
+      "Ahlquist 2017",
+      "Kuhn and Vivyan 2021"
+     ],
+     "none": [
+      "Kuhn and Vivyan 2021"
+     ]
+    }
+   }
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F4|LA.dq_list_consistency",
+  "rule": "F4 rejected but assumed",
+  "gap": "Direct admitters answer the list truthfully is rejected in 3 lists but still assumed by the estimators used",
+  "score": 3.0,
+  "decision": "open",
+  "anchors": [
+   "le-W2020103480: Combined list and direct-question estimator of prevalence, more efficient than difference in means, with two placebo tests, applied to MTurk lists",
+   "le-W7223705709: Failed list experiment on paying for sex in a Spanish opt-in panel: zero or negative list prevalence against 10% by direct question; design-effect test and direct-question split both reject"
+  ],
+  "related_read": [],
+  "read_next": [],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.no_liars"
+  ],
+  "detail": {
+   "assumption": "LA.dq_list_consistency",
+   "rejected_in": [
+    "le-W2020103480 L2",
+    "le-W2020103480 L5",
+    "le-W7223705709 L1"
+   ],
+   "assumed_by_lists": 0
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F1|LQ.coefficients|design_effect+response_error",
+  "rule": "F1 untried relaxation pair",
+  "gap": "Coefficients of a model for the sensitive trait given covariates: relax design effect (adding the sensitive item changes control answers) and nonstrategic error in the reported count together",
+  "score": 2.0,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists",
+   "le-W2781040951: Monte Carlo evidence that the ICT-MLE is sensitive to control-list design and to small top-biased nonstrategic error, unlike difference in means; illustrated on three Ahlquist-Mayer-Jackman lists"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W4327605330 [methods] Frye et al. 2023: Is Putin\u2019s popularity (still) real? A cautionary note on using list experiments to measure popularity in authoritarian regimes (doi 10.1080/1060586x.2023.2187195)",
+   "le-W3086924729 [methods] Wu et al. 2020: Poisson item count techniques with noncompliance (doi 10.1002/sim.8736)",
+   "le-W4414058531 [methods] Kotsadam and L\u00f8vgren 2025: Is it Time to Put a Moratorium on List Experiments for Domestic Violence Elicitation? (doi 10.1177/00491241251372542)",
+   "le-W4417478273 [methods] Momtaz and Liu 2025: Design effects in the developing context: lessons from a paradoxical list experiment on corruption in Egypt (doi 10.1080/17538963.2025.2604946)",
+   "le-W2937545369 [applied] Travers et al. 2019: Understanding complex drivers of wildlife crime to design effective conservation interventions (doi 10.1111/cobi.13330)",
+   "le-W3112523718 [applied] Huber\u2010Krum et al. 2020: An Application of the List Experiment to Estimate Abortion Prevalence in Karachi, Pakistan (doi 10.1363/46e0520)",
+   "le-W7165744217 [applied] Miura 2026: When negative media attitudes are overreported: comparing direct and list-experiment measures in Japan (doi 10.1093/ijpor/edag013)"
+  ],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.no_design_effect",
+   "A.truthful_reports",
+   "E.association"
+  ],
+  "detail": {
+   "estimand": "LQ.coefficients",
+   "dimensions": [
+    "design_effect",
+    "response_error"
+   ],
+   "cells": [
+    {
+     "design_effect": "LA.monotone_design_effect",
+     "response_error": "LA.error_model_known_form"
+    }
+   ],
+   "aim_first": [
+    {
+     "design_effect": "LA.monotone_design_effect",
+     "response_error": "LA.error_model_known_form"
+    }
+   ],
+   "made_alone": {
+    "design_effect": {
+     "LA.monotone_design_effect": [
+      "Blair and Imai 2012"
+     ]
+    },
+    "response_error": {
+     "LA.error_model_known_form": [
+      "Ahlquist 2017"
+     ]
+    }
+   }
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F1|LQ.coefficients|liars+response_error",
+  "rule": "F1 untried relaxation pair",
+  "gap": "Coefficients of a model for the sensitive trait given covariates: relax strategic misreporting of the sensitive item under the list and nonstrategic error in the reported count together",
+  "score": 2.0,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists",
+   "le-W2781040951: Monte Carlo evidence that the ICT-MLE is sensitive to control-list design and to small top-biased nonstrategic error, unlike difference in means; illustrated on three Ahlquist-Mayer-Jackman lists"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W4206416426 [methods] Kowalczyk et al. 2021: Item Count Technique with a Continuous or Count Control Variable for Analyzing Sensitive Questions in Surveys (doi 10.1093/jssam/smab043)",
+   "le-W2913366742 [methods] Wolter 2019: A New Version of the Item Count Technique for Asking Sensitive Questions: Testing the Performance of the Person Count Technique (doi 10.12758/mda.2018.04)",
+   "le-W2912589679 [methods] Christofides and Manoli 2019: Item count technique with no floor and ceiling effects (doi 10.1080/03610926.2018.1563165)",
+   "le-W3086924729 [methods] Wu et al. 2020: Poisson item count techniques with noncompliance (doi 10.1002/sim.8736)",
+   "le-W4414058531 [methods] Kotsadam and L\u00f8vgren 2025: Is it Time to Put a Moratorium on List Experiments for Domestic Violence Elicitation? (doi 10.1177/00491241251372542)",
+   "le-W3006465765 [methods] Trisandhya et al. 2020: Application of item sum technique for estimating quantitative sensitive mean on successive moves using auxiliary information (doi 10.1080/03610918.2020.1722839)"
+  ],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.no_liars",
+   "A.truthful_reports",
+   "E.association"
+  ],
+  "detail": {
+   "estimand": "LQ.coefficients",
+   "dimensions": [
+    "liars",
+    "response_error"
+   ],
+   "cells": [
+    {
+     "liars": "LA.ceiling_floor_liars_only",
+     "response_error": "LA.error_model_known_form"
+    }
+   ],
+   "aim_first": [
+    {
+     "liars": "LA.ceiling_floor_liars_only",
+     "response_error": "LA.error_model_known_form"
+    }
+   ],
+   "made_alone": {
+    "liars": {
+     "LA.ceiling_floor_liars_only": [
+      "Blair and Imai 2012"
+     ]
+    },
+    "response_error": {
+     "LA.error_model_known_form": [
+      "Ahlquist 2017"
+     ]
+    }
+   }
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F1|LQ.misreport_rate|response_error+sampling",
+  "rule": "F1 untried relaxation pair",
+  "gap": "Share of liars or size of the design effect: relax nonstrategic error in the reported count and sampling and dependence together",
+  "score": 2.0,
+  "decision": "open",
+  "anchors": [
+   "le-W3156234285: Partition validation of two turnout list experiments against official records shows nonstrategic misreporting that makes the list less accurate than the direct question",
+   "le-W4294691826: Test and estimator for the share of direct-question liars using a direct question plus an indirect technique (ICT, RRT, crosswise, triangular); ICT only simulated, empirical studies use crosswise/triangular"
+  ],
+  "related_read": [],
+  "read_next": [],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.srs",
+   "A.truthful_reports",
+   "E.parameter"
+  ],
+  "detail": {
+   "estimand": "LQ.misreport_rate",
+   "dimensions": [
+    "response_error",
+    "sampling"
+   ],
+   "cells": [
+    {
+     "response_error": "LA.error_model_known_form",
+     "sampling": "LA.known_design"
+    }
+   ],
+   "aim_first": [
+    {
+     "response_error": "LA.error_model_known_form",
+     "sampling": "LA.known_design"
+    }
+   ],
+   "made_alone": {
+    "response_error": {
+     "LA.error_model_known_form": [
+      "Kuhn and Vivyan 2021"
+     ]
+    },
+    "sampling": {
+     "LA.known_design": [
+      "Perri et al. 2022"
+     ]
+    }
+   }
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F1|LQ.prevalence|design_effect+randomization",
+  "rule": "F1 untried relaxation pair",
+  "gap": "Population prevalence of the sensitive trait: relax design effect (adding the sensitive item changes control answers) and arm assignment together",
+  "score": 2.0,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists",
+   "le-W4394916715: Applied double list experiment on US workplace attitudes toward transgender people, compared with direct questions"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W4327605330 [methods] Frye et al. 2023: Is Putin\u2019s popularity (still) real? A cautionary note on using list experiments to measure popularity in authoritarian regimes (doi 10.1080/1060586x.2023.2187195)",
+   "le-W3086924729 [methods] Wu et al. 2020: Poisson item count techniques with noncompliance (doi 10.1002/sim.8736)",
+   "le-W4414058531 [methods] Kotsadam and L\u00f8vgren 2025: Is it Time to Put a Moratorium on List Experiments for Domestic Violence Elicitation? (doi 10.1177/00491241251372542)",
+   "le-W4417478273 [methods] Momtaz and Liu 2025: Design effects in the developing context: lessons from a paradoxical list experiment on corruption in Egypt (doi 10.1080/17538963.2025.2604946)",
+   "le-W2937545369 [applied] Travers et al. 2019: Understanding complex drivers of wildlife crime to design effective conservation interventions (doi 10.1111/cobi.13330)",
+   "le-W3112523718 [applied] Huber\u2010Krum et al. 2020: An Application of the List Experiment to Estimate Abortion Prevalence in Karachi, Pakistan (doi 10.1363/46e0520)",
+   "le-W7165744217 [applied] Miura 2026: When negative media attitudes are overreported: comparing direct and list-experiment measures in Japan (doi 10.1093/ijpor/edag013)"
+  ],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.no_design_effect",
+   "A.random_assignment",
+   "E.composition"
+  ],
+  "detail": {
+   "estimand": "LQ.prevalence",
+   "dimensions": [
+    "design_effect",
+    "randomization"
+   ],
+   "cells": [
+    {
+     "design_effect": "LA.monotone_design_effect",
+     "randomization": "LA.randomization_conditional"
+    }
+   ],
+   "aim_first": [
+    {
+     "design_effect": "LA.monotone_design_effect",
+     "randomization": "LA.randomization_conditional"
+    }
+   ],
+   "made_alone": {
+    "design_effect": {
+     "LA.monotone_design_effect": [
+      "Blair and Imai 2012"
+     ]
+    },
+    "randomization": {
+     "LA.randomization_conditional": [
+      "Aksoy et al. 2024"
+     ]
+    }
+   }
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F1|LQ.subgroup_prevalence|design_effect+response_error",
+  "rule": "F1 untried relaxation pair",
+  "gap": "Prevalence in subgroups or small areas: relax design effect (adding the sensitive item changes control answers) and nonstrategic error in the reported count together",
+  "score": 2.0,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists",
+   "le-W2781040951: Monte Carlo evidence that the ICT-MLE is sensitive to control-list design and to small top-biased nonstrategic error, unlike difference in means; illustrated on three Ahlquist-Mayer-Jackman lists"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W4327605330 [methods] Frye et al. 2023: Is Putin\u2019s popularity (still) real? A cautionary note on using list experiments to measure popularity in authoritarian regimes (doi 10.1080/1060586x.2023.2187195)",
+   "le-W3086924729 [methods] Wu et al. 2020: Poisson item count techniques with noncompliance (doi 10.1002/sim.8736)",
+   "le-W4414058531 [methods] Kotsadam and L\u00f8vgren 2025: Is it Time to Put a Moratorium on List Experiments for Domestic Violence Elicitation? (doi 10.1177/00491241251372542)",
+   "le-W4417478273 [methods] Momtaz and Liu 2025: Design effects in the developing context: lessons from a paradoxical list experiment on corruption in Egypt (doi 10.1080/17538963.2025.2604946)",
+   "le-W2937545369 [applied] Travers et al. 2019: Understanding complex drivers of wildlife crime to design effective conservation interventions (doi 10.1111/cobi.13330)",
+   "le-W3112523718 [applied] Huber\u2010Krum et al. 2020: An Application of the List Experiment to Estimate Abortion Prevalence in Karachi, Pakistan (doi 10.1363/46e0520)",
+   "le-W7165744217 [applied] Miura 2026: When negative media attitudes are overreported: comparing direct and list-experiment measures in Japan (doi 10.1093/ijpor/edag013)"
+  ],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.no_design_effect",
+   "A.truthful_reports",
+   "E.composition"
+  ],
+  "detail": {
+   "estimand": "LQ.subgroup_prevalence",
+   "dimensions": [
+    "design_effect",
+    "response_error"
+   ],
+   "cells": [
+    {
+     "design_effect": "LA.monotone_design_effect",
+     "response_error": "LA.error_model_known_form"
+    }
+   ],
+   "aim_first": [
+    {
+     "design_effect": "LA.monotone_design_effect",
+     "response_error": "LA.error_model_known_form"
+    }
+   ],
+   "made_alone": {
+    "design_effect": {
+     "LA.monotone_design_effect": [
+      "Blair and Imai 2012"
+     ]
+    },
+    "response_error": {
+     "LA.error_model_known_form": [
+      "Ahlquist 2017"
+     ]
+    }
+   }
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F1|LQ.subgroup_prevalence|liars+response_error",
+  "rule": "F1 untried relaxation pair",
+  "gap": "Prevalence in subgroups or small areas: relax strategic misreporting of the sensitive item under the list and nonstrategic error in the reported count together",
+  "score": 2.0,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists",
+   "le-W2781040951: Monte Carlo evidence that the ICT-MLE is sensitive to control-list design and to small top-biased nonstrategic error, unlike difference in means; illustrated on three Ahlquist-Mayer-Jackman lists"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W4206416426 [methods] Kowalczyk et al. 2021: Item Count Technique with a Continuous or Count Control Variable for Analyzing Sensitive Questions in Surveys (doi 10.1093/jssam/smab043)",
+   "le-W2913366742 [methods] Wolter 2019: A New Version of the Item Count Technique for Asking Sensitive Questions: Testing the Performance of the Person Count Technique (doi 10.12758/mda.2018.04)",
+   "le-W2912589679 [methods] Christofides and Manoli 2019: Item count technique with no floor and ceiling effects (doi 10.1080/03610926.2018.1563165)",
+   "le-W3086924729 [methods] Wu et al. 2020: Poisson item count techniques with noncompliance (doi 10.1002/sim.8736)",
+   "le-W4414058531 [methods] Kotsadam and L\u00f8vgren 2025: Is it Time to Put a Moratorium on List Experiments for Domestic Violence Elicitation? (doi 10.1177/00491241251372542)",
+   "le-W3006465765 [methods] Trisandhya et al. 2020: Application of item sum technique for estimating quantitative sensitive mean on successive moves using auxiliary information (doi 10.1080/03610918.2020.1722839)"
+  ],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.no_liars",
+   "A.truthful_reports",
+   "E.composition"
+  ],
+  "detail": {
+   "estimand": "LQ.subgroup_prevalence",
+   "dimensions": [
+    "liars",
+    "response_error"
+   ],
+   "cells": [
+    {
+     "liars": "LA.ceiling_floor_liars_only",
+     "response_error": "LA.error_model_known_form"
+    }
+   ],
+   "aim_first": [
+    {
+     "liars": "LA.ceiling_floor_liars_only",
+     "response_error": "LA.error_model_known_form"
+    }
+   ],
+   "made_alone": {
+    "liars": {
+     "LA.ceiling_floor_liars_only": [
+      "Blair and Imai 2012"
+     ]
+    },
+    "response_error": {
+     "LA.error_model_known_form": [
+      "Ahlquist 2017"
+     ]
+    }
+   }
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F2|design|LD.combined_indirect|LQ.coefficients|control_model=none",
+  "rule": "F2 design transfer",
+  "gap": "Coefficients of a model for the sensitive trait given covariates for list combined with another indirect method under model for the control count at dropped",
+  "score": 1.6,
+  "decision": "open",
+  "anchors": [
+   "le-W2300531665: Newton-Raphson ML with explicit variance for list experiments, flexible multinomial/ordinal control-count models and dependence of control count on the sensitive trait, applied to buying stolen goods",
+   "le-W7241984361: Bayesian saturated (multinomial) and parsimonious (proportional-odds) models for single and double list experiments, with simulations and a double-list abortion application"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2094397907 [core] Imai 2011: Multivariate Regression Analysis for the Item Count Technique (doi 10.1198/jasa.2011.ap10415)",
+   "le-W1935171624 [core] Rosenfeld et al. 2015: An Empirical Validation Study of Popular Survey Methodologies for Sensitive Questions (doi 10.1111/ajps.12205)",
+   "le-W2097414408 [core] Blair et al. 2014: Comparing and Combining List and Endorsement Experiments: Evidence from Afghanistan (doi 10.1111/ajps.12086)",
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W1995820841 [methods] Ahart and Sackett 2004: A New Method of Examining Relationships between Individual Difference Measures and Sensitive Behavior Criteria: Evaluating the Unmatched Count Technique (doi 10.1177/1094428103259557)",
+   "le-W4220922462 [methods] Ibbett et al. 2022: Experimental validation of specialized questioning techniques in conservation (doi 10.1111/cobi.13908)",
+   "le-W2792748738 [methods] Kuhn and Vivyan 2018: Reducing Turnout Misreporting in Online Surveys (doi 10.1093/poq/nfy017)",
+   "le-W3006465765 [methods] Trisandhya et al. 2020: Application of item sum technique for estimating quantitative sensitive mean on successive moves using auxiliary information (doi 10.1080/03610918.2020.1722839)"
+  ],
+  "data": [],
+  "broad_terms": [
+   "E.association",
+   "MEAS.sensitive",
+   "S.experiment"
+  ],
+  "detail": {
+   "design": "LD.combined_indirect",
+   "estimand": "LQ.coefficients",
+   "cell": {
+    "control_model": "none"
+   },
+   "from_results": [
+    "Kuha and Jackson 2013",
+    "Rendall et al. 2026"
+   ]
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F2|design|LD.repeated|LQ.coefficients|control_model=none",
+  "rule": "F2 design transfer",
+  "gap": "Coefficients of a model for the sensitive trait given covariates for repeated or panel list under model for the control count at dropped",
+  "score": 1.6,
+  "decision": "open",
+  "anchors": [
+   "le-W2300531665: Newton-Raphson ML with explicit variance for list experiments, flexible multinomial/ordinal control-count models and dependence of control count on the sensitive trait, applied to buying stolen goods",
+   "le-W7241984361: Bayesian saturated (multinomial) and parsimonious (proportional-odds) models for single and double list experiments, with simulations and a double-list abortion application"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2139737507 [core] Glynn 2013: What Can We Learn with Statistical Truth Serum? (doi 10.1093/poq/nfs070)",
+   "le-W2061295882 [core] Imai et al. 2015: Using the Predicted Responses from List Experiments as Explanatory Variables in Regression Models (doi 10.1093/pan/mpu017)",
+   "le-W4415784245 [methods] Wollum et al. 2025: Evaluating a double list experiment to measure the population proportion of people who have attempted a self-managed abortion in the United States: analysis of a nationally representative cross-sectional survey in 2017 (doi 10.1093/ajeadv/uuaf019)",
+   "le-W7172453431 [methods] Colomb 2026: Social Desirability Bias in Survey Measures of Sexual Identity and Attitudes Toward Homosexuality: Evidence from Double List Experiments in France (doi 10.1257/rct.19293)",
+   "le-W3004397529 [applied] Clemmow et al. 2020: The Base Rate Study: Developing Base Rates for Risk Factors and Indicators for Engagement in Violent Extremism (doi 10.1111/1556-4029.14282)",
+   "le-W3109825117 [applied] Ver\u00edssimo et al. 2020: Influencing consumer demand is vital for tackling the illegal wildlife trade (doi 10.1002/pan3.10171)",
+   "le-W3204109641 [applied] Hale 2021: Authoritarian Rallying as Reputational Cascade? Evidence from Putin\u2019s Popularity Surge after Crimea (doi 10.1017/s0003055421001052)",
+   "le-W2062471211 [applied] Com\u0219a and Postelnicu 2012: Measuring Social Desirability Effects on Self-Reported Turnout Using the Item Count Technique (doi 10.1093/ijpor/eds019)"
+  ],
+  "data": [],
+  "broad_terms": [
+   "E.association",
+   "MEAS.sensitive",
+   "S.experiment",
+   "S.latent"
+  ],
+  "detail": {
+   "design": "LD.repeated",
+   "estimand": "LQ.coefficients",
+   "cell": {
+    "control_model": "none"
+   },
+   "from_results": [
+    "Kuha and Jackson 2013",
+    "Rendall et al. 2026"
+   ]
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F2|estimand|LD.standard|LQ.joint_prevalence|control_model=none",
+  "rule": "F2 estimand transfer",
+  "gap": "Joint distribution of several sensitive traits for standard (single) list under model for the control count at dropped",
+  "score": 1.6,
+  "decision": "open",
+  "anchors": [
+   "le-W2300531665: Newton-Raphson ML with explicit variance for list experiments, flexible multinomial/ordinal control-count models and dependence of control count on the sensitive trait, applied to buying stolen goods",
+   "le-W7241984361: Bayesian saturated (multinomial) and parsimonious (proportional-odds) models for single and double list experiments, with simulations and a double-list abortion application"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2139737507 [core] Glynn 2013: What Can We Learn with Statistical Truth Serum? (doi 10.1093/poq/nfs070)",
+   "le-W2094397907 [core] Imai 2011: Multivariate Regression Analysis for the Item Count Technique (doi 10.1198/jasa.2011.ap10415)",
+   "le-W1935171624 [core] Rosenfeld et al. 2015: An Empirical Validation Study of Popular Survey Methodologies for Sensitive Questions (doi 10.1111/ajps.12205)",
+   "le-W2156695888 [core] Tsuchiya et al. 2007: A Study of the Properties of the Item Count Technique (doi 10.1093/poq/nfm012)",
+   "le-W1578577168 [core] Droitcour et al. 2004: The Item Count Technique as a Method of Indirect Questioning: A Review of Its Development and a Case Study Application (doi 10.1002/9781118150382.ch11)",
+   "le-W2061295882 [core] Imai et al. 2015: Using the Predicted Responses from List Experiments as Explanatory Variables in Regression Models (doi 10.1093/pan/mpu017)",
+   "le-W2808953812 [core] Trappmann et al. 2013: Item Sum: A New Technique for Asking Quantitative Sensitive Questions (doi 10.1093/jssam/smt019)",
+   "le-W2946312248 [core] Blair et al. 2019: List Experiments with Measurement Error (doi 10.1017/pan.2018.56)"
+  ],
+  "data": [
+   "le-W4414208267 L1 (count_table, 10.3390/math13182973)",
+   "le-W7223667245 L1 (microdata, OSF data and reproduction package (per the paper))"
+  ],
+  "broad_terms": [
+   "E.distribution",
+   "MEAS.sensitive",
+   "S.experiment"
+  ],
+  "detail": {
+   "design": "LD.standard",
+   "estimand": "LQ.joint_prevalence",
+   "cell": {
+    "control_model": "none"
+   },
+   "from_results": [
+    "Kuha and Jackson 2013",
+    "Rendall et al. 2026"
+   ]
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F2|estimand|LD.standard|LQ.trait_as_predictor|control_model=none",
+  "rule": "F2 estimand transfer",
+  "gap": "Effect of the latent sensitive trait on another outcome for standard (single) list under model for the control count at dropped",
+  "score": 1.6,
+  "decision": "open",
+  "anchors": [
+   "le-W2300531665: Newton-Raphson ML with explicit variance for list experiments, flexible multinomial/ordinal control-count models and dependence of control count on the sensitive trait, applied to buying stolen goods",
+   "le-W7241984361: Bayesian saturated (multinomial) and parsimonious (proportional-odds) models for single and double list experiments, with simulations and a double-list abortion application"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2139737507 [core] Glynn 2013: What Can We Learn with Statistical Truth Serum? (doi 10.1093/poq/nfs070)",
+   "le-W2094397907 [core] Imai 2011: Multivariate Regression Analysis for the Item Count Technique (doi 10.1198/jasa.2011.ap10415)",
+   "le-W1935171624 [core] Rosenfeld et al. 2015: An Empirical Validation Study of Popular Survey Methodologies for Sensitive Questions (doi 10.1111/ajps.12205)",
+   "le-W2156695888 [core] Tsuchiya et al. 2007: A Study of the Properties of the Item Count Technique (doi 10.1093/poq/nfm012)",
+   "le-W1578577168 [core] Droitcour et al. 2004: The Item Count Technique as a Method of Indirect Questioning: A Review of Its Development and a Case Study Application (doi 10.1002/9781118150382.ch11)",
+   "le-W2061295882 [core] Imai et al. 2015: Using the Predicted Responses from List Experiments as Explanatory Variables in Regression Models (doi 10.1093/pan/mpu017)",
+   "le-W2808953812 [core] Trappmann et al. 2013: Item Sum: A New Technique for Asking Quantitative Sensitive Questions (doi 10.1093/jssam/smt019)",
+   "le-W2946312248 [core] Blair et al. 2019: List Experiments with Measurement Error (doi 10.1017/pan.2018.56)"
+  ],
+  "data": [
+   "le-W4414208267 L1 (count_table, 10.3390/math13182973)",
+   "le-W7223667245 L1 (microdata, OSF data and reproduction package (per the paper))"
+  ],
+  "broad_terms": [
+   "E.association",
+   "MEAS.sensitive",
+   "S.experiment"
+  ],
+  "detail": {
+   "design": "LD.standard",
+   "estimand": "LQ.trait_as_predictor",
+   "cell": {
+    "control_model": "none"
+   },
+   "from_results": [
+    "Kuha and Jackson 2013",
+    "Rendall et al. 2026"
+   ]
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F2|estimand|LD.standard|LQ.treatment_effect|control_model=none",
+  "rule": "F2 estimand transfer",
+  "gap": "Effect of an outer randomized treatment on the sensitive trait for standard (single) list under model for the control count at dropped",
+  "score": 1.6,
+  "decision": "open",
+  "anchors": [
+   "le-W2300531665: Newton-Raphson ML with explicit variance for list experiments, flexible multinomial/ordinal control-count models and dependence of control count on the sensitive trait, applied to buying stolen goods",
+   "le-W7241984361: Bayesian saturated (multinomial) and parsimonious (proportional-odds) models for single and double list experiments, with simulations and a double-list abortion application"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2139737507 [core] Glynn 2013: What Can We Learn with Statistical Truth Serum? (doi 10.1093/poq/nfs070)",
+   "le-W2094397907 [core] Imai 2011: Multivariate Regression Analysis for the Item Count Technique (doi 10.1198/jasa.2011.ap10415)",
+   "le-W1935171624 [core] Rosenfeld et al. 2015: An Empirical Validation Study of Popular Survey Methodologies for Sensitive Questions (doi 10.1111/ajps.12205)",
+   "le-W2156695888 [core] Tsuchiya et al. 2007: A Study of the Properties of the Item Count Technique (doi 10.1093/poq/nfm012)",
+   "le-W1578577168 [core] Droitcour et al. 2004: The Item Count Technique as a Method of Indirect Questioning: A Review of Its Development and a Case Study Application (doi 10.1002/9781118150382.ch11)",
+   "le-W2061295882 [core] Imai et al. 2015: Using the Predicted Responses from List Experiments as Explanatory Variables in Regression Models (doi 10.1093/pan/mpu017)",
+   "le-W2808953812 [core] Trappmann et al. 2013: Item Sum: A New Technique for Asking Quantitative Sensitive Questions (doi 10.1093/jssam/smt019)",
+   "le-W2946312248 [core] Blair et al. 2019: List Experiments with Measurement Error (doi 10.1017/pan.2018.56)"
+  ],
+  "data": [
+   "le-W4414208267 L1 (count_table, 10.3390/math13182973)",
+   "le-W7223667245 L1 (microdata, OSF data and reproduction package (per the paper))"
+  ],
+  "broad_terms": [
+   "E.treatment_effect",
+   "MEAS.sensitive",
+   "S.experiment"
+  ],
+  "detail": {
+   "design": "LD.standard",
+   "estimand": "LQ.treatment_effect",
+   "cell": {
+    "control_model": "none"
+   },
+   "from_results": [
+    "Kuha and Jackson 2013",
+    "Rendall et al. 2026"
+   ]
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F1|LQ.coefficients|design_effect+liars",
+  "rule": "F1 untried relaxation pair",
+  "gap": "Coefficients of a model for the sensitive trait given covariates: relax design effect (adding the sensitive item changes control answers) and strategic misreporting of the sensitive item under the list together",
+  "score": 1.0,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W4327605330 [methods] Frye et al. 2023: Is Putin\u2019s popularity (still) real? A cautionary note on using list experiments to measure popularity in authoritarian regimes (doi 10.1080/1060586x.2023.2187195)",
+   "le-W4206416426 [methods] Kowalczyk et al. 2021: Item Count Technique with a Continuous or Count Control Variable for Analyzing Sensitive Questions in Surveys (doi 10.1093/jssam/smab043)",
+   "le-W2913366742 [methods] Wolter 2019: A New Version of the Item Count Technique for Asking Sensitive Questions: Testing the Performance of the Person Count Technique (doi 10.12758/mda.2018.04)",
+   "le-W2912589679 [methods] Christofides and Manoli 2019: Item count technique with no floor and ceiling effects (doi 10.1080/03610926.2018.1563165)",
+   "le-W3086924729 [methods] Wu et al. 2020: Poisson item count techniques with noncompliance (doi 10.1002/sim.8736)",
+   "le-W4414058531 [methods] Kotsadam and L\u00f8vgren 2025: Is it Time to Put a Moratorium on List Experiments for Domestic Violence Elicitation? (doi 10.1177/00491241251372542)"
+  ],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.no_design_effect",
+   "A.no_liars",
+   "E.association"
+  ],
+  "detail": {
+   "estimand": "LQ.coefficients",
+   "dimensions": [
+    "design_effect",
+    "liars"
+   ],
+   "cells": [
+    {
+     "design_effect": "LA.monotone_design_effect",
+     "liars": "LA.ceiling_floor_liars_only"
+    }
+   ],
+   "aim_first": [
+    {
+     "design_effect": "LA.monotone_design_effect",
+     "liars": "LA.ceiling_floor_liars_only"
+    }
+   ],
+   "made_alone": {
+    "design_effect": {
+     "LA.monotone_design_effect": [
+      "Blair and Imai 2012"
+     ]
+    },
+    "liars": {
+     "LA.ceiling_floor_liars_only": [
+      "Blair and Imai 2012"
+     ]
+    }
+   }
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F1|LQ.subgroup_prevalence|design_effect+liars",
+  "rule": "F1 untried relaxation pair",
+  "gap": "Prevalence in subgroups or small areas: relax design effect (adding the sensitive item changes control answers) and strategic misreporting of the sensitive item under the list together",
+  "score": 1.0,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W4327605330 [methods] Frye et al. 2023: Is Putin\u2019s popularity (still) real? A cautionary note on using list experiments to measure popularity in authoritarian regimes (doi 10.1080/1060586x.2023.2187195)",
+   "le-W4206416426 [methods] Kowalczyk et al. 2021: Item Count Technique with a Continuous or Count Control Variable for Analyzing Sensitive Questions in Surveys (doi 10.1093/jssam/smab043)",
+   "le-W2913366742 [methods] Wolter 2019: A New Version of the Item Count Technique for Asking Sensitive Questions: Testing the Performance of the Person Count Technique (doi 10.12758/mda.2018.04)",
+   "le-W2912589679 [methods] Christofides and Manoli 2019: Item count technique with no floor and ceiling effects (doi 10.1080/03610926.2018.1563165)",
+   "le-W3086924729 [methods] Wu et al. 2020: Poisson item count techniques with noncompliance (doi 10.1002/sim.8736)",
+   "le-W4414058531 [methods] Kotsadam and L\u00f8vgren 2025: Is it Time to Put a Moratorium on List Experiments for Domestic Violence Elicitation? (doi 10.1177/00491241251372542)"
+  ],
+  "data": [
+   "le-W2092564267 L1 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2092564267 L2 (count_table, Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm)",
+   "le-W2888221931 L1 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W2888221931 L2 (microdata, LISS data archive (https://www.dataarchive.lissdata.nl/study_units/view/543); replication materials on the journal website)",
+   "le-W3156234285 L1 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W3156234285 L2 (microdata, 10.7910/DVN/W90Q7B)",
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.no_design_effect",
+   "A.no_liars",
+   "E.composition"
+  ],
+  "detail": {
+   "estimand": "LQ.subgroup_prevalence",
+   "dimensions": [
+    "design_effect",
+    "liars"
+   ],
+   "cells": [
+    {
+     "design_effect": "LA.monotone_design_effect",
+     "liars": "LA.ceiling_floor_liars_only"
+    }
+   ],
+   "aim_first": [
+    {
+     "design_effect": "LA.monotone_design_effect",
+     "liars": "LA.ceiling_floor_liars_only"
+    }
+   ],
+   "made_alone": {
+    "design_effect": {
+     "LA.monotone_design_effect": [
+      "Blair and Imai 2012"
+     ]
+    },
+    "liars": {
+     "LA.ceiling_floor_liars_only": [
+      "Blair and Imai 2012"
+     ]
+    }
+   }
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F2|design|LD.combined_indirect|LQ.coefficients|design_effect=LA.monotone_design_effect",
+  "rule": "F2 design transfer",
+  "gap": "Coefficients of a model for the sensitive trait given covariates for list combined with another indirect method under design effect (adding the sensitive item changes control answers) at Design effect of known sign",
+  "score": 0.8,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2094397907 [core] Imai 2011: Multivariate Regression Analysis for the Item Count Technique (doi 10.1198/jasa.2011.ap10415)",
+   "le-W1935171624 [core] Rosenfeld et al. 2015: An Empirical Validation Study of Popular Survey Methodologies for Sensitive Questions (doi 10.1111/ajps.12205)",
+   "le-W2097414408 [core] Blair et al. 2014: Comparing and Combining List and Endorsement Experiments: Evidence from Afghanistan (doi 10.1111/ajps.12086)",
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W1995820841 [methods] Ahart and Sackett 2004: A New Method of Examining Relationships between Individual Difference Measures and Sensitive Behavior Criteria: Evaluating the Unmatched Count Technique (doi 10.1177/1094428103259557)",
+   "le-W4327605330 [methods] Frye et al. 2023: Is Putin\u2019s popularity (still) real? A cautionary note on using list experiments to measure popularity in authoritarian regimes (doi 10.1080/1060586x.2023.2187195)",
+   "le-W4220922462 [methods] Ibbett et al. 2022: Experimental validation of specialized questioning techniques in conservation (doi 10.1111/cobi.13908)"
+  ],
+  "data": [],
+  "broad_terms": [
+   "A.no_design_effect",
+   "E.association",
+   "MEAS.sensitive",
+   "S.experiment"
+  ],
+  "detail": {
+   "design": "LD.combined_indirect",
+   "estimand": "LQ.coefficients",
+   "cell": {
+    "design_effect": "LA.monotone_design_effect"
+   },
+   "from_results": [
+    "Blair and Imai 2012"
+   ]
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F2|design|LD.combined_indirect|LQ.coefficients|liars=LA.ceiling_floor_liars_only",
+  "rule": "F2 design transfer",
+  "gap": "Coefficients of a model for the sensitive trait given covariates for list combined with another indirect method under strategic misreporting of the sensitive item under the list at Liars only at the ceiling or floor",
+  "score": 0.8,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2094397907 [core] Imai 2011: Multivariate Regression Analysis for the Item Count Technique (doi 10.1198/jasa.2011.ap10415)",
+   "le-W1935171624 [core] Rosenfeld et al. 2015: An Empirical Validation Study of Popular Survey Methodologies for Sensitive Questions (doi 10.1111/ajps.12205)",
+   "le-W2097414408 [core] Blair et al. 2014: Comparing and Combining List and Endorsement Experiments: Evidence from Afghanistan (doi 10.1111/ajps.12086)",
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W1995820841 [methods] Ahart and Sackett 2004: A New Method of Examining Relationships between Individual Difference Measures and Sensitive Behavior Criteria: Evaluating the Unmatched Count Technique (doi 10.1177/1094428103259557)",
+   "le-W4220922462 [methods] Ibbett et al. 2022: Experimental validation of specialized questioning techniques in conservation (doi 10.1111/cobi.13908)",
+   "le-W2792748738 [methods] Kuhn and Vivyan 2018: Reducing Turnout Misreporting in Online Surveys (doi 10.1093/poq/nfy017)"
+  ],
+  "data": [],
+  "broad_terms": [
+   "A.no_liars",
+   "E.association",
+   "MEAS.sensitive",
+   "S.experiment"
+  ],
+  "detail": {
+   "design": "LD.combined_indirect",
+   "estimand": "LQ.coefficients",
+   "cell": {
+    "liars": "LA.ceiling_floor_liars_only"
+   },
+   "from_results": [
+    "Blair and Imai 2012"
+   ]
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F2|design|LD.combined_indirect|LQ.misreport_rate|liars=LA.ceiling_floor_liars_only",
+  "rule": "F2 design transfer",
+  "gap": "Share of liars or size of the design effect for list combined with another indirect method under strategic misreporting of the sensitive item under the list at Liars only at the ceiling or floor",
+  "score": 0.8,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists"
+  ],
+  "related_read": [
+   "le-W4414208267"
+  ],
+  "read_next": [
+   "le-W2094397907 [core] Imai 2011: Multivariate Regression Analysis for the Item Count Technique (doi 10.1198/jasa.2011.ap10415)",
+   "le-W1935171624 [core] Rosenfeld et al. 2015: An Empirical Validation Study of Popular Survey Methodologies for Sensitive Questions (doi 10.1111/ajps.12205)",
+   "le-W2097414408 [core] Blair et al. 2014: Comparing and Combining List and Endorsement Experiments: Evidence from Afghanistan (doi 10.1111/ajps.12086)",
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W1995820841 [methods] Ahart and Sackett 2004: A New Method of Examining Relationships between Individual Difference Measures and Sensitive Behavior Criteria: Evaluating the Unmatched Count Technique (doi 10.1177/1094428103259557)",
+   "le-W4220922462 [methods] Ibbett et al. 2022: Experimental validation of specialized questioning techniques in conservation (doi 10.1111/cobi.13908)",
+   "le-W2792748738 [methods] Kuhn and Vivyan 2018: Reducing Turnout Misreporting in Online Surveys (doi 10.1093/poq/nfy017)"
+  ],
+  "data": [],
+  "broad_terms": [
+   "A.no_liars",
+   "E.parameter",
+   "MEAS.sensitive",
+   "S.experiment"
+  ],
+  "detail": {
+   "design": "LD.combined_indirect",
+   "estimand": "LQ.misreport_rate",
+   "cell": {
+    "liars": "LA.ceiling_floor_liars_only"
+   },
+   "from_results": [
+    "Blair and Imai 2012"
+   ]
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F2|design|LD.combined_indirect|LQ.misreport_rate|liars=LA.one_sided_liars",
+  "rule": "F2 design transfer",
+  "gap": "Share of liars or size of the design effect for list combined with another indirect method under strategic misreporting of the sensitive item under the list at One-sided misreporting (concealment only)",
+  "score": 0.8,
+  "decision": "open",
+  "anchors": [
+   "le-W4414208267: Variant Poisson item count technique: two-group triangular-model design with a Poisson count item, EM likelihood estimation of prevalence and non-compliance rate, and an application to drug use among Chinese high school students"
+  ],
+  "related_read": [
+   "le-W2092564267"
+  ],
+  "read_next": [
+   "le-W2094397907 [core] Imai 2011: Multivariate Regression Analysis for the Item Count Technique (doi 10.1198/jasa.2011.ap10415)",
+   "le-W1935171624 [core] Rosenfeld et al. 2015: An Empirical Validation Study of Popular Survey Methodologies for Sensitive Questions (doi 10.1111/ajps.12205)",
+   "le-W2097414408 [core] Blair et al. 2014: Comparing and Combining List and Endorsement Experiments: Evidence from Afghanistan (doi 10.1111/ajps.12086)",
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W1995820841 [methods] Ahart and Sackett 2004: A New Method of Examining Relationships between Individual Difference Measures and Sensitive Behavior Criteria: Evaluating the Unmatched Count Technique (doi 10.1177/1094428103259557)",
+   "le-W4220922462 [methods] Ibbett et al. 2022: Experimental validation of specialized questioning techniques in conservation (doi 10.1111/cobi.13908)",
+   "le-W2792748738 [methods] Kuhn and Vivyan 2018: Reducing Turnout Misreporting in Online Surveys (doi 10.1093/poq/nfy017)"
+  ],
+  "data": [],
+  "broad_terms": [
+   "A.no_liars",
+   "E.parameter",
+   "MEAS.sensitive",
+   "S.experiment"
+  ],
+  "detail": {
+   "design": "LD.combined_indirect",
+   "estimand": "LQ.misreport_rate",
+   "cell": {
+    "liars": "LA.one_sided_liars"
+   },
+   "from_results": [
+    "Tang et al. 2025"
+   ]
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F2|design|LD.combined_indirect|LQ.prevalence|design_effect=LA.monotone_design_effect",
+  "rule": "F2 design transfer",
+  "gap": "Population prevalence of the sensitive trait for list combined with another indirect method under design effect (adding the sensitive item changes control answers) at Design effect of known sign",
+  "score": 0.8,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2094397907 [core] Imai 2011: Multivariate Regression Analysis for the Item Count Technique (doi 10.1198/jasa.2011.ap10415)",
+   "le-W1935171624 [core] Rosenfeld et al. 2015: An Empirical Validation Study of Popular Survey Methodologies for Sensitive Questions (doi 10.1111/ajps.12205)",
+   "le-W2097414408 [core] Blair et al. 2014: Comparing and Combining List and Endorsement Experiments: Evidence from Afghanistan (doi 10.1111/ajps.12086)",
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W1995820841 [methods] Ahart and Sackett 2004: A New Method of Examining Relationships between Individual Difference Measures and Sensitive Behavior Criteria: Evaluating the Unmatched Count Technique (doi 10.1177/1094428103259557)",
+   "le-W4327605330 [methods] Frye et al. 2023: Is Putin\u2019s popularity (still) real? A cautionary note on using list experiments to measure popularity in authoritarian regimes (doi 10.1080/1060586x.2023.2187195)",
+   "le-W4220922462 [methods] Ibbett et al. 2022: Experimental validation of specialized questioning techniques in conservation (doi 10.1111/cobi.13908)"
+  ],
+  "data": [],
+  "broad_terms": [
+   "A.no_design_effect",
+   "E.composition",
+   "MEAS.sensitive",
+   "S.experiment"
+  ],
+  "detail": {
+   "design": "LD.combined_indirect",
+   "estimand": "LQ.prevalence",
+   "cell": {
+    "design_effect": "LA.monotone_design_effect"
+   },
+   "from_results": [
+    "Blair and Imai 2012"
+   ]
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F2|design|LD.combined_indirect|LQ.prevalence|liars=LA.ceiling_floor_liars_only",
+  "rule": "F2 design transfer",
+  "gap": "Population prevalence of the sensitive trait for list combined with another indirect method under strategic misreporting of the sensitive item under the list at Liars only at the ceiling or floor",
+  "score": 0.8,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists"
+  ],
+  "related_read": [
+   "le-W2913316735",
+   "le-W4407558319",
+   "le-W4414208267"
+  ],
+  "read_next": [
+   "le-W2094397907 [core] Imai 2011: Multivariate Regression Analysis for the Item Count Technique (doi 10.1198/jasa.2011.ap10415)",
+   "le-W1935171624 [core] Rosenfeld et al. 2015: An Empirical Validation Study of Popular Survey Methodologies for Sensitive Questions (doi 10.1111/ajps.12205)",
+   "le-W2097414408 [core] Blair et al. 2014: Comparing and Combining List and Endorsement Experiments: Evidence from Afghanistan (doi 10.1111/ajps.12086)",
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W1995820841 [methods] Ahart and Sackett 2004: A New Method of Examining Relationships between Individual Difference Measures and Sensitive Behavior Criteria: Evaluating the Unmatched Count Technique (doi 10.1177/1094428103259557)",
+   "le-W4220922462 [methods] Ibbett et al. 2022: Experimental validation of specialized questioning techniques in conservation (doi 10.1111/cobi.13908)",
+   "le-W2792748738 [methods] Kuhn and Vivyan 2018: Reducing Turnout Misreporting in Online Surveys (doi 10.1093/poq/nfy017)"
+  ],
+  "data": [],
+  "broad_terms": [
+   "A.no_liars",
+   "E.composition",
+   "MEAS.sensitive",
+   "S.experiment"
+  ],
+  "detail": {
+   "design": "LD.combined_indirect",
+   "estimand": "LQ.prevalence",
+   "cell": {
+    "liars": "LA.ceiling_floor_liars_only"
+   },
+   "from_results": [
+    "Blair and Imai 2012"
+   ]
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F2|design|LD.combined_indirect|LQ.prevalence|liars=LA.one_sided_liars",
+  "rule": "F2 design transfer",
+  "gap": "Population prevalence of the sensitive trait for list combined with another indirect method under strategic misreporting of the sensitive item under the list at One-sided misreporting (concealment only)",
+  "score": 0.8,
+  "decision": "open",
+  "anchors": [
+   "le-W4414208267: Variant Poisson item count technique: two-group triangular-model design with a Poisson count item, EM likelihood estimation of prevalence and non-compliance rate, and an application to drug use among Chinese high school students"
+  ],
+  "related_read": [
+   "le-W2092564267",
+   "le-W2913316735",
+   "le-W4407558319"
+  ],
+  "read_next": [
+   "le-W2094397907 [core] Imai 2011: Multivariate Regression Analysis for the Item Count Technique (doi 10.1198/jasa.2011.ap10415)",
+   "le-W1935171624 [core] Rosenfeld et al. 2015: An Empirical Validation Study of Popular Survey Methodologies for Sensitive Questions (doi 10.1111/ajps.12205)",
+   "le-W2097414408 [core] Blair et al. 2014: Comparing and Combining List and Endorsement Experiments: Evidence from Afghanistan (doi 10.1111/ajps.12086)",
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W1995820841 [methods] Ahart and Sackett 2004: A New Method of Examining Relationships between Individual Difference Measures and Sensitive Behavior Criteria: Evaluating the Unmatched Count Technique (doi 10.1177/1094428103259557)",
+   "le-W4220922462 [methods] Ibbett et al. 2022: Experimental validation of specialized questioning techniques in conservation (doi 10.1111/cobi.13908)",
+   "le-W2792748738 [methods] Kuhn and Vivyan 2018: Reducing Turnout Misreporting in Online Surveys (doi 10.1093/poq/nfy017)"
+  ],
+  "data": [],
+  "broad_terms": [
+   "A.no_liars",
+   "E.composition",
+   "MEAS.sensitive",
+   "S.experiment"
+  ],
+  "detail": {
+   "design": "LD.combined_indirect",
+   "estimand": "LQ.prevalence",
+   "cell": {
+    "liars": "LA.one_sided_liars"
+   },
+   "from_results": [
+    "Tang et al. 2025"
+   ]
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F2|design|LD.combined_indirect|LQ.prevalence|response_error=LA.error_model_known_form",
+  "rule": "F2 design transfer",
+  "gap": "Population prevalence of the sensitive trait for list combined with another indirect method under nonstrategic error in the reported count at Nonstrategic error of a known form (top-biased or uniform)",
+  "score": 0.8,
+  "decision": "open",
+  "anchors": [
+   "le-W2781040951: Monte Carlo evidence that the ICT-MLE is sensitive to control-list design and to small top-biased nonstrategic error, unlike difference in means; illustrated on three Ahlquist-Mayer-Jackman lists"
+  ],
+  "related_read": [
+   "le-W3156234285"
+  ],
+  "read_next": [
+   "le-W2094397907 [core] Imai 2011: Multivariate Regression Analysis for the Item Count Technique (doi 10.1198/jasa.2011.ap10415)",
+   "le-W1935171624 [core] Rosenfeld et al. 2015: An Empirical Validation Study of Popular Survey Methodologies for Sensitive Questions (doi 10.1111/ajps.12205)",
+   "le-W2097414408 [core] Blair et al. 2014: Comparing and Combining List and Endorsement Experiments: Evidence from Afghanistan (doi 10.1111/ajps.12086)",
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W1995820841 [methods] Ahart and Sackett 2004: A New Method of Examining Relationships between Individual Difference Measures and Sensitive Behavior Criteria: Evaluating the Unmatched Count Technique (doi 10.1177/1094428103259557)",
+   "le-W4220922462 [methods] Ibbett et al. 2022: Experimental validation of specialized questioning techniques in conservation (doi 10.1111/cobi.13908)",
+   "le-W2792748738 [methods] Kuhn and Vivyan 2018: Reducing Turnout Misreporting in Online Surveys (doi 10.1093/poq/nfy017)",
+   "le-W3006465765 [methods] Trisandhya et al. 2020: Application of item sum technique for estimating quantitative sensitive mean on successive moves using auxiliary information (doi 10.1080/03610918.2020.1722839)"
+  ],
+  "data": [],
+  "broad_terms": [
+   "A.truthful_reports",
+   "E.composition",
+   "MEAS.sensitive",
+   "S.experiment"
+  ],
+  "detail": {
+   "design": "LD.combined_indirect",
+   "estimand": "LQ.prevalence",
+   "cell": {
+    "response_error": "LA.error_model_known_form"
+   },
+   "from_results": [
+    "Ahlquist 2017"
+   ]
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F2|design|LD.combined_indirect|LQ.prevalence|response_error=none",
+  "rule": "F2 design transfer",
+  "gap": "Population prevalence of the sensitive trait for list combined with another indirect method under nonstrategic error in the reported count at dropped",
+  "score": 0.8,
+  "decision": "open",
+  "anchors": [
+   "le-W3156234285: Partition validation of two turnout list experiments against official records shows nonstrategic misreporting that makes the list less accurate than the direct question"
+  ],
+  "related_read": [
+   "le-W2781040951"
+  ],
+  "read_next": [
+   "le-W2094397907 [core] Imai 2011: Multivariate Regression Analysis for the Item Count Technique (doi 10.1198/jasa.2011.ap10415)",
+   "le-W1935171624 [core] Rosenfeld et al. 2015: An Empirical Validation Study of Popular Survey Methodologies for Sensitive Questions (doi 10.1111/ajps.12205)",
+   "le-W2097414408 [core] Blair et al. 2014: Comparing and Combining List and Endorsement Experiments: Evidence from Afghanistan (doi 10.1111/ajps.12086)",
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W1995820841 [methods] Ahart and Sackett 2004: A New Method of Examining Relationships between Individual Difference Measures and Sensitive Behavior Criteria: Evaluating the Unmatched Count Technique (doi 10.1177/1094428103259557)",
+   "le-W4220922462 [methods] Ibbett et al. 2022: Experimental validation of specialized questioning techniques in conservation (doi 10.1111/cobi.13908)",
+   "le-W2792748738 [methods] Kuhn and Vivyan 2018: Reducing Turnout Misreporting in Online Surveys (doi 10.1093/poq/nfy017)",
+   "le-W3006465765 [methods] Trisandhya et al. 2020: Application of item sum technique for estimating quantitative sensitive mean on successive moves using auxiliary information (doi 10.1080/03610918.2020.1722839)"
+  ],
+  "data": [],
+  "broad_terms": [
+   "A.truthful_reports",
+   "E.composition",
+   "MEAS.sensitive",
+   "S.experiment"
+  ],
+  "detail": {
+   "design": "LD.combined_indirect",
+   "estimand": "LQ.prevalence",
+   "cell": {
+    "response_error": "none"
+   },
+   "from_results": [
+    "Kuhn and Vivyan 2021"
+   ]
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F2|design|LD.combined_indirect|LQ.prevalence|sampling=LA.known_design",
+  "rule": "F2 design transfer",
+  "gap": "Population prevalence of the sensitive trait for list combined with another indirect method under sampling and dependence at Complex design with known weights and clusters",
+  "score": 0.8,
+  "decision": "open",
+  "anchors": [
+   "le-W4363676797: Using known population means of some non-key items to cut variance, and the control arm, in single and double lists under general probability sampling"
+  ],
+  "related_read": [
+   "le-W2913316735",
+   "le-W4294691826"
+  ],
+  "read_next": [
+   "le-W2094397907 [core] Imai 2011: Multivariate Regression Analysis for the Item Count Technique (doi 10.1198/jasa.2011.ap10415)",
+   "le-W1935171624 [core] Rosenfeld et al. 2015: An Empirical Validation Study of Popular Survey Methodologies for Sensitive Questions (doi 10.1111/ajps.12205)",
+   "le-W2097414408 [core] Blair et al. 2014: Comparing and Combining List and Endorsement Experiments: Evidence from Afghanistan (doi 10.1111/ajps.12086)",
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W1995820841 [methods] Ahart and Sackett 2004: A New Method of Examining Relationships between Individual Difference Measures and Sensitive Behavior Criteria: Evaluating the Unmatched Count Technique (doi 10.1177/1094428103259557)",
+   "le-W4220922462 [methods] Ibbett et al. 2022: Experimental validation of specialized questioning techniques in conservation (doi 10.1111/cobi.13908)",
+   "le-W2792748738 [methods] Kuhn and Vivyan 2018: Reducing Turnout Misreporting in Online Surveys (doi 10.1093/poq/nfy017)",
+   "le-W3006465765 [methods] Trisandhya et al. 2020: Application of item sum technique for estimating quantitative sensitive mean on successive moves using auxiliary information (doi 10.1080/03610918.2020.1722839)"
+  ],
+  "data": [],
+  "broad_terms": [
+   "A.srs",
+   "E.composition",
+   "MEAS.sensitive",
+   "S.experiment"
+  ],
+  "detail": {
+   "design": "LD.combined_indirect",
+   "estimand": "LQ.prevalence",
+   "cell": {
+    "sampling": "LA.known_design"
+   },
+   "from_results": [
+    "Quatember 2023"
+   ]
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F2|design|LD.combined_indirect|LQ.subgroup_prevalence|control_model=none",
+  "rule": "F2 design transfer",
+  "gap": "Prevalence in subgroups or small areas for list combined with another indirect method under model for the control count at dropped",
+  "score": 0.8,
+  "decision": "open",
+  "anchors": [
+   "le-W7241984361: Bayesian saturated (multinomial) and parsimonious (proportional-odds) models for single and double list experiments, with simulations and a double-list abortion application"
+  ],
+  "related_read": [
+   "le-W2300531665"
+  ],
+  "read_next": [
+   "le-W2094397907 [core] Imai 2011: Multivariate Regression Analysis for the Item Count Technique (doi 10.1198/jasa.2011.ap10415)",
+   "le-W1935171624 [core] Rosenfeld et al. 2015: An Empirical Validation Study of Popular Survey Methodologies for Sensitive Questions (doi 10.1111/ajps.12205)",
+   "le-W2097414408 [core] Blair et al. 2014: Comparing and Combining List and Endorsement Experiments: Evidence from Afghanistan (doi 10.1111/ajps.12086)",
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W1995820841 [methods] Ahart and Sackett 2004: A New Method of Examining Relationships between Individual Difference Measures and Sensitive Behavior Criteria: Evaluating the Unmatched Count Technique (doi 10.1177/1094428103259557)",
+   "le-W4220922462 [methods] Ibbett et al. 2022: Experimental validation of specialized questioning techniques in conservation (doi 10.1111/cobi.13908)",
+   "le-W2792748738 [methods] Kuhn and Vivyan 2018: Reducing Turnout Misreporting in Online Surveys (doi 10.1093/poq/nfy017)",
+   "le-W3006465765 [methods] Trisandhya et al. 2020: Application of item sum technique for estimating quantitative sensitive mean on successive moves using auxiliary information (doi 10.1080/03610918.2020.1722839)"
+  ],
+  "data": [],
+  "broad_terms": [
+   "E.composition",
+   "MEAS.sensitive",
+   "S.experiment"
+  ],
+  "detail": {
+   "design": "LD.combined_indirect",
+   "estimand": "LQ.subgroup_prevalence",
+   "cell": {
+    "control_model": "none"
+   },
+   "from_results": [
+    "Rendall et al. 2026"
+   ]
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F2|design|LD.combined_indirect|LQ.subgroup_prevalence|liars=LA.ceiling_floor_liars_only",
+  "rule": "F2 design transfer",
+  "gap": "Prevalence in subgroups or small areas for list combined with another indirect method under strategic misreporting of the sensitive item under the list at Liars only at the ceiling or floor",
+  "score": 0.8,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2094397907 [core] Imai 2011: Multivariate Regression Analysis for the Item Count Technique (doi 10.1198/jasa.2011.ap10415)",
+   "le-W1935171624 [core] Rosenfeld et al. 2015: An Empirical Validation Study of Popular Survey Methodologies for Sensitive Questions (doi 10.1111/ajps.12205)",
+   "le-W2097414408 [core] Blair et al. 2014: Comparing and Combining List and Endorsement Experiments: Evidence from Afghanistan (doi 10.1111/ajps.12086)",
+   "le-W2773298992 [core] Chou et al. 2017: Sensitive Survey Questions with Auxiliary Information (doi 10.1177/0049124117729711)",
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W1995820841 [methods] Ahart and Sackett 2004: A New Method of Examining Relationships between Individual Difference Measures and Sensitive Behavior Criteria: Evaluating the Unmatched Count Technique (doi 10.1177/1094428103259557)",
+   "le-W4220922462 [methods] Ibbett et al. 2022: Experimental validation of specialized questioning techniques in conservation (doi 10.1111/cobi.13908)",
+   "le-W2792748738 [methods] Kuhn and Vivyan 2018: Reducing Turnout Misreporting in Online Surveys (doi 10.1093/poq/nfy017)"
+  ],
+  "data": [],
+  "broad_terms": [
+   "A.no_liars",
+   "E.composition",
+   "MEAS.sensitive",
+   "S.experiment"
+  ],
+  "detail": {
+   "design": "LD.combined_indirect",
+   "estimand": "LQ.subgroup_prevalence",
+   "cell": {
+    "liars": "LA.ceiling_floor_liars_only"
+   },
+   "from_results": [
+    "Blair and Imai 2012"
+   ]
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ },
+ {
+  "key": "F2|design|LD.double_list|LQ.coefficients|design_effect=LA.monotone_design_effect",
+  "rule": "F2 design transfer",
+  "gap": "Coefficients of a model for the sensitive trait given covariates for double list under design effect (adding the sensitive item changes control answers) at Design effect of known sign",
+  "score": 0.8,
+  "decision": "open",
+  "anchors": [
+   "le-W2092564267: Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists"
+  ],
+  "related_read": [],
+  "read_next": [
+   "le-W2139737507 [core] Glynn 2013: What Can We Learn with Statistical Truth Serum? (doi 10.1093/poq/nfs070)",
+   "le-W2944705886 [core] Li 2019: Relaxing the No Liars Assumption in List Experiment Analyses (doi 10.1017/pan.2019.7)",
+   "le-W4327605330 [methods] Frye et al. 2023: Is Putin\u2019s popularity (still) real? A cautionary note on using list experiments to measure popularity in authoritarian regimes (doi 10.1080/1060586x.2023.2187195)",
+   "le-W2517176730 [methods] Hadji et al. 2016: Assessing the Prevalence of Publication Misconduct among Iranian Authors Using a Double List Experiment.",
+   "le-W3086924729 [methods] Wu et al. 2020: Poisson item count techniques with noncompliance (doi 10.1002/sim.8736)",
+   "le-W4411975508 [methods] Acostamadiedo 2025: Are Estimates of Irregular Migration Intentions Biased? Evidence from a Double List Experiment in Ethiopia (doi 10.1177/01979183251352443)",
+   "le-W4414058531 [methods] Kotsadam and L\u00f8vgren 2025: Is it Time to Put a Moratorium on List Experiments for Domestic Violence Elicitation? (doi 10.1177/00491241251372542)",
+   "le-W4293234748 [methods] Sajons et al. 2022: Prevalence and potential determinants of unregistered work in Germany Evidence from a double-list experiment (doi 10.1257/rct.9284-1.1)"
+  ],
+  "data": [
+   "le-W4386833686 L1 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4386833686 L2 (microdata, 10.7910/DVN/SUV8DK)",
+   "le-W4407558319 L1 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L2 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L3 (microdata, 10.7910/DVN/CXHUNT)",
+   "le-W4407558319 L4 (microdata, 10.7910/DVN/CXHUNT)"
+  ],
+  "broad_terms": [
+   "A.no_design_effect",
+   "E.association",
+   "MEAS.sensitive",
+   "S.experiment"
+  ],
+  "detail": {
+   "design": "LD.double_list",
+   "estimand": "LQ.coefficients",
+   "cell": {
+    "design_effect": "LA.monotone_design_effect"
+   },
+   "from_results": [
+    "Blair and Imai 2012"
+   ]
+  },
+  "field_read": {
+   "core": "8 of 20",
+   "methods": "29 of 82",
+   "applied": "3 of 650"
+  },
+  "caution": "'Open' means no field record covers it. Read the core and methods papers in read_next before calling it new."
+ }
+]

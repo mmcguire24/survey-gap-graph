@@ -1,0 +1,208 @@
+{
+ "ideas": [
+  {
+   "id": "B1-PRIV",
+   "title": "Newton's inequalities cap the privacy of any list built from independent control items: some interior answer always moves the trait odds by a factor of at least J, so negatively dependent items are necessary, not just helpful, for privacy",
+   "tag": "import",
+   "statement": "Let q be the control-count distribution and r_y = q(y-1)/q(y) for y = 1..J; when the trait is independent of the control count and nobody misreports or shifts, r_y is the factor by which a treated answer y moves the odds that the respondent holds the trait. If the J control items are independent within respondents (q Poisson-binomial, or more generally ultra-log-concave of order J), Newton's inequalities give r_J / r_1 >= J^2, so max_y |log r_y| >= log J, with equality only for J fair-coin items. Lists of dependent items can reach 0 (a flat control distribution). On the privacy frontier with full-disclosure probability max(q(0), q(J)) <= delta, independence costs nothing for J = 3 when delta <= 1/8, but costs 0.33 to 0.66 nats (odds factor 1.4 to 1.9) at every delta in [0.001, 1/16] for J = 4 and 0.38 to 0.65 nats for J = 5. On real data, 5 of the 28 distinct control arms (31 datasets) lie, at 95%, where no independent-item list can be, a design-based proof from the control arm alone that their items are dependent.",
+   "formal": "eps_int(q) := max_{1<=y<=J} |log q(y-1)/q(y)|. Theorem: q = PB(p_1..p_J) => eps_int(q) >= log J, equality iff q = Bin(J,1/2). Proof: ULC_J gives r_{y+1}/r_y >= (y+1)(J-y+1)/(y(J-y)); product over y=1..J-1 is J^2. Frontier: eps*_S(delta) = min{eps_int(q): q in S, max(q0,qJ) <= delta}, S = every law on 0..J (dependent items) (LP + bisection) or PB (multistart SLSQP, grid-checked). J=3: eps*_PB = eps*_dep for delta <= 1/8 (the optimum (d,x,x,d) has polynomial (1+s)(d+(x-d)s+ds^2), real-rooted iff x >= 3d). Audit: reject 'q in PB' when the 95th bootstrap percentile of eps_int(q*) - eps*_PB(delta(q*)) is below 0.",
+   "headlines": [
+    {
+     "value": "log J (odds factor J: 3 for J = 3, 4 for J = 4); attained only by J fair-coin items",
+     "estimand": "minimum over independent-item control lists of the interior privacy loss eps_int = max_y |log q(y-1)/q(y)| (the largest odds factor a treated answer 1..J applies to the trait)",
+     "denominator": "none",
+     "comparator_at_equal_slack": "none: absolute value; for comparison, dependent-item lists reach 0 (flat control distribution), at the cost of boundary exposure 1/(J+1)",
+     "conditional_on": [
+      "control items independent within respondent (Poisson-binomial control count)",
+      "for the odds reading only: NoDesignEffect, NoLiars, NoFalseConfessions and trait independent of the control count"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "all item probabilities p in [0,1]^J, every J >= 2 (proof); numerical check J = 2..8, 100,000 random laws each",
+     "estimator": "identification",
+     "sampling": "population",
+     "sided": "n/a",
+     "scope": "theorem (all J); numerical check on 700,000 random Poisson-binomial laws, smallest ratio eps_int/log J = 1.0034; no datasets",
+     "closed_form_attempt": "closed form found: Newton's inequalities telescoped (proof in NOTES.md, Idea B1-PRIV)",
+     "source_reproduced": "n/a: derived here",
+     "script": "b1/scripts/privacy_newton.py, run b1/results/20261213T200617932973Z-4ae6aa5a (A_theorem_check.json)"
+    },
+    {
+     "value": "J = 4: 0.33 to 0.66 nats (odds factor 1.39 to 1.94); J = 5: 0.38 to 0.65 nats; J = 3: 0 for delta <= 1/8, up to log 3 above",
+     "estimand": "cost of independence on the privacy frontier: eps*_PB(delta) - eps*_dep(delta), the extra interior privacy loss an independent-item list must accept at the same full-disclosure probability delta = max(q(0), q(J)); eps*_dep is the optimum when items may be dependent",
+     "denominator": "none",
+     "comparator_at_equal_slack": "the best dependent-item design at the same boundary exposure delta (eps*_dep(delta), LP)",
+     "conditional_on": [
+      "control items independent within respondent (PB arm of the comparison only)"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "delta on a 40-point log grid in [0.001, 2^-J] plus 0.15, 0.2, 0.3; J in {3, 4, 5}; PB minimum by 40-start SLSQP, checked against a 2.79M-point grid for J = 4 (grid never lower)",
+     "estimator": "identification",
+     "sampling": "population",
+     "sided": "n/a",
+     "scope": "design property, no datasets; J = 3, 4, 5",
+     "closed_form_attempt": "closed form for J = 3 (real-rootedness of (d, x, x, d) iff d <= 1/8, NOTES.md); J >= 4 numerical",
+     "source_reproduced": "n/a: computed here",
+     "script": "b1/scripts/privacy_newton.py run b1/results/20261213T200617932973Z-4ae6aa5a (B_frontiers.json); b1/scripts/frontier_cost.py run b1/results/20261213T202658200085Z-6cdd713b; b1/scripts/frontier_gridcheck.py run b1/results/20261213T202714086074Z-3f917898"
+    },
+    {
+     "value": "5 of 28 distinct control arms (AALL1, AMJ14_2, BIL14, FGMR16_2, RTF10) lie outside the independent-item region at 95%; 8 of 28 at the point estimate",
+     "estimand": "whether the control-count distribution can be produced by J independent items, judged by eps_int(q0) < eps*_PB(max(q0(0), q0(J)))",
+     "denominator": "lists",
+     "comparator_at_equal_slack": "the Poisson-binomial frontier at each arm's own boundary exposure (for all five, delta >= 2^-J, so the threshold is the proved log J)",
+     "conditional_on": [
+      "none on the sensitive item: uses only the control arm"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [
+      "control items independent within respondent"
+     ],
+     "search_bounds": "n/a",
+     "estimator": "plug-in eps_int and delta with multinomial bootstrap (2000 draws); one-sided 95th percentile of the gap",
+     "sampling": "bootstrap",
+     "sided": "one-sided",
+     "scope": "28 of 28 distinct control arms of listdata.datasets() (31 datasets; KCG97, MPY14, AALL pairs share a control arm), all taken, chosen before looking",
+     "closed_form_attempt": "threshold is closed form (log J) whenever delta >= 2^-J; numerical frontier otherwise",
+     "source_reproduced": "n/a: computed here",
+     "script": "b1/scripts/privacy_newton.py run b1/results/20261213T200617932973Z-4ae6aa5a (C_audit.json, D_size.json: largest null rejection rate 1%, mean 0.18%, 200 draws per arm from the PB frontier law)"
+    }
+   ],
+   "known_check": "Closest: Glynn (2013, POQ) advises negatively correlated control items to cut variance and ceiling/floor effects; seed LE.priv3.geometric_optimum (geometric control law is the unconstrained privacy optimum) and LE.priv3.posterior_privacy_known (posterior privacy of list answers is in the item-count literature); Imai (2011) uses the Poisson-binomial as a likelihood. Newton's inequalities / ultra-log-concavity are classical (Newton; Hardy-Littlewood-Polya; Liggett 1997; Pitman 1997). Not found: any bound on list privacy for independent items, or a design-based test of item dependence from the control arm. Searches listed in NOTES.md.",
+   "ademp": {
+    "aims": "Does the bootstrap rule 'eps_int below the Poisson-binomial frontier' falsely flag lists whose items are independent? Counts against: a null rejection rate above 5%.",
+    "data_generating_mechanisms": "For each of the 28 control arms: multinomial samples of the arm's size from the Poisson-binomial law on the frontier at the arm's delta (the least favourable independent-item law, satisfying 'control items independent'); 200 replications. The real-data audit has no DGM. Null with zero effect = these PB laws.",
+    "estimands": "Under the DGM the estimand (is q outside the PB region) is 'no' by construction, computed exactly.",
+    "methods": "Bootstrap rule (400 resamples per replication in the size check, 2000 on real data). Hypotheses evaluated: (1) Theorem 1 (log J bound); (2) J = 3 frontier equality; (3) J >= 4 frontier gap; (4) real arms beating the frontier; (5, dropped) real-rootedness of the point estimate as a test (replaced by B1-SHAPE's LR test).",
+    "performance_measures": "Rejection rate per arm with Monte Carlo SE about 0.7% at 1%; 200 replications suffice to show the rate is far below 5% (largest observed 1%, mean 0.18%)."
+   },
+   "leads": [
+    "Choose control items to hit the dependent frontier (geometric or tent-shaped control law) rather than relying on item independence; item-level design rules that guarantee it (e.g. Guttman-nested or mutually exclusive items).",
+    "With trait-control association the odds factor becomes h1(y-1)/h0(y); bound it under conditional independence given the trait."
+   ],
+   "builds_on": [
+    "LE.priv3.geometric_optimum",
+    "LE.priv3.posterior_privacy_known",
+    "LE.dx4.design_tradeoff",
+    "LE.des3.width_privacy_tradeoff"
+   ]
+  },
+  {
+   "id": "B1-SHAPE",
+   "title": "The control arm alone refutes the binomial control models behind list ML estimators in 12 of 28 control arms, and refutes item independence in 14 of 28: two shape tests (binomial moment cone, real-rootedness) with opposite blind spots",
+   "tag": "import",
+   "statement": "Any model in which the control count is Binomial(J, g) given some respondent characteristics (Imai's binomial and binomial-logistic ML with any covariates and the trait, the beta-binomial ML, any exchangeable-items model) puts the control-arm distribution in the convex hull of the binomial curve (a Hausdorff moment cone); in particular it can never be less dispersed than the binomial with the same mean. Population-level independence of the J items puts it in the set of real-rooted (Poisson-binomial) laws. Both are testable from the control arm alone, which no design effect or misreport touches. With a conservative chi-square(J) bound and Holm correction, the binomial cone is rejected in 12 of 28 distinct control arms and item independence in 14 of 28; 21 of 28 reject at least one. Underdispersed lists (Glynn-style negatively correlated items, e.g. Eady17, GLYNN13, LPS16_1, MGJ15_1) break the cone; overdispersed lists (AALL1, BIL14, FGMR16_2, RTF10) break independence.",
+   "formal": "Cone: M_J = conv{Bin(J,p): p in [0,1]}; LR_cone = 2[l(q_hat) - max_{q in M_J} l(q)], max over 3-atom mixtures (the projection of an outside point lies on the boundary of M_J, whose points have canonical representations with at most 3 atoms for J <= 4; matched or beat a 401-point grid NPMLE on all 28 arms). Var(Y) = mu(1-mu/J) + J(J-1)Var(g) >= mu(1-mu/J) on M_J. PB: LR_PB against the 40-start Poisson-binomial MLE. p_bound = P(chi2_J >= LR): for q* in the model set LR(set) <= LR({q*}) -> chi2_J, so asymptotically conservative. Holm at 0.05 over 28 arms.",
+   "headlines": [
+    {
+     "value": "12 of 28 distinct control arms reject the binomial moment cone (Holm, conservative chi2_J bound); 19 of 28 at unadjusted parametric-bootstrap p <= 0.05",
+     "estimand": "whether the control-count distribution lies in the binomial moment cone (necessary for every binomial / beta-binomial / binomial-logistic control-item model)",
+     "denominator": "lists",
+     "comparator_at_equal_slack": "none: specification test; null-rate check under each arm's fitted cone law: 0 of 28 Holm rejections (1 of 28 unadjusted)",
+     "conditional_on": [
+      "random assignment to the control arm (no assumption on the sensitive item)"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [
+      "control count Binomial(J, g) given respondent characteristics (Imai 2011 binomial / beta-binomial ML control model)"
+     ],
+     "search_bounds": "mixtures of 3 binomials, 20 starts; bootstrap refits 4 starts",
+     "estimator": "likelihood ratio against the cone MLE; p from chi2_J bound (Holm) and from parametric bootstrap, B = 99",
+     "sampling": "with uncertainty",
+     "sided": "one-sided",
+     "scope": "28 of 28 distinct control arms of listdata.datasets() (31 datasets), all taken",
+     "closed_form_attempt": "first-order closed form: Var(Y) >= mu(1 - mu/J) on the cone (11 of 28 arms have a pointwise 95% CI for the variance ratio entirely below 1); the full cone needs the LR",
+     "source_reproduced": "n/a: computed here",
+     "script": "b1/scripts/shape_tests.py run b1/results/20261213T204938588811Z-13ca526d; b1/scripts/shape_holm.py run b1/results/20261213T205953223507Z-61b5c54c"
+    },
+    {
+     "value": "14 of 28 distinct control arms reject population-level independence of the control items (Holm, conservative chi2_J bound); 21 of 28 reject at least one of the two shapes; 21 of 31 treated arms reject independence of all J+1 items",
+     "estimand": "whether the control-count (treated-count) distribution is Poisson-binomial with J (J+1) trials, i.e. producible by independent items without mixing",
+     "denominator": "lists",
+     "comparator_at_equal_slack": "none: specification test; null-rate check under each arm's fitted Poisson-binomial law: 0 of 28 rejections",
+     "conditional_on": [
+      "random assignment (control arms); treated-arm test additionally reads the sensitive item as one of J+1 items"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [
+      "control items independent within respondent, no mixing (Poisson-binomial control count)"
+     ],
+     "search_bounds": "item probabilities in [0,1]^J, 40 starts; bootstrap refits 6 starts",
+     "estimator": "likelihood ratio against the Poisson-binomial MLE; p from chi2_J bound (Holm) and parametric bootstrap (B = 99 control, 49 treated)",
+     "sampling": "with uncertainty",
+     "sided": "one-sided",
+     "scope": "28 of 28 distinct control arms and 31 of 31 treated arms of listdata.datasets(), all taken",
+     "closed_form_attempt": "characterisation in closed form (real-rooted generating polynomial; Newton's inequalities necessary); test statistic numerical",
+     "source_reproduced": "n/a: computed here",
+     "script": "b1/scripts/shape_tests.py run b1/results/20261213T204938588811Z-13ca526d; b1/scripts/shape_holm.py run b1/results/20261213T205953223507Z-61b5c54c"
+    }
+   ],
+   "known_check": "Imai (2011) and Blair and Imai (2012) model the control count as binomial given covariates, offer beta-binomial 'if overdispersion is a concern', and use the Poisson-binomial as the exact likelihood of the modified design; they propose no test of these shapes and do not discuss underdispersion. Corstange (2009) LISTIT assumes item independence given covariates (mixtures of Poisson-binomials, which these tests cannot refute, see NOTES). Glynn (2013) recommends negatively correlated items, which is what produces out-of-cone control laws. Seed LE.f5_1.err_betabinomial_implies concerns a profile error about the beta-binomial, not a test. Round 3 LE.r3.vpict_poisson_information is the nearest earlier result (shape assumptions carry precision in the Poisson item count design). No published test of the binomial-mixture cone or of real-rootedness for list control counts was found.",
+   "ademp": {
+    "aims": "Do the two LR tests keep their level when the model holds, so that 'k of 28 arms reject' is not noise? Counts against: Holm rejections on null draws, or unadjusted null rates well above 5%.",
+    "data_generating_mechanisms": "One multinomial sample per arm, of the arm's size, from (a) the arm's fitted cone law (satisfies the binomial-mixture model) and (b) its fitted Poisson-binomial law (satisfies independence): 28 + 28 null data sets. Real data: no DGM.",
+    "estimands": "Under each null DGM the model holds by construction (estimand 'in the set' = yes).",
+    "methods": "LR tests with chi2_J-bound p-values (Holm) and parametric-bootstrap p-values (B = 49 in the null check). Hypotheses evaluated: (1) cone test; (2) PB test on control arms; (3) PB test on treated arms; (4) variance-ratio CI; (5, dropped) real-rootedness of point estimates (26 of 28 control arms are complex-rooted at the point estimate but several fit a PB law well, e.g. GLYNN13 LR 1.1); (6, stopped) using the binomial structure to identify prevalence from the control arm (held-out path, NOTES.md).",
+    "performance_measures": "Null rejection counts: Holm 0 of 28 for both tests; unadjusted at 0.05: cone 1 of 28 with the chi2 bound (2 of 28 with the bootstrap p), PB 0 of 28. 28 draws per test bound the rate only coarsely (Monte Carlo SE about 4%); the chi2_J bound is conservative by construction."
+   },
+   "leads": [
+    "Quantify what the out-of-cone control laws do to binomial ML prevalence estimates under the standard assumptions (pseudo-true value vs. difference in means); requires first reproducing a published ML estimate.",
+    "Under the standard assumptions the trait-specific control laws h0, h1 are identified (Blair-Imai shares), so the cone test can be run on each, testing Imai's 'binomial given the trait' directly."
+   ],
+   "builds_on": [
+    "LE.r3.vpict_poisson_information",
+    "LE.f5_1.err_betabinomial_implies",
+    "LE.engine.bi_shares"
+   ]
+  },
+  {
+   "id": "B1-DBL",
+   "title": "A double list point-identifies the full trait x control-count-A x control-count-B table under the standard assumptions; its only testable implication is that the total of the two answers has the same law in both groups, and it makes the cross-list local independence behind latent-class (Kruskal-type) arguments testable",
+   "tag": "extend",
+   "statement": "In a double list (every respondent answers lists A and B, the sensitive item placed in A for group 1 and in B for group 2), with no design effect, no liars and no false confessions in both lists, the joint law of (trait, control count A, control count B) is point identified by an explicit anti-diagonal recursion, and the only testable restrictions are the J_A + J_B + 1 equalities saying that the total count has the same law in the two groups. A single list identifies only the trait x own-count table; the within-person pairing identifies the three-way table. Consequence for multiple-list latent-class methods: their premise (control counts independent across lists given the trait) becomes testable, (J_A)(J_B) restrictions per trait value, without further assumptions.",
+   "formal": "u(a,b) = P(Z=1,C_A=a,C_B=b), v(a,b) = P(Z=0,...). M1(t,b) = v(t,b) + u(t-1,b); M2(a,t) = v(a,t) + u(a,t-1). Recursion: u(a,J_B) = M2(a,J_B+1); u(a,t-1) = u(a-1,t) + M2(a,t) - M1(a,t); v(t,b) = M1(t,b) - u(t-1,b). Left null space of the design map = span of P1(T_A + C_B = s) - P2(C_A + T_B = s), s = 0..J_A+J_B+1.",
+   "headlines": [
+    {
+     "value": "identified in 36 of 36 (J_A, J_B) cases with J_A, J_B in 1..6; restrictions = J_A + J_B + 1 in 36 of 36, each the equal-law-of-the-total contrast; recursion error at most 7e-17",
+     "estimand": "identification of the joint law of (trait, control count A, control count B) in a double list, and its testable restrictions",
+     "denominator": "none",
+     "comparator_at_equal_slack": "a single list under the same assumptions identifies only the trait x own-count table (Blair-Imai), not the cross-list table",
+     "conditional_on": [
+      "NoDesignEffect",
+      "NoLiars",
+      "NoFalseConfessions",
+      "(all in both lists)",
+      "random assignment of which list carries the sensitive item"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "J_A, J_B in 1..6 (computational check); proof covers all J",
+     "estimator": "identification",
+     "sampling": "population",
+     "sided": "n/a",
+     "scope": "theorem; computational check over 36 of 36 (J_A, J_B) cases; no datasets (no double-list joint tables in the data)",
+     "closed_form_attempt": "closed form found: explicit recursion (NOTES.md, Idea B1-DBL)",
+     "source_reproduced": "n/a: derived here",
+     "script": "b1/scripts/double_list_ident.py run b1/results/20261213T201940288370Z-bc5fbfec"
+    }
+   ],
+   "known_check": "Glynn (2013) double list averages two difference-in-means estimates; seed record le-W2061295882 says double-list ML must handle two control counts sharing the latent trait, without derivation; LE.des2.prior_diaz: consistency across the two orders is published; earlier ideas DES2 (round 1, double list with within-person joint counts) and F2T-D (round 2, randomized order) are the nearest and may overlap; I could read only their titles. Kruskal (1977) and Allman, Matias and Rhodes (2009) give identifiability under conditional independence across views; here that independence is the testable output, not an input. No source found stating the three-way identification or that the equal-law-of-the-total is the complete set of restrictions.",
+   "ademp": {
+    "aims": "Check the identification theorem and the restriction count by exact linear algebra; no simulation of sampling.",
+    "data_generating_mechanisms": "Random Dirichlet(1) joint laws of (Z, C_A, C_B), 20 per (J_A, J_B), J_A, J_B in 1..6; they satisfy the standard assumptions by construction (the theorem is conditional on them, nothing is tested about them).",
+    "estimands": "The joint law itself (known exactly in each draw).",
+    "methods": "Rank of the design map; left null space compared with the span of the total-count contrasts; exact recovery by the recursion. Hypotheses: (1) point identification; (2) restriction count J_A + J_B + 1; (3) restrictions = equal law of totals; (4, stopped) three-list Kruskal identification (adds nothing under the standard assumptions; using it to replace them leads to the held-out question).",
+    "performance_measures": "Exact: rank equality, subspace equality, max absolute recovery error (7e-17)."
+   },
+   "leads": [
+    "Apply to fielded double lists with respondent-level data (e.g. the Liberian abortion double list, le-W2779002779) to test cross-list local independence and the equal-total restriction.",
+    "Sampling theory for the recursion estimator (it differences cumulative tables, so variance grows along anti-diagonals)."
+   ],
+   "builds_on": [
+    "LE.engine.bi_shares",
+    "LE.r3.factorial_joint_identified",
+    "LE.des2.prior_diaz"
+   ]
+  }
+ ]
+}

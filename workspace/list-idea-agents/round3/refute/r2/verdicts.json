@@ -1,0 +1,107 @@
+{
+ "refuter": "r2",
+ "known_answer_tests": [
+  {"name": "blair_imai: listlp.type_ranges(d, blair_imai()) == blair_imai_shares(d) on AALL1, AALL2, ACCG15_1 (BI-feasible lists; RIS16, KCG97_1, AMJ14_1 are refuted by BI so type_ranges is None there)", "pass": true, "detail": "max abs diff 1.4e-16, 6.9e-17, 5.6e-17 (work/kat.py, work/kat.json)"},
+  {"name": "li2019 on AALL1 and AALL2 vs hand computation of Li (2019): lambda = L/(L + q1(J+1)) with L = min(q0(J) - q1(J+1), q1(J)); lower = DiM; upper = sum_y min(h_y/(1-lambda), q0(y))", "pass": true, "detail": "AALL1 lambda 0.317829, [0.363135, 0.532322]; AALL2 lambda 0.433126, [0.222861, 0.393140]; engine = hand to 1e-6"},
+  {"name": "Coding: RIS16 (no-coded, engine mirrored) vs hand-mirrored raw counts; DiM(RIS16) + DiM(RIS16_yes) = 1 via listdata.load(key, 'engine')", "pass": true, "detail": "0.418407 + 0.581593 = 1.000000000; engine q0, q1 equal reversed raw shares; RIS16_yes not in listdata.datasets() (31 keys)"},
+  {"name": "Coding invariance of the A2-1 objects: eps_min and widened 95% LCB for RIS16 vs RIS16_yes (mirror maps moved to moved; NoLiars and NoFalseConfessions both imposed, so the swap of liar/false-confessor between codings changes nothing)", "pass": true, "detail": "plug-in 0.030612 both; LCB 0.0049-0.0053 both over 3 max-t seeds"},
+  {"name": "Li 2019 bounds on bounds/data/m15_summary.csv via bounds/validate.py", "pass": null, "detail": "m15_summary.csv and validate.py are not in sandbox/bounds (only listlp.py and data/lists.json); replaced by the hand check above"},
+  {"name": "BCM 2020 Table 4", "pass": null, "detail": "not used by A2-1 or A2-2; not run"},
+  {"name": "a2 cited runs unchanged (runstamp verify)", "pass": true, "detail": "all 6 cited stamps unchanged; the 2 changed stamps are the failed/superseded runs a2 declares uncited"}
+ ],
+ "ideas": [
+  {
+   "id": "A2-1",
+   "verdict": "survives_cut",
+   "headlines": [
+    {
+     "text": "On placebo lists: naive-bootstrap LCB > 0 in 0.41 (64/155), plug-in > 0.02 in 0.46, band-widening 95% LCB > 0 in 0.006 (4/620)",
+     "implication_tested": "If the widened LCB is a better signal of a design effect than what is available at equal slack, then on the same 620 placebo splits it should fire less often than every other valid-at-level method, including the field's existing Blair-Imai (2012) Bonferroni test of eps_min = 0 (the idea itself says the LCB at zero inverts that test)",
+     "test": "work/t_placebo.py: same splits (artefact_check.placebo_split seeds 1000+s), one-sided z-tests on the 2J contrasts -l_y, u_y with Bonferroni alpha/2J",
+     "verdict": "cut",
+     "reason": "Numbers reproduce (plug-in > 0.02 0.465, bootstrap 0.406 of 155, widen 4/620), but the BI-Bonferroni test rejects on 6/620 = 0.010 and agrees with 'widen > 0' on 99.7% of splits; the 41% vs 0.6% contrast measures the naive bootstrap's failure at the least-favourable null (all J lower constraints bind, pi = 0), not a gain of the new bound over the field's test. On a2's calibrated nulls the bootstrap rate is 9.7% mean, so 41% is the worst case, not the typical one.",
+     "corrected": "On 620 placebo splits (least-favourable null: every lower constraint binds), the naive bootstrap LCB is positive in 41% of 155 splits and the plug-in exceeds 0.02 in 46%; the widened 95% LCB is positive in 0.6% and the existing Blair-Imai Bonferroni test rejects in 1.0%, the two agreeing on 99.7% of splits."
+    },
+    {
+     "text": "Band widening covers eps_min in 186 of 186 cells (0.968-1.000); the bound is conservative because the critical value is simultaneous over 2J contrasts",
+     "implication_tested": "If the bound is conservative because of 2J-simultaneity, coverage should stay >= 0.95 (within MCSE) for any population, including ones where the binding contrasts are perfectly dependent so simultaneity costs nothing, and at small or unbalanced n",
+     "test": "work/t_cov.py (46 cells: placebo-type boundary J = 1..6, n 50-1000; sparse binding cells; alternating-path populations with eps_min 0.013-0.09; floor effects e = 0.002-0.03), R = 1000; work/t_cov2.py (25 cells J = 1, both contrasts bind, R = 2000); work/t_cov3.py (2 worst cells, R = 10000)",
+     "verdict": "cut",
+     "reason": "Coverage >= 0.955 in all J >= 2 cells and when eps_min > 0 (0.987-1.000), so no refutation of asymptotic validity; but at J = 1 with both contrasts binding (q1(1) = 0) the max-t is not conservative and finite-sample coverage is 0.943 (MCSE 0.0023) and 0.945 (MCSE 0.0023) at R = 10000 (q0 = (0.97, 0.03), n 2000/200; q0 = (0.9, 0.1), n 1000/100). Only the DKW version is finite-sample valid (coverage 1.000 in every cell).",
+     "corrected": "In a2's 186 calibrated cells coverage is 0.968-1.000; the max-t bound is asymptotically valid, and conservative only where binding contrasts are not perfectly dependent: at J = 1 with both contrasts binding, coverage is 0.943-0.945 (R = 10000). The DKW variant is finite-sample valid."
+    },
+    {
+     "text": "1 of 31 datasets (RIS16) has a 95% LCB on eps_min above 0: 0.005 (90%: 0.008; plug-in 0.031); plug-in > 0 in 14, naive bootstrap in 6",
+     "implication_tested": "If true, recomputing on the 31 listdata.datasets() keys with fresh max-t seeds gives exactly one positive LCB (RIS16, about 0.005), the second coding RIS16_yes gives the same LCB, and the engine eps_min under NoLiars + NoFalseConfessions is > 0 on 14",
+     "test": "work/t_real.py (3 seeds), inline bootstrap B = 2000",
+     "verdict": "survives",
+     "reason": "Only RIS16 positive under all 3 seeds (0.0049-0.0053; RIS16_yes 0.0049-0.0053); 90% 0.0078; plug-in > 0 on 14 (engine); naive bootstrap > 0 on 6 (AMJ14_1, AMJ14_2, CRAN_mexico, GLYNN13, KCG97_1, RIS16). The 'only RIS16' finding equals the BI-Bonferroni result (rejects only RIS16), as the idea itself states; the new content is the magnitude 0.005.",
+     "corrected": null
+    },
+    {
+     "text": "Power at F5 (mean eps_min 0.035): widen 0.57 at own n (0.77 at 4x), generic projection 0.36 (0.64); naive bootstrap 0.74 but invalid size",
+     "implication_tested": "If the widened LCB adds power, then 'LCB > 0' should reject more often than the existing valid test of the same null (Blair-Imai Bonferroni) on the same DGMs",
+     "test": "work/t_power.py: a2's N, F2, F5 DGMs for all 31 datasets at own n, R = 300 per cell (reduced from 1000 for time)",
+     "verdict": "cut",
+     "reason": "Mean rejection: F5 widen 0.571 vs BI-Bonferroni 0.568; F2 0.212 vs 0.213; N (size) 0.006 vs 0.005. The gain over 'generic projection' is real but that comparator is a straw man; at equal level the field's test detects the same violations. What the LCB adds is a lower bound on the size of the design effect, not detection power.",
+     "corrected": "At F5 (mean eps_min 0.035) 'widened LCB > 0' rejects in 0.57 of samples at own n, the same as the Blair-Imai Bonferroni test (0.57) and more than generic projection (0.36); its contribution is a lower bound on the size of eps_min, not extra detection power."
+    },
+    {
+     "text": "The two-gap form of eps_min is below the exact value in 33 of 1500 random populations (never above) and equals it on 31 of 31 real datasets",
+     "implication_tested": "If the taut-string form is exact and the two-gap form only a lower bound, then (i) taut string = engine LP min_design_effect under NoLiars + NoFalseConfessions on fresh random populations, (ii) two-gap <= exact always, (iii) a hand-built population whose band forces an up-down-up path has exact > two-gap",
+     "test": "work/t_closed.py: 2000 Dirichlet populations J = 1..6, engine LP with [NoLiars, NoFalseConfessions] only (not the assumption-free call a2's props.py uses); hand counterexample q0 = (0, .5, 0, 0, .5), q1 = (.2, 0, .2, .4, 0, .2)",
+     "verdict": "survives",
+     "reason": "Greedy = engine to 5e-9; two-gap never above beyond LP tolerance (one 5e-9 case); strictly below in 74 of 2000, all at J >= 4 (none at J <= 3). Hand counterexample: exact 0.6, two-gap 0.4 (l = (.2, -.3, -.1, .3), u = (.2, -.1, .3, .3)). Scope note: since every real dataset has J in {3, 4} and differences appear only at J >= 4, 'equals on 31 of 31' is expected.",
+     "corrected": null
+    }
+   ],
+   "flip_numbers": [
+    {"claim": "BI-Bonferroni (alpha/2J, one-sided z on -l_y and u_y) rejects eps_min = 0 on 6 of 620 a2 placebo splits (seeds 1000..1019); widened 95% LCB > 0 on 4 of 620; agreement 99.7%", "script": "refute/r2/work/t_placebo.py 20 5", "expected": "bi_bonf_reject 0.0097, widen_gt0 0.0065, agree 0.9968"},
+    {"claim": "Mean rejection rate at own n over 31 datasets: F5 widen 0.571 vs BI-Bonferroni 0.568; F2 0.212 vs 0.213", "script": "refute/r2/work/t_power.py 300", "expected": "F5 widen ~0.57, bi_bonf ~0.57 (difference < 0.01)"},
+    {"claim": "Widened 95% LCB for eps_min undercovers at J = 1, q0 = (0.97, 0.03), P(z|y0) = (0, 1), n0 = 2000, n1 = 200", "script": "refute/r2/work/t_cov3.py", "expected": "cov95 0.943 (R = 10000, MCSE 0.0023); also q0 = (0.9, 0.1), n 1000/100: 0.945"}
+   ]
+  },
+  {
+   "id": "A2-2",
+   "verdict": "survives_cut",
+   "headlines": [
+    {
+     "text": "Of 25 datasets with plug-in claim pi > 0.10, 23 have plug-in breakdown > 0.02 and 11 a 95% LCB > 0.02 (> 0.05: 19 vs 9); median 0.101 vs 0.019",
+     "implication_tested": "If true, recomputing over listdata.datasets() under NoLiars + NoFalseConfessions + DesignEffectTV gives 25 claims, 23 plug-in, about 11 widened, and the counts do not depend on the Monte Carlo seed of the max-t critical value",
+     "test": "work/t_real.py (2 seeds), work/t_real2.py (10 seeds); plug-in breakdowns cross-checked against listlp.breakdown_design_effect with [NoLiars, NoFalseConfessions]",
+     "verdict": "survives",
+     "reason": "25 / 23 / 19 / 9 reproduce, medians 0.101 and 0.019; the widened count is 11 in 7 of 10 seeds and 12 in 3 (LPS16_2's LCB is 0.0194-0.0204, at the 0.02 cut; MGJ15_1 0.0188-0.0193 close). c = 0.05: 28, 28, 15 reproduce. Counts are over 25 non-independent datasets (shared control arms), as stated.",
+     "corrected": "add: 'the widened count is 11 or 12 depending on the critical value's simulation seed (LPS16_2 sits at 0.020)'"
+    },
+    {
+     "text": "Plug-in breakdown exceeds the population breakdown in 0.56 of samples on average (max 0.96); widening covers in 186/186 (min 0.967); bootstrap percentile below nominal in 23 of 31 null cells (min 0.07), Imbens-Manski in 15 of 31 (min 0.77)",
+     "implication_tested": "If 'plug-in breakdowns overstate robustness about half the time' is evidence of a defect, the overstatement rate must exceed the 0.5 any median-unbiased point estimate has; and the bootstrap's failures must not be an artefact of its B = 60",
+     "test": "a2's own sim_breakdown.json split by population b (0 / interior / inf); work/t_bootB.py (paired B = 400 vs B = 60 on the 8 bootstrap cells nearest the threshold, R = 100); work/t_bd.py (widen coverage of b(0.10) and [L, U] on J = 1 and J = 3 rare-cell DGPs, R = 800)",
+     "verdict": "cut",
+     "reason": "In the 20 N cells with interior b the plug-in overstates in 0.59 (0.45-0.69), near the 0.5 any point estimate has; the excess comes from the 6 cells with b = 0 (0.89) and the mean is pulled down by 5 cells with b = inf (0). B = 60 lowers percentile coverage by 0.020 on average (paired), which moves only about 1-2 of the 23 cells, so the bootstrap claim stands. Widened b-LCB coverage in my extra DGPs: >= 0.935 (J = 1, b = 0, n 1000/100, at the MCSE edge), otherwise 0.94-1.00.",
+     "corrected": "Plug-in breakdowns are biased upward where the population breakdown is 0 (overstated in 0.89 of samples in those 6 cells; 0.59 in interior cells, against a 0.5 baseline for any point estimate); the widened LCB covers in 186 of 186 cells; bootstrap percentile (B = 60) is below nominal in 23 of 31 null cells, mostly by large margins where b = 0."
+    },
+    {
+     "text": "At eps = eps_min + 0.02 plug-in bounds contain the identified set in 0.03, empty in 0.09 (max 0.50); bootstrap and IM contain it in 0.79; widening 186/186 (min 0.963) at 3.7x plug-in width (2.4x at 4x n)",
+     "implication_tested": "If widening is valid for the identified set, its set coverage stays near or above 0.95 outside a2's DGMs (J = 1 and rare cells, unbalanced n)",
+     "test": "work/t_bd.py, 18 cells, R = 800",
+     "verdict": "survives",
+     "reason": "Set coverage 0.956-0.996 in all 18 extra cells. a2's numbers (0.03, 0.09, 0.79, 3.7x) read off its stamped run. Note the bootstrap set comparator uses 2.5/97.5% quantiles of B = 60 draws, which depresses its coverage somewhat; the 0.79 is a lower figure than a large-B bootstrap would give.",
+     "corrected": null
+    },
+    {
+     "text": "Real lists at eps = 0.02: plug-in L > 0.10 on 21, 95% widened CI on 10, IM on 17; plug-in set empty on 4 of 31, widened 0; median width 0.117 / 0.378 / 0.271",
+     "implication_tested": "If the scope is 31 of 31 datasets, counting widened lower bounds > 0.10 over all 31 gives 10",
+     "test": "work/t_real.py; a2's own real_breakdown.json re-read",
+     "verdict": "cut",
+     "reason": "real_breakdown.py counts the widened bound only among the 27 datasets with a non-empty plug-in set; RIS16 has an empty plug-in set at eps = 0.02 (plug-in eps_min 0.031) but a widened lower bound 0.225 > 0.10, so over 31 the count is 11 (my recompute: 11, in 8 of 10 seeds; 12 in 2 via LPS16_2 at 0.0975-0.1002). Plug-in (21) and IM (17) are of 27, since both are undefined on the 4 empty sets.",
+     "corrected": "At eps = 0.02 the plug-in lower bound exceeds 0.10 on 21 of the 27 datasets with a non-empty plug-in set (IM: 17 of 27); the 95% widened CI's lower end exceeds 0.10 on 11 of 31 (10 of those 27, plus RIS16, whose plug-in set is empty)."
+    }
+   ],
+   "flip_numbers": [
+    {"claim": "Widened 95% lower bound L(0.02) > 0.10 over all 31 listdata.datasets() is 11, not 10; RIS16 has plug-in set empty and widened L = 0.225", "script": "refute/r2/work/t_real.py (or read a2/results/20261213T185948891814Z-25d3b772/real_breakdown.json rows: count (L0.02_widen or 0) > 0.10 over all 31)", "expected": "11 (12 with some max-t seeds via LPS16_2)"},
+    {"claim": "In a2's N own-n breakdown cells, plug-in overstatement P(b-hat > b) is 0.59 mean over the 20 cells with interior b, 0.89 over the 6 cells with b = 0, 0 over the 5 with b = inf", "script": "read a2/results/20261213T180848275523Z-3fd86788/sim_breakdown.json, rows dgm N mult 1, split by b_true (0, (0, 9), 9)", "expected": "0.595 / 0.894 / 0"}
+   ]
+  }
+ ]
+}

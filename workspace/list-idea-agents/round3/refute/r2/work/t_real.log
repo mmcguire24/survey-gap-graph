@@ -1,0 +1,8 @@
+eps_min widen95 > 0, seed 1 {'RIS16': np.float64(0.005), 'RIS16_yes': np.float64(0.0051)}
+eps_min widen95 > 0, seed 2 {'RIS16': np.float64(0.0049), 'RIS16_yes': np.float64(0.0053)}
+eps_min widen95 > 0, seed 3 {'RIS16': np.float64(0.0052), 'RIS16_yes': np.float64(0.0049)}
+plug-in eps_min > 0 (engine, NoLiars+NoFC): 14
+breakdown seed 1 {"0.05": {"n_claims": 28, "plugin_gt002": 28, "widen_gt002": 15, "plugin_gt005": 24, "widen_gt005": 10, "med_plugin": 0.1692403283108616, "med_widen": 0.025450485727482878}, "0.1": {"n_claims": 25, "plugin_gt002": 23, "widen_gt002": 12, "plugin_gt005": 19, "widen_gt005": 9, "med_plugin": 0.1012420508744038, "med_widen": 0.01882953039738111}}
+breakdown seed 2 {"0.05": {"n_claims": 28, "plugin_gt002": 28, "widen_gt002": 15, "plugin_gt005": 24, "widen_gt005": 10, "med_plugin": 0.1692403283108616, "med_widen": 0.025637857281449614}, "0.1": {"n_claims": 25, "plugin_gt002": 23, "widen_gt002": 12, "plugin_gt005": 19, "widen_gt005": 9, "med_plugin": 0.1012420508744038, "med_widen": 0.019247497596282158}}
+bounds 0.02 {'plugin_L_gt010': 21, 'widen_L_gt010': 11, 'plugin_empty': 4, 'widen_empty': 0}
+bounds 0.05 {'plugin_L_gt010': 19, 'widen_L_gt010': 9, 'plugin_empty': 1, 'widen_empty': 0}

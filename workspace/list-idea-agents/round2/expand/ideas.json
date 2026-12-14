@@ -1,0 +1,161 @@
+[
+ {
+  "id": "EXP1",
+  "title": "Threshold (nested-item) list experiments: demand curves and Guttman-ordered items under relaxed assumptions",
+  "angle": "expansion: new estimand (WTP curve / frequency bands) and a cross-arm shape restriction",
+  "tag": "extend",
+  "statement": "K treated arms share one control arm; item k is z_k = 1{V >= p_k}, so z_1 >= ... >= z_K for every respondent (prices, amounts, 'ever' vs 'last month'). The nesting is a cross-arm restriction, the kind EST1's gluing lemma says is needed for joint gains. Question: does it tighten the per-arm sharp bounds under design effects, liars and false confessions, and does it make misreporting testable?",
+  "formal": "Block LP: per-arm types (y0, y1k, zk, wk) with y0 margin = control margin q0; per-arm engine assumptions; nesting rows P(y0=y, z_k=1) >= P(y0=y, z_{k+1}=1) for all y. Sharp: comonotone coupling of z within y0 strata plus conditionally independent (y1k, wk). Under Blair-Imai the rows reduce to F1k(y) <= F1_{k+1}(y): first-order stochastic dominance of adjacent treated count distributions; the control arm drops out.",
+  "test": "nested.py, x1_nested_sim.py, x1b_binding.py, x1c_fosd_power.py. Real control margins (GKMON12, RIS16, KCG97_1), Gaussian-copula link to V (rho 0, 0.3), wide and fine thresholds, misreporting mechanisms not defined by nesting violations (constant liars, price-rising yea-saying, constant false confessions, budget deflation, acquiescent inflation, holder deflation).",
+  "numbers": {
+   "x1_cells_width_changed": "0 of 252 (per-arm and nested bounds identical under eps 0.05-0.10, liar cap 0.1-0.2, FC cap 0-0.05)",
+   "x1_BI_refuted_only_when_nested": "8 of 84 population DGPs (yea-saying or inflation rising with price)",
+   "x1b_refuted_only_when_nested": "22 of 256 cells, all with treated means rising in the threshold (fc slope >= 0.2 or inflation 0.2 at thresholds 2 pp apart)",
+   "x1b_max_mean_width_reduction": 0.142,
+   "band_share_lower_bound": "per arm as low as -0.35; nested 0 (only the logical floor is gained)",
+   "revenue_optimal_price_set": "all 4 prices possible with and without nesting in every case",
+   "power_ordered_means_test_n2000": "<= 0.02 (yea-saying 0 to 15 pp)",
+   "power_FOSD_KS_test": "<= 0.003 at n = 10000 per arm on every DGP with a population violation (largest CDF gap 0.0022)"
+  },
+  "leads": [],
+  "builds_on": [
+   "le-W7216671835 R1 R5 Q1",
+   "EST1 (gluing lemma)"
+  ],
+  "known_check": "Profile proposal 'willingness-to-pay share'. WTP lists exist: List 2025 (SSRN 10.2139/ssrn.5096019, list experiment for non-market valuation) and Peterson-Wilhelm 2025 (priced lists at 150-1500 LKR; count tables in Table 2.5 could not be read: host blocked, text extract truncated). Chuang et al. 2021 use consistency checks across lists. Monotone shape restrictions are standard (Manski). The FOSD form of nesting under Blair-Imai and the null tightening result were not found in a short search.",
+  "claim": "Ordering across threshold lists is a valid restriction but binds only where the data already violate it: it never narrows arm-symmetric relaxed bounds, and its testable content is CDF gaps of a few tenths of a point.",
+  "risk": "Arm-specific (e.g. price-rising) caps were not tried; within-person priced lists (Peterson-Wilhelm design) are a different design whose differences reveal band membership, a privacy problem not analysed here.",
+  "verdict": "dead (as a tightening and as a test); the FOSD equivalence is a footnote-level lemma"
+ },
+ {
+  "id": "EXP2",
+  "title": "Bias-aware meta-analysis of sensitivity bias: field-level identified sets and breakdown design effects for Blair, Coppock and Moor (2020)",
+  "angle": "expansion: new data use (the field's meta-analysis) with an import from bias modelling in evidence synthesis and partial identification",
+  "tag": "import",
+  "statement": "The field's main synthesis (BCM 2020, 264 list/direct pairs) and Li and Van den Noortgate (2022) pool list-minus-direct differences as if each list were unbiased. If each list carries a study-specific mean design effect |m_k| <= eta, the domain mean of true sensitivity bias is identified only up to mu +- eta, which does not shrink with the number of studies. Report, per domain, the largest eta at which the sign of the pooled bias survives, the deflation-only and attenuation variants, and what single lists can say about eta.",
+  "formal": "S_k = direct_k - list_k, list_k = pi_k + m_k + noise. Identified set of the RE-weighted mean of true S: [mu - eta, mu + eta]; deflation only (m_k in [-eta, 0]): [mu - eta, mu]; attenuation (list absorbs a share lambda of direct bias): mu/(1-lambda), sign unchanged. Breakdown eta* = |mu| - 1.645 se (one-sided Imbens-Manski). Field evidence: identified interval of m = E[y1 - y0] per count list under no liars and no false confessions (engine LP).",
+  "test": "x2_meta.py on transcribed BCM appendix G rows (vote buying 19, religious prejudice 12, turnout 10; RE means reproduce BCM Table 4) and on the 31 engine count lists; simulation of K studies with field-level design-effect laws (mean zero, deflation-centred, 30% at -4 pp) not used by the estimator.",
+  "numbers": {
+   "vote_buying": {
+    "mu": -0.0827,
+    "se": 0.022,
+    "BCM": "-0.08 (0.02)",
+    "eta_star_symmetric": 0.0465,
+    "deflation_only": "never lost"
+   },
+   "religious_prejudice": {
+    "mu": -0.0124,
+    "se": 0.0257,
+    "BCM": "-0.01 (0.03)",
+    "eta_star": 0.0,
+    "set_at_eta_0.02": [
+     -0.032,
+     0.008
+    ]
+   },
+   "turnout": {
+    "mu": 0.0682,
+    "se": 0.0329,
+    "BCM": "0.07 (0.04)",
+    "eta_star_symmetric": 0.0141,
+    "eta_star_deflation_only": 0.0141
+   },
+   "count_lists_with_identified_nonzero_mean_DE": "2 of 31 (AMJ14_1 m <= -0.065, AMJ14_2 m <= -0.039); 29 lists cannot bound eta from above",
+   "RE_coverage_deflation_mean_1.5pp": {
+    "K10": 0.887,
+    "K30": 0.807,
+    "K100": 0.511,
+    "K300": 0.1
+   },
+   "RE_coverage_mean_zero_DE_sd_2pp": "0.93-0.96 at every K",
+   "eta_0.02_interval_coverage": ">= 0.97 in every law and K"
+  },
+  "leads": [
+   "F4|LA.no_design_effect",
+   "F4|LA.no_liars"
+  ],
+  "builds_on": [
+   "le-W3047349512 (BCM 2020) R on meta-analysis and design-effect test",
+   "le-W3176039175 (Li and Van den Noortgate)",
+   "DX3",
+   "EST3"
+  ],
+  "known_check": "BCM 2020 and Li and Van den Noortgate 2022 pool assuming unbiased lists; Ehler, Wolter and Junkermann 2021 use more-is-better. BCM's open question in the graph is selection into the census, not list bias. Bias modelling in meta-analysis (Turner et al. 2009 JRSS-A) and Imbens-Manski intervals are the imported tools. A partial-identification re-analysis of the list/direct meta-analysis was not found in a short search (OpenAlex semantic + web).",
+  "claim": "The field's headline sensitivity biases are robust to any list lying that runs with social desirability and to any deflation for under-reported items, but the vote-buying result tolerates only about 4.7 pp of study-specific mean design effect, turnout over-reporting about 1.4 pp, and the religious-prejudice null none; single lists almost never bound that size, and a systematic 1.5 pp deflation would make a 100-study RE interval cover the truth half the time.",
+  "risk": "Rows transcribed by a tool from the PDF (row counts match Table 4; RE means match to 0.003), only 3 of 7 domains used; DL instead of BCM's Bayesian RE; eta is a judgment parameter, and the 'deflation' law is assumed not estimated.",
+  "verdict": "survives"
+ },
+ {
+  "id": "EXP3",
+  "title": "List outcomes in RCTs: an outer treatment that moves control items changes ceiling exposure and creates spurious effects under non-differential lying",
+  "angle": "expansion: list experiments as outcome measures where the outer treatment shifts the design",
+  "tag": "extend",
+  "statement": "If T moves the control items, the share of holders at the ceiling changes; with a lying rule that depends only on the control count (identical in both T arms), DiD of DiMs shows an effect when there is none.",
+  "formal": "DiM_T = pi (1 - q P(y0 = J | T)) under independence and ceiling liars; spurious tau = -pi q [P_T1(J) - P_T0(J)]. T moves a share s of answers up one item.",
+  "test": "x3_rct_ceiling.py on the 31 real control margins, pi 0.3, s 0.1/0.2, q 0.5/1.",
+  "numbers": {
+   "s0.2_q1_spurious_tau_median": -0.019,
+   "min": -0.031,
+   "ratio_to_DiD_SE_median": 0.24,
+   "max": 1.3,
+   "s0.1_q0.5_median": -0.0047,
+   "BI_ceiling_tau_bounds_KCG97": [
+    -0.408,
+    0.438
+   ]
+  },
+  "leads": [
+   "F2|estimand|LD.standard|LQ.treatment_effect|control_model=none"
+  ],
+  "builds_on": [
+   "EI3",
+   "EST2"
+  ],
+  "known_check": "EI3 (non-differential ceiling lying across covariate cells) gives the identification side; EST2 says contrasts are governed by differential misreporting. The mechanical channel through the outer treatment's effect on control items was not searched beyond round 1.",
+  "claim": "Choose control items the outer treatment cannot move, or report the T effect on the control arm.",
+  "risk": "Effects are a quarter of a standard error in typical lists.",
+  "verdict": "weak"
+ },
+ {
+  "id": "EXP4",
+  "title": "Bounded vs unbounded control variables (Poisson ICT, item sum): union existence fragility equals TV(q0, q1), and what the ceiling cell buys",
+  "angle": "expansion: designs the lattice lacks (Poisson item count, single-sample/known-distribution controls)",
+  "tag": "fill",
+  "statement": "In a bounded list a design effect alone never erases an existence claim (the J+1 cell). With an unbounded control variable it is erased at TV(q0, q1). Once false confessions are allowed, every design's existence fragility is exactly TV(q0, q1).",
+  "formal": "Lemma: min share of design-effect movers or false confessors such that pi = 0 is feasible (no liars) = TV(q0, q1 restricted). Proof: any coupling's off-diagonal mass is realised by moving y1 or by a false confession at y1 = J; the min over couplings is TV.",
+  "test": "x4_unbounded.py (binomial J=4, J=8, Poisson mean 2 with no reserved top cell; pi 0.05-0.4) and a check of the lemma against DX1's union fragility on 26 real lists.",
+  "numbers": {
+   "lemma_check_max_abs_diff_26_lists": 5.6e-17,
+   "pi0.1_exist_DE_only": {
+    "binom_J4": "inf",
+    "binom_J8": "inf",
+    "poisson": 0.0271
+   },
+   "pi0.1_exist_union": {
+    "binom_J4": 0.0375,
+    "binom_J8": 0.0311,
+    "poisson": 0.0271
+   },
+   "pi0.1_half_DE_only": {
+    "binom_J4": 0.0146,
+    "binom_J8": 0.0097,
+    "poisson": 0.0089
+   },
+   "holders_fully_exposed": {
+    "binom_J4": 0.0625,
+    "binom_J8": 0.0,
+    "poisson": 0.0
+   }
+  },
+  "leads": [],
+  "builds_on": [
+   "DX1",
+   "le-W4414208267 (variant Poisson ICT)",
+   "le-W2803663273"
+  ],
+  "known_check": "Poisson ICT papers (Tian et al. 2014 SMMR; Wu et al. 2020 Stat Med noncompliance; Tang et al. 2025 VPICT) model noncompliance, not design effects; no design-effect robustness comparison found in a short search. The TV form of DX1's existence fragility is new to our folders but is a one-line lemma.",
+  "claim": "DX1's existence fragility has the closed form TV(q0, q1); the design-effect immunity of bounded lists rests on a cell holding pi q0(J) of the treated arm (0.6% at pi 0.1, J 4), so Poisson designs lose little robustness for their privacy gain.",
+  "risk": "Population only; the finite-sample value of the J+1 cell is smaller still.",
+  "verdict": "weak (lemma survives as a fill for DX1)"
+ }
+]

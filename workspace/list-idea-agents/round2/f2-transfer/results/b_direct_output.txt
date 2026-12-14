@@ -1,0 +1,38 @@
+
+london_validated (n=2529): truth 0.1352601156069364  list DiM 0.141  combined 0.156  P(admit) 0.092  admitters' DiM 0.839 (Aronow placebo: 1)  deniers' DiM 0.071
+  eps 0.0   lam 0.0   liars-only list [0.141, 0.141] w=0.000 | list&DQ intersect [0.141, 0.141] w=0.000 | joint refuted | +admitters truthful refuted
+  eps 0.0   lam 0.07  two-sided  list [0.071, 0.211] w=0.140 | list&DQ intersect [0.092, 0.211] w=0.119 | joint refuted | +admitters truthful refuted
+  eps 0.0   lam 0.14  two-sided  list [0.001, 0.281] w=0.280 | list&DQ intersect [0.092, 0.281] w=0.189 | joint refuted | +admitters truthful refuted
+  eps 0.02  lam 0.07  two-sided  list [0.013, 0.291] w=0.278 | list&DQ intersect [0.092, 0.291] w=0.199 | joint [0.092, 0.290] w=0.197 | +admitters truthful refuted
+  eps 0.05  lam 0.07  two-sided  list [0.000, 0.411] w=0.411 | list&DQ intersect [0.092, 0.411] w=0.319 | joint [0.092, 0.410] w=0.317 | +admitters truthful refuted
+  eps 0.02  lam 0.14  two-sided  list [0.000, 0.361] w=0.361 | list&DQ intersect [0.092, 0.361] w=0.269 | joint [0.092, 0.360] w=0.267 | +admitters truthful refuted
+  eps 0.05  lam 0.1   liars-only list [0.033, 0.441] w=0.409 | list&DQ intersect [0.092, 0.441] w=0.349 | joint [0.103, 0.440] w=0.336 | +admitters truthful refuted
+
+london_all (n=3094): truth None  list DiM 0.179  combined 0.204  P(admit) 0.124  admitters' DiM 0.804 (Aronow placebo: 1)  deniers' DiM 0.091
+  eps 0.0   lam 0.0   liars-only list [0.179, 0.179] w=0.000 | list&DQ intersect [0.179, 0.179] w=0.000 | joint refuted | +admitters truthful refuted
+  eps 0.0   lam 0.07  two-sided  list [0.109, 0.249] w=0.140 | list&DQ intersect [0.124, 0.249] w=0.126 | joint [0.158, 0.249] w=0.092 | +admitters truthful refuted
+  eps 0.0   lam 0.14  two-sided  list [0.039, 0.319] w=0.280 | list&DQ intersect [0.124, 0.319] w=0.196 | joint [0.124, 0.319] w=0.196 | +admitters truthful refuted
+  eps 0.02  lam 0.07  two-sided  list [0.046, 0.329] w=0.283 | list&DQ intersect [0.124, 0.329] w=0.206 | joint [0.124, 0.329] w=0.206 | +admitters truthful refuted
+  eps 0.05  lam 0.07  two-sided  list [0.000, 0.449] w=0.449 | list&DQ intersect [0.124, 0.449] w=0.326 | joint [0.124, 0.449] w=0.326 | +admitters truthful refuted
+  eps 0.02  lam 0.14  two-sided  list [0.000, 0.399] w=0.399 | list&DQ intersect [0.124, 0.399] w=0.276 | joint [0.124, 0.399] w=0.276 | +admitters truthful refuted
+  eps 0.05  lam 0.1   liars-only list [0.049, 0.479] w=0.431 | list&DQ intersect [0.124, 0.479] w=0.356 | joint [0.135, 0.479] w=0.345 | +admitters truthful refuted
+London DQ: share of admitters validated as voters 0.07851239669421488 ; share of validated nonvoters who deny 0.3162393162393162
+
+mexico (n=1004): truth None  list DiM 0.187  combined 0.206  P(admit) 0.057  admitters' DiM 0.671 (Aronow placebo: 1)  deniers' DiM 0.158
+  eps 0.0   lam 0.0   liars-only list refuted | list&DQ intersect refuted | joint refuted | +admitters truthful refuted
+  eps 0.0   lam 0.07  two-sided  list refuted | list&DQ intersect refuted | joint refuted | +admitters truthful refuted
+  eps 0.02  lam 0.07  two-sided  list refuted | list&DQ intersect refuted | joint refuted | +admitters truthful refuted
+  eps 0.05  lam 0.1   liars-only list [0.161, 0.437] w=0.276 | list&DQ intersect [0.161, 0.437] w=0.276 | joint [0.180, 0.429] w=0.249 | +admitters truthful refuted
+  eps 0.05  lam 0.14  two-sided  list [0.021, 0.477] w=0.456 | list&DQ intersect [0.057, 0.477] w=0.420 | joint [0.058, 0.469] w=0.412 | +admitters truthful refuted
+
+Simulation: true eps 0.0287, true misreport share 0.0100
+
+sim_deniers_misreport: truth 0.2  list DiM 0.161  combined 0.161  P(admit) 0.100  admitters' DiM 1.000 (Aronow placebo: 1)  deniers' DiM 0.068
+  eps 0.0   lam 0.0   liars-only list [0.161, 0.161] w=0.000 | list&DQ intersect [0.161, 0.161] w=0.000 | joint refuted | +admitters truthful refuted
+  eps 0.03  lam 0.01  liars-only list [0.069, 0.291] w=0.222 | list&DQ intersect [0.100, 0.291] w=0.191 | joint [0.105, 0.291] w=0.186 | +admitters truthful [0.105, 0.291] w=0.186
+  eps 0.03  lam 0.05  two-sided  list [0.019, 0.331] w=0.312 | list&DQ intersect [0.100, 0.331] w=0.231 | joint [0.100, 0.331] w=0.231 | +admitters truthful [0.100, 0.331] w=0.231
+  eps 0.05  lam 0.1   liars-only list [0.029, 0.461] w=0.433 | list&DQ intersect [0.100, 0.461] w=0.361 | joint [0.105, 0.461] w=0.356 | +admitters truthful [0.105, 0.461] w=0.356
+  eps 0.05  lam 0.1   two-sided  list [0.000, 0.461] w=0.461 | list&DQ intersect [0.100, 0.461] w=0.361 | joint [0.100, 0.461] w=0.361 | +admitters truthful [0.100, 0.461] w=0.361
+london_validated {'eps_min_list_lam0.0': 0.0, 'eps_min_joint_lam0.0': None, 'eps_min_list_lam0.07': 0.0, 'eps_min_joint_lam0.07': 0.0008, 'eps_min_list_lam0.14': 0.0, 'eps_min_joint_lam0.14': 0.0008, 'admitters_dim': 0.8386, 'admitters_dim_boot_se': 0.1255, 'eps_min_gain_lam0.07_boot_mean_sd_n': (0.00428389678330317, 0.003928453486540675, 200)}
+london_all {'eps_min_list_lam0.0': 0.0, 'eps_min_joint_lam0.0': None, 'eps_min_list_lam0.07': 0.0, 'eps_min_joint_lam0.07': 0.0, 'eps_min_list_lam0.14': 0.0, 'eps_min_joint_lam0.14': 0.0, 'admitters_dim': 0.8043, 'admitters_dim_boot_se': 0.1042, 'eps_min_gain_lam0.07_boot_mean_sd_n': (0.0023531744074884535, 0.0028997707904380673, 200)}
+mexico {'eps_min_list_lam0.0': 0.0246, 'eps_min_joint_lam0.0': None, 'eps_min_list_lam0.07': 0.0246, 'eps_min_joint_lam0.07': 0.0256, 'eps_min_list_lam0.14': 0.0246, 'eps_min_joint_lam0.14': 0.0256, 'admitters_dim': 0.6712, 'admitters_dim_boot_se': 0.2681, 'eps_min_gain_lam0.07_boot_mean_sd_n': (0.004981386112525728, 0.005363442666639622, 200)}

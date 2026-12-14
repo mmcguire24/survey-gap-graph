@@ -1,0 +1,59 @@
+{
+ "paper_id": "le-W7223705709",
+ "main_id": "srm-v20i3-hidden-practices-remain-hidden-l",
+ "short": "Failed list experiment on paying for sex in a Spanish opt-in panel: zero or negative list prevalence against 10% by direct question; design-effect test and direct-question split both reject",
+ "depth": "light",
+ "kind": "applied",
+ "read_method": "derived from the full-text reading record reading_records/srm-v20i3-hidden-practices-remain-hidden-l.md (read in full in batch A9, 2026-12-11); not reread",
+ "source_url": "https://ojs.ub.uni-konstanz.de/srm/article/download/8532/7988",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "paying for sexual services",
+   "country": "Spain",
+   "year_fielded": "2022",
+   "design": "LD.paired_direct",
+   "features": {
+    "J": 3,
+    "control_correlation": "not_stated",
+    "allocation": "827 of 1603 treated",
+    "sensitive_position": "not_stated",
+    "mode": "self_web",
+    "direct_question": "all_before_list",
+    "sample": "opt_in_panel"
+   },
+   "n": {
+    "control": 776,
+    "treatment": 827,
+    "total": 1603
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.combined_direct"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.sensitivity_bias"
+   ],
+   "estimate": "implied prevalence 0% for men and women; combined list-direct -0.012 (SE = 0.04); direct question 10%",
+   "diagnostics": {
+    "LT.design_effect_test": "rejected",
+    "LT.placebo_split": "rejected",
+    "LT.balance": "not_rejected"
+   },
+   "data": {
+    "public": null,
+    "doi": null,
+    "form": "arm_means",
+    "where": "arm means and SDs by gender in the paper; microdata access not stated"
+   }
+  }
+ ],
+ "results": [],
+ "notes": [
+  "[reader note] Design-effect test Bonferroni p = 0.013. Direct-question split: difference 0.52 among direct admitters (expected about 1) and -0.12 among deniers (expected 0).",
+  "[reader note] Balance: gender was the one significant imbalance of about nine tests (p = 0.011); recorded as not rejected.",
+  "[reader note] The negative combined estimate is read here as a diagnostic, not a prevalence: both the no-liars and no-design-effect conditions the combined estimator needs fail in the split check."
+ ]
+}

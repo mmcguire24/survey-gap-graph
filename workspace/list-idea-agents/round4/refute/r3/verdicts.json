@@ -1,0 +1,92 @@
+{
+ "refuter": "r3",
+ "known_answer_tests": [
+  {"test": "Blair-Imai shares: listlp.type_ranges(d, blair_imai()) == blair_imai_shares(d)", "lists": ["HM09", "BIL14", "RTF10"],
+   "result": "pass (max diff 1.2e-16)", "script": "refute/r3/work/ka.py run 20261213T212515664473Z-4c223122"},
+  {"test": "Li 2019 engine vs hand formula (lambda = 1 - q1(J+1)/q0(J))", "lists": ["HM09", "MPY14_2", "AALL1"],
+   "result": "pass (to 1e-15). Liars relaxed with NoDesignEffect and NoFalseConfessions kept", "script": "refute/r3/work/ka.py run 20261213T212515664473Z-4c223122"},
+  {"test": "Li 2019 on bounds/data/m15_summary.csv via bounds/validate.py", "result": "not run: neither file exists in the sandbox"},
+  {"test": "coding: 'no' list engine load = hand mirror; DiM(RIS16) + DiM(RIS16_yes) = 1", "lists": ["HM09", "RIS16", "RIS16_yes"],
+   "result": "pass (mirror match; sum 1.0). All assumptions here are in engine coordinates (target = sensitive answer counted)", "script": "refute/r3/work/ka.py run 20261213T212515664473Z-4c223122"},
+  {"test": "BCM 2020 Table 4", "result": "not used by b3; not run"},
+  {"test": "re-runs of b3's own scripts in a copy (work/b3copy, python3 -I via runstamp)", "result": "factorial.py summary, factorial_mc.py mc.json, channels.py partA/frontier/summary identical to b3's cited runs. The channels.py re-run was stopped before its bootstrap (no manifest; dataset_channels.json not rewritten)",
+   "script": "runs 20261214T022956330087Z-f863c7bf, 20261214T022959109701Z-daa13a9b, 20261214T022956508249Z-63a973f4"}
+ ],
+ "ideas": [
+  {
+   "id": "B3-1",
+   "verdict": "survives_cut",
+   "reason": "Theorem 1, the revelation corollary, the closed forms and the exp(-J eps) frontier hold; the claim that only an unbounded control or a randomizing device avoids revelation, and the reading of P(Y0=J) as the price of revealing nobody, hold only for one treated arm: a control + top-merge + cyclic three-arm design identifies prevalence by randomization alone with no holder-only report.",
+   "headlines": [
+    {"text": "5892 of 5892 and 3348 of 3348 identifying channels have a holder-only report; 19156 non-identified channels have none",
+     "implication_tested": "If Theorem 1 and the corollary hold, an independent null-space rank test over all 65536 maps gives the same counts",
+     "verdict": "survives", "reason": "reproduced exactly by an independent enumeration and by re-running channels.py. Theorem 1 is Scheffe's estimability criterion (known); the corollary is the new part",
+     "script": "refute/r3/work/b31_refute.py T1 run 20261213T212751452201Z-b2689e4d"},
+    {"text": "W >= exp(-J eps) (proved for top-merge, cyclic, OR; no counterexample J = 2, 3, 4)",
+     "implication_tested": "If the frontier holds, the closed forms equal the LP width on random laws, and a search over control law AND pi jointly finds no point with log W + J eps < 0",
+     "verdict": "survives", "reason": "closed forms match LP to 5e-16 (J = 2..5, 300 laws each; 4e-7 at J = 5 cyclic, solver tolerance). The width depends on pi at fixed control law for J >= 3 (range up to 0.24), so b3's search at pi = 0.3 alone was incomplete, but the joint search (J = 2, 3, 4) and a J = 5 search find min log W + J eps = -1.3e-15. General coarsenings remain a conjecture, as b3 says",
+     "script": "refute/r3/work/b31_more.py (a, e) run 20261214T023056035258Z-2c7c803b; b31_frontier3.py runs 20261214T023838*-903a30e5; b31_refute.py T4"},
+    {"text": "price of revealing no ceiling holder = control ceiling share, median 0.110 (0.008-0.385), vs 0.043 of treated respondents revealed",
+     "implication_tested": "If P(Y0=J) is the price of revealing nobody, no design under the same assumptions reaches width 0 without a holder-only report; and the BI ceiling-liar bound has the same slack",
+     "verdict": "survives_cut",
+     "reason": "numbers reproduce (0.110, 0.043, LP = q0[J] in 18 of 18 feasible). But with two treated arms (top merge and cyclic) prevalence is identified with no holder-only report in any arm (identified pairs 13 of 45, 155 of 666, 2134 of 11325, 33521 of 226801 at J = 2..5; single arm 0); width 0 at a variance ratio median 1.32 (1.05-1.56, 31 of 31, independent law, pi = 0.3). So 0.110 is the price for a single treated arm only. Equivalence with BI ceiling liars holds on the top-merged data (18 of 18), not on the fielded list, where the ceiling-liar width is narrower in 17 of 17",
+     "corrected": "price of revealing no ceiling holder with one treated arm; a three-arm deterministic design pays in variance instead (x1.32 median) at width 0",
+     "script": "refute/r3/work/b31_refute.py T2, b31_more.py (b, d), b31_design_var.py run 20261214T023541994899Z-a87973d7, b3_final.py run 20261214T072444070254Z-2a7925a6"},
+    {"text": "OR width median 0.87 (0.56-1.00); cyclic is the cheapest non-revealing coarsening in 9 of 31 (KCG97 0.054 vs 0.385)",
+     "implication_tested": "If cyclic beats top merge on real data, it does so where both plug-in LPs are feasible, at a rate above a pi = 0 placebo",
+     "verdict": "survives_cut",
+     "reason": "OR median 0.87 on 18 reproduced. The cyclic win is 2 of 18 where both LPs are feasible (ACCG15_1, ACCG15_2); the other 7 of the 9 (KCG97_1 among them) have an infeasible top-merge LP and compare an LP with a closed form. Placebo (pi = 0, independent SeedSequence per list and rep, not artefact_check's shared seed): the idea's rule fires in 56 of 310",
+     "corrected": "cyclic cheaper than top merge in 2 of 18 datasets where both plug-in LPs are feasible",
+     "script": "refute/r3/work/b31_more.py (c) run 20261214T023056035258Z-2c7c803b"}
+   ],
+   "flip_numbers": [
+    {"statement": "Control arm + one top-merge arm ({J,J+1} merged) + one cyclic arm ({0,J+1} merged), randomization, NoDesignEffect, NoLiars, NoFalseConfessions: pi recovered exactly from the three arms' report laws on random interior laws, with no report in either treated arm given only by holders",
+     "expected": "max abs recovery error <= 5e-15 at J = 2..5 (200 laws each); holder-only reports: none in either arm",
+     "flips": "statement 'no deterministic aggregation of bounded items escapes; only Poisson ICT or a randomizing device escapes, each by adding an assumption', and headline 3's 'price of revealing no ceiling holder'",
+     "script": "refute/r3/work/b31_more.py (key recovery_top_plus_cyclic in d_design_level.json); b31_refute.py T2 (top_merge_plus_cyclic_identified)"},
+    {"statement": "Efficient n*Var ratio, three-arm top-merge + cyclic design (best allocation on a grid) over the 50/50 count list, at each dataset's control law independent of the trait, pi = 0.3",
+     "expected": "median 1.32, range 1.05-1.56, 31 of 31 datasets",
+     "flips": "headline 3 comparator (the only zero-width alternative named is the revealing count list)",
+     "script": "refute/r3/work/b31_design_var.py (summary.pi0.3.top_cyclic), b3_final.py (ratio_top_cyc)"},
+    {"statement": "Datasets where the cyclic merge has a smaller plug-in LP width than the top merge, among datasets where both LPs are feasible",
+     "expected": "2 of 18 (of 31)",
+     "flips": "headline 4 '9 of 31'",
+     "script": "refute/r3/work/b31_more.py (c_cyclic_count.json real_both_rule / real_both_feasible)"}
+   ]
+  },
+  {
+   "id": "B3-2",
+   "verdict": "survives_cut",
+   "reason": "All numbers reproduce, but the factorial's gain over the Blair-Imai multi-item design exists only under an added no-design-effect assumption on multi-item cells; at equal slack the factorial is worse (0.73-0.75), and the built-in check detects the violation with power equal to one minus the main-effect coverage (about 0.21-0.25 at a 10% AB-cell deflation, n = 1800).",
+   "headlines": [
+    {"text": "(1+sqrt K)^2/4 = 1.457, 1.866, 2.25, 3.66 at K = 2, 3, 4, 8",
+     "implication_tested": "If true, GLS with equal cell variances gives these ratios, and no design over random allocations beats 4 sigma^2 per item",
+     "verdict": "survives_cut", "reason": "closed forms reproduced; random-design search min 4.0002 vs bound 4 (K = 2, 3, 4). Comparator is not at equal slack: if multi-item cells are not assumed additive (equal slack with Blair-Imai), the ratio is 0.729 at K = 2. Core is Raghavarao-Federer 1979. With realistic binomial heteroskedasticity the K = 8 ratio falls to 1.66-2.97",
+     "corrected": "gain of (1+sqrt K)^2/4 holds only after adding NoDesignEffect in multi-item cells; at equal slack 0.73 (K = 2)",
+     "script": "refute/r3/work/b32_refute.py F1 run 20261213T213924716120Z-c18eca2a; b32_more.py G1, G2 run 20261214T023131716022Z-fba74023"},
+    {"text": "1.13-1.34 (both optimal) and 1.15-1.42 (fielded vs equal factorial) on AALL, KCG97, MPY14",
+     "implication_tested": "If true, plug-in GLS with the Frechet range of Cov(Z_A,Z_B) gives these ratios, and bootstrap intervals stay above 1",
+     "verdict": "survives_cut", "reason": "reproduced (AALL 1.29-1.34, KCG97 1.27-1.30, MPY14 1.13-1.28); bootstrap ratios below 1 in 0 resamples. Same equal-slack cut: 0.743-0.750 on the three studies when multi-item cells are not assumed additive",
+     "script": "refute/r3/work/b32_refute.py F2; b32_more.py G1, G3"},
+    {"text": "50/50 keeps >= 0.967 (median 0.995) of efficiency in 31 of 31; Neyman share 0.51-0.59; fielded AALL 0.84",
+     "implication_tested": "If true, the closed form on plug-in arm SDs over 31 of 31 datasets gives these values",
+     "verdict": "survives", "reason": "reproduced: min 0.967, median 0.995, Neyman 0.509-0.592, AALL1 0.843, AALL2 0.836. Known (Neyman allocation; Kuha-Jackson saturation)",
+     "script": "refute/r3/work/b32_refute.py F3"},
+    {"text": "MC variance ratio 1.36 / 1.28, coverage 0.938-0.955, bias <= 0.0015",
+     "implication_tested": "If true, a re-run of factorial_mc.py in a copy reproduces it",
+     "verdict": "survives", "reason": "identical re-run (seed 2026). DGM builds in all three assumptions, as declared",
+     "script": "run 20261214T022959109701Z-daa13a9b"},
+    {"text": "10% AB-cell deflation: bias -0.048, coverage 0.78, interaction test rejects 0.23 at n = 1800",
+     "implication_tested": "If true, an independent simulation gives bias near -delta P(Y0>=1)/2 and power near the closed form",
+     "verdict": "survives", "reason": "independent MC: bias -0.0512 (MCSE 0.0009; closed -0.0493), coverage 0.765 and 0.757, rejection 0.208 and 0.25 (MCSE 0.009-0.010); closed form 0.226. Rejection rate equals 1 - main-effect coverage exactly at equal allocation; n for 80% power about 9700. NoLiars and NoFalseConfessions kept while the AB-cell design effect is relaxed",
+     "script": "refute/r3/work/b32_refute.py F4; b32_more.py G4"}
+   ],
+   "flip_numbers": [
+    {"statement": "Per-item n*Var ratio, Blair-Imai multi-item design at its optimal allocation over the equal 2^K factorial, when multi-item cells are not assumed additive (only control and one-item cells usable), equal cell variances",
+     "expected": "0.729 at K = 2 (0.466 at K = 3); real AALL1, KCG97_1, MPY14_1: 0.743, 0.745, 0.750",
+     "flips": "headlines 1-2 as comparisons 'at equal slack'",
+     "script": "refute/r3/work/b32_more.py (G1_equal_slack.json)"}
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "paper_id": "le-W2112046477",
+ "main_id": null,
+ "short": "Bayesian posterior means and variances for the single-sample improved item count technique under five priors, with a 50-student application",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by list-reader",
+ "source_url": "https://revistas.unal.edu.co/index.php/estad/article/download/44350/47659",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "visiting adult-content websites",
+   "country": "Pakistan",
+   "year_fielded": null,
+   "design": "LD.standard",
+   "features": {
+    "J": 3,
+    "control_correlation": "not_stated",
+    "allocation": "single sample, no control arm",
+    "sensitive_position": "not_stated",
+    "mode": "not_stated",
+    "direct_question": "none",
+    "sample": "student"
+   },
+   "n": {"control": null, "treatment": null, "total": 50},
+   "estimators": ["LX.bayes"],
+   "estimands": ["LQ.prevalence"],
+   "estimate": "posterior mean of prevalence 0.386 (simple Beta a=5,b=10), 0.406 (uniform), 0.397 (Haldane), 0.4035 (mixture of 4 Betas), 0.4152 (elicited Beta a=2,b=0.0540); posterior variance 0.0030, 0.0035, 0.0036, 0.0030, 0.0034; 95% intervals 0.278-0.492, 0.293-0.523, 0.284-0.523, 0.284-0.507, 0.292-0.522",
+   "diagnostics": {},
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "microdata",
+    "where": "individual responses of the 50 students printed in Table 14 of the paper; no archive"
+   }
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "estimator",
+   "text": "Posterior distribution, posterior mean and posterior variance in closed form (sums of Beta functions) for the prevalence in the single-sample improved ICT (each item is an OR of an innocuous characteristic and the sensitive one, equal innocuous prevalence so the count is binomial), under Beta, uniform, Haldane, mixture-of-Beta and elicited-Beta priors",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.bayes"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.control_binomial_mean", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "proven",
+   "where": "Section 3, equations (9)-(24)"
+  },
+  {
+   "id": "R2",
+   "type": "simulation",
+   "text": "Numerical comparison of posterior means and variances across priors for g=3 and g=7 at fixed sums of responses and n=20..50; posterior variances under all priors are below the variance of the ML (moment) estimator for g=7, theta_F=0.143 and sums 30, 60, 90; simple Beta and elicited Beta are preferred by minimum variance depending on n, g and the sum of responses; posterior undefined when n*g <= n*ybar for some priors",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.bayes", "LX.ml"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.no_liars", "LA.control_binomial_mean", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Section 4, Tables 1-13"
+  },
+  {
+   "id": "R3",
+   "type": "empirical",
+   "text": "Application to 50 students with g=3 red/white card boxes (theta_F=0.33) as innocuous items; Bayesian estimates of prevalence 0.386-0.415",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.bayes"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.no_liars", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 5, Tables 14-15"
+  }
+ ],
+ "questions": [],
+ "notes": [
+  "[reader note] The design is the Hussain, Shah and Shabbir (2012) single-sample ICT: every item is an OR of an innocuous item and the sensitive trait and there is no control arm. It is not the Miller two-arm list; LD.standard is the nearest id (profile proposal: LD.single_sample_or, nearest LD.standard).",
+  "[reader note] Application: text says n*ybar = 90 and Table 14 is described as 'table 13'; Table 14 responses were not summed. Tables 1-12 numerics not copied. The paper gives no variance of the estimates besides Table 15. Elicited prior (a=2, b=0.0540) is said to be elicited 'from the data'.",
+  "[reader note] The paper's 'ML estimator' is the moment estimator (2), compared with Bayes only via its variance (eq. 4, Table 13); no design-effect or liar diagnostics are discussed."
+ ]
+}

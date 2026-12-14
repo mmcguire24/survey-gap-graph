@@ -1,0 +1,479 @@
+{
+ "paper_id": "le-W2092564267",
+ "main_id": null,
+ "short": "Multivariate regression (NLS, ML) for standard, multiple-sensitive-item, direct-question and control-items-asked-directly list designs, a design-effect test, and ceiling/floor liar models and bounds, applied to racial-prejudice lists",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, read in full by list-reader (Supplementary Materials and Appendix 4 proofs referenced but not in the text file)",
+ "source_url": "https://doi.org/10.1093/pan/mpr048",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "racial prejudice: black family moving next door (1991 National Race and Politics Survey)",
+   "country": "United States",
+   "year_fielded": "1991",
+   "design": "LD.multi_sensitive",
+   "features": {
+    "J": 3,
+    "control_correlation": "unplanned",
+    "allocation": "not_stated",
+    "sensitive_position": "last",
+    "mode": "not_stated",
+    "direct_question": "none",
+    "sample": "other"
+   },
+   "n": {
+    "control": 589,
+    "treatment": 624,
+    "total": 1795
+   },
+   "estimators": [
+    "LX.ml",
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.coefficients",
+    "LQ.subgroup_prevalence"
+   ],
+   "estimate": "Control counts 0-3: 8,132,222,227; treatment counts 0-4: 19,123,229,219,34. Type estimates pi_01 = -1.7% (SE 0.8). Regression: South and age x South effects reported in Table 3 (South 4.751, SE 1.850; South x age -0.643, SE 0.347).",
+   "diagnostics": {
+    "LT.design_effect_test": "rejected"
+   },
+   "data": {
+    "public": true,
+    "doi": null,
+    "form": "count_table",
+    "where": "Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm"
+   }
+  },
+  {
+   "id": "L2",
+   "topic": "racial prejudice: black leaders asking for affirmative action (1991 National Race and Politics Survey)",
+   "country": "United States",
+   "year_fielded": "1991",
+   "design": "LD.multi_sensitive",
+   "features": {
+    "J": 3,
+    "control_correlation": "unplanned",
+    "allocation": "not_stated",
+    "sensitive_position": "last",
+    "mode": "not_stated",
+    "direct_question": "none",
+    "sample": "other"
+   },
+   "n": {
+    "control": 589,
+    "treatment": 582,
+    "total": 1795
+   },
+   "estimators": [
+    "LX.ml",
+    "LX.ml_ceiling_floor",
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.coefficients",
+    "LQ.subgroup_prevalence"
+   ],
+   "estimate": "Control counts as L1; treatment counts 0-4: 9,78,172,184,139. pi_01 = -0.2% (SE 0.7). South minus non-South proportion 0.250 (SE 0.095) without ceiling/floor adjustment, 0.146 (SE 0.074) with; ceiling liars about 0.0002, floor liars 0.0115; BIC prefers model without ceiling or floor effects (2939.7 vs 2975.1, 2983.1, 3018.5).",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected"
+   },
+   "data": {
+    "public": true,
+    "doi": null,
+    "form": "count_table",
+    "where": "Replication archive cited as Blair and Imai (2011b); location not printed; Table 2 prints the count distribution by arm"
+   }
+  },
+  {
+   "id": "L3",
+   "topic": "affirmative action, list vs direct question (1994 Multi-Investigator Survey, white respondents)",
+   "country": "United States",
+   "year_fielded": "1994",
+   "design": "LD.paired_direct",
+   "features": {
+    "J": 4,
+    "control_correlation": "unplanned",
+    "allocation": "not_stated",
+    "sensitive_position": "not_stated",
+    "mode": "not_stated",
+    "direct_question": "separate_group",
+    "sample": "other"
+   },
+   "n": {
+    "control": null,
+    "treatment": null,
+    "total": null
+   },
+   "estimators": [
+    "LX.ml",
+    "LX.combined_direct"
+   ],
+   "estimands": [
+    "LQ.sensitivity_bias",
+    "LQ.subgroup_prevalence"
+   ],
+   "estimate": "Social desirability bias S(x) by party and college: largest among Democrats; non-college respondents conceal more than college graduates (difference 44.5 points for independents, 51.5 for Republicans). Numeric estimates shown in Fig. 3 only.",
+   "diagnostics": {},
+   "data": {
+    "public": true,
+    "doi": null,
+    "form": "none",
+    "where": "Replication archive cited as Blair and Imai (2011b); contents for this survey not described"
+   }
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "estimator",
+   "text": "ML estimator (EM) for several sensitive items sharing one control list: model control count marginally and each sensitive item given control count, giving efficiency over item-by-item NLS",
+   "designs": [
+    "LD.multi_sensitive"
+   ],
+   "estimators": [
+    "LX.ml"
+   ],
+   "estimands": [
+    "LQ.coefficients",
+    "LQ.subgroup_prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.sensitive_logit",
+    "LA.control_binomial_mean",
+    "LA.iid_sampling"
+   ],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Section 2.3, eqs 9-14; likelihood in Supplementary Materials 1"
+  },
+  {
+   "id": "R2",
+   "type": "estimator",
+   "text": "NLS (two-step, robust SEs) and exact Poisson-Binomial ML (EM) estimators for the design where control items are asked directly in the control arm; exact likelihood replaces Corstange's binomial approximation",
+   "designs": [
+    "LD.listit"
+   ],
+   "estimators": [
+    "LX.listit",
+    "LX.nls",
+    "LX.ml"
+   ],
+   "estimands": [
+    "LQ.coefficients",
+    "LQ.subgroup_prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.control_items_independent",
+    "LA.sensitive_logit",
+    "LA.iid_sampling"
+   ],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Section 2.4, Appendix A.1; SEs in Supplementary Materials 2"
+  },
+  {
+   "id": "R3",
+   "type": "simulation",
+   "text": "LISTIT-design simulation: ML beats NLS beats LISTIT (Corstange) in bias, RMSE and 90% coverage, gaps larger at small n; all similar at n=1500 (n 500-1500, J 3 or 4, 10,000 draws)",
+   "designs": [
+    "LD.listit"
+   ],
+   "estimators": [
+    "LX.listit",
+    "LX.nls",
+    "LX.ml"
+   ],
+   "estimands": [
+    "LQ.coefficients"
+   ],
+   "assumes": [
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.control_items_independent"
+   ],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Section 2.6, Fig. 4"
+  },
+  {
+   "id": "R4",
+   "type": "estimator",
+   "text": "Regression estimand for social desirability bias S(x) = direct-question prevalence minus list prevalence given covariates, by fitting a list-experiment model and a direct-question logit separately; extends to multiple-item and listit designs",
+   "designs": [
+    "LD.paired_direct"
+   ],
+   "estimators": [
+    "LX.combined_direct",
+    "LX.ml"
+   ],
+   "estimands": [
+    "LQ.sensitivity_bias"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.sensitive_logit",
+    "LA.no_order_effect"
+   ],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Section 2.2, eq 8"
+  },
+  {
+   "id": "R5",
+   "type": "test",
+   "text": "Design-effect test: H0 is that all type proportions pi_yz >= 0, i.e. two stochastic-dominance relations between arm CDFs; LRT with chi-bar-square p values (Kudo, Perlman), Bonferroni across the two relations, GMS moment selection (Andrews and Soares); extends to multiple items and listit design. Failure to reject is not evidence of no design effect, and offsetting design effects can go undetected",
+   "designs": [
+    "LD.standard",
+    "LD.multi_sensitive",
+    "LD.listit"
+   ],
+   "estimators": [],
+   "estimands": [
+    "LQ.misreport_rate"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.iid_sampling"
+   ],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Section 3.1, eqs 18-20, Appendix A.2"
+  },
+  {
+   "id": "R6",
+   "type": "simulation",
+   "text": "Power of the design-effect test depends on prevalence of the sensitive item and mean control count; power zero in a region that does not shrink with n (n 500-2000, J=3); largest when prevalence is extreme",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [],
+   "estimands": [
+    "LQ.misreport_rate"
+   ],
+   "assumes": [
+    "LA.randomization"
+   ],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Section 3.5, Fig. 5"
+  },
+  {
+   "id": "R7",
+   "type": "estimator",
+   "text": "ML estimator allowing ceiling and floor liars: models probabilities q-bar(x) (answer J instead of J+1) and q(x) (answer 0 instead of 1); identified by adding independence of control count and trait given X (eq 23), which adds the constraints needed beyond the just-identified types",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.ml_ceiling_floor"
+   ],
+   "estimands": [
+    "LQ.coefficients",
+    "LQ.subgroup_prevalence",
+    "LQ.misreport_rate"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.ceiling_floor_liars_only",
+    "LA.sensitive_logit",
+    "LA.iid_sampling"
+   ],
+   "relaxes": [
+    {
+     "drop": "LA.no_liars",
+     "to": "LA.ceiling_floor_liars_only",
+     "relative_to": "Imai 2011 ML estimator"
+    }
+   ],
+   "status": "asserted",
+   "where": "Section 3.2.2-3.2.3, eqs 21-29; likelihood in Supplementary Materials 3"
+  },
+  {
+   "id": "R8",
+   "type": "bound",
+   "text": "Sharp bounds on prevalence with ceiling and floor liars and no further restriction: lower bound sum_y{P(Y<=y|T=0)-P(Y<=y|T=1)} (the difference-in-means value), upper bound P(Y=0|T=0)+sum_{y=1}^{J-1}{...}+P(Y=J|T=0); ceiling and floor lying therefore only bias the standard estimate downward",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.bounds"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.ceiling_floor_liars_only"
+   ],
+   "relaxes": [
+    {
+     "drop": "LA.no_liars",
+     "to": "LA.ceiling_floor_liars_only",
+     "relative_to": "difference-in-means estimator"
+    }
+   ],
+   "status": "proven",
+   "where": "Section 3.2.2, Appendix A.3, eq A19"
+  },
+  {
+   "id": "R9",
+   "type": "estimator",
+   "text": "Same likelihood approach adapted to a negative design effect of at most one item (parameters r0(x), r1(x)), under independence of control count and trait given X",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.ml"
+   ],
+   "estimands": [
+    "LQ.coefficients",
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.monotone_design_effect",
+    "LA.no_liars",
+    "LA.sensitive_logit",
+    "LA.iid_sampling"
+   ],
+   "relaxes": [
+    {
+     "drop": "LA.no_design_effect",
+     "to": "LA.monotone_design_effect",
+     "relative_to": "Imai 2011 ML estimator"
+    }
+   ],
+   "status": "asserted",
+   "where": "Section 3.3, Table 5"
+  },
+  {
+   "id": "R10",
+   "type": "empirical",
+   "text": "1991 NRPS: ML on two sensitive items finds South and age x South effects; generational change slower among southern whites; gender effect disappears after covariates; design-effect test rejects for the black-family item but not for affirmative action; South gap for affirmative action robust to ceiling and floor adjustment",
+   "designs": [
+    "LD.multi_sensitive"
+   ],
+   "estimators": [
+    "LX.ml",
+    "LX.ml_ceiling_floor"
+   ],
+   "estimands": [
+    "LQ.coefficients",
+    "LQ.subgroup_prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars"
+   ],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Sections 2.5, 3.4, Tables 3, 6, 7"
+  },
+  {
+   "id": "R11",
+   "type": "empirical",
+   "text": "1994 MIS: social desirability bias on affirmative action is largest among Democrats and non-college respondents after adjusting for age, gender, South, college",
+   "designs": [
+    "LD.paired_direct"
+   ],
+   "estimators": [
+    "LX.combined_direct"
+   ],
+   "estimands": [
+    "LQ.sensitivity_bias"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars"
+   ],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 2.5.2, Fig. 3"
+  },
+  {
+   "id": "R12",
+   "type": "software",
+   "text": "Methods implemented in the R package list (CRAN)",
+   "designs": [
+    "LD.standard",
+    "LD.multi_sensitive",
+    "LD.listit"
+   ],
+   "estimators": [
+    "LX.ml",
+    "LX.nls",
+    "LX.ml_ceiling_floor"
+   ],
+   "estimands": [
+    "LQ.coefficients"
+   ],
+   "assumes": [],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Introduction"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Sharp bounds on prevalence in a standard list when the sensitive item changes control answers by at most one item in a known direction, analogous to R8 for ceiling and floor liars",
+   "relaxes": [
+    "LA.no_design_effect"
+   ],
+   "designs": [
+    "LD.standard"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "anchors": [
+    "R8",
+    "R9"
+   ],
+   "stakes": "The paper gives bounds only for ceiling and floor liars and handles design effects through an independence-based likelihood; bounds would not need that independence",
+   "known": "R9 models a negative design effect parametrically; no bound is given"
+  },
+  {
+   "id": "Q2",
+   "text": "Is the ceiling and floor liar model of R7 still identified if the independence of control count and trait (eq 23) is replaced by the weaker conditional version used for covariate-adjusted bounds",
+   "relaxes": [
+    "LA.control_items_independent"
+   ],
+   "designs": [
+    "LD.standard"
+   ],
+   "estimands": [
+    "LQ.coefficients"
+   ],
+   "anchors": [
+    "R7",
+    "R8"
+   ],
+   "stakes": "Eq 23 is the added assumption that makes q-bar and q identified; the paper warns it fails if liars decide based on control answers",
+   "known": "R8 gives covariate-free sharp bounds without eq 23; covariate-based bounds are not derived"
+  }
+ ],
+ "notes": [
+  "[reader note] Supplementary Materials 1-3 (likelihoods, SEs) are not in the text file; Appendix 4 referenced in the body is labeled A.1-A.3 in the text.",
+  "[reader note] Replication archive is named (Blair and Imai 2011b) but no DOI or host is printed; public flag set from the statement that it is available.",
+  "[reader note] Mode, allocation and sample type of the NRPS and MIS are not stated in the paper. N=1795 is the total for NRPS (control 589, treatments 624 and 582 = 1795); MIS arm sizes not printed. MIS direct question: Section 2.2 describes it as asked of the control group, footnote 13 says a separate group in this survey; recorded as separate_group.",
+  "[reader note] Text vs table: Figure 5 caption says n 500, 1000, 2000 and delta from -0.2 to 0.2; text says 500, 1000, 1500 and -0.6 to 0.6.",
+  "[reader note] Eq 23 (control count independent of sensitive trait given X) has no profile term (profile proposal: LA.control_independent_of_trait, nearest LA.control_items_independent); LA.control_items_independent used as nearest.",
+  "[reader note] Design-effect test has no estimator id (profile proposal: LX.design_effect_test, nearest none); recorded as test result with empty estimators."
+ ]
+}

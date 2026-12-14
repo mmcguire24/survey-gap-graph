@@ -1,0 +1,295 @@
+{
+ "agent": "a2",
+ "round": 3,
+ "date": "2026-12-13",
+ "ideas": [
+  {
+   "id": "A2-1",
+   "title": "A valid lower confidence bound for the minimum design-effect share eps_min: exact taut-string form, band widening, and why plug-in and bootstrap 'design effects' are mostly noise",
+   "tag": "extend",
+   "statement": "Neutral restatement: two independent samples of a count give two empirical distribution functions; the smallest share of units that must change their baseline count for the second sample to be the first one shifted by 0 or 1 is a minimal-contamination functional. We give its exact form (half the length of the shortest path through a band of distribution-function differences, an O(J) taut-string pass; the two-gap form in LE.dx2.epsmin_ks_form is a lower bound that can be strict), show it is monotone in the band, and so obtain a lower confidence bound by widening the band with simultaneous one-sided bounds. At zero the bound inverts a max-t form of the Blair-Imai design-effect test; above zero it bounds the size of the design effect the counts demand. On placebo splits of the 31 datasets, where no design effect exists, the plug-in eps_min exceeds 0.02 in 46% and a naive bootstrap lower bound is positive in 41%; the band-widening bound is positive in 0.6%. On the real lists only Mississippi (RIS16) has a positive 95% bound (0.005 of respondents, plug-in 0.031), against 14 positive plug-ins and 6 positive naive-bootstrap bounds. The bound is conservative (simulated coverage 0.968 to 1.000) because the critical value is simultaneous over 2J contrasts.",
+   "formal": "Prop 1 (reduction, NoLiars+NoFalseConfessions; eps_min is liar-agnostic): with l_y = F1(y)-F0(y), u_y = F1(y+1)-F0(y), y<J, eps_min = min PV(D) s.t. l <= D <= u, D(-1)=D(J)=0, PV = positive variation. Prop 2: eps_min = (1/2) * total variation of the taut string through [l_y,u_y] from 0 to 0 (greedy O(J)); max_y(l_y)_+ + max_y(-u_y)_+ <= eps_min with strict inequality possible (J=4 counterexample: 0.345 vs 0.402). Prop 3: eps_min is nondecreasing in l and nonincreasing in u. Prop 4: if P(l~ <= l, u~ >= u) >= 1-alpha then P(eps_min(l~,u~) <= eps_min) >= 1-alpha; max-t gives this asymptotically (fixed J, cell variances bounded below), DKW-Massart in finite samples. Proofs in a2/NOTES.md.",
+   "headlines": [
+    {
+     "value": "On placebo lists (no design effect): naive-bootstrap 95% lower bound on eps_min > 0 in 0.41 (64 of 155 splits), plug-in eps_min > 0.02 in 0.46 (288 of 620), band-widening 95% bound > 0 in 0.006 (4 of 620)",
+     "estimand": "rate at which each method signals a design effect (LCB > 0, or the plug-in > 0.02 rule) on placebo lists whose population eps_min is 0",
+     "denominator": "lists",
+     "comparator_at_equal_slack": "same data, same assumption set (DesignEffectTV only; eps_min is identical with or without NoLiars/NoFalseConfessions, Prop 1), same one-sided 5% level: naive bootstrap percentile LCB and the plug-in > 0.02 rule",
+     "conditional_on": [
+      "DesignEffectTV"
+     ],
+     "dgp_builds_in": [
+      "NoDesignEffect (random split of real control respondents)",
+      "pi = 0 (no sensitive item)"
+     ],
+     "tested_assumption": [],
+     "search_bounds": "n/a",
+     "estimator": "plug-in; naive multinomial bootstrap (B = 2000, 5% quantile); band widening (one-sided simultaneous max-t over 2J contrasts)",
+     "sampling": "with uncertainty",
+     "sided": "one-sided",
+     "scope": "620 placebo splits, 20 per dataset over 31 of 31 datasets in listdata.datasets(); bootstrap on the first 5 splits of each (155)",
+     "closed_form_attempt": "Prop 2 gives eps_min in closed form; with pi = 0 every lower constraint binds (l_y = 0), the least favourable null, so P(plug-in > 0) -> 1 - P(F1-hat(y) <= F0-hat(y) for all y), not evaluated analytically",
+     "source_reproduced": "PM.null_eps_min's noise check could not be re-run (its script is not in round3/); our naive bootstrap gives the same count, 6 of 31, on the real lists",
+     "script": "a2/real_epsmin.py, results/20261213T180932688031Z-421ce80a"
+    },
+    {
+     "value": "Band widening covers eps_min in 186 of 186 simulation cells (coverage 0.968 to 1.000); naive bootstrap below 0.95 - 2 MCSE in 61 of 186 (as low as 0.349); on nulls calibrated to the 31 lists at their own n the bootstrap signals a design effect in 9.7% of samples on average and up to 65% (AMJ14_1)",
+     "estimand": "coverage P(LCB <= eps_min) and rejection rate P(LCB > 0) under DGMs N, F2, F5 calibrated to each dataset",
+     "denominator": "respondents",
+     "comparator_at_equal_slack": "naive bootstrap percentile LCB and generic projection at the same nominal level, same DGMs, same samples",
+     "conditional_on": [
+      "DesignEffectTV"
+     ],
+     "dgp_builds_in": [
+      "NoLiars",
+      "NoFalseConfessions",
+      "NoDesignEffect (DGM N only)"
+     ],
+     "tested_assumption": [],
+     "search_bounds": "31 datasets x {N, F2, F5} x {own n, 4x n}",
+     "estimator": "plug-in; boot_pct (B = 200); widen; project",
+     "sampling": "with uncertainty",
+     "sided": "one-sided",
+     "scope": "186 cells = 31 of 31 datasets x 3 DGMs x 2 sample sizes, R = 1000 each (200 for projection); MCSE 0.007",
+     "closed_form_attempt": "validity of widen is proved (Prop 4, asymptotic); the simulation measures finite-sample level and conservativeness, for which no closed form was found",
+     "source_reproduced": "n/a (no number taken from a paper)",
+     "script": "a2/sim_epsmin.py, results/20261213T174352205221Z-29210961; aggregated by a2/summarize.py, results/20261213T190205126157Z-f544bfe1"
+    },
+    {
+     "value": "1 of 31 datasets (Mississippi, RIS16) has a 95% lower confidence bound on eps_min above 0: 0.005 of respondents (90%: 0.008; plug-in 0.031); plug-in > 0 in 14 of 31, naive bootstrap bound > 0 in 6 of 31",
+     "estimand": "eps_min, smallest share of respondents whose control-item answer must differ between arms (LQ: design-effect share)",
+     "denominator": "respondents",
+     "comparator_at_equal_slack": "plug-in eps_min and naive-bootstrap LCB on the same counts, same assumption set",
+     "conditional_on": [
+      "DesignEffectTV"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [
+      "NoDesignEffect"
+     ],
+     "search_bounds": "n/a",
+     "estimator": "band widening (max-t, one-sided 95% and 90%); also projection and DKW (both 0 of 31)",
+     "sampling": "with uncertainty",
+     "sided": "one-sided",
+     "scope": "31 of 31 datasets in listdata.datasets(); listdata.datasets(): 31 datasets (AALL1/AALL2, KCG97_1/2 and MPY14_1/2 share control arms, so the 31 are not independent; counts only, no pooling)",
+     "closed_form_attempt": "Prop 2 (exact taut-string form; equals the two-gap form on 31 of 31 real datasets)",
+     "source_reproduced": "LE.idea4.only_mississippi (only Mississippi rejects significantly) reproduced with a different test",
+     "script": "a2/real_epsmin.py, results/20261213T180932688031Z-421ce80a"
+    },
+    {
+     "value": "Power at a floor-shaped violation with mean true eps_min 0.035: widen signals it in 0.57 of samples at the lists' own n (0.77 at 4x n), generic projection 0.36 (0.64); naive bootstrap 0.74 but with invalid size",
+     "estimand": "P(LCB > 0) under DGM F5 (and 0.22 vs 0.07 under F2, mean eps_min 0.012)",
+     "denominator": "respondents",
+     "comparator_at_equal_slack": "generic projection over a simultaneous box for (F0, F1) at the same level and samples",
+     "conditional_on": [
+      "DesignEffectTV"
+     ],
+     "dgp_builds_in": [
+      "NoLiars",
+      "NoFalseConfessions"
+     ],
+     "tested_assumption": [],
+     "search_bounds": "e in {0.02, 0.05}",
+     "estimator": "widen; project; boot_pct",
+     "sampling": "with uncertainty",
+     "sided": "one-sided",
+     "scope": "31 of 31 datasets, DGMs F2 and F5, own and 4x n, R = 1000 (200 for projection)",
+     "closed_form_attempt": "none: power depends on which constraint binds; local power of a single binding contrast is Phi(delta/sd - c) with c about 2.4 for J = 4 instead of 1.645",
+     "source_reproduced": "n/a",
+     "script": "a2/sim_epsmin.py, results/20261213T174352205221Z-29210961; aggregated by a2/summarize.py, results/20261213T190205126157Z-f544bfe1"
+    },
+    {
+     "value": "The two-gap closed form of eps_min (LE.dx2.epsmin_ks_form) is below the exact value in 33 of 1500 random populations (never above) and equals it on 31 of 31 real datasets",
+     "estimand": "eps_min exact (taut string, = engine LP) vs max_y (F1(y)-F0(y))_+ + max_y (F0(y)-F1(y+1))_+",
+     "denominator": "none",
+     "comparator_at_equal_slack": "listlp.min_design_effect (engine LP) on the same populations",
+     "conditional_on": [
+      "DesignEffectTV"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "random Dirichlet populations, J in 1..5",
+     "estimator": "identification",
+     "sampling": "population",
+     "sided": "n/a",
+     "scope": "1500 random populations; 31 of 31 real datasets",
+     "closed_form_attempt": "Prop 2 proved; counterexample stored in props.json",
+     "source_reproduced": "LE.dx2.epsmin_ks_form statement taken from the seed; re-computed here",
+     "script": "a2/props.py, results/20261213T181103509440Z-0adcdda7"
+    }
+   ],
+   "known_check": "Closest found (prior-work agent decides): Blair and Imai 2012 (seed record le-W2092564267, R-test) test eps_min = 0 by Bonferroni/GMS but give no bound on its size; Tsai 2019 kict deff. Patra and Sen 2016 (JRSS-B, OpenAlex W1599854470): lower confidence bound for a mixing proportion from a CDF confidence band via monotonicity of the minimal-contamination functional: the same mechanism in another field (contamination / two-component mixture). Chernozhukov, Lee and Rosen 2013 (plug-in max/min of linear functionals biased; precision correction); Andrews and Soares 2010 (GMS); Fang-Santos-Shaikh-Torgovitsky 2023 and Cho-Russell 2023 (inference on LP feasibility / LP-defined functionals) apply in general. Seed: PM.null_eps_min, LE.idea4.plugin_refutation, LE.dx2.epsmin_ks_form (corrected here), LE.ei1.projection_bootstrap_oversize. Searched OpenAlex (semantic) 2026-12-13 for list-experiment inference on bounds and for mixture-proportion confidence bounds.",
+   "ademp": {
+    "aims": "Does the plug-in eps_min (and a naive bootstrap of it) misstate the evidence for a design effect at the real lists' sample sizes, and does a band-widening lower confidence bound hold its level with usable power? Against the idea: widen coverage below 0.95 - 2 MCSE in some cell, or widen no more powerful than generic projection.",
+    "data_generating_mechanisms": [
+     "N: for each of the 31 datasets, control shares as observed; P(z=1|y0=y) = clipped plug-in Blair-Imai ratio; treated = y0 + z. Builds in NoDesignEffect, NoLiars, NoFalseConfessions; true eps_min = 0, with boundary cases (P(z|y0) at 0 or 1) kept as least-favourable nulls.",
+     "F2, F5: treated arm = (1-e) N-treated + e at count 0 (floor-shaped answers by non-holders), e = 0.02, 0.05. Builds in NoLiars, NoFalseConfessions; violates NoDesignEffect; true eps_min computed exactly (mean 0.012 and 0.035).",
+     "Sample sizes: each list's own (n0, n1) and 4x. 31 x 3 x 2 = 186 cells.",
+     "Real-data null: 620 placebo splits (control arm split at random, artefact_check.placebo_split), 20 per dataset; population eps_min = 0 and pi = 0 (every l_y binds)."
+    ],
+    "estimands": "eps_min(q0, q1): smallest share of respondents whose control-item answer must differ between arms for the counts to fit (denominator respondents), computed exactly from population shares by the taut-string form (Prop 2), checked against listlp.min_design_effect.",
+    "methods": [
+     "plugin: eps_min at sample shares (engine practice).",
+     "boot_pct: naive multinomial bootstrap, B = 200 (sim) / 2000 (real), 5% quantile as LCB.",
+     "widen: CDF-difference band widened by a one-sided simultaneous max-t critical value over the 2J contrasts (Gaussian, plug-in multinomial covariance, 0.5 pseudo-count in variances only), eps_min of the widened band (Props 3-4).",
+     "project: min eps_min over a two-sided simultaneous max-t box for (F0, F1) (generic projection), on 200 of the 1000 reps.",
+     "dkw (added after the plan, real data only): DKW-Massart bands, finite-sample valid.",
+     "Hypotheses evaluated (14 in NOTES.md, incl. dropped): H1 plugin > 0 on > 5% of null samples (supported: 45% mean); H2 boot LCB > 0 on > 5% of nulls (supported: 9.7% mean, 41% on placebo); H3 widen coverage >= 0.95 in every cell (supported, 186 of 186); H4 widen more powerful than project (supported); H5 plug-in > 0.02 rule fires > 5% on nulls (supported: 46% on placebo). Dropped: two-gap closed form as exact; GMS refinement (no uniformity proof); chain-functional max-t; Hong-Li comparator not run."
+    ],
+    "performance_measures": "Coverage P(LCB <= eps_min) with MCSE sqrt(p(1-p)/R); rejection rate P(LCB > 0); plug-in bias; mean LCB. R = 1000 per cell (200 for projection): MCSE 0.007 at 0.95. Cell flagged below nominal if coverage < 0.95 - 2 max(MCSE, nominal MCSE).",
+    "real_data": "All 31 datasets of listdata.datasets(), chosen by the loader before results; plus 620 placebo splits as a real-data null."
+   },
+   "leads": [
+    "Moment-selection critical value for the widened band with a uniformity proof (would cut the 2J simultaneity cost).",
+    "Report eps_min LCBs in place of plug-in eps_min wherever the claims graph uses eps_min (PM.null_eps_min, LE.val3.eps_min_distribution, LE.dx1 fragility inputs).",
+    "Hong-Li numerical-delta bootstrap as a pointwise-valid sharper comparator."
+   ],
+   "builds_on": [
+    "LE.dx2.epsmin_ks_form",
+    "PM.null_eps_min",
+    "LE.idea4.plugin_refutation",
+    "LE.idea4.only_mississippi",
+    "LE.f5_1.relabel_trait_agnostic",
+    "LE.idea2.built",
+    "LE.lead.sampling_ht",
+    "LE.ei1.projection_bootstrap_oversize",
+    "LE.val3.eps_min_distribution"
+   ]
+  },
+  {
+   "id": "A2-2",
+   "title": "Confidence bounds for breakdown design effects and robust prevalence bounds (no liars imposed): plug-in breakdown values overstate robustness about half the time; band widening is valid at roughly 2.4-3.7 times the plug-in width",
+   "tag": "import",
+   "statement": "Neutral restatement: sensitivity analyses report how large a violation (here, the share of respondents whose other answers change between arms) a conclusion survives, and the interval a quantity lies in at a given violation size; both are optimisation values computed at sample frequencies. Under no liars and no false confessions, the list problem reduces to a path D through a band (l, u) with prevalence DiM + sum D and design-effect share PV(D) (Prop 1), so the breakdown b(c) of a claim pi > c and the sharp bounds L(eps), U(eps) are monotone in (l, u, DiM) (Prop 3), and widening by simultaneous one-sided bounds gives valid confidence statements (Prop 4), including a level-alpha rejection when the widened set is empty. In simulations calibrated to the 31 lists, the plug-in breakdown exceeds the true one in 56% of samples on average (up to 96%), plug-in bounds contain the identified set in 3% of samples and are empty in 9% (up to 50%), and bootstrap or Imbens-Manski repairs cover the set in about 79% of samples; widening covers in 186 of 186 cells. On the real lists, of 25 datasets whose plug-in bounds put prevalence above 10%, 23 have a plug-in breakdown above 2 points of design effect and 11 have a 95% lower bound above it. Widening is conservative (coverage near 0.99), so these counts are lower bounds on what a sharper valid method would certify.",
+   "formal": "Under NoLiars, NoFalseConfessions, DesignEffectTV(eps): b(c) = min PV(D) s.t. l <= D <= u, sum D <= c - DiM; L/U(eps) = DiM + min/max sum D s.t. l <= D <= u, PV(D) <= eps. b nondecreasing in (l, -u, DiM); L nondecreasing in (l, -u, DiM); U nonincreasing in (l, -u), nondecreasing in DiM. If P(l~ <= l, u~ >= u, DiM~- <= DiM <= DiM~+) >= 1-alpha then P(b~ <= b) and P([L~, U~] contains [L, U]) >= 1-alpha; empty widened set rejects the model at level alpha. b(0) = inf whenever q1(J+1) > 0 because L(inf) = q1(J+1). Proofs in a2/NOTES.md.",
+   "headlines": [
+    {
+     "value": "Of 25 datasets whose plug-in bounds put prevalence above 10% at the smallest fitting design effect, 23 have a plug-in breakdown above 0.02 and 11 a 95% lower confidence bound above 0.02 (above 0.05: 19 vs 9); median breakdown 0.101 plug-in vs 0.019 at 95%",
+     "estimand": "b(0.10): breakdown design-effect share of the claim pi > 0.10",
+     "denominator": "datasets",
+     "comparator_at_equal_slack": "plug-in breakdown under the same assumptions (DesignEffectTV, NoLiars, NoFalseConfessions), same claim c = 0.10 and same 0.02 / 0.05 budgets; naive bootstrap gives 21 of 25 above 0.02",
+     "conditional_on": [
+      "DesignEffectTV",
+      "NoLiars",
+      "NoFalseConfessions"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "claims c in {0.05, 0.10}; budgets 0.02, 0.05",
+     "estimator": "band widening (one-sided simultaneous max-t over l, u, DiM); plug-in; bootstrap percentile (B = 500); DKW (0 of 25 above 0.02)",
+     "sampling": "with uncertainty",
+     "sided": "one-sided",
+     "scope": "25 of 31 datasets in listdata.datasets() (those where the plug-in claim pi > 0.10 holds at the plug-in eps_min); for c = 0.05: 28 of 31, 28 vs 15 above 0.02",
+     "closed_form_attempt": "Prop 1 reduces b(c) to a small LP in D (J variables); no closed form beyond that for c > 0",
+     "source_reproduced": "plug-in breakdowns checked equal to listlp.breakdown_design_effect on every dataset (assert in script)",
+     "script": "a2/real_breakdown.py, results/20261213T185948891814Z-25d3b772"
+    },
+    {
+     "value": "Plug-in breakdown exceeds the population breakdown in 0.56 of samples on average (max 0.96) on nulls calibrated to the 31 lists at own n; band-widening lower bound covers in 186 of 186 cells (min 0.967); bootstrap percentile below nominal in 23 of 31 null cells (min 0.07), Imbens-Manski type in 15 of 31 (min 0.77)",
+     "estimand": "P(b-hat(0.10) > b(0.10)) and coverage P(LCB <= b(0.10))",
+     "denominator": "respondents",
+     "comparator_at_equal_slack": "bootstrap percentile and b-hat - 1.645 se_boot at the same level, assumptions and samples",
+     "conditional_on": [
+      "DesignEffectTV",
+      "NoLiars",
+      "NoFalseConfessions"
+     ],
+     "dgp_builds_in": [
+      "NoLiars",
+      "NoFalseConfessions",
+      "NoDesignEffect (DGM N only)"
+     ],
+     "tested_assumption": [],
+     "search_bounds": "31 datasets x {N, F2, F5} x {own n, 4x n}",
+     "estimator": "plug-in; boot_pct (B = 60); IM; widen",
+     "sampling": "with uncertainty",
+     "sided": "one-sided",
+     "scope": "186 cells = 31 of 31 datasets x 3 DGMs x 2 n (bootstrap and IM at own n only), R = 300 each, MCSE 0.013",
+     "closed_form_attempt": "validity proved (Prop 4, asymptotic); level and conservativeness simulated",
+     "source_reproduced": "n/a",
+     "script": "a2/sim_breakdown.py, results/20261213T180848275523Z-3fd86788; aggregated by a2/summarize.py, results/20261213T190205126157Z-f544bfe1"
+    },
+    {
+     "value": "At eps = eps_min + 0.02, plug-in bounds contain the identified set in 0.03 of samples and are empty in 0.09 (max 0.50); bootstrap and Imbens-Manski CIs contain it in 0.79 (below nominal in 29 and 31 of 31 null cells); widening contains it in 186 of 186 cells (min 0.963) at 3.7x the plug-in width at own n and 2.4x at 4x n (unclipped)",
+     "estimand": "coverage of the sharp identified set [L, U](eps) under DesignEffectTV(eps), NoLiars, NoFalseConfessions",
+     "denominator": "respondents",
+     "comparator_at_equal_slack": "plug-in set, bootstrap percentile and Imbens-Manski CIs at the same eps, assumptions, level and samples",
+     "conditional_on": [
+      "DesignEffectTV",
+      "NoLiars",
+      "NoFalseConfessions"
+     ],
+     "dgp_builds_in": [
+      "NoLiars",
+      "NoFalseConfessions",
+      "NoDesignEffect (DGM N only)"
+     ],
+     "tested_assumption": [],
+     "search_bounds": "eps = true eps_min + 0.02 per cell",
+     "estimator": "plug-in; boot_pct; IM; widen (joint, DiM two-sided)",
+     "sampling": "with uncertainty",
+     "sided": "two-sided",
+     "scope": "186 cells = 31 of 31 datasets x 3 DGMs x 2 n; null-cell figures from the 31 own-n N cells; R = 300",
+     "closed_form_attempt": "none for coverage; empty plug-in sets occur iff eps < eps_min-hat (Prop 2 gives eps_min-hat)",
+     "source_reproduced": "n/a",
+     "script": "a2/sim_breakdown.py, results/20261213T180848275523Z-3fd86788; aggregated by a2/summarize.py, results/20261213T190205126157Z-f544bfe1"
+    },
+    {
+     "value": "Real lists at eps = 0.02: plug-in lower bound above 0.10 on 21 datasets, 95% widened CI on 10, Imbens-Manski on 17; plug-in set empty on 4 of 31, widened on 0; median width 0.117 plug-in, 0.378 widened (clipped to [0, 1]), 0.271 Imbens-Manski",
+     "estimand": "lower end of the sharp prevalence bounds at a 2-point design-effect budget",
+     "denominator": "datasets",
+     "comparator_at_equal_slack": "plug-in bounds and Imbens-Manski CI at the same eps = 0.02 and assumptions",
+     "conditional_on": [
+      "DesignEffectTV",
+      "NoLiars",
+      "NoFalseConfessions"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "eps in {0.02, 0.05} (at 0.05: 19 vs 9 vs 12 above 0.10)",
+     "estimator": "widen (joint 95%); plug-in; IM with bootstrap SEs (B = 500); DKW (median width above 1, uninformative)",
+     "sampling": "with uncertainty",
+     "sided": "two-sided",
+     "scope": "31 of 31 datasets in listdata.datasets(); listdata.datasets(): 31 datasets (AALL1/AALL2, KCG97_1/2 and MPY14_1/2 share control arms, so the 31 are not independent; counts only, no pooling)",
+     "closed_form_attempt": "Prop 1 reduced LP",
+     "source_reproduced": "plug-in bounds equal listlp.bounds (props.py check on random populations)",
+     "script": "a2/real_breakdown.py, results/20261213T185948891814Z-25d3b772"
+    }
+   ],
+   "known_check": "Closest found: Masten and Poirier 2020 (inference on breakdown frontiers: the breakdown LCB here is that object for list LPs); Imbens and Manski 2004 / Stoye 2009 (CIs for interval-identified parameters, used here as the comparator); Chernozhukov, Lee and Rosen 2013 (plug-in intersection bounds biased narrow); Kaido, Molinari and Stoye 2019 and Bugni-Canay-Shi 2017 (projection inference); Cho and Russell 2023 and Fang-Santos-Shaikh-Torgovitsky 2023 (LP-defined functionals). In list experiments: Blair and Imai 2012 give no inference for bounds under design effects; seed results LE.dx1.fragility_lp, LE.dx1.field_fragility, LE.ei4.transport_no_liars, LE.f2t_a.kcg97_south_sign_breakdown report plug-in breakdowns. The monotone reduced form (Prop 1) is what makes the simple widening valid; I did not find it stated for lists. OpenAlex semantic searches 2026-12-13.",
+   "ademp": {
+    "aims": "At the real lists' sample sizes, how often do the plug-in breakdown b(c) and plug-in robust bounds [L,U](eps) overstate robustness or come out empty, and does band widening hold 95% where the usual repairs (bootstrap percentile, Imbens-Manski with bootstrap SEs) do not? Against: widen below nominal in some cell, or the usual repairs at nominal everywhere.",
+    "data_generating_mechanisms": [
+     "The A2-1 populations N, F2, F5 for each of the 31 datasets (floor share are non-holders, so NoLiars holds; true pi = (1-e) pi_N), own n (all methods) and 4x n (plugin and widen).",
+     "N builds in NoDesignEffect, NoLiars, NoFalseConfessions; F2/F5 build in NoLiars, NoFalseConfessions and violate NoDesignEffect. Every DGM keeps NoLiars: the held-out joint relaxation is not touched."
+    ],
+    "estimands": "b(0.10): smallest design-effect share of respondents at which some model under NoLiars+NoFalseConfessions has pi <= 0.10 (inf if none); L, U at eps = eps_min + 0.02 (share of respondents); true pi. Exact, by the reduced-form LP (Prop 1), checked against listlp.bounds and listlp.breakdown_design_effect.",
+    "methods": [
+     "plugin (engine practice).",
+     "boot_pct (B = 60; 5% quantile for b; 2.5/97.5% for L, U).",
+     "IM: L-hat - 1.645 se_boot, U-hat + 1.645 se_boot; b-hat - 1.645 se_boot.",
+     "widen: simultaneous max-t over (l, u, DiM), one-sided for b, joint (DiM two-sided) for [L, U] (Props 3-4).",
+     "DKW finite-sample version on real data (added after the plan).",
+     "Hypotheses: H1 P(b-hat > b) >= 0.4 (supported, 0.56 mean on N); H2 plug-in set covers [L,U] in under half the samples (supported, 0.03); H3 widen >= 0.95 everywhere (supported, 186 of 186); H4 boot/IM below nominal in some cell (supported); H5 plug-in empty > 5% somewhere (supported, up to 50%). Dropped: breakdown of the existence claim (c = 0) since b(0) = inf whenever q1(J+1) > 0."
+    ],
+    "performance_measures": "Coverage (LCB <= b; set coverage L-low <= L and U-high >= U; pi coverage where the true design-effect share is within eps) with MCSE; overstatement P(b-hat > b); empty-set rate; mean width (unclipped in the simulation). R = 300 per cell (MCSE 0.013 at 0.95); B = 60.",
+    "real_data": "31 datasets; claims pi > 0.05 and pi > 0.10 where the plug-in breakdown exceeds the plug-in eps_min; bounds at eps = 0.02 and 0.05; bootstrap B = 500."
+   },
+   "leads": [
+    "Re-state the field fragility results (LE.dx1.field_fragility 'magnitude findings fall at about 5%', LE.ei4.transport_no_liars 'six lists') with lower confidence bounds.",
+    "A sharper valid method (moment selection or calibrated projection) for the 2J+1 contrasts; widening's simulated coverage near 0.99 leaves room.",
+    "The same monotone reduction for NoDesignEffect with LiarCap (liars relaxed alone, allowed): check monotonicity before using widening there."
+   ],
+   "builds_on": [
+    "LE.dx1.fragility_lp",
+    "LE.dx1.field_fragility",
+    "LE.ei4.transport_no_liars",
+    "LE.f2t_a.kcg97_south_sign_breakdown",
+    "LE.idea2.built",
+    "LE.lead.sampling_ht",
+    "PM.null_eps_min",
+    "LE.f5_1.relabel_trait_agnostic"
+   ]
+  }
+ ]
+}

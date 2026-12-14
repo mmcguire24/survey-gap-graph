@@ -1,0 +1,185 @@
+{
+ "paper_id": "le-W4394916715",
+ "main_id": null,
+ "short": "Applied double list experiment on US workplace attitudes toward transgender people, compared with direct questions",
+ "depth": "full",
+ "kind": "applied",
+ "read_method": "full text extracted by script, read in full by list-reader",
+ "source_url": "https://arxiv.org/pdf/2209.02335",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "comfortable with a transgender manager at work",
+   "country": "United States",
+   "year_fielded": "2022 (late January)",
+   "design": "LD.double_list",
+   "features": {
+    "J": 4,
+    "control_correlation": "negative",
+    "allocation": "1:1",
+    "sensitive_position": "random",
+    "mode": "self_web",
+    "direct_question": "all_after_list",
+    "sample": "opt_in_panel"
+   },
+   "n": {
+    "control": null,
+    "treatment": null,
+    "total": 1806
+   },
+   "estimators": [
+    "LX.double_pooled",
+    "LX.dim",
+    "LX.ols_interaction"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.sensitivity_bias"
+   ],
+   "estimate": "double-list difference in means 73 percent (text; Table 3 OLS list A 0.719 SE 0.030, list B 0.741 SE 0.034 without controls; average of fully controlled columns 71.9) versus direct question 80.1 percent; gap 8.9",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected",
+    "LT.ceiling_floor_check": "not_rejected",
+    "LT.balance": "not_rejected"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "none",
+    "where": "no archive named in text; figures B1-B2 show response distributions by list"
+   }
+  },
+  {
+   "id": "L2",
+   "topic": "law should prohibit employment discrimination against transgender people",
+   "country": "United States",
+   "year_fielded": "2022 (late January)",
+   "design": "LD.double_list",
+   "features": {
+    "J": 4,
+    "control_correlation": "negative",
+    "allocation": "1:1",
+    "sensitive_position": "random",
+    "mode": "self_web",
+    "direct_question": "all_after_list",
+    "sample": "opt_in_panel"
+   },
+   "n": {
+    "control": null,
+    "treatment": null,
+    "total": 1806
+   },
+   "estimators": [
+    "LX.double_pooled",
+    "LX.dim",
+    "LX.ols_interaction"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.sensitivity_bias"
+   ],
+   "estimate": "double-list 73.7 percent (text; Table 3 OLS list A 0.734 SE 0.030, list B 0.740 SE 0.031 without controls; average of fully controlled columns 74) versus direct question 79.5 percent; gap 7.3",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected",
+    "LT.ceiling_floor_check": "not_rejected",
+    "LT.balance": "not_rejected"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "none",
+    "where": "no archive named in text; figures B1-B2 show response distributions by list"
+   }
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "empirical",
+   "text": "Double list estimates of support for a transgender manager (73 percent) and for employment non-discrimination protection (73.7 percent) are significantly below direct-question shares (80.1 and 79.5 percent), i.e. concealment of anti-transgender views",
+   "designs": [
+    "LD.double_list",
+    "LD.paired_direct"
+   ],
+   "estimators": [
+    "LX.double_pooled",
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.sensitivity_bias",
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.iid_sampling"
+   ],
+   "relaxes": [],
+   "diagnostics": [
+    "LT.design_effect_test",
+    "LT.ceiling_floor_check",
+    "LT.balance"
+   ],
+   "status": "empirical",
+   "where": "Section 4.1, Figure 1, Table B3"
+  },
+  {
+   "id": "R2",
+   "type": "empirical",
+   "text": "Estimates are robust to covariate adjustment (OLS with controls, Table 3), to using list A or list B alone (difference not distinguishable from zero), to stratification-adjusted SEs, and to dropping fast/slow or constant responders",
+   "designs": [
+    "LD.double_list"
+   ],
+   "estimators": [
+    "LX.double_pooled",
+    "LX.ols_interaction"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization_conditional",
+    "LA.no_design_effect",
+    "LA.no_liars"
+   ],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 4.1, Table 3, Table B3"
+  },
+  {
+   "id": "R3",
+   "type": "empirical",
+   "text": "Quality checks: Blair-Imai design-effect test does not reject for lists 1A, 1B, 2A, 2B (two of ten estimated probabilities slightly negative in list 2B, not significant); ceiling and floor shares negligible; arm balance except sex; no-liars assumption stated as untestable",
+   "designs": [
+    "LD.double_list"
+   ],
+   "estimators": [
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.no_design_effect"
+   ],
+   "relaxes": [],
+   "diagnostics": [
+    "LT.design_effect_test",
+    "LT.ceiling_floor_check",
+    "LT.balance"
+   ],
+   "status": "empirical",
+   "where": "Online Appendix A.2"
+  }
+ ],
+ "questions": [],
+ "notes": [
+  "[reader note] Applied paper; no method proposed. Double-list estimator is the standard average of two difference-in-means (Eq. 2, Glynn 2013 / Tsai 2019 kict ls).",
+  "[reader note] Within each double list every respondent is in a long list once, so arm sizes per list are not printed; only total 1,806 given (n.control/n.treatment null). J = 4 non-key items per list.",
+  "[reader note] Abstract says nationally representative; sample is Prolific quota-representative on race, sex, age (coded opt_in_panel). Randomized order of lists (four paths) and of statements within lists; pre-registered AEARCTR-0008820.",
+  "[reader note] Text reports 73 percent / 71.9 for manager and 73.7 / 74 for non-discrimination; Table 3 columns give 0.717-0.741 and 0.724-0.751; Figure 1 values not in text file. Balance: only sex differs between arms (Table B18). Chi-square test of list order (Paths 1v4, 2v3) has no profile id (profile proposal: LT.order_effect_check, nearest LT.balance).",
+  "[reader note] Data availability: no public archive named in the text file."
+ ]
+}

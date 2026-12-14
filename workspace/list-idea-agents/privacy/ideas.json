@@ -1,0 +1,94 @@
+[
+ {
+  "id": "PRIV1",
+  "title": "Privacy-monotone liars: a liar model derived from disclosure risk (foundation for Li 2019)",
+  "angle": "privacy / randomized response (Ljungqvist-style rational lying imported to list experiments)",
+  "tag": "extend",
+  "statement": "A truthful holder with control count y reports y+1, whose disclosure risk is the likelihood ratio LR(y+1)=q0(y)/q0(y+1) (pi-free; infinite at the ceiling). If lying is privacy-rational, the liar rate among holders should be nondecreasing in LR(y+1). This structured liar assumption nests Blair-Imai ceiling liars and is a refinement of Li (2019) (whose top stratum is always the most disclosing). With no design effect its sharp upper bound has a closed form; with a design effect it is bilinear and solved on a rate grid (inner/outer).",
+  "formal": "Types (y0,y1,z,w) as in listlp. Order strata by LR(y+1) descending. MON: r_y = P(w=1|z=1,y1=y) nondecreasing along the order. No design effect, no false confessions: T_y = F0(y)-F1(y) (identified truthful holders), rho_y = T_y/q0(y); sharp U_MON = sum_y T_y / max_{y' at least as disclosing as y} rho_{y'}; Li: sum_y T_y / max(rho_y, rho_J). Lower bound unchanged (= Blair-Imai). Proposition: with no design effect, liars can neither cause nor repair any Blair-Imai violation (Y1 >= Y0 and Y1 <= Y0+1 hold pointwise whatever w is), so liar placement is untestable by fit.",
+  "test": "monotone_closed.py (closed form, checked against the LP at the optimal rates and Li's closed form against L.li2019 on 17 lists); liars.py (threshold models P_k = liars only in the k most disclosing strata vs placebo A_k = k least disclosing; eps_min; Mississippi truth test; 6-level rate grid at eps_min for all 31 lists).",
+  "numbers": {
+   "n_lists_eps0": 17, "mon_tighter_than_li": 4, "median_upper_gain_vs_li": 0.0, "max_upper_gain_vs_li": 0.042,
+   "example_MPY14_2_upper_li_vs_mon": [0.552, 0.511], "example_FGMR16_2": [0.970, 0.944],
+   "liars_change_eps_min_on_lists": 0,
+   "mississippi_eps_needed_for_truth_0653": {"no_liars": 0.059, "ceiling_only_P1": 0.059, "floor_only_A1": 0.046, "top2_P2": 0.031, "anywhere": 0.031},
+   "mississippi_MON_at_eps_min_0.031_inner_upper": 0.676, "mississippi_noliar_upper_at_eps_min": 0.541, "mississippi_li": "refuted"
+  },
+  "prior_work": "Closest: Li 2019 (Political Analysis, monotone-liar bounds); Blair & Imai 2012 (ceiling/floor liars); Ljungqvist 1993 JASA (utilitarian measure of privacy, respondents lie when jeopardy is high, for RR); Leysieffer & Warner 1976 (jeopardy as likelihood ratio). Searches (OpenAlex: item count/list experiment x strategic/rational/posterior/plausible deniability) found no list-experiment liar model ordered by disclosure risk. Status: not found as such; partly implicit in Li 2019.",
+  "paper_claim": "Li's monotone-liar assumption is (almost exactly) what privacy-rational lying implies; the privacy-ordered version has a closed form and tightens Li on 4 of 17 lists by up to 4 points, and contains Mississippi's official share at the minimal design effect where Li's model is refuted.",
+  "risk": "Narrowing is small; the ordering is close to 'by control count' on nearly all lists, so the contribution is a foundation more than a new bound; liar placement is provably untestable from counts alone.",
+  "verdict": "weak (survives as a theoretical foundation and closed form; little empirical bite)"
+ },
+ {
+  "id": "PRIV2",
+  "title": "Floor seekers: privacy-rational full denial as a structured design effect",
+  "angle": "privacy (zero-posterior report)",
+  "tag": "extend",
+  "statement": "The treated report 0 (in sensitive coordinates) is the only report with posterior P(trait|report)=0. A privacy-seeking holder may deny everything and report 0 whatever her control count. This is a design effect confined to holders moving to the floor. The engine encodes it by allowing y1 != y0 only for types (y1=0, z=1, w=1).",
+  "formal": "FS: zero every type with y0 != y1 unless y1=0, z=1, w=1; plus DesignEffectTV(eps), NoFalseConfessions, liars only at y1=0. Placebos: FS_nh (non-holders deflate to 0), CJ (moves only to the ceiling). Fit = smallest moved share. Null check: project q1 onto the Blair-Imai set (L1, LP), multinomial resampling at real n, classify violations as 'down' (negative pi(y,1): excess low treated counts, floor-fixable) or 'up'.",
+  "test": "floorseek.py, floorseek_null.py (2000 draws per list).",
+  "numbers": {
+   "refuted_lists": 14, "FS_fits_at_eps_min": 13, "ceiling_placebo_fits": 1, "nonholder_deflation_fits": 13,
+   "null_expected_down_violations": 10.9, "observed_down": 13, "p_value": 0.24,
+   "bounds_at_eps_min_AMJ14_1": {"unstructured_no_liars": [0.038, 0.110], "floor_seekers": [0.124, 0.329]},
+   "bounds_at_eps_min_RIS16": {"unstructured_no_liars": [0.449, 0.541], "floor_seekers": [0.480, 0.592]},
+   "mississippi_moved_share_needed_for_truth": {"unstructured_no_liars": 0.059, "floor_seekers_plus_floor_liars": 0.046}
+  },
+  "prior_work": "Blair & Imai 2012 floor effects (holders with control count 0) and design-effect test; Ahlquist 2018 and Blair, Chou & Imai 2019 (non-strategic error: top-biased/uniform); Kuhn & Vivyan 2021 (misreporting trade-off). No paper found modelling holders who suppress control items to reach the zero-posterior report. Status: not found; related to deflation design effects.",
+  "paper_claim": "Nearly every list whose counts refute 'no design effect' does so through excess treated zeros, which privacy-rational full denial explains; if the zeros are hiding holders, lower bounds rise (AMJ14_1: 0.04 to 0.12).",
+  "risk": "The 'down' shape is what sampling noise would mostly produce anyway (p=0.24), and non-holder deflation fits exactly as well, so the data cannot say the floor movers are holders.",
+  "verdict": "weak (useful sensitivity model with a privacy rationale; no evidence it beats noise)"
+ },
+ {
+  "id": "PRIV3",
+  "title": "(eps, delta) holder privacy of list designs: impossibility of pure eps, geometric optimum, and a privacy-utility frontier against randomized response",
+  "angle": "local differential privacy / randomized response",
+  "tag": "import",
+  "statement": "Treat a list design (control-count pmf f) as a one-sided privacy mechanism for holders: interior reports have LR(r)=f(r-1)/f(r) <= e^eps and the ceiling report fully discloses a share delta=f(J) of holders. Any pmf is achievable with nested-threshold control items, so design is optimisation over the simplex. Results: (i) no finite list is (eps,0)-private; the minimal exposure is delta_min = e^{-eps J}(1-e^{-eps})/(1-e^{-eps(J+1)}), attained only by the truncated geometric pmf (the one-sided geometric mechanism); (ii) the variance-minimal design at given (eps,delta) is a geometric tail above a single mode (Var(Y0) concave, LP per mean); (iii) at equal eps a list needs 3-5x the sample of a one-sided (Mangat-type) RR and 1.7-2.8x Warner RR.",
+  "formal": "Design f in simplex(J). Holder protection: f(r-1) <= e^eps f(r), r=1..J; f(J) <= delta. Utility Var(DiM) = 2(2Var(Y0)+pi(1-pi))/N. min Var(Y0) by LP over f at each fixed mean on a grid. Comparators: one-sided RR (holders yes, non-holders yes w.p. e^-eps), Warner p=e^eps/(1+e^eps).",
+  "test": "frontier.py (J=3,4,5; e^eps in {2,3,5,10}; delta in {delta_min, .01,.05,.10}); audit of the 31 real control distributions (common.privacy_profile, crosslist.py).",
+  "numbers": {
+   "delta_min_J4_e3": 0.0083, "delta_min_J3_e2": 0.0667,
+   "n_ratio_list_vs_onesided_RR": [2.6, 5.2], "example_J4_e3_delta05": {"VarY0_min": 0.55, "SE_list": 0.0502, "SE_RR1": 0.0237, "SE_Warner": 0.0302},
+   "real_lists_median_delta": 0.11, "real_lists_delta_over_10pct": 17, "max_delta": "KCG97 0.385",
+   "GLYNN13_interior_LR": 27.6, "real_median_p_exposed_post_ge_0.8": 0.13, "real_p_exposed_over_20pct": 11,
+   "real_designs_dominated_by_frontier": 31, "median_VarY0_saving_at_same_eps_delta": 0.46
+  },
+  "prior_work": "Posterior-based 'degree of privacy protection' for item count designs exists: Kowalczyk, Niemiro & Wieczorkowski (JSSAM 2021 and later, count/continuous control variable), Jaworski & Zielinski 2024 (arXiv 2410.14301, posterior <= tau with probability >= delta, Poisson lambda choice), Tian et al. 2014 Poisson/negative binomial ICT. RR privacy measures: Leysieffer & Warner 1976, Lanke 1976, Ljungqvist 1993, Quatember 2019; RR as LDP: Wang, Wu & Hu 2016; DP-optimal RR design: Karmakar & Ghosh 2025 (arXiv 2508.16709); geometric mechanism optimality: Ghosh, Roughgarden & Sundararajan 2009. Not found: LR-based (eps,delta) analysis of finite J-item lists, the delta_min impossibility, the design LP, or an equal-privacy efficiency comparison of lists with RR. Status: partly done (posterior measures for Poisson ICT), core results not found.",
+  "paper_claim": "A list experiment is a one-sided geometric-type privacy mechanism that can never avoid exposing some holders; at the privacy levels real lists deliver they cost 3-5 times the sample of randomized response, and every fielded design in our set is variance-dominated by a design with the same privacy (median 46% less control variance). Glynn-style concentrated designs trade ceiling exposure for near-ceiling exposure (GLYNN13: a report of 4 multiplies the odds of holding by 27.6).",
+  "risk": "Privacy here is against an observer who knows only the population pmf; covariates that predict control answers raise disclosure and are not modelled. The RR comparison assumes respondents trust the device; the empirical literature (Hoeffler et al. 2015, crosswise false positives) shows they often do not.",
+  "verdict": "survives"
+ },
+ {
+  "id": "PRIV4",
+  "title": "Forced-count hybrid list (list + randomized response) with a genuine eps-LDP guarantee",
+  "angle": "randomized response hybrid",
+  "tag": "import",
+  "statement": "With probability rho each respondent reports a count drawn from a known g (uniform on 0..J+1) instead of her own. Every likelihood ratio becomes finite, so the design is (eps,0) one-sided LDP; deconvolution q_true = (q_obs - rho g)/(1-rho) carries every engine bound over unchanged in the population. Simulated against a privacy-rational liar DGP.",
+  "formal": "Observed arm pmf = (1-rho) q + rho g. Sharp bounds = engine on deconvolved q. DGP for simulation: pi=0.2, trait independent of y0, non-holders truthful, holder lies (reports y0) when the naive posterior of her truthful report >= tau_i, tau_i ~ U(0.3,1); forced reports fixed. N=1000.",
+  "test": "hybrid.py",
+  "numbers": {
+   "rho_needed_e_eps_le_3": {"RIS16_design": 0.32, "GLYNN13_design": 0.49},
+   "liar_rate_plain_designs": [0.17, 0.39], "liar_rate_hybrid_e3": [0.03, 0.06],
+   "RMSE_plain_real_designs": [0.068, 0.094], "RMSE_hybrid_e3": [0.117, 0.166], "RMSE_onesided_RR_e2": 0.037, "RMSE_onesided_RR_e3": 0.060
+  },
+  "prior_work": "Randomized item count model: Alavi, Nayyeri & Akhoond 2020 (J. Statistical Sciences); Shaw & Pal 2024 (options for direct, randomized and item count responses); Christofides & Manoli 2019 (ICT with no floor and ceiling effects); Poisson ICT (Tian et al. 2014). Status: hybrid designs exist; the LDP framing and sharp-bound carry-over are new but minor.",
+  "paper_claim": "Adding forced counts makes a list genuinely differentially private and removes the rational-liar incentive, but the deconvolution variance makes it worse in RMSE than both plain lists and plain randomized response.",
+  "risk": "Dominated design under every scenario run; results depend on an assumed behavioural model.",
+  "verdict": "dead"
+ },
+ {
+  "id": "PRIV5",
+  "title": "Privacy audit of fielded lists and a cross-list test: does misreporting track privacy loss?",
+  "angle": "privacy audit",
+  "tag": "fill",
+  "statement": "Compute for each of the 31 lists the holder exposure (delta = f(J)), share of holders whose truthful report gives posterior >= 0.8, and the largest interior LR, and correlate them across lists with the misreporting signals the counts carry (eps_min, excess treated zeros).",
+  "formal": "Prior = clipped difference in means; trait independent of control count; Spearman correlations over 31 lists (three pairs share control arms).",
+  "test": "crosslist.py",
+  "numbers": {"spearman_abs_max_privacy_vs_misreport": 0.12, "min_p": 0.52, "median_p_exposed": 0.13, "max_p_exposed": "CRAN_mis 0.405", "lists_p_exposed_over_20pct": 11},
+  "prior_work": "Blair, Coppock & Moor 2020 meta-analysis (sensitivity bias across studies); Kowalczyk et al. posterior DPP (design-level). No cross-list test of disclosure risk vs misreporting found.",
+  "paper_claim": "None supported: across 31 lists, design-level privacy loss does not predict the misreporting signals in the counts.",
+  "risk": "Tiny n, no truth (only Mississippi), mechanically weak signals; the audit numbers are useful descriptively (as in PRIV3) but the test has no power.",
+  "verdict": "dead (as a test); audit numbers folded into PRIV3"
+ }
+]

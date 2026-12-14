@@ -1,0 +1,368 @@
+{
+ "about": "Typed facts about each list in bounds/data/lists.json, so scripts stop treating one dataset as two (own-miss kind K2, data and coding errors, 10 cases). dataset_id: lists with identical control and treated counts are one dataset (RIS16 and RIS16_yes are Mississippi 2011 in the two codings). control_arm_id: lists with identical control counts share a control arm and are not independent (KCG97_1/2, MPY14_1/2, AALL1/2). study: lists from one paper; lists of one study with different control arms may still share respondents, which these counts cannot show (not checked). coding says which answer is the sensitive one; the engine mirrors 'no' lists. Generated once from lists.json and committed; listdata.py checks it still matches.",
+ "lists_sha256": "8c6e3a700ddd46114adf24a20fe0675c908ee2965566ffc21551618307d3b82e",
+ "lists": [
+  {
+   "key": "KCG97_1",
+   "study": "KCG97",
+   "dataset_id": "D.KCG97_1",
+   "control_arm_id": "C.KCG97_1+KCG97_2",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 3,
+   "n_control": 589,
+   "n_treated": 624
+  },
+  {
+   "key": "KCG97_2",
+   "study": "KCG97",
+   "dataset_id": "D.KCG97_2",
+   "control_arm_id": "C.KCG97_1+KCG97_2",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 3,
+   "n_control": 589,
+   "n_treated": 582
+  },
+  {
+   "key": "HM09",
+   "study": "HM09",
+   "dataset_id": "D.HM09",
+   "control_arm_id": "C.HM09",
+   "coding": "sensitive_answer_no",
+   "engine_coordinates": "mirrored (control J-y, treated J+1-y)",
+   "J": 3,
+   "n_control": 552,
+   "n_treated": 492
+  },
+  {
+   "key": "RTF10",
+   "study": "RTF10",
+   "dataset_id": "D.RTF10",
+   "control_arm_id": "C.RTF10",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 4,
+   "n_control": 698,
+   "n_treated": 697
+  },
+  {
+   "key": "GKMON12",
+   "study": "GKMON12",
+   "dataset_id": "D.GKMON12",
+   "control_arm_id": "C.GKMON12",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 4,
+   "n_control": 495,
+   "n_treated": 500
+  },
+  {
+   "key": "GLYNN13",
+   "study": "GLYNN13",
+   "dataset_id": "D.GLYNN13",
+   "control_arm_id": "C.GLYNN13",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 4,
+   "n_control": 860,
+   "n_treated": 908
+  },
+  {
+   "key": "BIL14",
+   "study": "BIL14",
+   "dataset_id": "D.BIL14",
+   "control_arm_id": "C.BIL14",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 3,
+   "n_control": 918,
+   "n_treated": 918
+  },
+  {
+   "key": "AMJ14_1",
+   "study": "AMJ14",
+   "dataset_id": "D.AMJ14_1",
+   "control_arm_id": "C.AMJ14_1",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 4,
+   "n_control": 510,
+   "n_treated": 485
+  },
+  {
+   "key": "AMJ14_2",
+   "study": "AMJ14",
+   "dataset_id": "D.AMJ14_2",
+   "control_arm_id": "C.AMJ14_2",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 4,
+   "n_control": 1472,
+   "n_treated": 1528
+  },
+  {
+   "key": "MPY14_1",
+   "study": "MPY14",
+   "dataset_id": "D.MPY14_1",
+   "control_arm_id": "C.MPY14_1+MPY14_2",
+   "coding": "sensitive_answer_no",
+   "engine_coordinates": "mirrored (control J-y, treated J+1-y)",
+   "J": 3,
+   "n_control": 374,
+   "n_treated": 509
+  },
+  {
+   "key": "MPY14_2",
+   "study": "MPY14",
+   "dataset_id": "D.MPY14_2",
+   "control_arm_id": "C.MPY14_1+MPY14_2",
+   "coding": "sensitive_answer_no",
+   "engine_coordinates": "mirrored (control J-y, treated J+1-y)",
+   "J": 3,
+   "n_control": 374,
+   "n_treated": 494
+  },
+  {
+   "key": "MGJ15_1",
+   "study": "MGJ15",
+   "dataset_id": "D.MGJ15_1",
+   "control_arm_id": "C.MGJ15_1",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 3,
+   "n_control": 7715,
+   "n_treated": 8521
+  },
+  {
+   "key": "MGJ15_2",
+   "study": "MGJ15",
+   "dataset_id": "D.MGJ15_2",
+   "control_arm_id": "C.MGJ15_2",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 3,
+   "n_control": 1479,
+   "n_treated": 2091
+  },
+  {
+   "key": "GKN15",
+   "study": "GKN15",
+   "dataset_id": "D.GKN15",
+   "control_arm_id": "C.GKN15",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 4,
+   "n_control": 496,
+   "n_treated": 497
+  },
+  {
+   "key": "IPG15",
+   "study": "IPG15",
+   "dataset_id": "D.IPG15",
+   "control_arm_id": "C.IPG15",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 3,
+   "n_control": 559,
+   "n_treated": 561
+  },
+  {
+   "key": "FGMR16_1",
+   "study": "FGMR16",
+   "dataset_id": "D.FGMR16_1",
+   "control_arm_id": "C.FGMR16_1",
+   "coding": "sensitive_answer_no",
+   "engine_coordinates": "mirrored (control J-y, treated J+1-y)",
+   "J": 3,
+   "n_control": 788,
+   "n_treated": 811
+  },
+  {
+   "key": "FGMR16_2",
+   "study": "FGMR16",
+   "dataset_id": "D.FGMR16_2",
+   "control_arm_id": "C.FGMR16_2",
+   "coding": "sensitive_answer_no",
+   "engine_coordinates": "mirrored (control J-y, treated J+1-y)",
+   "J": 3,
+   "n_control": 810,
+   "n_treated": 788
+  },
+  {
+   "key": "LPS16_1",
+   "study": "LPS16",
+   "dataset_id": "D.LPS16_1",
+   "control_arm_id": "C.LPS16_1",
+   "coding": "sensitive_answer_no",
+   "engine_coordinates": "mirrored (control J-y, treated J+1-y)",
+   "J": 4,
+   "n_control": 899,
+   "n_treated": 979
+  },
+  {
+   "key": "LPS16_2",
+   "study": "LPS16",
+   "dataset_id": "D.LPS16_2",
+   "control_arm_id": "C.LPS16_2",
+   "coding": "sensitive_answer_no",
+   "engine_coordinates": "mirrored (control J-y, treated J+1-y)",
+   "J": 4,
+   "n_control": 592,
+   "n_treated": 595
+  },
+  {
+   "key": "RIS16",
+   "study": "RIS16",
+   "dataset_id": "D.RIS16",
+   "control_arm_id": "C.RIS16+RIS16_yes",
+   "coding": "sensitive_answer_no",
+   "engine_coordinates": "mirrored (control J-y, treated J+1-y)",
+   "J": 4,
+   "n_control": 676,
+   "n_treated": 643,
+   "truth": {
+    "value": 0.653,
+    "of": "share giving the sensitive answer in this list's coding",
+    "source": "official referendum result, Rosenfeld, Imai and Shapiro 2016 (as copied into bounds/data/lists.json)"
+   }
+  },
+  {
+   "key": "Coppock17",
+   "study": "Coppock17",
+   "dataset_id": "D.Coppock17",
+   "control_arm_id": "C.Coppock17",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 3,
+   "n_control": 2645,
+   "n_treated": 2645
+  },
+  {
+   "key": "Eady17",
+   "study": "Eady17",
+   "dataset_id": "D.Eady17",
+   "control_arm_id": "C.Eady17",
+   "coding": "sensitive_answer_no",
+   "engine_coordinates": "mirrored (control J-y, treated J+1-y)",
+   "J": 4,
+   "n_control": 11242,
+   "n_treated": 11130
+  },
+  {
+   "key": "AALL1",
+   "study": "AALL",
+   "dataset_id": "D.AALL1",
+   "control_arm_id": "C.AALL1+AALL2",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 4,
+   "n_control": 880,
+   "n_treated": 444
+  },
+  {
+   "key": "AALL2",
+   "study": "AALL",
+   "dataset_id": "D.AALL2",
+   "control_arm_id": "C.AALL1+AALL2",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 4,
+   "n_control": 880,
+   "n_treated": 426
+  },
+  {
+   "key": "CRAN_mexico",
+   "study": "CRAN_mexico",
+   "dataset_id": "D.CRAN_mexico",
+   "control_arm_id": "C.CRAN_mexico",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 3,
+   "n_control": 496,
+   "n_treated": 508
+  },
+  {
+   "key": "CRAN_mis",
+   "study": "CRAN_mis",
+   "dataset_id": "D.CRAN_mis",
+   "control_arm_id": "C.CRAN_mis",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 4,
+   "n_control": 232,
+   "n_treated": 211
+  },
+  {
+   "key": "ACCG15_1",
+   "study": "ACCG15",
+   "dataset_id": "D.ACCG15_1",
+   "control_arm_id": "C.ACCG15_1",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 4,
+   "n_control": 499,
+   "n_treated": 520
+  },
+  {
+   "key": "ACCG15_2",
+   "study": "ACCG15",
+   "dataset_id": "D.ACCG15_2",
+   "control_arm_id": "C.ACCG15_2",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 3,
+   "n_control": 518,
+   "n_treated": 500
+  },
+  {
+   "key": "ACCG15_3",
+   "study": "ACCG15",
+   "dataset_id": "D.ACCG15_3",
+   "control_arm_id": "C.ACCG15_3",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 4,
+   "n_control": 487,
+   "n_treated": 529
+  },
+  {
+   "key": "ACCG15_4",
+   "study": "ACCG15",
+   "dataset_id": "D.ACCG15_4",
+   "control_arm_id": "C.ACCG15_4",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 3,
+   "n_control": 501,
+   "n_treated": 515
+  },
+  {
+   "key": "ACCG15_5",
+   "study": "ACCG15",
+   "dataset_id": "D.ACCG15_5",
+   "control_arm_id": "C.ACCG15_5",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 4,
+   "n_control": 523,
+   "n_treated": 492
+  },
+  {
+   "key": "RIS16_yes",
+   "study": "RIS16",
+   "dataset_id": "D.RIS16",
+   "control_arm_id": "C.RIS16+RIS16_yes",
+   "coding": "sensitive_answer_yes",
+   "engine_coordinates": "as fielded",
+   "J": 4,
+   "n_control": 676,
+   "n_treated": 643,
+   "truth": {
+    "value": 0.347,
+    "of": "share giving the sensitive answer in this list's coding",
+    "source": "official referendum result, Rosenfeld, Imai and Shapiro 2016 (as copied into bounds/data/lists.json)"
+   }
+  }
+ ]
+}

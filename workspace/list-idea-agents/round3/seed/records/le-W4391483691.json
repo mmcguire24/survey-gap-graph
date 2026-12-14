@@ -1,0 +1,53 @@
+{
+ "paper_id": "le-W4391483691",
+ "main_id": null,
+ "short": "Simulation showing the unmatched count (list) estimator has up to ten times the sampling error of a direct question and can be negative",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, read in full by list-reader",
+ "source_url": "https://www.surveypractice.org/article/92297.pdf",
+ "read_date": "2026-12-13",
+ "lists": [],
+ "results": [
+  {
+   "id": "R1",
+   "type": "simulation",
+   "text": "Simulated sampling error of the difference-in-means list estimate (1000 samples of 1000, 500 per arm) versus a direct-question estimate, varying J+1 statements s=2,4,6, prevalence p=0.5,0.1,0.05 and inter-item correlation r=0,0.1,0.2. Best case (p=0.5, s=2, r=0): SE 0.04 vs 0.02; s=4: 0.06; s=6: 0.08 vs 0.02; p=0.05, s=6: 0.07 vs 0.01; r=0.1: 0.09; r=0.2: 0.10 vs 0.01 (about ten times). The 95% interval at p=0.05, s=6, r=0.2 runs from -11% to 22%. Direct question assumed unbiased in the simulation (no sensitivity bias).",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Methods, Results, Figure 1"
+  },
+  {
+   "id": "R2",
+   "type": "meta",
+   "text": "Advice: use the fewest control statements that preserve anonymity, uncorrelated statements and larger samples; list data cannot be analysed at the individual level (difference in means gives prevalence only)",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization"],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Conclusion"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Variance of the difference in means has a closed form in J, the control-item correlation and prevalence; a variance comparison with the direct question, including negatively correlated control items, is provable analytically rather than by simulation",
+   "relaxes": ["LA.control_items_independent"],
+   "designs": ["LD.standard"],
+   "estimands": ["LQ.prevalence"],
+   "anchors": ["R1"],
+   "stakes": "The paper only simulates positive correlations 0 to 0.2; negative correlation is the standard design advice and could cut the error ratio",
+   "known": "Simulation only; the paper does not derive the variance or vary arm allocation or negative correlation"
+  }
+ ],
+ "notes": [
+  "[reader note] The paper fields no real list experiment (lists empty). Simulated 'statements' count s includes the sensitive item in the treatment arm (control arm s-1 items). Figure 1 values are read from text, not the figure.",
+  "[reader note] The paper uses the term unmatched count technique; the direct-question comparator is not a profile design (profile proposal: direct question comparator, nearest LD.paired_direct)."
+ ]
+}

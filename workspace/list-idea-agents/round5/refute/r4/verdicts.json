@@ -1,0 +1,170 @@
+{
+ "refuter": "r4",
+ "held_out_rule": "Every check relaxes only the design effect (C5) or holds no design effect (C6); no liars and no false confessions held on every component. C5-HYB's second answer is drawn in its DGP as R ~ Bernoulli(a+bZ) on the TRUE trait, independent of (Y0,Y1,T): a known-probability device, no misreporting model; its list component is Y=Y1+Z (no liars, no false confessions). Confirmed in code (hyb.py DGP.sample) and in r4's own generator.",
+ "known_answer_tests": [
+  {
+   "test": "Blair-Imai type_ranges vs blair_imai_shares",
+   "result": "pass (17 feasible, err<1e-7; 14 infeasible have a negative closed-form share)",
+   "run": "/mnt/project-files/list-idea-agents/round5/refute/r4/work/kat/results/20261214T123130994400Z-feb9c3d1"
+  },
+  {
+   "test": "coding RIS16 vs RIS16_yes in engine coordinates",
+   "result": "pass (mirror err 0; DiMs 0.4184+0.5816=1)",
+   "run": "/mnt/project-files/list-idea-agents/round5/refute/r4/work/kat/results/20261214T123130994400Z-feb9c3d1"
+  },
+  {
+   "test": "Li 2019 by hand formula vs listlp.li2019",
+   "result": "pass on 17 feasible datasets (|diff|<1e-6); bounds/validate.py and m15_summary.csv absent",
+   "run": "/mnt/project-files/list-idea-agents/round5/refute/r4/work/kat/results/20261214T123130994400Z-feb9c3d1"
+  }
+ ],
+ "ideas": [
+  {
+   "id": "C5-HYB",
+   "verdict": "survives_cut",
+   "headlines": [
+    {
+     "text": "Full hybrid test power 0.902 vs compensating design effect at n=2000, b=1; list-only tests <= 0.05; eps_hyb 0.066 vs eps_list 0",
+     "implication_tested": "If true: (i) the population list laws of D1-D3 are fitted with zero design effect by the engine (so any list-only test has power = size), (ii) eps_hyb equals the minimal coupling, (iii) an independently coded valid test of the same null has similar power.",
+     "result": "survives",
+     "reason": "Engine min_design_effect(d,[NoLiars(),NoFalseConfessions()]) = 0 for D0-D3 (c5 could not run it); eps_hyb by coupling LP 0.0662/0.0300/0.0331 = c5's; independent EM likelihood-ratio test: size 0.048 (b=1), power 0.894 vs c5 0.902; re-run identical. Identification algebra P1 re-derived by hand.",
+     "run": "/mnt/project-files/list-idea-agents/round5/refute/r4/work/c5check/results/20261214T123510931733Z-ff0f92c4 (part A); /mnt/project-files/list-idea-agents/round5/refute/r4/work/c5check/results/20261214T123520690751Z-0f8eeb97 (part B, r4scripts/c5_check.py B 1000); /mnt/project-files/list-idea-agents/round5/refute/r4/work/c5/results/20261214T123414394131Z-963b2835 (re-run sim_hyb)"
+    },
+    {
+     "text": "Cost of privacy: full-test power at n=4000 falls 0.999/0.867/0.614/0.399 as b goes 1/0.75/0.6/0.5 (compensating), 0.922/0.711/0.565/0.472 (spread)",
+     "implication_tested": "If true, an independent valid test at b=0.75 has about the same power; power at n should be close to power at b=1 and n*b^2.",
+     "result": "survives",
+     "reason": "Independent LR test: 0.868 (D1, b=.75, n=4000), 0.923/0.701 (D2, b=1/.75); 1/b^2 rule holds roughly (b=.75 at 4000: 0.867 vs b=1 at 2000: 0.902; at b=.5 power is lower than the rule predicts, 0.399 vs 0.563 at b=1, n=1000). 'Roughly' is fair.",
+     "run": "/mnt/project-files/list-idea-agents/round5/refute/r4/work/c5check/results/20261214T123520690751Z-0f8eeb97"
+    },
+    {
+     "text": "Size 0.037-0.080 over 24 null cells; plug-in covariances dropped",
+     "implication_tested": "If the null-fit Wald is valid, a different valid test (LR) keeps size in the same cells.",
+     "result": "survives",
+     "reason": "LR size 0.048/0.048/0.044 (D0 b=1, D0 b=.75, D0b b=.75 n=4000). Note: the full_null Wald is oversized at 0.0795 (5 MCSE) in the sparse crosswise n=4000 cell; disclosed in the headline. The method was chosen after the planned ones failed (disclosed).",
+     "run": "/mnt/project-files/list-idea-agents/round5/refute/r4/work/c5check/results/20261214T123520690751Z-0f8eeb97"
+    },
+    {
+     "text": "ACCG directs-first: full permutation test rejects 1 of 6 primary after Holm (nuclear main, p=0.0015); not replicated; plus a clause that held assumptions do not fit in 7 of 10 list-waves",
+     "implication_tested": "If the rejection is a design effect under the held assumptions, it must (a) survive using only respondents whose direct answer precedes the list (r2's post-treatment issue), (b) survive the choice among 3 hybrid tests, (c) not be driven by cells no design effect can produce, (d) hold with independent permutation code.",
+     "result": "cut",
+     "reason": "Number survives: directs-first only (r2's issue does not apply); own code chi2 22.004, p=0.0025 (B=2000), Holm6 0.015; Bonferroni over 3 tests still <0.05; driven by the admitter stratum (admitter-only p 0.0012) and the cell has 0 treated admitters at 0, 2 treated non-admitters at J+1 (about 2.5 of 22 in the statistic). Cut the closing clause 'so the held assumptions themselves do not fit there': it reports what the infeasible cells say about the model with the design effect relaxed and no liars/truthful direct held, i.e. evidence about misreporting with a design effect allowed (the held-out combination). Keep the counts only as a caveat that the full statistic includes such cells. Placebo analogue: no shared-seed bug (one generator advanced across lists); r4's independent placebo (100 splits per list-wave, seed 4404) rejects at 0.034 (full) and 0.052 (admitter), so c5's 0.0725 was Monte Carlo noise.",
+     "run": "/mnt/project-files/list-idea-agents/round5/refute/r4/work/c5check/results/20261214T123520690367Z-0f8eeb97 (part C); /mnt/project-files/list-idea-agents/round5/refute/r4/work/c5/results/20261214T123308500389Z-eb35be58 (re-run real_accg); /mnt/project-files/list-idea-agents/round5/refute/r4/work/c5/results/20261214T123342965249Z-96d4de02 (re-run placebo_accg)"
+    }
+   ],
+   "reason": "Identification, eps_hyb, list-blindness and simulated size/power all confirmed with independent code (engine LP, coupling LP, EM likelihood-ratio test); keeps no liars and no false confessions on both components and the randomized-response part is a known device on the true trait. One real-data clause cut for the held-out rule."
+  },
+  {
+   "id": "C5-ADM",
+   "verdict": "survives",
+   "headlines": [
+    {
+     "text": "ACCG Placebo Test I reproduced 10 of 10",
+     "implication_tested": "Re-run gives the published beta, SE, p, n",
+     "result": "survives",
+     "reason": "Re-run: 10 of 10 match.",
+     "run": "/mnt/project-files/list-idea-agents/round5/refute/r4/work/c5/results/20261214T123308500389Z-eb35be58"
+    },
+    {
+     "text": "Permutation chi-square power 0.831 vs ACCG 0.051 (spread), 0.984 vs 0.095 (polarisation), 0.518 vs 0.632 (shift) at 300 admitters",
+     "implication_tested": "Re-run reproduces; the J=4 law shows the smaller gains claimed; the spread DGP is exactly mean-preserving",
+     "result": "survives",
+     "reason": "Re-run identical (max diff 0); population mean shift of spread = 0, polarisation not mean-preserving (-0.059, J=3) and not claimed to be; list-5 gains smaller as stated (0.346 vs 0.051). Same result as c1-ADM, which r1 checked with independent code.",
+     "run": "/mnt/project-files/list-idea-agents/round5/refute/r4/work/c5/results/20261214T123551343000Z-962fc44c"
+    },
+    {
+     "text": "20 admitter cells: chi-square rejects 1 after Holm (nuclear main directs-first p=0.0006); ACCG mean test 0 of 20; not replicated",
+     "implication_tested": "If the flag is a design effect among admitters, it holds in the family where D is pre-treatment (10 directs-first cells; r2 showed lists-first D moves with the list) and with independent code",
+     "result": "survives",
+     "reason": "Directs-first only: own code p=0.0012 (B=4000; r1 0.00073 with B=200000), Holm over 10 = 0.0125 (or 0.006 with c5's p): still 1 of 10; ACCG mean test 0 of 10 (smallest Holm 0.21). Bonferroni over the 3 new test variants also keeps it. The family should be stated as the 10 directs-first cells; the 10 lists-first cells condition on a post-treatment answer and are not valid tests of this null.",
+     "run": "/mnt/project-files/list-idea-agents/round5/refute/r4/work/c5check/results/20261214T123520690367Z-0f8eeb97"
+    }
+   ],
+   "reason": "Same result as c1-ADM; what it adds (J=4 law, KS, TV share, 10/10 reproduction) checks out, and the real-data flag survives restriction to direct-first respondents."
+  },
+  {
+   "id": "C6-1",
+   "verdict": "survives",
+   "headlines": [
+    {
+     "text": "Ratio method converges to tau*delta=0.30 while tau=0.456; self-inclusion median 0.455, Fieller coverage 0.958 at n=20000",
+     "implication_tested": "If true, on an independently generated graph tau-hat -> tau and the ratio -> tau*delta; identities exact on a tiny graph by enumeration; and the comparator is the method as used in the literature",
+     "result": "survives",
+     "reason": "Enumeration: identities hold to 1e-16. Own SBM generator: tau-hat median 0.603 (tau 0.598), ratio 0.400 (tau*delta 0.397). Re-run identical. Comparator: it is NOT Feehan-Salganik 2016's generalized estimator (that needs a hidden-population sample and does separate tau), but it is the comparison-ratio method as published: the visibility-factor review (PMC6280069) reports the NSUM/crosswise or proxy ratio 'as a measure of the VF', the share of network members who know, i.e. tau. Its tau*delta limit is FS16's own decomposition (known, not new).",
+     "run": "/mnt/project-files/list-idea-agents/round5/refute/r4/work/c6check/results/20261214T123839016090Z-62f82cb3; /mnt/project-files/list-idea-agents/round5/refute/r4/work/c6/results/20261214T123741971771Z-368e73ed"
+    },
+    {
+     "text": "n for RSE 0.25: ~21,000 (confidant), 9,900 (household), 14.6M (acquaintance)",
+     "implication_tested": "Own closed form on the same graph matches the simulated SD and gives the same n",
+     "result": "survives",
+     "reason": "Own closed form 0.815 vs simulated 0.825 at n=2000; n=21,247. RSE is of E[dZ]-hat, 'roughly' tau as stated.",
+     "run": "/mnt/project-files/list-idea-agents/round5/refute/r4/work/c6check/results/20261214T123839016090Z-62f82cb3"
+    },
+    {
+     "text": "Test of tau=1: size 0.049/0.050; power 0.54 raw, 0.83 Lin-adjusted (adjusted size 0.070) at n=20000",
+     "implication_tested": "Re-run reproduces; null DGP has concealer visibility 1 when tau_holder=1",
+     "result": "survives",
+     "reason": "Re-run identical; null DGP sets tau_j=1 for all. Adjusted power is paired with its 0.070 size, disclosed.",
+     "run": "/mnt/project-files/list-idea-agents/round5/refute/r4/work/c6/results/20261214T123741971771Z-368e73ed"
+    },
+    {
+     "text": "Privacy: max LR 19-21 with homophily 2 vs 4.9 without",
+     "implication_tested": "Re-run reproduces",
+     "result": "survives",
+     "reason": "Re-run identical (21.1/19.0/20.7 vs 4.9).",
+     "run": "/mnt/project-files/list-idea-agents/round5/refute/r4/work/c6/results/20261214T123741971771Z-368e73ed"
+    }
+   ],
+   "reason": "Algebra exact; estimator consistent on an independent graph generator; comparator is the published comparison-ratio visibility method (not FS16, whose decomposition gives its limit). Maintained assumptions (exact d, symmetric ties, frame = population, no design effect from self-inclusion) are built into every DGP and untested, as the headlines say."
+  },
+  {
+   "id": "C6-2",
+   "verdict": "survives_cut",
+   "headlines": [
+    {
+     "text": "Self-inclusion index mean 0.164 for H=0.159 (coverage 0.957); direct-report index 0.099",
+     "implication_tested": "Factorial identity exact; on an independent graph H-hat -> H_reported and H_reported = H_true under visibility unrelated to position",
+     "result": "survives",
+     "reason": "Enumeration exact; own SBM: H-hat 0.164 vs H_rep 0.162 (H_true 0.163); with position-tied visibility H_rep 0.294 vs H_true 0.163, as the idea's own caveat says. The direct-report gap is built into the DGP (concealment only in the direct question, truthful self-inclusion), which the headline states.",
+     "run": "/mnt/project-files/list-idea-agents/round5/refute/r4/work/c6check/results/20261214T123839016090Z-62f82cb3; /mnt/project-files/list-idea-agents/round5/refute/r4/work/c6/results/20261214T123816617503Z-9b78e322"
+    },
+    {
+     "text": "SE 0.040 vs 0.0068 (about 35x sample); power 0.89/0.60 vs 1.0",
+     "implication_tested": "Re-run reproduces",
+     "result": "survives",
+     "reason": "Re-run identical.",
+     "run": "/mnt/project-files/list-idea-agents/round5/refute/r4/work/c6/results/20261214T123816617503Z-9b78e322"
+    },
+    {
+     "text": "Under network-tied concealment (true H 0.005) direct test rejects 1.0, self-inclusion 0.095/0.16",
+     "implication_tested": "If self-inclusion is more robust, its size distortion stays smaller than the direct test's at EQUAL precision",
+     "result": "cut",
+     "reason": "The 1.0 vs 0.095 contrast is mostly precision (SE 0.041 vs 0.008), not robustness: both estimands move (0.026 vs 0.043). At the self-inclusion SE the direct test would reject 0.18 (vs 0.097) at n=5000 and 0.50 (vs 0.17) at n=20000: the self-inclusion test is less distorted, but both are oversized and the reported comparison is not at equal precision.",
+     "run": "/mnt/project-files/list-idea-agents/round5/refute/r4/work/c6check/results/20261214T124241590371Z-8fdc6f6b (r4scripts/c6_equal_se.py)"
+    },
+    {
+     "text": "Ego-dependent transmission: rejects a true null 0.32/0.59; acquaintance power 0.05",
+     "implication_tested": "Re-run reproduces",
+     "result": "survives",
+     "reason": "Re-run identical (a stated weakness).",
+     "run": "/mnt/project-files/list-idea-agents/round5/refute/r4/work/c6/results/20261214T123816617503Z-9b78e322"
+    }
+   ],
+   "reason": "Identity exact and invariance confirmed on an independent generator; the robustness contrast against direct reports under network-tied concealment is not at equal precision and is cut."
+  }
+ ],
+ "flipping_numbers": [
+  {
+   "idea": "C6-2",
+   "headline": 3,
+   "statement": "Normal-approximation rejection at the self-inclusion SE: direct-report index (population value 0.0432 at n=5000 DGP, 0.0418 at n=20000) rejects 0.181 and 0.502, self-inclusion (0.0261, 0.0211) 0.097 and 0.168, with self-inclusion SE 0.0414 and 0.0213 from the re-run.",
+   "script": "/mnt/project-files/list-idea-agents/round5/refute/r4/work/r4scripts/c6_equal_se.py (reads the latest work/c6/results/*/mixing_results.json from c6/scripts/selfinc_mixing.py)"
+  },
+  {
+   "idea": "C5-HYB",
+   "headline": 4,
+   "statement": "Cut is wording (held-out rule), not a number; supporting: in ACCG main wave, directs-first, item 1 (nuclear), cells (T=1,D=0,Y=5) count 2 and (T=1,D=1,Y=0) count 0; stratified chi-square 22.004 of which the D=0 stratum about 5.7.",
+   "script": "/mnt/project-files/list-idea-agents/round5/refute/r4/work/r4scripts/c5_check.py C"
+  }
+ ]
+}

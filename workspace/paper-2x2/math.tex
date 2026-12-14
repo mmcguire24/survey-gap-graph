@@ -1,0 +1,56 @@
+% LaTeX-ready statements and proofs for the 2x2 (cross-randomized) list experiment draft.
+% Needs amsmath, amsthm. Numerical checks: identification_checks.py.
+\section*{Setup}
+$R_A = Y_A + t_A Z_A$, $R_B = Y_B + t_B Z_B$; cells $CC=(0,0)$, $TC=(1,0)$, $CT=(0,1)$, $TT=(1,1)$;
+$F_c(a,b) = P(R_A\le a, R_B\le b\mid c)$; $P_{11}=P(Z_A=Z_B=1)$. Assumptions A1 randomization, A2 no design
+effect, A3 no liars, A4 no cross-list spillover.
+
+\begin{theorem}[Identification]
+Under A1--A4, for $0\le a\le J_A$, $0\le b\le J_B$,
+\[ P(Y_A=a,Z_A=1,Y_B=b,Z_B=1) = F_{CC}(a,b)-F_{TC}(a,b)-F_{CT}(a,b)+F_{TT}(a,b), \]
+the other three layers are identified, and for all constants $k,m$
+\[ P_{11} = \sum_{c} s_c\, E[(R_A-k)(R_B-m)\mid c],\qquad s_{CC}=s_{TT}=1,\ s_{TC}=s_{CT}=-1. \]
+\end{theorem}
+\begin{proof}
+$P(Y\le a)-P(Y+Z\le a)=P(Y=a,Z=1)$ gives $F_{CC}-F_{TC}=P(Y_A=a,Z_A=1,Y_B\le b)$ and
+$F_{CT}-F_{TT}=P(Y_A=a,Z_A=1,Y_B+Z_B\le b)$; subtract. The moment form: $E[R_AR_B\mid t_A,t_B]$ is bilinear in
+$(t_A,t_B)$ with $t_At_B$ coefficient $E[Z_AZ_B]$; centring adds terms linear in $t_A$ or $t_B$ only.
+Generating functions: $G_{t_At_B}=\sum_{z}s^{t_Az_A}u^{t_Bz_B}H_{z_Az_B}$, so
+$G_{CC}-G_{TC}-G_{CT}+G_{TT}=(1-s)(1-u)H_{11}$.
+\end{proof}
+
+\begin{proposition}[Each cell is necessary]
+For base point $(a,b)$, $a<J_A$, $b<J_B$, the signed perturbations
+\begin{align*}
+\text{omit }TT:&\ +(a,1,b,1)+(a,0,b,0)-(a,1,b,0)-(a,0,b,1)\\
+\text{omit }TC:&\ +(a,1,b,1)+(a,0,b{+}1,0)-(a,1,b{+}1,0)-(a,0,b,1)\\
+\text{omit }CT:&\ +(a,1,b,1)+(a{+}1,0,b,0)-(a,1,b,0)-(a{+}1,0,b,1)\\
+\text{omit }CC:&\ +(a,1,b,1)+(a{+}1,0,b{+}1,0)-(a,1,b{+}1,0)-(a{+}1,0,b,1)
+\end{align*}
+(types $(Y_A,Z_A,Y_B,Z_B)$) leave the observed tables of the three other cells unchanged, change $P_{11}$ by
+one unit and leave $\pi_A,\pi_B$ unchanged. They are the columns of $(A\otimes B)^{-1}$, $A=\begin{psmallmatrix}1&1\\1&s\end{psmallmatrix}$,
+$B=\begin{psmallmatrix}1&1\\1&u\end{psmallmatrix}$, multiplied by $(s-1)(u-1)$.
+\end{proposition}
+
+\begin{proposition}[Shared control design $M=\{CC,TC,CT\}$]
+With $n(a,b)=P(Y_A=a,Y_B=b)$, $r(a,b)=P(Y_A=a,Z_A=1,Y_B=b)$, $c(a,b)=P(Y_A=a,Y_B=b,Z_B=1)$, all identified by $M$,
+the sharp identified set of $P_{11}$ is
+\[ \Big[\sum_{a,b}\max\{0,r+c-n\},\ \sum_{a,b}\min\{r,c\}\Big]. \]
+\end{proposition}
+\begin{proof}
+$G_{CC}-G_{TC}=(1-s)(H_{10}+H_{11})$, $G_{CC}-G_{CT}=(1-u)(H_{01}+H_{11})$, so $M$'s data are equivalent to
+$(n,r,c)$ cellwise; the $2\times2$ tables of $(Z_A,Z_B)$ at different $(a,b)$ are otherwise free; Fr\'echet cellwise.
+\end{proof}
+
+\begin{proposition}[Cross-list spillover]
+Under A1--A3 with $Y_A=Y_A(t_B)$, $Y_B=Y_B(t_A)$, $\Delta_A=Y_A(1)-Y_A(0)$, $\Delta_B=Y_B(1)-Y_B(0)$:
+\[ \sum_c s_c E[R_AR_B\mid c] = P_{11} + E[\Delta_A\Delta_B]. \]
+If $\Delta_A\equiv0$ (one-way spillover) the contrast equals $P_{11}$, and
+$P(Y_A=a,Z_A=1,Z_B=1)=\sum_{b=0}^{J_B}[F_{CC}-F_{TC}-F_{CT}+F_{TT}](a,b)$.
+\end{proposition}
+
+\section*{Estimators}
+$\hat P_{11}=\sum_c s_c\overline{R_AR_B}_c$, $\widehat{\operatorname{Var}}=\sum_c \hat\sigma^2_c/n_c$ (= HC2 interaction
+coefficient). Control variate: $\hat P^{CV}_{11}=\sum_c s_c(\overline{R_AR_B}_c-\beta_1\overline{R_A}_c-\beta_2\overline{R_B}_c)$,
+$\beta$ minimising $\sum_c \operatorname{Var}_c(R_AR_B-\beta^\top(R_A,R_B))/n_c$. Association
+$\widehat{\operatorname{Cov}}=\hat P_{11}-\hat\pi_A\hat\pi_B$, delta method.

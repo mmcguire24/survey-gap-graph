@@ -1,0 +1,358 @@
+{
+ "paper_id": "le-W2781040951",
+ "main_id": null,
+ "short": "Monte Carlo evidence that the ICT-MLE is sensitive to control-list design and to small top-biased nonstrategic error, unlike difference in means; illustrated on three Ahlquist-Mayer-Jackman lists",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, read in full by list-reader",
+ "source_url": "https://doi.org/10.1017/pan.2017.31",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "voter impersonation (US 2012 election)",
+   "country": "United States",
+   "year_fielded": "2012-12",
+   "design": "LD.standard",
+   "features": {
+    "J": 4,
+    "control_correlation": "not_stated",
+    "allocation": "not_stated",
+    "sensitive_position": "not_stated",
+    "mode": "self_web",
+    "direct_question": "none",
+    "sample": "opt_in_panel"
+   },
+   "n": {
+    "control": null,
+    "treatment": 486,
+    "total": null
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.ml"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "estimate": "Figure 9 only (not printed as numbers): ICT-MLE estimates substantially larger than DiM; 2.5% of treated (12 respondents) answered 5",
+   "diagnostics": {},
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "none",
+    "where": "Ahlquist, Mayer and Jackman 2014; not named as archived here"
+   }
+  },
+  {
+   "id": "L2",
+   "topic": "voter impersonation (replication wave)",
+   "country": "United States",
+   "year_fielded": "2013-09",
+   "design": "LD.standard",
+   "features": {
+    "J": 4,
+    "control_correlation": "not_stated",
+    "allocation": "not_stated",
+    "sensitive_position": "not_stated",
+    "mode": "self_web",
+    "direct_question": "none",
+    "sample": "opt_in_panel"
+   },
+   "n": {
+    "control": null,
+    "treatment": 1528,
+    "total": 3000
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.ml"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "estimate": "Figure 9 only: DiM near zero, ICT-MLE shockingly large with narrow SE; 2.7% of treated answered 5",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected",
+    "LT.ceiling_floor_check": "not_rejected"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "none",
+    "where": "not named"
+   }
+  },
+  {
+   "id": "L3",
+   "topic": "abduction by extraterrestrials (calibration, near-zero prevalence)",
+   "country": "United States",
+   "year_fielded": "2013-09",
+   "design": "LD.standard",
+   "features": {
+    "J": 4,
+    "control_correlation": "negative",
+    "allocation": "not_stated",
+    "sensitive_position": "not_stated",
+    "mode": "self_web",
+    "direct_question": "none",
+    "sample": "opt_in_panel"
+   },
+   "n": {
+    "control": null,
+    "treatment": 1528,
+    "total": 3000
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.ml"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "estimate": "Figure 9 only: DiM near zero, ICT-MLE large with narrow SE; 2.4% of treated answered 5 (36 respondents)",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected",
+    "LT.ceiling_floor_check": "not_rejected"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "none",
+    "where": "not named"
+   }
+  },
+  {
+   "id": "L4",
+   "topic": "texting while driving (calibration, common behavior)",
+   "country": "United States",
+   "year_fielded": "2013-09",
+   "design": "LD.standard",
+   "features": {
+    "J": 4,
+    "control_correlation": "negative",
+    "allocation": "not_stated",
+    "sensitive_position": "not_stated",
+    "mode": "self_web",
+    "direct_question": "none",
+    "sample": "opt_in_panel"
+   },
+   "n": {
+    "control": null,
+    "treatment": 1472,
+    "total": 3000
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.ml"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "estimate": "Figure 9 only: DiM and ICT-MLE close to each other and in line with prior direct-question surveys (27% and 31%); 3.3% of treated answered 5",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected",
+    "LT.ceiling_floor_check": "not_rejected"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "none",
+    "where": "not named"
+   }
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "identification",
+   "text": "DiM is unbiased for prevalence if measurement error in the count is uncorrelated with treatment (random assignment suffices); it does not need the no-liars assumption",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.error_model_known_form"
+   ],
+   "relaxes": [
+    {
+     "drop": "LA.no_response_error",
+     "to": "LA.error_model_known_form",
+     "relative_to": "no-error analysis of DiM"
+    }
+   ],
+   "status": "asserted",
+   "where": "Section 1.1, Eq. 4"
+  },
+  {
+   "id": "R2",
+   "type": "simulation",
+   "text": "With control lists built to Kuklinski/Glynn design advice (designed lists), the expected count in the J+1 cell for N=1000 falls to 0.8-4.7, against 2.2-38.9 for Blair-Imai independent lists (Table 1)",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.ml"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars"
+   ],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Table 1"
+  },
+  {
+   "id": "R3",
+   "type": "simulation",
+   "text": "ICT-MLE is computationally unstable (EM failures, wild b1 estimates) and biased for designed lists with low or moderate prevalence even with no error; DiM is stable throughout",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.ml",
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.coefficients"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars"
+   ],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Section 2.1.1-2.1.3, Figures 1, 2, 7, 8, Table 2"
+  },
+  {
+   "id": "R4",
+   "type": "simulation",
+   "text": "3% top-biased error (replacement by J or J+1) biases both estimators upward at low and mid prevalence, ICT-MLE more than DiM (about 15 points at low prevalence for Blair-Imai lists, DiM under half that), and ICT-MLE standard errors are too narrow so coverage of nominal 90% intervals falls; error also masks ICT-MLE instability",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.ml",
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.coefficients"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.error_model_known_form"
+   ],
+   "relaxes": [
+    {
+     "drop": "LA.no_response_error",
+     "to": "LA.error_model_known_form",
+     "relative_to": "Blair and Imai 2012 simulations"
+    }
+   ],
+   "status": "simulated",
+   "where": "Section 2.1, Figures 2-8"
+  },
+  {
+   "id": "R5",
+   "type": "empirical",
+   "text": "In three Ahlquist-Mayer-Jackman lists the share of treated answering the maximum is stable at 2.4-3.3% across low- and high-prevalence items (including alien abduction), ICT-MLE gives large estimates for voter impersonation and abduction where DiM is near zero, even though design-effect and ceiling/floor tests do not reject; implies at least about 60% of the abduction J+1 answers are erroneous",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.ml",
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect"
+   ],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 3, Figure 9, Table 3"
+  },
+  {
+   "id": "R6",
+   "type": "meta",
+   "text": "Advice: use DiM first, compare with ICT-MLE, check the count in the top cell (ICT-MLE poor below about 20-25), ask direct and indirect questions, add calibration lists; a Hausman-type DiM versus ICT-MLE comparison is argued to be uninformative because ICT-MLE bias and variance are unreliable; larger N does not fix constant-rate error",
+   "designs": [
+    "LD.standard"
+   ],
+   "estimators": [
+    "LX.dim",
+    "LX.ml"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Section 4"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Closed-form asymptotic bias of DiM and ICT-MLE under top-biased and uniform error at rate p, as a function of J, prevalence and control distribution",
+   "relaxes": [
+    "LA.no_response_error"
+   ],
+   "designs": [
+    "LD.standard"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "anchors": [
+    "R1",
+    "R4"
+   ],
+   "stakes": "The paper only simulates 3% error and conjectures uniform error vanishes as J grows; a formula would settle when ICT-MLE or DiM is preferred",
+   "known": "Footnote 3 sketches the uniform case for DiM; ICT-MLE bias is only simulated"
+  },
+  {
+   "id": "Q2",
+   "text": "Partial-identification bounds on prevalence allowing a bounded share of top-biased error in the count",
+   "relaxes": [
+    "LA.no_response_error"
+   ],
+   "designs": [
+    "LD.standard"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "anchors": [
+    "R4",
+    "R5"
+   ],
+   "stakes": "Gives a no-parametric alternative to the ICT-MLE when the J+1 cell is small and mostly error",
+   "known": "Paper only proposes an approximate lower bound idea from direct-question comparison, not derived"
+  }
+ ],
+ "notes": [
+  "[reader note] Supplementary material (sample size 2000 runs, list construction details, calibration list wording) not in the text file.",
+  "[reader note] Figure 9 estimates are not printed as numbers; arm sizes for control not printed. Dec 2012 N and Sept 2013 N=3,000 as printed; per-list total for Sept lists taken as the wave N and may include other lists.",
+  "[reader note] Replication archive for simulations is on Dataverse (Ahlquist 2017) but DOI is not in the text; list data availability left as not public.",
+  "[reader note] Monte Carlo: 2000 runs, N=1000, J in {3,4}, prevalence 0.12/0.27/0.62, 3% top-biased error, 90% CIs; b0=0, b1 in {-4,-2,1}.",
+  "(profile proposal: top-biased error as a distinct term, nearest LA.error_model_known_form)"
+ ]
+}

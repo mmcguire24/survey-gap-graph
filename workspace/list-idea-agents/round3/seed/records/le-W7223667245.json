@@ -1,0 +1,57 @@
+{
+ "paper_id": "le-W7223667245",
+ "main_id": "srm-v20i3-when-statistical-truth-serum-is",
+ "short": "Failed pre-registered list experiment on bribery among Ukrainian grant applicants: negative prevalence and design-effect rejection, concentrated among grantees; public OSF data",
+ "depth": "light",
+ "kind": "applied",
+ "read_method": "derived from the full-text reading record reading_records/srm-v20i3-when-statistical-truth-serum-is.md (read in full in batch A9, 2026-12-11); not reread",
+ "source_url": "https://ojs.ub.uni-konstanz.de/srm/article/download/8547/7991",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "paying a bribe in a grant application",
+   "country": "Ukraine",
+   "year_fielded": "2023-2024",
+   "design": "LD.standard",
+   "features": {
+    "J": 4,
+    "control_correlation": "not_stated",
+    "allocation": "716 of 1457 treated",
+    "sensitive_position": "not_stated",
+    "mode": "mixed",
+    "direct_question": "other",
+    "sample": "other"
+   },
+   "n": {
+    "control": 741,
+    "treatment": 716,
+    "total": 1457
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.ols_interaction"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.subgroup_prevalence"
+   ],
+   "estimate": "treatment coefficient -0.093 (p-value = 0.131); grant recipients b = -0.169, p = 0.033",
+   "diagnostics": {
+    "LT.design_effect_test": "rejected",
+    "LT.balance": "not_rejected"
+   },
+   "data": {
+    "public": true,
+    "doi": null,
+    "form": "microdata",
+    "where": "OSF data and reproduction package (per the paper)"
+   }
+  }
+ ],
+ "results": [],
+ "notes": [
+  "[reader note] Design-effect test (Tsai 2019 kict deff) p = 0.025. Direct bribery questions were asked in a follow-up wave with different wording, recorded as direct_question 'other'.",
+  "[reader note] The OSF DOI is not in the reading record; fill it when the catalog is built."
+ ]
+}

@@ -1,0 +1,267 @@
+"""r3 independent tests of A3-1 and A3-2 (parts i, ii). NoLiars and NoFalseConfessions throughout (w = 0 types
+only); only the design effect is relaxed. Own LPs, built here, not via listlp, except where marked.
+
+Model: types (y0, y1, z), y0, y1 in 0..J. Control count y0 ~ q0; treated count y1 + z ~ q1; P(z = 1) = pi.
+eps*(pi) = min P(y1 != y0).  Dual (all variables free):
+   max u.q0 + v.q1 + lam*pi  s.t.  u_y0 + v_y1 <= 1{y0!=y1} (z=0),  u_y0 + v_{y1+1} + lam <= 1{y0!=y1} (z=1).
+The dual feasible set does not depend on pi, so eps*(pi) is a max of affine functions of pi (convex), and its
+right/left derivative is the max/min of lam over the optimal dual face.
+"""
+import os, sys, json
+from fractions import Fraction
+import numpy as np
+from scipy.optimize import linprog
+R3 = "/mnt/project-files/list-idea-agents/round3"
+PIPE = os.path.join(R3, "sandbox", "fields", "list_experiments", "pipeline")
+sys.path.insert(0, PIPE); sys.path.insert(0, os.path.join(R3, "sandbox", "bounds"))
+import listdata as D
+import listlp as L
+from runstamp import Run
+HERE = os.path.dirname(os.path.abspath(__file__))
+LISTS = os.path.join(R3, "sandbox", "bounds", "data", "lists.json")
+
+
+def types(J, k=None):
+    return [(a, b, z) for a in range(J + 1) for b in range(J + 1) for z in (0, 1) if k is None or abs(a - b) <= k]
+
+
+def primal(q0, q1, pi, J, k=None, obj=None, extra_le=None):
+    T = types(J, k)
+    A = [[1.0 * (t[0] == y) for t in T] for y in range(J + 1)] + \
+        [[1.0 * (t[1] + t[2] == y) for t in T] for y in range(J + 2)] + [[1.0 * t[2] for t in T]]
+    b = list(q0) + list(q1) + [pi]
+    c = [1.0 * (t[0] != t[1]) for t in T] if obj is None else [obj(t) for t in T]
+    Aub = bub = None
+    if extra_le is not None:
+        Aub = [[f(t) for t in T] for f, _ in extra_le]; bub = [r for _, r in extra_le]
+    r = linprog(c, A_ub=Aub, b_ub=bub, A_eq=np.array(A), b_eq=b, bounds=[(0, None)] * len(T), method="highs")
+    return (r.fun, r.x, T) if r.status == 0 else (None, None, T)
+
+
+def dual_slopes(q0, q1, pi, J, tol=1e-12):
+    """(value, left slope, right slope) from the dual LP."""
+    nu, nv = J + 1, J + 2
+    n = nu + nv + 1
+    rows, rhs = [], []
+    for (a, b, z) in types(J):
+        r = np.zeros(n); r[a] = 1
+        if z == 0:
+            r[nu + b] = 1
+        else:
+            r[nu + b + 1] = 1; r[-1] = 1
+        rows.append(r); rhs.append(1.0 * (a != b))
+    c = np.concatenate([q0, q1, [pi]])
+    bnd = [(None, None)] * n
+    bnd[0] = (0, 0)                       # remove the lineality u + t, v - t
+    res = linprog(-c, A_ub=np.array(rows), b_ub=rhs, bounds=bnd, method="highs")
+    if res.status != 0:
+        return None, None, None
+    V = -res.fun
+    rows2 = rows + [-c]; rhs2 = rhs + [-(V - tol)]
+    e = np.zeros(n); e[-1] = 1
+    lo = linprog(e, A_ub=np.array(rows2), b_ub=rhs2, bounds=bnd, method="highs")
+    hi = linprog(-e, A_ub=np.array(rows2), b_ub=rhs2, bounds=bnd, method="highs")
+    return V, (lo.x[-1] if lo.status == 0 else None), (hi.x[-1] if hi.status == 0 else None)
+
+
+def in_set(s, J, tol=1e-5):
+    f = Fraction(s).limit_denominator(1000)
+    ok = abs(float(f) - s) < tol and (f == 0 or (abs(f.numerator) == 1 and f.denominator <= J))
+    return ok, str(f)
+
+
+def tv_form(q0, q1, pi, J):
+    """eps*(pi) as min over holder masses a_k = P(z=1, treated count k) of TV(q0, law of y1)."""
+    # vars: a_1..a_J (a_{J+1} = q1[J+1] fixed), t_0..t_J (>= |.|)
+    nA = J; n = nA + J + 1
+    def coef(k):   # term k: q0[k] - (q1[k] - a_k + a_{k+1}) = const + (a_k - a_{k+1}) ... returns (vec, const)
+        v = np.zeros(n); const = q0[k] - q1[k]
+        if 1 <= k <= J: v[k - 1] += 1
+        if k + 1 <= J: v[k] -= 1
+        if k + 1 == J + 1: const -= q1[J + 1]
+        return v, const
+    Aub, bub = [], []
+    for k in range(J + 1):
+        v, const = coef(k)
+        t = np.zeros(n); t[nA + k] = 1
+        Aub.append(v - t); bub.append(-const)
+        Aub.append(-v - t); bub.append(const)
+    Aeq = [np.r_[np.ones(nA), np.zeros(J + 1)]]; beq = [pi - q1[J + 1]]
+    c = np.r_[np.zeros(nA), 0.5 * np.ones(J + 1)]
+    bnd = [(0, q1[k]) for k in range(1, J + 1)] + [(0, None)] * (J + 1)
+    r = linprog(c, A_ub=np.array(Aub), b_ub=bub, A_eq=np.array(Aeq), b_eq=beq, bounds=bnd, method="highs")
+    return r.fun if r.status == 0 else None
+
+
+def gen(rng, J, kind):
+    if kind == "dir1":
+        return rng.dirichlet(np.ones(J + 1)), rng.dirichlet(np.ones(J + 2)), None
+    if kind == "dir01":
+        q0 = rng.dirichlet(0.1 * np.ones(J + 1)); q1 = rng.dirichlet(0.1 * np.ones(J + 2))
+        q0[q0 < 1e-3] = 0; q1[q1 < 1e-3] = 0
+        return q0 / q0.sum(), q1 / q1.sum(), None
+    if kind == "tiny_n":
+        n0 = rng.multinomial(rng.integers(1, 7), rng.dirichlet(np.ones(J + 1)))
+        n1 = rng.multinomial(rng.integers(1, 7), rng.dirichlet(np.ones(J + 2)))
+        return n0 / n0.sum(), n1 / n1.sum(), None
+    if kind == "sparse_types":   # data generated by a few types: hits degenerate dual vertices
+        T = types(J)
+        idx = rng.choice(len(T), size=rng.integers(1, 5), replace=False)
+        w = rng.dirichlet(np.ones(len(idx)))
+        if rng.random() < 0.5:
+            w = np.round(w * 6) + 1; w = w / w.sum()
+        q0 = np.zeros(J + 1); q1 = np.zeros(J + 2); pi = 0.0
+        for i, wi in zip(idx, w):
+            a, b, z = T[i]; q0[a] += wi; q1[b + z] += wi; pi += wi * z
+        return q0, q1, pi
+    raise ValueError(kind)
+
+
+with Run(__file__, data=[LISTS], seed=2026, root=os.path.join(HERE, "results")) as run:
+    out = {}
+    MF = [L.NoLiars(), L.NoFalseConfessions()]
+    # ---------------- A3-1 independent recomputation on RIS16
+    d = D.load("RIS16", "engine"); raw = D.load("RIS16", "raw")
+    J, q0, q1, pi = d.J, d.q0, d.q1, raw["truth"]
+    a31 = dict(dim=d.dim, gap=abs(pi - d.dim))
+    a31["eps_k"] = {k: primal(q0, q1, pi, J, k)[0] for k in range(1, J + 1)}
+    a31["eps_tv_form"] = tv_form(q0, q1, pi, J)
+    a31["eps_min_counts_tv_form"] = min(tv_form(q0, q1, p, J) for p in np.linspace(q1[J + 1] + 1e-9, 1 - q1[0] - 1e-9, 2001))
+    a31["mean_shift_identity"] = {}
+    v, x, T = primal(q0, q1, pi, J)
+    a31["mean_shift_identity"] = dict(E_y1_minus_y0=float(sum(xi * (t[1] - t[0]) for xi, t in zip(x, T))), dim_minus_pi=d.dim - pi)
+    # frontier: own LP, least share moving >= j given total moved <= e
+    fr = {}
+    for e in (a31["eps_k"][J] + 1e-12, 0.07, 0.0782, 0.10):
+        fr[f"{e:.4f}"] = {j: primal(q0, q1, pi, J, obj=lambda t, j=j: 1.0 * (abs(t[1] - t[0]) >= j),
+                                   extra_le=[(lambda t: 1.0 * (t[0] != t[1]), e)])[0] for j in (2, 3, 4)}
+    a31["frontier"] = fr
+    # does every optimum at k = J use only moves of >= 3? max share of moves <= 2 on the optimal face
+    eJ = a31["eps_k"][J]
+    a31["max_small_movers_at_optimum"] = -primal(q0, q1, pi, J, obj=lambda t: -1.0 * (0 < abs(t[1] - t[0]) <= 2),
+                                                 extra_le=[(lambda t: 1.0 * (t[0] != t[1]), eJ + 1e-10)])[0]
+    a31["max_upward_movers_at_optimum"] = -primal(q0, q1, pi, J, obj=lambda t: -1.0 * (t[1] > t[0]),
+                                                  extra_le=[(lambda t: 1.0 * (t[0] != t[1]), eJ + 1e-10)])[0]
+    # sampling: LCB and a fair comparison for the counts-only eps_min
+    raw_n0, raw_n1 = np.array(raw["n0"]), np.array(raw["n1"])
+    se = float(np.sqrt(q0 @ (np.arange(J + 1) - q0 @ np.arange(J + 1)) ** 2 / raw_n0.sum() +
+                       q1 @ (np.arange(J + 2) - q1 @ np.arange(J + 2)) ** 2 / raw_n1.sum()))
+    z = 1.959964
+    a31["se"] = se
+    a31["lcb"] = {k: max(0.0, (abs(pi - d.dim) - z * se) / k) for k in range(1, J + 1)}
+    rng = np.random.default_rng(7)
+    B = 1000
+    bs_min, bs_star = [], []
+    for _ in range(B):
+        b0 = rng.multinomial(raw_n0.sum(), raw_n0 / raw_n0.sum()); b1 = rng.multinomial(raw_n1.sum(), raw_n1 / raw_n1.sum())
+        dd = L.ListData(J, b0.tolist(), b1.tolist(), False, "boot")
+        bs_min.append(L.min_design_effect(dd, MF))
+        s = L.min_share(dd, MF + [L.PrevalenceAtMost(pi), L.PrevalenceAtLeast(pi)], lambda m: m.moved)
+        bs_star.append(s if s is not None else np.nan)
+    bs_min, bs_star = np.array(bs_min), np.array(bs_star)
+    a31["bootstrap"] = dict(B=B, eps_min_counts_p05=float(np.quantile(bs_min, 0.05)),
+                            eps_min_counts_mean=float(bs_min.mean()), eps_min_counts_point=L.min_design_effect(d, MF),
+                            eps_star_truth_p05=float(np.nanquantile(bs_star, 0.05)),
+                            eps_star_truth_mean=float(np.nanmean(bs_star)),
+                            share_boot_eps_star_gt_eps_min=float(np.mean(bs_star > bs_min + 1e-12)),
+                            share_boot_eps_star_minus_eps_min_gt_0=float(np.mean(bs_star - bs_min > 1e-9)),
+                            diff_p05=float(np.nanquantile(bs_star - bs_min, 0.05)))
+    out["A3_1"] = a31
+
+    # ---------------- A3-2 (i), (ii)
+    a32 = {}
+    # RIS16: dual slope at truth, kink, truth errors
+    V, sl, sr = dual_slopes(q0, q1, pi, J)
+    a32["RIS16_truth"] = dict(eps=V, slope_left=sl, slope_right=sr)
+    # exact kink: lines with slope 1/4 through eps*(0.60) and 1/3 through eps*(0.70)
+    fa, fb = primal(q0, q1, 0.60, J)[0], primal(q0, q1, 0.70, J)[0]
+    sa, sb = dual_slopes(q0, q1, 0.60, J)[2], dual_slopes(q0, q1, 0.70, J)[1]
+    kink = (fb - fa + sa * 0.60 - sb * 0.70) / (sa - sb)
+    a32["RIS16_kink"] = dict(slope_before=sa, slope_after=sb, kink_pi=kink)
+    a32["RIS16_truth_error"] = {f"{h:+.2f}": dict(change=primal(q0, q1, pi + h, J)[0] - V,
+                                                  rel=(primal(q0, q1, pi + h, J)[0] - V) / V)
+                                for h in (-0.05, -0.03, -0.01, 0.01, 0.03, 0.05)}
+    a32["RIS16_domain"] = [float(q1[J + 1]), float(1 - q1[0])]
+    flat = L.bounds(d, MF + [L.DesignEffectTV(L.min_design_effect(d, MF) * (1 + 1e-9))])
+    a32["RIS16_flat_region"] = [flat.lower, flat.upper]
+    # random hunt for slopes outside {0, +-1/m}, convexity and Lipschitz violations, domain check
+    rng = np.random.default_rng(2026)
+    stats = dict(instances=0, slope_evals=0, outside=[], lip_viol=0, conv_viol=0, lip_pairs=0, conv_pairs=0,
+                 domain_mismatch=0, tvform_mismatch=0, slopes_seen=set(), max_abs_slope=0.0)
+    for J_ in (2, 3, 4, 5, 6):
+        for kind in ("dir1", "dir01", "tiny_n", "sparse_types"):
+            for it in range(40):
+                q0_, q1_, pi0 = gen(rng, J_, kind)
+                lo_d, hi_d = q1_[J_ + 1], 1 - q1_[0]
+                stats["instances"] += 1
+                # domain: feasible just inside, infeasible just outside
+                if hi_d - lo_d > 1e-6:
+                    ins = [primal(q0_, q1_, p, J_)[0] is not None for p in (lo_d + 1e-7, hi_d - 1e-7)]
+                    outs = [primal(q0_, q1_, p, J_)[0] is None for p in (lo_d - 1e-4, hi_d + 1e-4) if 0 <= p <= 1]
+                    stats["domain_mismatch"] += (not all(ins)) + (not all(outs))
+                if hi_d <= lo_d + 1e-9:
+                    continue
+                pts = list(rng.uniform(lo_d, hi_d, 6)) + ([pi0] if pi0 is not None else [])
+                vals = {}
+                for p in pts:
+                    V_, l_, r_ = dual_slopes(q0_, q1_, p, J_)
+                    if V_ is None:
+                        continue
+                    vals[p] = V_
+                    for s in (l_, r_):
+                        if s is None:          # at a domain endpoint the one-sided slope is infinite
+                            continue
+                        stats["slope_evals"] += 1
+                        ok, fs = in_set(s, J_)
+                        stats["slopes_seen"].add(fs)
+                        stats["max_abs_slope"] = max(stats["max_abs_slope"], abs(s))
+                        if not ok:
+                            stats["outside"].append(dict(J=J_, kind=kind, pi=p, slope=s, q0=list(q0_), q1=list(q1_)))
+                    if rng.random() < 0.3:
+                        tv = tv_form(q0_, q1_, p, J_)
+                        stats["tvform_mismatch"] += tv is None or abs(tv - V_) > 1e-7
+                ps = sorted(vals)
+                for i in range(len(ps)):
+                    for j in range(i + 1, len(ps)):
+                        stats["lip_pairs"] += 1
+                        stats["lip_viol"] += abs(vals[ps[j]] - vals[ps[i]]) > abs(ps[j] - ps[i]) + 1e-8
+                        mid = (ps[i] + ps[j]) / 2
+                        fm = primal(q0_, q1_, mid, J_)[0] if rng.random() < 0.2 else None
+                        if fm is not None:
+                            stats["conv_pairs"] += 1
+                            stats["conv_viol"] += fm > (vals[ps[i]] + vals[ps[j]]) / 2 + 1e-8
+    stats["slopes_seen"] = sorted(stats["slopes_seen"], key=lambda s: float(Fraction(s)))
+    stats["n_outside"] = len(stats["outside"]); stats["outside"] = stats["outside"][:5]
+    a32["random_hunt"] = stats
+    # all 31 datasets: dual slopes at 25 interior points each
+    ds = dict(datasets=0, slope_evals=0, outside=0, seen=set())
+    for key in D.datasets():
+        dd = D.load(key, "engine"); ds["datasets"] += 1
+        for p in np.linspace(dd.q1[-1], 1 - dd.q1[0], 27)[1:-1]:
+            V_, l_, r_ = dual_slopes(dd.q0, dd.q1, p, dd.J)
+            for s in (l_, r_):
+                if s is None: continue
+                ds["slope_evals"] += 1
+                ok, fs = in_set(s, dd.J); ds["seen"].add(fs); ds["outside"] += not ok
+    ds["seen"] = sorted(ds["seen"], key=lambda s: float(Fraction(s)))
+    a32["datasets"] = ds
+    # what the idea's "17,052 linear pieces" counts: grid triples with equal adjacent slopes, not pieces
+    rng2 = np.random.default_rng(11)
+    triples = runs = 0
+    for J_ in (2, 3, 4, 5, 6):
+        for it in range(60):
+            q0_ = rng2.dirichlet(np.ones(J_ + 1)); q1_ = rng2.dirichlet(np.ones(J_ + 2))
+            g = np.linspace(0, 1, 101)
+            v = [primal(q0_, q1_, p, J_)[0] for p in g]
+            sl = [None if v[i] is None or v[i + 1] is None else (v[i + 1] - v[i]) / (g[i + 1] - g[i]) for i in range(100)]
+            prev_equal = False
+            for i in range(1, 100):
+                eq = sl[i] is not None and sl[i - 1] is not None and abs(sl[i] - sl[i - 1]) < 1e-7
+                triples += eq
+                runs += eq and not prev_equal
+                prev_equal = eq
+    a32["piece_count_semantics"] = dict(grid_triples_with_equal_slopes=triples, distinct_runs_of_equal_slope=runs,
+                                        instances=300)
+    out["A3_2"] = a32
+    run.save("indep.json", out)
+    print(json.dumps(out, indent=1, default=str))

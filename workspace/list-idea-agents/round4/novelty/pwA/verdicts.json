@@ -1,0 +1,730 @@
+{
+ "agent": "A",
+ "ideas": [
+  {
+   "id": "B1-PRIV",
+   "mechanism_names": [
+    "list experiments: control-count distribution as privacy noise; ceiling/floor exposure (Glynn 2013; seed PRIV3)",
+    "differential privacy: pure-epsilon guarantee of additive binomial / Poisson-binomial noise; 'noiseless privacy' from other people's independent bits (Bhaskar et al. 2011; Duan 2009)",
+    "combinatorics/probability: Newton's inequalities, ultra-log-concavity of real-rooted generating polynomials (Liggett 1997; Pitman 1997)",
+    "distribution property testing: testing whether a law on {0..n} is Poisson-binomial (Acharya and Daskalakis 2015)",
+    "ecology/psychometrics: variance-ratio test of association among presence/absence items from the total (Schluter 1984)"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Bhaskar, Bhowmick, Goyal, Laxman and Thakurta 2011, Noiseless Database Privacy (ASIACRYPT)",
+     "doi_or_url": "10.1007/978-3-642-25385-0_12",
+     "section": "whole paper (sum queries over independent Bernoulli entries)",
+     "read": "metadata",
+     "what_it_has": "Privacy of one person's bit inside a sum of other people's independent bits, with no added noise; (eps,delta) guarantees for sums of independent Bernoullis.",
+     "difference": "Asymptotic (eps,delta) in n, not the exact pure-eps lower bound log J over all Poisson-binomial laws with fixed J, no Newton-inequality argument, no list/control-arm frontier or dependence audit."
+    },
+    {
+     "cite": "Acharya and Daskalakis 2015, Testing Poisson Binomial Distributions (SODA)",
+     "doi_or_url": "10.1137/1.9781611973730.122",
+     "section": "abstract / main theorem",
+     "read": "abstract",
+     "what_it_has": "Test of whether a law on {0..n} is Poisson-binomial (sum of independent Bernoullis) or far from it, with sample complexity n^(1/4).",
+     "difference": "Property-testing (TV-far alternatives, sample complexity), not a likelihood/bootstrap audit tied to a privacy frontier; never applied to list control arms."
+    },
+    {
+     "cite": "Seed LE.priv3.geometric_optimum and LE.priv3.posterior_privacy_known (project round 1, PRIV3)",
+     "doi_or_url": "seed/known_results.json",
+     "section": "LE.priv3.*",
+     "read": "full",
+     "what_it_has": "Pure eps for all holders is impossible for a list; least exposure from a geometric control law; posterior disclosure measures are known in the item-count literature.",
+     "difference": "B1-PRIV adds the restriction to independent items (Poisson-binomial) and the Newton bound eps_int >= log J with equality only at Bin(J,1/2), plus the frontier gap at J=4,5. The unrestricted optimum is the project's own PRIV3."
+    },
+    {
+     "cite": "Liggett 1997, Ultra logconcave sequences and negative dependence (JCTA); Pitman 1997 (JCTA)",
+     "doi_or_url": "10.1006/jcta.1997.2790",
+     "section": "Newton's inequalities for real-rooted polynomials",
+     "read": "metadata",
+     "what_it_has": "The inequality q(y)^2 >= q(y-1)q(y+1)(1+1/y)(1+1/(J-y)) for Poisson-binomial laws, which telescopes to r_J/r_1 >= J^2.",
+     "difference": "Pure mathematics; the privacy reading (max |log r_y| >= log J) is a two-line corollary not stated there."
+    },
+    {
+     "cite": "Glynn 2013, What Can We Learn with Statistical Truth Serum? (POQ 77 S1)",
+     "doi_or_url": "10.1093/poq/nfs070",
+     "section": "design advice on negatively correlated control items",
+     "read": "abstract",
+     "what_it_has": "Negatively correlated control items reduce variance and ceiling/floor exposure.",
+     "difference": "Qualitative design advice; no bound for independent items and no test of dependence."
+    },
+    {
+     "cite": "Tian, Tang, Wu and Liu 2014, Poisson and negative binomial item count techniques (SMMR)",
+     "doi_or_url": "10.1177/0962280214563345",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Notes the ICT with 'several independent Bernoulli' controls does not protect holders well; replaces them with an unbounded Poisson control.",
+     "difference": "No quantified lower bound for independent Bernoulli controls."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex",
+     "query": "(\"item count technique\" OR \"list experiment\") AND (\"Poisson binomial\" OR \"Newton's inequalities\" OR \"log-concave\" OR \"ultra log-concave\") [fulltext]: 8 hits, none relevant",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "semantic: Poisson binomial distribution differential privacy sum of independent Bernoulli privacy guarantee",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebSearch",
+     "query": "Newton's inequalities Poisson binomial ratio bound privacy sum of Bernoulli likelihood ratio log J",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebSearch",
+     "query": "sum of independent Bernoulli noise pure differential privacy lower bound epsilon log n binomial optimal Poisson binomial log-concave ratio",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebFetch",
+     "query": "alphaxiv 2605.30476 (LDP with correlated noise) - checked: continuous noise, no PB/Newton",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "title: Testing Poisson binomial distributions",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "semantic: variance ratio test species co-occurrence (Schluter)",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "semantic: item count technique privacy protection control items distribution disclosure",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "resolve_references: Liggett 1997; Pitman 1997; Bhaskar 2011; Duan 2009; Glynn 2013",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium",
+   "note": "Mechanism (sum of independent bits as privacy noise; Newton/ULC) is classical in two fields; the specific statement 'independent control items cannot give eps below log J, equality only at J fair coins' and the PB-vs-dependent privacy frontier for lists were not found. The bound itself is a short corollary of Newton's inequalities, so a referee may view it as elementary; value is in the list reading and the audit. Related recent DP work on negative dependence (arXiv 2609.01944) points the same direction (dependence can carry privacy)."
+  },
+  {
+   "id": "B1-SHAPE",
+   "mechanism_names": [
+    "list experiments: binomial / beta-binomial control-count models (Imai 2011; Blair and Imai 2012) and negatively correlated items (Glynn 2013)",
+    "mixture models: geometry of binomial mixtures, Hausdorff moment cone, NPMLE with at most a few support points (Lindsay 1983; Wood 1992, 1999)",
+    "exchangeability: finite de Finetti, extendibility of finite exchangeable sequences (Diaconis 1977; Wood 1992)",
+    "overdispersion testing: mixtures from exponential families are overdispersed (Shaked 1980); tests of binomial vs beta-binomial (Paul, Liang and Self 1989); LR test for mixtures (Chernoff and Lander 1995)",
+    "psychometrics: strong true-score / compound-binomial models of test-score distributions and their fit (Lord 1969; Hanson and Brennan 1990)",
+    "property testing: Poisson-binomial membership (Acharya and Daskalakis 2015)"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Wood 1992, Binomial Mixtures and Finite Exchangeability (Annals of Probability 20(3))",
+     "doi_or_url": "10.1214/aop/1176989684",
+     "section": "main result",
+     "read": "abstract",
+     "what_it_has": "Characterises which laws on {0..n} are binomial mixtures (the moment cone) and shows this is the same as a finite exchangeable sequence being extendible.",
+     "difference": "Geometry/probability only; no test applied to list control arms. It also shows finite exchangeable sequences need not be binomial mixtures, which matters for the idea's wording (see note)."
+    },
+    {
+     "cite": "Lindsay 1983, The Geometry of Mixture Likelihoods (Annals of Statistics); Wood 1999 (AoS) binomial mixtures geometric estimation",
+     "doi_or_url": "10.1214/aos/1176346059",
+     "section": "NPMLE geometry, support-point bounds",
+     "read": "metadata",
+     "what_it_has": "NPMLE of a mixing law lies on the boundary of the convex hull with few support points; cyclic-polytope geometry for binomial mixtures (Wood 1999, 10.1214/aos/1017939148).",
+     "difference": "Estimation theory; the idea's 3-atom projection and LR test against the cone are applications of this machinery."
+    },
+    {
+     "cite": "Shaked 1980, On Mixtures from Exponential Families (JRSS-B)",
+     "doi_or_url": "10.1111/j.2517-6161.1980.tb01118.x",
+     "section": "variance / two-crossings result",
+     "read": "metadata",
+     "what_it_has": "Mixtures of a one-parameter exponential family are more dispersed than the family member with the same mean; so underdispersion refutes any binomial mixture.",
+     "difference": "General result; the idea's Var(Y) >= mu(1-mu/J) on M_J is this fact for the binomial."
+    },
+    {
+     "cite": "Acharya and Daskalakis 2015, Testing Poisson Binomial Distributions",
+     "doi_or_url": "10.1137/1.9781611973730.122",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Testing PB membership of a law on {0..n}.",
+     "difference": "Sample-complexity framing, not an LR test with chi2 bound; not on list data."
+    },
+    {
+     "cite": "Imai 2011 (JASA); Blair and Imai 2012 (Political Analysis)",
+     "doi_or_url": "10.1093/pan/mpr048",
+     "section": "binomial / beta-binomial ML models",
+     "read": "cited",
+     "what_it_has": "Binomial-logistic and beta-binomial control models; PB as exact likelihood of the modified design.",
+     "difference": "No test of the binomial-mixture cone or of real-rootedness from the control arm."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex",
+     "query": "semantic: mixtures of binomial distributions geometry convex hull moment cone underdispersion test count of exchangeable binary items",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "semantic: test whether a discrete distribution on 0..n is a mixture of binomials (de Finetti extendibility) likelihood ratio test",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "semantic: Lord estimating true-score distributions binomial error model observed score distribution",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "(\"list experiment\" OR \"item count technique\") AND (underdispersion OR \"goodness of fit\" OR \"beta-binomial\") AND \"control group\" [fulltext]: 29 hits, none tests control-count shape",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebSearch",
+     "query": "\"list experiment\" control items independence test \"control group\" distribution binomial assumption violated negatively correlated items",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "resolve_references: Shaked 1980; Lindsay 1983; Diaconis 1977",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium",
+   "note": "Tests of the binomial-mixture cone and of PB membership exist as general tools; applying them to list control arms as a design-based check on Imai-type models was not found. Wording issue to fix: 'any exchangeable-items model' is too broad. Finitely exchangeable items need not give a binomial mixture (Diaconis 1977; Wood 1992), e.g. sampling-without-replacement (hypergeometric) counts are exchangeable and underdispersed. The cone holds for conditionally iid items (binomial given a latent g), which is what Imai's models assume. Also the chi2_J bound for LR against a set with boundary is conservative but nonstandard limits are known (Chernoff and Lander 1995)."
+  },
+  {
+   "id": "B1-DBL",
+   "mechanism_names": [
+    "list experiments: double list design, each respondent answers two lists with the sensitive item in one (Droitcour et al. 1991; Glynn 2013; Lepine et al. 2020)",
+    "crossover / AB-BA designs: within-person pairing identifies more than between-group comparison (seed grizzle1965)",
+    "latent class / diagnostic testing: two tests in two populations identify error rates under conditional independence (Hui and Walter 1980); multi-view tensor identifiability (Kruskal 1977; Allman, Matias and Rhodes 2009)",
+    "linear inverse problems: identification by triangular (anti-diagonal) recursion; testable restrictions = left null space of the design map"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Project round 1 DES2: 'Double list experiment under design effects and liars, with the within-person joint counts' (seed/earlier_ideas.json)",
+     "doi_or_url": "seed/earlier_ideas.json",
+     "section": "title only; known_results shows only LE.des2.prior_diaz",
+     "read": "metadata",
+     "what_it_has": "Same design and the same object (within-person joint counts in a double list).",
+     "difference": "I could see only its title. If DES2 already derived the three-way identification and the equal-law-of-total restrictions, B1-DBL is a repeat; this must be checked against DES2's records before any novelty claim."
+    },
+    {
+     "cite": "Diaz 2023, Assessing the Validity of Prevalence Estimates in Double List Experiments (JEPS)",
+     "doi_or_url": "10.1017/xps.2023.24",
+     "section": "'Difference in differences' and 'Signed rank test' sections",
+     "read": "part",
+     "what_it_has": "Two validity tests for double lists: equality of the two DiM estimates, and a signed-rank test on each respondent's paired answers.",
+     "difference": "Does not identify the joint law of (trait, C_A, C_B), does not compare the full law of the total count across groups, and does not show those J_A+J_B+1 equalities are the complete set of testable restrictions."
+    },
+    {
+     "cite": "Glynn 2013 (POQ) double list; Droitcour et al. 1991; Lepine, Treibich and D'Exelle 2020",
+     "doi_or_url": "10.1093/poq/nfs070",
+     "section": "double list design",
+     "read": "abstract",
+     "what_it_has": "Double list design averaging two DiM estimates; consistency across lists.",
+     "difference": "Means only; no three-way identification."
+    },
+    {
+     "cite": "Hui and Walter 1980, Estimating the Error Rates of Diagnostic Tests (Biometrics)",
+     "doi_or_url": "10.2307/2530508",
+     "section": "two tests, two populations",
+     "read": "metadata",
+     "what_it_has": "Identification of latent-class parameters from two conditionally independent views in two groups.",
+     "difference": "There conditional independence is assumed; in B1-DBL it becomes testable because the design (who gets the item) is randomized and the item adds exactly one."
+    },
+    {
+     "cite": "Allman, Matias and Rhodes 2009 (AoS); Kruskal 1977",
+     "doi_or_url": "10.1214/09-aos689",
+     "section": "identifiability under conditional independence",
+     "read": "metadata",
+     "what_it_has": "Generic identifiability of latent structure models from three or more conditionally independent views.",
+     "difference": "Input assumption versus testable output, as the idea says."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex",
+     "query": "\"double list\" (\"list experiment\" OR \"item count\") maximum likelihood joint distribution two control counts [fulltext]: 18 hits",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "semantic: double list experiment each respondent answers two lists latent class model multiple list experiments",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebSearch",
+     "query": "\"double list experiment\" identification joint distribution of control counts within respondent \"sum\" of both lists test",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebFetch",
+     "query": "Diaz 2023 JEPS PDF: which tests are proposed",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "get_work W4363676797 (Quatember 2023 one or two lists): prior-information estimator, not relevant",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "resolve_references: Hui and Walter 1980; Allman Matias Rhodes 2009; Kruskal 1977",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "low",
+   "note": "External literature: not found beyond means and paired rank tests (Diaz 2023). Low confidence because the project's own round-1 DES2 has the same title-level object and I was not allowed to read its records; the session should compare B1-DBL with DES2's statements directly."
+  },
+  {
+   "id": "B2-RI",
+   "mechanism_names": [
+    "list experiments: design-effect test (Blair and Imai 2012 inequalities); minimum design-effect share eps_min (seed LE.r3.*)",
+    "design-based causal inference: Fisher randomization tests valid for bounded (one-sided) nulls; confidence limits for the number of units with effects above a threshold (Caughey, Dafoe, Li and Miratrix 2023)",
+    "attributable effects / binary outcomes: exact inference on counts of affected units via hypergeometric pivots (Rosenbaum 2001; Rigdon and Hudgens 2015; Chiba 2015 weak causal null)",
+    "breakdown / robustness: share of units violating an assumption (seed bonvini_kennedy2022; kwon_roth2026)"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Caughey, Dafoe, Li and Miratrix 2023, Randomisation inference beyond the sharp null (JRSS-B)",
+     "doi_or_url": "10.1093/jrsssb/qkad080",
+     "section": "Thm 1 (bounded null validity of monotone statistics); Sec 5.4 (lower confidence limit for the number of units with effects larger than c); Sec 5.5 (simultaneous, both sides)",
+     "read": "part",
+     "what_it_has": "Exact finite-population lower confidence limits for #{i: tau_i > c} and, by symmetry, #{i: tau_i < c}, simultaneously valid, from randomization tests of sharp nulls.",
+     "difference": "B2-RI's 'movers' count #{tau_i not in {0,1}} = #{tau_i > 1} + #{tau_i < 0} is this quantity at c=1 and c=0 combined; what is new is the list reading (no design effect <=> tau_i in {0,1} under no liars/no false confessions), the threshold-cell hypergeometric statistics matching the 2J Blair-Imai inequalities, and the disjoint-crosser decomposition."
+    },
+    {
+     "cite": "Rosenbaum 2001, Effects attributable to treatment (Biometrika 88(1))",
+     "doi_or_url": "10.1093/biomet/88.1.219",
+     "section": "discrete pivot for binary outcomes",
+     "read": "metadata",
+     "what_it_has": "Exact inference on the number of treated units whose binary outcome was changed, via a hypergeometric pivot.",
+     "difference": "Binary outcomes and attributable effects, not the count-threshold cells of a list."
+    },
+    {
+     "cite": "Rigdon and Hudgens 2014/2015, Randomization inference for treatment effects on a binary outcome (Stat Med)",
+     "doi_or_url": "10.1002/sim.6384",
+     "section": "exact CIs by inverting tests over the 2x2 science table",
+     "read": "metadata",
+     "what_it_has": "Exact finite-population inference on counts of units with each potential-outcome pattern for a binary outcome.",
+     "difference": "Each B2-RI cell is a dichotomised list count, so each cell test is a special case; the list aggregation over 2J cells is not there."
+    },
+    {
+     "cite": "Blair and Imai 2012; seed LE.r3.epsmin_lcb",
+     "doi_or_url": "10.1093/pan/mpr048",
+     "section": "design-effect test",
+     "read": "cited",
+     "what_it_has": "Asymptotic superpopulation test; project's own superpopulation LCB on eps_min.",
+     "difference": "Not exact, not finite-population."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex",
+     "query": "(\"list experiment\" OR \"item count technique\") AND (\"randomization inference\" OR \"permutation test\" OR \"Fisher exact\" OR \"finite population\" OR \"design-based\") [fulltext]: 272 hits, top 15 read; finite-population ICT estimators (Shaw 2015, 2016) and Diaz 2023 only",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "semantic: randomization test bounded null hypothesis individual treatment effects within an interval count of units violating, ordinal outcome",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "alphaXiv",
+     "query": "get_paper_content arXiv 2101.09195 (CDLM): grep of section headers and Sec 5.4-5.5",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "resolve_references: Rosenbaum 2001; Rigdon and Hudgens; Li and Ding 2016 (not in OpenAlex); Lu Ding Dasgupta 2018 (not matched); Chiba 2015",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium-high",
+   "note": "Core inferential tool is CDLM 2023 Sec 5.4-5.5 (and arXiv 2611.00607 that the idea agent named). The contribution is the mapping of the list's no-design-effect assumption to the bounded null 0 <= tau_i <= 1 and the cell statistics. A referee could call it a direct application. No exact or randomization-based design-effect test for lists was found."
+  },
+  {
+   "id": "B2-AV",
+   "mechanism_names": [
+    "list experiments: sequential fieldwork monitoring of a list (not found in the list literature)",
+    "anytime-valid inference: test supermartingales by betting, e-processes, Ville's inequality (Ramdas, Grunwald, Vovk and Shafer 2023; Waudby-Smith and Ramdas 2023)",
+    "off-policy evaluation / bandits: IPW pseudo-outcomes with known propensities and predictable bets (Waudby-Smith et al. 2024, anytime-valid off-policy inference)",
+    "design-based sequential experiments: confidence sequences with randomness from assignment only (Ham, Bojinov, Lindon and Tingley 2022; arXiv 2603.25971); sequential randomization e-tests for trials (Zampieri 2025)"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Waudby-Smith, Wu, Ramdas, Karampatziakis and Mineiro 2024, Anytime-valid off-policy inference for contextual bandits (ACM/IMS J. Data Science)",
+     "doi_or_url": "10.1145/3643693",
+     "section": "IPW betting confidence sequences",
+     "read": "metadata",
+     "what_it_has": "Nonnegative supermartingales built from inverse-propensity-weighted outcomes with known assignment probabilities and predictable betting fractions, valid at stopping times.",
+     "difference": "Targets policy values, not unit-level effect nulls in a two-arm list; no cell processes for the Blair-Imai inequalities."
+    },
+    {
+     "cite": "Ham, Bojinov, Lindon and Tingley 2022, Design-Based Confidence Sequences (arXiv 2210.08639); Design-Based Anytime-Valid Inference with Delayed Outcomes (arXiv 2603.25971)",
+     "doi_or_url": "https://arxiv.org/abs/2210.08639",
+     "section": "AIPW error process, randomness only from assignment",
+     "read": "abstract",
+     "what_it_has": "Design-based AIPW with working outcome models; anytime-valid sequences for finite-sample estimands (2603.25971 read in part: AIPW, assignment-only randomness, normal-mixture boundary).",
+     "difference": "Two-sided CSs via strong approximation (asymptotic), not a one-sided test supermartingale for the bounded null; no list application."
+    },
+    {
+     "cite": "Zampieri 2025, Sequential Randomization Tests Using e-values (arXiv 2512.04366)",
+     "doi_or_url": "10.48550/arxiv.2512.04366",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Randomization e-process by betting on assignments, valid under the null of no effect, for trial monitoring.",
+     "difference": "Sharp null of no effect for clinical endpoints; not the one-sided weak null or the list's design-effect null."
+    },
+    {
+     "cite": "Howard, Ramdas, McAuliffe and Sekhon 2021 (AoS); Waudby-Smith and Ramdas 2023 (JRSS-B)",
+     "doi_or_url": "10.1214/20-aos1991",
+     "section": "confidence sequences; betting (aGRAPA)",
+     "read": "metadata",
+     "what_it_has": "The general machinery used in the formal statement.",
+     "difference": "Generic."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "alphaXiv",
+     "query": "discover: design-based anytime-valid tests or confidence sequences using IPW/AIPW pseudo-outcomes and betting; bounded/weak null",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "get_work arXiv 2512.04366",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebSearch",
+     "query": "Ham Imai Janson \"design-based confidence sequences\" anytime-valid causal inference arXiv",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebFetch",
+     "query": "arxiv.org/abs/2210.08639v1 and arxiv.org/html/2603.25971 (construction and cited prior work)",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebSearch",
+     "query": "\"list experiment\" OR \"item count\" sequential monitoring early stopping e-value OR \"confidence sequence\" OR \"anytime-valid\": no list paper",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "resolve_references: Howard 2021; Waudby-Smith and Ramdas; Lindon and Malek 2022; Ramdas et al. 2023; Waudby-Smith et al. off-policy",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium",
+   "note": "The construction (IPW/AIPW pseudo-outcome with predictable plug-ins, betting supermartingale, Ville) is known; arXiv 2210.08639 is by Ham, Bojinov, Lindon and Tingley; a separate talk titled 'Design-Based Confidence Sequences for Anytime-valid Causal Inference' by David Ham suggests another Ham paper (the idea agent's 'Ham (2024)'), which I did not open. No sequential or anytime-valid list paper found. The design-effect e-process (average of 2J cell processes) is the list-specific part."
+  },
+  {
+   "id": "B3-1",
+   "mechanism_names": [
+    "list experiments: count list reveals ceiling holders; ceiling liars (Blair and Imai 2012; seed PRIV3)",
+    "group testing / pooling: prevalence from pooled results (Dorfman 1943; Thompson 1962); pooling designs and anonymity designs treated together (Federer 1994); randomized-response group testing (Kim and Heo 2013)",
+    "nonrandomized response: triangular, crosswise, diagonal models with a known innocuous law (Yu, Tian and Tang 2008; Tan, Tian and Tang 2009; Groenitz 2014)",
+    "linear models: estimability of a linear functional iff it lies in the row space of the design (Bose; Scheffe 1959)",
+    "randomized response protection: only the sensitive group needs protection; jeopardy (Lanke 1976; Leysieffer and Warner 1976)",
+    "differential privacy: group testing under DP constraints (arXiv 2501.13278)"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Project round 1 PRIV3 (seed LE.priv3.geometric_optimum, LE.priv3.real_audit)",
+     "doi_or_url": "seed/known_results.json",
+     "section": "LE.priv3.*",
+     "read": "full",
+     "what_it_has": "For the count list, pure protection of all holders is impossible; geometric control law is the least-exposure design.",
+     "difference": "B3-1 generalises from the sum to every deterministic aggregation g(X,Z) with an unrestricted (X,Z) law and links identification to revelation."
+    },
+    {
+     "cite": "Estimability theorem for linear functionals (Bose 1944; Scheffe 1959, The Analysis of Variance, Sec 1.4)",
+     "doi_or_url": "",
+     "section": "c'beta estimable iff c in row space of X",
+     "read": "cited",
+     "what_it_has": "Theorem 1's 'identified iff the indicator lies in the row space of the observation map' is this criterion applied to the linear map P -> (law g0(X), law g(X,Z)).",
+     "difference": "Known linear algebra; the list-specific content is the potential form e = a o g0 + b o g and the revelation corollary."
+    },
+    {
+     "cite": "Yu, Tian and Tang 2008 (Metrika) triangular/crosswise; Groenitz 2014 (Metrika) diagonal model",
+     "doi_or_url": "10.1007/s00184-007-0131-x",
+     "section": "model definitions",
+     "read": "metadata",
+     "what_it_has": "OR, parity and modular channels identified by assuming a non-sensitive variable independent of the trait with known law.",
+     "difference": "B3-1 drops independence, estimates the innocuous law from a control arm, and derives sharp widths."
+    },
+    {
+     "cite": "Federer 1994, Pooling and Other Designs for Analysing Laboratory Samples More Efficiently (The Statistician)",
+     "doi_or_url": "10.2307/2348577",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Treats anonymity designs for sensitive questions and pooling designs for prevalence in one framework (by the inventor of block total response).",
+     "difference": "Design catalogue; no identification-revelation characterisation."
+    },
+    {
+     "cite": "Kim and Heo 2013, Randomized Response Group Testing Model (J. Stat. Theory Practice)",
+     "doi_or_url": "10.1080/15598608.2013.756324",
+     "section": "abstract",
+     "read": "metadata",
+     "what_it_has": "Combines group testing with Warner and unrelated-question RR.",
+     "difference": "Adds a randomizing device; no deterministic-channel theorem."
+    },
+    {
+     "cite": "Blair and Imai 2012, ceiling-liar bounds",
+     "doi_or_url": "10.1093/pan/mpr048",
+     "section": "ceiling/floor liar models and bounds",
+     "read": "cited",
+     "what_it_has": "Top-merge width P(Y0=J) equals the slack of the ceiling-liar bound, as the idea agent notes.",
+     "difference": "Same number, different design reading."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex",
+     "query": "(\"group testing\" OR \"pooled testing\" OR \"pooling\") AND (\"item count\" OR \"list experiment\" OR \"randomized response\" OR \"sensitive question\") [title/abstract]: 70 hits, top 15 read",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "semantic: general framework nonrandomized response models identifiability privacy innocuous variable diagonal crosswise triangular",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "alphaXiv",
+     "query": "discover: group testing or pooled testing designs that protect individual privacy; secure/private group testing",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "resolve_references: Yu Tian Tang 2008; Groenitz; Thompson 1962; Dorfman 1943; Tan Tian Tang 2009; Bose 1944 (not in OpenAlex)",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium",
+   "note": "Theorem 1 is the classical estimability criterion; the revelation corollary (identified at every interior law => some holder cell fully revealed) for arbitrary deterministic aggregations with an unrestricted innocuous law was not found, nor the coarsening width frontier. The exp(-J eps) frontier is checked by search only for J <= 4 per the idea itself, so it is partly a conjecture."
+  },
+  {
+   "id": "B3-2",
+   "mechanism_names": [
+    "list experiments: multi-item design with shared control (Blair and Imai 2012); both-items arm (seed EST4); cross-randomized lists (seed A1-FACT)",
+    "block total response: several sensitive questions arranged in BIB / spring-balance weighing designs (Raghavarao and Federer 1979; Smith and Street 2003; Nandy, Marcovitz and Sinha 2016)",
+    "weighing designs: spring balance with unknown zero (biased spring balance), A/D-optimality (Hotelling 1944; Mood 1946; Ceranka and Graczyk 2011)",
+    "factorial experiments: 2^K factorial screening vs one-factor-at-a-time; square-root allocation of the shared control (Dunnett 1955)",
+    "Neyman allocation for two arms"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Raghavarao and Federer 1979, Block Total Response as an Alternative to the Randomized Response Method (JRSS-B)",
+     "doi_or_url": "10.1111/j.2517-6161.1979.tb01055.x",
+     "section": "abstract: supplemented block, BIB and spring balance weighing designs",
+     "read": "abstract",
+     "what_it_has": "Respondents report the total over a block of k questions; sensitive proportions estimated by least squares from BIB / spring-balance weighing designs.",
+     "difference": "Core design is known; no comparison with the modern shared-control list at each design's optimal allocation, no unknown-zero closed form, no real-data heteroskedastic gains, no analysis of the extra no-design-effect assumption."
+    },
+    {
+     "cite": "Smith and Street 2003, The Use of BIB Designs in Designing Randomized Response Surveys (ANZJS)",
+     "doi_or_url": "10.1111/1467-842x.00274",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Best BIB designs for 3-6 sensitive attributes in block total response, with smaller variances than a similar design.",
+     "difference": "Same design family, efficiency comparison among BTR designs, not against the Blair-Imai multi-item list."
+    },
+    {
+     "cite": "Weighing-design theory: Mood 1946 (Annals Math Stat) on Hotelling's weighing problem; biased spring balance designs (e.g. Ceranka and Graczyk 2011, Kybernetika)",
+     "doi_or_url": "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-17/issue-4/On-Hotellings-Weighing-Problem/10.1214/aoms/1177730883.full",
+     "section": "spring balance optimality",
+     "read": "cited",
+     "what_it_has": "Lower bound on variance per weighing for 0/1 designs with an unknown zero, attained by balanced orthogonal designs.",
+     "difference": "The bound n Var >= 4 sigma^2 is this classical result."
+    },
+    {
+     "cite": "Dunnett 1955 (JASA) square-root allocation of a shared control",
+     "doi_or_url": "",
+     "section": "many-to-one comparisons",
+     "read": "cited",
+     "what_it_has": "Optimal control share sqrt(K)/(K+sqrt(K)) for K treatments versus one control.",
+     "difference": "Gives the (1+sqrt K)^2 sigma^2 side of the comparison."
+    },
+    {
+     "cite": "Seed LE.est4.both_items_moment; LE.r3.factorial_joint_identified",
+     "doi_or_url": "seed/known_results.json",
+     "section": "",
+     "read": "full",
+     "what_it_has": "Both-items arm identifies joint prevalence; two cross-randomized lists identify the joint law.",
+     "difference": "Neither is a variance comparison of a single list with factorially included items."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex",
+     "query": "(\"block total response\" OR \"weighing design\") AND (sensitive OR \"item count\" OR \"randomized response\") [title/abstract]: 9 hits",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "semantic: list experiment multiple sensitive items in one list factorial design efficiency compared with separate treatment arms",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebSearch",
+     "query": "spring balance weighing design with bias optimal variance 4 sigma^2/N Hadamard biased spring balance",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "resolve_references: Smith and Street 2003",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium-high",
+   "note": "The design and both variance facts are classical (BTR/weighing designs; Dunnett allocation); the ratio (1+sqrt K)^2/4 is their combination. List-specific additions: comparison with the Blair-Imai multi-item design, real-data gains on three two-item studies, and the bias/power of the additivity check under a cell-specific design effect."
+  },
+  {
+   "id": "b4-OT1",
+   "mechanism_names": [
+    "list experiments: design-effect budget between arms (seed TV eps_min, mean-shift cap, one-item deflation)",
+    "optimal transport: Wasserstein-1 on the line = L1 distance of CDFs (Vallender 1974); transport cost of moving answers",
+    "falsifiability of incomplete models by transport distance to the model (Ekeland, Galichon and Henry 2010)",
+    "approximate stochastic order measured by optimal transport (del Barrio, Cuesta-Albertos and Matran 2018); directional OT with y >= x (Nutz and Wang 2022); partial stochastic dominance via OT (Kamihigashi and Stachurski 2020)",
+    "sensitivity analysis with distance-ball neighbourhoods (Christensen and Connault 2023)",
+    "moment-inequality statistics: sum of negative parts (Andrews-Soares S1)"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "del Barrio, Cuesta-Albertos and Matran 2018, An Optimal Transportation Approach for Assessing Almost Stochastic Order (book chapter, arXiv 1705.01788)",
+     "doi_or_url": "10.1007/978-3-319-73848-2_3",
+     "section": "OT index of departure from stochastic order",
+     "read": "metadata",
+     "what_it_has": "Measures how far two laws are from stochastic order by transport (positive part of quantile differences).",
+     "difference": "Index of departure from one order; the list problem needs the W1 distance from q1 to the box {F1(y) <= F_G(y) <= F1(y+1)} and its link to prevalence bounds."
+    },
+    {
+     "cite": "Ekeland, Galichon and Henry 2010, Optimal transportation and the falsifiability of incompletely specified economic models (Economic Theory)",
+     "doi_or_url": "10.1007/s00199-008-0432-y",
+     "section": "",
+     "read": "metadata",
+     "what_it_has": "Distance of data to an incomplete model's predictions measured by optimal transport.",
+     "difference": "General framework; no list geodesic reading, no closed-form W1 prevalence bounds."
+    },
+    {
+     "cite": "Nutz and Wang 2022, The directional optimal transport (Annals of Applied Probability)",
+     "doi_or_url": "10.1214/21-aap1712",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "OT constrained to y >= x for monotone treatment effects.",
+     "difference": "Variance bounds under monotone effects; not a budgeted design effect."
+    },
+    {
+     "cite": "Christensen and Connault 2023, Counterfactual Sensitivity and Robustness (Econometrica)",
+     "doi_or_url": "10.3982/ecta17232",
+     "section": "",
+     "read": "metadata",
+     "what_it_has": "Bounds over divergence neighbourhoods of a reference distribution.",
+     "difference": "phi-divergence neighbourhoods of a latent law, not W1 between arms of a list."
+    },
+    {
+     "cite": "Seed PM.de_tv_mean_not_nested, LE.r3.epsmin_exact_form, LE.exp4.tv_lemma",
+     "doi_or_url": "seed/known_results.json",
+     "section": "",
+     "read": "full",
+     "what_it_has": "TV and mean caps for lists; taut-string TV eps_min.",
+     "difference": "No W1 budget."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex",
+     "query": "semantic: Wasserstein distance to set of stochastically ordered distributions integrated negative part of CDF difference index of departure from first-order stochastic dominance",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "semantic: partial identification sensitivity analysis Wasserstein ball optimal transport budget on how far outcomes move sharp bounds",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "resolve_references: Ekeland Galichon Henry 2010; Christensen and Connault 2023",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium",
+   "note": "Mechanism known (W1 on the line, OT distance to a model, OT indices of stochastic order); the list-specific closed form, the geodesic reading and the 'W1 cap equals mean cap on BI-consistent data' result were not found. The idea agent's own OpenAlex search (0 hits for lists with transport) matches mine."
+  },
+  {
+   "id": "b4-RB1",
+   "mechanism_names": [
+    "robust Bayes for set-identified models: multiple priors, posterior lower/upper probabilities (Giacomini and Kitagawa 2021; Kitagawa 2012)",
+    "Bayesian vs frequentist sets in partial identification (Moon and Schorfheide 2012; Kline and Tamer 2016; Chen, Christensen and Tamer 2018)",
+    "posterior of nondifferentiable functions undercovers at kinks (Kitagawa, Montiel Olea, Payne and Velez 2020)",
+    "intersection bounds / plug-in bias of max-min bounds (seed clr2013)",
+    "transparent reparametrisation (Gustafson 2015)"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Kitagawa, Montiel Olea, Payne and Velez 2020, Posterior distribution of nondifferentiable functions (J. Econometrics)",
+     "doi_or_url": "10.1016/j.jeconom.2019.10.009",
+     "section": "main result on directionally differentiable functions",
+     "read": "abstract",
+     "what_it_has": "Bayesian credible sets for directionally differentiable functions of a regular parameter can fail frequentist coverage at points of nondifferentiability.",
+     "difference": "General result; b4-RB1 locates the kinks at zero Blair-Imai type shares and measures the loss on list-calibrated designs."
+    },
+    {
+     "cite": "Giacomini and Kitagawa 2021, Robust Bayesian Inference for Set-Identified Models (Econometrica)",
+     "doi_or_url": "10.3982/ecta16773",
+     "section": "range of posterior means, robust credible region, posterior probability of an empty set",
+     "read": "metadata",
+     "what_it_has": "The procedure applied.",
+     "difference": "Application to lists, with the W1-budget set, not found."
+    },
+    {
+     "cite": "Moon and Schorfheide 2012 (Econometrica); Kline and Tamer 2016 (QE); Chen, Christensen and Tamer 2018 (Econometrica)",
+     "doi_or_url": "10.3982/ecta8360",
+     "section": "",
+     "read": "metadata",
+     "what_it_has": "Bayesian and frequentist sets for identified sets, posterior of the identified set, coverage.",
+     "difference": "General."
+    },
+    {
+     "cite": "Lu and Traunmueller 2026, informative Bayesian approach for list experiments (PSRM)",
+     "doi_or_url": "10.1017/psrm.2025.10084",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Bayesian list analysis with informative priors.",
+     "difference": "Point-identified models; no set identification or robust Bayes."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "WebSearch",
+     "query": "\"list experiment\" OR \"item count technique\" robust Bayesian OR \"multiple priors\" OR \"identified set\" design effect posterior: only Lu and Traunmueller 2026 and Blair-Imai",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex",
+     "query": "resolve_references: Kitagawa et al. 2020; Giacomini and Kitagawa 2021; Moon and Schorfheide 2012; Kline and Tamer 2016; Chen Christensen Tamer 2018",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium-high",
+   "note": "This is a known method and a known failure (KMPV 2020) applied to lists; the list-specific findings (kinks at zero type shares, coverage on calibrated DGMs, the false-alarm law of the posterior emptiness probability) were not found. Since round 3 found 7 of 8 ideas were known methods applied to lists, this one should be framed as an application/diagnostic, not a new method."
+  }
+ ]
+}

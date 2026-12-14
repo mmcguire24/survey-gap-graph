@@ -1,0 +1,662 @@
+{
+ "agent": "B",
+ "ideas": [
+  {
+   "id": "A4-2",
+   "mechanism_names": [
+    "joint_test (moment-inequality test / test of empty identified set)",
+    "design_effect (exclusion violation, TV budget)",
+    "breakdown (sensitivity in population shares)",
+    "list experiment: confidence set for prevalence under NoLiars+NoFalseConfessions+DesignEffectTV(eps)",
+    "econometrics: subvector inference in linear moment-inequality models with linear nuisance parameters (conditional chi-square / CC test)",
+    "robust statistics: TV-contamination neighbourhood of the control-count law",
+    "instrument validity: Blair-Imai inequalities = two first-order stochastic dominance relations"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Cox, G. and Shi, X. (2022/2023). Simple Adaptive Size-Exact Testing for Full-Vector and Subvector Inference in Moment Inequality Models. Review of Economic Studies.",
+     "doi_or_url": "10.1093/restud/rdac015",
+     "section": "whole paper (CC test; subvector with linear nuisance)",
+     "read": "abstract",
+     "what_it_has": "The CC test itself: quasi-LR statistic compared with chi-square whose df is the rank of the active inequalities; subvector inference when nuisance parameters enter linearly.",
+     "difference": "Generic method; no list-experiment or design-effect application. The idea's content is the reduction of the list model with a TV design-effect budget to that linear system and its use for a prevalence CS."
+    },
+    {
+     "cite": "Cox, G. F., Shi, X. and Shimizu, Y. (2025). Testing Inequalities Linear in Nuisance Parameters. arXiv.",
+     "doi_or_url": "10.48550/arxiv.2510.27633",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Two-step chi-square test with data-dependent df for inequalities linear in possibly partially identified nuisance parameters, including parameters bounded by linear programs and specification testing.",
+     "difference": "Same generic class (an LP-bounded parameter with linear nuisance); application is female labour supply, not list experiments. Possibly a better-matched or sharper (non-conservative df) alternative to the df rule the idea uses."
+    },
+    {
+     "cite": "Blair, G. and Imai, K. (2012). Statistical Analysis of List Experiments. Political Analysis 20:47-77.",
+     "doi_or_url": "10.1093/pan/mpr048",
+     "section": "Sec. 3.1 (eqs 19-20, design-effect test); Sec. 3.3",
+     "read": "part (first ~100k chars of full text via fetch)",
+     "what_it_has": "Design-effect null written as CDF inequalities (two stochastic-dominance relations); per-relation quadratic-form LR statistic with chi-bar-square p-values, Bonferroni across the two, GMS moment selection (Andrews-Soares).",
+     "difference": "Tests eps=0 only and with Bonferroni; no confidence set for prevalence, no TV budget, no CC test. Paper explicitly gives no bounds under design-effect violations."
+    },
+    {
+     "cite": "Palomba, F. (2026). Sensitivity Analysis in Population Shares. arXiv 2611.05584.",
+     "doi_or_url": "https://arxiv.org/abs/2611.05584",
+     "section": "Sec. 3 (TV robustness set), Sec. 4 (plug-in + Fang-Santos bootstrap), Sec. 5 (breakdown, certified breakdown)",
+     "read": "part (intro, related literature, Sec. 5.1 via text search)",
+     "what_it_has": "General framework: assumption fails for a TV-measured share delta of the population, sharp bounds by finite programs, inference via directional delta method; supplement allows moment inequalities and nuisance parameters.",
+     "difference": "Not applied to list experiments; inference by numerical directional bootstrap, not a CC test; no comparison with Blair-Imai."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex semantic",
+     "query": "list experiment item count technique moment inequalities confidence set prevalence design effect partial identification",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex keyword",
+     "query": "\"adaptive size-exact testing\" moment inequality",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex citing works",
+     "query": "works citing Cox-Shi 2022 (W3065003916), 83 results scanned for survey/list applications",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex citing works",
+     "query": "works citing Blair-Imai 2012 filtered on bounds|identification|inequalit*|sensitivity|breakdown (62 results)",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex fulltext",
+     "query": "(\"list experiment\" OR \"item count technique\") AND (\"moment inequalities\" OR \"partial identification\" OR \"partially identified\")",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex semantic",
+     "query": "bounds on prevalence in list experiments allowing a limited share of respondents to change control item answers",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "alphaXiv discover",
+     "query": "partial identification / moment inequality tests / sensitivity for list experiments when no design effect is relaxed",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebSearch",
+     "query": "list experiment \"design effect\" \"moment inequalities\" test Blair Imai improved power",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebSearch extended",
+     "query": "list experiment design effect partial identification bounds prevalence total variation share of respondents arXiv",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebFetch",
+     "query": "Blair & Imai 2012 PDF: design-effect test details",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium",
+   "note": "No paper found that applies a CC (or any moment-inequality CS) to list-experiment prevalence under a TV design-effect budget. Method and the generic TV-share sensitivity framework are both prior work. Did not read Cox-Shi full text, so the df rule and conservativeness claim were not checked against it; Cox-Shi-Shimizu 2025 should be checked for a sharper df formula."
+  },
+  {
+   "id": "A4-1",
+   "mechanism_names": [
+    "breakdown (smallest violation that fits = eps_min)",
+    "design_effect",
+    "joint_test",
+    "robust statistics: minimal contamination/trimming level for approximate stochastic order",
+    "instrument validity: minimal violation of testable implications (Kitagawa / Mourifie-Wan, tested with CLR intersection bounds)",
+    "partial identification: falsification adaptive set / minimally nonfalsified models",
+    "intersection bounds (max of finitely many linear functionals) with precision correction"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Alvarez-Esteban, P. C., del Barrio, E., Cuesta-Albertos, J. A. and Matran, C. (2016). A contamination model for the stochastic order. TEST 25:751-774.",
+     "doi_or_url": "10.1007/s11749-016-0494-2",
+     "section": "Prop. 2.4-2.5 (closed forms), Thm 3.1 (limit, modified bootstrap), Sec. 3.3 eq. (36) (lower confidence bound)",
+     "read": "part (full arXiv text via fetch summary)",
+     "what_it_has": "Minimal contamination level for two distributions to be stochastically ordered has closed form sup_x(F2-F1); plug-in is consistent but its limit is a sup of Brownian bridges (non-normal), naive bootstrap invalid; bias correction; asymptotic lower confidence bound and tests.",
+     "difference": "One stochastic-order relation, both samples trimmed by the same level; the list model is a sandwich order (Y0 <=st Y1 <=st Y0+1) with only the baseline control law moved, which adds the cross term a_y + b_y'. Inference by restricted-sup bootstrap, not CLR. Not applied to list experiments."
+    },
+    {
+     "cite": "Chernozhukov, V., Lee, S. and Rosen, A. (2013). Intersection Bounds: Estimation and Inference. Econometrica 81:667-737.",
+     "doi_or_url": "10.3982/ecta8718",
+     "section": "whole paper",
+     "read": "abstract",
+     "what_it_has": "Precision-corrected inference and half-median-unbiased estimation for bounds that are max/min of many estimated functions; notes analog estimators are biased.",
+     "difference": "Generic tool; the idea's contribution is showing eps_min is such a bound and applying it."
+    },
+    {
+     "cite": "Mourifie, I. and Wan, Y. (2017). Testing Local Average Treatment Effect Assumptions. Review of Economics and Statistics 99(2).",
+     "doi_or_url": "10.1162/rest_a_00622",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Testable implications of an IV model (structurally like the Blair-Imai CDF inequalities) recast as inequalities and tested with CLR intersection bounds.",
+     "difference": "Tests the zero-violation null in an IV model; does not estimate or bound the minimal violating share."
+    },
+    {
+     "cite": "Blair, G. and Imai, K. (2012). Statistical Analysis of List Experiments. Political Analysis.",
+     "doi_or_url": "10.1093/pan/mpr048",
+     "section": "Sec. 3.1",
+     "read": "part",
+     "what_it_has": "The list experiment inequalities as two first-order stochastic dominance relations; testing eps=0.",
+     "difference": "No eps_min functional, no closed form, no CLR."
+    },
+    {
+     "cite": "del Barrio, E., Inouzhe, H. and Matran, C. (2020). Box-Constrained Monotone Approximations to Lipschitz Regularizations, with Applications to Robust Testing. JOTA 187:65-87.",
+     "doi_or_url": "10.1007/s10957-020-01743-5",
+     "section": "Thm 3.3, Thm 4.1, Cor. 4.4",
+     "read": "part (arXiv full text via fetch summary)",
+     "what_it_has": "Minimal trimmed Kolmogorov distance as max{one-sided gap, other one-sided gap, sup of pairwise term/2}: same 'max of single gaps and a pairwise term' structure; directional differentiability of the functional.",
+     "difference": "Different model (contamination neighbourhood of a fixed P0, Lipschitz constraint), continuous setting, no list application."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex keyword",
+     "query": "contamination model approach stochastic order trimming level minimal",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex citing works",
+     "query": "works citing Alvarez-Esteban et al. 2016 (15 results)",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex semantic",
+     "query": "smallest share of units that must violate the assumption for observed distributions to be compatible, lower confidence bound, total variation, two samples of discrete outcome",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex keyword",
+     "query": "\"Salvaging falsified\" (Masten-Poirier FAS)",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex get_work",
+     "query": "Mourifie-Wan 2017; Kitagawa 2015; CLR 2013",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebFetch",
+     "query": "arXiv 1412.1920 (Alvarez-Esteban et al.) closed form and inference",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebFetch",
+     "query": "arXiv 1903.08573 (del Barrio-Inouzhe-Matran) closed form",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium",
+   "note": "The mechanism (minimal contamination to reach a stochastic order, its closed form as a max of CDF gaps, upward plug-in bias, need for a corrected lower bound) is known in the trimming literature. The sandwich-order closed form with the cross term and the CLR application to list data were not found. Note the restatement of A2-1 says the two-gap form can be strictly below eps_min, while A4-1 says its four-term max equals eps_min; these are different formulas (A4-1 includes the a_y+b_y' term), worth reconciling."
+  },
+  {
+   "id": "A3-2",
+   "mechanism_names": [
+    "breakdown frontier (violation size as a function of the assumed parameter)",
+    "design_effect",
+    "parametric linear programming: optimal value convex piecewise linear in the right-hand side, slopes = optimal duals",
+    "optimal transport with constrained marginals (min P(y1 != y0))",
+    "auxiliary-information / known-prevalence calibration"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Adler, I. and Monteiro, R. D. C. (1992). A geometric view of parametric linear programming. Algorithmica.",
+     "doi_or_url": "10.1007/bf01758841",
+     "section": "general result",
+     "read": "metadata",
+     "what_it_has": "Standard LP sensitivity theory: the optimal value of a minimisation LP is convex and piecewise linear in a right-hand-side parameter, with slopes given by optimal dual variables.",
+     "difference": "Part (i) convexity and the dual-slope reading follow from this textbook result; the Lipschitz-1 bound, flatness on the counts-only interval, and the observed slope set {0, +-1/m, m <= J} are specific to the list LP and were not found."
+    },
+    {
+     "cite": "Masten, M. A. and Poirier, A. (2020). Inference on breakdown frontiers. Quantitative Economics.",
+     "doi_or_url": "10.3982/qe1288",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Breakdown frontier: the boundary of assumption strengths under which a conclusion holds, with inference.",
+     "difference": "Treatment-effect setting; no list experiment; no slope-structure result."
+    },
+    {
+     "cite": "Chou, W., Imai, K. and Rosenfeld, B. (2020). Sensitive Survey Questions with Auxiliary Information. Sociological Methods & Research.",
+     "doi_or_url": "10.1177/0049124117729711",
+     "section": "moment conditions and overidentification test; sensitivity to error in auxiliary data",
+     "read": "part (author PDF via fetch summary)",
+     "what_it_has": "Known prevalence enters as moment conditions; overidentification test rejects for the list experiment; sensitivity analysis over a range of auxiliary values.",
+     "difference": "No least-movers function eps*(pi), no convexity or slope result."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex semantic",
+     "query": "optimal value of a linear program as a function of the right-hand side is convex piecewise linear, slopes equal optimal dual variables, parametric linear programming",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex keyword",
+     "query": "\"breakdown frontiers\" (title)",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex keyword",
+     "query": "sensitive survey questions with auxiliary information list experiment",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex semantic",
+     "query": "sharp lower bound on the fraction of individuals whose outcome changes, P(Y1 != Y0), from marginals, optimal transport coupling, bounded effect size",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium",
+   "note": "Part (i) is a direct application of LP sensitivity theory (known in general). Part (ii) is a computational regularity (slopes 0 or +-1/m); no prior statement found, but it is an empirical observation, not a proof. Part (iii) is withheld and was not checked."
+  },
+  {
+   "id": "A3-1",
+   "mechanism_names": [
+    "design_effect (placebo item, known-prevalence benchmark)",
+    "breakdown (minimal share of movers)",
+    "validation studies with known truth (benchmark / partition validation)",
+    "treatment-effect distribution bounds: fraction affected from a mean shift with bounded support (Markov-type), optimal transport with support restriction |y1-y0| <= k",
+    "auxiliary-information calibration"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Riambau, G. and Ostwald, K. (2021). Placebo statements in list experiments: Evidence from a face-to-face survey in Singapore. Political Science Research and Methods.",
+     "doi_or_url": "10.1017/psrm.2020.18",
+     "section": "Sec. 1 (rationale), Sec. 3 (results)",
+     "read": "part (author PDF via fetch summary)",
+     "what_it_has": "An added item with known prevalence (zero, a placebo) makes the mean gap between arms the mechanical inflation; the 0.13 gap is read as about 13% of respondents raising their count by 1.",
+     "difference": "Known prevalence zero by design, not an outside truth; the 13% reading assumes all movers move by exactly 1 upward (an unstated point assumption). No minimum-share bound for k > 1, no sharp LP, no frontier of mover sizes."
+    },
+    {
+     "cite": "Rosenfeld, B., Imai, K. and Shapiro, J. N. (2016). An Empirical Validation Study of Popular Survey Methodologies for Sensitive Questions. American Journal of Political Science.",
+     "doi_or_url": "10.1111/ajps.12205",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "The Mississippi data with official referendum results as known truth; compares list estimate to the truth.",
+     "difference": "Reports bias of the list estimate; no decomposition into a design-effect mean or a minimal mover share."
+    },
+    {
+     "cite": "Chou, W., Imai, K. and Rosenfeld, B. (2020). Sensitive Survey Questions with Auxiliary Information. Sociological Methods & Research.",
+     "doi_or_url": "10.1177/0049124117729711",
+     "section": "auxiliary moment conditions; overidentification test",
+     "read": "part",
+     "what_it_has": "Uses the same kind of known aggregate truth to constrain list-experiment models; overidentification test rejects the list model.",
+     "difference": "Does not state DiM - pi* as the mean design effect or bound the share of movers."
+    },
+    {
+     "cite": "Kim, J. H. (2014). Identifying the Distribution of Treatment Effects under Support Restrictions. SSRN/arXiv 1410.5885.",
+     "doi_or_url": "10.2139/ssrn.2512048",
+     "section": "whole paper",
+     "read": "metadata",
+     "what_it_has": "Sharp bounds on functionals of the joint law of potential outcomes under support restrictions on the effect (the analogue of capping |y1-y0| <= k).",
+     "difference": "Treatment-effect setting with both marginals observed; here y1 is only observed convolved with z."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex keyword",
+     "query": "sensitive survey questions with auxiliary information list experiment",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex keyword",
+     "query": "empirical validation study popular survey methodologies sensitive questions Mississippi referendum",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex semantic",
+     "query": "bounds on prevalence in list experiments allowing a limited share of respondents to change control item answers",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex semantic",
+     "query": "sharp lower bound on the fraction of individuals whose outcome changes, P(Y1 != Y0), optimal transport, bounded effect size",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebFetch",
+     "query": "Riambau & Ostwald placebo paper: use of known-zero item",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebFetch",
+     "query": "Chou-Imai-Rosenfeld auxiliary paper: use of known prevalence",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebSearch",
+     "query": "Chou Imai Rosenfeld auxiliary information list experiment design effect known prevalence",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium",
+   "note": "(i) The identity is immediate and is used informally in placebo work. (ii) |gap|/k is an elementary bound. (iii) The sharp LP minimum and the result that the 5.90% minimum needs 3- or 4-item movers were not found. The RIS16 numbers were not checked."
+  },
+  {
+   "id": "A2-2",
+   "mechanism_names": [
+    "breakdown (breakdown point / certified breakdown)",
+    "design_effect (TV share)",
+    "joint_test (empty identified set as specification test)",
+    "partial identification inference: conservative CS by plugging simultaneous bands into monotone functionals",
+    "sensitivity analysis in population shares (TV robustness sets)",
+    "Imbens-Manski / bootstrap inference on interval bounds"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Palomba, F. (2026). Sensitivity Analysis in Population Shares. arXiv 2611.05584.",
+     "doi_or_url": "https://arxiv.org/abs/2611.05584",
+     "section": "Sec. 3 (TV robustness set), Sec. 4 (plug-in, Fang-Santos bootstrap, Algorithm 1), Sec. 5.1 eqs (5.1)-(5.2) (breakdown and certified breakdown budgets)",
+     "read": "part (intro, related literature, Sec. 5.1 via text search)",
+     "what_it_has": "Sensitivity parameter = share of population (TV) for which an assumption fails; sharp bounds L/U(delta) by finite programs; breakdown budget and a certified breakdown budget that adds sampling uncertainty; notes the standard bootstrap is invalid for these directionally differentiable bounds.",
+     "difference": "Not list experiments. Inference by numerical directional-derivative bootstrap and a pointwise normal critical value, not by band-widening using monotonicity; no level-alpha rejection from an empty widened set; no simulation evidence on plug-in breakdown overstatement in list data."
+    },
+    {
+     "cite": "Masten, M. A. and Poirier, A. (2020). Inference on breakdown frontiers. Quantitative Economics.",
+     "doi_or_url": "10.3982/qe1288",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Inference (lower confidence bands) on breakdown frontiers for treatment-effect conclusions.",
+     "difference": "Different model and method (delta method/bootstrap for directionally differentiable functionals); no list experiment."
+    },
+    {
+     "cite": "Alvarez-Esteban et al. (2016). A contamination model for the stochastic order. TEST.",
+     "doi_or_url": "10.1007/s11749-016-0494-2",
+     "section": "Sec. 3",
+     "read": "part",
+     "what_it_has": "Plug-in minimal contamination level is biased; corrected confidence bounds.",
+     "difference": "Single order, no prevalence bounds or breakdown of a prevalence claim."
+    },
+    {
+     "cite": "Blair, G. and Imai, K. (2012). Statistical Analysis of List Experiments. Political Analysis.",
+     "doi_or_url": "10.1093/pan/mpr048",
+     "section": "Sec. 3.1",
+     "read": "part",
+     "what_it_has": "Test of the eps=0 model.",
+     "difference": "No breakdown, no bounds at eps > 0."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "alphaXiv discover",
+     "query": "partial identification / sensitivity analysis for list experiments when no design effect is relaxed",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "alphaXiv get_paper_content",
+     "query": "2611.05584 text search for breakdown/bootstrap/monotone",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex semantic",
+     "query": "conservative confidence sets for identified sets or breakdown points obtained by plugging uniform confidence bands of distribution functions into a functional monotone in the CDFs",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex keyword",
+     "query": "\"breakdown frontiers\" (title)",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex citing works",
+     "query": "Blair-Imai 2012 citing works filtered on bounds|sensitivity|breakdown",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium",
+   "note": "The concept (TV-share breakdown with sampling-aware certification) is prior work (Palomba 2026 is the closest, and very recent). The monotonicity-plus-simultaneous-band route and the list-experiment calibration were not found. The general device of plugging a simultaneous CDF band into a monotone functional is old, but I found no specific paper to cite."
+  },
+  {
+   "id": "A2-1",
+   "mechanism_names": [
+    "breakdown (eps_min, minimal violation)",
+    "design_effect",
+    "joint_test",
+    "robust statistics: minimal trimming/contamination level for two samples to satisfy an order or similarity",
+    "taut-string / minimal total variation path through a tube",
+    "conservative inference via DKW-Massart / max-t simultaneous bands"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Alvarez-Esteban, P. C., del Barrio, E., Cuesta-Albertos, J. A. and Matran, C. (2016). A contamination model for the stochastic order. TEST 25:751-774.",
+     "doi_or_url": "10.1007/s11749-016-0494-2",
+     "section": "Prop. 2.5; Thm 3.1; Sec. 3.3 eq. (36); exponential bounds via DKW in Props 3.4 and 3.6",
+     "read": "part (full arXiv text via fetch summary)",
+     "what_it_has": "Minimal-contamination functional for an order between two independent samples, closed form sup(F2-F1), upward plug-in bias, valid lower confidence bound, DKW-based finite-sample bounds for tests.",
+     "difference": "One order with both samples trimmed equally; A2-1's functional is the positive variation of a path through the band (l,u) for 'shifted by 0 or 1', computed by a taut string; inference by band-widening monotonicity. Not applied to list experiments or placebo splits."
+    },
+    {
+     "cite": "Davies, P. L. and Kovac, A. (2001). Local Extremes, Runs, Strings and Multiresolution. Annals of Statistics 29:1-65.",
+     "doi_or_url": "10.1214/aos/996986501",
+     "section": "taut-string method",
+     "read": "abstract",
+     "what_it_has": "Taut string through a tube: the minimal-variation path, O(n) computation.",
+     "difference": "Regression smoothing, not a contamination functional; supplies the algorithm in Prop 2, not the reduction."
+    },
+    {
+     "cite": "del Barrio, E., Inouzhe, H. and Matran, C. (2020). Box-Constrained Monotone Approximations to Lipschitz Regularizations, with Applications to Robust Testing. JOTA.",
+     "doi_or_url": "10.1007/s10957-020-01743-5",
+     "section": "Thm 2.5, 3.3, 4.1",
+     "read": "part",
+     "what_it_has": "Minimal trimming level computed as an envelope/band problem over CDF transforms, with directional-differentiability asymptotics.",
+     "difference": "Contamination neighbourhood of a fixed model, uniform norm rather than positive variation; no list application."
+    },
+    {
+     "cite": "Blair, G. and Imai, K. (2012). Statistical Analysis of List Experiments. Political Analysis.",
+     "doi_or_url": "10.1093/pan/mpr048",
+     "section": "Sec. 3.1",
+     "read": "part",
+     "what_it_has": "The zero-design-effect test that A2-1 inverts at eps = 0.",
+     "difference": "Bonferroni over two chi-bar-square tests, not max-t; no eps_min."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex semantic",
+     "query": "taut string minimal total variation function within a tube band algorithm",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex keyword",
+     "query": "\"Local extremes, runs, strings and multiresolution\" (title)",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex keyword",
+     "query": "contamination model approach stochastic order trimming level minimal",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex citing works",
+     "query": "citing Alvarez-Esteban et al. 2016",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex semantic",
+     "query": "smallest share of units that must violate the assumption ... two independent samples of discrete outcome",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebFetch",
+     "query": "arXiv 1412.1920 and 1903.08573",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium",
+   "note": "The trimming literature already has minimal-contamination functionals for two-sample comparisons, their plug-in bias and corrected lower bounds. The specific band/taut-string form for the list sandwich order, the strict-lower-bound counterexample for the two-gap form, and the placebo-split calibration on list data were not found."
+  },
+  {
+   "id": "A1-FACT",
+   "mechanism_names": [
+    "mirror / multi-list designs (double list, shared control)",
+    "factorial design interaction contrast",
+    "randomized response for two sensitive attributes (crossed model, multiple-attribute RR)",
+    "Frechet bounds for joint from marginals",
+    "spillover / carryover between lists (design effect across questions)"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Lee, C.-S., Sedory, S. A. and Singh, S. (2013). Estimating at least seven measures of qualitative variables from a single sample using randomized response technique. Statistics & Probability Letters 83(1):399-409.",
+     "doi_or_url": "10.1016/j.spl.2012.10.004",
+     "section": "crossed model",
+     "read": "metadata (and abstracts of follow-ups via SciSpace)",
+     "what_it_has": "Crossed randomized-response design that identifies the prevalences of two sensitive attributes and their overlap from one sample.",
+     "difference": "Randomized response, not item count; no bivariate-CDF inclusion-exclusion identity, no comparison of non-factorial list designs' sharp intervals, no spillover analysis."
+    },
+    {
+     "cite": "Tamhane, A. C. (1981). Randomized Response Techniques for Multiple Sensitive Attributes. JASA.",
+     "doi_or_url": "not obtained from tools (JASA 1981; found via SciSpace search summary only)",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "RR design estimating up to r-variate joint proportions of several sensitive attributes, with a test of independence.",
+     "difference": "RR mechanism, not list experiments."
+    },
+    {
+     "cite": "Imai, K. (2011). Multivariate Regression Analysis for the Item Count Technique. JASA; and Blair & Imai (2012) Political Analysis.",
+     "doi_or_url": "10.1198/jasa.2011.ap10415",
+     "section": "multiple sensitive items with a shared control group",
+     "read": "abstract (Imai 2011); part (Blair-Imai 2012)",
+     "what_it_has": "Designs with several sensitive items sharing a control list; identify each marginal prevalence.",
+     "difference": "Do not identify the joint of two sensitive items; no factorial crossing."
+    },
+    {
+     "cite": "Glynn, A. N. (2013). What Can We Learn with Statistical Truth Serum? Public Opinion Quarterly.",
+     "doi_or_url": "10.1093/poq/nfs070",
+     "section": "double list design",
+     "read": "abstract",
+     "what_it_has": "Double list experiment (each respondent sees the sensitive item on one of two lists, opposite arms).",
+     "difference": "Targets efficiency for one item; the idea's 'opposite arms' comparator is its two-item analogue, shown here not to identify the joint."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex semantic",
+     "query": "estimating the joint distribution or correlation of two sensitive items using two list experiments with independent randomization (factorial design)",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex keyword",
+     "query": "(\"item count\" OR \"list experiment\" OR \"unmatched count\") AND (two sensitive OR \"multiple sensitive\" OR joint OR association OR correlation) AND (items OR questions)",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex semantic",
+     "query": "two list experiments administered to the same respondents with independent randomization to estimate the overlap of two sensitive behaviors",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "SciSpace",
+     "query": "joint proportion or correlation of two sensitive characteristics with item count technique or list experiments (two lists, crossed randomization)",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebSearch extended",
+     "query": "\"item count technique\" \"two sensitive\" characteristics overlap joint proportion estimation four groups",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebSearch",
+     "query": "\"list experiments\" factorial design two sensitive items randomized independently joint prevalence overlap identification",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium",
+   "note": "No list-experiment paper found with the 2x2 factorial crossing of two lists and the bivariate-CDF identity. The idea of a crossed randomized design identifying overlap is known in randomized response. The identity in (i) is the 2x2 interaction contrast of a factorial experiment applied to the product of counts. Tian-Tang (2014) Incomplete Categorical Data Design was not read (not in OpenAlex); it may contain ICT variants for two attributes. Verdict partly_known only because the crossed-randomization idea exists in randomized response; for item count designs the result was not found in a search of OpenAlex (semantic, keyword), SciSpace and the web."
+  },
+  {
+   "id": "A1-VPICT",
+   "mechanism_names": [
+    "liars / non-compliance (self-protective responding, cheaters)",
+    "mirror (two groups with reversed rule, Warner-type)",
+    "privacy (count item as noise)",
+    "partial identification of a mixing proportion (two-component mixture with unknown component; identifiable lower bound)",
+    "deconvolution with unknown noise law; shape restriction (Poisson) as identifying assumption",
+    "sensitivity: TV distance between conditional count laws (partial independence)"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Tang, M.-L., Wu, Q., Chow, D. H.-S. and Tian, G.-L. (2025). Variant Poisson Item Count Technique with Non-Compliance. Mathematics 13(18):2973.",
+     "doi_or_url": "10.3390/math13182973",
+     "section": "Sec. 2.1 (design), 2.2 + App. A-B (MOM, EM), 3.2 (LR test of theta = 0), 4 (simulations: lambda = 2, p = 0.2, theta in {0.3, 0.4})",
+     "read": "part (full PDF via fetch summary)",
+     "what_it_has": "The exact design and noncompliance model; MOM for pi from the group-mean difference / (2p-1); EM-MLE for (pi, theta, lambda) under Poisson X; boundary LR test for theta = 0; simulation needing about 5000 observations for 0.8 power.",
+     "difference": "Assumes X Poisson and (implicitly) independent of Z; does not discuss or prove identifiability of theta. The idea's (ii) non-identification and sharp set, (iii) recursion without Poisson, (iv) TV-relaxed LP bounds and (v) the information share supplied by the Poisson shape are not in it."
+    },
+    {
+     "cite": "Wu, Q., Tang, M.-L., Fung, D. W. H. and Tian, G.-L. (2020). Poisson item count techniques with noncompliance. Statistics in Medicine 39(29):4480-4498.",
+     "doi_or_url": "10.1002/sim.8736",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Noncompliance parameter added to PICT with likelihood inference.",
+     "difference": "Parametric Poisson; no identification analysis found in abstract."
+    },
+    {
+     "cite": "Clark, S. J. and Desharnais, R. A. (1998). Honest answers to embarrassing questions: Detecting cheating in the randomized response model. Psychological Methods.",
+     "doi_or_url": "10.1037/1082-989x.3.2.160",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Two samples with different randomization probabilities identify the cheater share in RR.",
+     "difference": "RR with known misclassification; no unknown count-item noise, so no deconvolution non-identification."
+    },
+    {
+     "cite": "Patra, R. K. and Sen, B. (2016). Estimation of a Two-component Mixture Model with Applications to Multiple Testing. JRSS-B.",
+     "doi_or_url": "10.1111/rssb.12148",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "In a mixture with one known component the mixing proportion is not identified; an identifiable lower bound is estimated nonparametrically.",
+     "difference": "Different model; analogue of the idea's sharp lower end for theta."
+    },
+    {
+     "cite": "Li, Y. (2019). Relaxing the No Liars Assumption in List Experiment Analyses. Political Analysis.",
+     "doi_or_url": "10.1017/pan.2019.7",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Bounds on prevalence when some holders hide the trait in a standard list experiment.",
+     "difference": "Bounds prevalence (not identified there); in the VPICT design pi is identified by randomization and only theta is partially identified."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex semantic",
+     "query": "parallel model item count technique noncompliance Poisson innocuous binary variable known probability two groups",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex semantic",
+     "query": "identifiability of the proportion of cheaters or noncompliant respondents in randomized response or item count designs; bounds when not identified",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex semantic",
+     "query": "noncompliance item count technique identifiability self-protective respondents sensitive item zero answer (2010+)",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex keyword",
+     "query": "\"two-component mixture model with applications to multiple testing\" (title)",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebFetch",
+     "query": "Tang et al. 2025 VPICT PDF: design, assumptions, identifiability, simulation",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium",
+   "note": "The source design (Tang et al. 2025) exists and estimates theta only under a parametric Poisson model, with no identifiability argument. No paper found giving the nonparametric non-identification of theta, its sharp set, the recursion under X independent of Z, or the TV-relaxed bounds. Wu & Tang (2016, SMMR, non-randomized response with noncompliance) and Tian-Tang (2014) were not read."
+  }
+ ]
+}

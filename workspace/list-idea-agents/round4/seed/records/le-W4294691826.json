@@ -1,0 +1,83 @@
+{
+ "paper_id": "le-W4294691826",
+ "main_id": null,
+ "short": "Test and estimator for the share of direct-question liars using a direct question plus an indirect technique (ICT, RRT, crosswise, triangular); ICT only simulated, empirical studies use crosswise/triangular",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, read in full by list-reader",
+ "source_url": "https://doi.org/10.1007/s00362-022-01352-6",
+ "read_date": "2026-12-13",
+ "lists": [],
+ "results": [
+  {
+   "id": "R1",
+   "type": "test",
+   "text": "Wald/Z test of H0: pi_L = 0 for the share of direct-question liars, pi_L = pi_A - pi_H, where pi_A is the list (ICT) prevalence and pi_H the direct-question yes share; for the two-sample ICT the estimator is the treatment-arm mean of (count minus direct answer) minus the control-arm mean count, with variance sigma_V1^2/n1 + sigma_X2^2/n2 and asymptotic normality via CLT and Slutsky",
+   "designs": ["LD.paired_direct"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.sensitivity_bias", "LQ.misreport_rate"],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.dq_no_false_admission",
+    "LA.iid_sampling"
+   ],
+   "relaxes": [],
+   "diagnostics": [],
+   "status": "asserted",
+   "where": "Sections 2 and 3.3, eq. (9)-(10)"
+  },
+  {
+   "id": "R2",
+   "type": "estimator",
+   "text": "Horvitz-Thompson-type unbiased estimators of pi_A and pi_L for the two-sample ICT under a general sampling design with unbiased variance estimator, extending the SRSWR results",
+   "designs": ["LD.paired_direct"],
+   "estimators": ["LX.dim_weighted"],
+   "estimands": ["LQ.prevalence", "LQ.misreport_rate"],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.dq_no_false_admission",
+    "LA.known_design"
+   ],
+   "relaxes": [
+    {"drop": "LA.iid_sampling", "to": "LA.known_design", "relative_to": "SRSWR version of the liar test in Section 3"}
+   ],
+   "diagnostics": [],
+   "status": "asserted",
+   "where": "Section 4"
+  },
+  {
+   "id": "R3",
+   "type": "simulation",
+   "text": "Two-sample ICT with G=5 independent control items, n1=800, n2=500, pi_H=0.1, pi_A in {0.35,0.30,0.25}, B=10000: mean estimates of pi_A, pi_H, pi_L match the truth, estimates are normal (Jarque-Bera not rejected); the ICT confidence interval for pi_L is the widest (length 0.214-0.260 vs 0.072-0.152 for UQM, TM, Warner/CWM)",
+   "designs": ["LD.paired_direct"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.misreport_rate"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.dq_no_false_admission", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Section 5.1, Table 3"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "The liar test treats the list answer as truthful (pi_A unbiased); derive what the estimator pi_A - pi_H identifies, or its sharp bounds, when list respondents may also conceal (ceiling/floor or one-sided liars), since a rejection of pi_L = 0 is then confounded with list misreporting",
+   "relaxes": ["LA.no_liars"],
+   "designs": ["LD.paired_direct"],
+   "estimands": ["LQ.sensitivity_bias"],
+   "anchors": ["R1"],
+   "stakes": "The test's null conflates direct-question lying with list misreporting; knowing what is identified under one-sided list concealment decides whether the test is interpretable",
+   "known": "Paper assumes list answers truthful and says pi_A is estimated assuming truthful responses; no bound given"
+  }
+ ],
+ "notes": [
+  "[reader note] The paper fields no list experiment: the ICT appears only in the simulation (Section 5.1.4). Both real studies (racism, workplace mobbing) use crosswise and triangular models, so lists is empty.",
+  "[reader note] Direct question is asked of the ICT treatment arm only (eq. 9); direct_question assumption LA.dq_no_false_admission is implicit (D=1 only for true carriers, pi_H = honest carriers).",
+  "[reader note] Estimator tagged LX.dim as nearest; the pi_L estimator subtracts the direct answer in the treatment arm (profile proposal: LX.liar_detection_dim, nearest LX.combined_direct).",
+  "[reader note] Simulation code is available on request only; no public archive."
+ ]
+}

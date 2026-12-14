@@ -1,0 +1,125 @@
+{
+ "paper_id": "le-W3047349512",
+ "main_id": null,
+ "short": "Social reference theory of sensitivity bias, variance trade-off between direct question and list, and a random-effects meta-analysis of 264 list experiments against direct questions",
+ "depth": "full",
+ "kind": "core",
+ "read_method": "full text extracted by script, read in full by list-reader",
+ "source_url": "https://doi.org/10.1017/S0003055420000374",
+ "read_date": "2026-12-13",
+ "lists": [],
+ "results": [
+  {
+   "id": "R1",
+   "type": "identification",
+   "text": "Sensitivity bias defined as delta = pi - pi* (direct-question prevalence minus latent prevalence); the list-minus-direct difference estimates it only under the list assumptions plus no differential nonresponse, no order effects, no wording effects, and list and direct asked of the same population",
+   "designs": ["LD.paired_direct", "LD.standard"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.sensitivity_bias"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.no_order_effect"],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Theory section; Meta-analysis research design"
+  },
+  {
+   "id": "R2",
+   "type": "design",
+   "text": "Social reference theory: sensitivity bias is likely when respondents have a social referent, believe it can infer the answer, believe it prefers an answer, and expect costs for the dispreferred answer",
+   "designs": [],
+   "estimators": [],
+   "estimands": ["LQ.sensitivity_bias"],
+   "assumes": [],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Theory section; Discussion"
+  },
+  {
+   "id": "R3",
+   "type": "estimator",
+   "text": "Variance of direct-question estimator (Eq. 1) and of balanced-design list estimator (Eq. 2: [pi*(1-pi*)+4V(Y(0))+4cov(Y(0),D*)]/(N-1)); with N=2000, pi*=0.5, delta=0.1, V(Y(0))=0.75, cov=0.025 the list SE is 4.09 points against 1.10 for direct, about 14 times the variance, so 28,000 subjects are needed to match direct at 2,000; RMSE and power indifference curves in bias and sample size",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence", "LQ.sensitivity_bias"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Trade-offs section, Eq. 1-2, Figure 2; derivations in supplementary materials (not in text)"
+  },
+  {
+   "id": "R4",
+   "type": "meta",
+   "text": "Census of list experiments to end of 2017: 487 experiments in 154 papers found; 285 with both list and direct estimates; 264 (92 papers) with a sensitive item predicted to be over- or underreported analysed. Data collected by cascade: replication data, else crosstab by arm (difference in means computed), else reported estimate and SE (SE imputed by regression when missing). Direct estimates taken from original authors",
+   "designs": ["LD.standard", "LD.paired_direct"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.sensitivity_bias"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.no_order_effect"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Meta-analysis research design"
+  },
+  {
+   "id": "R5",
+   "type": "empirical",
+   "text": "Bayesian random-effects meta-analysis (y ~ N(delta, sigma), delta ~ N(mu, tau), SE of difference sqrt(SE_list^2+SE_direct^2) treating list and direct as independent, conservative if positively correlated). Average bias mu (SE): vote buying -0.08 (0.02, 19 studies); turnout +0.07 (0.04, 10); racial prejudice +0.04 (0.03, 9); religious -0.01 (0.03, 12); sexual orientation underreporting -0.01 (0.03, 16), overreporting -0.02 (0.09, 5); authoritarian support underreporting -0.08 (0.04, 13), overreporting +0.14 (0.03, 21); all studies underreporting -0.04 (0.01, 196), overreporting +0.12 (0.02, 68). Biases typically under 10 points, near zero for prejudice",
+   "designs": ["LD.paired_direct"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.sensitivity_bias"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.no_order_effect"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Table 4, Figure 4"
+  },
+  {
+   "id": "R6",
+   "type": "empirical",
+   "text": "Of 264 studies, 98 lie below the RMSE indifference curve (direct question likely closer to truth), 107 between curves, 59 above both; of 166 list experiments with sufficient information, 160 pass the Blair-Imai design-effect test",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence", "LQ.sensitivity_bias"],
+   "assumes": ["LA.randomization"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Figure 5; Summary of empirical results"
+  },
+  {
+   "id": "R7",
+   "type": "meta",
+   "text": "Variance reductions from alternative designs: double list 50%, control item advice 0-55%, list plus endorsement 12%, list plus direct question 12-50%, auxiliary information 88% (effective sample size gains 14% to 733%); cited from earlier work, not derived",
+   "designs": ["LD.double_list", "LD.combined_indirect", "LD.paired_direct"],
+   "estimators": ["LX.double_pooled", "LX.combined_direct", "LX.auxiliary"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization"],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Table 3"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Selection into the census (file drawer, direct estimates supplied by original authors, studies failing design assumptions unreported): bound the meta-analytic mean sensitivity bias under selection on the p-value or on the design-effect test",
+   "relaxes": ["LA.no_design_effect"],
+   "designs": ["LD.paired_direct"],
+   "estimands": ["LQ.sensitivity_bias"],
+   "anchors": ["R5", "R4"],
+   "stakes": "The paper declines funnel plots and p-curves because no common estimand or null exists; a selection-robust bound would show whether the near-zero prejudice biases survive",
+   "known": "Paper states selection is likely and gives no correction"
+  },
+  {
+   "id": "Q2",
+   "text": "Variance formula Eq. 2 for unbalanced allocation and for double list, derived in closed form with the covariance term",
+   "relaxes": ["LA.iid_sampling"],
+   "designs": ["LD.double_list"],
+   "estimands": ["LQ.prevalence"],
+   "anchors": ["R3", "R7"],
+   "stakes": "Table 3 reductions are cited, not derived under the same moments used for the 14-fold comparison",
+   "known": "Paper treats only the balanced standard design"
+  }
+ ],
+ "notes": [
+  "[reader note] The paper fields no list experiment itself, so lists is empty; per-list data of the census are archived in the APSR Dataverse, https://doi.org/10.7910/DVN/YUXHZT (replication files, DeclareDesign code); study-level detail in the supplementary materials (Figure 4 full-size panels, Table H8), not in the text file.",
+  "[reader note] Supplementary derivations of Eq. 1-2 not read, so R3 is recorded as asserted.",
+  "[reader note] Mode of administration was coded but is collinear with domain (Table H8), so no design-feature analysis is reported; Li and den Noortgate 2019 is the design-feature meta-analysis.",
+  "[reader note] Social reference theory is verbal; recorded as a design/theory result with no profile assumption (profile proposal: no LA term for sensitivity of topic, nearest none)."
+ ]
+}

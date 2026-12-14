@@ -1,0 +1,35 @@
+{
+ "about": "Mechanisms already imported into list-experiment ideas in rounds 1-4, and the angle each round 5 agent is assigned. Round 5 is driven by three questions (see BRIEF.md), not by mechanisms; using an imported mechanism is allowed when your angle needs it, but a result must be list-specific.",
+ "imported_rounds_1_3": [
+  "partial identification LPs over latent types (Manski; sharp bounds)",
+  "breakdown points / breakdown frontiers / E-values / robustness values",
+  "monotone instrumental variables; covariate-sharp bounds; Kreider-Pepper misclassification",
+  "validation-sample identification and transport of sensitivity parameters",
+  "local differential privacy / randomized response privacy mechanisms",
+  "two-sample randomized response (mirror / complementary lists); cheater detection",
+  "bias-aware meta-analysis and bias modelling",
+  "Lee bounds / sample selection / attrition (arm-differential skipping)",
+  "moment-inequality inference (CLR intersection bounds, Cox-Shi, bootstrap and Imbens-Manski CIs)",
+  "minimal contamination for stochastic order (Alvarez-Esteban); taut strings",
+  "parametric linear programming (value-function shape)",
+  "crossed / factorial randomized response; Poisson item count technique"
+ ],
+ "imported_round_4": [
+  "shape constraints and algebraic structure: the control count as a sum of J binary items (Poisson-binomial distributions, log-concavity, Newton's inequalities, total positivity)",
+  "algebraic statistics / tensor identifiability (Kruskal's theorem, Allman-Matias-Rhodes) for multiple lists or repeated measures",
+  "design-based finite-population inference: Fisher/Neyman randomization inference, exact or permutation tests, finite-population bounds",
+  "anytime-valid inference: e-values, test martingales, confidence sequences for sequentially collected list data",
+  "group testing / pooled testing and its prevalence estimators (the list as a pool of items)",
+  "information-theoretic and decision-theoretic limits: Le Cam / Fano minimax lower bounds, optimal experimental design (allocation between arms, list length J)",
+  "optimal transport: design effects measured by Wasserstein or other transport costs between control-count distributions (cost depending on how far answers move)",
+  "robust and transparent Bayesian analysis of partially identified models (Giacomini-Kitagawa multiple priors, Gustafson transparent parametrization, Moon-Schorfheide)"
+ ],
+ "round5_angles": {
+  "c1": "Formal tests with proper inference: what each list assumption implies about observable data (its full testable content), and tests with valid size for it, one assumption at a time: no design effect, no liars (with a direct question or record), independence and no spillover across lists, the assumptions used when list and direct answers are combined. Moment-inequality tools (Chernozhukov-Lee-Rosen intersection bounds, Cox-Shi) are fair game where they fit.",
+  "c2": "Placebo lists and filler items of known prevalence (impossible events, birth month, items whose population share is known): what such an arm identifies or tests, under which transport assumption, how to design one so its failure is detectable, and what the AMJ impossible-event list shows.",
+  "c3": "Verification instead of assumption: designs and data under which an assumption is checked directly (records or official aggregates, individual-level validation, known-truth items, the direct question as a one-sided benchmark): what becomes identified or testable, and what each kind of verification can and cannot settle.",
+  "c4": "Order and spillover across lists: designs (fixed order, counterbalanced or randomized order, block order, direct-question order) that make multi-list designs, including the 2x2 factorial of two cross-randomized lists, robust to carry-over between lists; what one-directional spillover allows; what the ACCG and AMJ order randomizations show.",
+  "c5": "Hybrids and the full answer distribution: crossing a list with randomized response or a crosswise question, and using the whole count distribution (variance, higher moments, shape) rather than its mean, to check an assumption or to remove the need for it.",
+  "c6": "Out of the box: ideas inspired by list experiments but outside their usual use (other measurement problems where an answer is a sum, a count or an aggregate that hides one component; other fields that could borrow the list's logic, or whose logic would change what a list can do), proved or shown computationally."
+ }
+}

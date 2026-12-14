@@ -1,0 +1,92 @@
+{
+ "paper_id": "le-W2472449864",
+ "main_id": null,
+ "short": "Single-sample modified item count technique (count plus reported distance from the count) with two unbiased estimators, efficiency comparisons against Droitcour 1991 and Hussain 2012, and optimal sample size under fixed cost",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by list-reader; all equations and tables were stripped from the text file",
+ "source_url": "http://article.sapub.org/10.5923.j.statistics.20160603.11.html",
+ "read_date": "2026-12-13",
+ "lists": [],
+ "results": [
+  {
+   "id": "R1",
+   "type": "design",
+   "text": "Alternative modified ICT: one SRSWR sample, each respondent counts applicable items on a list of innocuous items plus one sensitive item, then reports either the distance of the count from a fixed number (if sensitive item applies) or the count itself (if not), following Christofides 2003; no control arm, claimed full privacy protection",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.no_design_effect", "LA.no_liars", "LA.control_items_independent", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Section 3"
+  },
+  {
+   "id": "R2",
+   "type": "estimator",
+   "text": "Two unbiased estimators of the sensitive proportion from the single sample, with variances (3.4)-(3.5) and (3.9)-(3.10)",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.no_design_effect", "LA.no_liars", "LA.control_items_independent", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "proven",
+   "where": "Sections 3.1-3.2"
+  },
+  {
+   "id": "R3",
+   "type": "estimator",
+   "text": "The first proposed estimator has smaller variance than the second for all parameter values (weighted-mean property); Table 1 reports relative efficiency, with sample size having no significant effect",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.iid_sampling"],
+   "relaxes": [],
+   "status": "proven",
+   "where": "Section 4, Table 1"
+  },
+  {
+   "id": "R4",
+   "type": "estimator",
+   "text": "First proposed estimator is more efficient than the usual two-sample ICT estimator of Droitcour et al. 1991 for all parameter values",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.iid_sampling"],
+   "relaxes": [],
+   "status": "proven",
+   "where": "Section 5.1, eqs 5.1-5.4"
+  },
+  {
+   "id": "R5",
+   "type": "estimator",
+   "text": "Efficiency of first estimator versus Hussain et al. 2012 ICT is numerical (Tables 2-3): better for some parameter ranges, worse for others, approximately equal in the equal-probability case; the abstract's claim of uniform superiority is stronger than the text",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.iid_sampling"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 5.2, Tables 2-3"
+  },
+  {
+   "id": "R6",
+   "type": "design",
+   "text": "Optimal sample size minimising the variance of the first estimator under a linear cost constraint, by Lagrange multipliers; closed form (6.8)",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.iid_sampling"],
+   "relaxes": [],
+   "status": "proven",
+   "where": "Section 6"
+  }
+ ],
+ "questions": [],
+ "notes": [
+  "[reader note] All equations, symbols and Tables 1-3 are missing from the extracted text, so the exact estimators, the fixed number used for the distance report, and the numerical efficiency values could not be read.",
+  "[reader note] No list experiment is fielded or reanalysed; the paper is purely theoretical with numerical efficiency tables.",
+  "[reader note] The design is a single-sample count-plus-distance item count variant, not a two-arm list experiment (profile proposal: LD.single_sample_distance, nearest LD.standard). Estimator is a moment estimator without arms (profile proposal: LX.single_sample_moment, nearest LX.dim).",
+  "[reader note] The assumption that the sensitive and innocuous items are unrelated is tagged LA.control_items_independent as nearest fit; an honest-reporting assumption is kept as LA.no_liars."
+ ]
+}

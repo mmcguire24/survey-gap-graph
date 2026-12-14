@@ -1,0 +1,162 @@
+[
+ {
+  "id": "C1",
+  "idea": "B2-RI",
+  "refuter": "r2",
+  "statement": "Mean power on b2's 81 alternatives: exact Bonferroni 0.125, asymptotic z Bonferroni 0.142, ict.test port 0.173. Exactness accounts for 0.017 of the 0.048 gap.",
+  "script_for_reference_only": "b2/results/20261213T202352080620Z-565031a0/sim_ri.json summary.mean_power (bi_bonf vs exact_bonf vs bi_ict); reduced re-run refute/r2/work/ri_power.py",
+  "claimed": "0.125 / 0.142 / 0.173 (b2 run); about 0.041 / 0.051 / 0.084 on r2's reduced grid"
+ },
+ {
+  "id": "C2",
+  "idea": "B2-RI",
+  "refuter": "r2",
+  "statement": "Exact Bonferroni null rejection rate at the bounded null with holders exactly at Y0>=1 (RIS16 control shape, N=1319, n0=676, 2000 assignments)",
+  "script_for_reference_only": "refute/r2/work/ri_checks.py",
+  "claimed": "0.0245 (> 0.018, < 0.05)"
+ },
+ {
+  "id": "C3",
+  "idea": "B2-AV",
+  "refuter": "r2",
+  "statement": "Median over the 25 claim datasets of E[min(T, q80(T))] / n_fixed(80% power) for b2's E1 (avlib, aGRAPA c=0.5, 400 sequences, horizon 3N, Bernoulli 1/2, observed arm distributions)",
+  "script_for_reference_only": "refute/r2/work/av_checks.py",
+  "claimed": "about 1.18 (range 1.02-1.40; 0 of 25 below 1)"
+ },
+ {
+  "id": "C4",
+  "idea": "B2-AV",
+  "refuter": "r2",
+  "statement": "Expected sample / fixed n for a one-sided 0.05 Pocock design with 5 equal looks at 99.5% power (Brownian approximation)",
+  "script_for_reference_only": "refute/r2/work/av_checks.py (gsd)",
+  "claimed": "about 0.43 (O'Brien-Fleming 0.55); at 80% power 0.78 (OBF 0.80)"
+ },
+ {
+  "id": "C5",
+  "idea": "b4-OT1",
+  "refuter": "r4",
+  "statement": "Median TV(eps)/one-item TV(eps) width ratio on random no-design-effect laws (type shares Dirichlet(0.3), J = 3), eps = max(TVmin, W1min) + 0.05, NoLiars + NoFalseConfessions",
+  "script_for_reference_only": "refute/r4/work/o3_ratio_random.py (key J3_a0.3.median)",
+  "claimed": 1.66
+ },
+ {
+  "id": "C6",
+  "idea": "b4-OT1",
+  "refuter": "r4",
+  "statement": "Datasets whose TV/one-item ratio exceeds J at slack 0.01",
+  "script_for_reference_only": "refute/r4/work/o2_mean_tv.py (slack_0.01.ratio_tv_over_d1.n_above_J)",
+  "claimed": "12 of 31 (max 11.5)"
+ },
+ {
+  "id": "C7",
+  "idea": "b4-RB1",
+  "refuter": "r4",
+  "statement": "K DGM (Blair-Imai projection of AMJ14_1, negative shares set to 0, renormalised; fielded arm sizes), w = 0: share of 1000 samples whose Dirichlet(n + 1/2) posterior (R = 1000) gives P(W1min > 0) > 0.95. NoLiars + NoFalseConfessions",
+  "script_for_reference_only": "refute/r4/work/r1_gk.py (false_alarm.json AMJ14_1.rate)",
+  "claimed": 0.62
+ },
+ {
+  "id": "C8",
+  "idea": "b4-RB1",
+  "refuter": "r4",
+  "statement": "Placebo splits with independent seeds (20 per dataset): share with posterior P(W1min > 0) > 0.95, J = 4",
+  "script_for_reference_only": "refute/r4/work/r2_placebo_indep.py (indep.gk_by_J.4)",
+  "claimed": 0.33
+ },
+ {
+  "id": "C9",
+  "idea": "b4-RB1",
+  "refuter": "r4",
+  "statement": "Real datasets with posterior P(W1min > 0) above the 95th percentile of the same statistic on 620 independent placebo splits (0.9978)",
+  "script_for_reference_only": "refute/r4/work/r1_gk.py real.json + r2_placebo_indep.py rows.json",
+  "claimed": "1 of 31 (RIS16)"
+ },
+ {
+  "id": "C10",
+  "idea": "b4-RB1",
+  "refuter": "r4",
+  "statement": "Bonferroni type-share test rejection rate on 620 independent placebo splits",
+  "script_for_reference_only": "refute/r4/work/r2_placebo_indep.py (indep.bonf)",
+  "claimed": 0.024
+ },
+ {
+  "id": "C11",
+  "idea": "B1-PRIV",
+  "refuter": "r1",
+  "statement": "eps_int of the control law with J items i.i.d. Bernoulli(U) given U ~ Uniform(0,1) (items independent within respondent, population item correlation 1/3); J = 3, 4, 5",
+  "script_for_reference_only": "refute/r1/work/priv_check2.py run 20261214T022923190271Z-ee4e7e46 (B_within_respondent.uniform_J*); refute/r1/work/priv_check.py run 20261213T212543747105Z-b0fc258d (T2)",
+  "claimed": 0.0
+ },
+ {
+  "id": "C12",
+  "idea": "B1-PRIV",
+  "refuter": "r1",
+  "statement": "J = 4, delta = 0.15: min eps_int over control laws with q(0), q(4) <= delta and Var(Y) > mu(1 - mu/4) (certified positive sum of item covariances), vs the Poisson-binomial frontier log 4 = 1.386",
+  "script_for_reference_only": "refute/r1/work/priv_check2.py run 20261214T022923190271Z-ee4e7e46 (A_posdep_frontier['4'], delta 0.15)",
+  "claimed": 0.322
+ },
+ {
+  "id": "C13",
+  "idea": "B1-PRIV",
+  "refuter": "r1",
+  "statement": "Lower 95% bootstrap bound of Var(Y)/(mu(1-mu/J)) on the control arms of AALL1, AMJ14_2, BIL14, FGMR16_2 and RTF10 (4000 multinomial draws, independent seed per arm)",
+  "script_for_reference_only": "refute/r1/work/priv_check2.py run 20261214T022923190271Z-ee4e7e46 (C_flagged_var_ratio)",
+  "claimed": "1.75, 1.26, 1.39, 1.52, 1.88 (all > 1)"
+ },
+ {
+  "id": "C14",
+  "idea": "B1-SHAPE",
+  "refuter": "r1",
+  "statement": "KL divergence from the law of the count of J = 4 exchangeable binary items with exactly 2 true (point mass at 2) to the closest mixture of Binomial(4, p): closed form -log(6/16)",
+  "script_for_reference_only": "refute/r1/work/shape_check2.py run 20261214T072350654798Z-bc2fcb39 (E1_fixed_count)",
+  "claimed": 0.981
+ },
+ {
+  "id": "C15",
+  "idea": "B1-DBL",
+  "refuter": "r1",
+  "statement": "J_A = J_B = 1 double list. Group 1 P(T_A, C_B): (0,0) .3, (0,1) .125, (1,0) .075, (1,1) .25, (2,0) .125, (2,1) .125. Group 2 P(C_A, T_B): (0,0) .3, (0,1) .075, (0,2) .125, (1,0) .125, (1,1) .25, (1,2) .125. Both meet the equal-total equalities (totals .3, .2, .375, .125). Recursion value u(0,0) = M2(0,1) - M1(0,1)",
+  "script_for_reference_only": "refute/r1/work/dbl_check2.py run 20261214T023334169884Z-b29ec9cc (counterexample_J1_J1)",
+  "claimed": -0.05
+ },
+ {
+  "id": "C16",
+  "idea": "B1-DBL",
+  "refuter": "r1",
+  "statement": "J_A = J_B = 3: of 2000 Dirichlet(0.7) joints with one cell lowered by U(0.005, 0.03) and renormalised, the count whose implied tables are valid (1328, all meeting the equalities) but admit no nonnegative joint (HiGHS LP)",
+  "script_for_reference_only": "refute/r1/work/dbl_check2.py run 20261214T023334169884Z-b29ec9cc (random_J3_J3)",
+  "claimed": "233 of 1328"
+ },
+ {
+  "id": "C17",
+  "idea": "B3-1",
+  "refuter": "r3",
+  "statement": "Control arm + one top-merge arm ({J,J+1} merged) + one cyclic arm ({0,J+1} merged), randomization, NoDesignEffect, NoLiars, NoFalseConfessions: pi recovered exactly from the three arms' report laws on random interior laws, with no report in either treated arm given only by holders",
+  "script_for_reference_only": "refute/r3/work/b31_more.py (key recovery_top_plus_cyclic in d_design_level.json); b31_refute.py T2 (top_merge_plus_cyclic_identified)",
+  "claimed": "max abs recovery error <= 5e-15 at J = 2..5 (200 laws each); holder-only reports: none in either arm"
+ },
+ {
+  "id": "C18",
+  "idea": "B3-1",
+  "refuter": "r3",
+  "statement": "Efficient n*Var ratio, three-arm top-merge + cyclic design (best allocation on a grid) over the 50/50 count list, at each dataset's control law independent of the trait, pi = 0.3",
+  "script_for_reference_only": "refute/r3/work/b31_design_var.py (summary.pi0.3.top_cyclic), b3_final.py (ratio_top_cyc)",
+  "claimed": "median 1.32, range 1.05-1.56, 31 of 31 datasets"
+ },
+ {
+  "id": "C19",
+  "idea": "B3-1",
+  "refuter": "r3",
+  "statement": "Datasets where the cyclic merge has a smaller plug-in LP width than the top merge, among datasets where both LPs are feasible",
+  "script_for_reference_only": "refute/r3/work/b31_more.py (c_cyclic_count.json real_both_rule / real_both_feasible)",
+  "claimed": "2 of 18 (of 31)"
+ },
+ {
+  "id": "C20",
+  "idea": "B3-2",
+  "refuter": "r3",
+  "statement": "Per-item n*Var ratio, Blair-Imai multi-item design at its optimal allocation over the equal 2^K factorial, when multi-item cells are not assumed additive (only control and one-item cells usable), equal cell variances",
+  "script_for_reference_only": "refute/r3/work/b32_more.py (G1_equal_slack.json)",
+  "claimed": "0.729 at K = 2 (0.466 at K = 3); real AALL1, KCG97_1, MPY14_1: 0.743, 0.745, 0.750"
+ }
+]

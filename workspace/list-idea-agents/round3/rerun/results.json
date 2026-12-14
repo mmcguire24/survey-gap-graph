@@ -1,0 +1,94 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "verdict": "confirmed",
+   "value": {
+    "KCG97_1": {
+     "paper_matching_bonf_p": 0.0439,
+     "min_family_p": 0.0219,
+     "all_moments_or_AS_per_moment_se_bonf_p": 0.1534
+    },
+    "RIS16": {
+     "paper_matching_bonf_p": 0.0029,
+     "AS_per_moment_se_bonf_p": 0.0068,
+     "no_GMS_bonf_p": 0.0199
+    },
+    "KCG97_2": {
+     "paper_matching_bonf_p": 0.7879,
+     "min_family_p": 0.3939
+    }
+   },
+   "method": "own code work/bi_test.py: J moments per family (pi_y1 y=0..J-1, pi_y0 y=1..J), sample-analogue multinomial covariance (paper appendix A.2), chi-bar-squared p at pi=0 (MC weights, 400k draws; exact when one moment kept), Bonferroni 2*min. GMS variants: none; Andrews-Soares with each moment's own s.e.; list-package rule (sqrt(n)*pi/sd of the pi vector across cut points > sqrt(log n), n=n0+n1, read from ict.test source on rdrr.io).",
+   "note": "Only the list-package GMS rule reproduces the paper's printed numbers (0.022 black-family = KCG97_1, 0.394 affirmative action = KCG97_2). Its threshold divides by the spread of the estimates across cut points, not by each moment's standard error; proper per-moment AS selection keeps 3 moments and gives 0.153 on KCG97_1 (the 'naive' value: I get 0.153, not 0.16). Invariant to raw vs mirrored coordinates."
+  },
+  {
+   "id": "C2",
+   "verdict": "confirmed",
+   "value": {
+    "paper_matching_rejections": [
+     "KCG97_1",
+     "RIS16"
+    ],
+    "AS_per_moment_rejections": [
+     "RIS16"
+    ],
+    "no_GMS_rejections": [
+     "RIS16"
+    ]
+   },
+   "method": "work/c2.py, the same test on all 31 listdata.datasets() keys in raw counts, 200k MC draws.",
+   "note": "Exactly 2 at 5% with the paper-matching rule; next smallest CRAN_mexico 0.086. The KCG97_1 rejection depends on the list-package selection rule; with per-moment s.e. selection only RIS16 rejects."
+  },
+  {
+   "id": "C3",
+   "verdict": "confirmed",
+   "value": {
+    "example_LP": 0.4236,
+    "example_closed_form_ab": 0.3982,
+    "example_exact_form": 0.4236,
+    "random_mismatches_ab": {
+     "J2": "0/3000",
+     "J3": "0/3000",
+     "J4": "44/3000",
+     "J5": "181/3000"
+    },
+    "random_mismatches_exact_form": "0/12000"
+   },
+   "method": "work/epsforms.py, work/c3.py: own LP over (y0,y1,z) and listlp.min_design_effect(data,[NoLiars(),NoFalseConfessions()]) (agree on every check); 3000 random instances per J (uniform Dirichlet plus near-null perturbations).",
+   "note": "Exact closed form: D(y)=R(y)-F0(y) must lie in [l_y,u_y]=[F1(y)-F0(y), F1(y+1)-F0(y)] (=[-pi_{y1}, pi_{y+1,0}]), y=0..J-1, path starts and ends at 0; eps_min = half the variation of the lazy (taut-string) path = max(0, max over alternating up/down index sequences of sum l_up + sum (-u_down)) = sum of block-maximal gaps over consecutive alternating blocks. Since l_{y+1} <= u_y and l_y <= u_y, a third alternation needs index span >= 3, impossible for J <= 3, so there it reduces to max(0,a,b,a+b). The 'sum of max gap terms over sub-intervals' form is right if it is this alternating-block maximum; I did not see its exact statement."
+  },
+  {
+   "id": "C4",
+   "verdict": "not confirmed",
+   "value": {
+    "null_E_sum_plugin": 0.1607,
+    "obs_sum_plugin": 0.2135,
+    "P_null_ge_obs_plugin": 0.16,
+    "null_E_sum_supnorm_band50_DKW": 8e-05,
+    "null_E_sum_supnorm_band50_boot": 0.0014,
+    "obs_sum_band50_both": 0.0,
+    "null_E_sum_basic_boot50": 0.1362,
+    "obs_sum_basic_boot50": 0.1938,
+    "P_null_ge_obs_basic": 0.138,
+    "P_null_supnorm_boot_ge_0.051": 0.002
+   },
+   "method": "work/c4.py, B=500 per list: null = EM MLE of pi(y,z) without design effect, liars or false confessions; multinomial draws with each dataset's n0,n1; estimators: plain plug-in (exact taut form, checked against listlp), sup-norm band widening with joint 50% coverage (DKW per arm at 1-sqrt(.5), and bootstrap sup-norm quantile sqrt(.5) per arm, both solved by LP), and basic bootstrap max(0, 2 eps_hat - median eps*).",
+   "note": "Null expectation depends on the estimator: 0.161 (plug-in), 0.136 (basic bootstrap), ~0.0001-0.0014 (valid sup-norm 50% bands). None gives 0.12-0.13 exactly, and none reproduces an observed sum of 0.051 (observed: 0.213 plug-in, 0.194 basic, 0 band). Like-for-like, the observed sum is not in the upper tail for any of the three (P = 0.16, 0.14, 1.0), so the conclusion 'no cross-list evidence' holds; but comparing 0.051 against 0.12-0.13 is only valid if both come from the same estimator. With a sup-norm band estimator, a sum of 0.051 would be far above its null (P=0.002)."
+  },
+  {
+   "id": "C5",
+   "verdict": "confirmed",
+   "value": {
+    "eps_at_truth": 0.059,
+    "eps_min": 0.0306,
+    "boot_share_gt": [
+     0.982,
+     0.983
+    ]
+   },
+   "method": "work/c5.py: listlp.min_design_effect with [NoLiars(), NoFalseConfessions(), PrevalenceAtMost(.653), PrevalenceAtLeast(.653)] and without the prevalence pair, cross-checked by an own LP; engine (mirrored NO) coordinates; multinomial bootstrap B=1000, two seeds.",
+   "note": "98.2% and 98.3% vs claimed 98.5% (MC s.e. ~0.4 pts). The 1st-1.5th percentile of the difference is 0, so about 1.5-2% of resamples put the truth inside the eps_min-optimal set."
+  }
+ ]
+}

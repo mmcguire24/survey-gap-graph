@@ -1,0 +1,117 @@
+[
+ {
+  "id": "F2T-A",
+  "title": "Subgroup prevalence, subgroup contrasts and the trait as a predictor under a population-level design-effect budget: the eps/s law",
+  "angle": "F2 estimand transfer (prevalence -> subgroup prevalence, OLS interaction, trait as predictor)",
+  "tag": "extend",
+  "leads": [
+   "F2|estimand|LD.standard|LQ.subgroup_prevalence",
+   "F2|estimand|LD.standard|LQ.trait_as_predictor|control_model=none",
+   "F1|LQ.subgroup_prevalence|design_effect+response_error"
+  ],
+  "builds_on": [
+   "le-W2092564267 (Blair and Imai 2012, subgroup ML)",
+   "round1 econ-imports EI2 (cell LPs coupled by population budgets, for pooled pi)",
+   "round1 estimands EST2 (group-specific misreporting)"
+  ],
+  "statement": "Pooled diagnostics, pooled validation and pooled sensitivity analyses speak to a design-effect share eps of the whole sample. A subgroup estimate, an OLS-interaction contrast or a trait-as-predictor quantity (Imai, Park and Greene 2015) needs the share inside the cell. Under a population budget the sharp bound for cell g equals the single-list bound at eps_g = (eps - sum_{h != g} s_h eps_min_h) / s_g (verified to 5 decimals on KCG97 race/affirm by south at eps 0.03, 0.05, 0.08). So an eps calibrated on the pooled sample must be divided by the cell share before it is used for a cell.",
+  "formal": "Cells g with known shares s_g; engine types (y0,y1,z,w) per cell, no false confessions. Local: P(y1!=y0|g)<=eps, P(w=1|z=1,g)<=delta. Global: sum_g s_g P(y1!=y0|g)<=eps, sum_g s_g P(z=1,w=1|g)<=delta sum_g s_g P(z=1|g). Estimands pi_g, pi_a-pi_b, P(G=1|Z=1)-P(G=1|Z=0) (frontier of the projected (pi_0,pi_1) polytope).",
+  "test": "scripts/a_subgroups.py: London 2017 turnout list with validated truth by cell (bayeslist CRAN data, Kuhn and Vivyan 2021), KCG97_1/2 by south (CRAN list), population simulation with deflation inside a small cell (DGP satisfies neither local eps nor any link).",
+  "numbers": {
+   "formula_check": "global cell bound == single-list bound at (eps - s_h eps_min_h)/s_g, 12 of 12 cases",
+   "sim_s0.12": "25% of a 12% cell deflate; pooled eps 0.029. Local eps 0.029: small-cell bound [0.101, 0.175] excludes truth 0.30; global [0.014, 0.816] covers. DiM contrast -0.090 vs true +0.15. Local eps 0.05 still excludes truth [0.058, 0.259]",
+   "london_pooled": "validated n=2529: truth 0.135, DiM 0.146, design effect needed to reach truth 0.003",
+   "london_age_cells": "design effect needed to reach the cell truth 0.004 to 0.077 (18-24: DiM -0.029 vs truth 0.235, bias SE 0.155); local eps 0.02 misses truth in 50-64 and is refuted in 18-24, global eps 0.02 covers all 5 cells; equal-bias test p = 0.38 (heterogeneity consistent with noise)",
+   "kcg97_south_contrast_sign_breakdown": "race: 0.056 local vs 0.050 global (eps_min 0.020 local / 0.017 global); affirm: 0.076 vs 0.058",
+   "london_satisficers_predictor": "P(satisficer|nonvoter)-P(satisficer|voter): eps 0.02 local [-0.006, 0.327], global [-0.025, 0.493]"
+  },
+  "known_check": "Hatz and Randahl 2024 (arXiv 2409.17195): subgroup polarity differences bias estimators and the diagnostic test, by simulation, no bounds. EI2 (round 1) couples cell LPs by population budgets but targets pooled pi. EST2 (round 1) group-specific vs common misreporting for contrasts. Blair and Imai 2012 subgroup ML assumes no design effect in every cell. Not found in a short search: the sharp subgroup bound under a population budget, or the warning that pooled-calibrated eps scales as 1/s for cells.",
+  "paper_claim": "Robustness numbers reported for a pooled list do not transfer to its subgroups or covariate effects: under the same population budget the cell bound is the pooled bound at eps/s, so a 10% subgroup needs a 10 times smaller design effect for the same claim.",
+  "risk": "The result is close to obvious once stated; the stakes are in practice (OLS interaction and subgroup ML are common). Real-data evidence of concentrated design effects is noise-limited (London cells n=170 to 700).",
+  "verdict": "survives (modest, practical)"
+ },
+ {
+  "id": "F2T-B",
+  "title": "Joint sharp set from a list and a direct question asked of everyone (Kuhn and Vivyan's open question), on validated data",
+  "angle": "F2 design transfer (standard list -> list combined with direct question)",
+  "tag": "fill",
+  "leads": [
+   "F4|LA.dq_list_consistency",
+   "F2|design|LD.paired_direct|LQ.prevalence"
+  ],
+  "builds_on": [
+   "le-W3156234285 Q1 (Kuhn and Vivyan 2021)",
+   "Aronow, Coppock, Crawford and Green 2015",
+   "round1 estimands EST3 (simulation only)"
+  ],
+  "statement": "Types (y0,y1,z,w,d) with the joint (DQ answer, count) table in each arm. With a one-sided DQ, two-sided list misreporting capped at lam and a design effect eps, the sharp set is almost exactly the intersection [max(P(admit), L_list), U_list]: the DQ buys the lower bound, the list the upper bound. Joint data add little beyond the intersection on real data. Aronow et al.'s extra assumption (admitters answer the list truthfully, no design effect among them) is refuted at the plug-in in London (both samples) and Mexico, but not significantly.",
+  "formal": "Control: P(d, y0); treated: P(d, y1 + z XOR w); d=1 => z=1; P(w=1) <= lam (or liars only); P(y1!=y0) <= eps; optional d=1 => w=0, y1=y0. P(y|d,arm) reweighted to the pooled P(d).",
+  "test": "scripts/b_direct.py: London 2017 (truth 0.135 in the validated sample; DQ = post-election panel question in both arms), mexico 2012 (vote buying), simulation where list misreporting and the design effect sit only among DQ deniers.",
+  "numbers": {
+   "london_validated_eps0.02_lam0.07": "list only [0.013, 0.291]; intersection with DQ [0.092, 0.291]; joint [0.092, 0.290]; truth 0.135 covered",
+   "london_validated_eps0.05_liars0.1": "list [0.033, 0.441]; intersection [0.092, 0.441]; joint [0.103, 0.440]",
+   "london_all_eps0_lam0.07": "list [0.109, 0.249]; intersection [0.124, 0.249]; joint [0.158, 0.249] (27% narrower than intersection)",
+   "aronow_placebo": "admitters' DiM (should be 1): London validated 0.84 (boot SE 0.13), London all 0.80 (0.10), Mexico 0.67 (0.27)",
+   "combined_estimator_vs_truth": "London validated: combined 0.156, list DiM 0.141, truth 0.135",
+   "dq_onesidedness_vs_validation": "7.9% of DQ admitters validate as voters; 31.6% of validated nonvoters deny",
+   "sim": "list alone at eps=lam=0 gives 0.161 (truth 0.20) and is not refuted; the joint table refutes it",
+   "detection_gain_real": "eps_min joint minus list-only: London validated +0.004 (boot SD 0.004), Mexico +0.005 (0.005)"
+  },
+  "known_check": "Aronow et al. 2015 (combined estimator, placebo test; point identification). Eady 2017 Political Analysis (parametric joint model of list and DQ misreporting). Kuhn and Vivyan 2021 pose the sharp-bound question and use the same London data with partition validation. Blair, Imai and Lyall 2014 (list + endorsement). Not found in a short search: sharp nonparametric bounds from the joint table.",
+  "paper_claim": "With a direct question to everyone, the sharp prevalence set under two-sided list misreporting is [P(admit), list upper bound] up to a small joint gain; the combined point estimator's extra assumption is the only thing that buys point identification and it is not supported in three real datasets.",
+  "risk": "Validation of turnout has its own error (the 7.9% false admissions may be record errors). Plug-in only; the admitters' placebo is noisy.",
+  "verdict": "survives as an answer to an open question; the gain is modest"
+ },
+ {
+  "id": "F2T-C",
+  "title": "Outer randomized treatment effect on the trait: minimum robustly signed effect when misreporting may differ across arms",
+  "angle": "F2 estimand transfer (prevalence -> effect of an outer treatment)",
+  "tag": "fill",
+  "leads": [
+   "F2|estimand|LD.standard|LQ.treatment_effect|control_model=none"
+  ],
+  "builds_on": [
+   "round1 estimands EST2 (differential misreporting governs contrasts)"
+  ],
+  "statement": "If design effect and lying may differ across outer arms (each arm its own eps, delta), the treatment-effect set is [L1 - U0, U1 - L0], and on real lists the smallest effect whose sign is identified is about 6 eps (no liars). A global budget across two equal arms changes this little (median +0.00 to +0.01). Below that size the effect is identified only by assuming common misreporting across arms (EST2's kappa).",
+  "formal": "Arm 0 = a real list; arm 1 = same population with a share tau of non-holders turned holders (Blair-Imai non-holder shares). Smallest tau with L1 - U0 > 0, per-arm or global (eps0 + eps1 = 2 eps).",
+  "test": "scripts/c_outer_treatment.py on 27 real lists (those with eps_min <= 0.02).",
+  "numbers": {
+   "MRSE_median_per_arm": "eps 0.01: 0.060; eps 0.02: 0.120; eps 0.02 delta 0.1: 0.162; eps 0.05 delta 0.1: 0.352",
+   "MRSE_median_global": "0.060; 0.120; 0.168; 0.360",
+   "range_eps0.02_delta0": "[0.055, 0.160]"
+  },
+  "known_check": "EST2 (round 1) covers contrasts across independent groups with group-specific vs common misreporting; this adds the planning number across 27 lists. Not found in a short search for list experiments; the logic is standard partial identification of a difference.",
+  "paper_claim": "Outer-treatment effects on list outcomes smaller than about 6 times the allowed differential design effect are identified only by assuming misreporting does not respond to the treatment.",
+  "risk": "Mostly a restatement of EST2 plus a rule of thumb; arm-1 construction depends on Blair-Imai shares.",
+  "verdict": "weak (useful planning number, little new)"
+ },
+ {
+  "id": "F2T-D",
+  "title": "Double list with randomized order: carryover vs same-list design effects, what is identified and the pooled estimator's bias",
+  "angle": "F2 design transfer (standard list -> double list)",
+  "tag": "extend",
+  "leads": [
+   "F2|design|LD.double_list|LQ.prevalence"
+  ],
+  "builds_on": [
+   "le-W4386833686 R1 (DiD carryover test)",
+   "le-W4407558319",
+   "round1 designs DES2"
+  ],
+  "statement": "Order-aware LP with clean, carrying and exposed answers for each list. With carryover unrestricted the double list's sharp set equals the single list's in all six DGPs: the second list adds nothing. The standard 'no carryover' assumption is refuted by population data whenever carryover exists (this is what the DiD test detects). The DiD statistic equals the carryover effect and is exactly 0 under a same-list design effect, so passing it says nothing about the same-list effect. Pooled estimator bias (mean shifts) = same-list effect - carryover/2, same for fixed and randomized order: it halves the bias under topic deflation, equals one list's bias under a same-list effect, and adds bias under pure carryover. Only a link (carryover reproduces the same-list effect, rho) narrows the set, and the link fails silently.",
+  "formal": "Types (a0,a1,ax,b0,b1,bx,z,wA,wB), J=3; 4 arms observing joint pairs; P(x1!=x0)<=eps, P(xx!=x0)<=kc, P(xx!=x1)<=rho, liar cap per list.",
+  "test": "scripts/d_double_list.py, population simulations: none, topic deflation 4%, same-list only 4%, carryover +/-4% only, correlated lists.",
+  "numbers": {
+   "liar-adjusted target": "0.285 (pi 0.30, 5% liars)",
+   "topic_deflation": "single DiM 0.249, pooled DL 0.267, DiD +0.036; DL free carryover [0.131, 0.444] = single; kc=0 refuted; rho=0 [0.285, 0.317]",
+   "same_list_only": "single 0.249, pooled 0.250, DiD 0.000; rho=0 [0.250, 0.277] excludes 0.30 (and 0.285)",
+   "carryover_inflation_only": "single 0.285 (unbiased), pooled 0.267, DiD -0.036",
+   "fixed_order": "pooled identical to randomized order in every scenario; fixed-order kc=0 narrows by 0 to 0.04"
+  },
+  "known_check": "le-W4386833686 (JEPS 2023, 'Assessing the validity of prevalence estimates in double list experiments') defines carryover design effects and proposes DiD and signed-rank tests; no bounds and no decomposition of the pooled bias (its appendix figure shows bias by simulation). Glynn 2013 and Droitcour et al. 1991 assume no carryover. DES2 (round 1) did fixed-order DL under eps/kappa. Not found in a short search: the sharp-set equivalence with one list and the bias decomposition.",
+  "paper_claim": "A double list is no more robust than one list to a same-list design effect; it is more robust (half the bias) only when the effect persists into the next list, which is exactly when its carryover test fires.",
+  "risk": "No real double-list data (the public sets are on Harvard Dataverse, which this environment could not reach). Mean-shift decomposition assumes equal-size arms.",
+  "verdict": "weak (largely negative; partly known)"
+ }
+]

@@ -1,0 +1,68 @@
+{
+ "paper_id": "le-W2803663273",
+ "main_id": null,
+ "short": "Monte Carlo study of the optimal control/treatment split for the ML (EM) estimator in the Poisson item count technique at n = 200",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, read in full by list-reader",
+ "source_url": "https://czasopisma.uni.lodz.pl/foe/article/download/965/pdf",
+ "read_date": "2026-12-13",
+ "lists": [],
+ "results": [
+  {
+   "id": "R1",
+   "type": "simulation",
+   "text": "For total n = 200, lambda in {1.5, 2, 2.5}, pi in {0.05,...,0.40}, the RMSE-minimising treatment-group size of the EM ML estimator is about 105-122 (Table 1), above the 100-104 minimising the moment-estimator variance formula; a balanced split is not within the tolerance range for ML at Delta = 0.001, so slightly more of the sample should go to treatment",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.ml", "LX.dim"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Section 4, Tables 1 and 2, Figures 1-4"
+  },
+  {
+   "id": "R2",
+   "type": "simulation",
+   "text": "RMSE of the moment estimator is roughly symmetric in the treatment-group size, whereas for ML a too-small treatment group costs more than a too-small control group; RMSE is very large for extremely small n2 (ML) and for extremely small n2 or n1 (moments)",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.ml", "LX.dim"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Section 4, Figures 1-2"
+  },
+  {
+   "id": "R3",
+   "type": "design",
+   "text": "Allocation-interval criterion: the set of treatment sizes whose RMSE is within absolute Delta (or relative delta) of the optimum for every parameter pair, intersected over parameters; reported intervals e.g. ML [110,115] at Delta = 0.001 versus moments [94,109]",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.ml", "LX.dim"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Section 3 formulas (7)-(8), Table 2"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Asymptotic optimal allocation for the ML estimator from the observed-data Fisher information of the Poisson item count model (the paper names this as future work), and its approach to the n = 200 simulated optimum",
+   "relaxes": [],
+   "designs": ["LD.standard"],
+   "estimands": ["LQ.prevalence"],
+   "anchors": ["R1"],
+   "stakes": "A closed form would replace Monte Carlo grids and show whether the shift above 1:1 persists as n grows",
+   "known": "The paper states the asymptotic optimum is not derived; only moment-estimator optimum (Tian et al. 2014) is closed form"
+  }
+ ],
+ "notes": [
+  "[reader note] No list experiment is fielded; the paper is purely a simulation study, so lists is empty.",
+  "[reader note] The design is the Poisson item count technique of Tian et al. 2014 (control count X ~ Poisson(lambda), treatment adds Bernoulli(pi)); nearest LD.standard (profile proposal: LD.poisson_count, nearest LD.standard).",
+  "[reader note] The control model is Poisson with unbounded support, not beta-binomial, so no LA.control_* term fits (profile proposal: LA.control_poisson, nearest LA.control_betabinomial); the ML estimator is nearest LX.ml (profile proposal: LX.ml_poisson_em, nearest LX.ml). Control and sensitive count independent, no covariates.",
+  "[reader note] Equations (1)-(8) are lost in the text extraction; formulas were read from the surrounding prose. Appendix figures are not in the text file.",
+  "[reader note] Table 1 values taken as printed; the text says optimal ML sizes sit 'visibly above 100' while some entries (lambda=1.5, pi=0.05 interpolated 105) are near the balanced split."
+ ]
+}

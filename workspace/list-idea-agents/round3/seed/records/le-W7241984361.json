@@ -1,0 +1,150 @@
+{
+ "paper_id": "le-W7241984361",
+ "main_id": null,
+ "short": "Bayesian saturated (multinomial) and parsimonious (proportional-odds) models for single and double list experiments, with simulations and a double-list abortion application",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, read in full by list-reader",
+ "source_url": "https://doi.org/10.31235/osf.io/fh5k6_v1",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "prior abortion (Survey of Women, double list)",
+   "country": "USA (Maryland and Delaware)",
+   "year_fielded": "2016",
+   "design": "LD.double_list",
+   "features": {
+    "J": 3,
+    "control_correlation": "not_stated",
+    "allocation": "equal halves",
+    "sensitive_position": "not_stated",
+    "mode": "mixed",
+    "direct_question": "none",
+    "sample": "probability"
+   },
+   "n": {"control": null, "treatment": null, "total": 2747},
+   "estimators": ["LX.bayes"],
+   "estimands": ["LQ.prevalence", "LQ.subgroup_prevalence"],
+   "estimate": "Black women 0.39 (95% CI 0.34, 0.44) parsimonious; 0.40 (0.32, 0.48) saturated; 0.27 (0.18, 0.40) binomial. White vs Hispanic/Other difference 0.11 (0.05, 0.18) parsimonious; 0.04 (-0.07, 0.14) saturated. ELPD -4951.82 parsimonious, -4971.13 saturated, -5938.29 binomial",
+   "diagnostics": {
+    "LT.validation": "not_run"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "none",
+    "where": "Paper points to CRAN (bayeslist) and GitHub (Handcock and Jackson 2026) for code and 'available data'; no archive DOI named"
+   }
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "estimator",
+   "text": "Bayesian saturated model: separate multinomial count distributions per arm, prevalence as the difference in expected counts, with priors; Bayesian analogue of difference in means with no parametric control-count assumption, allowing tau outside [0,1]",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.bayes"],
+   "estimands": ["LQ.prevalence", "LQ.subgroup_prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Section 3.3"
+  },
+  {
+   "id": "R2",
+   "type": "estimator",
+   "text": "Bayesian parsimonious model: proportional-odds (multinomial) model for the control count with logistic model for the sensitive item, control count independent of sensitive status given X; does not require independent control items; survey-weighted poststratified prevalence",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.bayes"],
+   "estimands": ["LQ.prevalence", "LQ.subgroup_prevalence", "LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.sensitive_logit", "LA.iid_sampling"],
+   "relaxes": [
+    {"drop": "LA.control_binomial_mean", "to": null, "relative_to": "Imai 2011 / Blair and Imai 2012 ML estimator and Lu and Traunmuller bayeslist (binomial or beta-binomial control counts)"},
+    {"drop": "LA.control_items_independent", "to": null, "relative_to": "Imai 2011 / Blair and Imai 2012 ML estimator"}
+   ],
+   "diagnostics": [],
+   "status": "asserted",
+   "where": "Sections 3.3-3.5, 3.8"
+  },
+  {
+   "id": "R3",
+   "type": "estimator",
+   "text": "Extension of both Bayesian models to the double list design: product likelihood of the two list counts (conditionally independent given covariates), average of the two list-specific prevalences per posterior draw",
+   "designs": ["LD.double_list"],
+   "estimators": ["LX.bayes"],
+   "estimands": ["LQ.prevalence", "LQ.subgroup_prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.sensitive_logit"],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Section 3.7"
+  },
+  {
+   "id": "R4",
+   "type": "simulation",
+   "text": "Single list, 20 scenarios (J 2-4, incidence 0.05-0.5, 200 samples of 1000): saturated and parsimonious models have negligible bias and coverage mostly 0.92-0.99, while binomial ML and Bayesian binomial are biased with coverage near 0 in many scenarios (a-n); parsimonious has lowest RMSE in the scenarios based on real control distributions (e-l); binomial does well with four independent items (q-t) and scenario p",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.bayes", "LX.ml"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Section 4.2.1, Tables 1, 3, 4, Figure 1"
+  },
+  {
+   "id": "R5",
+   "type": "simulation",
+   "text": "Double list, 4 scenarios (J=3, incidence 0.05-0.5, control distributions from Survey of Women): binomial model biased with coverage 0.00-0.01; saturated and parsimonious near nominal (parsimonious 0.85 at incidence 0.05); parsimonious lowest RMSE",
+   "designs": ["LD.double_list"],
+   "estimators": ["LX.bayes"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Section 4.2.2, Tables 2, 6, 7, Figure 2"
+  },
+  {
+   "id": "R6",
+   "type": "meta",
+   "text": "ELPD (LOO) can be computed for list data and is far lower for the binomial model than for saturated or parsimonious when the binomial is biased, but is not sufficient to select an estimator (scenario p: binomial worse ELPD yet lower RMSE 0.03 vs 0.05)",
+   "designs": ["LD.standard", "LD.double_list"],
+   "estimators": ["LX.bayes"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Section 4.2, Tables 5 and 8, Section 6"
+  },
+  {
+   "id": "R7",
+   "type": "empirical",
+   "text": "Survey of Women reanalysis: parsimonious model fits best by ELPD; Hispanic/Other vs non-Hispanic White difference is detectable (0.11, CI 0.05 to 0.18) under parsimonious but not saturated (0.04, CI -0.07 to 0.14); binomial gives about 0.27 for Black women versus about 0.40 for the others",
+   "designs": ["LD.double_list"],
+   "estimators": ["LX.bayes"],
+   "estimands": ["LQ.subgroup_prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.sensitive_logit"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 5, Table 9, Figure 3"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Bias of the parsimonious model when control count depends on sensitive status (conditional independence of C and S given X fails), where the psi_0, psi_1 unrestricted model is identified only through functional form",
+   "relaxes": ["LA.control_items_independent"],
+   "designs": ["LD.standard"],
+   "estimands": ["LQ.prevalence"],
+   "anchors": ["R2", "R4"],
+   "stakes": "The parsimonious model's efficiency gain over difference in means rests on C independent of S given X; the paper formulates the dependent version but simulates only the independent case",
+   "known": "Section 3.3 gives the general likelihood (eq. 4) but identification of psi_0, psi_1 is not analysed and simulations use only the restricted model"
+  }
+ ],
+ "notes": [
+  "[reader note] Section 3 mentions identifiability of parameters in the introduction but no proof or proposition appears in the text; R1-R3 are therefore asserted.",
+  "[reader note] Number of control items J=3 and equal-half allocation for the Survey of Women list are inferred from the simulation scenarios based on it and Section 3.7, not stated for the application; mode listed as mixed from 'multimode survey'.",
+  "[reader note] Arm sizes for the application not printed; total 2747 women with complete list data and weights.",
+  "[reader note] Data: code and 'available data' on CRAN and GitHub, no archive DOI; public set false.",
+  "[reader note] Paper states design-effect test exists but reports no diagnostics for the application. (profile proposal: LX.bayes_multinomial, nearest LX.bayes)"
+ ]
+}

@@ -1,0 +1,193 @@
+{
+  "paper_id": "le-W4363676797",
+  "main_id": null,
+  "short": "Using known population means of some non-key items to cut variance, and the control arm, in single and double lists under general probability sampling",
+  "depth": "full",
+  "kind": "methods",
+  "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by list-reader",
+  "source_url": "https://doi.org/10.1007/s40300-023-00240-9",
+  "read_date": "2026-12-13",
+  "lists": [],
+  "results": [
+    {
+      "id": "R1",
+      "type": "estimator",
+      "text": "Horvitz-Thompson difference-in-means estimator of prevalence for the single and double list under general probability sampling, with its design variance and unbiased variance estimator (covariance term for the double list in Appendix 1)",
+      "designs": [
+        "LD.standard",
+        "LD.double_list"
+      ],
+      "estimators": [
+        "LX.dim_weighted",
+        "LX.double_pooled"
+      ],
+      "estimands": [
+        "LQ.prevalence"
+      ],
+      "assumes": [
+        "LA.randomization",
+        "LA.no_design_effect",
+        "LA.no_liars",
+        "LA.known_design"
+      ],
+      "relaxes": [
+        {
+          "drop": "LA.iid_sampling",
+          "to": "LA.known_design",
+          "relative_to": "simple-random-sampling difference-in-means (Droitcour 1991; Tian et al.)"
+        }
+      ],
+      "status": "proven",
+      "where": "Section 2, Eqs. 3-11, Appendix 1"
+    },
+    {
+      "id": "R2",
+      "type": "estimator",
+      "text": "Modified list: when the population mean of the count of F1 of the G non-key items is known (register data), those items are dropped from the control list (E1=G-F1 remain) and the known mean is subtracted; unbiased estimator with variance V(z)+V(x[E1]), which falls as F1 approaches G; F1=G needs no control arm (single sample count technique, whole sample on the treatment list)",
+      "designs": [
+        "LD.standard"
+      ],
+      "estimators": [
+        "LX.auxiliary",
+        "LX.dim_weighted"
+      ],
+      "estimands": [
+        "LQ.prevalence"
+      ],
+      "assumes": [
+        "LA.randomization",
+        "LA.no_design_effect",
+        "LA.no_liars",
+        "LA.known_design",
+        "LA.auxiliary_known"
+      ],
+      "relaxes": [
+        {
+          "drop": "LA.iid_sampling",
+          "to": "LA.known_design",
+          "relative_to": "Petroczi et al. and Groenitz single sample count technique (SRS, independent non-key items)"
+        }
+      ],
+      "status": "proven",
+      "where": "Section 3, Eqs. 12-24"
+    },
+    {
+      "id": "R3",
+      "type": "estimator",
+      "text": "Double list combined with known non-key item means (F1, F2): average of the two modified estimates, with variance formula including a covariance term; a control sample is theoretically unneeded when F1 or F2 equals G, but the paper advises against giving one arm two long lists with the same key item",
+      "designs": [
+        "LD.double_list"
+      ],
+      "estimators": [
+        "LX.auxiliary",
+        "LX.double_pooled"
+      ],
+      "estimands": [
+        "LQ.prevalence"
+      ],
+      "assumes": [
+        "LA.randomization",
+        "LA.no_design_effect",
+        "LA.no_liars",
+        "LA.known_design",
+        "LA.auxiliary_known"
+      ],
+      "relaxes": [],
+      "status": "proven",
+      "where": "Section 3, Eqs. 25-27, Table 4"
+    },
+    {
+      "id": "R4",
+      "type": "simulation",
+      "text": "Numerical comparison under SRS on Shaw's imaginary population (G=5, p=0.479, n1=n2=500): relative variance reduction versus the original list is 49.2 percent for the plain double list, 72.7 percent for the single sample version with all five means known, and rises with every additional known mean (Table 5)",
+      "designs": [
+        "LD.standard",
+        "LD.double_list"
+      ],
+      "estimators": [
+        "LX.auxiliary",
+        "LX.double_pooled"
+      ],
+      "estimands": [
+        "LQ.prevalence"
+      ],
+      "assumes": [
+        "LA.randomization",
+        "LA.no_design_effect",
+        "LA.no_liars",
+        "LA.iid_sampling",
+        "LA.auxiliary_known"
+      ],
+      "relaxes": [],
+      "status": "simulated",
+      "where": "Section 4, Table 5, Appendix 2"
+    },
+    {
+      "id": "R5",
+      "type": "identification",
+      "text": "Threshold q0 for the probability q that a true holder denies the trait on the direct question, above which the list estimator has smaller variance than the direct estimator has MSE; q0 = 0.144 original list, 0.070 single sample with all means known (Table 6); derived in Appendix 3 under one-sided direct denial",
+      "designs": [
+        "LD.standard",
+        "LD.double_list"
+      ],
+      "estimators": [
+        "LX.dim_weighted"
+      ],
+      "estimands": [
+        "LQ.prevalence"
+      ],
+      "assumes": [
+        "LA.randomization",
+        "LA.no_design_effect",
+        "LA.no_liars",
+        "LA.iid_sampling",
+        "LA.dq_no_false_admission"
+      ],
+      "relaxes": [],
+      "status": "proven",
+      "where": "Section 4, Eq. 30, Table 6, Appendix 3"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "Regression-type estimator that uses the known mean of F1 non-key items as a control variate, with the control arm answering two separate lists (E1 and F1 items); variance gain when x[E1] and x(F1) are correlated",
+      "relaxes": [],
+      "designs": [
+        "LD.standard"
+      ],
+      "estimands": [
+        "LQ.prevalence"
+      ],
+      "anchors": [
+        "R2"
+      ],
+      "stakes": "R2 only subtracts the known mean; a regression adjustment could shrink the remaining x[E1] variance term when F1 is partial",
+      "known": "Paper names it as future research and states the idea only"
+    },
+    {
+      "id": "Q2",
+      "text": "Known-mean list estimators when concealing liars exist: bias and sharp bounds of R2 under ceiling and floor responses",
+      "relaxes": [
+        "LA.no_liars"
+      ],
+      "designs": [
+        "LD.standard"
+      ],
+      "estimands": [
+        "LQ.prevalence"
+      ],
+      "anchors": [
+        "R2"
+      ],
+      "stakes": "R5 credits the list with privacy protection but the variance results in R2 assume no liars; ceiling effect is flagged and left open",
+      "known": "Paper defers combination with ceiling/floor methods to future work"
+    }
+  ],
+  "notes": [
+    "[reader note] No list experiment is fielded; Section 4 draws SRS samples from Shaw's imaginary population, so lists is empty. Data are available on request only.",
+    "[reader note] Known-mean control items have no profile term; used LX.auxiliary and LA.auxiliary_known (profile proposal: LX.known_item_mean, nearest LX.auxiliary).",
+    "[reader note] Corpus flags LX.bayes and LD.paired_direct; the text has no Bayesian method and no paired direct question (direct estimator is only a theoretical comparator in R5).",
+    "[review] R2: dropping known-mean non-key items does not relax control-item independence; that relaxation removed, the general-sampling relaxation kept."
+  ]
+}

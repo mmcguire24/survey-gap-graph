@@ -1,0 +1,89 @@
+{
+ "refuter": "r2",
+ "work": "refute/r2/work (python3 -I, runstamp.Run into work/results)",
+ "known_answer_tests": [
+  {"test": "Blair-Imai 2012 shares: listlp.type_ranges(d, blair_imai()) == blair_imai_shares(d)", "lists": ["AALL1", "AALL2", "ACCG15_1"], "result": "pass (max abs err 1.4e-16)", "note": "KCG97_1, RIS16, AMJ14_1 first tried: BI LP infeasible there (negative identified cells), so the test was run on the first 3 of the 17 BI-feasible datasets", "script": "work/kat2.py, run 20261213T212438205902Z-5d169b56"},
+  {"test": "Li 2019 (engine li2019) vs hand formula", "lists": ["AALL1", "AALL2"], "result": "pass: lambda = 1 - q1[J+1]/q0[J] matches engine (0.3178, 0.4331); lower bound = difference in means; upper <= DiM/(1-lambda)", "script": "work/kat2.py, run 20261213T212438205902Z-5d169b56"},
+  {"test": "coding: RIS16 engine == hand-mirrored raw counts; DiM(RIS16)+DiM(RIS16_yes) = 1", "result": "pass (0.41841 + 0.58159 = 1.0000); b2lib.counts matches hand mirror", "script": "work/kat.py, run 20261213T212425729025Z-3aff7554"},
+  {"test": "Li 2019 on bounds/data/m15_summary.csv via bounds/validate.py", "result": "not run: m15_summary.csv and validate.py are absent from sandbox/bounds"},
+  {"test": "b2's port of R list::ict.test vs published Blair-Imai values", "result": "pass: KCG97_1 0.0443 (published ~0.044), RIS16 0.0030 (published 0.003); RIS16_yes gives the same 0.0030 on the mirrored side", "script": "work/kat.py, run 20261213T212425729025Z-3aff7554"}
+ ],
+ "ideas": [
+  {
+   "id": "B2-RI",
+   "verdict": "survives_cut",
+   "headlines": [
+    {
+     "text": "at least 3 of 1319 RIS16 respondents (0.23%) have a list effect outside {0,1}, 95% exact LCB; 0 in each of the other 30 datasets",
+     "implication_tested": "If the bound is a valid exact 95% LCB, then (a) an independent re-implementation gives the same value on every list; (b) the value is coding-invariant (RIS16 vs RIS16_yes); (c) at populations built on the RIS16 control shape with M true movers placed where a cell test is tight, P(LCB > M) <= 0.05.",
+     "test": "work/ri_checks.py (run 20261213T212644948198Z-ee45e922): linear-scan LCB on all 32 lists; 500 re-randomizations per population, M in {0,3,20,40}",
+     "verdict": "survives",
+     "reason": "Independent LCB agrees on all 32 lists (RIS16 3 deflation; RIS16_yes 3 inflation, as the mirror implies; 0 elsewhere, including non-first lists). Noncoverage 0.020/0.004/0/0 at M=0/3/20/40. The bound is very loose: with 40 true movers (3.0%, about the plug-in) its mean is 4.6, so 3 of 1319 is consistent with the plug-in 3.06%, and only its sign is comparable with the round-3 LCB. The NoLiars+NoFalseConfessions condition is not needed for the 'moved' reading, since tau outside {0,1} forces a control-item change whatever the sensitive answer.",
+     "corrected": null
+    },
+    {
+     "text": "exact Fisher cell test rejects 1 of 31 (RIS16 p=0.016); ict.test port rejects 2 of 31 (KCG97_1 0.044, RIS16 0.003); placebo FP 1.6%/1.3% exact vs 2.3%/2.4% ict.test over 620 splits",
+     "implication_tested": "If true, re-running the tests on listdata.datasets() and on b2's placebo design reproduces these counts and rates, and the ict port matches the published values.",
+     "test": "work/ri_checks.py and work/ri_power.py (run 20261213T212900976633Z-c55c4f18)",
+     "verdict": "survives",
+     "reason": "Reproduced exactly: exact rejects only RIS16 (0.0161); ict rejects KCG97_1 (0.0443) and RIS16 (0.0030); placebo 1.61%/1.29% exact vs 2.26%/2.42% ict.",
+     "corrected": null
+    },
+    {
+     "text": "exactness costs power: mean power 0.125 (exact Bonferroni) vs 0.173 (ict.test port) over 81 alternatives; max null rate 0.018 vs 0.052 over 36 null cells; LCB max noncoverage 0.026; min-p 0.131, max null 0.027",
+     "implication_tested": "(a) If the test is exact, its rejection rate is <= 0.05 at every point of the composite null, including points tight on more cells than b2's nulls. (b) If the power gap is the cost of exactness, then an asymptotic test with the same Bonferroni-over-cells structure should have about the ict.test power.",
+     "test": "(a) work/ri_checks.py: bounded null with holders exactly at Y0>=1 (tight on J+1 cells), RIS16 shape, N=1319, 2000 assignments. (b) b2's own run 20261213T202352080620Z-565031a0 (z-Bonferroni column) and work/ri_power.py reduced grid (RIS16 and KCG97_1 shapes, N 500/1000, A1/A3 at e 0.06/0.10, 1000 assignments)",
+     "verdict": "survives_cut",
+     "reason": "(a) Exactness holds, but 0.018 is not the maximum over the null: exact Bonferroni 0.0245 (MCSE 0.005) at the adversarial null, still < 0.05; ict port 0.054 there. (b) Most of the gap is not exactness. With the same Bonferroni structure, asymptotic z vs exact gives 0.142 vs 0.125 in b2's run (0.051 vs 0.041 on r2's grid). The rest (0.173 vs 0.142; 0.084 vs 0.051) comes from ict.test's GMS screening and chi-bar-squared combination.",
+     "corrected": "Exact Bonferroni costs 0.017 mean power against an asymptotic z-Bonferroni with the same structure (0.125 vs 0.142). The remaining gap to ict.test (0.173) is the combination rule, not exactness. Size is <= 0.05 over the composite null (0.0245 at an adversarial point tight on J+1 cells; 0.018 is the maximum over b2's 36 cells only)."
+    }
+   ],
+   "flip_numbers": [
+    {"statement": "Mean power on b2's 81 alternatives: exact Bonferroni 0.125, asymptotic z Bonferroni 0.142, ict.test port 0.173. Exactness accounts for 0.017 of the 0.048 gap.", "script": "b2/results/20261213T202352080620Z-565031a0/sim_ri.json summary.mean_power (bi_bonf vs exact_bonf vs bi_ict); reduced re-run refute/r2/work/ri_power.py", "expected": "0.125 / 0.142 / 0.173 (b2 run); about 0.041 / 0.051 / 0.084 on r2's reduced grid"},
+    {"statement": "Exact Bonferroni null rejection rate at the bounded null with holders exactly at Y0>=1 (RIS16 control shape, N=1319, n0=676, 2000 assignments)", "script": "refute/r2/work/ri_checks.py", "expected": "0.0245 (> 0.018, < 0.05)"}
+   ]
+  },
+  {
+   "id": "B2-AV",
+   "verdict": "survives_cut",
+   "headlines": [
+    {
+     "text": "E[min(T,N)] / fixed-n sample at the same power: median 0.53 (0.43-2.19; below 1 in 18 of 25 claim datasets)",
+     "implication_tested": "If anytime-valid monitoring of list experiments saves sample at equal power, then (a) the saving should hold at a pre-set design power (80%, 90%) and not only at the power that the e-process happens to reach at the fielded N with the observed effect as the truth; (b) it should hold against standard group-sequential designs at the same power.",
+     "test": "work/av_checks.py (run 20261213T212742424153Z-d05d05ab): b2's avlib E1, 400 sequences, horizon 3N, 25 claim datasets; cap = the 80th or 90th percentile of T; Brownian Pocock and O'Brien-Fleming designs, K=5 looks, one-sided 0.05",
+     "verdict": "refuted",
+     "reason": "The 0.53 reproduces (0.52), but it comes from the power level. 15 of 25 datasets have e-process power >= 0.99 at the fielded N (selected datasets, observed effect as truth), and there the fixed-n comparator is powered at 99.5% (ratio median 0.46); the other 10 have median 1.16. At equal 80% power the ratio is median 1.18 (1.02-1.40), 0 of 25 below 1, with a maximum sample of 2.05 times fixed n. At 90% it is 0.91. 5-look group-sequential designs at the same power do better: Pocock 0.78/0.67/0.43 and O'Brien-Fleming 0.80/0.73/0.55 at 80/90/99.5% power, with a maximum of 1.03-1.25 times fixed n.",
+     "corrected": "At 80% design power the anytime-valid existence e-process needs an expected 1.18 times the fixed-n sample (0 of 25 datasets below 1) and up to 2.05 times as a cap. Its apparent saving (0.53) appears only at about 99.5% power, where a 5-look Pocock design gets 0.43."
+    },
+    {
+     "text": "for 80% power without a horizon E1 needs a median 2.09x the fixed-n sample (1.77-2.28); power at fielded N 0.90 vs 0.98",
+     "implication_tested": "If true, re-simulating E1 gives an 80th-percentile stopping time of about 2x n80_fixed on the claim datasets.",
+     "test": "work/av_checks.py",
+     "verdict": "survives",
+     "reason": "Median cap_over_nfix at 80% = 2.05 (r2 seed) vs 2.09; consistent within Monte Carlo error.",
+     "corrected": null
+    },
+    {
+     "text": "checking a fixed-n z test every 50 respondents under tau=0 gives 24.4% FP on average (max 37.5%); E1 stays <= 4.25% (E2 3.25% at tau=0, 2.25% at tau=1)",
+     "implication_tested": "(a) If E1 and E2 are test supermartingales under the composite null, then rejection stays <= 0.05 at adversarial nulls and long horizons. (b) If the 24.4% is right, a Brownian approximation with K = N//50 looks gives about the same.",
+     "test": "work/av_checks.py: E1/E2 at tau=0 with a deterministic alternating 0,J sequence (T=3000, 2000 sequences); E2 at the bounded null tight on J+1 cells; E1 at tau=0 to horizon 3N; Brownian repeated-z per dataset",
+     "verdict": "survives_cut",
+     "reason": "Validity holds: E1 0.025 and E2 0.021 (alternating), E2 0.016 (bounded null), E1 0.026 at horizon 3N, all well under 0.05; the supermartingale argument checks (predictable means and bets, 1+lambda*phi >= 1-c). Peeking: Brownian 23.9% mean, 39.3% max, matching 24.4%/37.5%. Cut: the comparator is a misuse rather than a method at equal slack. A Pocock or O'Brien-Fleming design with the same looks also holds 5%, and the 24% is Armitage's textbook result. Minor: b2's null runs stop at horizon N, not 3N as search_bounds states.",
+     "corrected": "Keep the numbers. State that any calibrated sequential design (Pocock/OBF, alpha spending) also controls the rate at 5%, so this shows the cost of naive peeking, not an advantage of e-processes."
+    },
+    {
+     "text": "design-effect monitoring by e-process is weak: mean power at N 0.030 (E2) vs 0.122 (ict.test) and 0.070 (exact); RIS16 0.405 vs 0.868 and 0.662",
+     "implication_tested": "If true, re-running RIS16 at its observed distributions reproduces the ordering E2 < exact < ict.",
+     "test": "work/ri_power.py",
+     "verdict": "survives",
+     "reason": "RIS16 re-run: E2 0.415, ict 0.83, exact 0.64. A negative result at equal level.",
+     "corrected": null
+    }
+   ],
+   "flip_numbers": [
+    {"statement": "Median over the 25 claim datasets of E[min(T, q80(T))] / n_fixed(80% power) for b2's E1 (avlib, aGRAPA c=0.5, 400 sequences, horizon 3N, Bernoulli 1/2, observed arm distributions)", "script": "refute/r2/work/av_checks.py", "expected": "about 1.18 (range 1.02-1.40; 0 of 25 below 1)"},
+    {"statement": "Expected sample / fixed n for a one-sided 0.05 Pocock design with 5 equal looks at 99.5% power (Brownian approximation)", "script": "refute/r2/work/av_checks.py (gsd)", "expected": "about 0.43 (O'Brien-Fleming 0.55); at 80% power 0.78 (OBF 0.80)"}
+   ]
+  }
+ ]
+}

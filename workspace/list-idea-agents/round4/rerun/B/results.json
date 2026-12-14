@@ -1,0 +1,104 @@
+[
+ {
+  "id": "C11",
+  "value": "0 at J = 3, 4, 5 (control law uniform on 0..J; item correlation 1/3)",
+  "mc_error": null,
+  "confirmed": "yes",
+  "reason": "Exact: Beta(1,1)-binomial is uniform, every ratio q(y-1)/q(y) = 1 (computed by quadrature).",
+  "script": "round4/rerun/B/work/b1_claims.py, run work/results/20261214T072906781695Z-c27dc1dd"
+ },
+ {
+  "id": "C12",
+  "value": 0.3224,
+  "mc_error": null,
+  "confirmed": "yes",
+  "reason": "Convex program (concave excess variance over the ratio polytope) + bisection: 0.32243 = log t, t = -1+sqrt(5.667), law (.15,.207,.286,.207,.15); the overdispersion constraint is slack (same minimum without it).",
+  "script": "round4/rerun/B/work/b1_claims.py, run work/results/20261214T072906781695Z-c27dc1dd"
+ },
+ {
+  "id": "C13",
+  "value": {
+   "AALL1": 1.747,
+   "AMJ14_2": 1.26,
+   "BIL14": 1.387,
+   "FGMR16_2": 1.521,
+   "RTF10": 1.873
+  },
+  "mc_error": "sd of one 4000-draw run across 5 seeds: 0.001-0.0024",
+  "confirmed": "yes",
+  "reason": "One-sided 5th percentile of 4000 multinomial draws matches to rounding (RTF10 1.873 vs 1.88, ~3 sd but within rounding of a single run); 2.5th percentile is 1.73, 1.25, 1.37, 1.51, 1.85; all > 1 either way.",
+  "script": "round4/rerun/B/work/b1_claims.py, run work/results/20261214T072906781695Z-c27dc1dd"
+ },
+ {
+  "id": "C14",
+  "value": 0.9808,
+  "mc_error": null,
+  "confirmed": "yes",
+  "reason": "KL(point mass at 2 || mixture) = -log m(2) and m(2) <= max_p 6p^2(1-p)^2 = 6/16.",
+  "script": "round4/rerun/B/work/b1_claims.py, run work/results/20261214T072906781695Z-c27dc1dd"
+ },
+ {
+  "id": "C15",
+  "value": -0.05,
+  "mc_error": null,
+  "confirmed": "yes",
+  "reason": "Totals .3/.2/.375/.125 in both groups; recursion u(0,0) = .075 - .125 = -0.05; system has full rank 8 and the nonnegative-joint LP is infeasible.",
+  "script": "round4/rerun/B/work/b1_claims.py, run work/results/20261214T072906781695Z-c27dc1dd"
+ },
+ {
+  "id": "C16",
+  "value": "233 of 1303 (seed 20261214); rate 0.1749 +- 0.0034 of valid over 20000 draws; valid share 0.642 +- 0.003",
+  "mc_error": "rate SE 0.0034; valid share SE 0.0034",
+  "confirmed": "yes",
+  "reason": "Infeasible share 0.175 matches 233/1328 = 0.1755 (0.2 SE); exact counts are seed-dependent; claimed valid count 1328/2000 = 0.664 is 2.0 SE above my 0.642 (plausible seed or perturbation detail). Infeasible iff the lowered cell went negative (joint is unique).",
+  "script": "round4/rerun/B/work/b1_claims.py, run work/results/20261214T072906781695Z-c27dc1dd"
+ },
+ {
+  "id": "C17",
+  "value": "max abs recovery error 1.9e-15 at J = 2..5 (200 Dirichlet(1) laws each); holder-only reports: none in either arm",
+  "mc_error": null,
+  "confirmed": "yes",
+  "reason": "Stacked observation map has full rank 2J+2; neither merged arm alone identifies pi; the two arms together give the full treated-count law.",
+  "script": "round4/rerun/B/work/b3_claims.py, run work/results/20261214T073021060978Z-9a80af78"
+ },
+ {
+  "id": "C18",
+  "value": "median 1.320, range 1.051-1.563, ratio > 1 in 31 of 31",
+  "mc_error": "grid step 0.01 on allocations (no MC)",
+  "confirmed": "yes",
+  "reason": "Fisher-information efficient variance of pi, engine coordinates, s = 0.3 m; 50/50 count list baseline equals the DiM formula.",
+  "script": "round4/rerun/B/work/b3_claims.py, run work/results/20261214T073021060978Z-9a80af78"
+ },
+ {
+  "id": "C19",
+  "value": "2 of 18 (ACCG15_1, ACCG15_2); 18 of 31 have both LPs feasible",
+  "mc_error": null,
+  "confirmed": "yes",
+  "reason": "Plug-in LP (engine coordinates, no design effect, no liars, no false confessions) with exact equality constraints; top feasible 18, cyclic 29.",
+  "script": "round4/rerun/B/work/b3_claims.py, run work/results/20261214T073021060978Z-9a80af78"
+ },
+ {
+  "id": "C20",
+  "value": {
+   "K2_equal": 0.7286,
+   "K3_equal": 0.4665,
+   "AALL1_total": 0.743,
+   "KCG97_1_total": 0.745,
+   "MPY14_1_total": 0.75,
+   "per_item_A": {
+    "AALL1": 0.739,
+    "KCG97_1": 0.771,
+    "MPY14_1": 0.746
+   },
+   "per_item_B": {
+    "AALL2": 0.747,
+    "KCG97_2": 0.722,
+    "MPY14_2": 0.754
+   }
+  },
+  "mc_error": null,
+  "confirmed": "partly",
+  "reason": "Equal-variance values exact ((1+sqrtK)^2/2^(K+1)). Real 0.743/0.745/0.750 reproduce only as the ratio of total variance (both items, BI allocation minimising the total), not per item: per-item ratios are 0.722-0.771 (KCG97_1 item A 0.771).",
+  "script": "round4/rerun/B/work/b3_claims.py, run work/results/20261214T073021060978Z-9a80af78"
+ }
+]

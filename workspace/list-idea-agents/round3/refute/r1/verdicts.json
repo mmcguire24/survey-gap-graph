@@ -1,0 +1,113 @@
+{
+ "refuter": "r1",
+ "known_answer_tests": [
+  {
+   "name": "blair_imai type_ranges vs blair_imai_shares, 3 lists (AALL1, AALL2, ACCG15_1)",
+   "pass": true,
+   "detail": "max abs difference 1.4e-16; refute/r1/work/r1/kat.py, run 20261213T191148853257Z-5f8f7871"
+  },
+  {
+   "name": "li2019 vs hand formula, 2 lists (AALL1, AALL2)",
+   "pass": true,
+   "detail": "hand: lower = sum_y T(y), T(y) = F0(y)-F1(y); N(y) = F1(y)-F0(y-1); lambda = N(J)/(N(J)+T(J)); upper = sum_y T(y) + min(N(y), T(y) lambda/(1-lambda)). AALL1 engine [0.36313, 0.53232], lambda 0.31783 = hand; AALL2 [0.22286, 0.39314], lambda 0.43313 = hand (agree to 1e-15)"
+  },
+  {
+   "name": "coding: RIS16 and RIS16_yes differences in means sum to 1 (engine coordinates)",
+   "pass": true,
+   "detail": "0.41841 + 0.58159 = 1.0000; RIS16 is 'no'-coded and its engine q0 equals the hand-mirrored raw counts"
+  },
+  {
+   "name": "Li 2019 bounds on bounds/data/m15_summary.csv (bounds/validate.py)",
+   "pass": null,
+   "detail": "skipped: m15_summary.csv and validate.py are not in the sandbox; replaced by the hand-formula test above"
+  }
+ ],
+ "ideas": [
+  {
+   "id": "A1-VPICT",
+   "verdict": "survives_cut",
+   "headlines": [
+    {
+     "text": "theta sharp set without count-item independence = [theta P(X=0|noncomplier), 1]; [0.041, 1.000] at the paper design; closed form = LP in 648 of 648",
+     "implication_tested": "If true, an LP written independently (shares divided by pi, U allowed to depend on X, different variable layout) gives [D(0)/pi, 1 - D(K+1)/pi] on DGPs outside their grid, and theta always lies inside; and theta e^-2 = 0.0406 at theta 0.3, Poisson(2).",
+     "test": "Re-derived (ii) by hand (C(0)=D(0), B(K)=D(K+1), interior splits free). Re-ran a1/vpict_id.py in a copy: 648 of 648, identical output. Own LP on 400 random DGPs (K 2-8, p in {0.1..0.9}, separate complier and noncomplier X laws): 0 of 400 disagree, max error 1.1e-14. refute/r1/work/r1/vpict_refute.py run 20261213T191537121592Z-6633c3ce.",
+     "verdict": "survives",
+     "reason": "closed form proved and reproduced by an independent LP on DGPs the idea did not use",
+     "corrected": null
+    },
+    {
+     "text": "theta = 0.3 interval [0.245, 0.372] at TV kappa 0.01 ... [0.041, 0.795] at 0.10",
+     "implication_tested": "If true, an independent L1-constrained LP gives the same endpoints, they do not move when holders' count support is extended beyond the observed range, and they do not depend on pi.",
+     "test": "Own LP (TV written on pmfs, holders' support extended by 0 and by 10 cells): kappa 0.01 [0.2450, 0.3716], 0.02 [0.2042, 0.4316], 0.05 [0.1071, 0.5869], 0.10 [0.0406, 0.7947]; theta 0.4 at 0.01 [0.3434, 0.4699]; identical with extension 10. pi independence follows from scaling (all constraints homogeneous in pi).",
+     "verdict": "survives",
+     "reason": "reproduced by an independent LP; robust to the support truncation",
+     "corrected": null
+    },
+    {
+     "text": "Poisson shape supplies 40% to 67% of the Fisher information on theta; n for 80% power 6,550 vs 12,962 (pi 0.2), 1,691 vs 4,430 (pi 0.4)",
+     "implication_tested": "If true, (a) the share is stable as the free-pmf support K grows; (b) the sample-size multiplier is 1/(1-share) across the stated range; (c) the power n does not hinge on which variance is plugged in; (d) at the paper's own power setting it is comparable to the paper's 5000.",
+     "test": "Share stable to 4 decimals for K = 10..18 (0.399-0.672). But 1/(1-share) ranges 1.66 to 3.05 (3.05 at pi 0.4, theta 0.4: 3,740 vs 1,227), while the statement says 1.6 to 2.6. The n uses the variance at the alternative only; using the null (theta=0) variance for the critical value, n = 6,664 (pi 0.2, theta 0.3), 1,436 (pi 0.4, theta 0.3), 890 vs 1,227 (pi 0.4, theta 0.4). The paper's power study did state its setting (pi 0.2, p 0.2, lambda 2, theta 0.3; LRT with chi-bar-square mixture; text says about 5000), contrary to the comparator field.",
+     "verdict": "cut",
+     "reason": "headline numbers reproduce but the stated multiplier range is inconsistent with the share range, and n is an asymptotic Wald approximation at the alternative variance (up to 27% off with the null variance)",
+     "corrected": "Poisson shape supplies 40% to 67% of the asymptotic Fisher information on theta (pi 0.05 to 0.4, theta 0.3 to 0.4), so a free count-item law needs 1.7 to 3.0 times the sample; asymptotic one-sided 5% / 80% power n (normal approximation, alternative variance) at theta 0.3: 6,550 vs 12,962 at pi 0.2 (the paper's simulated setting, where its LRT simulation suggests about 5000), 1,691 vs 4,430 at pi 0.4."
+    },
+    {
+     "text": "Table 3: Poisson MLE reproduced; randomization-only prevalence 0.013 (bootstrap -0.58 to 0.63); counts violate the model at plug-in (L1 misfit 0.083), so the printed theta comes from the Poisson shape",
+     "implication_tested": "If 'the counts violate the model' is evidence, a misfit of 0.083 is rare when data are drawn from the fitted model at n = 195/187; if 'the printed theta comes from the Poisson shape', the same data without the Poisson form (independence kept) do not pin theta near 0.404.",
+     "test": "Table 3 alignment checked against the paper: the other reading of the ambiguous cells gives MLE (0.362, 0.314, 2.031), a1's gives (0.190, 0.407, 2.078), so a1's is right. Parametric bootstrap (B=200) under the fitted Poisson VPICT model with a1's own min_misfit LP: misfit >= 0.083 in 22.5% of draws (median 0.041, 95th pct 0.129). Poisson vs free-pmf LR = 5.1. Constrained semiparametric MLE (X independent of (Z,U), free pmf on 0..8): pi 0.170, theta 0.509; profile negative log-likelihood over theta in {0,...,1} varies by 0.13 only (flat). Moment pi 0.013 re-computed from means 2.841 and 2.348.",
+     "verdict": "cut",
+     "reason": "the plug-in misfit is ordinary sampling noise (about 1 in 4 draws from the fitted model is worse), so it is not evidence of a model violation; the conclusion about theta holds for another reason (flat semiparametric profile)",
+     "corrected": "On Table 3 (p = 0.75) the Poisson MLE is reproduced (0.190, 0.407, 2.078 vs printed 0.193, 0.404, 2.077). The randomization-only moment prevalence is 0.013 (bootstrap 95% -0.58 to 0.63), uninformative. The plug-in L1 misfit 0.083 is within sampling noise (exceeded in about 22% of parametric-bootstrap samples). Dropping the Poisson form but keeping independence, the profile likelihood of theta is flat on [0, 1] (log-likelihood range 0.13; MLE pi 0.17), so the printed theta = 0.404 is carried by the Poisson shape, while a prevalence near 0.17-0.19 is not."
+    }
+   ],
+   "flip_numbers": [
+    {
+     "claim": "Sample-size multiplier for dropping the Poisson form reaches 3.05 (pi 0.4, theta 0.4), outside the statement's 1.6-2.6",
+     "script": "refute/r1/work/a1/vpict_id.py (a1's own script, unchanged copy) -> paper_design row pi=0.4, theta=0.4: n_power80_semipar / n_power80_poisson",
+     "expected": "3740 / 1227 = 3.05 (also 1/(1-0.672))"
+    },
+    {
+     "claim": "Share of parametric-bootstrap samples from the fitted Poisson VPICT model (n1=195, n2=187, p=0.75) whose min L1 misfit is >= 0.083",
+     "script": "refute/r1/work/r1/vpict_refute.py, run 20261213T191537121592Z-6633c3ce, misfit_parametric_bootstrap.share_ge_0083",
+     "expected": "about 0.22 (B=200, Monte Carlo SE about 0.03); a value below 0.05 would restore the 'violates the model' wording"
+    },
+    {
+     "claim": "Semiparametric (free count pmf, X independent of (Z,U)) profile negative log-likelihood of theta on Table 3 is flat over theta in [0,1]",
+     "script": "refute/r1/work/r1/vpict_refute.py, run 20261213T191537121592Z-6633c3ce, table3.semipar_mle.profile_theta",
+     "expected": "nll 678.53 (theta 0), 678.45 (0.2), 678.40 (0.4), 678.40 (0.6), 678.40 (0.8), 678.41 (1.0); range 0.135"
+    }
+   ]
+  },
+  {
+   "id": "A1-FACT",
+   "verdict": "survives",
+   "headlines": [
+    {
+     "text": "factorial: sharp width of P(Z_A=Z_B=1) is 0 and the closed form reproduces the joint table in 675 of 675",
+     "implication_tested": "If true, the inclusion-exclusion identity holds for any joint table (not only the coupling family) and an LP written independently gives width 0.",
+     "test": "Proof re-derived (F_CC - F_TC = P(Y_A=a, Z_A=1, Y_B<=b), etc.; product DiD = E[Z_A Z_B]). 200 random Dirichlet joint tables with J_A, J_B in 1..4: 0 failures (max error 3.8e-16); own LP width <= 3.5e-7. Re-run of a1/factorial_id.py: 675 of 675, identical. refute/r1/work/r1/fact_refute.py run 20261213T192053086832Z-1e050ba7.",
+     "verdict": "survives",
+     "reason": "an identity, checked on arbitrary tables and by an independent LP",
+     "corrected": null
+    },
+    {
+     "text": "median sharp widths S 0.159, O 0.163, M 0.134 (77%, 84%, 71% of Frechet); sign identified in 37, 62, 120 of 540 (F: 540)",
+     "implication_tested": "If true, an independent LP over the joint table (different encoding) reproduces the widths and sign counts on the same 675 DGPs, and the truth lies inside every interval.",
+     "test": "Own LP: widths 0.15927, 0.16271, 0.13443; ratios to Frechet 0.770, 0.837, 0.710; sign 37, 62, 120 of 540; Frechet median 0.2037. Split by coupling: the sign is identified only at r = +-1 (S 36 of 37, O 62 of 62, M 120 of 120); at r = +-0.5 the three designs sign 1, 0, 0 of 270.",
+     "verdict": "survives",
+     "reason": "reproduced exactly by an independent LP; the coupling dependence is already disclosed in scope (and the r split makes the non-factorial designs look worse, not better)",
+     "corrected": null
+    },
+    {
+     "text": "smallest cross-list spillover that loses the sign under factorial: median 0.0116 (0.0007 to 0.069), median 0.30 |cov|",
+     "implication_tested": "If true, an independently coded spillover LP gives the same minima on the 56 J=3 DGPs, and pi_A, pi_B stay identified under spillover (so the comparison point pi_A pi_B is fixed).",
+     "test": "Own encoding: median 0.011639, min 0.000686, max 0.069111, ratio median 0.296 (range 0.11 to 1.06); pi_A has zero-width range under the spillover budget in 56 of 56.",
+     "verdict": "survives",
+     "reason": "reproduced by an independent LP; the identification of pi_A under spillover, which the breakdown relies on, holds",
+     "corrected": null
+    }
+   ],
+   "flip_numbers": []
+  }
+ ]
+}

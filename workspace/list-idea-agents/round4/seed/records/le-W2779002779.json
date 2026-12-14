@@ -1,0 +1,72 @@
+{
+ "paper_id": "le-W2779002779",
+ "main_id": null,
+ "short": "Applies the Blair-Imai design-effect test and Imai's linear, NLS and ML regression estimators to List A of a Liberian double list experiment on lifetime abortion",
+ "depth": "full",
+ "kind": "applied",
+ "read_method": "full text extracted by script, read in full by list-reader",
+ "source_url": "https://pophealthmetrics.biomedcentral.com/track/pdf/10.1186/s12963-017-0157-x",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "lifetime history of abortion",
+   "country": "Liberia (Bomi and Montserrado counties)",
+   "year_fielded": "2013",
+   "design": "LD.standard",
+   "features": {
+    "J": 3,
+    "control_correlation": "not_stated",
+    "allocation": "1676 control / 1609 treatment",
+    "sensitive_position": "last",
+    "mode": "interviewer_face",
+    "direct_question": "none",
+    "sample": "probability"
+   },
+   "n": {"control": 1676, "treatment": 1609, "total": 3285},
+   "estimators": ["LX.dim", "LX.ols_interaction", "LX.nls", "LX.ml"],
+   "estimands": ["LQ.coefficients", "LQ.prevalence"],
+   "estimate": "Adjusted odds ratio for some/all high school vs no education 0.32 to 0.42 across four models; no clear age association; prevalence by model shown only in Fig. 2 (earlier paper cited: 32%, 95% CI 0.29 to 0.34)",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected"
+   },
+   "data": {"public": false, "doi": null, "form": "none", "where": "available from corresponding author on reasonable request; annotated R code in additional file 1"}
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "test",
+   "text": "Blair-Imai likelihood ratio test for no design effect on List A (J = 3) does not reject (p = 0.18); one of the treatment-minus-control differences in 'at least j' proportions is slightly negative (-0.009 at j = 1)",
+   "designs": ["LD.standard"],
+   "estimators": [],
+   "estimands": ["LQ.misreport_rate"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "diagnostics": ["LT.design_effect_test"],
+   "status": "empirical",
+   "where": "Results, Table 2"
+  },
+  {
+   "id": "R2",
+   "type": "empirical",
+   "text": "Four regression estimators (linear with interactions, NLS, constrained ML, unconstrained ML) give an inverse association between education and lifetime abortion, adjusted OR 0.32 to 0.42 for high school vs none; constrained ML most precise; LR test of constrained vs unconstrained ML rejects (p = 0.02)",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.ols_interaction", "LX.nls", "LX.ml"],
+   "estimands": ["LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.sensitive_logit", "LA.control_betabinomial"],
+   "relaxes": [],
+   "diagnostics": [],
+   "status": "empirical",
+   "where": "Results, Table 3, Fig. 2"
+  }
+ ],
+ "questions": [],
+ "notes": [
+  "[reader note] Applied paper: no new method. Only List A of the double list is analysed because the regression estimators are single-list; List B and the pooled double-list estimate are in the earlier paper (ref 6).",
+  "[reader note] Design tagged LD.standard because the analysed object is the single List A; fielded design was a double list (LD.double_list).",
+  "[reader note] n total 3285 is the Table 1 count (3291 consented; 79 dropped from regressions for missing age/education). Allocation and mode are inferred from text (enumerators read lists aloud); direct question not described here.",
+  "[reader note] Table 3 coefficient values and Fig. 2 prevalence estimates are not in the extracted text; the 'ever had an abortion' estimate from the four models is not recorded numerically.",
+  "[reader note] Paper states the design-effect test can miss offsetting positive and negative design effects and was run on the full sample only."
+ ]
+}

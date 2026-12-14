@@ -1,0 +1,278 @@
+{
+ "agent": "b3",
+ "round": "round4",
+ "mechanisms": [
+  "group testing / pooled testing (the list as a pool; OR, coarsened and additive channels)",
+  "information- and decision-theoretic limits; optimal experimental design (weighing designs, allocation)"
+ ],
+ "ideas": [
+  {
+   "id": "B3-1",
+   "title": "Which aggregation of a pool of answers identifies prevalence by randomization alone: exactly the channels with an additive potential, and every one of them fully reveals some holders; the group-test (OR), top-coded, cyclic and crosswise channels reveal nobody and pay with an identification gap of at least exp(-J*eps)",
+   "tag": "import",
+   "neutral_statement": "A respondent holds J innocuous yes/no answers and one sensitive yes/no answer. A survey design reports some deterministic function of these answers (their sum, whether any is yes, the sum capped or taken modulo a number, a weighted sum ...) for a random half, and a function of the innocuous answers alone for the other half. The innocuous answers may be associated with the sensitive one in any way. Question: which reporting functions let the share of sensitive-yes be recovered from the two halves' answer distributions, and what does any such function give away about individual respondents? And for functions that give nothing away, how wide is the unavoidable uncertainty about the share, in terms of how much they give away?",
+   "statement": "Model the list as a pool, as in group testing: the treated respondent reports R = g(X, Z) where X is the vector (or count) of control answers and Z the sensitive answer; the control arm reports g0(X). Under randomization, no design effect, no liars and no false confessions, with the joint law of (X, Z) unrestricted, prevalence is identified at every interior law if and only if 1{z=1} = a(g0(x)) + b(g(x,z)) for some functions a, b (an additive potential b that rises by exactly one when the sensitive item is added, at every control configuration). Any such channel has a report given only by holders: the holders at the control configurations that maximise b are fully revealed. So the count list, weighted sums and LISTIT-type controls all reveal someone, and no deterministic aggregation of bounded items escapes; only an unbounded control variable (Poisson ICT) or a randomizing device independent of the trait by construction (randomized response, crosswise with a birthday item) escapes, each by adding an assumption. Conversely, channels that reveal no holder are only partially identified. For coarsenings of the count, merging the treated report J+1 with any u <= J leaves the direction 1 on holder cells [u, J] unidentified, so the sharp width is at least (J-u+1)(min_y P(Y0=y,Z=1) + min_y P(Y0=y,Z=0)) over y in [u,J]; it equals P(Y0 = J) for the top merge and (J+1)(min s + min n) for the cyclic channel (count mod J+2, the list analogue of the crosswise model), and 1 - P(Y0 = 0) for the group-test OR channel. At laws where the control count is independent of the trait and every report has holder likelihood ratio at most e^eps, the width is at least exp(-J*eps) (proved for top-merge, cyclic and OR; adversarial search finds no counterexample among all coarsenings for J = 2, 3, 4). On the 31 datasets the price of revealing no ceiling holder by the cheapest contiguous coarsening is the control ceiling share, median 11.0 points of prevalence, against 4.3% of treated respondents the count list reveals; the group-test channel loses 87 points.",
+   "formal": "Setting: X in a finite set Xs, Z in {0,1}, P a law on Xs x {0,1} with all cells positive. Control arm observes the law of g0(X); treated arm the law of g(X,Z). Theorem 1 (identification <=> potential). pi = P(Z=1) is constant on every fibre of P -> (law g0(X), law g(X,Z)) near every interior P iff the indicator e(x,z) = z lies in the row space of the observation map, i.e. e = a o g0 + b o g. Proof: the observation map is linear in P; pi is linear; on the relative interior of the simplex a linear functional is fibre-constant iff it lies in the span of the observation rows (which contains the constant). Corollary (revelation). Subtracting the identity at (x,0) from (x,1): b(g(x,1)) - b(g(x,0)) = 1 for all x. Let x* maximise b(g(x,0)) over finite Xs and r* = g(x*,1). Then b(r*) = max_x b(g(x,0)) + 1 > b(g(x,0)) for every x, so r* is not a non-holder report and P(Z=1 | R=r*) = 1; holders with X = x* (positive mass at interior laws) are fully revealed. Symmetrically argmin reveals non-holders. Examples: sum (b = identity, reveals the ceiling); OR, top-coding at c <= J, parity/crosswise, cyclic: no potential, not identified. Theorem 2 (count coarsenings). Let blocks partition {0..J+1}; cells s_y = P(Y0=y,Z=1), n_y = P(Y0=y,Z=0). If J+1 shares a block with u <= J, the vector d with d(s_y) = +1, d(n_y) = -1 for y in [u,J] and 0 elsewhere leaves the control margin and every block mass unchanged (block of J+1 gains +1 from s_J and loses 1 from n_u; every other block nets to 0), and changes pi by J-u+1; hence the sharp width W >= (J-u+1)(min_{y in [u,J]} s_y + min_{y in [u,J]} n_y). Contiguous top merge {J, J+1}: W = P(Y0=J) exactly (s_0..s_{J-1} solved recursively, s_J free in [0, q0[J]]). Cyclic {0, J+1}: W = (J+1)(min_y s_y + min_y n_y). OR {1..J+1}: W = 1 - P(Y0=0). Privacy frontier at independent laws (s_y = pi m_y): top merge constraints m_{r-1} <= e^eps m_r (r <= J-1) and m_{J-1} <= (e^eps - 1) m_J sum to 1 <= m_J e^{J eps}, so W >= exp(-J eps), tight for geometric m; cyclic: W = (J+1) min m >= (J+1)/sum_{k=0}^{J} e^{k eps} >= exp(-J eps); OR: W = exp(-eps). Observational equivalence: the top merge is indistinguishable from 'every ceiling holder omits the item' (Blair-Imai ceiling liars with no design effect), so W = P(Y0=J) is also the slack of that bound.",
+   "headlines": [
+    {
+     "value": "5892 of 5892 identifying channels (control reports the item vector) and 3348 of 3348 (control reports the count) have a holder-only report; of the non-identified channels, 19156 have no holder-only report",
+     "estimand": "the implication 'pi identified by randomization alone => some report fully reveals a holder', over 65536 deterministic treated-report maps (x,z) in {0,1}^2 x {0,1} -> {0,1,2,3} (checked by a rank test: is the trait indicator in the row space of the observation map)",
+     "denominator": "none",
+     "comparator_at_equal_slack": "none: absolute value (exhaustive check of Theorem 1 and its corollary)",
+     "conditional_on": [
+      "randomization",
+      "NoDesignEffect",
+      "NoLiars",
+      "NoFalseConfessions",
+      "joint law of control answers and trait unrestricted"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "all 4^8 = 65536 maps, two control-report rules (item vector; count)",
+     "estimator": "identification",
+     "sampling": "population",
+     "sided": "n/a",
+     "scope": "65536 of 65536 channels for each control rule, J = 2 binary control items; plus five named channels at J = 3 (count, weighted 2z+y: identified and revealing; OR, top-coded, parity: neither)",
+     "closed_form_attempt": "Theorem 1 and the revelation corollary are proved in 'formal'; the enumeration is a check of the proof, not the evidence",
+     "source_reproduced": "n/a: no published number",
+     "script": "b3/scripts/channels.py, run results/20261213T202023174414Z-bcb34810 (partA_theorem_check.json)"
+    },
+    {
+     "value": "W >= exp(-J*eps): proved for top-merge, cyclic and OR channels; the adversarial minimum of log W + J*eps over control laws is -2e-16, -3e-16, -4e-16 at J = 2, 3, 4 (attained only at degenerate boundary laws)",
+     "estimand": "sharp identified width W of prevalence for coarsenings of the treated count with no holder-only report, against the largest holder log likelihood ratio eps over reports, at laws where the control count is independent of the trait (LP over joint cells)",
+     "denominator": "respondents",
+     "comparator_at_equal_slack": "the uncoarsened count list under the same assumptions: W = 0 but eps = infinity (holders at the ceiling fully revealed)",
+     "conditional_on": [
+      "randomization",
+      "NoDesignEffect",
+      "NoLiars",
+      "NoFalseConfessions",
+      "identification does not use independence of control count and trait; eps is evaluated at an independent law"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "every partition of {0..J+1} without the singleton {J+1} (10, 37, 151 partitions at J = 2, 3, 4); control law over the simplex (softmax, log-weights clipped at -20, Nelder-Mead from 6, 6, 3 random starts per partition); pi = 0.3",
+     "estimator": "identification",
+     "sampling": "population",
+     "sided": "one-sided",
+     "scope": "population search, J = 2, 3, 4; partitions 10 of 10, 37 of 37, 151 of 151; general coarsenings beyond the three proved channels remain a conjecture",
+     "closed_form_attempt": "closed-form proofs for top-merge, cyclic and OR in 'formal'; for general partitions only the kernel-direction lower bound is proved",
+     "source_reproduced": "n/a",
+     "script": "b3/scripts/channels.py, run results/20261213T202023174414Z-bcb34810 (frontier_search.json)"
+    },
+    {
+     "value": "price of revealing no ceiling holder (merge the two top treated cells) = control ceiling share: median 0.110, range 0.008-0.385 of respondents, against a median 0.043 (range 0.001-0.273) of treated respondents that the count list fully reveals",
+     "estimand": "sharp prevalence width under the top-merge coarsening, P(Y0 = J) in engine coordinates (the sensitive answer counted)",
+     "denominator": "respondents",
+     "comparator_at_equal_slack": "the same list as fielded under the same assumptions: width 0 with q1[J+1] revealed; the Blair-Imai ceiling-liar upper bound has the same slack (observationally equivalent)",
+     "conditional_on": [
+      "randomization",
+      "NoDesignEffect",
+      "NoLiars",
+      "NoFalseConfessions"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "n/a",
+     "estimator": "plug-in control-arm share; LP width checked against it",
+     "sampling": "point estimate",
+     "sided": "n/a",
+     "scope": "31 of 31 datasets (listdata.datasets()); LP width equals q0[J] in 18 of 18 datasets where the plug-in top-merge LP is feasible; per-dataset bootstrap percentile intervals in dataset_channels.json",
+     "closed_form_attempt": "W = P(Y0=J) proved (Theorem 2); the LP is a check",
+     "source_reproduced": "n/a",
+     "script": "b3/scripts/channels.py, run results/20261213T202023174414Z-bcb34810 (summary.json, partB_datasets.json, dataset_channels.json)"
+    },
+    {
+     "value": "group-test (OR) channel width median 0.87 (range 0.56-1.00); the cyclic (floor-ceiling merge) channel is the cheapest non-revealing coarsening in 9 of 31 datasets (KCG97: 0.054 at eps 3.35 vs top merge 0.385, closed form, at eps 0.68)",
+     "estimand": "sharp prevalence width of non-revealing count coarsenings on observed counts, and holder privacy eps at the independent law with the observed control distribution",
+     "denominator": "respondents",
+     "comparator_at_equal_slack": "top-merge coarsening of the same list under the same assumptions",
+     "conditional_on": [
+      "randomization",
+      "NoDesignEffect",
+      "NoLiars",
+      "NoFalseConfessions"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "all partitions of {0..J+1} without the singleton {J+1} (37 at J = 3, 151 at J = 4)",
+     "estimator": "identification LP on plug-in count distributions",
+     "sampling": "point estimate",
+     "sided": "n/a",
+     "scope": "OR width on the 18 of 31 datasets where its plug-in LP is feasible (closed form 1 - q0[0] on all); cheapest coarsening over 31 of 31 datasets",
+     "closed_form_attempt": "OR: W = 1 - P(Y0=0); cyclic: W = (J+1)(min s + min n), both proved",
+     "source_reproduced": "n/a",
+     "script": "b3/scripts/channels.py, run results/20261213T202023174414Z-bcb34810 (summary.json, dataset_channels.json)"
+    }
+   ],
+   "known_check": "Closest work seen. (1) Round 1 PRIV3 (LE.priv3.geometric_optimum, partly known): for the count list a pure-eps guarantee for all holders is impossible and the least exposure is geometric; B3-1 generalises the impossibility from the sum to every deterministic aggregation and ties it to identification (a potential exists iff identified; identified implies revelation), and adds the converse width frontier. (2) Blair and Imai 2012 (seed record le-W2092564267 R8): ceiling-liar bounds; the top-merge design is observationally equivalent, so W = P(Y0=J) is a known number in disguise. (3) Yu, Tian and Tang 2008 triangular and crosswise models and Groenitz 2014 diagonal (modular) model: OR, parity and modular channels identified by assuming the innocuous variable independent of the trait with known law; B3-1 gives their sharp widths when independence is not assumed and the innocuous law is estimated from a control arm. (4) Kuha and Jackson 2014 (le-W2300531665 R2): saturated list model, ML = DiM. (5) Lanke 1976 one-sided protection; Poisson ICT (Tian et al. 2014) escapes by unbounded support. (6) Group testing (Dorfman 1943; Thompson 1962 prevalence from pools; quantitative group testing / coin weighing): searched OpenAlex and the web for group testing applied to list experiments or item counts and found none; arXiv 2009.01430 (multiple response technique) cites block total response but has no channel characterization. Search terms: 'item count technique' with 'group testing', 'pooled', 'nonrandomized response identifiability', 'diagonal model', 'top-coding ceiling'.",
+   "ademp": {
+    "aims": "No simulation of samples; the computations check a proof (exhaustive channel enumeration), search for counterexamples to a frontier (adversarial optimisation over population laws) and apply closed forms to the 31 datasets.",
+    "data_generating_mechanisms": "Population laws only: (a) all 65536 channels at interior laws (rank test, law-free); (b) random Dirichlet laws, 200 draws x 52 partitions (population_check: truth always inside LP bounds, closed form never exceeds LP width); (c) adversarial control laws at independence for the frontier.",
+    "estimands": "Identification status; sharp LP width; eps at the independent law.",
+    "methods": "Hypotheses evaluated: H1 identified => holder-only report (confirmed); H2 no holder-only report => not identified (same statement); H3 top merge is the cheapest non-revealing coarsening (REJECTED on data: the cyclic merge is cheaper in 9 of 31 datasets); H4 W >= exp(-eps) for all coarsenings (rejected for J >= 2 in an exploratory unstamped random search, scripts/explore_frontier_unstamped.py: at J = 2, eps <= 1 the smallest width found was 0.168 < exp(-1) = 0.368; replaced by exp(-J eps)); H5 W >= exp(-J eps) (proved for three channels, no counterexample in search); H6 closed-form width sum over adjacent merged pairs is exact for every partition (rejected: only for contiguous partitions; non-contiguous merges have their own kernel directions). Engine check: own LP reproduces listlp bounds on 17 of 17 plug-in-feasible datasets.",
+    "performance_measures": "Counts of channels by status; max(closed form - LP width) = 2e-16 over 10400 population checks; min(log W + J eps) per J; bootstrap percentile intervals (400 resamples) for per-dataset widths."
+   },
+   "leads": [
+    "Prove W >= exp(-J eps) for every coarsening and for non-count channels (functions of the item vector), or find the exact frontier; a duality argument over the kernel directions d = 1_[u,J] looks like the route.",
+    "Randomized channels: the frontier when the respondent adds a known-law device (the hybrid of PRIV4) - does the exp(-J eps) price fall to zero only with an independent device?",
+    "Design: a 'protect the ceiling' list that merges J and J+1 only for respondents in a random subsample, trading a known fraction of revelation for a fraction of width."
+   ],
+   "builds_on": [
+    "LE.priv3.geometric_optimum",
+    "LE.priv3.posterior_privacy_known",
+    "LE.f5_1.relabel_trait_agnostic",
+    "LE.r3.vpict_poisson_information"
+   ]
+  },
+  {
+   "id": "B3-2",
+   "title": "Weighing-design lists for several sensitive items: a 2^K factorial inclusion of the sensitive items attains the spring-balance bound and beats the shared-control multi-item design by (1+sqrt K)^2/4 at equal n (1.13-1.34 on the three fielded two-item studies), while a single list's 50/50 split is within 3.3% of the efficiency bound; the price is a no-design-effect assumption on multi-item cells that the built-in additivity check rarely detects",
+   "tag": "import",
+   "neutral_statement": "A researcher wants the shares of K different sensitive behaviours, measured by asking people for counts over lists. The usual plan gives each behaviour its own randomly assigned group plus one shared comparison group. The alternative puts a random subset of the K sensitive statements on each person's list (each included independently with probability 1/2). How much smaller are the sampling variances at the same total sample, what is the best possible, what does it cost in assumptions and in disclosure, and for one behaviour how should the sample be split?",
+   "statement": "Treat the K sensitive items as weights on a spring balance whose zero (the control count) is unknown: a respondent in cell s reports Y0 + sum_{k in s} Z_k. Under randomization, no design effect in every cell (adding any set of sensitive items moves no other answer), no liars and no false confessions, the cell means are additive and each pi_k is a main effect. With cell variance sigma^2, any single-count design has n Var(pi_k_hat) >= 4 sigma^2 for linear unbiased estimators (the centred inclusion column has squared norm at most n/4), attained by the balanced 2^K factorial; the Blair-Imai multi-item design (control plus K one-item arms) at its best allocation (control share sqrt K/(K + sqrt K)) has (1 + sqrt K)^2 sigma^2, a ratio (1+sqrt K)^2/4 = 1.46, 1.87, 2.25 at K = 2, 3, 4. With the real, heteroskedastic cell variances of the three two-item studies among the 31 datasets (AALL, KCG97, MPY14), whose both-items variance is identified up to Cov(Z_A, Z_B), the factorial at its optimal allocation has 1.13-1.34 times smaller total variance than the standard design at its optimal allocation, and 1.15-1.42 times smaller than the allocation actually fielded. For one sensitive item (K = 1) the design is already optimal and the difference in means is the efficient estimator (saturated model); the Neyman treated share is 0.51-0.59 and a 50/50 split keeps at least 96.7% of the efficiency in 31 of 31 datasets. The factorial needs the no-design-effect assumption in multi-item cells; a simulated 10% one-item deflation confined to the both-items cell biases each estimate by -0.048 (coverage 0.78) while the interaction contrast rejects in only 23% of samples at n = 1800.",
+   "formal": "Cells s subset {1..K}, shares w_s, variances sigma_s^2; model E[Y | s] = mu0 + sum_{k in s} pi_k. GLS: n Cov(theta_hat) = (X' W X)^{-1}, W = diag(w_s / sigma_s^2). Lower bound: with homoskedastic sigma^2 and any design, n Var(pi_k_hat) = sigma^2 [(Xc' D Xc)^{-1}]_kk >= sigma^2 / (sum_s w_s (x_sk - xbar_k)^2) >= 4 sigma^2 since the weighted variance of a 0/1 column is at most 1/4; equality iff column k is balanced and orthogonal to the others (2^K factorial, or a balanced orthogonal fraction). Standard design: n Var = sigma^2 (1/w0 + 1/w), w0 + K w = 1, minimised at w0 = sqrt K w, giving (1+sqrt K)^2 sigma^2. Both-items variance: Var(Y0+Z_A+Z_B) = Var(Y0+Z_A) + Var(Y0+Z_B) - Var(Y0) + 2 Cov(Z_A,Z_B), Cov in [max(0, pi_A+pi_B-1) - pi_A pi_B, min(pi_A,pi_B) - pi_A pi_B]. K = 1: the model is saturated (Kuha and Jackson 2014), so the DiM attains the efficiency bound n AVar = sigma0^2/(1-w) + sigma1^2/w, minimised at w* = sigma1/(sigma0+sigma1); efficiency of w = 1/2 is (sigma0+sigma1)^2 / (2(sigma0^2+sigma1^2)). Bias under an AB-cell design effect: if a share delta of AB respondents with Y0 >= 1 drop one control item, each main-effect contrast is biased by -delta P(Y0 >= 1)/2 and the interaction contrast by -delta P(Y0 >= 1), with SE twice that of a main effect.",
+   "headlines": [
+    {
+     "value": "(1+sqrt K)^2/4: 1.457 at K=2, 1.866 at K=3, 2.25 at K=4, 3.66 at K=8",
+     "estimand": "ratio of per-item asymptotic variance n Var(pi_k_hat): shared-control multi-item design at its optimal allocation over the equal 2^K factorial (GLS), equal cell variances; factorial estimated by GLS on cell means (= main-effect contrast at equal allocation), standard design by DiM",
+     "denominator": "none",
+     "comparator_at_equal_slack": "Blair-Imai multi-item design (control + K one-item arms) at its own optimal allocation, same n and cell variance; note the factorial adds the no-design-effect assumption for multi-item cells",
+     "conditional_on": [
+      "randomization",
+      "NoDesignEffect in every cell including multi-item cells",
+      "NoLiars",
+      "NoFalseConfessions",
+      "equal cell variances"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "allocation over the simplex of cells (numerical optimum matches the closed form)",
+     "estimator": "population",
+     "sampling": "population",
+     "sided": "n/a",
+     "scope": "closed form for K = 1, 2, 3, 4, 6, 8; numerical check to 1e-8",
+     "closed_form_attempt": "proved in 'formal' (spring-balance bound and square-root allocation)",
+     "source_reproduced": "n/a",
+     "script": "b3/scripts/factorial.py, run results/20261213T201455594216Z-cea50e2d (part1_closed_forms.json)"
+    },
+    {
+     "value": "1.13-1.34 (both designs at their optimal allocation) and 1.15-1.42 (fielded allocation vs equal factorial); SE of pi_A at the fielded n: AALL 0.087 -> 0.073-0.074, KCG97 0.050 -> 0.045, MPY14 0.058 -> 0.052-0.055",
+     "estimand": "ratio of total asymptotic variance Var(pi_A_hat) + Var(pi_B_hat), standard over factorial, at the same total n",
+     "denominator": "none",
+     "comparator_at_equal_slack": "standard shared-control design with the same cell variances at its optimal allocation, and as fielded",
+     "conditional_on": [
+      "randomization",
+      "NoDesignEffect in every cell including the both-items cell",
+      "NoLiars",
+      "NoFalseConfessions"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "Cov(Z_A, Z_B) over its Frechet range given the plug-in prevalences (three values: lower, 0, upper); allocations over the simplex",
+     "estimator": "plug-in cell variances from the fielded counts; GLS variance formula",
+     "sampling": "point estimate",
+     "sided": "n/a",
+     "scope": "3 of 3 studies among listdata.datasets() whose two lists share a control arm (AALL1/2, KCG97_1/2, MPY14_1/2; 6 datasets)",
+     "closed_form_attempt": "GLS covariance in closed matrix form; allocation optimum numerical",
+     "source_reproduced": "n/a",
+     "script": "b3/scripts/factorial.py, run results/20261213T201455594216Z-cea50e2d (part2_k2_studies.json)"
+    },
+    {
+     "value": "a 50/50 split keeps at least 0.967 (median 0.995) of the attainable efficiency in 31 of 31 datasets; Neyman treated share 0.51-0.59; fielded splits keep at least 0.95 except AALL1 and AALL2 (0.84, a control arm shared by two lists)",
+     "estimand": "efficiency of a treated share w relative to the Neyman optimum for the DiM, which attains the efficiency bound of the saturated single-list model",
+     "denominator": "none",
+     "comparator_at_equal_slack": "the Neyman-optimal split of the same list under the same assumptions",
+     "conditional_on": [
+      "randomization",
+      "NoDesignEffect",
+      "NoLiars",
+      "NoFalseConfessions"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "treated share in (0,1), closed form",
+     "estimator": "plug-in arm standard deviations",
+     "sampling": "point estimate",
+     "sided": "n/a",
+     "scope": "31 of 31 datasets (listdata.datasets())",
+     "closed_form_attempt": "w* = sigma1/(sigma0+sigma1); efficiency (sigma0+sigma1)^2/(2(sigma0^2+sigma1^2))",
+     "source_reproduced": "n/a",
+     "script": "b3/scripts/factorial.py, run results/20261213T201455594216Z-cea50e2d (part3_allocation_31.json, summary.json)"
+    },
+    {
+     "value": "variance ratio standard(optimal allocation)/factorial 1.36 for pi_A and 1.28 for pi_B (null DGM: 1.44, 1.46); Wald coverage 0.938-0.955 (MCSE 0.004); factorial bias at most 0.0015",
+     "estimand": "pi_A = 0.25, pi_B = 0.10 (and 0, 0) set by the DGM; empirical variance ratio and coverage",
+     "denominator": "none",
+     "comparator_at_equal_slack": "standard shared-control design at its optimal allocation, same n = 1800, same DGM",
+     "conditional_on": [
+      "randomization",
+      "NoDesignEffect",
+      "NoLiars",
+      "NoFalseConfessions"
+     ],
+     "dgp_builds_in": [
+      "NoDesignEffect",
+      "NoLiars",
+      "NoFalseConfessions"
+     ],
+     "tested_assumption": [],
+     "search_bounds": "n/a",
+     "estimator": "main-effect contrast with cell-variance SE (factorial); DiM with Welch SE (standard)",
+     "sampling": "with uncertainty",
+     "sided": "two-sided",
+     "scope": "simulation, 3000 replications per DGM, control law of KCG97, Gaussian copula correlations .2/.1/.3",
+     "closed_form_attempt": "GLS formula predicts the ratio; simulation checks finite-sample coverage",
+     "source_reproduced": "n/a",
+     "script": "b3/scripts/factorial_mc.py, run results/20261213T201542946967Z-7143e62e (mc.json)"
+    },
+    {
+     "value": "with a 10% one-item deflation confined to the both-items cell: factorial bias -0.048 for each item (closed form -0.049), coverage 0.78-0.79; interaction-contrast test rejects in 0.23 (MCSE 0.008) at n = 1800; the standard design is unaffected (bias at most 0.002)",
+     "estimand": "pi_A = 0.25, pi_B = 0.10; rejection rate of the additivity (interaction) check",
+     "denominator": "none",
+     "comparator_at_equal_slack": "standard shared-control design on the same DGM (it has no both-items cell, so the violation does not touch it)",
+     "conditional_on": [
+      "randomization",
+      "NoLiars",
+      "NoFalseConfessions"
+     ],
+     "dgp_builds_in": [
+      "NoLiars",
+      "NoFalseConfessions",
+      "NoDesignEffect in control and one-item cells"
+     ],
+     "tested_assumption": [
+      "NoDesignEffect in the both-items cell"
+     ],
+     "search_bounds": "one violation size (delta = 0.10)",
+     "estimator": "main-effect contrast; interaction contrast Wald test",
+     "sampling": "with uncertainty",
+     "sided": "two-sided",
+     "scope": "simulation, 3000 replications, DGM3 of the ADEMP plan",
+     "closed_form_attempt": "bias -delta P(Y0>=1)/2 per item; interaction mean -delta P(Y0>=1) with SE 2x a main effect",
+     "source_reproduced": "n/a",
+     "script": "b3/scripts/factorial_mc.py, run results/20261213T201542946967Z-7143e62e (mc.json)"
+    }
+   ],
+   "known_check": "Closest work seen, which makes the core design known: (1) Raghavarao and Federer 1979 (JRSS-B; Cornell tech report BU-490-M 1978) block total response: several sensitive questions arranged in a BIB design read as a spring-balance weighing design, least-squares estimation, with the optimal generalized-variance BIB for an unbiased scale; refinements by Nandy, Marcovitz and Sinha 2016 and later papers (SSCA 2017). B3-2's additions: the comparison with the modern shared-control multi-item list (Blair and Imai 2012, seed record le-W2092564267 R1) at equal n and at each design's optimal allocation, the closed form (1+sqrt K)^2/4 with an unknown zero, the real-data heteroskedastic gains on the three two-item studies, and the cost of the extra no-design-effect assumption with the power of the built-in additivity check. (2) Hotelling 1944 and the weighing-design literature (chemical and spring balance, biased scale). (3) Round 1 EST4 (LE.est4.both_items_moment): adding a both-items arm identifies the joint prevalence; round 3 A1-FACT (LE.r3.factorial_joint_identified): cross-randomizing two separate lists; neither is a single list with factorially included items nor a variance comparison. (4) K = 1: Neyman allocation and Kuha and Jackson 2014 (DiM = saturated ML) are known; Tian et al. 2014 and seed record le-W2803663273 study allocation for the Poisson ICT. (5) Lepine et al. 2020 and IZA DP 17976: double lists, one sensitive item per list. Search terms: 'item count technique multiple sensitive items single list', 'factorial list experiment', 'weighing design item count', 'block total response'.",
+   "ademp": {
+    "aims": "Check that the factorial list delivers the GLS-predicted variance gain over the shared-control design at equal n with valid coverage, and measure what a design effect confined to the both-items cell does to it and whether the additivity check sees it.",
+    "data_generating_mechanisms": "J = 3, control law of KCG97; Gaussian copula corr(Y0,Z_A) .2, corr(Y0,Z_B) .1, corr(Z_A,Z_B) .3. DGM1 pi = (.25,.10), no design effect anywhere, no liars, no false confessions (builds in NoDesignEffect, NoLiars, NoFalseConfessions). DGM2 null pi = (0,0). DGM3 = DGM1 plus a 10% one-item control deflation in the both-items cell only (violates the multi-item no-design-effect assumption; keeps no liars and no false confessions). n = 1800.",
+    "estimands": "pi_A, pi_B exactly as set; bias closed form for DGM3.",
+    "methods": "Planned before running: standard equal thirds; standard at the optimal allocation; factorial equal quarters with main-effect contrast; interaction Wald test. Real-data part: plug-in cell variances with Cov(Z_A,Z_B) over its Frechet range. Hypotheses evaluated: H1 factorial gain equals (1+sqrt K)^2/4 on real data (REJECTED: smaller, 1.13-1.34, because the both-items cell is noisier); H2 the factorial lowers ceiling exposure of holders (not shown: the data-only bound equals the standard exposure for KCG97; only under independence does it fall by (1+pi_B)/2; dropped from headlines); H3 a list made only of sensitive items (no control items) is better (dropped: with Bernoulli inclusion a list holding one item is a direct question for 1 in 2^(K-1) respondents); H4 the interaction check guards the extra assumption (largely rejected: 23% power at a 10% violation). Considered and dropped before computing: the efficiency bound of the DiM as a new result (known: Kuha and Jackson 2014 saturation).",
+    "performance_measures": "Bias with MCSE, empirical SE, mean SE, Wald 95% coverage with MCSE (about 0.004 at 3000 reps), variance ratios, interaction-test rejection rate with MCSE."
+   },
+   "leads": [
+    "Fractional factorial (Hadamard) lists for K >= 4 that keep every list at two or more sensitive items, so no respondent faces a direct question, with the same 4 sigma^2 bound.",
+    "Combine with B3-1: in a factorial list the other sensitive items also act as noise for the ceiling; the exposure bound without independence is the open part.",
+    "Sharp bounds for the factorial under a design-effect budget confined to multi-item cells (keeping no liars and no false confessions), to price the extra assumption against the variance gain."
+   ],
+   "builds_on": [
+    "LE.est4.both_items_moment",
+    "LE.r3.factorial_joint_identified",
+    "LE.f5_3.eq2_fixed_sample",
+    "LE.dx3.invisible_design_effects"
+   ]
+  }
+ ]
+}

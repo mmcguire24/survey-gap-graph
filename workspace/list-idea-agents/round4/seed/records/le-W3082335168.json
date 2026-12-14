@@ -1,0 +1,160 @@
+{
+ "paper_id": "le-W3082335168",
+ "main_id": null,
+ "short": "Double-list experiments on condom use among Senegalese sex workers and physical IPV in rural Burkina Faso: bias reduction, internal consistency of the two lists, standard-error gain",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, read in full by list-reader",
+ "source_url": "https://doi.org/10.1016/j.socscimed.2020.113326",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "condom use at last paid sex act, female sex workers",
+   "country": "Senegal (Dakar)",
+   "year_fielded": "2017",
+   "design": "LD.double_list",
+   "features": {
+    "J": 3,
+    "control_correlation": "not_stated",
+    "allocation": "1:1 (odd/even arrival number)",
+    "sensitive_position": "fixed_other",
+    "mode": "interviewer_face",
+    "direct_question": "other",
+    "sample": "convenience"
+   },
+   "n": {"control": null, "treatment": null, "total": 495},
+   "estimators": ["LX.dim", "LX.ols_interaction", "LX.double_pooled"],
+   "estimands": ["LQ.prevalence", "LQ.subgroup_prevalence", "LQ.sensitivity_bias"],
+   "estimate": "List A 0.800 (SE 0.062), list B 0.793 (SE 0.058), pooled 0.796 (SE 0.038, N=990 list-observations); direct report 0.968; over-reporting 0.168 / 0.175 / 0.171; A-B difference 0.007 (p=0.942); polling box 88%",
+   "diagnostics": {
+    "LT.balance": "not_rejected",
+    "LT.design_effect_test": "not_rejected",
+    "LT.ceiling_floor_check": "not_rejected",
+    "LT.power": "not_rejected"
+   },
+   "data": {"public": false, "doi": null, "form": "summary_only", "where": "Tables 1-3 and Appendix tables; no archive named"}
+  },
+  {
+   "id": "L2",
+   "topic": "physical intimate partner violence in the last six months, partnered women",
+   "country": "Burkina Faso (Houet province)",
+   "year_fielded": "2018",
+   "design": "LD.double_list",
+   "features": {
+    "J": 3,
+    "control_correlation": "not_stated",
+    "allocation": "1:1 (odd/even arrival number)",
+    "sensitive_position": "fixed_other",
+    "mode": "interviewer_face",
+    "direct_question": "other",
+    "sample": "probability"
+   },
+   "n": {"control": null, "treatment": null, "total": 1706},
+   "estimators": ["LX.dim", "LX.ols_interaction", "LX.double_pooled"],
+   "estimands": ["LQ.prevalence", "LQ.subgroup_prevalence", "LQ.sensitivity_bias"],
+   "estimate": "List A 0.215 (SE 0.036), list B 0.261 (SE 0.035), pooled 0.238 (SE 0.021, N=3412 list-observations); direct report 0.054; under-reporting 0.161 / 0.207 / 0.184; A-B difference 0.046 (p=0.352)",
+   "diagnostics": {
+    "LT.balance": "not_rejected",
+    "LT.design_effect_test": "not_rejected",
+    "LT.ceiling_floor_check": "not_rejected",
+    "LT.power": "not_rejected"
+   },
+   "data": {"public": false, "doi": null, "form": "summary_only", "where": "Tables 1-3 and Appendix tables; no archive named"}
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "empirical",
+   "text": "List prevalence exceeds direct-question prevalence for IPV and is below it for condom use: misreporting of 16.8-17.5 points (condom use) and 16.1-20.7 points (IPV), Wald tests reject zero difference",
+   "designs": ["LD.double_list"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.sensitivity_bias"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 4.3, Table 1"
+  },
+  {
+   "id": "R2",
+   "type": "empirical",
+   "text": "Internal consistency: the two lists given to the same respondents give statistically equal prevalence overall and in 7 subgroups per country (e.g. 0.800 vs 0.793, p=0.942; 0.215 vs 0.261, p=0.352)",
+   "designs": ["LD.double_list"],
+   "estimators": ["LX.dim", "LX.ols_interaction"],
+   "estimands": ["LQ.prevalence", "LQ.subgroup_prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "diagnostics": [],
+   "status": "empirical",
+   "where": "Section 4.4.1, Table 2"
+  },
+  {
+   "id": "R3",
+   "type": "empirical",
+   "text": "Pooling the two lists with respondent-clustered standard errors cuts standard errors by 34.5-41.7% overall and by 30.9-45.1% across subgroups relative to a single list",
+   "designs": ["LD.double_list"],
+   "estimators": ["LX.double_pooled"],
+   "estimands": ["LQ.prevalence", "LQ.subgroup_prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 4.5.1, Table 3"
+  },
+  {
+   "id": "R4",
+   "type": "empirical",
+   "text": "Using the Blair et al. 2018 bias-variance criterion with observed bias 14.1-51.5%, the sample size needed for the list to beat the direct question is below the survey sample size in every case",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 4.5.2, Table 4, Appendix A3"
+  },
+  {
+   "id": "R5",
+   "type": "empirical",
+   "text": "Assumption checks: covariate balance across arms, Blair-Imai design-effect tests (Bonferroni-corrected minimum p-values do not reject), control-arm floor 2.4-4.9% and ceiling 1.9-9.7%",
+   "designs": ["LD.double_list"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 4.2, Tables A1-A3"
+  },
+  {
+   "id": "R6",
+   "type": "empirical",
+   "text": "A noisy polling-box question (not fully confidential) gives 88% condom use, higher than the list estimate of about 80%",
+   "designs": ["LD.combined_indirect"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 4.4.2, Table A4"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Variance of the pooled double-list estimator relative to a single list as a function of the within-respondent covariance between the two list counts and the arm split, which the paper reports empirically (about 40% SE reduction) without a formula",
+   "relaxes": [],
+   "designs": ["LD.double_list"],
+   "estimands": ["LQ.prevalence"],
+   "anchors": ["R3"],
+   "stakes": "A closed form says when the 34.5-45% SE gain holds and when the two-list design is not worth the added respondent burden",
+   "known": "Paper only reports observed standard errors from clustered regression (eqs 5-6)"
+  }
+ ],
+ "notes": [
+  "[reader note] Appendix A1-A4 tables (balance, Table A3 diagnostics, Table 4 sample sizes) are not in the text file; the assumption-check results are taken from the prose of Section 4.2.",
+  "[reader note] Arm sizes are not printed; N=495 and 1706 are respondents, each in the treatment arm for one list and control for the other (Table 1 lists N per list).",
+  "[reader note] The paper is a field application; its only methodological device is the double list (Droitcour 1991) and the Blair et al. 2018 bias-variance criterion, both cited, so R1-R6 are empirical.",
+  "[reader note] Direct question wording matches the list item; its position relative to the list is not stated, coded direct_question other. Treatment placement of the sensitive item varies by list/arm (Figs 1-2), coded fixed_other.",
+  "[reader note] The paper states data are not in an archive; no data availability statement found in the text."
+ ]
+}

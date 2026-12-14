@@ -1,0 +1,42 @@
+{
+ "paper_id": "le-W2947010083",
+ "main_id": null,
+ "short": "Review of five abortion-incidence methods; describes the standard and double list experiment and proposes validation checks, fields no list",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, read in full by list-reader",
+ "source_url": "https://reproductive-health-journal.biomedcentral.com/track/pdf/10.1186/s12978-019-0702-0",
+ "read_date": "2026-12-13",
+ "lists": [],
+ "results": [
+  {
+   "id": "R1",
+   "type": "meta",
+   "text": "Qualitative review of the list experiment for abortion incidence: difference in means of treatment and control counts; double list averages the two list-specific estimates; strengths are anonymity, subgroup estimates; limits are cognitive burden, distrust of anonymity, no multiple abortions, no timing detail",
+   "designs": ["LD.standard", "LD.double_list"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence", "LQ.subgroup_prevalence"],
+   "assumes": ["LA.randomization", "LA.no_liars"],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Section List experiment; Table 1"
+  },
+  {
+   "id": "R2",
+   "type": "meta",
+   "text": "Proposed validity checks without a gold standard: apply the list to other sensitive behaviours with known prevalence (e.g. contraceptive prevalence versus DHS), and test sensitivity of the list estimate to the choice of non-sensitive items",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization"],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Section on assessing validity"
+  }
+ ],
+ "questions": [],
+ "notes": [
+  "[reader note] Review; no list experiment is fielded or reanalysed. The Liberia and Rajasthan lists are cited (reference 11, 12) with only a qualitative comparison to direct reports (five times higher in Liberia, lower in Rajasthan), no arm sizes or estimates printed, so lists is empty.",
+  "[reader note] Corpus flags LD.paired_direct; the text does not describe a paired direct question."
+ ]
+}

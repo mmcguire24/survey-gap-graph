@@ -1,0 +1,80 @@
+{
+ "paper_id": "le-W4386649242",
+ "main_id": null,
+ "short": "Item sum technique estimator for a sensitive mean in two-move successive sampling with non-sensitive auxiliary variables, long/short list allocation designs",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, read in full by list-reader",
+ "source_url": "https://sit.stat.gov.pl/SiT/2023/4/gus_sit_2023_04_kumari_priyanka_pidugu_trisandhya_advances_in_estimation.pdf",
+ "read_date": "2026-12-13",
+ "lists": [],
+ "results": [
+  {
+   "id": "R1",
+   "type": "estimator",
+   "text": "Class of linear unbiased item-sum estimators T of the current-move sensitive mean in two-move successive sampling (matched and unmatched long-list/short-list samples), using non-sensitive auxiliary variable x via functions g, h with Srivastava-Jhajj regularity conditions; unbiasedness imposed by zeta1+zeta2=0, zeta3+zeta4=1",
+   "designs": ["LD.item_sum", "LD.repeated"],
+   "estimators": ["LX.item_sum", "LX.auxiliary"],
+   "estimands": ["LQ.item_sum_mean"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Sections 3-5, equations (1)-(6)"
+  },
+  {
+   "id": "R2",
+   "type": "identification",
+   "text": "First-order (Taylor) variance of T under general (equal split) and optimum (Perri et al. 2018) long-list/short-list allocation, as a function of zeta1, zeta3, matching fraction and correlations with x",
+   "designs": ["LD.item_sum", "LD.repeated"],
+   "estimators": ["LX.item_sum"],
+   "estimands": ["LQ.item_sum_mean"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "proven",
+   "where": "Theorem 5.1; large-population first-order approximation"
+  },
+  {
+   "id": "R3",
+   "type": "design",
+   "text": "Optimum constants zeta1, zeta3, minimum variance, and optimum fraction of fresh sample mu under both allocation designs (closed forms)",
+   "designs": ["LD.item_sum", "LD.repeated"],
+   "estimators": ["LX.item_sum"],
+   "estimands": ["LQ.item_sum_mean"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "proven",
+   "where": "Section 6, Tables 3-5, equation (13)"
+  },
+  {
+   "id": "R4",
+   "type": "simulation",
+   "text": "Monte Carlo (5,000 samples, n=24, u/n from 0.125 to 0.916) on 51 US states abortion rates (2005, 2008) with non-sensitive rates of residents as t and x: percent relative efficiency of T over the estimator without auxiliary information is 461-716 percent, higher under optimum than general allocation; Table 7 gives 656.6 (general) and 726.9 (optimum). Note: the sensitive variable is real data but no list was fielded, responses are constructed as y+t",
+   "designs": ["LD.item_sum", "LD.repeated"],
+   "estimators": ["LX.item_sum", "LX.auxiliary"],
+   "estimands": ["LQ.item_sum_mean"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Section 8.1, Table 6, Table 7, Figure 1"
+  },
+  {
+   "id": "R5",
+   "type": "bound",
+   "text": "Loss of precision from using the item sum technique relative to direct questioning: direct-to-IST efficiency ratio 33.4 (general) and 42.0 (optimum) percent on the same population",
+   "designs": ["LD.item_sum"],
+   "estimators": ["LX.item_sum"],
+   "estimands": ["LQ.item_sum_mean"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 9, Table 8"
+  }
+ ],
+ "questions": [],
+ "notes": [
+  "[reader note] No list experiment is fielded; the numerical illustration uses state-level abortion rates from US Statistical Abstracts as if sensitive, so lists is empty.",
+  "[reader note] Unbiasedness of T is assumed via equations (2)-(3) (approximate equalities) following Garcia and Artes 2002, not proven; variance is first-order Taylor approximation. Status of R1 asserted for that reason.",
+  "[reader note] Sampling is SRSWOR on a finite population with partial overlap over two moves; tagged LA.iid_sampling as nearest (profile proposal: LA.srswor_finite_population, nearest LA.iid_sampling). The auxiliary variable is non-sensitive with known population mean, nearest LX.auxiliary though the profile describes external aggregates of the trait (profile proposal: LX.item_sum_auxiliary_regression_type, nearest LX.auxiliary).",
+  "[reader note] Pages 136 onward (references) not in text beyond the end of the body."
+ ]
+}

@@ -1,0 +1,18 @@
+CE1 careless c=.10: kappa_min=0.0006; 2-arm at kappa_min+.001 [0.317, 0.359] w=0.042 covers=False; 3-arm [0.317, 0.359] w=0.042 covers=False
+CE1b careless c=.10, 5% liars: kappa_min=0.0006; 2-arm at kappa_min+.001 [0.303, 0.343] w=0.040 covers=False; 3-arm [0.303, 0.343] w=0.040 covers=False
+CE2b T- deflation 6%, 5% liars: kappa_min=0.0006; 2-arm at kappa_min+.001 [0.311, 0.352] w=0.041 covers=False; 3-arm [0.311, 0.352] w=0.041 covers=False
+CE3 attitude 20% neither: kappa_min=0.0029; 2-arm at kappa_min+.001 [0.394, 0.451] w=0.058 covers=False; 3-arm [0.394, 0.451] w=0.058 covers=False
+CE4 acquiescence a=.10: kappa_min=0.0014; 2-arm at kappa_min+.001 [0.316, 0.360] w=0.044 covers=False; 3-arm [0.316, 0.360] w=0.044 covers=False
+
+break-even careless-negation rate c* = 2*pi*l/(1-2pi):
+  pi=0.1 liars=0.0: c*=0.000
+  pi=0.1 liars=0.05: c*=0.013
+  pi=0.1 liars=0.1: c*=0.025
+  pi=0.3 liars=0.0: c*=0.000
+  pi=0.3 liars=0.05: c*=0.075
+  pi=0.3 liars=0.1: c*=0.150
+  pi=0.45 liars=0.0: c*=0.000
+  pi=0.45 liars=0.05: c*=0.450
+  pi=0.45 liars=0.1: c*=0.900
+
+mirror-estimator bias per 0.01 of mean control-count difference between framings: 0.005; the kappa=0 set has width Es*delta/(1-delta) ~ 0.03, so a mean framing gap of ~0.06 control items moves the estimate by the whole width.

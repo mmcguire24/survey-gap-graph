@@ -1,0 +1,249 @@
+[
+ {
+  "id": "VAL1",
+  "title": "No liars is untestable from list counts; the Blair-Imai test is a test of no design effect alone",
+  "angle": "validation / F4",
+  "tag": "extend",
+  "statement": "Under no design effect every respondent's treated count is y0 or y0+1 whatever their trait, lying or false confessing, so the stochastic-dominance conditions F0(y-1) <= F1(y) <= F0(y) (all Blair-Imai type shares non-negative) are necessary and sufficient for 'no design effect' alone. Liars are observationally equivalent to a lower prevalence. So a negative type share rejects no design effect only, never no liars, and no test on the two count distributions can detect liars; liars become testable only with outside information (a truth, a direct question, admitters).",
+  "formal": "Types (y0,y1,z,w); observed control y0, treated y1+(z xor w). Claim: {NoDE} feasible <=> {NoDE, NoLiars, NoFalseConfessions} feasible <=> {NoDE, NoFalseConfessions} feasible, for every pair of count distributions.",
+  "test": "check_testability.py: all 32 engine lists (15 refuted by BI) and 2000 random tables (1230 refuted): 0 disagreements between the three feasibility checks.",
+  "numbers": {
+   "engine_lists": 32,
+   "bi_refuted": 15,
+   "random_tables": 2000,
+   "random_refuted": 1230,
+   "disagreements": 0
+  },
+  "prior_work": "Blair and Imai 2012 (and their slides) state the test's null as 'no design effect and no liars' and say both failures are hard to detect; Li 2019 calls no liars strong and bounds around it. Not found stated as an exact non-identifiability (zero power against liars) in a short search; very likely folklore among specialists.",
+  "claim": "The design-effect test has no power against liars of any kind; reporting it as a joint test overstates what it checks, and 'no liars' needs a truth or direct question to be tested at all.",
+  "risk": "Trivial once seen; a referee may call it known. Its value is as a correction to the graph's profile and to applied write-ups.",
+  "verdict": "survives (as a correction, small)",
+  "leads": [
+   "F4|LA.no_liars",
+   "F4|LA.no_design_effect"
+  ],
+  "builds_on": [
+   "le-W2092564267",
+   "le-W2020103480"
+  ],
+  "known_check": "seed/known_extra lists Blair and Imai's ceiling/floor liars and Li 2019 bounds but no equivalence result; the graph profile maps LT.design_effect_test to both assumptions, which this contradicts."
+ },
+ {
+  "id": "VAL2",
+  "title": "What a validation failure implicates: direction and truth-type rules, with the (eps, delta, gamma) frontier each truth demands",
+  "angle": "validation testbed",
+  "tag": "extend",
+  "statement": "A validation gap (list vs known truth) identifies a frontier of violations, not one failed assumption. Three rules follow from the LP: (i) an over-report (list above truth) excludes liars entirely and needs false confessions or an upward design effect; (ii) an under-report excludes false confessions and needs liars or a downward design effect; (iii) an aggregate population truth adds a sample-selection gap that can be larger than the list's own error and can flip the sign. The engine gives the exact frontier per list.",
+  "formal": "For each list with truth interval T: eps_min(delta) = min P(y1!=y0) s.t. counts, LiarCap(delta), NoFalseConfessions, pi in T; delta_min = min liar share with NoDE; gamma_min = min false-confession rate with NoDE, NoLiars; feasibility of ceiling/floor liars and one-signed design effects; multinomial bootstrap (B=200) of the three pure-story minima.",
+  "test": "analyze.py on 8 count lists with truth (RIS16 Mississippi; AMJ14 1,2 voter impersonation, truth ~0; Kuhn-Vivyan NZ and London nonvoting, Table C.4 counts, sample and population truths; Wolter-Laier 2014 three convicted-sample lists, truth lower bounds) plus 6 means-only lists.",
+  "numbers": {
+   "RIS16": {
+    "eps_min_no_truth": 0.031,
+    "eps_min_truth_delta0": 0.059,
+    "eps_boot_q05_q95": [
+     0.034,
+     0.092
+    ],
+    "eps_min_truth_delta>=0.2": 0.031,
+    "liars_alone": "infeasible (BI already refuted)",
+    "DE_sign": "deflation only (mirrored NO coordinates)"
+   },
+   "KV_NZ_sample_truth": {
+    "truth": [
+     0.05,
+     0.062
+    ],
+    "list": 0.1,
+    "liars": "excluded",
+    "eps_min": 0.013,
+    "gamma_min": 0.04,
+    "eps_boot_q05": 0.007
+   },
+   "KV_NZ_population_truth": {
+    "truth": 0.202,
+    "delta_min_noDE": 0.505,
+    "eps_min": 0.033
+   },
+   "KV_LON_sample_truth": {
+    "truth": [
+     0.15,
+     0.182
+    ],
+    "list": 0.192,
+    "eps_min": 0.003,
+    "gamma_min": 0.013,
+    "eps_boot_q05": 0.0,
+    "share_boot_zero": 0.24
+   },
+   "KV_LON_population_truth": {
+    "truth": 0.299,
+    "delta_min_noDE": 0.357,
+    "eps_min": 0.027
+   },
+   "AMJ14_1": {
+    "truth": "<=0.001",
+    "treated_at_J+1": 0.0247,
+    "gamma_min_any_DE": 0.0238,
+    "eps_needed_with_FC": 0.05,
+    "DE_or_liars_alone": "infeasible"
+   },
+   "AMJ14_2": {
+    "treated_at_J+1": 0.0268,
+    "gamma_min_any_DE": 0.0259,
+    "eps_needed_with_FC": 0.02
+   },
+   "WL14": {
+    "truth": "lower bounds 0.05-0.21, non-binding",
+    "eps_min_data_alone": [
+     0.039,
+     0.01,
+     0.015
+    ]
+   },
+   "means_only": {
+    "AUT08_turnout_gap_nonvoting": -0.066,
+    "AUT08_z": -0.74,
+    "AUT13_turnout_gap": -0.23,
+    "AUT13_FPOe_gap": -0.133,
+    "AUT13_FPOe_delta_min_noDE": 0.65,
+    "CH_organ_gap": 0.096,
+    "RAJ17_delta_min_noDE": ">1 (impossible)",
+    "ES22_delta_min_noDE": 1.0
+   }
+  },
+  "prior_work": "Rosenfeld, Imai and Shapiro 2016 (validation vs referendum); Kuhn and Vivyan 2022 (partition validation, assumes no design effect); Ahlquist 2018 and Ahlquist, Mayer and Jackman 2014 (top-biased error, near-zero items); Hoglinger and Diekmann 2017 and the zero-prevalence literature (false positives); Wolter and Laier 2014; Li and Van den Noortgate 2022 meta-analysis (ICT vs DQ, not vs truth). Not found in a short search: a study that maps validation gaps to the set of assumption violations that reconcile them, or that shows the sign flip between population and sample truth on the same list.",
+  "claim": "Validation studies cannot say which assumption failed, but they can say which failures are impossible: half the count-level validation failures in the record are over-reports that liars cannot explain, and aggregate-truth validations confound sample selection (Kuhn-Vivyan: liars needed 36-51% against population truth, excluded against validated sample truth).",
+  "risk": "Kuhn-Vivyan sample truths are derived from reported gaps, not microdata (Dataverse was not reachable from here); only 3 count lists have a binding two-sided truth; sampling noise is large (London not significant).",
+  "verdict": "survives",
+  "leads": [
+   "F4|LA.no_design_effect",
+   "F4|LA.no_liars",
+   "F1|LQ.prevalence|design_effect+liars",
+   "F1|LQ.prevalence|liars+sampling"
+  ],
+  "builds_on": [
+   "le-W3156234285",
+   "le-W2294293221",
+   "le-W2781040951",
+   "le-W3215582806",
+   "le-W2913316735",
+   "le-W7223705709"
+  ],
+  "known_check": "Our own joint (eps, delta) LP is the tool; what is new is applying it with the truth as a constraint across a validation set, the direction rules, and the population-vs-sample flip. known_extra lists Rosenfeld et al. and Hatz-Randahl (joint tests confound assumptions); Hatz-Randahl is the closest in spirit (joint test confounds) but uses simulation and placebo tests, not truth frontiers."
+ },
+ {
+  "id": "VAL3",
+  "title": "Validation-calibrated default sensitivity region (benchmarking eps, delta, gamma on known truths)",
+  "angle": "calibrated defaults",
+  "tag": "import",
+  "statement": "Borrow benchmarking from omitted-variable sensitivity analysis (Cinelli and Hazlett 2020; Rosenbaum-style calibration): report list bounds by default at the violation sizes that known-truth lists demanded. The validation set gives a frontier, not a box: eps 0.059 at delta 0 down to eps 0.031 at delta >= 0.2 (Mississippi, the largest two-sided demand), and a false-confession floor of about 0.025 for near-zero items (AMJ ceiling cell).",
+  "formal": "Default region R = {(eps, delta): eps >= eps_MS(delta)} union gamma <= 0.03; report bounds at the frontier points (0.06,0), (0.042,0.1), (0.031,0.2), each with gamma 0 and 0.03.",
+  "test": "default_width.py and frontier_width.py on the 32 engine lists (plug-in).",
+  "numbers": {
+   "eps_min_32_lists_q50_q90_max": [
+    0.0,
+    0.024,
+    0.05
+   ],
+   "frontier_median_width": {
+    "(0.06,0,0)": 0.298,
+    "(0.042,0.1,0)": 0.262,
+    "(0.031,0.2,0)": 0.26,
+    "(0.06,0,0.03)": 0.317,
+    "(0.031,0.2,0.03)": 0.283
+   },
+   "lower_above_0.02": {
+    "gamma0": "30-31 of 32",
+    "gamma0.03": "25-28 of 31-32"
+   },
+   "box_(0.06,0.3)_median_width": 0.506,
+   "BI_refuted": 15
+  },
+  "prior_work": "Benchmarking of sensitivity parameters: Cinelli and Hazlett 2020; Imbens 2003. For list experiments: Li 2019 sets delta from the top stratum; our M15 reports breakdown values. Not found in a short search: calibration of list sensitivity parameters on known-truth lists.",
+  "claim": "Default list bounds at validation-calibrated violations are about 0.26-0.30 wide (median), still exclude near-zero prevalence in most lists, and are about half the width of a naive box.",
+  "risk": "Calibrated on essentially one two-sided list (Mississippi) plus two near-zero lists; validation studies are published selectively (failures), and the demand depends on the truth's own error. Liars cannot be calibrated from below at all (VAL1).",
+  "verdict": "weak",
+  "leads": [
+   "F4|LA.no_design_effect",
+   "F4|LA.no_liars"
+  ],
+  "builds_on": [
+   "le-W2781040951",
+   "le-W3156234285"
+  ],
+  "known_check": "Our own M15 work reports bounds at fixed eps grids and breakdowns; the import is only the choice of default from validation demands. Needs more validation lists to be a real contribution."
+ },
+ {
+  "id": "VAL4",
+  "title": "Partition validation separates liars from false confessions but not design effects from either (z-split count tables)",
+  "angle": "individual-level truth",
+  "tag": "extend",
+  "statement": "With individual validated truth z, the count tables by arm and z identify misreporting by z (liars live in z=1, false confessions in z=0) but a design effect specific to one z group is observationally equivalent to misreporting in that group, except through the floor and ceiling cells (a liar at y0=0 or a false confessor at y0=J leaves a trace a one-step design effect cannot). A cross-group restriction, design effect independent of the trait, separates them. Recommendation: validation studies should publish arm x count x validated-status tables; that is what lets them say which assumption failed.",
+  "formal": "LP over (y0,y1,z,w) with margins P(y0=y,z=k) and P(obs1=y,z=k); optional restriction P(y0,y1,z=1) = p1 P(y0,y1).",
+  "test": "partition_lp.py: NZ control distribution, p1=0.06, five DGPs not built on the tested story (FC 5% among z=0; DE up 5% among z=0; liars 30%; DE down 30% among z=1; DE up 5% everyone).",
+  "numbers": {
+   "FC_dgp": "DE-only and liars infeasible, FC 0.050 (separated via ceiling cell)",
+   "DE_up_z0_dgp": "DE-only eps 0.028 and FC-only 0.047 both fit (not separated); with DE independence DE-only infeasible",
+   "liar_dgp": "only liars fit (0.30; floor cell)",
+   "DE_down_z1_dgp": "DE eps 0.011 and liars 0.2965 both fit",
+   "DE_up_all_dgp": "with DE independence, misreporting needed 0"
+  },
+  "prior_work": "Kuhn and Vivyan 2022 partition validation (false negative/positive rates assuming no design effect); Rosenfeld et al. 2016. Not found in a short search: the identification statement for design effects under individual truth.",
+  "claim": "Individual validation answers 'liars or false confessions' but answers 'design effect or misreporting' only through floor/ceiling mass or a trait-independence assumption.",
+  "risk": "Not run on real z-split tables (Kuhn-Vivyan microdata not reachable here; their Table C.3 is model-based). Floor/ceiling separation is weak when those cells are thin.",
+  "verdict": "survives (as a reporting/design recommendation with a clean result)",
+  "leads": [
+   "F4|LA.no_design_effect",
+   "F4|LA.no_liars"
+  ],
+  "builds_on": [
+   "le-W3156234285"
+  ],
+  "known_check": "Different from our joint LP (aggregate data); the new element is the z-split margins and the trait-independence restriction."
+ },
+ {
+  "id": "VAL5",
+  "title": "Correction to the graph's F4 count",
+  "angle": "graph correction",
+  "tag": "fill",
+  "statement": "Recode diagnostics: LT.design_effect_test tests no design effect only (VAL1); LT.validation tests the joint {design effect, liars, false confessions} plus sampling when the truth is a population aggregate, with the direction rule (VAL2); LT.placebo_split tests design effect among admitters or liars among admitters. Count only significant rejections.",
+  "formal": "Reclassification of the 13 + 11 rejecting lists (reclassification.json).",
+  "test": "reclassify.py, using the engine results above and the records' printed numbers.",
+  "numbers": {
+   "no_design_effect": {
+    "graph": 13,
+    "alone_by_data": 6,
+    "jointly_only": 6,
+    "not_significant": 1
+   },
+   "no_liars": {
+    "graph": 11,
+    "singled_out": 0,
+    "possible_jointly_with_DE": 3,
+    "excluded_by_over-report": 3,
+    "DE_test_only": 4,
+    "not_significant": 1
+   }
+  },
+  "prior_work": "n/a (internal to the graph)",
+  "claim": "F4|LA.no_liars is mostly an artefact of the diagnostic mapping: no list in the record singles out liars. F4|LA.no_design_effect stands (6 lists reject it from the counts alone).",
+  "risk": "Relies on records' summaries for means-only lists; Austria's 2008 DE rejection taken from the paper.",
+  "verdict": "survives (as a graph fix)",
+  "leads": [
+   "F4|LA.no_liars",
+   "F4|LA.no_design_effect"
+  ],
+  "builds_on": [
+   "le-W2020103480",
+   "le-W2092564267",
+   "le-W2294293221",
+   "le-W2913316735",
+   "le-W3156234285",
+   "le-W3215582806",
+   "le-W7216671835",
+   "le-W7223667245",
+   "le-W7223705709"
+  ],
+  "known_check": "seed/profile.json diagnostics mapping is the thing corrected."
+ }
+]

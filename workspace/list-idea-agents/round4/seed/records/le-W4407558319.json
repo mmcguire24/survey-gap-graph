@@ -1,0 +1,244 @@
+{
+ "paper_id": "le-W4407558319",
+ "main_id": null,
+ "short": "Double-list experiment in four countries on the stereotype that Muslims threaten LGBTQ+ people (applied)",
+ "depth": "full",
+ "kind": "applied",
+ "read_method": "full text extracted by script, read in full by list-reader (main text only; appendices not in file)",
+ "source_url": "https://doi.org/10.1017/S0007123424000437",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "stereotype of Muslims as threat to LGBTQ+ people",
+   "country": "Germany",
+   "year_fielded": null,
+   "design": "LD.double_list",
+   "features": {
+    "J": 4,
+    "control_correlation": "negative",
+    "allocation": "not_stated",
+    "sensitive_position": "random",
+    "mode": "not_stated",
+    "direct_question": "none",
+    "sample": "other"
+   },
+   "n": {
+    "control": null,
+    "treatment": null,
+    "total": null
+   },
+   "estimators": [
+    "LX.double_pooled",
+    "LX.ols_interaction",
+    "LX.bounds",
+    "LX.ml_flexible"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.subgroup_prevalence"
+   ],
+   "estimate": "about 70 per cent prevalence (covariate-adjusted OLS, Fig. 1)",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected",
+    "LT.ceiling_floor_check": "not_rejected"
+   },
+   "data": {
+    "public": true,
+    "doi": "10.7910/DVN/CXHUNT",
+    "form": "microdata",
+    "where": "Harvard Dataverse (replication data); preregistration on OSF"
+   }
+  },
+  {
+   "id": "L2",
+   "topic": "stereotype of Muslims as threat to LGBTQ+ people",
+   "country": "Netherlands",
+   "year_fielded": null,
+   "design": "LD.double_list",
+   "features": {
+    "J": 4,
+    "control_correlation": "negative",
+    "allocation": "not_stated",
+    "sensitive_position": "random",
+    "mode": "not_stated",
+    "direct_question": "none",
+    "sample": "other"
+   },
+   "n": {
+    "control": null,
+    "treatment": null,
+    "total": null
+   },
+   "estimators": [
+    "LX.double_pooled",
+    "LX.ols_interaction",
+    "LX.bounds",
+    "LX.ml_flexible"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.subgroup_prevalence"
+   ],
+   "estimate": "about 66 per cent prevalence (Fig. 1); carry-over DiD 0.23, significant only at the 90 per cent level",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected",
+    "LT.ceiling_floor_check": "not_rejected"
+   },
+   "data": {
+    "public": true,
+    "doi": "10.7910/DVN/CXHUNT",
+    "form": "microdata",
+    "where": "Harvard Dataverse (replication data); preregistration on OSF"
+   }
+  },
+  {
+   "id": "L3",
+   "topic": "stereotype of Muslims as threat to LGBTQ+ people",
+   "country": "United Kingdom",
+   "year_fielded": null,
+   "design": "LD.double_list",
+   "features": {
+    "J": 4,
+    "control_correlation": "negative",
+    "allocation": "not_stated",
+    "sensitive_position": "random",
+    "mode": "not_stated",
+    "direct_question": "none",
+    "sample": "other"
+   },
+   "n": {
+    "control": null,
+    "treatment": null,
+    "total": null
+   },
+   "estimators": [
+    "LX.double_pooled",
+    "LX.ols_interaction",
+    "LX.bounds",
+    "LX.ml_flexible"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.subgroup_prevalence"
+   ],
+   "estimate": "prevalence reported in Fig. 1 only; text says remarkably constant across four countries",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected",
+    "LT.ceiling_floor_check": "not_rejected"
+   },
+   "data": {
+    "public": true,
+    "doi": "10.7910/DVN/CXHUNT",
+    "form": "microdata",
+    "where": "Harvard Dataverse (replication data); preregistration on OSF"
+   }
+  },
+  {
+   "id": "L4",
+   "topic": "stereotype of Muslims as threat to LGBTQ+ people",
+   "country": "United States",
+   "year_fielded": null,
+   "design": "LD.double_list",
+   "features": {
+    "J": 4,
+    "control_correlation": "negative",
+    "allocation": "not_stated",
+    "sensitive_position": "random",
+    "mode": "not_stated",
+    "direct_question": "none",
+    "sample": "other"
+   },
+   "n": {
+    "control": null,
+    "treatment": null,
+    "total": null
+   },
+   "estimators": [
+    "LX.double_pooled",
+    "LX.ols_interaction",
+    "LX.bounds",
+    "LX.ml_flexible"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.subgroup_prevalence"
+   ],
+   "estimate": "prevalence reported in Fig. 1 only; response option 0 added (counts 0-4)",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected",
+    "LT.ceiling_floor_check": "not_rejected"
+   },
+   "data": {
+    "public": true,
+    "doi": "10.7910/DVN/CXHUNT",
+    "form": "microdata",
+    "where": "Harvard Dataverse (replication data); preregistration on OSF"
+   }
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "empirical",
+   "text": "Double-list difference-in-means (covariate-adjusted OLS, SE clustered by respondent) shows two-thirds or more of respondents count Muslims as a threat to LGBTQ+ people in all four countries (Germany 70, Netherlands 66 per cent); no significant difference between LGBT+ and non-LGBT+ respondents; causal forest finds no covariate cell with insignificant effect",
+   "designs": [
+    "LD.double_list"
+   ],
+   "estimators": [
+    "LX.double_pooled",
+    "LX.ols_interaction",
+    "LX.ml_flexible"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.subgroup_prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.no_order_effect"
+   ],
+   "relaxes": [],
+   "diagnostics": [
+    "LT.design_effect_test",
+    "LT.ceiling_floor_check"
+   ],
+   "status": "empirical",
+   "where": "Figs 1-3, Appendices F, H"
+  },
+  {
+   "id": "R2",
+   "type": "empirical",
+   "text": "Sensitivity of the prevalence to violations of no liars using Li (2019) bounds does not change the substantive conclusion; no design effect found in any country; no carry-over between lists except a small, non-significant (p<0.10) DiD of 0.23 in the Netherlands",
+   "designs": [
+    "LD.double_list"
+   ],
+   "estimators": [
+    "LX.bounds"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.bounded_liars"
+   ],
+   "relaxes": [],
+   "diagnostics": [
+    "LT.design_effect_test"
+   ],
+   "status": "empirical",
+   "where": "Appendix G.1-G.3 (summarised in main text)"
+  }
+ ],
+ "questions": [],
+ "notes": [
+  "[reader note] Appendices (Tables A.10, A.15, G.1-G.3, H) not in the text file; arm sizes, survey vendor, mode, year fielded, and UK/US point estimates not printed in the main text.",
+  "[reader note] Sensitive item is not placed last: item order including the sensitive item is randomised (fixed-randomized variant of Diaz 2024).",
+  "[reader note] Carry-over test (DiD of treatment by list order) has no profile diagnostic id (profile proposal: LT.carryover_test, nearest LT.design_effect_test); no profile assumption for no carry-over beyond LA.no_order_effect (used).",
+  "[reader note] Li (2019) sensitivity bounds on liars recorded as LX.bounds with LA.bounded_liars.",
+  "[reader note] Text says 'we reject the presence of design effects', meaning the test found none; recorded as not_rejected."
+ ]
+}

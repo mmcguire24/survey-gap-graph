@@ -1,0 +1,598 @@
+{
+ "paper_id": "le-W2020103480",
+ "main_id": null,
+ "short": "Combined list and direct-question estimator of prevalence, more efficient than difference in means, with two placebo tests, applied to MTurk lists",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, read in full by list-reader (appendices A-F absent from text)",
+ "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5589210/",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "nuclear power (direct question first)",
+   "country": "online (Mechanical Turk, US)",
+   "year_fielded": "2013",
+   "design": "LD.paired_direct",
+   "features": {
+    "J": null,
+    "mode": "self_online",
+    "direct_question": "both_arms",
+    "sample": "convenience",
+    "sensitive_position": null
+   },
+   "n": {
+    "control": 245,
+    "treatment": 255,
+    "total": 500
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.combined_direct"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.sensitivity_bias"
+   ],
+   "estimate": "Study A: direct 0.656; standard list 0.748 (SE 0.084); combined 0.666 (SE 0.049); variance reduction 66.8%; Placebo I beta 1.054 (SE 0.095), p=0.568; Placebo II delta 0.066 (0.043)",
+   "diagnostics": {
+    "LT.placebo_split": "not_rejected"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "summary_only",
+    "where": "Tables 3-8 in paper; appendices not in text"
+   }
+  },
+  {
+   "id": "L2",
+   "topic": "public transportation (direct question first)",
+   "country": "online (Mechanical Turk, US)",
+   "year_fielded": "2013",
+   "design": "LD.paired_direct",
+   "features": {
+    "J": null,
+    "mode": "self_online",
+    "direct_question": "both_arms",
+    "sample": "convenience",
+    "sensitive_position": null
+   },
+   "n": {
+    "control": 238,
+    "treatment": 262,
+    "total": 500
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.combined_direct"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.sensitivity_bias"
+   ],
+   "estimate": "Study A: direct 0.538; standard list 0.513 (SE 0.072); combined 0.627 (SE 0.049); variance reduction 54.0%; Placebo I beta 0.790 (SE 0.091), p=0.021; Placebo II delta -0.000 (0.045)",
+   "diagnostics": {
+    "LT.placebo_split": "rejected"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "summary_only",
+    "where": "Tables 3-8 in paper; appendices not in text"
+   }
+  },
+  {
+   "id": "L3",
+   "topic": "Spanish-speaking neighbors (direct question first)",
+   "country": "online (Mechanical Turk, US)",
+   "year_fielded": "2013",
+   "design": "LD.paired_direct",
+   "features": {
+    "J": null,
+    "mode": "self_online",
+    "direct_question": "both_arms",
+    "sample": "convenience",
+    "sensitive_position": null
+   },
+   "n": {
+    "control": 275,
+    "treatment": 225,
+    "total": 500
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.combined_direct"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.sensitivity_bias"
+   ],
+   "estimate": "Study A: direct 0.102; standard list 0.035 (SE 0.079); combined 0.042 (SE 0.074); variance reduction 14.0%; Placebo I beta 0.848 (SE 0.279), p=0.585; Placebo II delta 0.016 (0.027)",
+   "diagnostics": {
+    "LT.placebo_split": "not_rejected"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "summary_only",
+    "where": "Tables 3-8 in paper; appendices not in text"
+   }
+  },
+  {
+   "id": "L4",
+   "topic": "Muslim teachers (direct question first)",
+   "country": "online (Mechanical Turk, US)",
+   "year_fielded": "2013",
+   "design": "LD.paired_direct",
+   "features": {
+    "J": null,
+    "mode": "self_online",
+    "direct_question": "both_arms",
+    "sample": "convenience",
+    "sensitive_position": null
+   },
+   "n": {
+    "control": 243,
+    "treatment": 257,
+    "total": 500
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.combined_direct"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.sensitivity_bias"
+   ],
+   "estimate": "Study A: direct 0.110; standard list 0.166 (SE 0.081); combined 0.187 (SE 0.074); variance reduction 15.4%; Placebo I beta 1.008 (SE 0.237), p=0.973; Placebo II delta -0.030 (0.028)",
+   "diagnostics": {
+    "LT.placebo_split": "not_rejected"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "summary_only",
+    "where": "Tables 3-8 in paper; appendices not in text"
+   }
+  },
+  {
+   "id": "L5",
+   "topic": "CNN (direct question first)",
+   "country": "online (Mechanical Turk, US)",
+   "year_fielded": "2013",
+   "design": "LD.paired_direct",
+   "features": {
+    "J": null,
+    "mode": "self_online",
+    "direct_question": "both_arms",
+    "sample": "convenience",
+    "sensitive_position": null
+   },
+   "n": {
+    "control": 232,
+    "treatment": 268,
+    "total": 500
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.combined_direct"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.sensitivity_bias"
+   ],
+   "estimate": "Study A: direct 0.444; standard list 0.338 (SE 0.105); combined 0.533 (SE 0.070); variance reduction 55.3%; Placebo I beta 0.696 (SE 0.143), p=0.034; Placebo II delta -0.056 (0.045)",
+   "diagnostics": {
+    "LT.placebo_split": "rejected"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "summary_only",
+    "where": "Tables 3-8 in paper; appendices not in text"
+   }
+  },
+  {
+   "id": "L6",
+   "topic": "nuclear power (list first)",
+   "country": "online (Mechanical Turk, US)",
+   "year_fielded": "2013",
+   "design": "LD.paired_direct",
+   "features": {
+    "J": null,
+    "mode": "self_online",
+    "direct_question": "both_arms",
+    "sample": "convenience",
+    "sensitive_position": null
+   },
+   "n": {
+    "control": 272,
+    "treatment": 242,
+    "total": 514
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.combined_direct"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.sensitivity_bias"
+   ],
+   "estimate": "Study B: direct 0.603; standard list 0.499 (SE 0.089); combined 0.624 (SE 0.052); variance reduction 65.3%; Placebo I beta 0.881 (SE 0.113), p=0.294; Placebo II delta -0.086 (0.043)",
+   "diagnostics": {
+    "LT.placebo_split": "not_rejected"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "summary_only",
+    "where": "Tables 3-8 in paper; appendices not in text"
+   }
+  },
+  {
+   "id": "L7",
+   "topic": "public transportation (list first)",
+   "country": "online (Mechanical Turk, US)",
+   "year_fielded": "2013",
+   "design": "LD.paired_direct",
+   "features": {
+    "J": null,
+    "mode": "self_online",
+    "direct_question": "both_arms",
+    "sample": "convenience",
+    "sensitive_position": null
+   },
+   "n": {
+    "control": 259,
+    "treatment": 255,
+    "total": 514
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.combined_direct"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.sensitivity_bias"
+   ],
+   "estimate": "Study B: direct 0.539; standard list 0.578 (SE 0.073); combined 0.608 (SE 0.051); variance reduction 51.8%; Placebo I beta 0.913 (SE 0.091), p=0.339; Placebo II delta 0.034 (0.044)",
+   "diagnostics": {
+    "LT.placebo_split": "not_rejected"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "summary_only",
+    "where": "Tables 3-8 in paper; appendices not in text"
+   }
+  },
+  {
+   "id": "L8",
+   "topic": "Spanish-speaking neighbors (list first)",
+   "country": "online (Mechanical Turk, US)",
+   "year_fielded": "2013",
+   "design": "LD.paired_direct",
+   "features": {
+    "J": null,
+    "mode": "self_online",
+    "direct_question": "both_arms",
+    "sample": "convenience",
+    "sensitive_position": null
+   },
+   "n": {
+    "control": 253,
+    "treatment": 261,
+    "total": 514
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.combined_direct"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.sensitivity_bias"
+   ],
+   "estimate": "Study B: direct 0.113; standard list 0.144 (SE 0.083); combined 0.149 (SE 0.076); variance reduction 16.3%; Placebo I beta 0.767 (SE 0.229), p=0.309; Placebo II delta 0.027 (0.028)",
+   "diagnostics": {
+    "LT.placebo_split": "not_rejected"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "summary_only",
+    "where": "Tables 3-8 in paper; appendices not in text"
+   }
+  },
+  {
+   "id": "L9",
+   "topic": "Muslim teachers (list first)",
+   "country": "online (Mechanical Turk, US)",
+   "year_fielded": "2013",
+   "design": "LD.paired_direct",
+   "features": {
+    "J": null,
+    "mode": "self_online",
+    "direct_question": "both_arms",
+    "sample": "convenience",
+    "sensitive_position": null
+   },
+   "n": {
+    "control": 271,
+    "treatment": 243,
+    "total": 514
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.combined_direct"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.sensitivity_bias"
+   ],
+   "estimate": "Study B: direct 0.103; standard list 0.107 (SE 0.083); combined 0.123 (SE 0.074); variance reduction 20.1%; Placebo I beta 0.700 (SE 0.285), p=0.293; Placebo II delta 0.016 (0.027)",
+   "diagnostics": {
+    "LT.placebo_split": "not_rejected"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "summary_only",
+    "where": "Tables 3-8 in paper; appendices not in text"
+   }
+  },
+  {
+   "id": "L10",
+   "topic": "CNN (list first)",
+   "country": "online (Mechanical Turk, US)",
+   "year_fielded": "2013",
+   "design": "LD.paired_direct",
+   "features": {
+    "J": null,
+    "mode": "self_online",
+    "direct_question": "both_arms",
+    "sample": "convenience",
+    "sensitive_position": null
+   },
+   "n": {
+    "control": 260,
+    "treatment": 254,
+    "total": 514
+   },
+   "estimators": [
+    "LX.dim",
+    "LX.combined_direct"
+   ],
+   "estimands": [
+    "LQ.prevalence",
+    "LQ.sensitivity_bias"
+   ],
+   "estimate": "Study B: direct 0.496; standard list 0.645 (SE 0.101); combined 0.587 (SE 0.065); variance reduction 59.4%; Placebo I beta 0.847 (SE 0.135), p=0.256; Placebo II delta 0.132 (0.044)",
+   "diagnostics": {
+    "LT.placebo_split": "not_rejected"
+   },
+   "data": {
+    "public": false,
+    "doi": null,
+    "form": "summary_only",
+    "where": "Tables 3-8 in paper; appendices not in text"
+   }
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "identification",
+   "text": "Prevalence mu = E[Y] + E[1-Y](E[V|Z=1,Y=0]-E[V|Z=0,Y=0]), combining direct answers and list difference among direct-question non-admitters; needs monotonicity of direct answers and treatment independence of (W,X,Y)",
+   "designs": [
+    "LD.paired_direct"
+   ],
+   "estimators": [
+    "LX.combined_direct"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.iid_sampling",
+    "LA.dq_list_consistency"
+   ],
+   "relaxes": [],
+   "status": "proven",
+   "where": "Lemma 1"
+  },
+  {
+   "id": "R2",
+   "type": "estimator",
+   "text": "Nonparametric combined estimator mu-hat = Ybar + (1-Ybar)(V10bar - V00bar), root-n consistent, asymptotic normal, with plug-in variance and Wald CIs with asymptotic coverage",
+   "designs": [
+    "LD.paired_direct"
+   ],
+   "estimators": [
+    "LX.combined_direct"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.dq_no_false_admission",
+    "LA.iid_sampling"
+   ],
+   "relaxes": [],
+   "status": "proven",
+   "where": "Propositions 1-2"
+  },
+  {
+   "id": "R3",
+   "type": "estimator",
+   "text": "Combined estimator has strictly smaller asymptotic variance than difference in means under the assumptions",
+   "designs": [
+    "LD.paired_direct"
+   ],
+   "estimators": [
+    "LX.combined_direct"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.dq_no_false_admission",
+    "LA.iid_sampling"
+   ],
+   "relaxes": [],
+   "status": "proven",
+   "where": "Proposition 3"
+  },
+  {
+   "id": "R4",
+   "type": "test",
+   "text": "Placebo Test I: among direct-question admitters the list difference in means equals 1 under the joint null of monotonicity, no liars, no design effect, treatment independence; normal-approximation p-value",
+   "designs": [
+    "LD.paired_direct"
+   ],
+   "estimators": [
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.misreport_rate"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.iid_sampling",
+    "LA.dq_list_consistency"
+   ],
+   "relaxes": [],
+   "status": "proven",
+   "where": "Section 4.1, Proposition 4"
+  },
+  {
+   "id": "R5",
+   "type": "simulation",
+   "text": "Monte Carlo power of Placebo Test I varying admitter count, false confessors, liars, design-affected share and control variance",
+   "designs": [
+    "LD.paired_direct"
+   ],
+   "estimators": [
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.misreport_rate"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.dq_no_false_admission",
+    "LA.iid_sampling"
+   ],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Appendix C (not in text)"
+  },
+  {
+   "id": "R6",
+   "type": "test",
+   "text": "Placebo Test II: direct answer independent of list treatment (delta = 0); a rejection shows treatment independence fails; holds automatically if the direct question precedes the list",
+   "designs": [
+    "LD.paired_direct"
+   ],
+   "estimators": [
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.misreport_rate"
+   ],
+   "assumes": [
+    "LA.randomization"
+   ],
+   "relaxes": [],
+   "status": "proven",
+   "where": "Section 4.2, Proposition 5"
+  },
+  {
+   "id": "R7",
+   "type": "empirical",
+   "text": "Combined estimator reduced estimated variance 14% to 67% (Study A) and 16% to 65% (Study B) relative to difference in means in 10 lists on MTurk",
+   "designs": [
+    "LD.paired_direct"
+   ],
+   "estimators": [
+    "LX.combined_direct"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LA.no_liars",
+    "LA.dq_no_false_admission",
+    "LA.iid_sampling"
+   ],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Tables 3 and 6"
+  },
+  {
+   "id": "R8",
+   "type": "empirical",
+   "text": "Placebo Test I rejected for 2 of 5 lists when direct questions came first and 0 of 5 when lists came first; Placebo Test II rejected for 2 of 5 (nuclear power, CNN) when lists came first, indicating order effects; replication on 1,012 further subjects similar",
+   "designs": [
+    "LD.paired_direct"
+   ],
+   "estimators": [
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.misreport_rate"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.no_order_effect"
+   ],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Tables 4,5,7,8; Section 5.4"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Combined estimator with covariate adjustment (regression or poststratification) or for the double-list design, with variance proof",
+   "relaxes": [
+    "LA.dq_no_false_admission"
+   ],
+   "designs": [
+    "LD.paired_direct",
+    "LD.double_list"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "anchors": [
+    "R2",
+    "R3"
+   ],
+   "stakes": "Efficiency of the combined estimator when covariates or two lists are available is unproven; also whether bounds survive violations of monotonicity",
+   "known": "Paper only states regression extension would improve efficiency without proof"
+  }
+ ],
+ "notes": [
+  "[reader note] Appendices A-F (proofs, Monte Carlo, wording, study-difference tests, replication) not in the text file; proofs of Propositions 1-3 cited from Appendix B but not read.",
+  "[reader note] J not printed in the text; arm sizes per list per study taken from Table 1 diagonal cells; per-study arm sizes for List1: A 255 T/245 C, B 242 T/272 C. Table 1 header ordering T/C assumed.",
+  "[reader note] Placebo Test II (direct answer independent of treatment) has no exact LT term (profile proposal: LT.treatment_independence_dq_test, nearest LT.balance); not tagged in list diagnostics. Placebo Test I tagged LT.placebo_split.",
+  "[reader note] Monotonicity of direct answers tagged LA.dq_no_false_admission; the no-false-confession-to-list link tagged LA.dq_list_consistency in R1 and R4.",
+  "[reader note] Replication results (1,012 subjects) only summarized in text."
+ ]
+}

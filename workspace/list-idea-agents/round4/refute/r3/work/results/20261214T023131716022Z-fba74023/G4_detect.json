@@ -1,0 +1,45 @@
+{
+ "rows": [
+  {
+   "n": 1800,
+   "delta": 0.05,
+   "coverage_A": 0.9115,
+   "one_minus_coverage": 0.08850000000000002,
+   "interaction_rejection": 0.098,
+   "mcse": 0.006648157639526909
+  },
+  {
+   "n": 1800,
+   "delta": 0.1,
+   "coverage_A": 0.7565,
+   "one_minus_coverage": 0.24350000000000005,
+   "interaction_rejection": 0.25,
+   "mcse": 0.009682458365518542
+  },
+  {
+   "n": 1800,
+   "delta": 0.2,
+   "coverage_A": 0.34,
+   "one_minus_coverage": 0.6599999999999999,
+   "interaction_rejection": 0.646,
+   "mcse": 0.010693081875680181
+  },
+  {
+   "n": 1800,
+   "delta": 0.3,
+   "coverage_A": 0.0585,
+   "one_minus_coverage": 0.9415,
+   "interaction_rejection": 0.9425,
+   "mcse": 0.005205465877325487
+  },
+  {
+   "n": 5000,
+   "delta": 0.1,
+   "coverage_A": 0.465,
+   "one_minus_coverage": 0.5349999999999999,
+   "interaction_rejection": 0.5135,
+   "mcse": 0.011176263910627737
+  }
+ ],
+ "closed_form": "AB-only mean shift D at equal allocation: bias(pi_k) = D/2 for every k, interaction mean = D, SE(interaction) = 2 SE(main effect), so z_interaction = bias/SE_main and rejection rate = P(|N(bias/SE,1)| > 1.96) = 1 - coverage of the main-effect Wald interval"
+}

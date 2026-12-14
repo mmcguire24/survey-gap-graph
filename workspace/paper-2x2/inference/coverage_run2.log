@@ -1,0 +1,52 @@
+resuming with 1652 done, 1348 to go
+0 1348 3
+25 1348 14
+/mnt/attach/project-files/paper-2x2/inference/ml2x2.py:80: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.CLARABEL)
+50 1348 29
+/mnt/attach/project-files/paper-2x2/inference/ml2x2.py:80: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.CLARABEL)
+75 1348 40
+100 1348 56
+125 1348 70
+150 1348 84
+175 1348 95
+200 1348 110
+225 1348 125
+/mnt/attach/project-files/paper-2x2/inference/ml2x2.py:80: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.CLARABEL)
+/mnt/attach/project-files/paper-2x2/inference/ml2x2.py:80: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.CLARABEL)
+250 1348 138
+275 1348 155
+300 1348 169
+325 1348 184
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "/mnt/attach/project-files/paper-2x2/inference/coverage_sim.py", line 49, in one
+    lmax, x0 = pr.free(cnt); x = pr.em(cnt, x0=x0, iters=3000, tol=1e-10)
+               ~~~~~~~^^^^^
+  File "/mnt/attach/project-files/paper-2x2/inference/ml2x2.py", line 90, in free
+    return v, np.maximum(self.x.value, 0) / np.maximum(self.x.value, 0).sum()
+              ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+TypeError: '>=' not supported between instances of 'NoneType' and 'int'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/mnt/attach/project-files/paper-2x2/inference/coverage_sim.py", line 83, in <module>
+    for i, o in enumerate(p.imap_unordered(one, jobs, chunksize=2)):
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 451, in <genexpr>
+    return (item for chunk in result for item in chunk)
+                              ^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 873, in next
+    raise value
+TypeError: '>=' not supported between instances of 'NoneType' and 'int'

@@ -1,0 +1,376 @@
+[
+ {
+  "id": "EI1",
+  "title": "The control count as a monotone instrumental variable: a test of trait-control association and a tightening assumption",
+  "angle": "econ-imports",
+  "tag": "import",
+  "statement": "Manski and Pepper's (2000) monotone instrumental variable, with the latent control-condition count y0 as the instrument and the trait z as the outcome: P(z=1 | y0=y) is monotone in y. Because P(y0=y) is identified from the control arm, the restriction is linear in the type shares and fits the LP engine. Used two ways: (a) as a testable hypothesis about how the sensitive answer is associated with the control answers, jointly with Blair-Imai's assumptions; (b) as an identifying assumption that tightens the joint bound when liars and design effects are allowed.",
+  "formal": "Types t=(y0,y1,z,w) as in listlp. MIV-up: for adjacent y<y' with q0>0, x(y0=y,z=1)/q0[y] <= x(y0=y',z=1)/q0[y']; MIV-down reversed; MIV-either = union of the two identified sets. Test: statistic S = eps_min under {NFC, no liars, MIV-dir}; null DGP = the min-design-effect solution with moved types put back (so BI+MIV holds exactly, least favourable), parametric bootstrap B=100. Second test with liar cap 0.1 instead of no liars: eps_min and its basic-bootstrap 95% lower bound. Bounds: NFC, TV design effect eps=max(0.05, eps_min), liar cap delta in {0, 0.1, 0.25}, with and without MIV. Coordinates are the engine's analysis coordinates (NO-sensitive lists mirrored), so 'up' means holders of the sensitive answer give more same-direction answers to the control items.",
+  "test": {
+   "script": "scripts/idea1_miv.py",
+   "results": "results/idea1_miv.json",
+   "real_data": "31 lists (RIS16_yes skipped as the mirror of RIS16)",
+   "simulation": "J=4, y0~Bin(4,.45), P(z=1|y0)=.15+.1*y0 (pi=.33), no design effect, 10% of holders lie, all at y0=J; n=1000, 200 reps"
+  },
+  "numbers": {
+   "BI_rejected_alone_p05": [
+    "AMJ14_1",
+    "FGMR16_1",
+    "RIS16",
+    "CRAN_mexico"
+   ],
+   "BI_plus_MIV_down_rejected_where_BI_not": 17,
+   "lists_MIV_down_rejected": [
+    "KCG97_2",
+    "RTF10",
+    "GKMON12",
+    "GLYNN13",
+    "AMJ14_2",
+    "MPY14_1",
+    "MPY14_2",
+    "MGJ15_1",
+    "MGJ15_2",
+    "IPG15",
+    "LPS16_1",
+    "Coppock17",
+    "AALL1",
+    "AALL2",
+    "ACCG15_1",
+    "ACCG15_2",
+    "ACCG15_5"
+   ],
+   "BI_plus_MIV_up_rejected_where_BI_not": [
+    "GKN15 (p=0.05)",
+    "Coppock17 (p=0.00; rejects both directions)"
+   ],
+   "liarcap0.1_eps_min_lo95_positive": {
+    "plain": 3,
+    "MIV_up": 4,
+    "MIV_down": 16
+   },
+   "width_reduction_MIV_up": {
+    "delta0": {
+     "mean": 0.116,
+     "median": 0.067
+    },
+    "delta0.1": {
+     "mean": 0.08,
+     "median": 0.016,
+     "max": 0.423,
+     "max_list": "Coppock17 [0.212,0.517] -> [0.306,0.482]"
+    },
+    "delta0.25": {
+     "mean": 0.035
+    }
+   },
+   "width_reduction_MIV_either": {
+    "delta0": 0.087,
+    "delta0.1": 0.028,
+    "delta0.25": 0.015
+   },
+   "examples_delta0.1": {
+    "GKMON12": "[0.118,0.440] -> [0.147,0.394]",
+    "FGMR16_1": "[0.159,0.402] -> up [0.173,0.324]",
+    "MGJ15_1 down": "[0.090,0.343] -> [0.113,0.266]"
+   },
+   "simulation": {
+    "pop_bounds_plain": [
+     0.144,
+     0.554
+    ],
+    "pop_bounds_MIV_up": [
+     0.155,
+     0.554
+    ],
+    "mean_width_n1000": {
+     "plain": 0.397,
+     "MIV_up": 0.379
+    },
+    "MIV_up_falsely_infeasible_share": 0.0
+   }
+  },
+  "prior_work": {
+   "searches": [
+    "OpenAlex semantic: nonparametric sharp bounds list experiment misreporting design effect covariates",
+    "web: list experiment monotone instrumental variable / partial identification",
+    "web: list experiment correlation sensitive item control items acquiescence",
+    "web: Glynn 2013 control items correlated with sensitive item"
+   ],
+   "closest": [
+    "Manski and Pepper 2000 Econometrica (MIV); Manski and Pepper 2009",
+    "Imai 2011 JASA and Blair and Imai 2012 PA: ML models let the control-count distribution depend on z parametrically and identify P(y0,z) under BI",
+    "Glynn 2013 POQ: design advice on control items correlated with the sensitive item",
+    "Li 2019 PA: monotone liar shares (a shape restriction on liars, not on the trait)"
+   ],
+   "status": "not found: no list-experiment paper found that imposes or tests monotonicity of P(z|y0) nonparametrically, or tests it across many published lists. The association itself is estimable under BI (Blair-Imai shares), so the novelty is the restriction and the cross-list test."
+  },
+  "claim": "In 17 of 31 published lists the data reject (at 5%) that holders of the sensitive answer give fewer same-direction control answers, jointly with Blair-Imai's assumptions, while BI alone is rejected in only 4; the opposite (MIV-up) restriction is almost never rejected and is a data-supported way to tighten bounds when liars are allowed.",
+  "risk": "The test is joint: a rejection of BI+MIV-down could come from misreporting patterns BI excludes (e.g. many floor liars) rather than from association, though it survives a 10% liar cap on 16 lists. Pairs sharing a control arm (KCG97, MPY14, AALL) are not independent tests; no multiplicity correction. Narrowing under MIV-up is modest on most lists and is plug-in only. 'Up' is in analysis coordinates; a reader must not read it as 'holders know more control items'.",
+  "verdict": "survives",
+  "verdict_reason": "A new, linear, engine-ready restriction with a striking empirical regularity (one direction rejected on over half the lists); its identifying use is modest, its testing use is the contribution."
+ },
+ {
+  "id": "EI2",
+  "title": "Covariate-sharp bounds and covariate-sharpened refutation (cell LPs coupled by population budgets)",
+  "angle": "econ-imports",
+  "tag": "import",
+  "statement": "Randomisation makes pre-treatment covariates independent of assignment, so cell margins q0(.|x), q1(.|x) are identified and the sharp set uses them: one type model per cell, coupled by population-level design-effect and liar budgets. Pooled bounds are never sharper. eps_min(cells) = sum_x p(x) eps_min(x) >= eps_min(pooled): design effects of opposite sign in different cells can cancel in pooled margins.",
+  "formal": "Variables x_k over types for each cell k (weight p_k); per-cell margin equalities; population constraints sum_k p_k P_k(y1!=y0) <= eps and sum_k p_k [P_k(liar) - delta P_k(z=1)] <= 0; NFC; target sum_k p_k P_k(z=1). Null calibration by per-cell BI projection (parametric bootstrap, B=200) for refutation, and by a 'covariates irrelevant' DGP (every cell drawn from the pooled distribution) for the spurious narrowing that plug-in cell margins cause.",
+  "test": {
+   "script": "scripts/idea2_cells.py",
+   "results": "results/idea2_cells.json",
+   "real_data": "CRAN list package microdata: race (=KCG97_1) and affirm (=KCG97_2) with cells south x college; mexico with male x urban; mis (=CRAN_mis) with south x college. Counts reproduce lists.json exactly.",
+   "simulation": "two equal cells, J=4, y0~Bin(4,.5), pi=.05; cell A 30% deflate by one, cell B 30% inflate by one; n=4000; 300 reps"
+  },
+  "numbers": {
+   "real_width_ratio_cells_over_pooled_delta0.1": {
+    "KCG97_1": [
+     0.881,
+     "noise 0.867"
+    ],
+    "KCG97_2": [
+     0.884,
+     "noise 0.977"
+    ],
+    "CRAN_mexico": [
+     0.972,
+     "noise 0.913"
+    ],
+    "CRAN_mis": [
+     0.857,
+     "noise 0.839"
+    ]
+   },
+   "real_refutation_p": {
+    "KCG97_1": {
+     "pooled": 0.015,
+     "cells": 0.08
+    },
+    "KCG97_2": {
+     "pooled": 0.2,
+     "cells": 0.33
+    },
+    "CRAN_mexico": {
+     "pooled": 0.045,
+     "cells": 0.16
+    },
+    "CRAN_mis": {
+     "pooled": 0.215,
+     "cells": 0.5
+    }
+   },
+   "simulation": {
+    "pop_eps_min_pooled": 0.024,
+    "pop_eps_min_cells": 0.049,
+    "true_moved_share": 0.281,
+    "power_n4000": {
+     "pooled": 0.937,
+     "cells": 1.0
+    }
+   }
+  },
+  "prior_work": {
+   "searches": [
+    "OpenAlex semantic (above)",
+    "web: list experiment design effect test conditional on covariates / masking"
+   ],
+   "closest": [
+    "Horowitz and Manski 2000 JASA; Manski's conditional-then-integrate bounds",
+    "Cai, Kuroki and Sato 2006 Stat Med (covariate-adjusted bounds)",
+    "Jonzon, Gabriel, Sjolander and Sachs 2025 J Causal Inference ('Adding covariates to bounds: what is the question?')",
+    "Hatz and Randahl 2024 arXiv 2409.17195: subgroup heterogeneity in sensitivity bias masked in aggregate list data (simulation, no bounds)",
+    "Blair and Imai 2012 design-effect test is pooled"
+   ],
+   "status": "partly done: covariate-conditional bounds are standard in partial identification; not found applied to list-experiment sharp bounds or to eps_min."
+  },
+  "claim": "Sharp list-experiment bounds should condition on randomisation-balanced covariates; doing so can expose design effects that cancel in pooled data.",
+  "risk": "In real data the gains are mostly noise: plug-in cell margins narrow bounds as much under a 'covariates irrelevant' null as in the data (only KCG97_2 exceeds it, 11.6% vs 2.3%), and cell refutation loses power. Needs intersection-bounds inference (Chernozhukov-Lee-Rosen) to be usable.",
+  "verdict": "weak",
+  "verdict_reason": "Correct and easy, but in the four real lists with covariates it changes no conclusion beyond sampling noise; its main value is as a caution and as the scaffolding EI3 needs."
+ },
+ {
+  "id": "EI3",
+  "title": "Non-differential ceiling lying across covariate cells (HASM / Kreider-Pepper 'error rates independent of covariates')",
+  "angle": "econ-imports",
+  "tag": "import",
+  "statement": "Misclassification econometrics gets identifying power from assuming error rates do not vary with covariates (Hausman, Abrevaya and Scott-Morton 1998; non-differential errors in Kreider and Pepper 2007). Applied to ceiling liars: the share of top-stratum holders who leave the item out is the same in every covariate cell. Each cell caps that rate (the cap is Li 2019's lambda computed in the cell), so the common rate is capped by the smallest cell cap, which can be far below the pooled cap, and the liar-driven upper bound falls.",
+  "formal": "Cells as in EI2; per cell NFC and liars only at y1=J; population TV budget eps=0.05; for a common rate r on a grid (step 0.025): for every cell k, P_k(liar, y1=J) = r * P_k(z=1, y1=J) (linear for fixed r). Identified set of r = feasible grid points; prevalence bounds = union over feasible r. Compared with the pooled data (one cell) and with differential rates (r free per cell). Noise baseline: 40 draws of cells from the pooled distribution.",
+  "test": {
+   "script": "scripts/idea3_nondiff.py",
+   "results": "results/idea3_nondiff.json",
+   "real_data": "race, affirm, mexico, mis microdata as in EI2",
+   "simulation": "two equal cells, J=4, y0~Bin(4,.5), pi=.1 and .5 (independent of y0), ceiling liars at common rate .3, no design effect, true pi=.3; population and n=4000 (60 reps)"
+  },
+  "numbers": {
+   "KCG97_1": {
+    "pooled": {
+     "r_max": 0.85,
+     "upper": 0.499
+    },
+    "nondiff": {
+     "r_max": 0.675,
+     "upper": 0.3
+    },
+    "differential_upper": 0.497,
+    "noise_drop_upper": {
+     "mean": -0.083,
+     "q05": -0.151
+    }
+   },
+   "KCG97_2": {
+    "pooled": {
+     "r_max": 0.425,
+     "upper": 0.741
+    },
+    "nondiff": {
+     "r_max": 0.35,
+     "upper": 0.612
+    },
+    "noise_drop_upper": {
+     "mean": -0.019,
+     "q05": -0.068
+    }
+   },
+   "CRAN_mexico": {
+    "pooled_upper": 0.361,
+    "nondiff_upper": 0.366,
+    "note": "no gain"
+   },
+   "CRAN_mis": {
+    "pooled_upper": 0.646,
+    "nondiff_upper": 0.639,
+    "note": "within noise"
+   },
+   "simulation_population": {
+    "pooled_upper": 0.34,
+    "nondiff_upper": 0.319,
+    "width": [
+     0.045,
+     0.024
+    ],
+    "r_max": [
+     0.775,
+     0.65
+    ]
+   },
+   "simulation_n4000": {
+    "upper_pooled": 0.401,
+    "upper_nondiff": 0.395,
+    "true_r_in_set": 1.0
+   }
+  },
+  "prior_work": {
+   "searches": [
+    "web: list experiment liars ceiling effect covariates nondifferential misreporting",
+    "OpenAlex semantic (above)"
+   ],
+   "closest": [
+    "Hausman, Abrevaya and Scott-Morton 1998 J Econometrics",
+    "Kreider and Pepper 2007 JASA; Molinari 2008 J Econometrics",
+    "Blair and Imai 2012 PA: ML ceiling/floor liar model with covariate-dependent liar probabilities (parametric; a constant-rate model is its intercept-only case)",
+    "Li 2019 PA: lambda from the top stratum, pooled"
+   ],
+   "status": "partly done: the constant-liar-rate idea exists inside Blair-Imai's parametric ML model; not found as a nonparametric bound restriction, nor as the min-over-cells tightening of Li's lambda."
+  },
+  "claim": "If ceiling liars lie at the same rate in every demographic cell, the upper bound on KCG97 racial animus with ceiling liars falls from 0.50 to 0.30 (and from 0.74 to 0.61 for the affirmative-action item), beyond what cell noise produces.",
+  "risk": "The assumption may be the least plausible exactly where it bites (southerners may lie at different rates about racial attitudes); the min over cells is biased low in samples (40-draw noise baseline only); results come from one survey's two lists; the KCG97 pooled model already needs a design effect.",
+  "verdict": "survives",
+  "verdict_reason": "Large, noise-exceeding change on two real lists from a standard econometric restriction, linear and engine-ready; needs proper inference and a substantive defence of non-differential lying."
+ },
+ {
+  "id": "EI4",
+  "title": "Validation-calibrated sensitivity parameters and their transport (verification-sample identification read as breakdown calibration)",
+  "angle": "econ-imports",
+  "tag": "import",
+  "statement": "A list with a known population truth turns the joint bound around: the truth identifies the set of (design effect, liar cap) pairs consistent with the data, with lower frontier eps*(delta), the least design effect the mode must have caused given at most delta liars. The calibrated pair can then serve as a benchmark violation for other lists, the way omitted-variable sensitivity is benchmarked against observed confounders.",
+  "formal": "eps*(delta) = min P(y1!=y0) s.t. margins, NFC, pi = pi*, P(liar) <= delta pi* (one LP; linear because pi is fixed). Basic-bootstrap 95% interval (B=200). Transport: bounds of every other list under NFC, TV eps = max(eps*, own eps_min), liar cap delta.",
+  "test": {
+   "script": "scripts/idea4_validation.py",
+   "results": "results/idea4_validation.json",
+   "real_data": "RIS16 (Mississippi 2011, NO share 0.653) and RIS16_yes (0.347); transport to 30 lists",
+   "simulation": "none beyond the bootstrap (the frontier is a deterministic LP)"
+  },
+  "numbers": {
+   "RIS16_NO": {
+    "dim": 0.418,
+    "eps_min": 0.031,
+    "eps_star": {
+     "0": [
+      0.059,
+      [
+       0.029,
+       0.086
+      ]
+     ],
+     "0.05": [
+      0.05,
+      [
+       0.022,
+       0.081
+      ]
+     ],
+     "0.1": [
+      0.042,
+      [
+       0.014,
+       0.067
+      ]
+     ],
+     "0.2": [
+      0.031,
+      [
+       0.001,
+       0.051
+      ]
+     ]
+    }
+   },
+   "RIS16_YES": {
+    "dim": 0.582,
+    "eps_star_all_delta": [
+     0.059,
+     [
+      0.019,
+      0.092
+     ]
+    ],
+    "note": "overreport of YES: liars cannot help, only design effect (or false confessions)"
+   },
+   "transport_delta0": {
+    "lower_gt_0": "30 of 30 survive",
+    "lower_gt_0.1": "24 -> 18",
+    "lost": [
+     "MGJ15_1",
+     "MGJ15_2",
+     "GKN15",
+     "FGMR16_2",
+     "Eady17",
+     "ACCG15_4"
+    ],
+    "upper_ge_0.5_possible": "3 -> 11"
+   },
+   "transport_delta0.1": {
+    "lower_gt_0.1": "24 -> 20",
+    "upper_ge_0.5_possible": "6 -> 11"
+   }
+  },
+  "prior_work": {
+   "searches": [
+    "OpenAlex semantic: list experiment combined with validation data or aggregate truth",
+    "web: Chou Imai Rosenfeld sensitive survey questions with auxiliary information"
+   ],
+   "closest": [
+    "Rosenfeld, Imai and Shapiro 2016 AJPS (the Mississippi validation)",
+    "Chou, Imai and Rosenfeld 2020 SMR (aggregate truth as a constraint in list-experiment regression)",
+    "Kreider and Pepper 2007 (verification data in misclassification bounds)",
+    "Masten and Poirier 2020 (breakdown frontiers); Cinelli and Hazlett 2020 (benchmarking)",
+    "engine/findings.py already gives Mississippi's minimal eps per liar model"
+   ],
+   "status": "partly done: using validation truth in list estimation exists (Chou-Imai-Rosenfeld); calibrating the partial-identification sensitivity parameters and transporting them to other lists not found."
+  },
+  "claim": "The only validated list implies a mode-induced design effect of at least about 6% of respondents (no liars), and if other lists carry the same violation, 'prevalence above 10%' fails on 6 of 30 published lists.",
+  "risk": "One validation list; transport assumes mode effects are portable across topics and countries; the 95% interval reaches 0.03 (eps_min itself), so the calibration is loose; the frontier computation overlaps findings.py.",
+  "verdict": "weak",
+  "verdict_reason": "Useful as a framing (benchmarking sensitivity parameters), but rests on a single validation study and an untestable transport step."
+ }
+]

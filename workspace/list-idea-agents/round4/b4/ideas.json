@@ -1,0 +1,200 @@
+{
+ "agent": "b4",
+ "round": 4,
+ "ideas": [
+  {
+   "id": "b4-OT1",
+   "title": "Transport-cost design effects: with no liars the list model is a CDF box, an average-move (Wasserstein-1) budget gives closed-form sharp bounds for any J, and a TV budget's width comes mostly from respondents jumping more than one item",
+   "tag": "import",
+   "statement": "Neutral restatement: a two-arm randomized count experiment where the treated count is a latent count plus one binary trait. If the latent count may differ between arms and the allowed difference is priced by how far each respondent's count moves (optimal-transport cost), what values of the trait's share fit the data? Result: with no liars and no false confessions, the treated arm's control-count law G is feasible exactly when its CDF lies in the box F1(y) <= F_G(y) <= F1(y+1), and prevalence is linear in F_G. On the integers the Wasserstein-1 cost is the L1 distance between CDFs, so a budget E|Y1 - Y0| <= w makes the problem separable. The sharp bounds are [max(q1(J+1), W1(q0, q1) - w), min(1 - q1(0), 1 - W1(q0 + 1, q1) + w)], with q0 + 1 the control law shifted up one item. The smallest feasible budget is W1min = (W1(q0,q1) + W1(q0+1,q1) - 1)/2, half the triangle-inequality defect of q1 against the W1 geodesic from q0 to q0 + 1. It equals the sum of the negative parts of the Blair-Imai type shares. Without a design effect the list model says that q1 lies on that geodesic, at distance pi from q0. These forms hold whatever J is, unlike the TV minimum, which needs a taut string for J >= 4. Two consequences: (1) the W1 budget is a strictly stronger assumption than a mean-shift cap |E[Y1 - Y0]| <= w, yet it gives the same prevalence bounds whenever the data satisfy the Blair-Imai inequalities; otherwise it moves the side opposite each detected violation inward by twice that violation. (2) A TV budget eps in which each mover moves at most one item is again a CDF box (then P(move) = E|move| = W1), so it has a closed form too; on the data it equals the W1(eps) bounds, and each cost k^p with p >= 1 gives the same bounds. Plain TV(eps) intervals are a median 2.8 times as wide at eps_min + 0.05, so most of a TV budget's width comes from movers jumping two or more items. The same ratio appears on placebo splits, so it is a property of the TV restriction, not of these lists.",
+   "formal": "Types (y0, y1, z) with w = 0 (NoLiars, NoFalseConfessions). Lemma 1 (box): G is feasible iff F1(y) <= F_G(y) <= F1(y+1), y = 0..J-1 (necessity from Y1 <= Y1 + Z <= Y1 + 1; sufficiency by the quantile coupling of G and q1, then gluing (Y0, Y1) and (Y1, Z) conditionally on Y1); pi = q1(J+1) + sum_{y<J} (F_G(y) - F1(y)) = mean(q1) - mean(G). Lemma 2: min over couplings of E|Y1 - Y0| = W1(q0, G) = sum_{y<J} |F0(y) - F_G(y)|. Theorem 1: under E|Y1 - Y0| <= w the sharp set is [max(q1(J+1), DiM - w + 2 V_dn), min(1 - q1(0), DiM + w - 2 V_up)] with V_dn = sum (F1(y) - F0(y))_+ and V_up = sum (F0(y) - F1(y+1))_+, non-empty iff w >= V_dn + V_up. Using (F0 - F1) + 2 (F1 - F0)_+ = |F0 - F1| this is [max(q1(J+1), W1(q0,q1) - w), min(1 - q1(0), 1 - W1(q0+1,q1) + w)]. Proof: coordinatewise continuous knapsack (objective sum_y F_G(y), cost sum_y |F_G(y) - F0(y)|, box per coordinate); the minimum-cost point is clip(F0, box) and each further unit of budget moves the objective by one until the box binds. Corollary (mean cap): |E[Y1 - Y0]| <= eta gives [max(q1(J+1), DiM - eta), min(1 - q1(0), DiM + eta)] (pi = mean(q1) - mean(G), and the box contains G with every mean in its range). So W1(w) bounds equal mean(w) bounds iff V_dn = V_up = 0 or the floor/ceiling clip binds. Theorem 2 (one-item moves): if |Y1 - Y0| <= 1, then P(Y1 != Y0) = E|Y1 - Y0| >= W1, with equality for the quantile coupling, which keeps moves <= 1 iff F0(y-1) <= F_G(y) <= F0(y+1). So TV(eps) + MaxDisplacement(1) is box \u2229 box \u2229 L1-ball(eps), solved by the same knapsack. For c(k) = k^p, p >= 1: TV(b) \u2229 Disp(1) \u2282 {E c <= b} \u2282 W1(b), so whenever the first equals W1(b) every p >= 1 gives W1(b) bounds. W1(w) + Disp(k) is also a box knapsack for every k.",
+   "headlines": [
+    {
+     "value": "Closed-form W1-budget bounds and W1min match the engine LP to 1e-10 on 31 of 31 datasets (4 budgets each) and on 400 random count distributions (J = 2..5; 393 violate the Blair-Imai inequalities); the data are infeasible just below W1min in 393 of 393. The one-item TV(eps) and W1 + displacement-k closed forms match the LP with 0 feasibility mismatches.",
+     "estimand": "LQ.prevalence sharp bounds and the minimal W1 design effect W1min = min E|Y1 - Y0| under NoLiars, NoFalseConfessions",
+     "denominator": "respondents",
+     "comparator_at_equal_slack": "engine LP (listlp.bounds plus a row sum_t |y1 - y0| x_t <= w) at the same w and assumptions",
+     "conditional_on": [
+      "NoLiars",
+      "NoFalseConfessions",
+      "E|Y1-Y0| <= w (W1 budget, items per respondent)"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "w = W1min + {0, 0.01, 0.03, 0.1, 0.3} on data (stamped run uses W1min + {0.01, 0.02, 0.05, 0.10}); random instances w = W1min + U(0, 0.5), eps ~ U(0, 0.6)",
+     "estimator": "identification",
+     "sampling": "population",
+     "sided": "n/a",
+     "scope": "31 of 31 datasets from listdata.datasets() (all of them), plus 400 random Dirichlet(0.7) count distributions",
+     "closed_form_attempt": "Closed form proved (Theorems 1 and 2 in formal); the LP is only a check",
+     "source_reproduced": "not applicable: no published number used",
+     "script": "b4/scripts/s1_transport_bounds.py run 20261213T200318520104Z-ecb8ec52; b4/scripts/s6_random_check.py run 20261213T201150372721Z-1c5c5025"
+    },
+    {
+     "value": "At equal budget (w = eta = W1min + 0.05 items per respondent) the W1 bounds equal the mean-shift bounds on 20 of 31 datasets and are narrower on 11 (mean width 0.096 vs 0.104); 17 of 31 datasets have W1min = 0, and only 1 has V_up > 0",
+     "estimand": "width of the LQ.prevalence sharp interval",
+     "denominator": "respondents",
+     "comparator_at_equal_slack": "DesignEffectMean(eta = w) with NoLiars, NoFalseConfessions: same budget in items per respondent, same misreporting assumptions; the budget w = eta is in items per respondent for both, the headline value is an interval width in respondent shares",
+     "conditional_on": [
+      "NoLiars",
+      "NoFalseConfessions",
+      "E|Y1-Y0| <= w"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "slack in {0.01, 0.02, 0.05, 0.10}: equal on 18, 19, 20, 22 of 31 datasets",
+     "estimator": "identification (plug-in shares)",
+     "sampling": "point estimate",
+     "sided": "n/a",
+     "scope": "31 of 31 datasets (listdata.datasets())",
+     "closed_form_attempt": "Corollary in formal: the two coincide iff V_dn = V_up = 0 or the floor/ceiling clip binds; the count only says how often plug-in data sit there",
+     "source_reproduced": "not applicable",
+     "script": "b4/scripts/s1_transport_bounds.py run 20261213T200318520104Z-ecb8ec52 (summary.json slack_0.05)"
+    },
+    {
+     "value": "At the same share of movers eps = max(TVmin, W1min) + 0.05, TV(eps) prevalence intervals are a median 2.8 times (range 2.2-4.7) as wide as TV(eps) intervals in which each mover moves one item; the one-item intervals equal the closed-form W1(eps) intervals on 31 of 31 datasets, as do the k^2-cost intervals. On 93 placebo splits the median ratio is 3.3 (range 2.1-9.9), so the ratio comes from the TV restriction itself, not from the lists",
+     "estimand": "ratio of widths of the LQ.prevalence sharp interval: DesignEffectTV(eps) vs DesignEffectTV(eps) + MaxDisplacement(1)",
+     "denominator": "none",
+     "comparator_at_equal_slack": "DesignEffectTV(eps) at the same eps (share of respondents) with NoLiars, NoFalseConfessions",
+     "conditional_on": [
+      "NoLiars",
+      "NoFalseConfessions",
+      "DesignEffectTV(eps)",
+      "MaxDisplacement(1) for the narrower interval"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "slack in {0.01, 0.02, 0.05, 0.10}: medians 3.6, 3.3, 2.8, 2.5; minimum over datasets 1.9",
+     "estimator": "identification (plug-in shares)",
+     "sampling": "point estimate",
+     "sided": "n/a",
+     "scope": "31 of 31 datasets (listdata.datasets()); placebo: 3 artefact_check.placebo_split splits per dataset (93)",
+     "closed_form_attempt": "One-item TV interval in closed form (Theorem 2); TV interval by LP (its minimum is a taut string, LE.r3.epsmin_exact_form). The ratio has no closed form; for small eps it is bounded above by about J, since a TV mover can shift the count by up to J items",
+     "source_reproduced": "not applicable",
+     "script": "b4/scripts/s1_transport_bounds.py run 20261213T200318520104Z-ecb8ec52; placebo b4/scripts/s5_placebo_ratio.py run 20261213T201114359657Z-beaffab7"
+    }
+   ],
+   "known_check": "Searched OpenAlex ('list experiment' OR 'item count technique') AND (Wasserstein OR 'optimal transport' OR 'transport cost'): 0 hits; web search: no list paper using transport costs. Closest list results in the seed: PM.de_tv_mean_not_nested (TV and mean caps are not nested; here W1 sits inside both and equals the mean cap for prevalence on BI-consistent data), LE.r3.epsmin_exact_form (TV eps_min needs a taut string for J >= 4; W1min is closed form), LE.r3.truth_mean_shift / A3-1 (with a validation truth: many small vs few large shifts), LE.exp4.tv_lemma (TV between arms explains away a result), LE.f5_6.one_item_deflation (one-item deflation without a budget leaves prevalence nearly unbounded above). Outside lists: Ekeland, Galichon and Henry 2010 (Economic Theory) use optimal transport to measure how far data are from an incomplete model; the 1-D identity W1 = L1 distance of CDFs is textbook; the sum of negative type shares is the Andrews-Soares S1-type statistic. The box form of Blair-Imai identification is implicit in Blair and Imai 2012. Not found: a transport-cost design-effect budget for lists, the geodesic reading of the list model, the closed-form W1 bounds, or the TV-vs-one-item decomposition.",
+   "ademp": {
+    "aims": "No simulation. Real-data identification checks: do the closed forms reproduce the LP, how do W1, mean-shift and TV budgets compare at equal budget, and how much of a TV interval's width comes from moves of more than one item?",
+    "data_generating_mechanisms": "None simulated. Real data: plug-in shares of the 31 datasets (listdata.datasets()), chosen before results. Verification only: 400 random Dirichlet(0.7) count distributions, J = 2..5. Placebo: artefact_check.placebo_split.",
+    "estimands": "Sharp prevalence bounds and W1min, exact (closed form and LP)",
+    "methods": "Engine LP with added rows (TransportBudget, MaxDisplacement in b4/scripts/otlib.py), closed forms, engine DesignEffectMean and DesignEffectTV. Hypotheses tried, including dropped ones: (h1) W1 bounds strictly narrower than mean-cap bounds on every dataset - false, equal on BI-consistent data (proved); (h2) TV + one-item moves always equal W1(eps) - false in general (26 of 96 feasible random instances differ), true on 31 of 31 datasets at the slacks used; (h3) costs k^p with p >= 1 tighter than W1 - not on data (equal 31 of 31); (h4) W1min = TVmin - holds on 27 of 31, W1min > TVmin on 4 (AMJ14_1, AMJ14_2, ACCG15_3, GLYNN13, all J = 4); (h5) a uniform prior over G within the W1 set gives a much narrower posterior than the set - no, 85-90% of the width at J = 3-4 (kept in NOTES, not a headline).",
+    "performance_measures": "Maximum absolute difference closed form vs LP; counts of equal intervals; width ratios (median, range); placebo ratios"
+   },
+   "leads": [
+    "W1 and one-item bounds for subgroup prevalence and contrasts (the box is per cell; a population budget couples cells as in F2T-A)",
+    "inference: W1min and the bounds are W1 distances between discrete laws, so Sommerfeld-Munk (2018) directional limits apply; see b4-RB1 for what goes wrong without them",
+    "the geodesic reading suggests a design diagnostic: the triangle defect W1(q0,q1) + W1(q1,q0+1) - 1"
+   ],
+   "builds_on": [
+    "LE.r3.epsmin_exact_form",
+    "PM.de_tv_mean_not_nested",
+    "LE.exp4.tv_lemma",
+    "LE.r3.truth_mean_shift",
+    "LE.engine.bi_shares"
+   ]
+  },
+  {
+   "id": "b4-RB1",
+   "title": "Robust Bayes (Giacomini-Kitagawa) for list experiments with a transport design-effect budget: exact in closed form, but its credible regions under-cover where real lists sit (zero Blair-Imai type shares), and its posterior refutation probability flags a design effect on 30% of placebo splits",
+   "tag": "import",
+   "statement": "Neutral restatement: for a set-identified share whose sharp bounds are known functions of two multinomial laws, use multiple-prior (robust) Bayesian inference: a posterior on the identified laws, an arbitrary prior inside the set, and report the range of posterior means and the smallest region that contains the set with 95% posterior probability. With no liars, no false confessions and a W1 design-effect budget w (b4-OT1), the set is [max(q1(J+1), W1(q0,q1) - w), min(1 - q1(0), 1 - W1(q0+1,q1) + w)]. Its lower end is convex and its upper end concave in phi = (q0, q1), so GK's analysis is exact from Dirichlet draws. The ends have kinks exactly where a Blair-Imai type share is 0 (|F0(y) - F1(y)| or |F0(y) - F1(y+1)| at 0). At a zero share the posterior of |d_y| is a folded normal that sits above 0, so the posterior of the lower end is shifted up by about sqrt(2 v_y / pi) per zero share, and the robust credible region misses the true set. This is the Kitagawa, Montiel Olea, Payne and Velez (2020) failure for nondifferentiable functions, and list data sit there: 15 of 31 datasets' Blair-Imai projections have at least one zero share, and low-prevalence lists have several. In simulations calibrated to the 31 datasets, the GK region covers the true set 82% of the time at w = 0 and 89-90% at w = 0.02-0.05, with per-dataset coverage as low as 2-36% on low-prevalence lists. A percentile bootstrap fails the same way. A Bonferroni projection CI at the same level covers at least 99.5% everywhere, at about 1.6-2 times the width. GK's posterior probability that the set is empty (that the data need a design effect larger than w) is not a calibrated test. With m zero type shares and no design effect, it exceeds 0.95 at about P(Gamma(m,1) > log 20) = 0.05, 0.20, 0.42 for m = 1, 2, 3 (simulated 0.06, 0.23, 0.42). On the real lists it exceeds 0.95 on 6 of 31 datasets, and on 30% of 155 placebo splits that have no design effect. A Bonferroni type-share test rejects on 1 of 31 datasets (RIS16) and on 5.8% of the same placebos. What the data teach about the design effect: only its lower bound W1min(phi). Inside the set, a uniform prior on the unidentified treated control-count law gives a limiting posterior whose 95% interval spans 85-90% of the set at J = 3-4, so the prior narrows little.",
+   "formal": "phi = (q0, q1) ~ independent Dirichlet(n0 + 1/2), Dirichlet(n1 + 1/2). l(phi) = max(q1(J+1), q1(J+1) + sum_{y<J} |d_y| - w), d_y = F0(y) - F1(y); u(phi) = min(1 - q1(0), 1 - q1(0) - sum_{y<J} |e_y| + w), e_y = F0(y) - F1(y+1); set non-empty iff (W1(q0,q1) + W1(q0+1,q1) - 1)/2 <= w. l is convex and u concave in phi, so by Jensen E[l | data] >= l(E[phi | data]) and E[u | data] <= u(E[phi | data]) before conditioning on non-emptiness. Kink set: {d_y = 0} \u222a {e_y = 0}, the zero Blair-Imai type shares (pi(y,1) = d_y, pi(y+1,0) = -e_y). At d_y = 0, with posterior sd s_y, the posterior mean of |d_y| is about s_y sqrt(2/pi) > 0 = |d_y|, and the sampling distribution of the plug-in is shifted by the same amount, so the region's lower end lies above l(phi_true) with probability well above 0.025 (coverage failure as in Kitagawa et al. 2020). Refutation: with m zero shares asymptotically independent, posterior P(violation) is about 1 - prod_i Phi(Z_i) with Z_i iid N(0,1) under repeated sampling, so P(posterior P > 0.95) = P(-sum log U_i > log 20) = e^{-3} sum_{k<m} 3^k / k! (values 0.05, 0.20, 0.42, 0.65 for m = 1..4). Valid comparator: Bonferroni two-sided intervals for the 2J CDF differences and one-sided Wilson bounds for q1(0) and q1(J+1) at level 0.05/(2J+2) each, projected through the closed form (min |d| over an interval = distance from 0).",
+   "headlines": [
+    {
+     "value": "Pooled coverage of the 95% GK robust credible region for the true W1-budget prevalence set: 0.82 at w = 0, 0.89 at w = 0.02, 0.90 at w = 0.05 on kinked DGMs; 7 of 31 datasets below 0.90 at w = 0.02, minimum 0.36 (GLYNN13); minimum 0.015 at w = 0 (AMJ14_2). The Bonferroni projection CI at the same level covers 0.995 or more on 31 of 31 datasets, with mean width 0.38 vs 0.21 at w = 0.02",
+     "estimand": "frequentist coverage of the true identified set [l, u] for LQ.prevalence by the GK robust credible region",
+     "denominator": "none",
+     "comparator_at_equal_slack": "Bonferroni projection CI for the same identified set at the same 95% level, same assumptions (NoLiars, NoFalseConfessions, same w); also a percentile-bootstrap region built the same way (pooled 0.82, 0.89, 0.90)",
+     "conditional_on": [
+      "NoLiars",
+      "NoFalseConfessions",
+      "E|Y1-Y0| <= w"
+     ],
+     "dgp_builds_in": [
+      "NoLiars",
+      "NoFalseConfessions",
+      "NoDesignEffect (K DGM: Blair-Imai projection of each dataset, negative type shares set to 0)"
+     ],
+     "tested_assumption": [],
+     "search_bounds": "w in {0, 0.02, 0.05}; also interior DGM I (pooled GK coverage 0.92, 0.94, 0.93) and design-effect DGM E (deflation W1 <= 0.03, w = 0.05, pooled 0.93)",
+     "estimator": "GK robust credible region: Dirichlet(n + 1/2) posterior, R = 1000 draws, prior conditioned on a non-empty set, shortest region by grid over the lower end",
+     "sampling": "with uncertainty",
+     "sided": "two-sided",
+     "scope": "31 of 31 datasets (listdata.datasets()), one DGM each at fielded arm sizes, 200 repetitions per dataset and DGM (Monte Carlo SE about 0.004 pooled, 0.015 per dataset)",
+     "closed_form_attempt": "Identified set in closed form (b4-OT1); the bias at a kink is the folded-normal mean s sqrt(2/pi); coverage itself has no closed form, so it is simulated",
+     "source_reproduced": "not applicable: GK implemented from the definition (posterior-mean set and shortest robust credible region), no published list number to reproduce",
+     "script": "b4/scripts/s3_coverage.py run 20261213T200735093077Z-005986cf (summary.json K_w_*)"
+    },
+    {
+     "value": "With no design effect (w = 0, K DGM), GK's posterior P(set empty) > 0.95 occurs in 0.06, 0.23 and 0.42 of samples for lists with 1, 2 and 3 zero type shares, against the closed-form approximation P(Gamma(m,1) > log 20) = 0.05, 0.20, 0.42; pooled 0.082 vs 0.004 for a Bonferroni type-share test at 5%",
+     "estimand": "false-alarm rate of the rule 'posterior probability that a design effect is needed exceeds 0.95'",
+     "denominator": "none",
+     "comparator_at_equal_slack": "Bonferroni one-sided type-share test at 5% (our own simple test, not the Blair-Imai 2012 R implementation), same data, same assumptions",
+     "conditional_on": [
+      "NoLiars",
+      "NoFalseConfessions",
+      "NoDesignEffect (w = 0)"
+     ],
+     "dgp_builds_in": [
+      "NoLiars",
+      "NoFalseConfessions",
+      "NoDesignEffect"
+     ],
+     "tested_assumption": [],
+     "search_bounds": "m = number of zero type shares in the DGM, 0..3 (16, 11, 2, 2 datasets)",
+     "estimator": "posterior P(W1min(phi) > 0) from 1000 Dirichlet(n + 1/2) draws",
+     "sampling": "with uncertainty",
+     "sided": "one-sided",
+     "scope": "31 of 31 datasets (listdata.datasets()), K DGM, 200 repetitions each",
+     "closed_form_attempt": "e^{-3} sum_{k<m} 3^k/k!, from independent folded coordinates (formal); matches the simulation within Monte Carlo error at m = 1..3",
+     "source_reproduced": "not applicable",
+     "script": "b4/scripts/s3_coverage.py run 20261213T200735093077Z-005986cf (summary.json K_false_alarm)"
+    },
+    {
+     "value": "On the real data, GK's posterior probability that some design effect is needed exceeds 0.95 on 6 of 31 datasets (median 0.60) and on 30% of 155 placebo splits with no sensitive item; the Bonferroni type-share test rejects on 1 of 31 (RIS16) and on 5.8% of the same placebo splits",
+     "estimand": "posterior P(W1min(phi) > 0 | data), the GK posterior probability that the no-design-effect model is refuted",
+     "denominator": "datasets",
+     "comparator_at_equal_slack": "Bonferroni one-sided type-share test at 5% on the same datasets and placebo splits, same assumptions (NoLiars, NoFalseConfessions, no design effect); cf. LE.r3.epsmin_lcb (1 of 31 at 95% for TV)",
+     "conditional_on": [
+      "NoLiars",
+      "NoFalseConfessions",
+      "NoDesignEffect"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [
+      "NoDesignEffect"
+     ],
+     "search_bounds": "thresholds 0.5 (17 of 31) and 0.95 (6 of 31); W1min > 0.01 with probability > 0.95: 2 of 31",
+     "estimator": "Dirichlet(n + 1/2) posterior, R = 4000 draws, seed 11",
+     "sampling": "with uncertainty",
+     "sided": "one-sided",
+     "scope": "31 of 31 datasets (listdata.datasets()); placebo: 5 artefact_check.placebo_split splits per dataset (155)",
+     "closed_form_attempt": "W1min(phi) in closed form per draw; no closed form for the posterior probability",
+     "source_reproduced": "not applicable",
+     "script": "b4/scripts/s2_robust_bayes_real.py run 20261213T200640250410Z-ab02cb91; comparator b4/scripts/s7_bi_test_real.py run 20261213T201210450560Z-44e83cb9"
+    }
+   ],
+   "known_check": "The mechanism is general and known: Giacomini and Kitagawa 2021 (robust Bayes for set-identified models, in prior_work as giacomini_kitagawa2021), Moon and Schorfheide 2012 (Bayesian vs frequentist sets in partially identified models), Kitagawa, Montiel Olea, Payne and Velez 2020 (J. Econometrics 217(1): Bayesian credible sets for directionally differentiable functions can under-cover), Gustafson 2015 (transparent parametrisation). Searched OpenAlex for lists with 'partial identification', 'set identified', 'robust Bayes', 'multiple priors' or 'identified set': 0 hits. Bayesian list papers found (Lu and Traunmueller 2026, PSRM; Rendall, Jackson and Handcock 2026, SocArXiv; Hussain et al. 2013) are all point-identified, with no design effect and no liars, and Rendall et al.'s saturated model leaves the prevalence unconstrained. Frequentist neighbours in the seed: LE.r3.epsmin_lcb and LE.r3.breakdown_ci (A4-1, A2-2: plug-in design effects are mostly noise; valid bands are wider). New here, as far as found: the exact closed-form GK analysis for lists, locating its kinks at zero Blair-Imai type shares, the coverage loss measured on list-calibrated DGMs, and the false-alarm law of the posterior refutation probability.",
+   "ademp": {
+    "aims": "Does the GK robust credible region cover the W1-budget prevalence set at 95% when lists sit on the Blair-Imai boundary, and is GK's posterior refutation probability a usable design-effect test? Against the idea: coverage >= 0.95 at the kinked DGMs or false-alarm rate <= 0.05.",
+    "data_generating_mechanisms": "Per dataset (31, listdata.datasets()), fielded arm sizes: K = Blair-Imai projection of the plug-in shares (negative shares set to 0, renormalised; no design effect, zero shares = kinks); I = 0.9 K + 0.1 uniform over types (no zero shares); E = K with treated arm 0.97 q1 + 0.03 q1 shifted down one item (deflation design effect, W1 <= 0.03, violates no design effect). All keep NoLiars and NoFalseConfessions; K and I at w = 0 are the nulls.",
+    "estimands": "True identified set [l, u] at the DGM's population (q0, q1), closed form, w in {0, 0.02, 0.05} (K, I) and 0.05 (E)",
+    "methods": "GK robust credible region (Dirichlet(n + 1/2), R = 1000); percentile-bootstrap region (same construction, B = 1000); Bonferroni projection CI (valid, conservative); refutation: posterior P(empty) > 0.95 vs Bonferroni type-share test at 5%. Hypotheses listed before running (NOTES.md ADEMP): H1 GK under-covers at K (supported); H2 GK covers at I (partly: 0.92-0.94, since I's smallest shares are still within about one SE of 0); H3 false alarms follow P(Gamma(m,1) > log 20) (supported); H4 Bonferroni covers everywhere at a width cost (supported, >= 0.985). Dropped after looking: a headline on the GK posterior-mean set being inside the plug-in set (only 4 of 26 at w = 0.02: the lower end moves inward as Jensen predicts, the upper end does not, because of the Dirichlet(1/2) prior and conditioning on non-emptiness); a headline on prior-driven narrowing (85-90% of the set, too small).",
+    "performance_measures": "Coverage of [l, u] (both ends), mean width, false-alarm rate; 200 repetitions per dataset and DGM (6200 pooled; Monte Carlo SE about 0.004 pooled, 0.015 per dataset)"
+   },
+   "leads": [
+    "a valid and shorter interval for the W1-budget set: Sommerfeld-Munk directional bootstrap for W1 on finite spaces, or a Fang-Santos numerical-delta bootstrap, compared with the Bonferroni projection",
+    "GK with a TV budget (no closed form; LP per draw)",
+    "posterior-predictive checks of the Blair-Imai boundary instead of P(empty)"
+   ],
+   "builds_on": [
+    "b4-OT1",
+    "LE.r3.epsmin_lcb",
+    "LE.r3.breakdown_ci",
+    "LE.f5_5.conjugate_distance_bias"
+   ]
+  }
+ ]
+}

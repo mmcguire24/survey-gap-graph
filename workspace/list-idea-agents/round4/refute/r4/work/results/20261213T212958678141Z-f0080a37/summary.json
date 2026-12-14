@@ -1,0 +1,137 @@
+{
+ "K_w_0.0": {
+  "pooled": 0.8164516129032259,
+  "min": 0.01,
+  "argmin": "AMJ14_2",
+  "n_below_090": 10,
+  "n_none": 23,
+  "mean_width": 0.17046912311464446
+ },
+ "K_w_0.02": {
+  "pooled": 0.8850000000000001,
+  "min": 0.355,
+  "argmin": "GLYNN13",
+  "n_below_090": 8,
+  "n_none": 1,
+  "mean_width": 0.21145941248369327
+ },
+ "K_w_0.05": {
+  "pooled": 0.9008064516129034,
+  "min": 0.28,
+  "argmin": "GLYNN13",
+  "n_below_090": 5,
+  "n_none": 0,
+  "mean_width": 0.263153894322155
+ },
+ "false_alarm_by_m": {
+  "0": {
+   "n": 17,
+   "pooled": 0.036000000000000004,
+   "formula": 0.0,
+   "per_dataset": [
+    0.0,
+    0.0,
+    0.0,
+    0.002,
+    0.005,
+    0.008,
+    0.015,
+    0.018,
+    0.019,
+    0.021,
+    0.022,
+    0.03,
+    0.045,
+    0.052,
+    0.09,
+    0.131,
+    0.154
+   ],
+   "n_off_by_3se": 7
+  },
+  "1": {
+   "n": 10,
+   "pooled": 0.07509999999999999,
+   "formula": 0.05000000000000002,
+   "per_dataset": [
+    0.041,
+    0.042,
+    0.044,
+    0.045,
+    0.051,
+    0.052,
+    0.08,
+    0.103,
+    0.109,
+    0.184
+   ],
+   "n_off_by_3se": 4
+  },
+  "2": {
+   "n": 2,
+   "pooled": 0.242,
+   "formula": 0.1997866136776996,
+   "per_dataset": [
+    0.206,
+    0.278
+   ],
+   "n_off_by_3se": 1
+  },
+  "3": {
+   "n": 2,
+   "pooled": 0.452,
+   "formula": 0.42414691004802363,
+   "per_dataset": [
+    0.281,
+    0.623
+   ],
+   "n_off_by_3se": 2
+  }
+ },
+ "false_alarm_pooled": {
+  "gk": 0.08874193548387097,
+  "bonf": 0.004612903225806452
+ },
+ "real_placebo": {
+  "real_gk_gt_095": 6,
+  "real_median_p": 0.6,
+  "real_bonf": [
+   "RIS16"
+  ],
+  "real_unadj": [
+   "AMJ14_1",
+   "CRAN_mexico",
+   "GLYNN13",
+   "KCG97_1",
+   "RIS16"
+  ],
+  "placebo_n": 155,
+  "placebo_gk_gt_095": 0.3032258064516129,
+  "placebo_bonf": 0.05806451612903226,
+  "placebo_unadj": 0.1935483870967742,
+  "placebo_gk_by_J": {
+   "3": {
+    "n": 75,
+    "rate": 0.25333333333333335,
+    "gamma_formula_m_eq_J": 0.42414691004802363
+   },
+   "4": {
+    "n": 80,
+    "rate": 0.35,
+    "gamma_formula_m_eq_J": 0.6481880369615967
+   }
+  },
+  "gk_threshold_at_bonf_placebo_rate": 0.999,
+  "real_gk_rejections_at_that_threshold": 0,
+  "gk_threshold_at_5pct_placebo": 0.999225,
+  "real_gk_rejections_at_5pct_threshold": 0,
+  "real_gk_gt_095_keys": [
+   "AMJ14_1",
+   "AMJ14_2",
+   "CRAN_mexico",
+   "GLYNN13",
+   "KCG97_1",
+   "RIS16"
+  ]
+ }
+}

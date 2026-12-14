@@ -1,0 +1,163 @@
+{
+ "refuter": "r1",
+ "known_answer_tests": [
+  {
+   "test": "Blair-Imai shares: listlp.type_ranges(d, blair_imai()) == blair_imai_shares(d)",
+   "lists": [
+    "AALL1",
+    "Eady17",
+    "HM09",
+    "GLYNN13"
+   ],
+   "result": "pass (max diff 1.4e-16); GLYNN13 refutes Blair-Imai (min share -0.013), so it has no ranges",
+   "script": "refute/r1/work/kat.py run 20261213T212358665996Z-db270b22"
+  },
+  {
+   "test": "Li 2019 engine vs hand formula (lambda = 1 - q1(J+1)/q0(J); upper = sum_y min(t_y/(1-lambda), q0(y)); lower = DiM)",
+   "lists": [
+    "Coppock17",
+    "GKN15",
+    "AMJ14_1"
+   ],
+   "result": "pass on Coppock17 and GKN15 (to 1e-15). AMJ14_1 has t_min = -0.05 (CDF dominance fails), the engine reports infeasible, which is correct. Keeps NoDesignEffect and NoFalseConfessions; liars relaxed with no design effect only",
+   "script": "refute/r1/work/kat.py run 20261213T212358665996Z-db270b22"
+  },
+  {
+   "test": "Li 2019 on bounds/data/m15_summary.csv via bounds/validate.py",
+   "result": "not run: neither file exists in sandbox/bounds (only data/lists.json)"
+  },
+  {
+   "test": "coding: engine load of RIS16 equals the hand mirror of the raw counts; DiM(RIS16) + DiM(RIS16_yes) = 1",
+   "lists": [
+    "RIS16",
+    "RIS16_yes"
+   ],
+   "result": "pass (mirror exact; sum 1.0). The b1 ideas use only control-arm laws, or the standard assumptions in engine coordinates, so coding does not change any of them",
+   "script": "refute/r1/work/kat.py run 20261213T212358665996Z-db270b22"
+  },
+  {
+   "test": "BCM 2020 Table 4",
+   "result": "not used by b1; not run"
+  }
+ ],
+ "ideas": [
+  {
+   "id": "B1-PRIV",
+   "verdict": "survives_cut",
+   "reason": "The theorem, frontiers and audit counts reproduce. Two wordings are refuted. (1) 'Negatively dependent items are necessary' is false above delta = 2^-J: positively dependent items reach eps_int = 0, and all five flagged arms are overdispersed. (2) 'Independent within respondents' should read population-level independence, i.e. a Poisson-binomial law; within-respondent independence allows mixtures, which cover every law.",
+   "headlines": [
+    {
+     "text": "min eps_int over independent-item lists = log J, attained only by Bin(J,1/2)",
+     "implication_tested": "If true, no Poisson-binomial law for J = 2..8 has eps_int < log J, and an adversarial optimiser lands at p = 1/2. If the hypothesis read 'independent within respondent', mixtures of PB laws would also obey the bound.",
+     "test": "Own pmf and differential-evolution minimiser over p in [0,1]^J, J = 2..8. Uniform propensity and two-class mixtures of within-respondent-independent items.",
+     "verdict": "survives_cut",
+     "reason": "Min ratio eps/log J = 1.0000 at p = 1/2 for every J, so the theorem holds for Poisson-binomial / ULC laws. The hypothesis 'independent within respondents' is wrong: items i.i.d. Bernoulli(U) given U ~ U(0,1) are independent within respondent and give a flat law with eps_int = 0. A two-class mixture gives 0.35 < log 4.",
+     "corrected": "Replace 'independent within respondents' with 'independent in the population (Poisson-binomial control count, no heterogeneity across respondents)'.",
+     "script": "refute/r1/work/priv_check.py run 20261213T212543747105Z-b0fc258d (T1, T2, T2b); refute/r1/work/priv_check2.py run 20261214T022923190271Z-ee4e7e46 (B)"
+    },
+    {
+     "text": "cost of independence on the frontier: J=4 0.33-0.66 nats, J=5 0.38-0.65, J=3 0 for delta <= 1/8",
+     "implication_tested": "If true, an independent minimiser (own DE for PB, own closed-form tent law for all laws) gives the same differences at the delta endpoints, and J = 3 PB = dep for delta <= 1/8. If 'negatively dependent items are necessary' (title) holds, no positively dependent law beats the PB frontier at any delta.",
+     "test": "Own frontiers at 9 delta values per J (closed-form tent law matches LP to 3e-7). Frontier over laws certified positively dependent (Var > mu(1-mu/J), LP + bisection over the mean).",
+     "verdict": "survives_cut",
+     "reason": "Reproduced: J=4 0.660 (delta 0.001) to 0.331 (delta 1/16); J=5 0.647 to 0.384; J=3 equal to 1e-12 up to 1/8. Title clause refuted. At delta >= 0.15, certified positively dependent laws beat PB (J=4: 0.32 vs log 4; reach 0 at delta 0.2). For delta <= 2^-J they never beat PB on the grid, so 'necessary' holds only there.",
+     "corrected": "Negative dependence is necessary to beat independent items only when delta <= 2^-J; above that, positive dependence (heterogeneous propensities) also beats them and reaches 0.",
+     "script": "refute/r1/work/priv_check.py run 20261213T212543747105Z-b0fc258d (T3, T4); refute/r1/work/priv_check2.py run 20261214T022923190271Z-ee4e7e46 (A)"
+    },
+    {
+     "text": "5 of 28 distinct control arms outside the independent-item region at 95%; 8 of 28 at the point estimate",
+     "implication_tested": "If the rule has level <= 5%, it rejects rarely on samples from the least favourable PB law (Bin(J,1/2) when delta >= 2^-J), with an independent seed per arm. If the reading 'items dependent within respondent' holds, the flagged arms cannot be explained by within-respondent-independent heterogeneous items.",
+     "test": "Own bootstrap rule (2000 draws) on the 28 control arms. Size: 300 reps per arm at Bin(J,1/2), independent crc32 seeds per arm. Variance-ratio bootstrap for the 5 flagged arms.",
+     "verdict": "survives_cut",
+     "reason": "Same 5 and same 8 (denominator: 28 distinct control arms). gap_q95 runs from -0.18 (RTF10) to -0.87 (AALL1). Size: max 0.67%, mean 0.11%. All five are overdispersed (variance ratio lower 95% bound 1.26-1.88), which is what heterogeneity across respondents produces. The finding is 'not population-level independent'; 'dependent within respondent' does not follow.",
+     "corrected": "5 of 28 control arms reject population-level item independence (Poisson-binomial); all five are overdispersed, i.e. positively dependent at the population level.",
+     "script": "refute/r1/work/priv_check.py run 20261213T212543747105Z-b0fc258d (T5); refute/r1/work/priv_check2.py run 20261214T022923190271Z-ee4e7e46 (C, D)"
+    }
+   ],
+   "flip_numbers": [
+    {
+     "statement": "eps_int of the control law with J items i.i.d. Bernoulli(U) given U ~ Uniform(0,1) (items independent within respondent, population item correlation 1/3); J = 3, 4, 5",
+     "expected": 0.0,
+     "flips": "statement 'independent within respondents => eps_int >= log J', and the audit reading 'items dependent within respondent'",
+     "script": "refute/r1/work/priv_check2.py run 20261214T022923190271Z-ee4e7e46 (B_within_respondent.uniform_J*); refute/r1/work/priv_check.py run 20261213T212543747105Z-b0fc258d (T2)"
+    },
+    {
+     "statement": "J = 4, delta = 0.15: min eps_int over control laws with q(0), q(4) <= delta and Var(Y) > mu(1 - mu/4) (certified positive sum of item covariances), vs the Poisson-binomial frontier log 4 = 1.386",
+     "expected": 0.322,
+     "flips": "title clause 'negatively dependent items are necessary' (true only for delta <= 2^-J)",
+     "script": "refute/r1/work/priv_check2.py run 20261214T022923190271Z-ee4e7e46 (A_posdep_frontier['4'], delta 0.15)"
+    },
+    {
+     "statement": "Lower 95% bootstrap bound of Var(Y)/(mu(1-mu/J)) on the control arms of AALL1, AMJ14_2, BIL14, FGMR16_2 and RTF10 (4000 multinomial draws, independent seed per arm)",
+     "expected": "1.75, 1.26, 1.39, 1.52, 1.88 (all > 1)",
+     "flips": "the reading that lists beating the bound show negative dependence; they are positively dependent",
+     "script": "refute/r1/work/priv_check2.py run 20261214T022923190271Z-ee4e7e46 (C_flagged_var_ratio)"
+    }
+   ]
+  },
+  {
+   "id": "B1-SHAPE",
+   "verdict": "survives_cut",
+   "reason": "12, 14 and 21 of 28 control arms, 11 of 28 variance-ratio CIs and 21 of 31 treated arms all reproduce with my own NPMLE and PB fits. The size checks hold. 'Any exchangeable-items model' is refuted (finite exchangeability). The claim holds with 'conditionally i.i.d. items given respondent characteristics' wording.",
+   "headlines": [
+    {
+     "text": "12 of 28 control arms reject the binomial moment cone (Holm, chi2_J bound)",
+     "implication_tested": "If true, my own cone fit (401-point NPMLE by EM, with a certified upper bound on its gap to the cone maximum) gives the same Holm set even at the lower-bound LR. If the model class is 'any exchangeable-items model', every exchangeable law lies in the cone. If the test keeps its level, draws from fitted cone laws rarely reject.",
+     "test": "Own NPMLE (EM + gap bound) on 28 control arms. Finite-exchangeable counterexamples: fixed count, and urn draws of 4 items from N. Size: 50 reps at the fitted cone law of GLYNN13, CRAN_mexico and AMJ14_2, independent seeds per arm.",
+     "verdict": "survives_cut",
+     "reason": "Same 12 of 28, also with the lower-bound LR. The largest LR difference from b1 is 0.37. Size at 0.05: 0-2%; at 0.05/28: 0 of 150. But J = 4 items with exactly two true at random positions are exchangeable and have variance 0 < 1. KL to the cone is 0.98 per respondent, so about 5 respondents give an expected LR above chi2_4(0.95). Exchangeable urn draws of 4 from N leave the cone for every finite N (KL 0.39 at N = 5, 5.6e-5 at N = 256). With 'conditionally i.i.d. given W' the count is Binomial(J, g(W)) given W by definition, so the cone claim holds (also for infinitely exchangeable items, de Finetti).",
+     "corrected": "Replace 'any exchangeable-items model' with 'any model with control items conditionally i.i.d. given respondent characteristics (including infinitely exchangeable items)'.",
+     "script": "refute/r1/work/shape_check.py run 20261213T214253941833Z-1397c286; refute/r1/work/shape_check2.py run 20261214T072350654798Z-bc2fcb39 (E1, E2, E3)"
+    },
+    {
+     "text": "14 of 28 control arms reject population-level independence (Holm); 21 of 28 reject at least one; 21 of 31 treated arms reject",
+     "implication_tested": "If true, my own PB MLE (60 starts, different parametrisation) gives the same Holm sets, and draws from fitted PB laws rarely reject at the Holm level.",
+     "test": "Own PB MLE on 28 control and 31 treated arms (chi2_J or chi2_{J+1} bound, Holm). Size: 50 reps at fitted PB laws of RTF10, BIL14 and KCG97_1, independent seeds per arm. Variance-ratio 95% CI (4000 draws, independent seeds).",
+     "verdict": "survives",
+     "reason": "Same 14, same 21 of 28 and same 21 of 31 (treated denominator 31 datasets). PB LR matches b1 to 3e-9. Variance-ratio CI below 1: 11 of 28. Size at 0.05: 0-2%; at 0.05/28: 1 of 150 (KCG97_1), consistent with chance. The borderline Holm rejections (KCG97_1 p = 0.0011, AMJ14_1 p = 0.0021) clear their Holm thresholds (0.0031, 0.0033). The over/underdispersion pattern across lists holds by construction (cone => Var >= binomial; PB => Var <= binomial), not as an empirical finding. Placebo splits are not a null here, because a half of a control arm has the same law. The parametric size check is used instead.",
+     "corrected": null,
+     "script": "refute/r1/work/shape_check.py run 20261213T214253941833Z-1397c286; refute/r1/work/shape_check2.py run 20261214T072350654798Z-bc2fcb39 (E3, E4, E5)"
+    }
+   ],
+   "flip_numbers": [
+    {
+     "statement": "KL divergence from the law of the count of J = 4 exchangeable binary items with exactly 2 true (point mass at 2) to the closest mixture of Binomial(4, p): closed form -log(6/16)",
+     "expected": 0.981,
+     "flips": "the phrase 'any exchangeable-items model' (the cone claim holds only with conditionally i.i.d. wording)",
+     "script": "refute/r1/work/shape_check2.py run 20261214T072350654798Z-bc2fcb39 (E1_fixed_count)"
+    }
+   ]
+  },
+  {
+   "id": "B1-DBL",
+   "verdict": "survives_cut",
+   "reason": "Point identification and the J_A + J_B + 1 equal-law-of-the-total equalities reproduce with my own design matrix and least squares. But these equalities are not the only testable implications. Nonnegativity of the identified joint law adds inequality restrictions, and valid tables that meet every equality can still fail them.",
+   "headlines": [
+    {
+     "text": "identified in 36 of 36 (J_A, J_B); restrictions = J_A + J_B + 1, each the equal-law-of-the-total contrast; 'its only testable implication is that the total has the same law in both groups'",
+     "implication_tested": "If identification holds, my own design map has full column rank and least squares recovers random joints. If the equalities are the only testable implications, every pair of valid probability tables that meets them is produced by some nonnegative joint law.",
+     "test": "Own design matrix, rank and left null space for J_A, J_B in 1..6. Least-squares recovery of 10 random joints per case. LP feasibility of a nonnegative joint for (a) a hand-built J_A = J_B = 1 table pair and (b) 2000 perturbed random joints, J_A = J_B = 3. Standard assumptions kept in both lists; nothing relaxed.",
+     "verdict": "survives_cut",
+     "reason": "36 of 36 identified. Equality restrictions are 36 of 36 = J_A + J_B + 1 and span the total contrasts. Recovery error 2e-15. Refuted: the J_A = J_B = 1 pair meets every equality and both tables are valid, but the recursion gives u(0,0) = P(Z=1, C_A=0, C_B=0) = -0.05, so no nonnegative joint exists. In the random check, 233 of 1328 valid, equality-satisfying table pairs have no nonnegative joint. The equalities are the only equality restrictions; nonnegativity of the recursion output adds inequality restrictions, the double-list analogue of the Blair-Imai negative-share test. Also, conditional_on omits no cross-list spillover: A's sensitive item must not change answers to B's control items, which per-list NoDesignEffect does not cover. Not computed, a definitional point.",
+     "corrected": "The only equality restrictions are the J_A + J_B + 1 equal-law-of-the-total contrasts. Nonnegativity of every recursion cell gives further inequality restrictions. Add 'no cross-list design effect' to conditional_on.",
+     "script": "refute/r1/work/dbl_check2.py run 20261214T023334169884Z-b29ec9cc"
+    }
+   ],
+   "flip_numbers": [
+    {
+     "statement": "J_A = J_B = 1 double list. Group 1 P(T_A, C_B): (0,0) .3, (0,1) .125, (1,0) .075, (1,1) .25, (2,0) .125, (2,1) .125. Group 2 P(C_A, T_B): (0,0) .3, (0,1) .075, (0,2) .125, (1,0) .125, (1,1) .25, (1,2) .125. Both meet the equal-total equalities (totals .3, .2, .375, .125). Recursion value u(0,0) = M2(0,1) - M1(0,1)",
+     "expected": -0.05,
+     "flips": "the clause 'its only testable implication is that the total count has the same law in both groups'",
+     "script": "refute/r1/work/dbl_check2.py run 20261214T023334169884Z-b29ec9cc (counterexample_J1_J1)"
+    },
+    {
+     "statement": "J_A = J_B = 3: of 2000 Dirichlet(0.7) joints with one cell lowered by U(0.005, 0.03) and renormalised, the count whose implied tables are valid (1328, all meeting the equalities) but admit no nonnegative joint (HiGHS LP)",
+     "expected": "233 of 1328",
+     "flips": "same clause (shows the inequality restrictions bind in a sizeable region)",
+     "script": "refute/r1/work/dbl_check2.py run 20261214T023334169884Z-b29ec9cc (random_J3_J3)"
+    }
+   ],
+   "overlap_note": "Round 1 DES2 ('Double list experiment under design effects and liars, with the within-person joint counts') may contain this identification as its no-relaxation baseline. Only its title is available, so this cannot be settled."
+  }
+ ]
+}

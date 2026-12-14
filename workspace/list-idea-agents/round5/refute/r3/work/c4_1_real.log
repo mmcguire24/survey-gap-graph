@@ -1,0 +1,52 @@
+reproduction all match: True 1014
+listdata crosscheck: {1: True, 2: False, 3: False, 4: False, 5: False}
+{
+"forward/main": {
+"n_tests": 20,
+"n_p_below_05": 0,
+"min_p": 0.07490783973909683,
+"n_holm_below_05": 0,
+"sum_z2": 13.220678184949433,
+"df": 20
+},
+"forward/inter": {
+"n_tests": 20,
+"n_p_below_05": 2,
+"min_p": 0.0030909636931258796,
+"n_holm_below_05": 0,
+"sum_z2": 28.37465340977187,
+"df": 20
+},
+"backward/main": {
+"n_tests": 20,
+"n_p_below_05": 0,
+"min_p": 0.06272002514769098,
+"n_holm_below_05": 0,
+"sum_z2": 10.368141649916,
+"df": 20
+},
+"backward/inter": {
+"n_tests": 20,
+"n_p_below_05": 1,
+"min_p": 0.006196466793383249,
+"n_holm_below_05": 0,
+"sum_z2": 16.857378381228703,
+"df": 20
+},
+"forward_all": {
+"n_tests": 40,
+"n_p_below_05": 2,
+"n_holm_below_05": 0
+},
+"backward_all": {
+"n_tests": 40,
+"n_p_below_05": 1,
+"n_holm_below_05": 0
+}
+}
+firstbyone = 2*list1treat + directsfirst: {'main': True, 'replication': True}
+randomization combined: {'forward/main': {'sum_z2': np.float64(13.220678184949433), 'p': np.float64(0.8622754491017964), 'draws': 500}, 'forward/inter': {'sum_z2': np.float64(28.374653409771874), 'p': np.float64(0.10978043912175649), 'draws': 500}, 'backward/main': {'sum_z2': np.float64(10.368141649916), 'p': np.float64(0.9560878243512974), 'draws': 500}, 'backward/inter': {'sum_z2': np.float64(16.857378381228706), 'p': np.float64(0.656686626746507), 'draws': 500}}
+main/34 {'M1': [0.459, 0.369], 'M2': [0.295, 0.207], 'M2b': [0.195, 0.11], 'pA': np.float64(0.089), 'pB': np.float64(0.135), 'assoc_M2b': np.float64(0.183), 'assoc_M2b_boot_se': 0.107, 'assoc_M2b_ci95_percentile': [-0.027, 0.397]}
+replication/34 {'M1': [0.21, 0.348], 'M2': [0.096, 0.193], 'M2b': [0.065, 0.107], 'pA': np.float64(0.071), 'pB': np.float64(0.114), 'assoc_M2b': np.float64(0.057), 'assoc_M2b_boot_se': 0.104, 'assoc_M2b_ci95_percentile': [-0.146, 0.252]}
+SE ratio M1/M2b: {'min': 2.1548576804440565, 'median': 3.348795279448832, 'max': 4.072415118791306, 'n': 20}
+stamp 20261214T123130761129Z-9d449c8c

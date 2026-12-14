@@ -7,6 +7,8 @@ This repo is the shared workspace for the concept graph of survey-methodology pa
 
 The full procedure is in `PROCESS.md`. Read it first. This file adds the rules for working in parallel.
 
+**Other work in this repo** (list-experiment graph, bounds engine, claims graph, holdout, idea-agent rounds, the 2x2 paper and its data): start at `docs/handoff/INDEX.md`, which links a guide for each piece and the branch map (`docs/handoff/BRANCHES.md`).
+
 **Hard constraint on all research:** every result must be provable mathematically, computationally or theoretically. No new surveys.
 
 ## State (2026-12-11, after batch A8)

@@ -1,0 +1,536 @@
+{
+ "agent": "A",
+ "ideas": [
+  {
+   "id": "A1-VPICT",
+   "mechanism_names": [
+    "randomized response: cheater / self-protective noncompliance detection with two randomization probabilities (Clark-Desharnais design)",
+    "list experiments: floor liars observationally equivalent to non-holders one count lower",
+    "econometrics: partial identification of a mixing share under a convolution (deconvolution with unknown noise law); relaxing independence by a bounded total-variation deviation (c-dependence)",
+    "epidemiology: one-sided misclassification (false negatives) with unknown rate"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Tang, Wu, Chow and Tian 2025, Mathematics 13(18):2973 (VPICT)",
+     "doi_or_url": "10.3390/math13182973",
+     "section": "2.1-2.2 (design, Poisson model, EM)",
+     "read": "part",
+     "what_it_has": "The exact two-group design and noncompliance model (Y_g = X + Q_g, theta = P(U=1|Z=1)), X ~ Poisson, MOM estimator of pi needing p != 1/2, EM for (pi, theta, lambda).",
+     "difference": "No identification argument for theta; theta is estimated only through the Poisson likelihood with X implicitly independent of Z. No statement that theta is unidentified nonparametrically, no sharp set, no bounded-dependence interval, no Fisher-information share."
+    },
+    {
+     "cite": "Wu, Tang, Fung and Tian 2020, Statistics in Medicine 39(29) (PICTNC)",
+     "doi_or_url": "10.1002/sim.8736",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Poisson ICT with a noncompliance parameter; parametric estimation and tests.",
+     "difference": "Parametric (Poisson) model; control group answers X only. No nonparametric identification analysis found in what was read."
+    },
+    {
+     "cite": "Wu and Tang 2016, Statistical Methods in Medical Research 25(6) (NRR triangular model with noncompliance)",
+     "doi_or_url": "10.1177/0962280214533022",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Two-group nonrandomized (triangular) design that estimates prevalence and noncompliance without a count item.",
+     "difference": "Without the count item theta is identified by the two groups (Clark-Desharnais logic); the idea's point is that adding X breaks this unless X is independent of Z."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex keyword",
+     "query": "Poisson item count technique noncompliance",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex keyword",
+     "query": "variant probability item count technique",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex semantic",
+     "query": "identifiability of non-compliance rate in nonrandomized response triangular crosswise model two groups",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex semantic",
+     "query": "item count technique self-protective no-saying identifiability nonparametric",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex citations",
+     "query": "works citing W3086924729 and W4414208267",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "web",
+     "query": "item count technique noncompliance identifiability nonparametric self-protective bounds",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "WebFetch",
+     "query": "mdpi.com/2227-7390/13/18/2973 (VPICT full text, two passes)",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium",
+   "note": "Design and parametric estimation of theta are known (Tang 2025; Wu 2020). Not found: the sharp identified set for theta without the Poisson/independence assumption, the point-identification recursion under X independent of Z only, the TV-bounded LP interval, or the Poisson-information share. Mechanism in (ii) is the list-experiment floor-liar equivalence (Blair-Imai 2012, Li 2019 in seed); (iv) is the bounded-dependence relaxation idea of Masten-Poirier 2018 in another metric. PICTNC body not read; it could contain an identifiability remark."
+  },
+  {
+   "id": "A1-FACT",
+   "mechanism_names": [
+    "factorial designs: 2x2 interaction contrast identifies the product term",
+    "randomized response: measuring association between two sensitive attributes (two-attribute RR designs)",
+    "crossover / carryover effects across periods (cross-list spillover = carryover design effect)",
+    "copula / Frechet bounds for a joint law from marginals (non-factorial assignments)"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Christofides 2005, Metrika (RR for two sensitive characteristics at the same time)",
+     "doi_or_url": "10.1007/s001840400355",
+     "section": "metadata (seed christofides2005)",
+     "read": "metadata",
+     "what_it_has": "Joint estimation of two sensitive characteristics in randomized response.",
+     "difference": "Randomized response, not two separately fielded count lists; no factorial inclusion-exclusion on bivariate CDFs, no design comparison or spillover breakdown."
+    },
+    {
+     "cite": "Fox and Tracy 1984, Social Science Research (Measuring associations with randomized response)",
+     "doi_or_url": "10.1016/0049-089x(84)90020-6",
+     "section": "metadata",
+     "read": "metadata",
+     "what_it_has": "Association between RR-measured variables.",
+     "difference": "RR scrambling, not list arms; no identification comparison of assignment designs."
+    },
+    {
+     "cite": "Imai, Park and Greene 2015, Political Analysis 23(2)",
+     "doi_or_url": "10.1093/pan/mpu017",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Uses a list-predicted sensitive trait as a regressor for another outcome.",
+     "difference": "Model-based (one list, outcome observed directly); not the nonparametric joint law of two list-measured traits."
+    },
+    {
+     "cite": "Diaz 2023/2024, Journal of Experimental Political Science (double list experiments)",
+     "doi_or_url": "seed diaz2023",
+     "section": "tests for carryover design effects",
+     "read": "part",
+     "what_it_has": "Opposite-arm (double list) designs and carryover design effects from one list to the other, with tests.",
+     "difference": "One sensitive item, prevalence only; no joint prevalence, no factorial assignment, no breakdown size for spillover."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex semantic",
+     "query": "item count technique two sensitive characteristics joint prevalence correlation association",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex OQL",
+     "query": "(item count | list experiment* | unmatched count) and (two sensitive | multiple sensitive | joint | correlation | association between)",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex semantic",
+     "query": "list experiment predicted responses explanatory variable relationship between two sensitive behaviors",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "web",
+     "query": "list experiments correlation between two sensitive items joint distribution two lists randomized independently",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "web",
+     "query": "factorial list experiment OR cross-randomized list experiments OR two list experiments joint prevalence",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "alphaXiv",
+     "query": "joint distribution or correlation of two sensitive traits each measured by its own list experiment",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex get_work",
+     "query": "Perri, Rueda and Cobo 2017 multiple sensitive item sum technique",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium",
+   "note": "Joint/association estimation of two sensitive traits is known in randomized response, and cross-list carryover is known (Diaz). Not found for lists: the bivariate inclusion-exclusion closed form under independent cross-randomization, the comparison with same-arm/opposite-arm/shared-control designs, or a spillover breakdown. The interaction-contrast algebra itself is standard factorial-design reasoning, so the identification step alone is unlikely to be judged novel."
+  },
+  {
+   "id": "A2-1",
+   "mechanism_names": [
+    "robust statistics: minimal contamination level for an approximate stochastic order (trimming)",
+    "goodness of fit: mixture index of fit pi-star (smallest share outside the model)",
+    "mixture models / multiple testing: lower confidence bound on a mixing proportion from a CDF confidence band",
+    "causal inference: lower bound on the share of always-takers affected (violation of exclusion / full mediation)",
+    "econometrics: intersection bounds / moment-inequality inference on a max of linear functionals"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Alvarez-Esteban, del Barrio, Cuesta-Albertos and Matran 2016, TEST (A contamination model for the stochastic order; arXiv 1412.1920)",
+     "doi_or_url": "10.1007/s11749-016-0494-2",
+     "section": "Prop 2.5; Sec 3 (Thm 3.1, bias, Sec 3.3 confidence bounds)",
+     "read": "part",
+     "what_it_has": "Minimal contamination making two CDFs stochastically ordered = sup(G-F); plug-in is biased upward with a non-normal limit when the maximizer set has several points; contact-set bootstrap and lower/upper confidence bounds.",
+     "difference": "One one-sided order trimmed in both samples; the list functional is a two-sided band (shift by 0 or 1) with contamination of the baseline only, giving the taut-string/pair form. Inference method differs (band widening by monotonicity vs contact-set bootstrap). Not applied to list experiments."
+    },
+    {
+     "cite": "Patra and Sen 2016, JRSS-B",
+     "doi_or_url": "10.1111/rssb.12148",
+     "section": "metadata (named by idea agent)",
+     "read": "metadata",
+     "what_it_has": "Lower confidence bound for a mixing proportion via a CDF band and monotonicity of the minimal-contamination functional.",
+     "difference": "Same inference device; one-sample two-component mixture, not the list band problem."
+    },
+    {
+     "cite": "Kwon and Roth 2026, Review of Economic Studies (Testing Mechanisms)",
+     "doi_or_url": "10.1093/restud/rdag028",
+     "section": "Prop 3.1, Sec 4, applications",
+     "read": "part",
+     "what_it_has": "Sharp LP lower bound on the fraction of always-takers affected (minimal violation share), test of zero via Cox-Shi/ARP/FSST.",
+     "difference": "Reports plug-in point estimates of the lower bound and plug-in defier breakdowns, no confidence bound on the share; mediation/IV setting, not lists."
+    },
+    {
+     "cite": "Reiczigel et al. 2017, BJMSP (bias-corrected pi-star); Rudas, Clogg and Lindsay 1994, JRSS-B",
+     "doi_or_url": "10.1111/bmsp.12118",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Plug-in minimal-contamination index is biased; asymptotic and jackknife CIs undercover; bootstrap bias correction and confidence limits.",
+     "difference": "Contingency-table models, not the list band; same plug-in bias phenomenon as the placebo-split finding."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex semantic",
+     "query": "lower confidence bound on the minimal proportion of the population that violates the model, mixture index of fit pi-star",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex keyword",
+     "query": "contamination model for approximate stochastic order",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex semantic",
+     "query": "similarity of samples and trimming two-sample total variation level alpha similarity test",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "alphaXiv",
+     "query": "arXiv 1412.1920 full text (sections 1-3.3)",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex semantic",
+     "query": "list experiment design effect magnitude confidence bound proportion of respondents affected, partial identification inference item count",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex semantic",
+     "query": "inference on the smallest fraction of defiers or units violating the exclusion restriction consistent with the data, lower confidence bound",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex citations",
+     "query": "works citing Cox-Shi 2023 (W3065003916), newest 50",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "alphaXiv",
+     "query": "arXiv 2404.11739 full text grep for confidence/inference on the lower bound",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex resolve",
+     "query": "Patra-Sen 2016; Genovese-Wasserman 2004; Meinshausen-Rice 2006; Kitagawa 2015; Kedagni-Mourifie 2020; Huber-Mellace 2015; Davies-Kovac 2001",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium",
+   "note": "One paper covers the shared core of A2-1 and A4-1: Alvarez-Esteban et al. 2016 (minimal contamination for a CDF order constraint, max-type functional, upward plug-in bias, valid confidence bounds). Kwon-Roth 2026 is the nearest causal-inference analogue (minimal affected share via LP; tests zero, no CI on the share). The O(J) taut-string computation is the classical taut-string through a tube (Davies-Kovac 2001); not checked whether the PV-in-a-band identity is stated there. No list-experiment paper found giving a confidence bound on the minimal design-effect share."
+  },
+  {
+   "id": "A2-2",
+   "mechanism_names": [
+    "sensitivity analysis: breakdown point / breakdown frontier inference",
+    "partial identification: confidence sets for LP-defined bounds; never-empty CIs when the plug-in set is empty",
+    "IV: sensitivity to a share of defiers (monotonicity violations)",
+    "robust statistics: confidence bands propagated through monotone functionals"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Masten and Poirier 2020, Quantitative Economics 11(1)",
+     "doi_or_url": "seed masten_poirier2020",
+     "section": "breakdown frontier inference (seed record)",
+     "read": "cited",
+     "what_it_has": "Lower confidence bands for breakdown points/frontiers via bootstrap of directionally differentiable maps.",
+     "difference": "General method, not the list LP; the idea uses monotonicity of the reduced form in (l,u,DiM) and simultaneous one-sided widening instead of a delta-method bootstrap."
+    },
+    {
+     "cite": "Stoye 2021, CeMMAP WP (simple, short, never-empty CI)",
+     "doi_or_url": "10.47004/wp.cem.2021.2321",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "CI for interval-identified parameters that is never empty even when the sample bounds cross.",
+     "difference": "Needs asymptotically normal endpoint estimators; the idea treats empty widened sets as a model rejection instead."
+    },
+    {
+     "cite": "Kwon and Roth 2026, Review of Economic Studies",
+     "doi_or_url": "10.1093/restud/rdag028",
+     "section": "applications (defier robustness)",
+     "read": "part",
+     "what_it_has": "Plug-in breakdown in the defier share for an LP lower bound.",
+     "difference": "Plug-in breakdowns, exactly the object the idea shows to be biased; no CI on the breakdown."
+    },
+    {
+     "cite": "Noack 2021, arXiv 2106.06421",
+     "doi_or_url": "10.48550/arxiv.2106.06421",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Sensitivity of LATE to a bounded share of defiers.",
+     "difference": "IV setting; not list LPs."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex semantic",
+     "query": "valid confidence bounds for identified sets via monotonicity in distribution functions and simultaneous confidence bands, breakdown point lower confidence bound sensitivity analysis",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex semantic",
+     "query": "list experiment design effect magnitude confidence bound proportion of respondents affected, partial identification inference item count",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex citations",
+     "query": "works citing Cox-Shi 2023 (W3065003916)",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "alphaXiv",
+     "query": "Kwon-Roth 2404.11739 full-text grep",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium",
+   "note": "Inference on breakdown points is known in general (Masten-Poirier); widening a CDF band through a monotone functional is a standard device (also Patra-Sen, Alvarez-Esteban et al.). Not found: the monotone reduced form for the list LP or any CI on list-experiment breakdowns; the simulation finding that plug-in breakdowns overstate robustness is consistent with Kwon-Roth-style plug-ins being common practice."
+  },
+  {
+   "id": "A3-1",
+   "mechanism_names": [
+    "causal inference: fraction of units affected given marginal laws (Frechet-Makarov / LP over couplings, support restrictions)",
+    "validation data / known-benchmark calibration of a measurement design",
+    "robust statistics: Markov-type bound (mean shift / max shift <= share moved)",
+    "optimal transport: minimal mass moved under a cap on move distance"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Huang, Fang, Hanley and Rosenblum 2016, Biostatistics 18(2)",
+     "doi_or_url": "10.1093/biostatistics/kxw049",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "Sharp LP bounds on the fraction whose ordinal potential outcome changes, with support restrictions on the joint law; plug-in can be inconsistent.",
+     "difference": "Both potential-outcome marginals observed; no hidden binary item, no known external prevalence, no move-size frontier."
+    },
+    {
+     "cite": "Chou, Imai and Rosenfeld 2017, SMR (seed chou_imai_rosenfeld2017)",
+     "doi_or_url": "seed",
+     "section": "seed record",
+     "read": "cited",
+     "what_it_has": "Aggregate truth as a constraint in list estimation.",
+     "difference": "Truth used to sharpen estimates, not to bound the share or size of design-effect moves."
+    },
+    {
+     "cite": "Kallus 2022, NeurIPS (fraction negatively affected)",
+     "doi_or_url": "10.52202/068431-1164",
+     "section": "metadata",
+     "read": "metadata",
+     "what_it_has": "Sharp bounds on a fraction affected from marginals.",
+     "difference": "Binary outcomes, no benchmark, no move cap."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex semantic",
+     "query": "list experiment validated against known population benchmark official records to assess design effect or bias",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex semantic",
+     "query": "sharp lower bound on the fraction of units with nonzero individual treatment effect from the average treatment effect and bounded outcomes",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "low",
+   "note": "Parts (i) and (ii) are elementary (mean identity; Markov-type bound) and would not count as new results on their own. Part (iii), the LP over couplings, is the known fraction-affected LP from causal inference applied to the list structure with a known truth. Not found: the move-size frontier and the finding that the minimum needs near-whole-list movers. Search here was thinner than for A2/A4."
+  },
+  {
+   "id": "A3-2",
+   "mechanism_names": [
+    "linear programming: parametric right-hand-side analysis (value convex piecewise linear, slope = dual variable)",
+    "contaminated sampling (Horowitz-Manski) with an external benchmark",
+    "sensitivity of a benchmark-based conclusion to benchmark error"
+   ],
+   "verdict": "not found in a search of OpenAlex (semantic and keyword on benchmark-based list validation and fraction-affected LPs) and the seed; parametric-LP theory covers part (i) generically",
+   "closest": [
+    {
+     "cite": "Bertsimas and Tsitsiklis 1997, Introduction to Linear Optimization (parametric programming)",
+     "doi_or_url": "https://openalex.org/W1762430620",
+     "section": "parametric RHS / global dependence on b (cited, not opened)",
+     "read": "cited",
+     "what_it_has": "Optimal value of an LP is convex piecewise linear in the RHS with slopes given by dual solutions.",
+     "difference": "Generic; says nothing about which slopes occur. The 0 or +-1/m (m <= J) structure and the flat bottom on the counts-only interval are specific to the list LP."
+    },
+    {
+     "cite": "Horowitz and Manski 1995 (seed horowitz_manski1995)",
+     "doi_or_url": "seed",
+     "section": "seed record",
+     "read": "cited",
+     "what_it_has": "Contaminated-sampling bounds.",
+     "difference": "No benchmark-error propagation."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex semantic",
+     "query": "list experiment validated against known population benchmark official records to assess design effect or bias",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex resolve",
+     "query": "Bertsimas Tsitsiklis 1997",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "low",
+   "note": "Judged only on the shown parts (i)-(ii). Convexity and the Lipschitz-type bound follow from standard LP parametric analysis; the slope set {0, +-1/m} is computational and not found stated anywhere searched."
+  },
+  {
+   "id": "A4-1",
+   "mechanism_names": [
+    "econometrics: intersection bounds (max of linear functionals of CDFs), CLR precision correction",
+    "robust statistics: minimal contamination for approximate stochastic order",
+    "goodness of fit: mixture index pi-star",
+    "causal inference: minimal share of always-takers affected / instrument-validity violation"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Alvarez-Esteban, del Barrio, Cuesta-Albertos and Matran 2016, TEST",
+     "doi_or_url": "10.1007/s11749-016-0494-2",
+     "section": "Prop 2.5 (closed form sup(G-F)); Sec 3 (limit law on contact set, upward bias, bootstrap bias correction, Sec 3.3 confidence bounds)",
+     "read": "part",
+     "what_it_has": "A minimal-contamination functional that is a sup of CDF differences, its upward plug-in bias, a non-normal limit on the contact set, and valid lower confidence bounds and bias-corrected estimates.",
+     "difference": "The list closed form has extra pair terms a_y + b_y' (two-sided band, baseline-only contamination); they use a contact-set bootstrap and normal-quantile bounds instead of CLR. Not applied to lists."
+    },
+    {
+     "cite": "Chernozhukov, Lee and Rosen 2013 (seed clr2013)",
+     "doi_or_url": "seed",
+     "section": "seed record",
+     "read": "cited",
+     "what_it_has": "The inference tool (precision-corrected max of linear functionals, half-median-unbiased estimator).",
+     "difference": "General tool; no list application found."
+    },
+    {
+     "cite": "Kwon and Roth 2026, Review of Economic Studies",
+     "doi_or_url": "10.1093/restud/rdag028",
+     "section": "Prop 3.1; closed-form minimum always-taker share for ordered M under monotonicity",
+     "read": "part",
+     "what_it_has": "Closed-form/LP lower bound on a violation share and tests of zero.",
+     "difference": "No confidence bound on the share (plug-in reported); mediation setting."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex semantic",
+     "query": "lower confidence bound on the minimal proportion of the population that violates the model, mixture index of fit pi-star",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex keyword",
+     "query": "contamination model for approximate stochastic order",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "alphaXiv",
+     "query": "arXiv 1412.1920 full text",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "alphaXiv",
+     "query": "arXiv 2404.11739 full text",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex semantic",
+     "query": "inference on the smallest fraction of defiers or units violating the exclusion restriction, lower confidence bound",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium",
+   "note": "Same covering paper as A2-1 (Alvarez-Esteban et al. 2016): A2-1 and A4-1 are two inference routes (band widening vs CLR) for the same minimal-contamination functional, and that paper already treats the analogous problem for stochastic order. The applied claims (RIS16 only positive bound) are new data facts, not methods."
+  },
+  {
+   "id": "A4-2",
+   "mechanism_names": [
+    "econometrics: moment inequalities linear in partially identified nuisance parameters (conditional chi-square test)",
+    "LP-defined identified sets: subvector inference and specification testing",
+    "IV validity / mediation tests with type shares as nuisance",
+    "maximal coupling (TV) parametrisation of the design effect"
+   ],
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "cite": "Cox, Shi and Shimizu 2025, arXiv 2510.27633 (Testing inequalities linear in nuisance parameters)",
+     "doi_or_url": "10.48550/arxiv.2510.27633",
+     "section": "abstract",
+     "read": "abstract",
+     "what_it_has": "A test for inequalities linear in partially identified nuisance parameters, covering inference on parameters bounded by LPs, with a chi-square critical value and data-dependent df.",
+     "difference": "General method; the idea applies Cox-Shi 2023 CC to the list model. Newer CSS test is a likely sharper alternative for exactly this structure."
+    },
+    {
+     "cite": "Cox and Shi 2023, Review of Economic Studies",
+     "doi_or_url": "10.1093/restud/rdac015",
+     "section": "metadata",
+     "read": "metadata",
+     "what_it_has": "The CC/RCC test used.",
+     "difference": "Tool, no list application."
+    },
+    {
+     "cite": "Kwon and Roth 2026, Review of Economic Studies",
+     "doi_or_url": "10.1093/restud/rdag028",
+     "section": "Sec 4 (inference via ARP, CS, FSST with type-share nuisance)",
+     "read": "part",
+     "what_it_has": "Applies CS to an LP system with type shares as linear nuisance parameters and compares with ARP/FSST in calibrated simulations.",
+     "difference": "Mediation/IV, not list experiments; no prevalence CI."
+    }
+   ],
+   "searches": [
+    {
+     "tool": "OpenAlex citations",
+     "query": "works citing Cox-Shi 2023 (W3065003916), newest 50",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex semantic",
+     "query": "list experiment design effect magnitude confidence bound proportion of respondents affected, partial identification inference item count",
+     "date": "2026-12-13"
+    },
+    {
+     "tool": "OpenAlex get_work",
+     "query": "W4415927792; W7155042944",
+     "date": "2026-12-13"
+    }
+   ],
+   "confidence": "medium",
+   "note": "Application of a known tool to a new model. Of the 83 works citing Cox-Shi 2023, none in the 50 newest concerns list experiments or randomized response. Cox-Shi-Shimizu 2025 should be named as the direct method for this structure; the reduced-form/coupling equivalence is standard maximal-coupling reasoning."
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "agent": "a3 (round 3, angle: validation and benchmark data)",
+ "ideas": [
+  {
+   "id": "A3-1",
+   "title": "What a known truth proves about the design effect when nobody misreports: it point-identifies the mean shift and forces a trade-off between how many respondents move and how far they move",
+   "tag": "extend",
+   "statement": "Neutral wording: a two-arm count experiment in which one arm adds a yes/no item to a list of J other items, and the population share answering yes to that item is known from an outside source. Assume nobody misreports the added item (no liars, no false confessions) and allow the other items' answers to differ between arms (a design effect). Then (i) the mean difference in the other items' count between arms equals DiM - pi* exactly, so the truth point-identifies the mean design effect; (ii) if no respondent's count of the other items moves by more than k, the share of respondents whose answer moves is at least |pi* - DiM| / k (proof: each mover shifts the mean by at most k); (iii) the sharp minimum share, with an uncapped move size, is an LP value. On the Mississippi 2011 list (RIS16, official NO share 0.653) the truth point-identifies a mean shift of 0.235 control items per respondent; the least share of movers is exactly 23.5%, 11.7%, 7.8% when moves are capped at 1, 2, 3 items (the bound in (ii) is attained) and 5.90% with no cap, and that 5.90% minimum is reached only by respondents who move 3 or 4 of the 4 items (the whole list or nearly). An explanation with fewer than 7.8% movers must include 4-item movers; one with fewer than 11.7% must include movers of 3 or more items.",
+   "formal": "Types (y0, y1, z) with w = 0 (NoLiars, NoFalseConfessions). Observed: y0 ~ q0 (control), y1 + z ~ q1 (treated), P(z=1) = pi*. Identity: E[y1 - y0] = E_T[Y] - E_C[Y] - pi* = DiM - pi*. eps*_k(pi*) = min P(y1 != y0) s.t. |y1 - y0| <= k a.s.; eps*_k >= max(eps_min_k(counts), |pi* - DiM| / k). Frontier F_j(e) = min P(|y1 - y0| >= j) s.t. P(y1 != y0) <= e. Sampling: LCB_k = max(0, (|pi* - DiM| - 1.96 se(DiM)) / k) is a valid 95% lower confidence bound for eps*_k (it bounds |pi* - DiM|/k <= eps*_k from below). Coordinates: engine (RIS16 mirrored, target = NO share); NoLiars and NoFalseConfessions are symmetric under mirroring, and RIS16_yes (YES coding, same data) gives identical numbers.",
+   "headlines": [
+    {
+     "value": "Least share of respondents whose control answer must move to match the Mississippi truth, by largest allowed move: 23.46% (1 item), 11.73% (2), 7.82% (3), 5.90% (4 = no cap); for caps 1-3 exactly |pi* - DiM| / k",
+     "estimand": "eps*_k(pi*): minimal design-effect share given the counts and the known prevalence, with moves capped at k items (relaxes LA.no_design_effect only)",
+     "denominator": "respondents",
+     "comparator_at_equal_slack": "same assumptions (NoLiars, NoFalseConfessions, DE share relaxed) without the move cap: 5.90% (LE.des4.mississippi_eps_noliars / LE.ei4.mississippi_eps_star_no_liars report about 6%); counts alone without the truth: eps_min = 3.06%",
+     "conditional_on": [
+      "NoLiars",
+      "NoFalseConfessions",
+      "JumpCap(k)",
+      "PrevalenceAtMost(0.653)",
+      "PrevalenceAtLeast(0.653)"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [
+      "A.no_design_effect"
+     ],
+     "search_bounds": "k = 1..4 (J = 4)",
+     "estimator": "identification",
+     "sampling": "population",
+     "sided": "n/a",
+     "scope": "RIS16 (Mississippi 2011, the one dataset in listdata.datasets() with a recorded truth); RIS16_yes re-run as a coding check (identical to 1e-16)",
+     "closed_form_attempt": "Lower bound |pi* - DiM| / k proved (mean identity, each mover shifts the count by at most k); LP shows it is attained for k = 1, 2, 3 on RIS16 and exceeded by 0.036 points at k = 4. Not attained in general: on a grid of pseudo-truths over 31 datasets the LP exceeds the bound in many cells (scratch check), so the closed form is a bound, not the value.",
+     "source_reproduced": "truth 0.653 and counts from bounds/data/lists.json; the 6% figure of earlier rounds recomputed here as 5.90%",
+     "script": "a3/scripts/jump_frontier.py, run a3/results/20261213T175138694121Z-14ce5a57/jump_frontier.json"
+    },
+    {
+     "value": "The 5.90% minimum is attained only with movers of 3 or 4 control items (engine coordinates 4->0: 5.76%, 3->0: 0.14%; raw YES coding 0->4 and 1->4); at a mover share of 7.0% at least 2.46% must move 4 items, and below 7.82% some 4-item movers are required",
+     "estimand": "F_j(e) = least share of respondents moving at least j control items, given total moved share e and the truth",
+     "denominator": "respondents",
+     "comparator_at_equal_slack": "none: absolute value (frontier at equal total share e)",
+     "conditional_on": [
+      "NoLiars",
+      "NoFalseConfessions",
+      "DesignEffectTV(e)",
+      "PrevalenceAtMost(0.653)",
+      "PrevalenceAtLeast(0.653)"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [
+      "A.no_design_effect"
+     ],
+     "search_bounds": "e in {0.0590, 0.07, 0.0782, 0.10, 0.1173, 0.15, 0.2346}; j = 2..4",
+     "estimator": "identification",
+     "sampling": "population",
+     "sided": "n/a",
+     "scope": "RIS16 (with RIS16_yes as coding check)",
+     "closed_form_attempt": "Endpoints follow from headline 1 (F_j(e) = 0 exactly when e >= |pi* - DiM| / (j - 1) on RIS16); interior values are LP only",
+     "source_reproduced": "computed here",
+     "script": "a3/scripts/jump_frontier.py, run a3/results/20261213T175138694121Z-14ce5a57/jump_frontier.json"
+    },
+    {
+     "value": "95% lower confidence bounds for the truth-demanded mover share: 11.35% (1-item moves), 5.68% (2), 3.78% (3), 2.84% (no cap); se(DiM) = 0.0618",
+     "estimand": "lower confidence bound for |pi* - DiM| / k, hence for eps*_k(pi*)",
+     "denominator": "respondents",
+     "comparator_at_equal_slack": "point values of headline 1 at the same k; the counts-only eps_min point value 3.06% (with no cap the truth-based lower confidence bound does not exceed it)",
+     "conditional_on": [
+      "NoLiars",
+      "NoFalseConfessions",
+      "JumpCap(k)"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [
+      "A.no_design_effect"
+     ],
+     "search_bounds": "k = 1..4",
+     "estimator": "difference in means with Neyman standard error; 1.96 critical value (direction-free)",
+     "sampling": "with uncertainty",
+     "sided": "one-sided",
+     "scope": "RIS16; null check on 620 placebo splits (31 of 31 datasets x 20 splits, pseudo-truth 0): the bound is above zero in 21 of 620 (3.4%)",
+     "closed_form_attempt": "closed form (|pi* - DiM| - z se) / k; valid because |pi* - DiM| / k <= eps*_k",
+     "source_reproduced": "computed here",
+     "script": "a3/scripts/jump_frontier.py, run a3/results/20261213T175138694121Z-14ce5a57/jump_frontier.json"
+    }
+   ],
+   "known_check": "Closest known: LE.des4.mississippi_eps_noliars, LE.ei4.mississippi_eps_star_no_liars, LE.engine.ris16_design_effect_only and LE.val2.ris16_truth_demand (about 6% of respondents, no cap on move size, point value); LE.f5_6.one_item_deflation (one-item deflation without a share cap leaves prevalence unbounded above, no truth); PM.de_tv_mean_not_nested (share cap and mean cap are different assumptions); LE.dx2.epsmin_ks_form (counts-only minimum). New here, as far as I saw: the move-size frontier under a truth, the fact that the 6% figure needs whole-list movers, and a sampling lower bound. Chou, Imai and Rosenfeld 2017 use an aggregate truth as an estimation constraint, not to bound the design effect. Prior-work agent decides.",
+   "ademp": {
+    "aims": "No simulation. Exact LP computation on real counts plus a placebo null check of the lower confidence bound. What would count against: the LP value below |pi* - DiM|/k on some dataset (would falsify the proved bound), or the placebo rate of a positive bound far above 5%.",
+    "data_generating_mechanisms": "Real data only (RIS16, RIS16_yes); placebo splits of each dataset's control arm (artefact_check.placebo_split, 20 seeds each) as the null where the design effect and prevalence are both zero.",
+    "estimands": "eps*_k(pi*) for k = 1..4; F_j(e); E[y1 - y0]; all computed exactly by the engine LP (listlp) with an added JumpCap restriction.",
+    "methods": "Hypotheses evaluated (all listed): H1 eps*_k = max(eps_min_k, |pi*-DiM|/k) in general (dropped: false on many grid cells over 31 datasets, scratch/explore3.py); H2 equality on RIS16 for k < J (holds, k = 1, 2, 3); H3 the proved lower bound holds on 1807 LPs over 31 datasets and a pseudo-truth grid (0 violations); H4 the minimum at k = J uses only large moves (holds); H5 truth-based LCB exceeds the counts-only point eps_min with no cap (does not: 2.84% < 3.06%, reported). Dropped direction: zero-truth benchmarks (AMJ14) analysed with design effect and false confessions relaxed together, because in mirrored coding a false confession is a liar and that would approach the held-out question.",
+    "performance_measures": "Exactness (LP vs bound, tolerance 1e-9); placebo rate of a positive lower confidence bound over 620 splits (Monte Carlo SE about 0.7 points at 5%)."
+   },
+   "leads": [
+    "Elicit or test the move-size distribution directly (for example a placebo-item arm on the Mississippi control list) since the truth alone cannot separate 6% all-or-nothing movers from 23% one-item movers",
+    "Apply to any future list with a recorded truth; the frontier needs only counts and the truth"
+   ],
+   "builds_on": [
+    "LE.des4.mississippi_eps_noliars",
+    "LE.ei4.mississippi_eps_star_no_liars",
+    "LE.dx2.epsmin_ks_form",
+    "LE.f5_6.one_item_deflation",
+    "PM.de_tv_mean_not_nested"
+   ]
+  },
+  {
+   "id": "A3-2",
+   "title": "Benchmark error and benchmark-population mismatch: the demanded design effect is convex and 1-Lipschitz in the truth with slopes 0 or 1/m",
+   "tag": "import",
+   "statement": "Neutral wording: as in A3-1, with no misreporting of the added item and only the other items allowed to differ by arm. Let eps*(pi) be the least share of respondents whose other-item answer must move for the counts to fit a prevalence pi. (i) Proved: eps*(pi) is convex in pi (LP value in the right-hand side) and moves by at most |h| when the truth moves by h, given enough non-holders (or holders) with a positive count to convert; it is flat at the counts-only minimum on the sharp prevalence interval at that minimum, so a truth inside that interval proves nothing beyond the counts. (ii) Computed: each linear piece has slope 0 or +-1/m with m an integer at most J (17,052 pieces on 300 random instances, J = 2..6, and 2,199 pieces on 31 of 31 datasets; zero exceptions).",
+   "formal": "eps*(pi) = min{P(y1 != y0) : y0 ~ q0, y1 + z ~ q1, P(z=1) = pi, w = 0}. Dual: eps*(pi) = max over (u, v, lambda) with u_y + v_k <= 1{k != y} and u_y + v_{k+1} + lambda <= 1{k != y} of u.q0 + v.q1 + lambda pi; the slope at pi is the optimal lambda; observed lambda in {0, +-1/m : m <= J}.",
+   "headlines": [
+    {
+     "value": "Slope of the truth-demanded design-effect share on RIS16 at the truth: exactly 1/3; a truth error of -3 / +3 points changes the demand by -0.79 / +1.00 points (-13% / +17% of 5.90%)",
+     "estimand": "d eps*(pi) / d pi at pi* = 0.653, and eps*(pi* + h) - eps*(pi*) for h in {-5,-3,-1,+1,+3,+5} points",
+     "denominator": "respondents",
+     "comparator_at_equal_slack": "LE.des4.benchmark_truth_sensitivity (a 3-point truth error changes the implied design effect by about 15%, same assumptions, no sign split)",
+     "conditional_on": [
+      "NoLiars",
+      "NoFalseConfessions",
+      "PrevalenceAtMost(pi)",
+      "PrevalenceAtLeast(pi)"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [
+      "A.no_design_effect"
+     ],
+     "search_bounds": "pi on a 0.001 grid over [0, 1]; finite differences h = 1e-4 at the truth",
+     "estimator": "identification",
+     "sampling": "population",
+     "sided": "n/a",
+     "scope": "RIS16 (the one dataset in listdata.datasets() with a recorded truth)",
+     "closed_form_attempt": "Slope = optimal dual lambda; 1-Lipschitz proved by converting h of non-holders with positive treated count to holders (each conversion moves at most one respondent); the set {0, +-1/m} is computed, with a proof sketch only (cycles in the dual network fix lambda as a ratio of an alternating 0/1 sum to a count of holder edges); not proved",
+     "source_reproduced": "LE.des4 figure re-derived here as exact values",
+     "script": "a3/scripts/benchmark_error.py, run a3/results/20261213T175226512949Z-c716fd89/benchmark_error.json"
+    },
+    {
+     "value": "Slopes of eps*(pi) lie in {0, +-1/m : m = 1..J} on 2,199 of 2,199 linear pieces over 31 of 31 datasets and 17,052 of 17,052 pieces over 300 random count tables (J = 2..6); convexity and the 1-Lipschitz property hold on each grid",
+     "estimand": "the set of slopes of the truth-demanded design-effect share as a function of the truth",
+     "denominator": "none",
+     "comparator_at_equal_slack": "none: absolute value (structural property)",
+     "conditional_on": [
+      "NoLiars",
+      "NoFalseConfessions",
+      "PrevalenceAtMost(pi)",
+      "PrevalenceAtLeast(pi)"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "pi on a 0.01 grid over [0, 1]; random tables drawn Dirichlet(1), 60 per J, seed 11",
+     "estimator": "identification",
+     "sampling": "population",
+     "sided": "n/a",
+     "scope": "31 of 31 datasets in listdata.datasets() plus 300 random count tables; a piece is counted when the two adjacent grid slopes agree",
+     "closed_form_attempt": "convexity and Lipschitz proved; slope set computed (conjecture with a dual-cycle sketch)",
+     "source_reproduced": "computed here",
+     "script": "a3/scripts/benchmark_error.py, run a3/results/20261213T175226512949Z-c716fd89/benchmark_error.json"
+    }
+   ],
+   "known_check": "Closest known: LE.des4.benchmark_truth_sensitivity (a 3-point truth error changes the implied design effect by about 15%; a local point value, no sign split, no structural slope result); LE.val2.kv_sample_vs_population (validated sample versus population give opposite verdicts on turnout lists); Horowitz and Manski 1995 (contaminated sampling bounds; the import); Chou, Imai and Rosenfeld 2017 (aggregate truth as a constraint). New here, as far as I saw: the convex, flat-bottomed shape with slopes 0 or 1/m, the exact asymmetric error propagation, and the closed-form share of non-benchmark respondents that removes a benchmark's evidence. Prior-work agent decides.",
+   "ademp": {
+    "aims": "No simulation of respondents; exact LPs on real counts and on random count tables to check a structural claim. What would count against: a linear piece with a slope outside {0, +-1/m}, a slope above 1 in absolute value, or a convexity violation.",
+    "data_generating_mechanisms": "Real data (31 datasets) and random count tables (Dirichlet(1) control and treated distributions, J = 2..6, 60 each, seed 11). The random tables build in no list assumption; the property is checked, not assumed.",
+    "estimands": "eps*(pi) on grids (LP), its slopes, the flat region (sharp prevalence interval at the counts-only minimum), pi_hi(e) and s*(e).",
+    "methods": "Hypotheses evaluated (all listed): H1 eps* convex (holds, proved); H2 |slope| <= 1 (holds on grids, proved under a mass condition); H3 slopes in {0, +-1/m} (holds on every checked piece; scratch run with 90,080 pieces J = 2..6 also 0 exceptions); H4 the 15% sensitivity of LE.des4 is symmetric (dropped: -13% vs +17%); H5 slope at the truth equals 1/J, the mean certificate (dropped: it is 1/3, the kink from 1/4 sits at about 0.648). Contamination model taken from Horowitz and Manski 1995 without change.",
+    "performance_measures": "Counts of pieces and violations; exact LP values (HiGHS, tolerance 1e-7 on slopes)."
+   },
+   "leads": [
+    "Report benchmark validations with the flat region and the rescue share, so a reader sees how much of the verdict rests on the benchmark population matching the sample",
+    "Prove the slope set {0, +-1/m} from the dual network structure"
+   ],
+   "builds_on": [
+    "LE.des4.benchmark_truth_sensitivity",
+    "LE.val2.kv_sample_vs_population",
+    "LE.dx2.epsmin_ks_form"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "about": "Fields every headline number in an idea record must carry (own-misses A1). In round 1-2, 15 of 15 refuted ideas had their headline cut and 0 had an algebra error: the errors were in the comparator, units, assumption level, sampling status and scope. lint_ideas.py checks ideas.json files against this.",
+ "idea_required": ["id", "title", "tag", "statement", "headlines", "known_check", "ademp"],
+ "headline_required": {
+  "value": "the number, as reported",
+  "estimand": "what it is a value of (profile id LQ.* where one exists, else words)",
+  "denominator": "population the number is a share of: respondents, holders, non_holders, holders_in_stratum, non_holders_in_stratum, items, lists, datasets, ideas, or 'none' for a count",
+  "comparator_at_equal_slack": "the baseline it is compared with, under the same assumptions and the same budget of slack (or 'none: absolute value')",
+  "conditional_on": "assumptions the number is computed under (engine class names or LA.* ids)",
+  "dgp_builds_in": "assumptions the simulation's data-generating process satisfies by construction ([] for real data)",
+  "tested_assumption": "the assumption the headline is evidence about ([] if none)",
+  "search_bounds": "for a max/min over a parameter: the range searched (or 'n/a')",
+  "estimator": "identification (population) or the estimator used on samples",
+  "sampling": "population | point estimate | with uncertainty (CI or SE given) | bootstrap",
+  "sided": "one-sided | two-sided | n/a",
+  "scope": "which lists or datasets, how many, and how they were chosen (datasets, not list entries; listdata.datasets())",
+  "closed_form_attempt": "the closed form tried before simulating, or why there is none",
+  "source_reproduced": "for a number taken from a paper: was it re-computed here (yes, with script) or copied",
+  "script": "path of the script that produces the number, and its run stamp when there is one"
+ },
+ "denominators": ["respondents", "holders", "non_holders", "holders_in_stratum", "non_holders_in_stratum", "items", "lists", "datasets", "ideas", "none"],
+ "sampling": ["population", "point estimate", "with uncertainty", "bootstrap"],
+ "sided": ["one-sided", "two-sided", "n/a"],
+ "universal_words": ["all", "every", "always", "never", "none", "no list", "any"],
+ "ademp_required": ["aims", "data_generating_mechanisms", "estimands", "methods", "performance_measures"]
+}

@@ -1,0 +1,110 @@
+{
+ "paper_id": "le-W2097414408",
+ "main_id": null,
+ "short": "Test and Bayesian latent-support models to compare and combine list and endorsement experiments, applied to ISAF support in Afghanistan",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script (kg/fetch_fulltext.py), read in full by list-reader",
+ "source_url": "https://imai.fas.harvard.edu/research/files/comp.pdf",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "support for ISAF (NATO-led force) among Pashtun men",
+   "country": "Afghanistan",
+   "year_fielded": null,
+   "design": "LD.combined_indirect",
+   "features": {
+    "J": 3,
+    "control_correlation": "not_stated",
+    "allocation": "1:1",
+    "sensitive_position": "last",
+    "mode": "interviewer_face",
+    "direct_question": "none",
+    "sample": "other"
+   },
+   "n": {"control": 918, "treatment": 918, "total": 1836},
+   "estimators": ["LX.bayes", "LX.combined_direct"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "estimate": "ISAF support 16% (list model), 17.5% (endorsement model), 19% (combined model); 95% CI widths 0.080, 0.124, 0.075",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected"
+   },
+   "data": {
+    "public": true,
+    "doi": "hdl:1902.1/21243",
+    "form": "microdata",
+    "where": "Dataverse handle given in the title footnote (replication data)"
+   }
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "test",
+   "text": "Bootstrap test and graphical method comparing list and endorsement experiments: when each respondent gets the same arm in both experiments, the correlation between the list count and the mean endorsement response should be larger in the treatment arm than in the control arm if both measure the same latent support; one-sided bootstrap test of equal correlations (Pearson and Kendall)",
+   "designs": ["LD.combined_indirect"],
+   "estimators": [],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.no_order_effect"],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Section: A Statistical Test and Graphical Method"
+  },
+  {
+   "id": "R2",
+   "type": "estimator",
+   "text": "Bayesian binomial-logit control / probit sensitive-item model for the list experiment (MCMC with data augmentation) in the same latent-support form as the endorsement IRT model, so prevalence Phi(V'gamma) is comparable with Phi(V'lambda*) from the endorsement model; differences in overall support and coefficients computed from posterior draws",
+   "designs": ["LD.combined_indirect", "LD.standard"],
+   "estimators": ["LX.bayes"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.control_binomial_mean", "LA.sensitive_logit", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Section: A Statistical Model for List Experiments; Comparing; Appendix"
+  },
+  {
+   "id": "R3",
+   "type": "estimator",
+   "text": "Combined model imposing gamma = lambda* so list and endorsement data share one latent support level; gives a single estimate with narrower interval; validity checked by Bayes factor or BIC or by comparing the two parameter sets after separate fits",
+   "designs": ["LD.combined_indirect"],
+   "estimators": ["LX.combined_direct", "LX.bayes"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.control_binomial_mean", "LA.sensitive_logit", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Section: Combining List and Endorsement Experiments; Appendix"
+  },
+  {
+   "id": "R4",
+   "type": "empirical",
+   "text": "In Afghanistan list and endorsement experiments give nearly identical overall ISAF support (16%, 17.5%, combined 19%); correlation between measures is higher under treatment (rho 0.52 vs 0.16, bootstrap p<0.001); the list model alone shows strong positive CERP-aid effect absent in the endorsement model, read as social desirability pressure in the list; a Taliban list experiment gave no 0 or 4 answers (floor and ceiling)",
+   "designs": ["LD.combined_indirect"],
+   "estimators": ["LX.bayes", "LX.combined_direct"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "assumes": ["LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Figures 2-7; Concluding Remarks"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Combined list and endorsement estimator when the two experiments are fielded on separate random samples, with the correlation test replaced by a valid alternative and the no-liars restriction on the list part relaxed to ceiling and floor liars",
+   "relaxes": ["LA.no_liars"],
+   "designs": ["LD.combined_indirect"],
+   "estimands": ["LQ.prevalence"],
+   "anchors": ["R1", "R3"],
+   "stakes": "The test in R1 needs the same arm in both experiments; the paper says the separate-sample extension is not presented and keeps no design effect and no liars throughout",
+   "known": "The paper states the multivariate model can apply to separate samples but does not derive it; Blair and Imai 2012 model liars for the list alone"
+  }
+ ],
+ "notes": [
+  "[reader note] Year fielded not printed in the text read; Lyall, Blair and Imai (2013) cited for survey details.",
+  "[reader note] Sensitive-item model is probit (Phi(V'gamma)); profile has only LA.sensitive_logit (profile proposal: LA.sensitive_probit, nearest LA.sensitive_logit). Endorsement IRT model assumption (single policy dimension, beta_j>0) has no profile term (profile proposal: LA.endorsement_unidimensional, nearest none).",
+  "[reader note] Design-effect test p-value printed as 1 (Table 1 text); counts printed for values 0-3 in both arms, value 4 treatment 2 or 4 garbled in extraction (control 0 at 4; treatment line '42 4 2 . 6' likely 4 respondents, 0.4%).",
+  "[reader note] Sample described as a simple random sample of N respondents in the model section; fieldwork sampled villages in 21 districts of five provinces, so sample coded other.",
+  "[reader note] The Taliban list experiment is mentioned but no counts are printed, so not recorded as a list."
+ ]
+}

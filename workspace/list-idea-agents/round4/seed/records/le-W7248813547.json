@@ -1,0 +1,28 @@
+{
+ "paper_id": "le-W7248813547",
+ "main_id": null,
+ "short": "Monte Carlo study of the difference-in-means and ML list estimators by sample size and control-item correlation; ML is biased under negatively correlated controls",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, read in full by list-reader",
+ "source_url": "https://doi.org/10.35452/caless.2078724",
+ "read_date": "2026-12-13",
+ "lists": [],
+ "results": [
+  {"id":"R1","type":"simulation","text":"Difference-in-means is unbiased (abs bias <= 0.005) with 95% Wald coverage 0.936-0.965 in all 60 conditions (prevalence 5-40%, N 300-3000, control correlation 0, -0.3, -0.6; J=4, 1:1)","designs":["LD.standard"],"estimators":["LX.dim"],"estimands":["LQ.prevalence"],"assumes":["LA.randomization","LA.no_design_effect","LA.no_liars"],"relaxes":[],"status":"simulated","where":"Results, Bias and Coverage"},
+  {"id":"R2","type":"simulation","text":"RMSE of difference-in-means is nearly independent of prevalence (0.114-0.121 at N=300 to 0.023-0.027 at N=3000); negatively correlated controls cut RMSE by 9-20% (rho=-0.3) and 29-39% (rho=-0.6), equal to 1.4 and 2.2-2.4 times the sample; estimates fall below zero in 25-33% of replications at 5% prevalence, N=300","designs":["LD.standard"],"estimators":["LX.dim"],"estimands":["LQ.prevalence"],"assumes":["LA.randomization","LA.no_design_effect","LA.no_liars"],"relaxes":[],"status":"simulated","where":"Tables 1-2"},
+  {"id":"R3","type":"design","text":"Required total sample size for 80% power to detect list prevalence above a direct-question prevalence (pi/2, pi/1.5, pi/1.25), from the variance (z95+z80)^2[2(1+rho)+pi(1-pi)]/(pi-piDQ)^2 per group; e.g. 1188 at pi=.20, rho=-.6, piDQ=.10; 27514 at pi=.10, piDQ=.08; analytic values agree with simulation; the direct-question proportion is treated as fixed so power is overstated","designs":["LD.standard"],"estimators":["LX.dim"],"estimands":["LQ.sensitivity_bias"],"assumes":["LA.randomization","LA.no_design_effect","LA.no_liars"],"relaxes":[],"diagnostics":["LT.power"],"status":"simulated","where":"Method (power formula), Table 3, Figure 1"},
+  {"id":"R4","type":"simulation","text":"Negatively correlated controls cut disclosure at the ceiling (0.3-2.5% to 0.05-0.40%) and floor (3.7-6.0% to 0.6-1.0%) in the treatment arm","designs":["LD.standard"],"estimators":["LX.dim"],"estimands":["LQ.prevalence"],"assumes":["LA.randomization"],"relaxes":[],"diagnostics":["LT.ceiling_floor_check"],"status":"simulated","where":"Results, Disclosed Responses"},
+  {"id":"R5","type":"simulation","text":"Binomial ML (ictreg) is unbiased and more efficient than difference-in-means with independent controls (RMSE 0.021 vs 0.039 at pi=.05, N=3000) but its CIs undercover at small N and low prevalence (0.52 at N=300, pi=.05)","designs":["LD.standard"],"estimators":["LX.ml","LX.dim"],"estimands":["LQ.prevalence"],"assumes":["LA.randomization","LA.no_design_effect","LA.no_liars","LA.control_items_independent"],"relaxes":[],"status":"simulated","where":"Table 4, Results, DiM and ML estimators"},
+  {"id":"R6","type":"simulation","text":"Binomial ML systematically underestimates prevalence when controls are negatively correlated (mean estimate 18-85% of truth at rho=-0.3, 3-29% at rho=-0.6), bias does not shrink with N, coverage falls to 0-0.50 at N=3000, and estimation or CI fails in up to 6% and 25% of replications; the large-sample limit of the ML estimator, computed by maximizing the expected log-likelihood, matches the simulated ratios (0.23-0.77 and 0.05-0.18)","designs":["LD.standard"],"estimators":["LX.ml"],"estimands":["LQ.prevalence"],"assumes":["LA.randomization","LA.no_design_effect","LA.no_liars"],"relaxes":[],"status":"simulated","where":"Table 4, Table 5, Discussion"}
+ ],
+ "questions": [
+  {"id":"Q1","text":"Closed-form or numerical large-sample limit of the binomial ML estimator under any control-count distribution with the correct mean but variance different from binomial, to give the asymptotic bias in terms of the control-count distribution","relaxes":["LA.control_items_independent"],"designs":["LD.standard"],"estimands":["LQ.prevalence"],"anchors":["R6"],"stakes":"The paper shows the ML bias only numerically for one pairwise-correlation family; a general formula would say when ML is safe in a real list with unplanned correlation","known":"The paper computes the limit numerically for rho=-0.3 and -0.6 and conjectures that weak unplanned correlations also bias ML"},
+  {"id":"Q2","text":"Power of the list-versus-direct comparison when the direct-question proportion is estimated from its own sample, including the variance of the direct arm or a paired direct question","relaxes":[],"designs":["LD.standard","LD.paired_direct"],"estimands":["LQ.sensitivity_bias"],"anchors":["R3"],"stakes":"Table 3 sample sizes treat the direct proportion as fixed and so understate the required N","known":"The paper states the overestimate of power but does not recompute it"}
+ ],
+ "notes": [
+  "[reader note] Pure simulation study; no list experiment fielded or reanalysed, so lists is empty. Simulation assumes the standard ICT assumptions (no design effect, no liars) in all conditions.",
+  "[reader note] Simulation code and result files on Zenodo, doi 10.5281/zenodo.24420540.",
+  "[reader note] ML bias comes from underdispersion of the control count (binomial model) with equal item probabilities 0.5; a beta-binomial alternative is noted in the paper as unable to handle underdispersion (profile has no term for negatively correlated control model, nearest LA.control_items_independent)."
+ ]
+}

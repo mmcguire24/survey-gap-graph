@@ -1,0 +1,353 @@
+{
+ "agent": "A",
+ "works": [
+  {
+   "key": "blair_imai2012",
+   "cite": "Blair and Imai 2012, Political Analysis 20(1):47-77, Statistical analysis of list experiments",
+   "doi_or_url": "10.1093/pan/mpr048",
+   "establishes": "Two BI inequality families (eq. 19); test power depends on design-effect sign and prevalence; cancelling design effects missed (Sec. 3.1.1, 3.1.4).",
+   "read": "part",
+   "mechanisms": [
+    "design_effect",
+    "joint_test",
+    "liars"
+   ]
+  },
+  {
+   "key": "aronow2015",
+   "cite": "Aronow, Coppock, Crawford and Green 2015, JSSAM 3(1), Combining list experiment and direct question estimates",
+   "doi_or_url": "10.1093/jssam/smu023",
+   "establishes": "Placebo Test I (admitter mean = 1; 'any valid test of distributional equality' in words), Placebo Test II (D balance across T); no test on deniers.",
+   "read": "part",
+   "mechanisms": [
+    "design_effect",
+    "direct_question",
+    "placebo"
+   ]
+  },
+  {
+   "key": "transue2009",
+   "cite": "Transue, Lee and Aldrich 2009, Political Analysis 17(2), Treatment spillover effects across survey experiments",
+   "doi_or_url": "10.1093/pan/mpn012",
+   "establishes": "Earlier survey experiments' treatments can bias later ones (mean and inference bias); simple test for spillover.",
+   "read": "abstract",
+   "mechanisms": [
+    "design_effect",
+    "spillover"
+   ]
+  },
+  {
+   "key": "freeman1989",
+   "cite": "Freeman 1989, Statistics in Medicine 8(12), The performance of the two-stage analysis of two-treatment, two-period crossover trials",
+   "doi_or_url": "10.1002/sim.4780081202",
+   "establishes": "Carryover pretest in crossover trials; two-stage procedure biased (cited from knowledge; record verified).",
+   "read": "metadata",
+   "mechanisms": [
+    "design_effect",
+    "carryover",
+    "joint_test"
+   ]
+  },
+  {
+   "key": "tang2010",
+   "cite": "Tang, Agarwal, O'Brien and Meyer 2010, KDD, Overlapping experiment infrastructure",
+   "doi_or_url": "10.1145/1835804.1835810",
+   "establishes": "Independently randomized overlapping experiment layers (record verified).",
+   "read": "metadata",
+   "mechanisms": [
+    "spillover"
+   ]
+  },
+  {
+   "key": "kahan2013",
+   "cite": "Kahan 2013, Statistics in Medicine 32(26), Bias in randomised factorial trials",
+   "doi_or_url": "10.1002/sim.5869",
+   "establishes": "Interaction between factorial arms biases main effects; two-stage interaction pretest does not fix it.",
+   "read": "abstract",
+   "mechanisms": [
+    "design_effect",
+    "joint_test"
+   ]
+  },
+  {
+   "key": "jeng2023_msexp",
+   "cite": "Jeng 2023, Microsoft Experimentation Platform article, A/B interactions: a call to relax",
+   "doi_or_url": "https://www.microsoft.com/en-us/research/articles/a-b-interactions-a-call-to-relax/",
+   "establishes": "Concurrent A/B tests assigned independently; interactions rare; isolation when suspected.",
+   "read": "full",
+   "mechanisms": [
+    "spillover"
+   ]
+  },
+  {
+   "key": "kitagawa2015",
+   "cite": "Kitagawa 2015, Econometrica 83(5), A test for instrument validity",
+   "doi_or_url": "10.3982/ECTA11974",
+   "establishes": "Strongest testable implication of IV validity = nonnegativity of complier densities; KS-type test.",
+   "read": "abstract",
+   "mechanisms": [
+    "design_effect",
+    "joint_test"
+   ]
+  },
+  {
+   "key": "riambau_ostwald2021",
+   "cite": "Riambau and Ostwald 2021, PSRM (online 2020), Placebo statements in list experiments",
+   "doi_or_url": "10.1017/psrm.2020.18",
+   "establishes": "J vs J+1 false-for-all placebo arms; DiM inflation; footnote 12 cites KdJ-N true-for-nearly-all placebo raising counts by less than 1.",
+   "read": "full",
+   "mechanisms": [
+    "design_effect",
+    "placebo"
+   ]
+  },
+  {
+   "key": "kiewiet_nickerson2014",
+   "cite": "Kiewiet de Jonge and Nickerson 2014, Political Behavior 36(3):659-682",
+   "doi_or_url": "10.1007/s11109-013-9249-x",
+   "establishes": "Artificial inflation/deflation; true-for-nearly-all item (per Riambau-Ostwald fn 12).",
+   "read": "metadata",
+   "mechanisms": [
+    "design_effect"
+   ]
+  },
+  {
+   "key": "rogan_gladen1978",
+   "cite": "Rogan and Gladen 1978, American Journal of Epidemiology 107(1), Estimating prevalence from the results of a screening test",
+   "doi_or_url": "10.1093/oxfordjournals.aje.a112510",
+   "establishes": "Affine correction of apparent prevalence with known sensitivity/specificity (two-point calibration).",
+   "read": "metadata",
+   "mechanisms": [
+    "response_error"
+   ]
+  },
+  {
+   "key": "ahlquist2018",
+   "cite": "Ahlquist 2018, Political Analysis 26(1)",
+   "doi_or_url": "10.1017/pan.2017.31",
+   "establishes": "AMJ impossible item: 2.4% of 1,528 treated at the maximum (36/37); informally 'almost entirely error'; no tools for structure of nonstrategic error.",
+   "read": "part",
+   "mechanisms": [
+    "response_error"
+   ]
+  },
+  {
+   "key": "hoglinger_jann2018",
+   "cite": "Hoeglinger and Jann 2018, PLoS ONE 13(8), More is not always better",
+   "doi_or_url": "10.1371/journal.pone.0201770",
+   "establishes": "Individual-level validation; zero-prevalence items reveal false positives of RRT/crosswise.",
+   "read": "abstract",
+   "mechanisms": [
+    "response_error",
+    "validation"
+   ]
+  },
+  {
+   "key": "wolter_diekmann2021",
+   "cite": "Wolter and Diekmann 2021, Public Opinion Quarterly, False positives and the more-is-better assumption",
+   "doi_or_url": "10.1093/poq/nfab043",
+   "establishes": "False positives in special questioning techniques (search result only).",
+   "read": "abstract",
+   "mechanisms": [
+    "response_error"
+   ]
+  },
+  {
+   "key": "quatember2023",
+   "cite": "Quatember 2023, METRON 81:5-19, Efficient item count techniques with one or two lists",
+   "doi_or_url": "10.1007/s40300-023-00240-9",
+   "establishes": "Register-known population means of non-key items modify the ICT estimator; individual innocuous answers never known.",
+   "read": "part",
+   "mechanisms": [
+    "privacy",
+    "design"
+   ]
+  },
+  {
+   "key": "corstange2009",
+   "cite": "Corstange 2009, Political Analysis 17(1), LISTIT",
+   "doi_or_url": "10.1093/pan/mpn013",
+   "establishes": "Control items asked directly in control group to model the count.",
+   "read": "abstract",
+   "mechanisms": [
+    "design"
+   ]
+  },
+  {
+   "key": "kuhn_vivyan2022",
+   "cite": "Kuhn and Vivyan 2022, Political Analysis 30(3):381-402, partition validation",
+   "doi_or_url": "10.1017/pan.2021.10",
+   "establishes": "DiM within true-status partitions (TPR/FPR); ceiling/floor checks; misreporter share not identified; no per-count profile.",
+   "read": "part",
+   "mechanisms": [
+    "validation",
+    "response_error",
+    "liars"
+   ]
+  },
+  {
+   "key": "lipsitch2010",
+   "cite": "Lipsitch, Tchetgen Tchetgen and Cohen 2010, Epidemiology 21(3), Negative controls",
+   "doi_or_url": "10.1097/EDE.0b013e3181d61eeb",
+   "establishes": "Negative control outcomes to detect bias.",
+   "read": "metadata",
+   "mechanisms": [
+    "design_effect"
+   ]
+  },
+  {
+   "key": "lu2016",
+   "cite": "Lu 2016, Statistics & Probability Letters, Covariate adjustment for 2^K factorial designs",
+   "doi_or_url": "10.1016/j.spl.2016.07.010",
+   "establishes": "Covariate adjustment for factorial effect estimators.",
+   "read": "metadata",
+   "mechanisms": [
+    "variance"
+   ]
+  },
+  {
+   "key": "lin2013",
+   "cite": "Lin 2013, Annals of Applied Statistics 7(1), Agnostic notes on regression adjustments",
+   "doi_or_url": "10.1214/12-AOAS583",
+   "establishes": "Regression adjustment in experiments.",
+   "read": "metadata",
+   "mechanisms": [
+    "variance"
+   ]
+  },
+  {
+   "key": "fox_tracy1984",
+   "cite": "Fox and Tracy 1984, Social Science Research 13(3), Measuring associations with randomized response",
+   "doi_or_url": "10.1016/0049-089X(84)90020-6",
+   "establishes": "Association between RR variables via covariance of randomized responses.",
+   "read": "metadata",
+   "mechanisms": [
+    "randomized_response"
+   ]
+  },
+  {
+   "key": "kraemer1980",
+   "cite": "Kraemer 1980, Psychological Bulletin 87(2), Bivariate association from RR data",
+   "doi_or_url": "10.1037/0033-2909.87.2.304",
+   "establishes": "Estimation/testing of bivariate association from RR data (search result).",
+   "read": "metadata",
+   "mechanisms": [
+    "randomized_response"
+   ]
+  },
+  {
+   "key": "drane1976",
+   "cite": "Drane 1976, Communications in Statistics, On the theory of randomized responses to two sensitive questions",
+   "doi_or_url": "10.1080/03610927608827375",
+   "establishes": "Independence of two RR traits iff independence of responses (abstract).",
+   "read": "abstract",
+   "mechanisms": [
+    "randomized_response"
+   ]
+  },
+  {
+   "key": "dejong_pieters2019",
+   "cite": "de Jong and Pieters 2019, Journal of Marketing Research, Assessing sensitive consumer behavior using the item count response technique",
+   "doi_or_url": "10.1177/0022243718821312",
+   "establishes": "Single-sample item-count model with latent trait; DQ group on separate subsample.",
+   "read": "part",
+   "mechanisms": [
+    "design",
+    "direct_question"
+   ]
+  },
+  {
+   "key": "feehan_salganik2016",
+   "cite": "Feehan and Salganik 2016, Sociological Methodology 46(1), Generalizing the network scale-up method",
+   "doi_or_url": "10.1177/0081175016665425",
+   "establishes": "Reporting identity (out-reports = in-reports); decomposition into frame ratio, degree ratio, true-positive rate; visibility from hidden-population sample.",
+   "read": "part",
+   "mechanisms": [
+    "network_scale_up"
+   ]
+  },
+  {
+   "key": "jing2018",
+   "cite": "Jing, Lu, Cui, Yu and Wang 2018, Public Health 160:81-86, Combining RRT and NSUM",
+   "doi_or_url": "10.1016/j.puhe.2018.04.002",
+   "establishes": "RRT used inside an NSUM survey for response bias.",
+   "read": "abstract",
+   "mechanisms": [
+    "network_scale_up",
+    "randomized_response"
+   ]
+  },
+  {
+   "key": "salganik_game2011",
+   "cite": "Salganik et al. 2011, Social Networks 33(2), The game of contacts",
+   "doi_or_url": "10.1016/j.socnet.2010.10.006",
+   "establishes": "Visibility estimated from hidden-population members.",
+   "read": "abstract",
+   "mechanisms": [
+    "network_scale_up"
+   ]
+  },
+  {
+   "key": "haghdoost2018",
+   "cite": "Haghdoost et al. 2018, Epidemiology and Health, review of visibility-factor methods",
+   "doi_or_url": "10.4178/epih.e2018041",
+   "establishes": "Review of visibility-factor estimation methods (abstract).",
+   "read": "abstract",
+   "mechanisms": [
+    "network_scale_up"
+   ]
+  },
+  {
+   "key": "mccormick2010",
+   "cite": "McCormick, Salganik and Zheng 2010, JASA 105(489), How many people do you know?",
+   "doi_or_url": "10.1198/jasa.2009.ap08518",
+   "establishes": "Latent non-random mixing model for ARD.",
+   "read": "abstract",
+   "mechanisms": [
+    "network_scale_up"
+   ]
+  },
+  {
+   "key": "diprete2011",
+   "cite": "DiPrete, Gelman, McCormick, Teitler and Zheng 2011, AJS 116(4), Segregation in social networks",
+   "doi_or_url": "10.1086/659100",
+   "establishes": "Segregation from ARD by respondent group (record verified).",
+   "read": "metadata",
+   "mechanisms": [
+    "network_scale_up"
+   ]
+  },
+  {
+   "key": "krivitsky_morris2017",
+   "cite": "Krivitsky and Morris 2017, Annals of Applied Statistics 11(1), egocentrically sampled data",
+   "doi_or_url": "10.1214/16-AOAS1010",
+   "establishes": "Mixing inference from egocentric samples (record verified).",
+   "read": "metadata",
+   "mechanisms": [
+    "network"
+   ]
+  },
+  {
+   "key": "khan2018",
+   "cite": "Khan, Lee, Fellows and Dombrowski 2018, PLoS ONE 13(4), Respondent-driven capture-recapture with anonymity",
+   "doi_or_url": "10.1371/journal.pone.0195959",
+   "establishes": "Opened while checking a web hit; not relevant (network population size via RDS capture-recapture).",
+   "read": "abstract",
+   "mechanisms": [
+    "network_scale_up"
+   ]
+  },
+  {
+   "key": "chaudhuri_christofides2013",
+   "cite": "Chaudhuri and Christofides 2013, Indirect Questioning in Sample Surveys (Springer)",
+   "doi_or_url": "https://econpapers.repec.org/RePEc:spr:sprbok:978-3-642-36276-7",
+   "establishes": "Table of contents only (7 chapters; ICT variants likely in ch. 3 and 6); mechanism sections not read.",
+   "read": "metadata",
+   "mechanisms": [
+    "review",
+    "randomized_response",
+    "mirror"
+   ]
+  }
+ ]
+}

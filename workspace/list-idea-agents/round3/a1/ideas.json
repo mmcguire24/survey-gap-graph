@@ -1,0 +1,248 @@
+{
+ "agent": "round3/a1 (angle: estimands and designs the field cannot handle yet)",
+ "date": "2026-12-13",
+ "ideas": [
+  {
+   "id": "A1-VPICT",
+   "title": "What the variant Poisson item count design identifies: prevalence by randomization alone, the noncompliance rate only through independence of the count item and the trait, and the information the Poisson shape supplies",
+   "tag": "fill",
+   "statement": "Neutral restatement: two random groups each report the sum of a non-sensitive count X and a binary answer that mixes the sensitive trait with a known-probability innocuous item W (rule reversed between groups); some holders give the safe answer 0 (noncompliance theta). Result: (i) the prevalence pi and the whole joint law of (X, non-holder) are identified from the two report distributions by randomization alone (p != 1/2); (ii) beyond that the data identify only D(y) = B(y-1) + C(y), because a compliant holder with X = x-1 and a noncomplier with X = x give the same report, so theta is not identified: its sharp set is [theta * P(X=0 | noncomplier), 1] for unbounded X (upper end 1 - D(K+1)/pi for X on 0..K); (iii) if holders' count-item distribution equals non-holders' (X independent of Z), theta is point identified by a recursion and the model is over-identified; the Poisson form is not needed; (iv) if the total-variation distance between the two count-item distributions is at most kappa, the sharp theta interval is an LP, about [0.245, 0.372] at kappa = 0.01 and [0.107, 0.587] at kappa = 0.05 for theta = 0.3; (v) under a Poisson count item the Poisson shape supplies 40-67% of the Fisher information on theta at the paper's simulation design, so the noncompliance test needs about 1.6 to 2.6 times the sample without it. Existence of noncompliance (theta > 0) is identified from the zero cell alone whenever noncompliers can have X = 0.",
+   "formal": "Groups g = 1, 2; Y_g = X + Q_g; Q_1 = [1-(1-Z)(1-W)](1-U), Q_2 = [1-(1-Z)W](1-U), U = 0 when Z = 0, W independent of (X, Z, U) with P(W=1) = p known. A(x) = P(X=x, Z=0), B(x) = P(X=x, Z=1, U=0), C(x) = P(X=x, Z=1, U=1). P_1(y) = (1-p)A(y) + pA(y-1) + B(y-1) + C(y); P_2(y) = pA(y) + (1-p)A(y-1) + B(y-1) + C(y). Then P_1 - P_2 = (1-2p)(A(y) - A(y-1)) identifies A and pi = 1 - sum A; D(y) := P_1(y) - (1-p)A(y) - pA(y-1) = B(y-1) + C(y) is the only further identified function; theta = sum C / pi in [D(0)/pi, 1 - D(K+1)/pi] (sharp); under A/(1-pi) = (B+C)/pi, B(y) = B(y-1) + pi f(y) - D(y) gives theta. Proofs in NOTES.md.",
+   "headlines": [
+    {
+     "value": "theta sharp set without count-item independence = [theta * P(X=0 | noncomplier), 1]; at the paper's simulation design (Poisson(2) count item, theta = 0.3) [0.041, 1.000]; closed form equals the LP in 648 of 648 population DGPs",
+     "estimand": "LQ.misreport_rate (noncompliance share theta = P(U=1 | Z=1)) in the VPICT design",
+     "denominator": "holders",
+     "comparator_at_equal_slack": "the paper's Poisson-likelihood analysis, which assumes X ~ Poisson independent of Z and point-identifies theta (width 0); at equal assumptions (X independent of Z, Poisson dropped) theta is still a point (part iii), so the width-1 set is the price of dropping independence, not Poisson",
+     "conditional_on": [
+      "LA.randomization",
+      "LA.one_sided_liars (noncompliers answer 0, non-holders comply)",
+      "W independent of (X, Z, U) with known p",
+      "p != 1/2"
+     ],
+     "dgp_builds_in": [
+      "LA.randomization",
+      "LA.one_sided_liars",
+      "known p"
+     ],
+     "tested_assumption": [],
+     "search_bounds": "grid: p in {0.2, 0.75}, pi in {0.05, 0.2, 0.4}, theta in {0, 0.3, 0.6}, 6 x 6 count-item shapes for non-holders and holders (Poisson 1 and 2, geometric, uniform 0-4, two Dirichlet draws), support 0..12",
+     "estimator": "identification",
+     "sampling": "population",
+     "sided": "n/a",
+     "scope": "648 of 648 population DGPs on the grid above (synthetic; no list data needed for an identification result); paper design rows: p = 0.2, lambda = 2, pi in {0.05, 0.1, 0.2, 0.4}, theta in {0.3, 0.4}",
+     "closed_form_attempt": "closed form derived first (NOTES.md, VPICT parts i-iii); the LP over (A, B, C) only checks it",
+     "source_reproduced": "n/a (new result); the design is taken from le-W4414208267 R1-R2",
+     "script": "a1/vpict_id.py, run results/20261213T174840977137Z-bf870a46 (grid_check, paper_design.theta_set_no_indep)"
+    },
+    {
+     "value": "theta = 0.3 becomes [0.245, 0.372] when holders' and non-holders' count-item distributions may differ by total variation 0.01, [0.204, 0.432] at 0.02, [0.107, 0.587] at 0.05, [0.041, 0.795] at 0.10 (theta = 0.4: [0.343, 0.470] at 0.01)",
+     "estimand": "sharp interval for the noncompliance share theta under a bounded count-item / trait dependence",
+     "denominator": "holders",
+     "comparator_at_equal_slack": "no existing bound at any kappa > 0 (the paper assumes kappa = 0); kappa = 0 gives the point 0.300",
+     "conditional_on": [
+      "LA.randomization",
+      "LA.one_sided_liars",
+      "known p",
+      "TV(P(X | Z=1), P(X | Z=0)) <= kappa"
+     ],
+     "dgp_builds_in": [
+      "LA.randomization",
+      "LA.one_sided_liars",
+      "known p",
+      "X ~ Poisson(2) independent of Z (kappa = 0 in truth)"
+     ],
+     "tested_assumption": [],
+     "search_bounds": "kappa in {0, 0.01, 0.02, 0.05, 0.1, 0.2, 1}; intervals do not depend on pi in {0.05, 0.1, 0.2, 0.4}",
+     "estimator": "identification",
+     "sampling": "population",
+     "sided": "two-sided",
+     "scope": "paper's simulation design (p = 0.2, lambda = 2), 8 (pi, theta) settings, population",
+     "closed_form_attempt": "endpoints at kappa = 0 and kappa = 1 are closed form (parts ii-iii); intermediate kappa by LP with an L1 constraint; no closed form found for the intermediate curve",
+     "source_reproduced": "n/a",
+     "script": "a1/vpict_id.py, run results/20261213T174840977137Z-bf870a46 (paper_design.theta_by_kappa)"
+    },
+    {
+     "value": "Poisson shape supplies 40% to 67% of the Fisher information on theta (pi 0.05 to 0.4); n for 80% power to detect theta = 0.3 at pi = 0.2: 6,550 with the Poisson form, 12,962 with a free count-item law (independence kept); at pi = 0.4: 1,691 vs 4,430",
+     "estimand": "asymptotic per-respondent variance of the theta estimator; sample size for a one-sided 5% test of theta = 0 at 80% power",
+     "denominator": "none",
+     "comparator_at_equal_slack": "the paper's simulation, which reports power 0.8 needing about 5000 or more respondents (le-W4414208267 R6; pi not stated in the record); same model and test",
+     "conditional_on": [
+      "LA.randomization",
+      "LA.one_sided_liars",
+      "known p = 0.2",
+      "X independent of (Z, U)",
+      "X ~ Poisson(2) (parametric row) or free pmf on 0..12 (semiparametric row)"
+     ],
+     "dgp_builds_in": [
+      "LA.randomization",
+      "LA.one_sided_liars",
+      "X ~ Poisson(2) independent of (Z, U)"
+     ],
+     "tested_assumption": [],
+     "search_bounds": "pi in {0.05, 0.1, 0.2, 0.4}, theta in {0.3, 0.4}, n1 = n2",
+     "estimator": "population",
+     "sampling": "population",
+     "sided": "one-sided",
+     "scope": "paper's simulation design only; 8 parameter settings",
+     "closed_form_attempt": "population asymptotics of the maximum likelihood estimator (inverse Fisher information, normal approximation to the one-sided test); information is a finite sum, exact up to truncation of the Poisson tail at 60 or of the free pmf at 12 (stable for 10 to 14); no simpler closed form",
+     "source_reproduced": "the paper's '5000' is a simulation figure copied from the record, not recomputed",
+     "script": "a1/vpict_id.py, run results/20261213T174840977137Z-bf870a46 (paper_design: poisson_info_share, n_power80_*)"
+    },
+    {
+     "value": "On the paper's Table 3 counts (p = 0.75), the Poisson MLE is reproduced (pi 0.190, theta 0.407, lambda 2.078 vs printed 0.193, 0.404, 2.077); the randomization-only prevalence is 0.013 (bootstrap 95% -0.58 to 0.63); the counts violate the model at plug-in (L1 misfit 0.083), so the printed theta comes from the Poisson shape",
+     "estimand": "LQ.prevalence and theta for drug use among 382 Guangdong senior high school students (le-W4414208267 L1)",
+     "denominator": "respondents",
+     "comparator_at_equal_slack": "printed Poisson MLE under the same design assumptions plus Poisson",
+     "conditional_on": [
+      "LA.randomization",
+      "LA.one_sided_liars",
+      "p = 0.75 (birth April-December, months taken as equally likely; 0.74 and 0.76 also run)"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "p in {0.74, 0.75, 0.76}",
+     "estimator": "moment estimator 1 - (ybar1 - ybar2)/(2p - 1); Poisson ML; minimum-L1 projection LP",
+     "sampling": "bootstrap",
+     "sided": "two-sided",
+     "scope": "1 dataset (the only VPICT application with counts in the seed); counts read from the paper's Table 3 (open access), arranged to match the record's group totals 195 and 187",
+     "closed_form_attempt": "moment estimator is closed form; misfit by LP",
+     "source_reproduced": "yes: Poisson MLE recomputed from Table 3 with p = 0.75, matches printed values to the second or third decimal",
+     "script": "a1/vpict_id.py, run results/20261213T174840977137Z-bf870a46 (real)"
+    }
+   ],
+   "known_check": "Closest in seed: le-W4414208267 itself (asserts the design, simulates power, gives no identification argument for theta); LE.val1.liars_untestable and LE.f5_1.relabel_trait_agnostic (standard lists cannot see liars; part ii is the VPICT analogue: complier at x-1 = noncomplier at x); prior_work clark_desharnais1998 (two randomization probabilities identify cheaters in randomized response; part iii shows the count item turns that identification into one that rests on X independent of Z); tian2014 (Poisson ICT); 'Poisson item count techniques with noncompliance' (Wu et al., cited by the VPICT paper as PICTNC; not read here). Not found in the seed: an identification analysis of theta without the Poisson/independence assumption, or a bounded-dependence interval.",
+   "ademp": {
+    "aims": "Check the closed forms (i)-(iii) against an LP on population DGPs, compute the theta interval under bounded count-item/trait dependence, and the exact Fisher information with and without the Poisson form. Against the idea: any DGP where the LP and the closed form disagree, or where theta is identified without independence.",
+    "data_generating_mechanisms": "Population distributions (no sampling) on the grid p in {0.2, 0.75} x pi in {0.05, 0.2, 0.4} x theta in {0, 0.3, 0.6} x 6 x 6 count-item shapes (holders' shape differs from non-holders' in 540 of 648, so X independent of Z fails there: the DGPs violate the assumption the identification hinges on); theta = 0 rows are the null. Paper design: p = 0.2, Poisson(2), pi in {0.05, 0.1, 0.2, 0.4}, theta in {0.3, 0.4}. Real data: Table 3 counts.",
+    "estimands": "pi and theta of each DGP, known exactly; sharp theta set computed by LP and closed form.",
+    "methods": "Hypotheses evaluated (all listed before running, except where marked): H1 pi identified by randomization alone; H2 theta not identified without X independent of Z, sharp set [D(0)/pi, 1 - D(K+1)/pi]; H3 theta identified under X independent of Z without Poisson; H4 a 'breakdown kappa' where the theta lower bound reaches 0 exists (DROPPED after running: the lower bound never reaches 0, it stops at theta * P(X=0 | noncomplier), which led to the zero-cell existence result, added); H5 Poisson shape carries a material share of theta's information; H6 the printed MLE is reproduced with p = 0.75 (added after p = 0.2 and 0.25 failed to reproduce it). Methods compared: closed form, LP (HiGHS, presolve off: presolve wrongly declared 9 feasible LPs infeasible at p = 0.75), Poisson ML, semiparametric ML (information only).",
+    "performance_measures": "Agreement of closed form and LP (tolerance 5e-5), interval endpoints, information share, sample size for power; for real data 4000 nonparametric bootstrap draws of the moment estimator (Monte Carlo error of the percentile endpoints about 0.01)."
+   },
+   "leads": [
+    "Design: make the innocuous probabilities differ more (p far from 1/2) and add a pure count-item arm (control group answering X only, as PICTNC does): then holders' X law is identified only if X is independent of Z; the zero cell and the top cell are the only places theta is seen without it.",
+    "Transfer: the same 'complier at x-1 = noncomplier at x' argument applies to any additive count design with a safe answer (PICTNC, item sum with zero safe answer)."
+   ],
+   "builds_on": [
+    "LE.val1.liars_untestable",
+    "LE.f5_1.relabel_trait_agnostic",
+    "LE.lead.no_liars_untestable",
+    "clark_desharnais1998",
+    "tian2014",
+    "tang2025"
+   ]
+  },
+  {
+   "id": "A1-FACT",
+   "title": "Two list experiments asked of the same respondents: the factorial (cross-randomized) assignment identifies the joint distribution of the two sensitive traits in closed form; same-arm, opposite-arm and shared-control assignments do not, and the association's sign is lost at about a 1% cross-list spillover",
+   "tag": "extend",
+   "statement": "Neutral restatement: two count questions, each with an optional extra sensitive item, are asked of each respondent; the extra item on each question is switched on by its own coin flip. Result: (i) with independent assignment of the two lists (four cells), P(Y_A = a, Z_A = 1, Y_B = b, Z_B = 1) = F_CC(a,b) - F_TC(a,b) - F_CT(a,b) + F_TT(a,b) for the bivariate CDFs of the two reported counts, so the whole joint table of (Y_A, Z_A, Y_B, Z_B) is identified and the joint prevalence is a difference-in-differences of the mean product of the two counts; (ii) the common alternatives do not identify it: same arm on both lists (CC, TT), opposite arms (TC, CT; two-list analogue of the double list) and one-sensitive-item-at-most with a shared pure control (CC, TC, CT) leave sharp intervals of median width 0.16, 0.16 and 0.13 (77%, 84%, 71% of the Frechet width from the marginals) and identify the sign of the association in only 37, 62 and 120 of 540 DGPs with nonzero association; (iii) under the factorial, a cross-list spillover (the arm on one list moves control-item answers on the other) of median 1.2% of respondents is enough to lose the association's sign (56 of 56 J = 3 DGPs), about 0.3 times the absolute covariance.",
+   "formal": "R_A = Y_A + t_A Z_A, R_B = Y_B + t_B Z_B, (t_A, t_B) independent of (Y_A, Y_B, Z_A, Z_B). F_{tA tB}(a, b) = P(R_A <= a, R_B <= b | t_A, t_B). Inclusion-exclusion: F_CC - F_TC = P(Y_A = a, Z_A = 1, Y_B <= b); F_CT - F_TT = P(Y_A = a, Z_A = 1, Y_B + Z_B <= b); difference = P(Y_A = a, Z_A = 1, Y_B = b, Z_B = 1). Summing: P(Z_A = Z_B = 1) = sum over (t_A, t_B) of (-1)^{t_A + t_B} E[R_A R_B | t_A, t_B]. Spillover: Y_A depends on t_B, Y_B on t_A; eps = P(Y_A(C) != Y_A(T) or Y_B(C) != Y_B(T)).",
+   "headlines": [
+    {
+     "value": "factorial assignment: sharp width of P(Z_A = Z_B = 1) is 0 and the closed form reproduces the joint table exactly in 675 of 675 DGPs",
+     "estimand": "LQ.joint_prevalence P(Z_A = 1, Z_B = 1) and the joint table of (Y_A, Z_A, Y_B, Z_B)",
+     "denominator": "respondents",
+     "comparator_at_equal_slack": "LE.est4.both_items_moment: a single list with a both-items arm also identifies the joint prevalence under the same assumptions (different design; it needs a fifth list version, the factorial reuses two separately fielded lists); Frechet bounds from the two marginals have median width 0.204 on these DGPs",
+     "conditional_on": [
+      "LA.randomization (independent across the two lists)",
+      "NoDesignEffect on each list",
+      "NoLiars",
+      "NoFalseConfessions",
+      "no cross-list spillover"
+     ],
+     "dgp_builds_in": [
+      "NoDesignEffect",
+      "NoLiars",
+      "NoFalseConfessions",
+      "no cross-list spillover"
+     ],
+     "tested_assumption": [],
+     "search_bounds": "135 list pairs x coupling r in {-1, -0.5, 0, 0.5, 1}",
+     "estimator": "identification",
+     "sampling": "population",
+     "sided": "n/a",
+     "scope": "675 of 675 population DGPs: marginal (Y, Z) tables from the 17 of 31 datasets (listdata.datasets()) whose Blair-Imai shares are all non-negative, 135 pairs passing listdata.independent(), each coupled 5 ways",
+     "closed_form_attempt": "closed form first (inclusion-exclusion, NOTES.md); LP over types only confirms it",
+     "source_reproduced": "n/a",
+     "script": "a1/factorial_id.py, run results/20261213T175003155791Z-618b8203 (closed_form_check, design_summary.F)"
+    },
+    {
+     "value": "sharp interval width of P(Z_A = Z_B = 1), median over DGPs: same-arm 0.159, opposite-arm 0.163, shared-control 0.134 (77%, 84%, 71% of the Frechet width); sign of the association identified in 37, 62, 120 of 540 DGPs with nonzero association (factorial: 540 of 540)",
+     "estimand": "LQ.joint_prevalence and the sign of P(Z_A = Z_B = 1) - pi_A pi_B under each assignment design",
+     "denominator": "respondents",
+     "comparator_at_equal_slack": "factorial assignment under the same assumptions (width 0, sign identified in 540 of 540); Frechet bounds (median width 0.204)",
+     "conditional_on": [
+      "LA.randomization",
+      "NoDesignEffect",
+      "NoLiars",
+      "NoFalseConfessions",
+      "no cross-list spillover"
+     ],
+     "dgp_builds_in": [
+      "NoDesignEffect",
+      "NoLiars",
+      "NoFalseConfessions",
+      "no cross-list spillover"
+     ],
+     "tested_assumption": [],
+     "search_bounds": "135 list pairs x r in {-1, -0.5, 0, 0.5, 1}; widths positive in 675 of 675 for each of the three designs (minimum widths 0.019, 0.008, 0.001)",
+     "estimator": "identification",
+     "sampling": "population",
+     "sided": "two-sided",
+     "scope": "675 population DGPs as above (540 with nonzero association); the coupling family is a choice and the counts of sign-identified DGPs depend on it",
+     "closed_form_attempt": "no closed form for the partial-identification designs; LP over the (J_A+1)(J_B+1)4 latent types",
+     "source_reproduced": "n/a",
+     "script": "a1/factorial_id.py, run results/20261213T175003155791Z-618b8203 (design_summary)"
+    },
+    {
+     "value": "under factorial assignment, the smallest cross-list spillover that loses the association's sign: median 0.0116 of respondents (range 0.0007 to 0.069), median 0.30 times |P11 - pi_A pi_B|",
+     "estimand": "breakdown spillover share for the claim sign(P(Z_A = Z_B = 1) - pi_A pi_B)",
+     "denominator": "respondents",
+     "comparator_at_equal_slack": "the three non-factorial designs: at spillover 0 they already fail to sign the association in 420 to 503 of 540 DGPs, and allowing spillover can only widen their sets",
+     "conditional_on": [
+      "LA.randomization",
+      "no own-list design effect",
+      "NoLiars",
+      "NoFalseConfessions",
+      "spillover share (TV) <= eps"
+     ],
+     "dgp_builds_in": [
+      "no own-list design effect",
+      "NoLiars",
+      "NoFalseConfessions",
+      "no cross-list spillover (eps = 0 in truth)"
+     ],
+     "tested_assumption": [],
+     "search_bounds": "exact LP minimum over all type distributions consistent with the four cell tables; r in {0.5, -0.5}",
+     "estimator": "identification",
+     "sampling": "population",
+     "sided": "one-sided",
+     "scope": "56 of 56 population DGPs: the 28 pairs (of the 135) in which both lists have J = 3, each coupled at r = 0.5 and r = -0.5",
+     "closed_form_attempt": "none found; LP over (J+1)^4 * 4 = 1024 types",
+     "source_reproduced": "n/a",
+     "script": "a1/factorial_id.py, run results/20261213T175003155791Z-618b8203 (spillover)"
+    }
+   ],
+   "known_check": "Closest in seed: LE.est4.both_items_moment and LE.est4.association_fragile (one control list with A-only, B-only and both-items arms identifies the joint prevalence; same generating-function algebra collapsed to one count, s = u); blair_imai2012 R1 in le-W2092564267 (several sensitive items share one control list, items modelled given the control count, not jointly); Imai, Park and Greene 2015 (predicted trait from one list as a regressor; not in seed records). Not found in the seed or a quick web search: the bivariate closed form for two separately fielded lists, the comparison of assignment designs, or a cross-list spillover breakdown. The prior-work agent should search 'factorial list experiment', 'cross-randomized list experiments', 'correlation between two list experiments'.",
+   "ademp": {
+    "aims": "Check the bivariate closed form, measure how much the common non-factorial assignments leave unidentified, and find the cross-list spillover that removes the association's sign. Against the idea: a non-factorial design with width 0, or a factorial DGP where the closed form fails.",
+    "data_generating_mechanisms": "Population joint tables: marginals from the Blair-Imai shares of 17 real lists (read as populations), coupled by independent (r = 0, the null of no association), comonotone and antitone mixtures (r = +-0.5, +-1). Every DGP satisfies no design effect, no liars and no spillover by construction; the spillover analysis computes the worst case consistent with the data rather than simulating a violation, and the non-factorial widths are identification facts, not evidence that any assumption holds.",
+    "estimands": "P(Z_A = Z_B = 1), pi_A pi_B, the joint table; known exactly from the DGP.",
+    "methods": "Hypotheses listed before running: H1 factorial identifies the joint table (closed form); H2 S, O, M do not; H3 the shared-control design M is the most informative of the three (supported: median width 0.134); H4 the spillover breakdown is small relative to |cov| (supported: median ratio 0.30). Methods: closed form, moment (product DiD), LP over latent types (HiGHS). artefact_check placebo/null not run: no cross-list empirical pattern is claimed; counts are over synthetic population DGPs.",
+    "performance_measures": "Exact agreement (atol 1e-12) of closed form with truth; sharp interval width; count of DGPs with identified sign; breakdown spillover. No Monte Carlo, so no MC error."
+   },
+   "leads": [
+    "Inference: the product DiD estimator of the joint prevalence has a simple variance; the cell allocation that minimises it is open.",
+    "The factorial also yields new testable implications (all 4(J_A+1)(J_B+1) joint shares non-negative), a joint design-effect test that includes cross-list spillover; its power is open.",
+    "Many surveys already field two or more list experiments; whether their randomisations were independent decides whether this applies."
+   ],
+   "builds_on": [
+    "LE.est4.both_items_moment",
+    "LE.est4.association_fragile",
+    "LE.engine.bi_shares",
+    "blair_imai2012"
+   ]
+  }
+ ]
+}

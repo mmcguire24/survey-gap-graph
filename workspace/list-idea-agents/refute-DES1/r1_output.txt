@@ -1,0 +1,108 @@
+== A. same nominal slack: standard eps=k vs mirror kappa=k (J=4, pi=.3, 5% liars, no DE) ==
+  k=0.00: standard(eps=k) [0.285, 0.317] w=0.032   mirror3(eps=k,kappa=k) [0.285, 0.317] w=0.032   mirror2(kappa=k) [0.285, 0.317] w=0.032
+  k=0.01: standard(eps=k) [0.245, 0.361] w=0.116   mirror3(eps=k,kappa=k) [0.265, 0.339] w=0.074   mirror2(kappa=k) [0.265, 0.339] w=0.074
+  k=0.02: standard(eps=k) [0.214, 0.406] w=0.191   mirror3(eps=k,kappa=k) [0.245, 0.361] w=0.116   mirror2(kappa=k) [0.245, 0.361] w=0.116
+  k=0.05: standard(eps=k) [0.124, 0.514] w=0.390   mirror3(eps=k,kappa=k) [0.191, 0.428] w=0.237   mirror2(kappa=k) [0.185, 0.428] w=0.243
+== Counterexamples (J=4, p=.2/.4/.6/.8, pi=.3, eps=.05, delta=.1) ==
+
+CE0 control: 5% consistent liars: pi=0.300  mirror est=0.285  DiM=0.285  kappa_min 3arm=0.0  2arm=0.0
+   standard               [0.124, 0.514] w=0.390  covers pi
+   m3_k0.0_cons           [0.285, 0.317] w=0.032  covers pi
+   m2_k0.0_cons           [0.285, 0.317] w=0.032  covers pi
+   m3_k0.0_incons         [0.285, 0.317] w=0.032  covers pi
+   m2_k0.0_incons         [0.285, 0.317] w=0.032  covers pi
+   m3_k0.02_cons          [0.245, 0.361] w=0.116  covers pi
+   m2_k0.02_cons          [0.245, 0.361] w=0.116  covers pi
+   m3_k0.02_incons        [0.245, 0.361] w=0.116  covers pi
+   m2_k0.02_incons        [0.245, 0.361] w=0.116  covers pi
+
+CE1 careless negation c=0.10, no liars: pi=0.300  mirror est=0.320  DiM=0.300  kappa_min 3arm=0.0005760000000001458  2arm=0.000576000000000132
+   standard               [0.138, 0.530] w=0.391  covers pi
+   m3_k0.0_cons           refuted  
+   m2_k0.0_cons           refuted  
+   m3_k0.0_incons         [0.320, 0.356] w=0.035  EXCLUDES pi
+   m2_k0.0_incons         [0.320, 0.356] w=0.035  EXCLUDES pi
+   m3_k0.02_cons          [0.280, 0.400] w=0.119  covers pi
+   m2_k0.02_cons          [0.280, 0.400] w=0.119  covers pi
+   m3_k0.02_incons        [0.280, 0.400] w=0.120  covers pi
+   m2_k0.02_incons        [0.280, 0.400] w=0.120  covers pi
+
+CE1b careless negation c=0.10, 5% liars: pi=0.300  mirror est=0.306  DiM=0.285  kappa_min 3arm=0.0005975999999999204  2arm=0.0005975999999998198
+   standard               [0.124, 0.514] w=0.390  covers pi
+   m3_k0.0_cons           refuted  
+   m2_k0.0_cons           refuted  
+   m3_k0.0_incons         [0.306, 0.340] w=0.034  EXCLUDES pi
+   m2_k0.0_incons         [0.306, 0.340] w=0.034  EXCLUDES pi
+   m3_k0.02_cons          [0.266, 0.384] w=0.118  covers pi
+   m2_k0.02_cons          [0.266, 0.384] w=0.118  covers pi
+   m3_k0.02_incons        [0.266, 0.384] w=0.118  covers pi
+   m2_k0.02_incons        [0.266, 0.384] w=0.118  covers pi
+
+CE2 negation adds +1 control for 6% (T- only), no liars: pi=0.300  mirror est=0.271  DiM=0.300  kappa_min 3arm=0.0005759999999999932  2arm=0.0005760000000000487
+   standard               [0.138, 0.530] w=0.391  covers pi
+   m3_k0.0_cons           refuted  
+   m2_k0.0_cons           refuted  
+   m3_k0.0_incons         [0.271, 0.301] w=0.030  covers pi
+   m2_k0.0_incons         [0.271, 0.301] w=0.030  covers pi
+   m3_k0.02_cons          [0.231, 0.345] w=0.114  covers pi
+   m2_k0.02_cons          [0.231, 0.345] w=0.114  covers pi
+   m3_k0.02_incons        [0.231, 0.346] w=0.114  covers pi
+   m2_k0.02_incons        [0.231, 0.346] w=0.114  covers pi
+
+CE2b negation removes 1 control for 6% (T- only), 5% liars: pi=0.300  mirror est=0.314  DiM=0.285  kappa_min 3arm=0.0006192000000001252  2arm=0.0006192000000000419
+   standard               [0.124, 0.514] w=0.390  covers pi
+   m3_k0.0_cons           refuted  
+   m2_k0.0_cons           refuted  
+   m3_k0.0_incons         [0.314, 0.349] w=0.035  EXCLUDES pi
+   m2_k0.0_incons         [0.314, 0.349] w=0.035  EXCLUDES pi
+   m3_k0.02_cons          [0.274, 0.393] w=0.119  covers pi
+   m2_k0.02_cons          [0.274, 0.393] w=0.119  covers pi
+   m3_k0.02_incons        [0.274, 0.393] w=0.119  covers pi
+   m2_k0.02_incons        [0.274, 0.393] w=0.119  covers pi
+
+CE2c shared deflation 4% + T- extra +1 for 4%: pi=0.300  mirror est=0.281  DiM=0.262  kappa_min 3arm=0.00035328000000026116  2arm=0.0003532800000001779
+   standard               [0.107, 0.488] w=0.381  covers pi
+   m3_k0.0_cons           refuted  
+   m2_k0.0_cons           refuted  
+   m3_k0.0_incons         [0.281, 0.312] w=0.031  covers pi
+   m2_k0.0_incons         [0.281, 0.312] w=0.031  covers pi
+   m3_k0.02_cons          [0.241, 0.356] w=0.115  covers pi
+   m2_k0.02_cons          [0.241, 0.356] w=0.115  covers pi
+   m3_k0.02_incons        [0.241, 0.356] w=0.115  covers pi
+   m2_k0.02_incons        [0.241, 0.356] w=0.115  covers pi
+
+CE3 attitude: 30% yes, 20% neither, 50% no: pi=0.300  mirror est=0.400  DiM=0.300  kappa_min 3arm=0.002879999999999938  2arm=0.0028799999999998445
+   standard               [0.138, 0.530] w=0.391  covers pi
+   m3_k0.0_cons           refuted  
+   m2_k0.0_cons           refuted  
+   m3_k0.0_incons         [0.401, 0.444] w=0.043  EXCLUDES pi
+   m2_k0.0_incons         [0.401, 0.444] w=0.043  EXCLUDES pi
+   m3_k0.02_cons          [0.368, 0.481] w=0.113  EXCLUDES pi
+   m2_k0.02_cons          [0.361, 0.487] w=0.126  EXCLUDES pi
+   m3_k0.02_incons        [0.365, 0.489] w=0.124  EXCLUDES pi
+   m2_k0.02_incons        [0.361, 0.489] w=0.127  EXCLUDES pi
+
+CE4 acquiescence a=0.10, no liars: pi=0.300  mirror est=0.320  DiM=0.370  kappa_min 3arm=0.0014400000000001911  2arm=0.0014400000000002189
+   standard               [0.206, 0.605] w=0.399  covers pi
+   m3_k0.0_cons           refuted  
+   m2_k0.0_cons           refuted  
+   m3_k0.0_incons         [0.321, 0.356] w=0.035  EXCLUDES pi
+   m2_k0.0_incons         [0.321, 0.356] w=0.035  EXCLUDES pi
+   m3_k0.02_cons          [0.281, 0.399] w=0.118  covers pi
+   m2_k0.02_cons          [0.281, 0.399] w=0.118  covers pi
+   m3_k0.02_incons        [0.281, 0.400] w=0.119  covers pi
+   m2_k0.02_incons        [0.281, 0.400] w=0.119  covers pi
+
+CE5 ceiling/floor liars (50% of holders at the revealing cell): pi=0.300  mirror est=0.294  DiM=0.294  kappa_min 3arm=0.0  2arm=0.0
+   standard               [0.133, 0.530] w=0.397  covers pi
+   m3_k0.0_cons           [0.294, 0.327] w=0.033  covers pi
+   m2_k0.0_cons           [0.294, 0.327] w=0.033  covers pi
+   m3_k0.0_incons         [0.294, 0.327] w=0.033  covers pi
+   m2_k0.0_incons         [0.294, 0.327] w=0.033  covers pi
+   m3_k0.02_cons          [0.254, 0.371] w=0.117  covers pi
+   m2_k0.02_cons          [0.254, 0.371] w=0.117  covers pi
+   m3_k0.02_incons        [0.254, 0.371] w=0.117  covers pi
+   m2_k0.02_incons        [0.254, 0.371] w=0.117  covers pi
+
+== G. closed form at kappa=0: Es=0.2850, width Es*d/(1-d)=0.0317 (LP 0.032); for 31 lists, width/Es should be 0.1111
+   31 lists: width/lower ranges 0.1111 to 0.1111

@@ -1,0 +1,68 @@
+{
+ "paper_id": "le-W3176039175",
+ "main_id": null,
+ "short": "Meta-analysis of 303 ICT-versus-direct-question differences from 89 articles: pooled effect 0.085, I2 above 0.9, no publication bias, meta-regression of design moderators",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, read in full by list-reader (Supplementary Material not in the text)",
+ "source_url": "https://kops.uni-konstanz.de/server/api/core/bitstreams/44bdfb71-b3b3-4bd2-9cb0-3f97180303bf/content",
+ "read_date": "2026-12-13",
+ "lists": [],
+ "results": [
+  {
+   "id": "R1",
+   "type": "meta",
+   "text": "Pooled random-effects estimate of ICT minus direct-question prevalence (signed by expected social-desirability direction) over 303 effects, 124 samples, 89 articles is 0.086 (DL, SE 0.006), 0.085 (two-level RVE, SE 0.010), 0.085 (three-level REML, SE 0.011); all p<0.001",
+   "designs": ["LD.standard", "LD.paired_direct", "LD.double_list"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.sensitivity_bias"],
+   "assumes": ["LA.randomization", "LA.no_liars"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Table 1"
+ },
+  {
+   "id": "R2",
+   "type": "meta",
+   "text": "Heterogeneity: I2 0.925 to 0.948, tau2 0.008 to 0.010; 95% prediction intervals (-0.093, 0.266), (-0.112, 0.281), (-0.106, 0.276) all include zero, so a future ICT study may not beat direct questioning",
+   "designs": ["LD.standard", "LD.paired_direct"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.sensitivity_bias"],
+   "assumes": ["LA.randomization"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Table 1"
+ },
+  {
+   "id": "R3",
+   "type": "meta",
+   "text": "No evidence of publication bias inflating the ICT effect: funnel plot, trim-and-fill (no imputed studies on the left), Egger z=0.59 p=0.553; Begg rank test Kendall tau=-0.11 p=0.006 points to underestimation",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.sensitivity_bias"],
+   "assumes": [],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Publication bias section, Figure 2"
+ },
+  {
+   "id": "R4",
+   "type": "meta",
+   "text": "RVE meta-regression of the ICT-DQ difference: larger for over-reporting items (b -0.067 for under-reporting dummy, full model), smaller for double list than classic (about -0.05, only 10 percent bivariate), smaller when control items are themselves sensitive (about -0.07), no significant effect of survey mode, sample type or PCT versus classic, list length negative in bivariate model only, item sensitivity negative in bivariate model only, inverted-U in baseline ICT prevalence (b 0.733, squared -0.760)",
+   "designs": ["LD.standard", "LD.double_list", "LD.paired_direct"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.sensitivity_bias"],
+   "assumes": ["LA.randomization"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Table 2, Meta-regression section"
+ }
+ ],
+ "questions": [],
+ "notes": [
+  "[reader note] Meta-analysis only; no single list experiment is fielded or reanalysed, so lists is empty. The 124 samples are not itemised in the text; the study list is in the Supplementary Material, not read.",
+  "[reader note] All results rest on the 'more (less) is better' assumption, which is not an LA term and not a list-experiment identifying assumption (profile proposal: LA.more_is_better, nearest LA.no_liars). The authors flag false positives (Hoeglinger and Diekmann 2017) as a threat that would invalidate it.",
+  "[reader note] Standard errors for DQ-ICT difference ignore correlation when DQ and short list share a group (footnote 2); 9 effects dropped for missing SEs; IST/PST studies excluded.",
+  "[reader note] Estimand LQ.sensitivity_bias used for the ICT-minus-DQ difference; the paper treats it as validity gain, not bias."
+ ]
+}
