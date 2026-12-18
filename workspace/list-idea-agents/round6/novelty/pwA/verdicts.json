@@ -1,0 +1,201 @@
+{
+ "about": "Prior-work agent A, round 6. Searched 2026-12-18 with web search, alphaXiv and SciSpace; OpenAlex unavailable (sign-in refused), so no OpenAlex resolve_references or citing-works search was run.",
+ "ideas": {
+  "d1-1": {
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "key": "acharya2020_caldp",
+     "section": "Sec. 4, Theorem 2 and eq. (11); proof App. B (error region + Kairouz-Oh-Viswanath 2014 Thm 20)",
+     "note": "Read in full for Sec. 3-4 and App. B. Confirms the idea agent's claim: for binary input with eps_{1,2}=infinity (one value unprotected), Mangat's improved RR with p=e^-eps is optimal for every utility obeying data processing, i.e. Blackwell-dominates all admissible channels. That is Proposition 1 at delta=0."
+    },
+    {
+     "key": "kairouz_oh_viswanath2015",
+     "section": "Composition theorem paper, Thm on (eps,delta)-DP as degradation of a canonical 4-output binary mechanism (operational hypothesis-testing characterisation)",
+     "note": "Two-sided (eps,delta) analogue; the one-sided (eps,delta) case of Proposition 1 follows by the same error-region/Blackwell argument with one constraint dropped, giving a 3-output canonical channel with LRs 0, e^eps, infinity."
+    },
+    {
+     "key": "blackwell1953",
+     "section": "Binary experiments are ordered by their ROC / error region (standard measure)",
+     "note": "Proposition 2 (equivalence iff the likelihood-ratio classes match) is the Blackwell-standard-measure characterisation applied to the additive-noise channel."
+    },
+    {
+     "key": "grs2012",
+     "section": "geometric mechanism universally optimal",
+     "note": "Truncated geometric noise = geometric mechanism; within this project LE.priv3.geometric_optimum already had geometric = least exposure."
+    }
+   ],
+   "what_differs": "Only (a) delta>0 in the one-sided (asymmetric) constraint and (b) the statement that an additive integer-noise (list) channel is Blackwell-equivalent to the extremal channel iff the noise is truncated geometric with ratio e^-eps on each maximal run of its support. (a) is a direct carry-over of Acharya et al. Thm 2 / KOV 2015; (b) is a corollary of Blackwell's characterisation of binary experiments by likelihood-ratio distribution. No paper found stating (b) for lists or other additive-noise survey devices.",
+   "size_judgement": "known",
+   "size_note": "Agrees with the idea agent's own label (proposition) but the core is a known theorem: binary-input extremal mechanism under asymmetric LDP (Acharya et al. 2020 Thm 2) plus the KOV (eps,delta) canonical-mechanism argument and Blackwell's theorem. Useful as a unifying remark for lists/RR, not a contribution on its own.",
+   "queries": [
+    "alphaXiv 1911.00038 read: Theorem 2, App. B (2026-12-18)",
+    "web: one-sided (epsilon, delta) local differential privacy binary optimal mechanism Blackwell dominance randomized response (2026-12-18)",
+    "alphaXiv discover: asymmetric / one-sided (eps,delta) LDP canonical binary mechanism degradation (2026-12-18) -> Takagi 2021 2103.00996, Kotsogiannis/Doudalis 1712.05888, 2606.07443",
+    "web: list experiment item count technique differential privacy geometric control items optimal privacy (2026-12-18) -> GRS 0811.2841, Kohli-Laskowski 2604.01468 (count mechanisms, not lists)"
+   ]
+  },
+  "d1-2": {
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "key": "corstange2009",
+     "section": "LISTIT design and estimator (control group answers each control item individually; Lebanon field test)",
+     "note": "This is the calibration-sample list design itself: X (control items) observed directly in a separate sample, treated units report X+T. No efficiency analysis or bound against a known-G benchmark."
+    },
+    {
+     "key": "greenberg1969",
+     "section": "two-sample unrelated-question design, sample allocation",
+     "note": "Unknown innocuous prevalence estimated from a second sample; variance and allocation."
+    },
+    {
+     "key": "moors1971",
+     "section": "optimal second sample asks innocuous question directly; square-root allocation",
+     "note": "Exactly the OR-design special case (iv) of Theorem 3 with its variance formula; Folsom et al. 1973 and Mangat-Singh-Singh 1993 refine it."
+    },
+    {
+     "key": "chen_hong_tarozzi2008",
+     "section": "Semiparametric efficiency in GMM models with auxiliary data (Annals 36(2))",
+     "note": "General efficiency bound when a nuisance law is identified from a separate auxiliary sample; the primal/dual efficient-information formula in Theorem 3(i)-(ii) is an instance of this two-sample data-combination bound."
+    },
+    {
+     "key": "kato_sasaki2016",
+     "section": "deconvolution with an auxiliary sample from the error distribution",
+     "note": "Measurement-error side: noise law unknown, learned from a separate sample (nonparametric target, not a factor bound)."
+    },
+    {
+     "key": "tian2014",
+     "section": "Poisson ICT with known control distribution",
+     "note": "The known-G benchmark design in the list literature (also Kowalczyk et al. 2021)."
+    }
+   ],
+   "what_differs": "Not found in a search of RR two-sample literature (Greenberg 1969, Moors 1971, Folsom et al. 1973, later unrelated-question variants), list designs (Corstange 2009, Tian 2014, Kowalczyk 2021), DP/LDP mechanism design, deconvolution with auxiliary error samples, and semiparametric data-combination bounds (Chen-Hong-Tarozzi 2008): a universal constant (1/4 at equal or optimal allocation) bounding the information loss of a calibrated design relative to the known-noise design, with attainment as pi->0. The efficient-information formula itself is a standard two-sample semiparametric bound; the factor-4 is a two-line consequence of the law of total variance.",
+   "size_judgement": "proposition",
+   "size_note": "The idea agent claims theorem. The efficient-information characterisation is the known two-sample (auxiliary data) semiparametric bound specialised to finite spaces; the new part is the 1/4 constant, which follows from Var(a) = Var(E[a|X]) + E Var(a|X) and allocation 1/2. Practically useful (tells designers that LISTIT-style calibration costs at most 4x), but proposition-sized. The link to the asymmetric-LDP optimum depends on d1-1, which is known.",
+   "queries": [
+    "SciSpace: efficiency loss in RR with unknown innocuous prevalence estimated from a second sample, optimal allocation Moors (2026-12-18)",
+    "alphaXiv discover: semiparametric efficiency, auxiliary sample, deconvolution, unknown error distribution, data combination (2026-12-18)",
+    "web: DP noise distribution unknown to analyst estimated from calibration sample, RR unknown device (2026-12-18) - nothing relevant",
+    "web: Corstange 2009 LISTIT control items asked directly (2026-12-18); read Corstange working paper PDF at kellogg.nd.edu for the design",
+    "web: Chen Hong Tarozzi 2008 semiparametric efficiency auxiliary data (2026-12-18), metadata only"
+   ]
+  },
+  "D2-1": {
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "key": "ghorbani2007_inclusion_chains",
+     "section": "Sec. 3 (rank chains = de Bruijn/Greene-Kleitman symmetric chain decomposition), Sec. 5 and Theorem 2 (inclusion matrix of t-sets vs the TOPS of the chains containing k-sets has a unimodular submatrix of order C(v,t), i.e. full rank C(v,t)); Remark 6 (an arbitrary symmetric chain decomposition can fail)",
+     "note": "Read in full. With J=0, E_n(F) for F = all rank-chain tops is the transpose of this W-bar matrix (columns = chain tops), so injectivity at every level n follows from Thm 2 applied for each t=n. This settles Conjecture 4 at J=0 for the Greene-Kleitman/de Bruijn chains (the idea's F_J^GK at J=0), and Remark 6 warns that 'tops of symmetric chain decompositions' in general is false in the analogous bottom construction; the conjecture must name the specific decomposition."
+    },
+    {
+     "key": "plaza_xiang2017",
+     "section": "Intro and Sec. 2 (Wilson rank formula, Bier basis via Frankl rank, rank resilience of higher inclusion matrices)",
+     "note": "Background machinery (Wilson 1990, Bier 1993, Frankl 1990, Gottlieb 1966) for full-rank subfamilies of inclusion matrices; single-level only, no degree window, no nuisance."
+    },
+    {
+     "key": "raghavarao_federer1979",
+     "section": "Block total response: respondents report the total over a block of a BIB/supplemented design; item means by least squares (weighing design)",
+     "note": "Survey ancestor of subset-sum designs (read Cornell BU-490-M technical report). Identifies first moments only; the masking noise is not modelled; no joint law, no factorial-moment/degree-window analysis."
+    },
+    {
+     "key": "imai2011",
+     "section": "ML/NLS for the item count technique",
+     "note": "K=1 case of Lemma 2 / Theorem 1 (as the idea agent says)."
+    },
+    {
+     "key": "tamhane1981",
+     "section": "multi-attribute RR, r-variate joint proportions",
+     "note": "Joint law of several sensitive attributes by RR, a different channel (no subset-sum structure)."
+    }
+   ],
+   "what_differs": "Not found in a search of inclusion-matrix rank literature (Gottlieb, Wilson, Frankl, Bier, Ghorbani et al. 2007, Plaza-Xiang 2017), block-total-response / weighing designs, multi-sensitive-item ICT and RR (Tamhane 1981, Christofides 2005, Perri et al. 2018 item sum, Hussain-Shabbir 2012), and quantitative group testing: the factorial-moment reduction of a subset-sum design with an arbitrarily dependent bounded nuisance count to polynomial uniqueness with a degree WINDOW [n-J,n], and the Hamming-ball characterisation of when P(all ones) is identified. The J=0 tightness is known (Ghorbani et al. 2007 Thm 2 with rank chains); the J>0 conjecture is open. The lower bound |F| >= max_n sum_{i=n-J}^n C(K,i) is a column count of E_n(F) (injectivity needs at least as many rows as columns); that it equals the Erdos k-Sperner number is a coincidence of binomial sums, not a use of Erdos's theorem.",
+   "size_judgement": "proposition",
+   "size_note": "Theorem 1 is linear algebra (identified iff functional in the row space); Corollary 2's formula is Moebius inversion on the top levels; the 'Erdos bound' is a dimension count. The one theorem-sized piece would be Conjecture 4 for J>0 (degree-window inclusion matrices with chain-top rows), which is unproved; its J=0 case is Ghorbani-Khosrovshahi-Maysoori-Mohammad-Noori 2007 Thm 2. If the conjecture is proved for J>0 it would be a genuine (small) combinatorics result; check the order-shattering literature (Anstee-Ronyai-Sali 2002, Friedl-Ronyai 2003: standard monomials of the vanishing ideal of a set family) before claiming it, since that is the natural home of 'which multilinear monomials are determined by evaluations on F' and was not opened here.",
+   "queries": [
+    "alphaXiv 0709.3144 read in full (2026-12-18)",
+    "SciSpace: item count technique for joint distribution of two or more sensitive attributes (2026-12-18)",
+    "alphaXiv discover: inclusion matrix, Hamming ball, multilinear polynomial, Boolean cube interpolation, symmetric chain decomposition (2026-12-18) - nothing relevant",
+    "web: item count technique two sensitive questions joint probability Tian Tang (2026-12-18) - Tian et al. 2017 Poisson ICT, Tsuchiya 2005 domain estimators: single item only",
+    "web: Raghavarao Federer 1979 block total response BIB (2026-12-18); read Cornell BU-490-M report",
+    "web: rank of inclusion matrix family vs union of levels, chain tops, higher inclusion matrices (2026-12-18); alphaXiv read 1612.08124 (Plaza-Xiang)"
+   ]
+  },
+  "D3-IC1": {
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "key": "blume_lai_lim2019",
+     "section": "truthful RR equilibrium exists iff p_s >= (1-rho)/2, i.e. posterior gap |mu(y)-mu(n)| <= rho (relative truth preference); design optimised by mutual information (truthful at the bound for rho < 0.743)",
+     "note": "Read the working-paper PDF (Lehigh). Confirms the idea agent's claim: the IC condition 'posterior gap between adjacent reports <= cost ratio' is this paper's condition, for binary RR only. No count/sum designs, no variance frontier."
+    },
+    {
+     "key": "fisher_flannery2023",
+     "section": "Rev. Econ. Design 27(3): honesty set of design parameters under stigma disutility; trade-off of honesty and accuracy",
+     "note": "Abstract only. Same mechanism (honesty vs posterior stigma, choose noise inside the honesty set), RR designs, not lists."
+    },
+    {
+     "key": "anderson1977",
+     "section": "Efficiency versus protection in a general RR model (Scand. J. Stat. 4): privacy as E[Var(X|R)]",
+     "note": "Cited via Bose 2013; an older efficiency-protection frontier with a posterior-variance privacy measure. Not opened."
+    },
+    {
+     "key": "bose2013",
+     "section": "Theorems 1-2: device parameter maximising efficiency subject to a revealing-probability (posterior) bound",
+     "note": "Read in full; posterior-bound vs efficiency for discrete RR, forced-response device only."
+    },
+    {
+     "key": "leysieffer_warner1976",
+     "section": "jeopardy (posterior) measures and optimal designs",
+     "note": "Registered; max-posterior privacy in RR."
+    }
+   ],
+   "what_differs": "Not found in a search of game-theoretic RR (Blume-Lai-Lim 2019, Fisher-Flannery 2023), RR privacy-efficiency trade-offs (Leysieffer-Warner 1976, Lanke 1976, Anderson 1977, Bose 2013), and alphaXiv/web searches for strategic list experiments: any equilibrium analysis of list experiments (additive count noise with a one-step 'hide' deviation); the variance lower bound Var(C) >= p(1-p)(1/t - 1) over all count designs; the equality case (binomial noise, attribute exchangeable with the control items); the 1/(J+1) floor; the tension with the geometric privacy optimum. The IC condition itself is known (Blume-Lai-Lim 2019).",
+   "size_judgement": "proposition",
+   "size_note": "The idea agent says theorem. The proof is two lines (Cov(E[T|R],R)=Var(T) and a one-sided Lipschitz covariance bound); the content is the clean class-wide frontier and the exchangeable-binomial equality case, which is a nice characterisation but proposition-sized. Its value as a paper rests on the modelling claim (stigma linear in the posterior, misreporting only by hiding) and the contrast with PRIV3; that contrast is new to lists as far as searched.",
+   "queries": [
+    "web: Blume Lai Lim 2019 Eliciting private information with noise (2026-12-18); read lehigh.edu working paper PDF",
+    "web: Fisher Flannery 2023 RR honesty set stigma posterior (2026-12-18); ideas.repec abstract",
+    "alphaXiv discover: list experiment / RR equilibrium truthful posterior stigma optimal noise subject to honesty (2026-12-18) - nothing on lists",
+    "alphaXiv read 1303.5172 (Bose 2013) (2026-12-18)"
+   ]
+  },
+  "d4-1": {
+   "verdict": "partly_known",
+   "closest": [
+    {
+     "key": "frison_pocock1992",
+     "section": "ANCOVA vs change-score vs post-only with baseline correlation rho; at rho=0 the baseline carries no information",
+     "note": "Not opened; cited by the idea agent. The zero-information T1 is the rho=0 case transported to list arms (control-list cells play the baseline role). McKenzie 2012 (J Dev Econ) is the development-economics statement (DiD worse than post-only when rho<1/2). Not verified here."
+    },
+    {
+     "key": "worldbank_list_bleg",
+     "section": "Development Impact blog, list experiments bleg: DiD by intervention arm recommended; power cost; pool the direct-response (control-list) group and give it only 10-20% of the sample if no large differences by arm",
+     "note": "Read. Practice already shrinks the control-list allocation and pools it across arms, i.e. informally uses A2; no proof that those cells carry zero information under A2 and no minimax allocation."
+    },
+    {
+     "key": "oberst2023",
+     "section": "Sec. 3.2-4.1, eqs. (3),(5): MSE-optimal weight lambda* = (s_u^2 - s_bu)/(mu^2 + s_u^2 + s_b^2 - 2 s_bu) for combining an unbiased and a possibly biased estimator; worst-case bounds (Thm 2, Cor. 1, 2.25 factor)",
+     "note": "Read. Same one-dimensional bias-variance combination; the paper does not solve the minimax over |mu|<=b jointly with sample allocation. The minimax linear estimator under a bias bound is classical (Bickel 1984; Donoho 1994; Armstrong-Kolesar 2018/2021, registered)."
+    },
+    {
+     "key": "armstrong_kolesar2021",
+     "section": "bias-aware CIs / optimal estimation with bounded misspecification",
+     "note": "Registered; supplies the minimax linear estimation tool for T2."
+    },
+    {
+     "key": "imai2011",
+     "section": "type-share identity",
+     "note": "Used in the T1 proof (local saturation)."
+    }
+   ],
+   "what_differs": "Not found in a search of list-experiment practice (World Bank blog, Peterman et al. 2019 as cited), bias-aware combination of unbiased and biased estimators (Oberst et al. 2023 and the works it reviews: Rosenman et al. 2020, Cheng-Cai 2021, Yang et al. 2020, Chen et al. 2021), and alphaXiv searches on minimax shrinkage with allocation: (i) a proof that under equal control-count means the control-list cells of a crossed list RCT carry zero Fisher information for the effect on the hidden outcome; (ii) the closed-form joint minimax weight and Neyman-type allocation with the threshold b^2 <= AB/n for skipping the control-list cells. Both are applications of known tools (block-diagonal information / zero-correlation baseline; one-dimensional bias-aware minimax linear estimation).",
+   "size_judgement": "proposition",
+   "size_note": "Agrees with the idea agent. The core results are known theorems in other fields (rho=0 baseline adjustment; Donoho/Armstrong-Kolesar minimax linear estimation with one bounded nuisance; Neyman allocation). The design advice (do not collect control lists, or collect them only when b exceeds the stated threshold) is useful and, as far as searched, not written down for lists; practice already leans that way (10-20% control-list allocation).",
+   "queries": [
+    "alphaXiv discover: minimax MSE combination of unbiased and possibly biased estimator with bias bound b, closed-form weight, sample allocation (2026-12-18) -> Oberst et al. 2205.10467 (read), b-value 2602.16310",
+    "web: list experiment RCT treatment effect sensitive outcome control list arm DiD interaction Peterman 2019 (2026-12-18); read World Bank Development Impact blog"
+   ]
+  }
+ }
+}

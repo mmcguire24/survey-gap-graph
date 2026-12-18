@@ -1,0 +1,212 @@
+{
+ "paper_id": "le-W2954474928",
+ "main_id": null,
+ "short": "Stata package kict for list-experiment analysis: design-effect test, least-squares and ML estimators for standard, dual-list, partial, item-sum and auxiliary-information designs, profile-likelihood CIs",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, read in full by list-reader",
+ "source_url": "https://ageconsearch.umn.edu/record/340303/files/Tsai.pdf",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "racial prejudice (black family moving in next door), 1991 National Race and Politics Survey, replication of Imai 2011",
+   "country": "United States",
+   "year_fielded": "1991",
+   "design": "LD.standard",
+   "features": {
+    "J": 3,
+    "control_correlation": "not_stated",
+    "allocation": "0.514 in long-list group",
+    "sensitive_position": "not_stated",
+    "mode": "not_stated",
+    "direct_question": "none",
+    "sample": "other"
+   },
+   "n": {"control": null, "treatment": null, "total": 1213},
+   "estimators": ["LX.dim", "LX.ols_interaction", "LX.nls", "LX.ml", "LX.bayes"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "estimate": "difference in means 0.0678 (robust SE 0.0495), i.e. 6.8% (Section 4.1); linear regression Delta south 0.202 (SE 0.116); NLS Delta south 2.486 (SE 1.266); Imai ML Delta south 1.379 (SE 0.820), Delta age 6.550 (SE 2.073)",
+   "diagnostics": {
+    "LT.design_effect_test": "rejected"
+   },
+   "data": {"public": true, "doi": null, "form": "microdata", "where": "UC Berkeley Survey Documentation and Analysis, http://sda.berkeley.edu/cgi-bin/hsda?harcsda+natlrace"}
+  },
+  {
+   "id": "L2",
+   "topic": "suffrage for illiterates, partial item count (Corstange 2009), replication of Corstange table 1",
+   "country": "Lebanon",
+   "year_fielded": null,
+   "design": "LD.listit",
+   "features": {
+    "J": 3,
+    "control_correlation": "not_stated",
+    "allocation": "714 of 909 in long-list item-count format; 195 short-list answer each nonkey item directly",
+    "sensitive_position": "not_stated",
+    "mode": "interviewer_face",
+    "direct_question": "control_arm",
+    "sample": "probability"
+   },
+   "n": {"control": 195, "treatment": 714, "total": 909},
+   "estimators": ["LX.listit"],
+   "estimands": ["LQ.coefficients", "LQ.prevalence"],
+   "estimate": "Corstange binomial MLE, Delta electricity 0.880 (SE 0.310), Delta deconfess 1.619 (SE 0.968); Delta _cons -1.337 (SE 1.036). Poisson-binomial version run, output omitted.",
+   "diagnostics": {},
+   "data": {"public": false, "doi": null, "form": "none", "where": "dataset provided to the author by Corstange (footnote 15); codebook label cites https://doi.org/10.1093/pan/mpn013"}
+  },
+  {
+   "id": "L3",
+   "topic": "belief in gender equality (women as competent as men in politics), list plus later direct question, replication of Eady 2017",
+   "country": "Canada",
+   "year_fielded": null,
+   "design": "LD.paired_direct",
+   "features": {
+    "J": 4,
+    "control_correlation": "not_stated",
+    "allocation": "0.497 in long-list group (group mean .4974969)",
+    "sensitive_position": "fixed_other",
+    "mode": "self_web",
+    "direct_question": "all_after_list",
+    "sample": "other"
+   },
+   "n": {"control": null, "treatment": null, "total": 22372},
+   "estimators": ["LX.combined_direct", "LX.ml"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients", "LQ.sensitivity_bias"],
+   "estimate": "Aronow et al. positive-monotonicity estimator Delta 0.8713 (SE 0.0114); direct-question prevalence 0.9774 (SE 0.0010); DeltaA0 0.1516 (SE 0.0830); Eady-Tsai ML Delta ideology 0.2111 (SE 0.0324)",
+   "diagnostics": {},
+   "data": {"public": true, "doi": "10.7910/DVN/PZKBUX", "form": "microdata", "where": "Harvard Dataverse (Eady replication data)"}
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "software",
+   "text": "Stata package kict with four commands: kict deff (design-effect test), kict ls (linear and nonlinear least squares, including dual-list, item-sum, and Aronow et al. auxiliary estimators), kict ml (Imai, Eady-Tsai, Corstange ML with binomial, beta-binomial, Conway-Maxwell-binomial or Poisson-binomial control models, Cauchy-prior quasi-Bayes, multi-start optimisation), kict pfci (profile-likelihood CIs)",
+   "designs": ["LD.standard", "LD.double_list", "LD.listit", "LD.item_sum", "LD.paired_direct"],
+   "estimators": ["LX.dim", "LX.ols_interaction", "LX.nls", "LX.ml", "LX.listit", "LX.item_sum", "LX.combined_direct", "LX.bayes", "LX.double_pooled"],
+   "estimands": ["LQ.prevalence", "LQ.subgroup_prevalence", "LQ.coefficients", "LQ.item_sum_mean"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Sections 3 and 4"
+  },
+  {
+   "id": "R2",
+   "type": "estimator",
+   "text": "Extension of Imai least-squares (linear and logistic nonlinear, three-step GMM) and Imai ML estimators to the dual-list design: two list equations share the sensitive-item function g(X, delta) with separate control-count functions; ML likelihood is the product of the two single-list likelihoods (eqs 15, 16)",
+   "designs": ["LD.double_list"],
+   "estimators": ["LX.ols_interaction", "LX.nls", "LX.ml"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.sensitive_logit", "LA.control_binomial_mean", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Appendix, equations (15) and (16); Section 4.4"
+  },
+  {
+   "id": "R3",
+   "type": "estimator",
+   "text": "Extension of the auxiliary-information likelihood (Tsai 2017 / Eady 2017, which needs only predictive and extraneous auxiliary information independent of arm) to Corstange's partial item-count design (eq 17)",
+   "designs": ["LD.listit", "LD.paired_direct"],
+   "estimators": ["LX.listit"],
+   "estimands": ["LQ.coefficients", "LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.control_items_independent", "LA.sensitive_logit", "LA.iid_sampling"],
+   "relaxes": [
+    {"drop": "LA.dq_no_false_admission", "to": null, "relative_to": "Aronow, Coppock, Crawford and Green 2015 and Eady 2017 monotone-auxiliary estimators"}
+   ],
+   "status": "asserted",
+   "where": "Appendix, equation (17); Section 2.4"
+  },
+  {
+   "id": "R4",
+   "type": "meta",
+   "text": "Review of estimators (difference in means, Holbrook-Krosnick OLS, Imai NLS and ML, dual list, Corstange partial list, item sum, auxiliary information) with the assumptions each needs: randomization, no design effect, no liar for all; binomial control model implies conditionally independent, identically distributed control items; auxiliary variable independent of arm, and monotone, or only predictive and extraneous",
+   "designs": ["LD.standard", "LD.double_list", "LD.listit", "LD.item_sum", "LD.paired_direct"],
+   "estimators": ["LX.dim", "LX.ols_interaction", "LX.nls", "LX.ml", "LX.listit", "LX.item_sum", "LX.combined_direct"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "asserted",
+   "where": "Section 2"
+  },
+  {
+   "id": "R5",
+   "type": "empirical",
+   "text": "Replication of Imai 2011 table 1 on the 1991 Race and Politics list: kict deff finds Pr(R=0,S=1) = -0.0169 and rejects non-negativity of all joint probabilities (GMS p = 0.0219, Bonferroni 0.0439), so no design effect is rejected; linear regression predicts a negative probability (-0.17) for one covariate profile, which the logistic NLS avoids (0.003)",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim", "LX.ols_interaction", "LX.nls", "LX.ml"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "diagnostics": ["LT.design_effect_test"],
+   "status": "empirical",
+   "where": "Section 4.1"
+  },
+  {
+   "id": "R6",
+   "type": "empirical",
+   "text": "Replications of Corstange 2009 table 1 (partial item count, Lebanon) and Eady 2017 table 4 (Canada): with positive monotonicity the auxiliary direct question barely reduces the SE of the prevalence estimate (0.0113 versus 0.0115) and reduces the SE of the ideology coefficient (0.032 versus 0.041); direct-question prevalence 0.977 exceeds list estimate 0.871",
+   "designs": ["LD.listit", "LD.paired_direct"],
+   "estimators": ["LX.listit", "LX.combined_direct", "LX.ml"],
+   "estimands": ["LQ.prevalence", "LQ.coefficients", "LQ.sensitivity_bias"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.dq_no_false_admission"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Sections 4.2 and 4.3"
+  },
+  {
+   "id": "R7",
+   "type": "simulation",
+   "text": "Artificial-data demonstrations (n = 1000, set seed 123): dual-list difference in means 0.473 (SE 0.0347) against single-list estimates 0.486 (SE 0.0513) and 0.460 (SE 0.0470); dual-list ML coefficient variances roughly half those of the single-list ML fits; item-sum estimate 147.9 (SE 5.65). No coverage or bias study",
+   "designs": ["LD.double_list", "LD.item_sum"],
+   "estimators": ["LX.double_pooled", "LX.ml", "LX.item_sum"],
+   "estimands": ["LQ.prevalence", "LQ.item_sum_mean", "LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "status": "simulated",
+   "where": "Sections 4.4 and 4.5"
+  },
+  {
+   "id": "R8",
+   "type": "estimator",
+   "text": "kict pfci: profile-likelihood confidence intervals for one coefficient of a kict ml model, not relying on asymptotic normality; example for Delta c_south: normal CI [0.492, 2.546], profile CI [0.535, 2.625]",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.ml", "LX.bayes"],
+   "estimands": ["LQ.coefficients"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars", "LA.sensitive_logit", "LA.control_binomial_mean", "LA.iid_sampling"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 4.1, kict pfci example"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Extend the Blair-Imai design-effect test (joint response-type probabilities non-negative) to the dual-list design, using both lists' joint distributions of the sensitive item and the control counts",
+   "relaxes": ["LA.no_design_effect"],
+   "designs": ["LD.double_list"],
+   "estimands": ["LQ.misreport_rate"],
+   "anchors": ["R1", "R2", "R5"],
+   "stakes": "kict deff handles only the standard list while the dual-list estimators are offered, so a dual-list user has no check of the assumption the pooled estimate relies on; whether the shared sensitive item gives extra power is a derivable question",
+   "known": "kict deff takes one count variable; the paper gives no dual-list test"
+  },
+  {
+   "id": "Q2",
+   "text": "State and prove identification conditions for the auxiliary-information likelihood when the auxiliary variable is only predictive and extraneous (no monotonicity), for the standard and partial designs",
+   "relaxes": ["LA.dq_no_false_admission"],
+   "designs": ["LD.paired_direct", "LD.listit"],
+   "estimands": ["LQ.coefficients"],
+   "anchors": ["R3", "R6"],
+   "stakes": "The paper says monotonicity is not essential but gives no proof of identification or of the efficiency gain, so the claim that any predictive covariate improves list estimates is unproven",
+   "known": "Asserted by citing Tsai 2017 (dissertation); eq 9 and eq 17 only in likelihood form"
+  }
+ ],
+ "notes": [
+  "[reader note] The artificial dual-list and item-sum datasets (Sections 4.4, 4.5) are simulated demonstrations, recorded under R7 rather than as lists.",
+  "[reader note] L1 arm sizes not printed; only the treatment share (0.514) and total 1213 after casewise deletion. Mode, sample type and item position of the 1991 survey are not stated in the text, so mode is not_stated and sample is other.",
+  "[reader note] L2 year not printed; Lebanon face-to-face survey is stated. Short-list group is 195 (a quarter) and answers each control item directly; the n 909 total includes both. Data were provided privately to the author, so no public archive.",
+  "[reader note] L3 mode is an Internet survey; panel type not stated (sample coded other); sensitive item is the fourth of five (fixed_other).",
+  "[reader note] Tsai notes that no-liar cannot be tested statistically and that kict does not implement Blair-Imai design-effect adjustments or Blair-Chou-Imai measurement-error correction.",
+  "[reader note] Estimator LX.listit used for Corstange's partial design though profile lists it under LD.listit; LX.ml listed for L3 (Eady-Tsai ML with auxiliary variable); (profile proposal: LX.ml_auxiliary, nearest LX.auxiliary) since LX.auxiliary is for known external aggregates.",
+  "[reader note] The Eady-Tsai auxiliary estimator is Tsai (2017, thesis), cited here, not newly established; only its extension (eq 17) and the dual-list extension (eqs 15, 16) are new."
+ ]
+}

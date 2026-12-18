@@ -1,0 +1,86 @@
+{
+ "claims": [
+  {
+   "id": "C7",
+   "value": {
+    "ratio": 0.5,
+    "theta_min_cor3": 0.5,
+    "IC_theta0.1_offpath1": true,
+    "IC_theta0.1_offpath0.5": false,
+    "min_offpath_belief_for_IC_at_0.1": 0.9
+   },
+   "status": "confirmed",
+   "note": "C=T, pi=.3: truthful R in {0,2}; Cov(T,R)/Var(R)=0.42/0.84=0.5 exactly, so Corollary 3 demands theta>=0.5. R=1 is off path (no type reaches it truthfully), so IC depends on the off-path belief b=mu(1): holders truthful iff b>=1-theta, non-holders always. With b=1, truthful IC holds at theta=0.1 (indeed any theta>0). Holds only for off-path beliefs b>=0.9 at theta=0.1; with e.g. b=0.5 it fails. The gap: the proof's step that deviations land on path (q(c)>0) uses C independent of T, which Corollary 3 drops. Claimed value 0.5 (the Cov/Var ratio) reproduced exactly."
+  },
+  {
+   "id": "C8",
+   "value": {
+    "median_Dplus": 0.4978,
+    "median_ratio": 2.424,
+    "min_ratio": 1.549,
+    "max_ratio": 4.943,
+    "n": 31,
+    "n_clipped": 2
+   },
+   "status": "confirmed",
+   "note": "Own code: q = control-arm pmf (engine coordinate), pi = DiM clipped to [0.01,0.99] (2 clipped: AMJ14_1, AMJ14_2), D+ = max over q(c)>0 of mu(c+1)-mu(c). Median D+ 0.4978, median D+(J+1) 2.424 (range 1.55-4.94); matches claimed [0.4978, 2.424]. 15/31 have D+>=0.5, largest step at the ceiling in 21/31. No control cell is empty in any dataset, so no support gaps arise. Point estimates; sampling noise in q not propagated."
+  },
+  {
+   "id": "C9",
+   "value": {
+    "binom_lower": 17,
+    "of": 18,
+    "starts": 20,
+    "exception": "pi=0.4,J=3,tmax=0.25: 0.5710 vs 0.5593"
+   },
+   "status": "confirmed",
+   "note": "theta~U(0,tmax), holders lie iff theta < mu(c+1)-mu(c) (posterior under the strategy), non-holders and control items truthful; geometric on {0..399} with Var matched to J pi(1-pi); off-path belief 1. With damping 0.02 all 20 random starts converge (resid<1e-9) to one fixed point per design: binomial lower in 17 of 18; the exception is pi=0.4, J=3, tmax=0.25. Caveat: with damping 0.5 the iteration cycles for several tmax=0.25 configs (non-converged runs gave 15/18), so a solver check matters; uniqueness is only seen across 20 starts, not proved."
+  },
+  {
+   "id": "C10",
+   "value": {
+    "equal_means": 2.7473068067514564e-14,
+    "P1_eq_P0": 4.7223215505471197e-14,
+    "n_points_per_variant": 800,
+    "noA2_min_relative_excess": 0.0024898808515425876
+   },
+   "status": "confirmed",
+   "note": "800 random interior points (J=1..6, all type shares >0, random 4-cell allocations), A2 imposed either as equal control-list means (P0 tilted to P1's mean) or as P1=P0. Constrained-model CR bound for tau (interaction form) equals VarQ1/pi11+VarQ0/pi01 with max relative error 2.7e-14 (equal means) and 4.7e-14 (P1=P0): machine precision, i.e. far below the claimed 3.57e-09 (which is within numerical-derivative noise, so same conclusion). Without A2 the bound exceeds it (min relative excess 0.002), as Theorem 1 says. Interior points only; boundary not checked."
+  },
+  {
+   "id": "C11",
+   "value": {
+    "k": 0.99777,
+    "rel_reduction": 0.002234993614304126,
+    "R_closed": 0.0022400000000000002,
+    "R_shrunk": 0.002234993614303959,
+    "p_dependent_variance": {
+     "worst_unshrunk": 0.00242,
+     "worst_shrunk": 0.0023152990870279853,
+     "k": 0.9781283964433911,
+     "rel": 0.043264840071080335
+    }
+   },
+   "status": "confirmed",
+   "note": "Fixed cell SDs (A,B as stated), b=0, |tau|<=1 from p in [0,1]: worst-case MSE of k*tau_0 is (1-k)^2 + k^2 A^2/n, minimised at k=1/(1+A^2/n)=0.99777, giving 0.00223499 vs closed-form A^2/n=0.00224, relative reduction 0.00223 (claimed 0.00223; k claimed 0.9978). So Theorem 2's closed form is not minimax over all linear estimators once the parameter space is bounded (shrinkage has bounded bias); the gain is tiny (0.22%). Sensitivity with p-dependent variances (Var C=.96, pi11=pi01=1/2): worst case unshrunk 0.00242, shrunk 0.0023153, relative 0.04326."
+  },
+  {
+   "id": "C12",
+   "value": {
+    "balanced_med_min_max": [
+     3.4958401901466676,
+     2.951210819310129,
+     3.8593579978237216
+    ],
+    "neyman_med_min_max": [
+     3.4775675679108877,
+     2.8548884257979656,
+     3.8580762597602174
+    ],
+    "n": 31
+   },
+   "status": "confirmed",
+   "note": "Population SDs (ddof=0) of the engine-coordinate count pmfs (mirroring does not change SDs). Balanced ratio = 2(1+s0^2/s1^2), Neyman ratio = (1+s0/s1)^2. Median/min/max balanced 3.496/2.951/3.859, Neyman 3.478/2.855/3.858 over 31 datasets; claimed [3.496, 2.951, 3.859] and [3.478, 2.855, 3.858]."
+  }
+ ]
+}

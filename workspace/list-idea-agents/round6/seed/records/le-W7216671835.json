@@ -1,0 +1,205 @@
+{
+ "paper_id": "le-W7216671835",
+ "main_id": null,
+ "short": "Dissertation (Peterson-Wilhelm 2025): double list on social desirability bias in a Sri Lanka nutrition program; single price-varied lists for willingness to pay, with a budget-constraint design-effect argument",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, chapters 1 and 2 (list experiments) read by list-reader; chapter 3 is not about list experiments and was not read",
+ "source_url": "https://krex.k-state.edu/bitstreams/eb9092df-ccf2-4be7-b96d-da88878729ab/download",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "child fed vitamin A-rich fruit or vegetable in past 24 hours (social desirability bias in a UNICEF cash-plus program)",
+   "country": "Sri Lanka",
+   "year_fielded": "not stated (final evaluation survey of second transfer wave)",
+   "design": "LD.double_list",
+   "features": {
+    "J": 3,
+    "control_correlation": "unplanned",
+    "allocation": "Group A / Group B, split not printed",
+    "sensitive_position": "last",
+    "mode": "interviewer_face",
+    "direct_question": "all_after_list",
+    "sample": "probability"
+   },
+   "n": {"control": null, "treatment": null, "total": 490},
+   "estimators": ["LX.double_pooled", "LX.nls"],
+   "estimands": ["LQ.sensitivity_bias", "LQ.prevalence", "LQ.subgroup_prevalence"],
+   "estimate": "direct 86.38% (SE 0.015), indirect 63.50% (SE 0.037), difference 23.03 pp (SE 0.037); 498 households surveyed, 490 usable",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected",
+    "LT.ceiling_floor_check": "not_rejected",
+    "LT.balance": "not_rejected",
+    "LT.placebo_split": "not_run"
+   },
+   "data": {"public": false, "doi": null, "form": "none", "where": "tables 1.3-1.5 only; no archive named"}
+  },
+  {
+   "id": "L2",
+   "topic": "willingness to pay 150 LKR/month for SEED Hub agricultural information app",
+   "country": "Sri Lanka",
+   "year_fielded": "2024 (March-May)",
+   "design": "LD.standard",
+   "features": {
+    "J": 3,
+    "control_correlation": "unplanned",
+    "allocation": "Group A / Group B, stratified by RCT arm and farmer organization",
+    "sensitive_position": "last",
+    "mode": "interviewer_face",
+    "direct_question": "all_after_list",
+    "sample": "other"
+   },
+   "n": {"control": null, "treatment": null, "total": null},
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence", "LQ.sensitivity_bias"],
+   "estimate": "direct WTP 63.6% at 150 LKR; list share willing to pay about 30% lower than direct (figure only, point value not in text); RCT sample 1,100; Table 2.2 N 997 (Group A) and 998 (Group B)",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected",
+    "LT.ceiling_floor_check": "not_rejected",
+    "LT.balance": "not_rejected"
+   },
+   "data": {"public": false, "doi": null, "form": "count_table", "where": "Table 2.5 gives count distribution by arm and price; no archive named"}
+  },
+  {
+   "id": "L3",
+   "topic": "willingness to pay 600 LKR/month for SEED Hub",
+   "country": "Sri Lanka",
+   "year_fielded": "2024 (March-May)",
+   "design": "LD.standard",
+   "features": {"J": 3, "control_correlation": "unplanned", "allocation": "Group A / Group B", "sensitive_position": "last", "mode": "interviewer_face", "direct_question": "all_after_list", "sample": "other"},
+   "n": {"control": null, "treatment": null, "total": null},
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence", "LQ.sensitivity_bias"],
+   "estimate": "not printed in text (Figure 2.1); results at 600 and above flagged as unreliable",
+   "diagnostics": {
+    "LT.design_effect_test": "rejected",
+    "LT.ceiling_floor_check": "not_rejected",
+    "LT.balance": "not_rejected"
+   },
+   "data": {"public": false, "doi": null, "form": "count_table", "where": "Table 2.5"}
+  },
+  {
+   "id": "L4",
+   "topic": "willingness to pay 1050 LKR/month for SEED Hub",
+   "country": "Sri Lanka",
+   "year_fielded": "2024 (March-May)",
+   "design": "LD.standard",
+   "features": {"J": 3, "control_correlation": "unplanned", "allocation": "Group A / Group B", "sensitive_position": "last", "mode": "interviewer_face", "direct_question": "all_after_list", "sample": "other"},
+   "n": {"control": null, "treatment": null, "total": null},
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence", "LQ.sensitivity_bias"],
+   "estimate": "not printed in text (Figure 2.1); indirect exceeds direct at high prices",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected",
+    "LT.ceiling_floor_check": "not_rejected",
+    "LT.balance": "not_rejected"
+   },
+   "data": {"public": false, "doi": null, "form": "count_table", "where": "Table 2.5"}
+  },
+  {
+   "id": "L5",
+   "topic": "willingness to pay 1500 LKR/month for SEED Hub",
+   "country": "Sri Lanka",
+   "year_fielded": "2024 (March-May)",
+   "design": "LD.standard",
+   "features": {"J": 3, "control_correlation": "unplanned", "allocation": "Group A / Group B", "sensitive_position": "last", "mode": "interviewer_face", "direct_question": "all_after_list", "sample": "other"},
+   "n": {"control": null, "treatment": null, "total": null},
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence", "LQ.sensitivity_bias"],
+   "estimate": "not printed in text (Figure 2.1)",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected",
+    "LT.ceiling_floor_check": "not_rejected",
+    "LT.balance": "not_rejected"
+   },
+   "data": {"public": false, "doi": null, "form": "count_table", "where": "Table 2.5"}
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "identification",
+   "text": "When a respondent's budget is binding in a priced list (answer limited to floor(B/p) items), the answer depends on list length and so on arm, which violates no design effect; the list is valid for demand only where the budget does not bind",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_liars"],
+   "relaxes": [],
+   "status": "proven",
+   "where": "Section 2.2.1, Eq. 2.2 (short derivation and example, no formal proposition)"
+  },
+  {
+   "id": "R2",
+   "type": "empirical",
+   "text": "Direct questioning overstates adherence to vitamin A feeding advice by 23 pp relative to the pooled double-list estimate",
+   "designs": ["LD.double_list", "LD.paired_direct"],
+   "estimators": ["LX.double_pooled"],
+   "estimands": ["LQ.sensitivity_bias"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.no_liars"],
+   "relaxes": [],
+   "diagnostics": ["LT.design_effect_test", "LT.ceiling_floor_check", "LT.balance"],
+   "status": "empirical",
+   "where": "Section 1.4, Table 1.5"
+  },
+  {
+   "id": "R3",
+   "type": "empirical",
+   "text": "Each of the two lists of the double list gives statistically equivalent prevalence of the key item, used as a validity check (after Chuang et al. 2021)",
+   "designs": ["LD.double_list"],
+   "estimators": ["LX.double_pooled"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.no_design_effect"],
+   "relaxes": [],
+   "diagnostics": ["LT.validation"],
+   "status": "empirical",
+   "where": "Section 1.4, Figure 1.4"
+  },
+  {
+   "id": "R4",
+   "type": "empirical",
+   "text": "Subgroup bias estimates by program exposure, need and household characteristics from the Imai nonlinear least squares model; mostly underpowered",
+   "designs": ["LD.double_list"],
+   "estimators": ["LX.nls"],
+   "estimands": ["LQ.subgroup_prevalence", "LQ.sensitivity_bias"],
+   "assumes": ["LA.randomization", "LA.no_design_effect", "LA.control_binomial_mean", "LA.sensitive_logit"],
+   "relaxes": [],
+   "status": "empirical",
+   "where": "Section 1.4.1, Tables 1.6, 1.7"
+  },
+  {
+   "id": "R5",
+   "type": "empirical",
+   "text": "Blair-Imai design-effect test on priced lists: rejected at 600 LKR, not rejected at 150, 1050, 1500; read by the author as the price where the budget binds; direct WTP exceeds list WTP by about 30 percent at 150 LKR",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence", "LQ.sensitivity_bias"],
+   "assumes": ["LA.randomization", "LA.no_liars", "LA.no_design_effect"],
+   "relaxes": [],
+   "diagnostics": ["LT.design_effect_test", "LT.ceiling_floor_check"],
+   "status": "empirical",
+   "where": "Section 2.5, Tables 2.5-2.7"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Partial identification of list prevalence when the design effect comes only from a binding budget (answer capped at floor(B/p)); bounds in terms of the observable count distribution",
+   "relaxes": ["LA.no_design_effect"],
+   "designs": ["LD.standard"],
+   "estimands": ["LQ.prevalence"],
+   "anchors": ["R1", "L3"],
+   "stakes": "The paper only discards prices where the test rejects; a bound would let the 600 LKR and higher lists be used",
+   "known": "Paper gives the response model (Eq. 2.2) and a test, no bound or correction"
+  }
+ ],
+ "notes": [
+  "[reader note] Chapter 3 (recency effects, pasture insurance) is not a list experiment and was not read.",
+  "[reader note] Arm sizes are not printed for either study; Table 1.4 gives only counts and percents by response, Table 2.2 gives N 997/998 (observations or respondents not stated) while the text gives 1,100 RCT individuals, so n is left null.",
+  "[reader note] Table 2.6 shows negative estimated cells at 1050 and 1500 (e.g. -0.02, -0.002) but the joint test (Table 2.7) does not reject; recorded as not_rejected. Text says the test rejects at 600 only.",
+  "[reader note] Chapter 1 dual list estimates each list separately and averages (Eq. 1.1); the design-effect test was run per list because it is suited to single lists. Eq. 1.3-1.4 as printed look garbled in extraction.",
+  "[reader note] Chapter 1 discusses social desirability bias as direct minus list, which treats the list as truthful; no validation against ground truth.",
+  "[reader note] Chapter 2 list is a priced hypothetical purchase list (items = inputs), so the sensitive item is willingness to pay; estimand mapped to LQ.prevalence and LQ.sensitivity_bias (profile proposal: willingness-to-pay share, nearest LQ.prevalence).",
+  "[reader note] Ch.2 lists L2-L5 share one sample and respondent answers three of four prices; price effects are within-person."
+ ]
+}

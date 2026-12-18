@@ -1,0 +1,166 @@
+[
+ {
+  "key": "acharya2020_caldp",
+  "cite": "Acharya, Bonawitz, Kairouz, Ramage and Sun 2020, Context-aware local differential privacy, ICML (arXiv 1911.00038)",
+  "doi_or_url": "https://arxiv.org/abs/1911.00038",
+  "establishes": "Binary input under asymmetric (context-aware) LDP: a single mechanism (Mangat's improved RR when one value is unprotected) is optimal for every utility obeying data processing (Thm 2; proof by error region + KOV 2014 Thm 20).",
+  "read_level": "full",
+  "mechanisms": [
+   "privacy"
+  ]
+ },
+ {
+  "key": "kohli_laskowski2026",
+  "cite": "Kohli and Laskowski 2026, Preserving target distributions with differentially private count mechanisms, PoPETs (arXiv 2604.01468)",
+  "doi_or_url": "https://arxiv.org/abs/2604.01468",
+  "establishes": "DP count mechanisms with fixed points built from eps-scales; uses GRS geometric optimality. Not about lists.",
+  "read_level": "part",
+  "mechanisms": [
+   "privacy"
+  ]
+ },
+ {
+  "key": "corstange2009",
+  "cite": "Corstange 2009, Sensitive questions, truthful answers? Modeling the list experiment with LISTIT, Political Analysis 17(1):45-63",
+  "doi_or_url": "https://ideas.repec.org/a/cup/polals/v17y2009i01p45-63_00.html",
+  "establishes": "List design in which the control group answers each control item individually (a calibration sample for the control count) and an estimator for it; no efficiency bound.",
+  "read_level": "part",
+  "mechanisms": [
+   "privacy"
+  ]
+ },
+ {
+  "key": "folsom1973",
+  "cite": "Folsom, Greenberg, Horvitz and Abernathy 1973, The two alternate questions randomized response model for human surveys, JASA",
+  "doi_or_url": "https://scispace.com/papers/the-two-alternate-questions-randomized-response-model-for-5fbrwc4u9s",
+  "establishes": "Two-sample unrelated-question RR with unknown innocuous prevalence; compared with Moors' optimised two-sample design.",
+  "read_level": "abstract",
+  "mechanisms": [
+   "privacy"
+  ]
+ },
+ {
+  "key": "chen_hong_tarozzi2008",
+  "cite": "Chen, Hong and Tarozzi 2008, Semiparametric efficiency in GMM models with auxiliary data, Annals of Statistics 36(2)",
+  "doi_or_url": "https://projecteuclid.org/euclid.aos/1205420520",
+  "establishes": "Efficiency bounds when part of the model is identified from an auxiliary sample (data combination).",
+  "read_level": "metadata",
+  "mechanisms": [
+   "privacy"
+  ]
+ },
+ {
+  "key": "kato_sasaki2016",
+  "cite": "Kato and Sasaki 2016, Uniform confidence bands in deconvolution with unknown error distribution (arXiv 1608.02251)",
+  "doi_or_url": "https://arxiv.org/abs/1608.02251",
+  "establishes": "Deconvolution with the error law learned from an auxiliary sample.",
+  "read_level": "abstract",
+  "mechanisms": [
+   "response_error"
+  ]
+ },
+ {
+  "key": "ghorbani2007_inclusion_chains",
+  "cite": "Ghorbani, Khosrovshahi, Maysoori and Mohammad-Noori 2007, Inclusion matrices and chains (arXiv 0709.3144; JCTA 2008)",
+  "doi_or_url": "https://arxiv.org/abs/0709.3144",
+  "establishes": "Rank-chain (de Bruijn) symmetric chain decomposition; inclusion matrices with rows/columns replaced by chain bottoms/tops are row-equivalent to W_tk with Smith form (I|O); Thm 2: t-sets vs chain tops has full rank C(v,t); Remark 6: arbitrary SCDs can fail.",
+  "read_level": "full",
+  "mechanisms": [
+   "joint_identification"
+  ]
+ },
+ {
+  "key": "plaza_xiang2017",
+  "cite": "Plaza and Xiang 2017, Resilience of ranks of higher inclusion matrices (arXiv 1612.08124)",
+  "doi_or_url": "https://arxiv.org/abs/1612.08124",
+  "establishes": "Wilson rank formula via Bier bases; rank of W^F_{r,s} unchanged when few r-sets are removed.",
+  "read_level": "part",
+  "mechanisms": [
+   "joint_identification"
+  ]
+ },
+ {
+  "key": "raghavarao_federer_bu490",
+  "cite": "Raghavarao and Federer, Block total response as an alternative to the randomized response method in surveys (Cornell Biometrics Unit BU-490-M, revised; JRSS-B 1979)",
+  "doi_or_url": "https://ecommons.cornell.edu/bitstream/1813/32583/1/BU-490-M.Revised.pdf",
+  "establishes": "Respondents report block totals from a BIB/supplemented design; item means by least squares (weighing design); masking noise suggested but not modelled; no joint law.",
+  "read_level": "part",
+  "mechanisms": [
+   "joint_identification",
+   "privacy"
+  ]
+ },
+ {
+  "key": "tian2017_poisson_ict",
+  "cite": "Tian, Tang, Wu and Liu 2017, Poisson and negative binomial item count techniques for surveys with sensitive question, Stat Methods Med Res 26(2)",
+  "doi_or_url": "https://journals.sagepub.com/doi/abs/10.1177/0962280214563345",
+  "establishes": "Control variable with known Poisson/NB law replaces the control group (known-G benchmark); single sensitive item.",
+  "read_level": "abstract",
+  "mechanisms": [
+   "privacy"
+  ]
+ },
+ {
+  "key": "tsuchiya2005",
+  "cite": "Tsuchiya 2005, Domain estimators for the item count technique, Survey Methodology 31(1)",
+  "doi_or_url": "https://www150.statcan.gc.ca/n1/pub/12-001-x/2005001/article/8086-eng.pdf",
+  "establishes": "Cross-based domain estimators for one sensitive item; not multi-item joint law.",
+  "read_level": "abstract",
+  "mechanisms": [
+   "joint_identification"
+  ]
+ },
+ {
+  "key": "blume_lai_lim2019",
+  "cite": "Blume, Lai and Lim 2019, Eliciting private information with noise: the case of randomized response, Games and Economic Behavior 113:356-380",
+  "doi_or_url": "https://www.lehigh.edu/~kwl409/blume_lai_lim_rr_mutual.pdf",
+  "establishes": "Truthful RR equilibria exist iff the posterior gap between answers is at most the relative truth preference; mutual-information-optimal design is truthful at the bound for rho<0.743; binary RR only.",
+  "read_level": "part",
+  "mechanisms": [
+   "liars",
+   "privacy"
+  ]
+ },
+ {
+  "key": "fisher_flannery2023",
+  "cite": "Fisher and Flannery 2023, Designing randomized response surveys to support honest answers to stigmatizing questions, Review of Economic Design 27(3)",
+  "doi_or_url": "https://ideas.repec.org/a/spr/reecde/v27y2023i3d10.1007_s10058-022-00314-6.html",
+  "establishes": "Psychological-game model of honesty vs posterior stigma; characterises the (non-linear) honesty set of RR design parameters and trades it against accuracy.",
+  "read_level": "abstract",
+  "mechanisms": [
+   "liars",
+   "privacy"
+  ]
+ },
+ {
+  "key": "bose2013",
+  "cite": "Bose 2013, Respondent privacy and estimation efficiency in randomized response surveys for discrete-valued sensitive variables (arXiv 1303.5172)",
+  "doi_or_url": "https://arxiv.org/abs/1303.5172",
+  "establishes": "Forced-response device for discrete variables; posterior (revealing-probability) privacy bounds; efficiency maximised at the privacy bound. Cites Anderson 1977 E[Var(X|R)] privacy measure.",
+  "read_level": "full",
+  "mechanisms": [
+   "privacy"
+  ]
+ },
+ {
+  "key": "oberst2023",
+  "cite": "Oberst, D'Amour, Chen, Wang, Sontag and Yadlowsky 2023, Understanding the risks and rewards of combining unbiased and possibly biased estimators (arXiv 2205.10467)",
+  "doi_or_url": "https://arxiv.org/abs/2205.10467",
+  "establishes": "MSE-optimal weight for combining unbiased and biased estimators, performance curves, worst-case MSE bounds; reviews Rosenman et al., Cheng-Cai, Yang et al., Chen et al.",
+  "read_level": "part",
+  "mechanisms": [
+   "meta_analysis",
+   "breakdown"
+  ]
+ },
+ {
+  "key": "worldbank_list_bleg",
+  "cite": "World Bank Development Impact blog, List experiments for sensitive questions: a methods bleg",
+  "doi_or_url": "https://blogs.worldbank.org/en/impactevaluations/list-experiments-sensitive-questions-methods-bleg",
+  "establishes": "Practice advice: DiD by intervention arm, power cost, pool the control-list group and allocate only 10-20% to it.",
+  "read_level": "full",
+  "mechanisms": [
+   "design_effect"
+  ]
+ }
+]

@@ -1,0 +1,175 @@
+{
+ "about": "Prior-work agent B (blind), round 6. Worked in reverse order. OpenAlex not used (connector requires authorization). Sources: web search, SciSpace, alphaXiv.",
+ "verdicts": {
+  "d4-1": {
+   "verdict": "partly_known",
+   "closest_papers": [
+    {
+     "cite": "Armstrong, Kline & Sun (2023/2025) Adapting to Misspecification, arXiv 2305.14265",
+     "section": "Sec. 2-3.1 and Thm 4.1(i): B-minimax estimator shrinking an unbiased (unrestricted) estimator toward a restricted one when |bias|<=B; bounded-normal-mean reduction",
+     "what_differs": "Same estimator problem (restricted = treated-list difference assuming no nuisance shift; unrestricted = 4-cell DiD; bias bound b). AKS give the nonlinear minimax rule; the idea's closed-form minimax *linear* weight is the classical Donoho (1994)/Armstrong-Kolesar affine version. AKS do not optimise sample allocation or give a collect/not-collect threshold for the nuisance-only arms."
+    },
+    {
+     "cite": "Donoho (1994) Statistical estimation and optimal recovery, Ann. Statist. 22; Armstrong & Kolesar (2018) Optimal inference in a class of regression models, Econometrica 86",
+     "section": "minimax affine estimation under bounded bias (one-dimensional case is textbook)",
+     "what_differs": "General theory; no list/sum design or allocation."
+    },
+    {
+     "cite": "Frison & Pocock (1992) Stat Med 11; McKenzie (2012) Beyond baseline and follow-up, J Dev Econ 99:210-221",
+     "section": "ANCOVA vs change-score/DiD power; with zero baseline-outcome correlation the baseline adds nothing and DiD inflates variance",
+     "what_differs": "Panel baseline, not separate randomized nuisance-only arms; no Fisher-information/saturation argument; the 3.5x factor under Neyman allocation is not stated there."
+    },
+    {
+     "cite": "Glynn (2013) What can we learn with statistical truth serum? POQ 77; Peterman, Palermo & Handa (2018) Health Econ (list randomization inside a cash-transfer RCT)",
+     "section": "Glynn: design principles and sample-size formulas for list experiments; Peterman et al.: applied crossed design",
+     "what_differs": "No result that control-list arms carry zero information for the intervention effect under nuisance-mean invariance, and no bias-aware allocation rule."
+    }
+   ],
+   "what_differs_summary": "The pieces (ANCOVA-vs-DiD with zero correlation; bounded-bias shrinkage of an efficient-but-possibly-biased estimator toward an unbiased one) are known. Not found: the application to crossed intervention x list-arm designs, the zero-information (local saturation) statement for nuisance-only arms, the explicit 3.5x sample factor, and the closed-form collect-only-if b > sqrt((sum SD_full)(sum SD_nuis)/n) threshold.",
+   "size_judgement": "narrow proposition (an application of known bias-aware minimax linear estimation and baseline-adjustment results to a specific design; the allocation threshold is the only piece not located)",
+   "queries": [
+    "list experiment RCT treatment effect sensitive outcome control list efficiency (web, alphaXiv)",
+    "combine unbiased and possibly biased estimator bounded bias minimax (SciSpace)",
+    "bias-aware minimax linear bounded bias Armstrong Kolesar (web)",
+    "list experiment embedded in RCT power design (SciSpace)",
+    "McKenzie 2012 ANCOVA DiD autocorrelation (web)",
+    "list experiment all respondents sensitive item compare arms (web)"
+   ]
+  },
+  "D3-IC1": {
+   "verdict": "partly_known",
+   "closest_papers": [
+    {
+     "cite": "Blume, Lai & Lim (2019) Eliciting private information with noise: The case of randomized response. Games and Economic Behavior 113:356-380 (WP 2013, Bielefeld IMW 490)",
+     "section": "Sec. 2 model (payoff = lambda*truth - xi*posterior of stigmatized type); Proposition 2 (truthful equilibrium iff |p_s - 1/2| <= lambda/(2 xi), i.e. posterior gap bounded by the cost ratio)",
+     "what_differs": "Same payoff structure (fixed lying cost + cost linear in observer's posterior) and same form of truthful-equilibrium condition (posterior jump <= cost ratio). But the mechanism is Warner randomized response, not additive integer noise with one-step-down misreporting; no noise-variance lower bound, no binomial extremality, no range bound t >= 1/(J+1), no geometric-noise comparison."
+    },
+    {
+     "cite": "Ernst, Kagan & Rogers (least favorable noise); Huang (2023) The existence of the least favorable noise, Electron. Commun. Probab.",
+     "section": "minimising Var E[X|X+Y] over independent noise with Var Y bounded",
+     "what_differs": "Related variance/regression-of-X-on-sum tool, but no posterior-Lipschitz (incentive) constraint and no binomial characterisation."
+    },
+    {
+     "cite": "Paakkonen (2026) Optimal additive integer masks for one-guess vulnerability, arXiv 2611.16066",
+     "section": "Thm 6/9/13: biased bit, additive integer mask, geometric/truncated-geometric layer-cake optimality",
+     "what_differs": "Bayes-vulnerability objective with absolute-moment budget; no incentive constraint or binomial result. Relevant to the geometric-noise comparison clause only."
+    }
+   ],
+   "what_differs_summary": "Equilibrium condition is the item-count analogue of Blume-Lai-Lim's randomized-response truthful-equilibrium condition. Not found: the variance lower bound p(1-p)(1-t)/t with binomial (exchangeable) noise as unique minimiser, the range bound t >= 1/(J+1), and the geometric-noise requirement t > p. The proof identities (Cov(E[X|R],R)=Var X; one-sided Lipschitz covariance bound) are elementary.",
+   "size_judgement": "narrow proposition (clean extremal result inside a known game-theoretic model of sensitive-question elicitation)",
+   "queries": [
+    "incentive compatible list experiment strategic respondents posterior cost of lying (web)",
+    "plausible deniability posterior additive noise binomial optimal (alphaXiv)",
+    "item count game-theoretic lying aversion stigma aversion Blume Lai Lim (web)",
+    "minimum noise variance Lipschitz posterior mean binomial exchangeable (SciSpace, web)",
+    "An & Liu 2020 eliciting information from sensitive survey questions (read: not relevant, nonstrategic misreporting)"
+   ]
+  },
+  "D2-1": {
+   "verdict": "partly_known",
+   "closest_papers": [
+    {
+     "cite": "Friedl, Hegedus & Ronyai (2007) Groebner bases for complete l-wide families. Publicationes Mathematicae Debrecen 70(3-4), DOI 10.5486/PMD.2007.3320",
+     "section": "main theorems: vanishing ideal and standard monomials of the family of sets with sizes in a window of l consecutive values; rank of the inclusion matrix between that family and the <=m-subsets = sum_{i=m-l+1}^{m} C(n,i); partial result on Frankl's conjecture (no shattered t-set and no chain of length l+1)",
+     "what_differs": "Supplies the algebraic engine (multilinear polynomials, degree windows, inclusion-matrix rank, chain conditions) but has no probability/identification setting, no nuisance count, no factorial-moment reduction."
+    },
+    {
+     "cite": "Hegedus & Ronyai (2003) Groebner bases for complete uniform families. J. Algebraic Combinatorics 17(2)",
+     "section": "uniform (window width 1) case",
+     "what_differs": "Special case l=1 of the algebra."
+    },
+    {
+     "cite": "Erdos (1945) On a lemma of Littlewood and Offord, Bull. AMS 51",
+     "section": "largest family with no chain of length k+1 has size = sum of k largest binomial coefficients",
+     "what_differs": "The lower bound on |F| is this classical number; the idea connects it to identification via injectivity at every level."
+    },
+    {
+     "cite": "Folklore/Hegedus's lemma line (e.g. Hegedus 2010; robust version arXiv 2202.04982); Hamming ball of radius d is an interpolating set for multilinear polynomials of degree <= d",
+     "section": "interpolation on Boolean cube",
+     "what_differs": "Gives the Hamming-ball condition for full degree-<=d interpolation; the idea's iff statement for a single coefficient (P(all ones)) under a degree window is a specialisation not located verbatim."
+    },
+    {
+     "cite": "Tamhane (1981) Randomized response techniques for multiple sensitive attributes, JASA; Glynn (2013) double list; Blair & Imai (2012)",
+     "section": "multiple sensitive items / multiple lists",
+     "what_differs": "No identification theory for joint distribution of several hidden bits through subset sums with an arbitrarily dependent nuisance count."
+    }
+   ],
+   "what_differs_summary": "The statistical reduction (PGF expansion -> factorial moments of observed sums = evaluations on F of a multilinear polynomial with degree window [n-J,n]) and the identification consequences were not located in survey, statistics or group-testing literature. The combinatorial content behind the consequences (degree-window interpolation / inclusion-matrix rank for wide families; Erdos chain bound; Hamming-ball interpolation) is known. The SCD-attainment claim is stated as 'appears' and was not checked against literature beyond the Frankl-conjecture line in Friedl-Hegedus-Ronyai.",
+   "size_judgement": "between narrow proposition and general theorem: a clean identification theorem whose hard parts are known Boolean-cube algebra/extremal set theory restated in a statistical setting",
+   "queries": [
+    "joint distribution multiple sensitive items list experiments subsets (SciSpace)",
+    "Hamming ball interpolating set multilinear polynomials Boolean cube (web)",
+    "Hegedus Ronyai Groebner complete wide families inclusion matrix rank (web)",
+    "subset sums hidden binary vector nuisance factorial moments Sperner Erdos (alphaXiv: returned pooled data / group testing / mixture identification, none with nuisance)",
+    "item count technique two sensitive items joint prevalence (web)"
+   ],
+   "note": "Not searched in depth: quantitative group testing / coin weighing (Lindstrom, Erdos-Renyi) - those recover a fixed vector, not a distribution with nuisance; population recovery (Moitra-Saks) - different noise model."
+  },
+  "d1-2": {
+   "verdict": "not found in a search of web search, SciSpace and alphaXiv for: semiparametric efficiency with an auxiliary/calibration sample (two-sample data combination, deconvolution with an auxiliary error sample, list-experiment efficiency), and factor-of-four/one-quarter efficiency bounds for unknown-nuisance vs known-nuisance information. The efficient-information formula itself is an instance of known two-sample efficiency theory (see closest papers); the 1/4 bound, its attainment condition, and the factor-4 comparison with the one-sided-LDP optimal channel were not located.",
+   "closest_papers": [
+    {
+     "cite": "Chen, Hong & Tarozzi (2008) Semiparametric efficiency in GMM models with auxiliary data. Annals of Statistics 36(2)",
+     "section": "efficiency bounds when a primary sample is combined with an independent auxiliary sample identifying a nuisance conditional law",
+     "what_differs": "General framework from which the allocation-weighted variance form of the efficient information follows; no mixture-weight specialisation, no total-variance 1/4 bound, no privacy comparison."
+    },
+    {
+     "cite": "Johannes (2009) Deconvolution with unknown error distribution, Ann. Statist. 37; Sohl & Trabs (2012) uniform CLT and efficiency for deconvolution estimators",
+     "section": "deconvolution with an additional sample from the error law; semiparametric efficiency of linear functionals",
+     "what_differs": "Continuous deconvolution and rates/efficiency of functionals; no ratio-to-known-noise bound."
+    },
+    {
+     "cite": "Aronow, Coppock, Crawford & Green (2015) Combining list experiment and direct question estimates, JSSAM; Imai (2011) JASA; Blair & Imai (2012) PA",
+     "section": "efficiency of list-experiment estimators (difference in means vs ML / combined estimators)",
+     "what_differs": "Efficiency gains from extra information, not a bound on the cost of estimating the control-item law from a calibration arm."
+    }
+   ],
+   "what_differs_summary": "Formula: known machinery (variational Fisher information sup_a (dE a)^2/Var; two-sample efficient information). Bound: efficient information >= 1/4 of known-G information at allocation 1/2 via law of total variance, attained as pi->0 with deterministic pi=0 kernel; and the resulting factor-4 statement relative to the optimal one-sided-LDP channel: not located.",
+   "size_judgement": "narrow proposition (short consequence of the law of total variance inside a standard two-sample efficiency framework)",
+   "queries": [
+    "semiparametric efficiency bound mixing proportion unknown nuisance auxiliary calibration sample deconvolution (SciSpace)",
+    "list experiment efficiency bound nuisance distribution Fisher information known control distribution (web)",
+    "efficiency loss calibration sample one quarter known-nuisance information mixture proportion LDP (alphaXiv)"
+   ]
+  },
+  "d1-1": {
+   "verdict": "partly_known",
+   "closest_papers": [
+    {
+     "cite": "Kairouz, Oh & Viswanath (2015/2017) The composition theorem for differential privacy, arXiv 1311.0776 (ICML 2015; IEEE TIT 2017)",
+     "section": "Thm 2.1 (privacy region R(eps,delta)), Thm 2.4-2.5 (data processing + Blackwell converse), Sec 6.1 eqs (17)-(18): four-output mechanism with likelihood ratios 0, e^eps, e^-eps, infinity dominates every (eps,delta)-DP binary mechanism; App. C: geometric-noise mechanism is equivalent (mutual post-processing) to the canonical binary (eps,0) mechanism",
+     "what_differs": "Symmetric (two-sided) constraint. The idea is the one-sided version: dropping one inequality removes the e^-eps output, leaving the three-output channel 0, e^eps, infinity; proof is the same privacy-region + Blackwell argument. KOV's geometric equivalence is for untruncated two-sided geometric noise, not 'truncated geometric with ratio e^-eps on each maximal run of the support' for noise on {0..J}."
+    },
+    {
+     "cite": "Mangat (1994) randomized response; Murakami & Kawamoto (2019) Utility-optimized LDP, USENIX Security, arXiv 1807.11317",
+     "section": "Mangat RR (sensitive 'Yes' always reported, 'No' reported as Yes w.p. p) = binary one-sided channel with LRs e^eps and 0, i.e. the delta=0 extremal channel; Def. 2-3 (ULDP, uRR); App. C Def. 6 (one-sided LDP, OSLDP: Q(y|x) <= e^eps Q(y|x') only for sensitive x)",
+     "what_differs": "Define the one-sided local constraint and its natural mechanism; no (eps,delta) version, no Blackwell-dominance/universality theorem, no Fisher information, no additive-noise equivalence."
+    },
+    {
+     "cite": "Takagi, Kato, Cao & Yoshikawa (2022) Asymmetric Differential Privacy, arXiv 2103.00996 (IEEE BigData)",
+     "section": "Def. IV.2 (ADP, one-directional neighbouring); App. VIII.B asymmetric geometric mechanism (one-sided geometric noise, ratio e^-eps) and Thm VIII.3 optimality for monotone loss",
+     "what_differs": "Central-model counting queries; one-sided geometric optimal for error, but no local binary-channel Blackwell characterisation and no truncated-run equivalence."
+    },
+    {
+     "cite": "Kotsogiannis/Doudalis et al. (2017) One-sided differential privacy, arXiv 1712.05888",
+     "section": "OSDP definition (only sensitive records protected)",
+     "what_differs": "Central model, policy function; no extremal-channel result."
+    },
+    {
+     "cite": "Dong, Roth & Su (2019/2022) Gaussian differential privacy (f-DP), JRSSB; Blackwell (1953)",
+     "section": "trade-off functions; Blackwell equivalence between trade-off dominance and post-processing",
+     "what_differs": "General machinery; one-sided (eps,delta) trade-off curve is a special case."
+    }
+   ],
+   "what_differs_summary": "Main claim (admissible channels = post-processings of the 3-output 0/e^eps/infinity channel; Blackwell-maximal) is the one-sided restatement of Kairouz-Oh-Viswanath's extremal (eps,delta) mechanism; the delta=0 case is Mangat RR/utility-optimized RR. Fisher-information closed form follows directly. The exact iff for additive noise on {0..J} (truncated geometric with ratio e^-eps on each maximal run of the support) was not located; KOV App. C (two-sided, untruncated) and Paakkonen 2611.16066 Thm 6 (zero-advantage masks = mixtures of geometrics with ratio (1-p)/p) are the nearest relatives.",
+   "size_judgement": "known theorem from another field restated (DP hypothesis-testing/Blackwell extremal mechanism, one-sided variant), plus a narrow new-looking characterisation of which additive noises attain it",
+   "queries": [
+    "utility-optimized LDP Murakami Kawamoto uRR (web, alphaXiv full text)",
+    "one-sided differential privacy Kotsogiannis asymmetric (web)",
+    "asymmetric differential privacy Takagi (alphaXiv full text)",
+    "Kairouz Oh Viswanath composition theorem extremal (eps,delta) mechanism Blackwell (alphaXiv full text)",
+    "Xu & Zhao privacy-constrained signals Blackwell frontier (alphaXiv full text, found earlier)"
+   ]
+  }
+ }
+}

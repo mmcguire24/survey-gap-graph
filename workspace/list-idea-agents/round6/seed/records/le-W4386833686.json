@@ -1,0 +1,208 @@
+{
+ "paper_id": "le-W4386833686",
+ "main_id": null,
+ "short": "Two tests for carryover design effects in double list experiments, with reanalysis of anti-immigration organization lists",
+ "depth": "full",
+ "kind": "methods",
+ "read_method": "full text extracted by script, read in full by list-reader",
+ "source_url": "https://doi.org/10.1017/XPS.2023.24",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "support for anti-immigration organization X (Alvarez et al. 2019 reanalysis)",
+   "country": "United States (California)",
+   "year_fielded": "2014",
+   "design": "LD.double_list",
+   "features": {
+    "J": 4,
+    "control_correlation": "not_stated",
+    "allocation": "sensitive item randomly placed in list A or B; 545 saw sensitive item in list A, 525 in list B (Table 1)",
+    "sensitive_position": "random",
+    "mode": "self_web",
+    "direct_question": "none",
+    "sample": "other"
+   },
+   "n": {
+    "control": null,
+    "treatment": null,
+    "total": null
+   },
+   "estimators": [
+    "LX.double_pooled",
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "estimate": "pooled DLE and single-list estimates around 0.3 (read from Figure 1); difference in differences 0.079 (p=0.623); signed rank (m=10) 179.2 (p=1)",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected"
+   },
+   "data": {
+    "public": true,
+    "doi": "10.7910/DVN/SUV8DK",
+    "form": "microdata",
+    "where": "Journal of Experimental Political Science Dataverse, Harvard Dataverse"
+   }
+  },
+  {
+   "id": "L2",
+   "topic": "support for anti-immigration organization Y (Alvarez et al. 2019 reanalysis)",
+   "country": "United States (California)",
+   "year_fielded": "2014",
+   "design": "LD.double_list",
+   "features": {
+    "J": 4,
+    "control_correlation": "not_stated",
+    "allocation": "sensitive item randomly placed in list A or B; 537 saw sensitive item in list A, 543 in list B (Table 1)",
+    "sensitive_position": "random",
+    "mode": "self_web",
+    "direct_question": "none",
+    "sample": "other"
+   },
+   "n": {
+    "control": null,
+    "treatment": null,
+    "total": null
+   },
+   "estimators": [
+    "LX.double_pooled",
+    "LX.dim"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "estimate": "single-list A about 0.1, list B about 0.4, pooled DLE about 0.3 (read from Figure 1); difference in differences -0.268 (p=0.082); signed rank (m=10) 182.6 (p=1)",
+   "diagnostics": {
+    "LT.design_effect_test": "not_rejected"
+   },
+   "data": {
+    "public": true,
+    "doi": "10.7910/DVN/SUV8DK",
+    "form": "microdata",
+    "where": "Journal of Experimental Political Science Dataverse, Harvard Dataverse"
+   }
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "test",
+   "text": "Difference-in-differences test of equal single-list differences in means across treatment schedules (sensitive item first vs second) in a double list, detecting carryover design effects; p-values by randomization inference or clustered regression",
+   "estimators": [
+    "LX.double_pooled"
+   ],
+   "assumes": [
+    "LA.randomization",
+    "LA.iid_sampling"
+   ],
+   "relaxes": [],
+   "diagnostics": [
+    "LT.design_effect_test"
+   ],
+   "status": "asserted",
+   "where": "Statistical tests, equations 1-2",
+   "designs": [
+    "LD.double_list"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ]
+  },
+  {
+   "id": "R2",
+   "type": "test",
+   "text": "Stephenson signed rank test (m=10) on paired responses Y1-Y2 across treatment schedules to detect response deflation; one-sided, can be positive under inflation or nonzero prevalence so false positives under inflation",
+   "estimators": [
+    "LX.double_pooled"
+   ],
+   "assumes": [
+    "LA.randomization"
+   ],
+   "relaxes": [],
+   "diagnostics": [
+    "LT.design_effect_test"
+   ],
+   "status": "asserted",
+   "where": "Signed rank test, equations 3-4",
+   "designs": [
+    "LD.double_list"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ]
+  },
+  {
+   "id": "R3",
+   "type": "simulation",
+   "text": "Power of both tests rises with the share of respondents altering responses, with n=1000, 4 baseline items, 15% prevalence, rank correlation 0, 0.4, 0.8; DiD has more power under deflation than inflation and less as list correlation rises; signed rank improves with correlation under deflation and is unreliable under inflation",
+   "estimators": [
+    "LX.double_pooled"
+   ],
+   "assumes": [
+    "LA.randomization"
+   ],
+   "relaxes": [],
+   "diagnostics": [
+    "LT.design_effect_test"
+   ],
+   "status": "simulated",
+   "where": "Simulation, Figure 2",
+   "designs": [
+    "LD.double_list"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ]
+  },
+  {
+   "id": "R4",
+   "type": "empirical",
+   "text": "Reanalysis of Alvarez et al. 2019: for Organization Y, evidence of deflation (DiD -0.268, p=0.082, not rejected at 0.05); for Organization X none; signed rank p=1 for both",
+   "estimators": [
+    "LX.double_pooled"
+   ],
+   "assumes": [
+    "LA.randomization"
+   ],
+   "relaxes": [],
+   "diagnostics": [
+    "LT.design_effect_test"
+   ],
+   "status": "empirical",
+   "where": "Application, Table 4",
+   "designs": [
+    "LD.double_list"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Test of carryover design effects that remains valid under a nonzero prevalence and under inflation (a calibrated null for the signed rank statistic)",
+   "relaxes": [
+    "LA.no_design_effect"
+   ],
+   "designs": [
+    "LD.double_list"
+   ],
+   "estimands": [
+    "LQ.prevalence"
+   ],
+   "anchors": [
+    "R2"
+   ],
+   "stakes": "Paper states the signed rank test is positive under inflation or nonzero prevalence and needs a null involving prevalence, sample size, outcome distribution and m, which are rarely known",
+   "known": "Paper leaves it open; sharp null only"
+  }
+ ],
+ "notes": [
+  "[reader note] Appendix not in text file; arm sizes in Table 1 are by placement of the sensitive item, control/treatment arm totals not printed.",
+  "[reader note] (profile proposal: carryover design effect test, nearest LT.design_effect_test); (profile proposal: LA for no carryover design effect, nearest LA.no_design_effect).",
+  "[reader note] Diagnostics on lists mark the paper's tests: DiD p=0.082 for Org Y is recorded as not_rejected at 0.05. Estimates for lists read from Figure 1 text, not tables. Sample type of Alvarez et al. online survey not stated in text (set other)."
+ ]
+}

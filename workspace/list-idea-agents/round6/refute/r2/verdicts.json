@@ -1,0 +1,55 @@
+{
+ "refuter": "r2",
+ "date": "2026-12-18",
+ "known_answer_tests": {
+  "blair_imai_type_ranges_equal_closed_form": "pass on the 17 of 31 datasets the BI model fits (max diff 1.5e-16); 14 refuted by data, as expected",
+  "RIS16_coding": "pass: RIS16 is 'no'-coded, engine counts equal hand-mirrored counts, DiM(RIS16)+DiM(RIS16_yes)=1.0",
+  "li2019_validate": "not run: sandbox has no bounds/validate.py or bounds/data/m15_summary.csv; neither idea uses Li bounds",
+  "BCM2020_table4": "not applicable: neither idea uses BCM 2020 numbers",
+  "run": "work/results/20261218T183634622329Z-154361e1/kat.json"
+ },
+ "ideas": [
+  {
+   "id": "D3-IC1",
+   "verdict": "survives_cut",
+   "size_verdict": "proposition",
+   "size_reason": "Proof correct and covers every control distribution, but it is a short step from known results: the honest-equilibrium condition is Blume-Lai-Lim 2019 / Fisher-Flannery 2023 with an adjacent-count lie, and the bound is a two-line covariance inequality (Cov(E[T|R],R)=Var T plus one-sided Lipschitz). The new parts are the binomial equality case and the 1/(J+1) floor. Borderline theorem; the novelty agent decides.",
+   "headlines": [
+    {"value_start": "Var(C) >= pi(1-pi)(1-theta)/theta", "verdict": "corrected",
+     "reason": "Every proof step checks out (L1, L2 within and across blocks, L3, equality case incl. support gaps, theta>=1, non-integer 1/theta), and the checks test the strongest case theta = D+. But equality pins only the COUNT law Binomial(N-1,pi). 'N-1 i.i.d. items' / 'exchangeable items' is sufficient, not necessary.",
+     "corrected_wording": "equality iff 1/theta = N is an integer and C - a ~ Binomial(N-1, pi) (for example N-1 i.i.d. items with prevalence pi; items need not be independent or exchangeable)"},
+    {"value_start": "D+(q) >= 1/(J+1)", "verdict": "survives",
+     "reason": "Follows from L2 with theta = D+ (mu goes from 0 at min supp C to 1 at max supp C + 1 in at most J+1 steps). Equality needs full support and linear mu, so Binomial(J,pi). Checked J=1 by hand (D+=1/2)."},
+    {"value_start": "largest truthful-posterior step D+: median 0.50", "verdict": "survives",
+     "reason": "Reproduced independently: median 0.498, ratio to floor 2.42 (range 1.55-4.94), ceiling step largest in 21 of 31, no empty control cells, unchanged under add-1/2 smoothing. Caveats: ratio >= 1 is automatic (Corollary 2); no uncertainty is reported (bootstrap 95% intervals are wide, e.g. ACCG15_3 0.43-0.96); the posterior is computed under the model, not tested on the data."},
+    {"value_start": "equilibrium share of holders who lie is lower under the binomial design", "verdict": "survives",
+     "reason": "Reproduced 17 of 18 with 20 starts per configuration, each converging to one fixed point (resid <1e-11); example 0.228 vs 0.294 matches. A toy calibration with theta ~ U(0,tmax) and non-holders held truthful by assumption. Uniqueness not proved (damped iteration finds only stable fixed points)."}
+   ],
+   "scope_corrections": [
+    "Corollary 3 (C correlated with T), cited in conditional_on as dropping independence, is not proved by 'the same proof'. With dependence, a holder's lie can land on an unreached count, so the result depends on the off-path belief. Counterexample: holders C=1 (R=2), non-holders C=0 (R=0), pi=0.3. With off-path belief 1 at r=1, truthful answering is an equilibrium for every theta>0, but Corollary 3 needs theta>=0.5. Restrict it to designs where every holder deviation is on path, or fix the off-path belief at 0.",
+    "why_it_matters: the price factor (2/theta - 1) holds at equal per-arm size. Against a direct question with the same TOTAL n and equal arms, the factor is 2(2/theta - 1) = 4/theta - 2."
+   ]
+  },
+  {
+   "id": "d4-1",
+   "verdict": "survives",
+   "size_verdict": "proposition",
+   "size_reason": "T1 is the zero-correlation baseline case (Frison-Pocock 1992, McKenzie 2012) plus the Blair-Imai type-share identity. Under A2 the control-list arms only estimate E C(1)-E C(0), which is known to be 0, and the likelihood factorises, so this part is essentially known. T2 is one-dimensional bias-aware minimax linear estimation (Donoho 1994, Armstrong-Kolesar) with Neyman/Cauchy-Schwarz allocation. The 2.85-3.86 factor is the textbook penalty for an interaction contrast (4 at equal SDs), lowered by s_control < s_treated. Proved and correct; new only as a list-outcome trial application.",
+   "headlines": [
+    {"value_start": "0 (Fisher information about tau from the control-list arms)", "verdict": "survives",
+     "reason": "Independent type-share parametrisation, 800 random interior points (J=1..5, A2 in mean form and as equal C-marginals, very unequal arm variances, skewed types, control share scaled x0.05/x20): CR bound = VarQ1/pi11 + VarQ0/pi01, max relative error 3.6e-9. It does not rely on equal variances or a specific type distribution, only on A2 and interior points. Without A2 the bound doubles (sanity). Boundary points stay open, as stated."},
+    {"value_start": "median 3.50 (range 2.95-3.86) times the sample", "verdict": "survives",
+     "reason": "Reproduced exactly from lists.json (balanced 3.50, 2.95-3.86; Neyman 3.48, 2.85-3.86). These are arithmetic on observed arm SDs and assume the same SDs in both intervention arms (stated). Equal slack holds: the comparator is evaluated under A2, the model where the factor applies."},
+    {"value_start": "threshold b* = sqrt(AB/n)", "verdict": "corrected",
+     "reason": "lambda*, R*, the threshold and b* (median 0.0415, 0.036-0.067) are reproduced, and a dense lambda grid (300k points) never beats the closed form. But part (i) ('the bounded-bias linear estimators are EXACTLY tau_lambda') holds only if mu0 and p are unrestricted. With p in [0,1] every linear estimator has bounded bias, and shrinking tau_lambda lowers worst-case MSE by 0.22% at b=0 (negligible). The 21-of-21 brute force searched only allocations x lambda, so it does not test (i).",
+     "corrected_wording": "among linear estimators whose bias does not depend on (mu0, p0, p1) (parameters unrestricted), these are exactly tau_lambda; ..."},
+    {"value_start": "treated-list-only: size 0.051", "verdict": "survives",
+     "reason": "Simulation numbers agree with the closed forms (SD 0.0912 and 0.0473; power about 0.19 and 0.56 at tau=0.1). Not re-simulated. The bias-unaware Wald size at beta=b (0.071) is correctly flagged."}
+   ],
+   "scope_corrections": [
+    "'The usual design is the crossed interaction' rests on two practice sources (Peterman et al. 2019; World Bank Development Impact blog / DIME wiki). Plausible, not checked exhaustively."
+   ]
+  }
+ ],
+ "holdout": "D3 models: misreporting of the sensitive item only, never a design effect. d4 T1/T2: no liars and no false confessions; T2 relaxes only the intervention moving the controls. Nothing computed with both relaxed."
+}

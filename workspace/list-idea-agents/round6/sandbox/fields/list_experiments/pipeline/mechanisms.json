@@ -1,0 +1,243 @@
+{
+ "about": "Mechanism dictionary and must-search list for the prior-work agent (briefs/prior_work_agent.md). Every novelty miss in rounds 1-2 was a known mechanism under another field's name; the agent searches each idea's mechanism under every name here before it may call the idea new. Ids are keys in prior_work/registry.json. From the method-improvement search, neighbour-fields notes sections 2-3 (2026-12-13).",
+ "mechanisms": [
+  {
+   "id": "liars",
+   "list_term": "liars, ceiling/floor liars",
+   "other_names": [
+    "self-protective responding",
+    "cheaters",
+    "non-compliance (randomized response)",
+    "contaminated data",
+    "corrupted data",
+    "misclassification",
+    "rational lying"
+   ],
+   "anchors": [
+    "clark_desharnais1998",
+    "bockenholt2007",
+    "vandenhout2010",
+    "horowitz_manski1995",
+    "molinari2008",
+    "kreider_pepper2007",
+    "ljungqvist1993",
+    "li2019",
+    "blair_imai2012"
+   ]
+  },
+  {
+   "id": "mirror",
+   "list_term": "two arms, mirror arm, complementary lists",
+   "other_names": [
+    "two-sample randomized response with different probabilities",
+    "cheater detection",
+    "dual design",
+    "complement pairing",
+    "Warner design"
+   ],
+   "anchors": [
+    "clark_desharnais1998",
+    "chaudhuri_christofides2007",
+    "chaudhuri_christofides2013",
+    "vandenhout2010",
+    "warner1965"
+   ]
+  },
+  {
+   "id": "design_effect",
+   "list_term": "design effect",
+   "other_names": [
+    "exclusion violation",
+    "invalid instrument",
+    "partial independence",
+    "context effect",
+    "carryover"
+   ],
+   "anchors": [
+    "masten_poirier2020",
+    "manski_pepper2000",
+    "riambau_ostwald2021",
+    "kiewiet_nickerson2014",
+    "grizzle1965"
+   ]
+  },
+  {
+   "id": "response_error",
+   "list_term": "nonstrategic or top-biased error",
+   "other_names": [
+    "misclassification with prior restrictions",
+    "false positives in randomized response",
+    "careless responding",
+    "measurement error"
+   ],
+   "anchors": [
+    "molinari2008",
+    "hoglinger_diekmann2017",
+    "bci2019",
+    "ahlquist2018",
+    "kramon_weghorst2019",
+    "hausman1998",
+    "copeland1977"
+   ]
+  },
+  {
+   "id": "privacy",
+   "list_term": "control-count distribution as privacy noise",
+   "other_names": [
+    "unrelated-question randomized response",
+    "jeopardy",
+    "respondent protection",
+    "local differential privacy",
+    "geometric mechanism",
+    "one-sided differential privacy"
+   ],
+   "anchors": [
+    "greenberg1969",
+    "leysieffer_warner1976",
+    "lanke1976",
+    "kairouz2014",
+    "grs2012",
+    "kotsogiannis2020",
+    "dwork_roth2014",
+    "ljungqvist1993"
+   ]
+  },
+  {
+   "id": "breakdown",
+   "list_term": "eps_min, smallest violation that fits",
+   "other_names": [
+    "breakdown point",
+    "breakdown frontier",
+    "robustness value",
+    "proportion of confounded units",
+    "E-value"
+   ],
+   "anchors": [
+    "masten_poirier2020",
+    "kline_santos2013",
+    "bonvini_kennedy2022",
+    "cinelli_hazlett2020",
+    "imbens2003",
+    "rosenbaum2002"
+   ]
+  },
+  {
+   "id": "meta_analysis",
+   "list_term": "bias-aware pooled list estimate",
+   "other_names": [
+    "bias modelling",
+    "sensitivity meta-analysis",
+    "bias-aware confidence interval",
+    "bounds meta-analysis",
+    "publication bias"
+   ],
+   "anchors": [
+    "turner2009",
+    "mathur_vw2020",
+    "armstrong_kolesar2021",
+    "manski2020",
+    "andrews_kasy2019",
+    "bcm2020",
+    "ehler2021"
+   ]
+  },
+  {
+   "id": "joint_test",
+   "list_term": "Blair-Imai test, refutation counts",
+   "other_names": [
+    "LP feasibility test",
+    "moment-inequality test",
+    "specification test of an empty identified set",
+    "post-selection inference"
+   ],
+   "anchors": [
+    "fang2023",
+    "kitamura_stoye2018",
+    "andrews_soares2010",
+    "han_mccloskey2024",
+    "clr2013"
+   ]
+  },
+  {
+   "id": "subgroup_bias",
+   "list_term": "subgroup polarity",
+   "other_names": [
+    "heterogeneous sensitivity bias",
+    "differential misclassification"
+   ],
+   "anchors": [
+    "hatz_randahl2024",
+    "jiang_vw2015",
+    "copeland1977"
+   ]
+  },
+  {
+   "id": "nonresponse",
+   "list_term": "arm-differential skipping or breakoff",
+   "other_names": [
+    "sample selection",
+    "truncation by death",
+    "attrition",
+    "Lee bounds"
+   ],
+   "anchors": [
+    "lee2009",
+    "imai2008",
+    "huber_mellace2013",
+    "horowitz_manski2000",
+    "peytchev2009"
+   ]
+  },
+  {
+   "id": "negation",
+   "list_term": "negatively coded items",
+   "other_names": [
+    "reversed-item misresponse",
+    "forbid/allow asymmetry"
+   ],
+   "anchors": [
+    "swain2008",
+    "weijters2012",
+    "holleman1999"
+   ]
+  }
+ ],
+ "must_search": {
+  "note": "Handbooks and reviews: read the contents and the mechanism section, not only search. Also search: Tian-Tang 2014 Incomplete Categorical Data Design (CRC); Handbook of Statistics vol. 34 (2016), randomized response (not in OpenAlex; search by chapter). Software is prior work too: CRAN list, rr, RRreg, EValue, sensemakr, lpinfer.",
+  "ids": [
+   "molinari2020",
+   "manski2003",
+   "tamer2010",
+   "kline_tamer2023",
+   "canay_shaikh2017",
+   "ho_rosen2017",
+   "chaudhuri_christofides2013",
+   "chaudhuri2016",
+   "fox2016",
+   "gustafson2015",
+   "rosenbaum2002",
+   "dwork_roth2014",
+   "tourangeau_yan2007",
+   "krumpal2013",
+   "lensvelt2005",
+   "ehler2021",
+   "bcm2020",
+   "horowitz_manski1995",
+   "molinari2008",
+   "kreider_pepper2007",
+   "clark_desharnais1998",
+   "bockenholt2007",
+   "vandenhout2010",
+   "leysieffer_warner1976",
+   "blair_imai_zhou2015",
+   "chaudhuri_christofides2007",
+   "raghavarao_federer1979",
+   "kairouz2014",
+   "grs2012",
+   "masten_poirier2020",
+   "mathur_vw2020",
+   "turner2009",
+   "armstrong_kolesar2021"
+  ]
+ }
+}

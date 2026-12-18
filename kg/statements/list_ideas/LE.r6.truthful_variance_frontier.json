@@ -1,0 +1,95 @@
+{
+ "id": "LE.r6.truthful_variance_frontier",
+ "kind": "theorem",
+ "statement": "Respondents may misreport only the sensitive item (control items are answered the same way in both arms: no design effect); each pays a fixed lie cost kappa and a privacy cost lambda times the researcher's posterior that they hold the trait (theta = kappa/lambda). Truthful answering is an equilibrium iff the largest step D+ of the truthful posterior between adjacent counts is at most theta. Then Var(C) >= pi(1-pi)(1-theta)/theta for the control count C, with equality iff 1/theta = N is an integer and C - a ~ Binomial(N-1, pi) (for example N-1 independent items with prevalence pi; items need not be independent or exchangeable). A J-item list keeps holders truthful only if theta >= 1/(J+1), reached only by Binomial(J, pi); the privacy-optimal geometric design needs theta > pi, so privacy and truthfulness are optimised by opposite designs. Checked: exact rational equality in 32 of 32 cases, 0 violations in 20720 random designs. On real data (31 of 31 datasets, point estimates at pi = DiM, engine coordinates) the median D+ is 0.50 (2.42 times the 1/(J+1) floor, range 1.55-4.94), largest at the ceiling in 21 of 31; bootstrap intervals are wide and the posterior is computed under the model, not tested. In a toy equilibrium calibration the binomial design gives a lower lie share than the geometric at equal Var(C) in 17 of 18 configurations (uniqueness not proved; re-run confirmed with damped iteration). Cut: the correlated-controls corollary depends on the off-path belief (counterexample at belief 1), so it holds only when every holder deviation is on path. The honesty condition is Blume, Lai and Lim 2019 for randomized response; the bound is a short covariance argument, so this is a proposition (borderline theorem).",
+ "plain": "If people trade honesty against what their answer reveals, keeping everyone truthful needs enough noise in the control count, and only binomial-like control items reach that minimum, the opposite of the most private design.",
+ "scope": "list designs with any control-count law; equilibrium model with linear posterior cost; real-data posterior steps over 31 datasets",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/round6/d3/NOTES.md",
+   "result": "written proof",
+   "date": "2026-12-18"
+  },
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round6/d3/results (scripts: list-idea-agents/round6/d3/scripts)",
+   "result": "run-stamped checks",
+   "date": "2026-12-18"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round6/refute/r2/verdicts.json (scripts: list-idea-agents/round6/refute/r2/work)",
+   "result": "survives_cut: equality fixes the count law only; correlated-controls corollary restricted; price factor per arm",
+   "date": "2026-12-18"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round6/rerun/B/results.json",
+   "result": "verdict-changing numbers re-run independently, confirmed",
+   "date": "2026-12-18"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Blume, Lai and Lim 2019 (randomized response truthful equilibria)",
+   "Fisher and Flannery 2023",
+   "Nissim, Orlandi and Smorodinsky",
+   "Ghosh and Roth"
+  ],
+  "searched": "round 6 prior-work agents A and B (independent; B saw only the neutral restatement), web, alphaXiv, SciSpace, 2026-12-18; OpenAlex unavailable (sign-in refused)"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_design_effect"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.randomization",
+    "LA.no_design_effect",
+    "LQ.misreport_rate",
+    "LQ.prevalence"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.priv3.geometric_optimum",
+    "relation": "qualifies"
+   },
+   {
+    "id": "LE.des3.width_privacy_tradeoff",
+    "relation": "related"
+   }
+  ]
+ },
+ "source": {
+  "idea": "D3-IC1",
+  "files": [
+   "list-idea-agents/round6/d3/ideas.json",
+   "list-idea-agents/round6/refute/r2/verdicts.json"
+  ],
+  "group": "r6"
+ },
+ "history": [
+  {
+   "date": "2026-12-18",
+   "event": "added from round 6 idea agents (bigger ideas), refuted and re-run (group r6)"
+  }
+ ],
+ "values": {
+  "median_Dplus": 0.5,
+  "ratio_to_floor_median": 2.42,
+  "ceiling_largest": 21,
+  "datasets": 31,
+  "binomial_less_lying": "17/18",
+  "size": "proposition"
+ }
+}

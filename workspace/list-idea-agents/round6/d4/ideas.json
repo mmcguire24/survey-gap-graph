@@ -1,0 +1,133 @@
+{
+ "ideas": [
+  {
+   "id": "d4-1",
+   "title": "List outcomes in randomized trials: the control-list arms carry zero information about the treatment effect on the sensitive behaviour; they only insure against the intervention moving the control items, and the minimax design fields them only when that movement can exceed sqrt(AB/n)",
+   "tag": "import",
+   "size_claim": "proposition",
+   "statement": "In a trial whose sensitive outcome is measured by a list experiment crossed with the intervention, with the list arm causing no design effect, no liars and no false confessions, and with the intervention not moving the mean control count, the control-list arms contribute zero Fisher information about the average effect on the sensitive behaviour at interior points of the model, for J>=1 and arbitrary allocation; the difference of treated-list means attains the bound, and the usual crossed interaction needs (A+B)^2/A^2 times the sample (2.85-3.86, median 3.5, across 31 of 31 datasets). If the intervention may move the mean control count by up to b (a design effect; liars still excluded), the bounded-bias linear estimators are exactly (Y11-Y01) - lambda(Y10-Y00); the minimax allocation and lambda are in closed form, the control-list arms are fielded iff b > sqrt(AB/n), and the standard full interaction (lambda=1) is minimax only as b goes to infinity.",
+   "formal": "Cells (t,z), t intervention, z list arm, shares pi_tz. A1 Y(t,z)=C(t)+z S(t); A3 S reported truthfully; A2 E C(1)=E C(0). Q_t law of Y|t,z=1, P_t law of Y|t,z=0; sigma_tz SDs; A=s11+s01, B=s10+s00. T1: at interior points (all type shares F_P(y)-F_Qt(y), F_Qt(y)-F_P(y-1) > 0) the efficiency bound for tau=E S(1)-E S(0) is Var_Q1/pi11 + Var_Q0/pi01, free of pi10, pi00. T2: relax A2 to |E C(1)-E C(0)|<=b, keep A1, A3. Linear estimators with bounded worst-case bias = {tau_lambda}; min over allocation and lambda of max MSE = b^2 + A^2/n if b^2 <= AB/n (lambda*=0), else (A+B)^2 b^2/(n b^2 + B^2) with lambda* = (b^2 - AB/n)/(b^2 + B^2/n) < 1 and Neyman allocation s11:s01:lambda s10:lambda s00. C3: with no design effect of either kind and any misreporting, both estimators have the same mean E S*(1)-E S*(0). Proofs in NOTES.md Step 3.",
+   "restatement": "Two independent randomizations are crossed: a binary intervention and whether a respondent reports a noisy sum (nuisance count plus a hidden binary outcome) or the nuisance count alone. The target is the intervention's effect on the hidden binary outcome. If the intervention leaves the nuisance mean unchanged, the samples that report only the nuisance carry zero Fisher information about the effect (the statistical model is locally saturated and the likelihood separates), so they should not be collected; the usual difference-in-differences of the four cell means needs about 3.5 times the sample. If the intervention may shift the nuisance mean by at most b, the optimal design under worst-case mean squared error is a shrunk difference-in-differences with a closed-form weight and allocation, and the nuisance-only samples are worth collecting only when b exceeds the square root of (sum of SDs of the full-sum cells times sum of SDs of the nuisance-only cells)/n. This is the baseline-adjustment (ANCOVA vs difference-in-differences) question with a zero-correlation baseline, and a one-dimensional bias-aware minimax linear estimation problem.",
+   "why_it_matters": "Trials that measure IPV, corruption or risky sex with a list routinely split each arm into list and control-list halves and estimate the interaction, and report being underpowered; if the intervention cannot plausibly move the control items, giving everyone the long list cuts the needed sample about 3.5-fold at no privacy cost. When it might, the closed-form minimax design says how much of the sample to spend on control lists and how to weight them, instead of the all-or-nothing interaction.",
+   "known_check": "Practice: the crossed 2x2 with an interaction coefficient is the standard analysis (Peterman et al. 2019, Zambia Child Grant cRCT IPV list; World Bank Development Impact blog 'list experiments bleg' recommends 'a difference-in-difference rather than a single difference' and notes the power cost; DIME wiki). I found no list paper that proves the control-list arms carry no information about the ATE or that derives the minimax allocation; not searched exhaustively (OpenAlex unavailable; SciSpace + web). Home field: the zero-information result is the zero-correlation case of the baseline-adjustment literature (Frison & Pocock 1992; McKenzie 2012 J Dev Econ: DiD worse than post-only when baseline correlation < 1/2) and of negative-control outcomes (Lipsitch et al. 2010); its proof is block-diagonal information plus the Imai 2011 / Blair-Imai 2012 type-share identity. The minimax part is bias-aware linear estimation with one bounded nuisance (Donoho 1994: linear minimax within 1.25 of minimax; Armstrong & Kolesar 2018/2021) plus Neyman/Cauchy-Schwarz allocation. Hence size_claim proposition: known tools, whole-class statements, new to list-outcome trials as far as I found.",
+   "builds_on": [
+    "LE.f2t_c.mrse_six_eps",
+    "LE.exp3.spurious_ceiling_effect",
+    "F2T-C",
+    "EXP3"
+   ],
+   "leads": [
+    "Effect heterogeneity by the latent control count: tau(j)=P(S(1)=1|C=j)-P(S(0)=1|C=j) is identified from the four cells when C(1)=C(0), and conditional Frechet bounds on the share whose behaviour changed tighten the unconditional ones; this estimand DOES need the control-list arms (contrast with T1).",
+    "Cluster trials: with T by cluster and Z within cluster the optimal lambda is the regression coefficient of cluster treated-list means on control-list means (ANCOVA), so the control arms regain value through the between-cluster variance of the control count; derived in NOTES remark (c), not checked.",
+    "Boundary points (a type share zero): whether constrained ML borrows information from control-list arms (non-regular) is open; remark in NOTES, not proved.",
+    "Bias-aware fixed-length CIs for tau_lambda (Armstrong-Kolesar) to fix the 0.071 size of the naive Wald test at beta=b."
+   ],
+   "headlines": [
+    {
+     "value": "0 (Fisher information about tau from the control-list arms); bound Var_Q1/pi11 + Var_Q0/pi01 attained by the treated-list difference",
+     "estimand": "Cramer-Rao / semiparametric efficiency bound for tau = E S(1) - E S(0) in the crossed intervention x list design",
+     "denominator": "none",
+     "comparator_at_equal_slack": "standard crossed interaction estimator under the same assumptions (A1, A3, A2): bound (s11+s01+s10+s00)^2/n at its Neyman allocation",
+     "conditional_on": [
+      "NoDesignEffect (list arm)",
+      "NoLiars",
+      "NoFalseConfessions",
+      "intervention does not move the mean control count (A2)",
+      "interior point: all type shares positive"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "n/a (proved for J>=1, interior points; checked exactly at 3 rational points J=1,2,2 and numerically at 300 random points J=1..6 incl. type shares of 1e-4, control-arm share scaled 0.1x-10x)",
+     "estimator": "identification",
+     "sampling": "population",
+     "sided": "n/a",
+     "scope": "class of designs and models (no datasets); 3 of 3 exact checks and 300 of 300 numeric checks agree (max relative error 2.4e-6)",
+     "closed_form_attempt": "closed form obtained: block-diagonal information across cells, tau depends only on treated-list means (NOTES Step 3, Theorem 1)",
+     "source_reproduced": "n/a (own result); type-share identity re-derived (Lemma 1)",
+     "script": "d4/scripts/check_thm1.py, results/20261218T182659851320Z-2a9bb805/thm1_check.json"
+    },
+    {
+     "value": "median 3.50 (range 2.95-3.86) times the sample: balanced crossed 2x2 vs balanced treated-list-only for equal variance of tau; Neyman vs Neyman median 3.48 (2.85-3.86)",
+     "estimand": "ratio of sample sizes needed for equal variance of the estimated treatment effect on the sensitive item, (A+B)^2/A^2 and 2(1+(s10^2+s00^2)/(s11^2+s01^2))",
+     "denominator": "none",
+     "comparator_at_equal_slack": "standard crossed interaction design, same assumptions (A1, A3, A2), same total n",
+     "conditional_on": [
+      "NoDesignEffect (list arm)",
+      "NoLiars",
+      "NoFalseConfessions",
+      "A2",
+      "both intervention arms have the fielded list's arm SDs"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "n/a",
+     "estimator": "identification (variance formula evaluated at observed arm SDs)",
+     "sampling": "point estimate",
+     "sided": "n/a",
+     "scope": "31 of 31 datasets in listdata.datasets() (all, chosen before looking); fielded lists used only as stand-ins for trial arms",
+     "closed_form_attempt": "closed form (Theorem 1 corollary), evaluated per dataset",
+     "source_reproduced": "arm SDs computed from the count tables in bounds/data/lists.json",
+     "script": "d4/scripts/check_thm2.py, results/20261218T182737905820Z-6fbed6ed/thm2_check.json (real_summary)"
+    },
+    {
+     "value": "threshold b* = sqrt(AB/n): median 0.042 items (0.036-0.067) at n=2000; closed-form minimax risk matched by brute force in 21 of 21 cases (brute force never lower; max gap +0.97% from search error)",
+     "estimand": "bound b on |E C(1) - E C(0)| (intervention's effect on the mean control count, in items) above which the minimax design fields control-list arms",
+     "denominator": "none",
+     "comparator_at_equal_slack": "standard full interaction (lambda=1) under the same bound b: excess worst-case MSE 2.7-4.0 at b=0, 1.05-1.24 at b=0.1",
+     "conditional_on": [
+      "NoDesignEffect (list arm)",
+      "NoLiars",
+      "NoFalseConfessions",
+      "|E C(1)-E C(0)| <= b (intervention may move control items: a design effect in the brief's sense, relaxed alone)",
+      "linear estimators in cell means, cell SDs treated as fixed"
+     ],
+     "dgp_builds_in": [],
+     "tested_assumption": [],
+     "search_bounds": "b in {0, 0.01, b*, 0.05, 0.1, 0.3, 1.0}; 3 SD profiles; 4000 random allocations x 401 lambdas per case",
+     "estimator": "identification",
+     "sampling": "population",
+     "sided": "n/a",
+     "scope": "class result; threshold evaluated on 31 of 31 datasets; brute-force check on 21 of 21 synthetic cases",
+     "closed_form_attempt": "closed form: lambda* = max(0,(b^2-AB/n)/(b^2+B^2/n)); R* as in formal (NOTES Theorem 2)",
+     "source_reproduced": "n/a (own result)",
+     "script": "d4/scripts/check_thm2.py, results/20261218T182737905820Z-6fbed6ed/thm2_check.json (closed_vs_brute, real_summary)"
+    },
+    {
+     "value": "treated-list-only: size 0.051 (MCSE 0.0035) at tau=0, power 0.55 vs 0.20 for the 2x2 at tau=0.1; bias exactly eps (0.05/0.10/0.20) when the intervention adds a control item for share eps; minimax(b=0.1) RMSE 0.084 vs 0.094 for the 2x2 at eps=b",
+     "estimand": "rejection rate of tau=0 (two-sided 5% Wald), bias and RMSE of the estimated tau",
+     "denominator": "none",
+     "comparator_at_equal_slack": "standard balanced 2x2 interaction under the same DGM and n",
+     "conditional_on": [
+      "NoDesignEffect (list arm)",
+      "NoLiars",
+      "NoFalseConfessions"
+     ],
+     "dgp_builds_in": [
+      "NoDesignEffect (list arm)",
+      "NoLiars",
+      "NoFalseConfessions",
+      "C ~ Binomial(4,0.4) independent of S"
+     ],
+     "tested_assumption": [
+      "A2: intervention does not move the control items (violated in G2/G3)"
+     ],
+     "search_bounds": "eps in {0, 0.05, 0.1, 0.2}; tau in {0, 0.1}",
+     "estimator": "difference of treated-list means; 2x2 interaction; tau_lambda with lambda*=0.665 at Neyman allocation",
+     "sampling": "with uncertainty",
+     "sided": "two-sided",
+     "scope": "simulation only, n=2000, 4000 reps per cell, 6 DGMs x 3 designs (no datasets)",
+     "closed_form_attempt": "bias = (1-lambda) beta and variances from Theorem 2 closed forms; MC confirms",
+     "source_reproduced": "n/a",
+     "script": "d4/scripts/check_thm2.py, results/20261218T182737905820Z-6fbed6ed/thm2_check.json (mc)"
+    }
+   ],
+   "ademp": {
+    "aims": "Check the closed-form minimax design against brute force; check size of the treated-list-only test under the null with no control-item movement and its failure when the intervention moves the control items; compare RMSE of the minimax design and the 2x2 inside and outside the bound b. Counting against: brute force beating the closed form, size off nominal at beta=0, minimax worse than 2x2 for |beta|<=b.",
+    "data_generating_mechanisms": "J=4, C ~ Binomial(4,0.4), S(t) ~ Bern(p_t) independent of C, n=2000. G0 null p0=p1=0.2, beta=0; G1 p1=0.3; G2 p0=p1=0.2 with the intervention adding one control item for share eps in {0.05,0.1,0.2} (violates A2); G3 p1=0.3, eps=0.1. All satisfy no list design effect, no liars, no false confessions by construction.",
+    "estimands": "tau = p1 - p0, exact.",
+    "methods": "M1 balanced 2x2 interaction (Wald); M2 balanced treated-list-only difference (Wald); M3 minimax design for b=0.1 (lambda*=0.665, Neyman allocation, bias-unaware Wald). Hypotheses evaluated: (h1) control-list arms carry zero information for tau under A2 [kept, proved]; (h2) minimax design threshold sqrt(AB/n) [kept, proved]; (h3) control arms give no protection against differential misreporting with no design effect [kept, Corollary 3, trivial]; (h4) heterogeneity by latent control count via conditional Frechet bounds [dropped to leads: known Heckman-Smith-Clements/Fan-Park]; (h5) cluster-trial ANCOVA lambda [derived only, lead]; (h6) boundary points allow non-regular borrowing [open, not proved]; (h7) treated-list-only test valid for the null of no effect when the design effect is the same in both intervention arms [dropped: needs A2 in mean form, same as T1].",
+    "performance_measures": "bias, empirical SD, RMSE, rejection rate of tau=0 at 5% with MCSE; 4000 reps (MCSE of a 5% rate about 0.0035)."
+   }
+  }
+ ]
+}

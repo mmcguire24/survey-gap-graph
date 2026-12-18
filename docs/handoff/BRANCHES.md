@@ -14,8 +14,8 @@ above it, so the newest branch holds all earlier work. Start from the newest unl
 | `claude/round3-claims` | 8f2c051 | method-improvements | 12 round 3 statements, eps_min form fix, guard matches percentages, +23 prior works | `idea-agents.md` |
 | `claude/round4-claims` | 645cf48 | round3-claims | 9 round 4 statements, placebo split seeding fix, +54 prior works | `idea-agents.md` |
 | `claude/project-thread-ki40tu` | 104001d | round4-claims | 13 round 5 statements, single-list direction correction, +35 prior works | `idea-agents.md` |
-| `claude/project-thread-c6x9cc` | (this commit) | project-thread-ki40tu | `workspace/` (copy of the project's shared folder: rounds 1-5, real 2x2 data, 2x2 paper, method notes) and these guides | `INDEX.md` |
-| round 6 branch | (not yet pushed) | project-thread-ki40tu | Round 6 ("bigger ideas") is running in its own thread and will push its own branch | `idea-agents.md` |
+| `claude/project-thread-c6x9cc` | dc9622d | project-thread-ki40tu | `workspace/` (copy of the project's shared folder: rounds 1-5, real 2x2 data, 2x2 paper, method notes) and these guides | `INDEX.md` |
+| `claude/project-thread-89j9iv` | (round 6 commit) | project-thread-c6x9cc | Round 6 ("bigger ideas"): 5 `LE.r6.*` statements, `PM.round6_vs_round5`, +19 prior works, `workspace/list-idea-agents/round6/` | `idea-agents.md` |
 
 ## Older branches (broad-graph sessions, before December 12)
 

@@ -1,0 +1,182 @@
+{
+ "paper_id": "le-W3156234285",
+ "main_id": null,
+ "short": "Partition validation of two turnout list experiments against official records shows nonstrategic misreporting that makes the list less accurate than the direct question",
+ "depth": "full",
+ "kind": "applied_methods",
+ "read_method": "full text extracted by script, read in full by list-reader (online appendices A-I not in the text file)",
+ "source_url": "https://doi.org/10.1017/pan.2021.10",
+ "read_date": "2026-12-13",
+ "lists": [
+  {
+   "id": "L1",
+   "topic": "nonvoting (election turnout), 2017 general election",
+   "country": "New Zealand",
+   "year_fielded": "2017-2018",
+   "design": "LD.paired_direct",
+   "features": {
+    "J": 4,
+    "control_correlation": "unplanned",
+    "allocation": "not_stated",
+    "sensitive_position": "fixed_other",
+    "mode": "self_paper",
+    "direct_question": "control_arm",
+    "sample": "probability"
+   },
+   "n": {"control": null, "treatment": null, "total": 3455},
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence", "LQ.sensitivity_bias"],
+   "estimate": "Raw list estimate of nonvoting underestimates population nonvoting by 10.2 points, raw direct question by 15.8 points. Partition validation (Table 2): list false negatives 0.393 [0.06,0.726] vs direct 0.29 [0.199,0.378]; list false positives 0.075 [0.023,0.128] vs direct 0.002; accuracy lower for list by 7 points (95% CI 2.06,12.66). Implied nonstrategic misreporters 0.07 (conservative) to 0.14.",
+   "diagnostics": {
+    "LT.balance": "not_rejected",
+    "LT.design_effect_test": "not_rejected",
+    "LT.ceiling_floor_check": "not_rejected",
+    "LT.placebo_split": "not_rejected",
+    "LT.validation": "rejected"
+   },
+   "data": {"public": true, "doi": "10.7910/DVN/W90Q7B", "form": "microdata", "where": "Harvard Dataverse (also Code Ocean 10.24433/CO.3695413.v1)"}
+  },
+  {
+   "id": "L2",
+   "topic": "nonvoting (election turnout), 2017 general election",
+   "country": "United Kingdom (Greater London)",
+   "year_fielded": "2017",
+   "design": "LD.paired_direct",
+   "features": {
+    "J": 4,
+    "control_correlation": "unplanned",
+    "allocation": "not_stated",
+    "sensitive_position": "fixed_other",
+    "mode": "self_web",
+    "direct_question": "control_arm",
+    "sample": "opt_in_panel"
+   },
+   "n": {"control": null, "treatment": null, "total": 3189},
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence", "LQ.sensitivity_bias"],
+   "estimate": "Raw list estimate underestimates population nonvoting by 10.7 points, raw direct question by 16.3 points. Partition validation (Table 2): list false negatives 0.429 [0.204,0.652] vs direct 0.268 [0.199,0.335]; list false positives 0.079 [0.002,0.157] vs direct 0.015; accuracy lower for list by 8 points (95% CI 0.23,15.23). Implied nonstrategic misreporters 0.07 to 0.14; probable satisficers 0.12.",
+   "diagnostics": {
+    "LT.balance": "not_rejected",
+    "LT.design_effect_test": "not_rejected",
+    "LT.ceiling_floor_check": "not_rejected",
+    "LT.placebo_split": "not_rejected",
+    "LT.validation": "rejected"
+   },
+   "data": {"public": true, "doi": "10.7910/DVN/W90Q7B", "form": "microdata", "where": "Harvard Dataverse (also Code Ocean 10.24433/CO.3695413.v1)"}
+  }
+ ],
+ "results": [
+  {
+   "id": "R1",
+   "type": "identification",
+   "text": "Partition validation: with true scores X*, the list difference in means within true defiers gives the true-positive rate (1 minus it gives false negatives) and within true compliers gives the false-positive rate, so a list confusion matrix and accuracy are identified and comparable with the direct question",
+   "designs": ["LD.standard", "LD.paired_direct"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.misreport_rate"],
+   "assumes": ["LA.randomization", "LA.iid_sampling"],
+   "relaxes": [],
+   "diagnostics": ["LT.validation"],
+   "status": "proven",
+   "where": "Section 4, equations 1-4"
+  },
+  {
+   "id": "R2",
+   "type": "identification",
+   "text": "Nonstrategic misreporting S* (share lambda) biases the list difference in means: if S* is independent of X*, E(DiM) = (1-lambda)pi + lambda E(DiM|S*=1), so bias is positive or negative depending on whether E(DiM|S*=1) exceeds pi; any process with E(DiM|S*=1) in (0,1) gives both false negatives among defiers and false positives among compliers (uniform draw gives 0.5)",
+   "designs": ["LD.standard"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.no_design_effect"],
+   "relaxes": [
+    {"drop": "LA.no_response_error", "to": null, "relative_to": "difference-in-means estimator under no misreporting; Ahlquist 2018 and Blair, Chou and Imai 2019 treat only top-biased and uniform processes"}
+   ],
+   "diagnostics": [],
+   "status": "proven",
+   "where": "Section 2.2"
+  },
+  {
+   "id": "R3",
+   "type": "empirical",
+   "text": "In both turnout lists standard diagnostics (balance, design-effect tests, ceiling/floor, Aronow et al. placebo test, Blair et al. 2019 misspecification test) and standard comparative and population prevalence validation favour the list, but partition validation shows no reduction in false negatives among nonvoters and more false positives among voters (7.3 points NZ, CI 2.1,12.5; 6.4 points London, CI -1.4,14.2), so list accuracy is 7 (NZ) and 8 (London) points below the direct question",
+   "designs": ["LD.paired_direct"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.sensitivity_bias", "LQ.misreport_rate"],
+   "assumes": ["LA.randomization", "LA.iid_sampling"],
+   "relaxes": [],
+   "diagnostics": ["LT.validation", "LT.design_effect_test", "LT.ceiling_floor_check", "LT.placebo_split", "LT.balance"],
+   "status": "empirical",
+   "where": "Sections 6.1-6.3, Table 2, Figures 1-2"
+  },
+  {
+   "id": "R4",
+   "type": "empirical",
+   "text": "Implied share of list nonstrategic misreporters is 0.07 (only false positives attributed, misreporters give positives only) or 0.14 (positives and negatives at equal rates) in both surveys, versus 0.03 assumed in existing simulations; partition validation alone does not identify the share",
+   "designs": ["LD.paired_direct"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.misreport_rate"],
+   "assumes": ["LA.randomization", "LA.error_model_known_form"],
+   "relaxes": [],
+   "diagnostics": [],
+   "status": "empirical",
+   "where": "Section 6.3"
+  },
+  {
+   "id": "R5",
+   "type": "empirical",
+   "text": "In London, probable satisficers (failed recall of first and last list item and bottom-quartile response time, 12 percent) have clearly lower list accuracy than nonsatisficers, and list accuracy is below direct accuracy among satisficers",
+   "designs": ["LD.paired_direct"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.misreport_rate"],
+   "assumes": ["LA.randomization"],
+   "relaxes": [],
+   "diagnostics": ["LT.validation"],
+   "status": "empirical",
+   "where": "Section 6.4, Figure 3"
+  },
+  {
+   "id": "R6",
+   "type": "design",
+   "text": "Indifference function: under S* independent of X* and E(DiM|S*=1)=0.5, the share theta of defiers misreporting on the direct question at which expected list and direct accuracy are equal, as a function of pi and lambda; with pi=0.09 and lambda=0.07 the list wins only if theta > 0.39 (0.78 at lambda=0.14); list gains with higher pi",
+   "designs": ["LD.standard", "LD.paired_direct"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.sensitivity_bias"],
+   "assumes": ["LA.randomization", "LA.error_model_known_form"],
+   "relaxes": [],
+   "diagnostics": [],
+   "status": "proven",
+   "where": "Section 7, Figure 4, online Appendix H (derivation not in text)"
+  },
+  {
+   "id": "R7",
+   "type": "identification",
+   "text": "A placebo item in the control list does not remove nonstrategic misreporting errors, since misreporters who are true defiers still give false negatives, but allows signing the prevalence bias as negative under some assumptions",
+   "designs": ["LD.placebo"],
+   "estimators": ["LX.dim"],
+   "estimands": ["LQ.prevalence"],
+   "assumes": ["LA.randomization", "LA.placebo_prevalence_known"],
+   "relaxes": [],
+   "diagnostics": [],
+   "status": "asserted",
+   "where": "Conclusion, online Appendix I (not in text)"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "Sharp bounds on norm-defier prevalence from a list and a direct question jointly, when the list suffers nonstrategic misreporting of unrestricted sign and the direct question only concealment",
+   "relaxes": ["LA.no_response_error"],
+   "designs": ["LD.paired_direct"],
+   "estimands": ["LQ.prevalence"],
+   "anchors": ["R2"],
+   "stakes": "The paper notes list and direct bracketing fails because list bias can have either sign (condition (b)); bounds on lambda or on E(DiM|S*=1) would restore a usable interval",
+   "known": "The paper leaves bounding as future research; only the orthogonal-case sign condition E(DiM|S*=1) > pi is given"
+  }
+ ],
+ "notes": [
+  "[reader note] Online appendices A-I (diagnostic details, indifference-function derivation, placebo result) not in the text file.",
+  "[reader note] Arm sizes are not printed. Partition N (Table 2): NZ list 3,219 voters + 186 nonvoters, direct (control arm) 1,617 + 100; London list 2,218 + 336, direct 1,111 + 164. Text says 2,595 London respondents had definitive turnout, but Table 2 list rows sum to 2,554.",
+  "[reader note] NZ direct question was asked of all respondents at least 41 questions after the list; main analysis uses the list control group. London list sensitive item is second of five, NZ fourth of five. London controls include two norm-defiant items.",
+  "[reader note] The Blair, Chou and Imai 2019 ML-vs-NLS misspecification test and negative-type-proportion check were run and not rejected; no profile id (profile proposal: LT.ml_nls_misspecification_test, nearest LT.design_effect_test).",
+  "[reader note] Weighted results: the NZ weighted list-direct difference is not distinguishable from zero; London raw difference is not, weighted is."
+ ]
+}

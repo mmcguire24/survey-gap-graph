@@ -25,7 +25,7 @@ stays out of the repo. Run the holdout guard before every push that touches list
 | `bounds-engine.md` | LP engine for sharp prevalence bounds over response types (`bounds/listlp.py`) | `claude/list-bounds-engine`, `claude/list-claims` and later |
 | `claims-graph.md` | Statements (claims graph) in `kg/statements/`: list ideas, prior work, pipeline method; their checks | `claude/list-claims` and later |
 | `holdout.md` | Blind-test holdout, the content guard, the exposure log, and the open decision | `claude/method-improvements` and later |
-| `idea-agents.md` | Idea-agent protocol and pipeline (briefs, refuters, prior-work agents, lint, run stamps); rounds 1 to 5 and round 6 | pipeline: `claude/method-improvements` and later; round folders: `workspace/list-idea-agents/` |
+| `idea-agents.md` | Idea-agent protocol and pipeline (briefs, refuters, prior-work agents, lint, run stamps); rounds 1 to 6 | pipeline: `claude/method-improvements` and later; round folders: `workspace/list-idea-agents/` |
 | `real-2x2.md` | Real data for two cross-randomized list experiments (joint prevalence) | `workspace/list-idea-agents/real-2x2/` |
 | `paper-2x2.md` | The 2x2 joint-prevalence paper (draft, not submitted) | `workspace/paper-2x2/` |
 | `../../workspace/README.md`, `../../workspace/EXCLUDED.md` | What the copy of the project's shared folder holds, and what was left out | `workspace/` |
@@ -67,6 +67,6 @@ On 2026-12-14 all of these passed on `claude/project-thread-ki40tu` (statements 
 
 - Claude Docs (private to the owner's claude.ai account) for each round and the plans; linked from each guide.
 - The Claude project "survey-and-claims-graphs" holds the live shared folder (`/mnt/project-files/`) and the
-  task threads. Round 6 is running there now.
+  task threads. Round 6 finished on 2026-12-18 (branch `claude/project-thread-89j9iv`).
 - The list-experiment joint-bound paper (M15) and the `list` R package audit live in the "paper-research"
   project, not in this repo.

@@ -1,0 +1,109 @@
+{
+ "id": "LE.r6.random_subset_identification",
+ "kind": "theorem",
+ "statement": "K sensitive items and J control items with any dependence between the control count and the sensitive items, no design effect, no liars, no false confessions; each arm reports the count over its subset of sensitive items plus the J control items. (1) At each factorial-moment level n the data are the values over the fielded arms of a polynomial with terms of degree n-J to n, the levels separate, and a linear functional of the joint law is identified at every law iff it lies in the row space level by level. (2) The joint prevalence of all K items is identified at every law (equivalently at every full-support law) iff every arm containing at least K-J sensitive items is fielded; with J >= K that is the full 2^K factorial including the control-only arm, with an explicit formula. At laws with empty cells fewer arms can suffice (K = 2, J = 2, no control-only arm: Y = 0 always gives the point 0.06; a full-support law gives [0.045, 0.13], exact LP certified by primal and dual). Example K = 2, J = 3 without the control-only arm: joint prevalence anywhere in [0.030, 0.165] when the truth is 0.06. Rank criterion and the Hamming-ball rule agree in 1344 of 1344 families for K <= 3 and 327675 of 327675 for K = 4 (exact ranks). (3) Identifying the whole joint table needs at least M(K, J) arms, the sum of the J+1 largest binomial coefficients C(K, i) (a dimension count; M equals Erdos's bound for families without a chain of J+2 sets), e.g. 6 for K = 3, J = 1 and 14 for K = 4, J = 2. Conjecture: the top J+1 sets of each Greene-Kleitman symmetric chain attain M(K, J); verified for every J at K <= 12 (exhaustively minimal for K <= 4); its J = 0 case is Ghorbani et al. 2007 Thm 2, and some other chain decompositions fail, so the conjecture must name this one. The hard combinatorics is known, so the proved part is a proposition; the J > 0 conjecture would be theorem-sized if proved.",
+ "plain": "With several sensitive items counted over random subsets, there is an exact rule for which arms are needed to learn how often people hold all of them, and a lower bound on arms for the whole table.",
+ "scope": "count designs over subsets of K sensitive items plus J control items; identification at the population level; exact enumeration K <= 4, conjecture checked K <= 12",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/round6/d2/NOTES.md",
+   "result": "written proof",
+   "date": "2026-12-18"
+  },
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round6/d2/results (scripts: list-idea-agents/round6/d2/scripts)",
+   "result": "run-stamped checks",
+   "date": "2026-12-18"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round6/refute/r1/verdicts.json (scripts: list-idea-agents/round6/refute/r1/work)",
+   "result": "survives_cut: iff holds for every law, not at each law; 'linear functional'; proposition plus conjecture",
+   "date": "2026-12-18"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round6/rerun/A/results.json",
+   "result": "verdict-changing numbers re-run independently, confirmed",
+   "date": "2026-12-18"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Ghorbani et al. 2007 (inclusion matrices and chains)",
+   "Friedl, Hegedus and Ronyai 2007",
+   "Erdos 1945",
+   "Imai 2011",
+   "Tamhane 1981"
+  ],
+  "searched": "round 6 prior-work agents A and B (independent; B saw only the neutral restatement), web, alphaXiv, SciSpace, 2026-12-18; OpenAlex unavailable (sign-in refused)"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_design_effect",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.randomization",
+    "LA.no_liars",
+    "LA.no_design_effect",
+    "LD.multi_sensitive",
+    "LQ.joint_prevalence"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.r3.factorial_joint_identified",
+    "relation": "related"
+   },
+   {
+    "id": "LE.est4.both_items_moment",
+    "relation": "related"
+   },
+   {
+    "id": "LE.r4.double_list_joint_identified",
+    "relation": "related"
+   }
+  ]
+ },
+ "source": {
+  "idea": "D2-1",
+  "files": [
+   "list-idea-agents/round6/d2/ideas.json",
+   "list-idea-agents/round6/refute/r1/verdicts.json"
+  ],
+  "group": "r6"
+ },
+ "history": [
+  {
+   "date": "2026-12-18",
+   "event": "added from round 6 idea agents (bigger ideas), refuted and re-run (group r6)"
+  }
+ ],
+ "values": {
+  "lp_interval_j3": [
+   0.03,
+   0.165
+  ],
+  "lp_interval_j2_full_support": [
+   0.045,
+   0.13
+  ],
+  "families_k3": 1344,
+  "families_k4": 327675,
+  "conjecture_checked_to_K": 12,
+  "size": "proposition"
+ }
+}

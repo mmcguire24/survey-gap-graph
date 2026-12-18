@@ -1,0 +1,107 @@
+{
+ "id": "LE.r6.trial_control_arms_no_information",
+ "kind": "theorem",
+ "statement": "An intervention's effect on a sensitive behaviour measured by a list experiment, with intervention and list arm crossed. (T1) Under no design effect, no liars, no false confessions, and an intervention that leaves the mean control count unchanged (A2), the two control-list cells carry zero Fisher information about the effect, for any J >= 1, any allocation and any type distribution at interior points; the difference of treated-list means attains the bound, and the usual crossed interaction needs (A+B)^2/A^2 times the sample (A, B the summed SDs of the treated-list and control-list cells): median 3.50 (2.95-3.86) at equal allocation and 3.48 (2.85-3.86) at Neyman allocation over 31 of 31 datasets, assuming the same SDs in both intervention arms. Checked at 800 random interior points (max relative error 3.6e-9; re-run 5e-14). (T2) If the intervention may move the mean control count by up to b (design effect relaxed; no liars kept), among linear estimators whose bias does not depend on the unrestricted parameters the bounded-bias ones are (Y11 - Y01) - lambda(Y10 - Y00); the minimax lambda and allocation have closed forms, and control-list arms should be fielded only if b > sqrt(AB/n) (median 0.04 items at n = 2000, 0.036-0.067). Corrected: with prevalences restricted to [0, 1] shrinkage beats this by 0.22% (4.3% if cell variances depend on p). A naive Wald test on the minimax estimator over-rejects (0.071 when the shift equals b), so inference needs bias-aware intervals. Boundary points are not proved. T1 is the zero-correlation case of baseline adjustment (Frison and Pocock 1992, McKenzie 2012) and T2 is bias-aware minimax estimation (Donoho 1994, Armstrong and Kolesar), so this is a proposition; practice advice already allots only 10-20% to the control list.",
+ "plain": "In a trial whose outcome is measured with a list, the control-list arms tell you nothing about the effect unless the intervention might change answers to the control items; the usual crossed design needs about three and a half times the sample.",
+ "scope": "two-by-two trial designs (intervention by list arm); Fisher information at interior points; sample ratios from observed SDs of 31 datasets",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/round6/d4/NOTES.md",
+   "result": "written proof",
+   "date": "2026-12-18"
+  },
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round6/d4/results (scripts: list-idea-agents/round6/d4/scripts)",
+   "result": "run-stamped checks",
+   "date": "2026-12-18"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round6/refute/r2/verdicts.json (scripts: list-idea-agents/round6/refute/r2/work)",
+   "result": "survives: zero information independently confirmed; threshold part (i) wording corrected",
+   "date": "2026-12-18"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round6/rerun/B/results.json",
+   "result": "verdict-changing numbers re-run independently, confirmed",
+   "date": "2026-12-18"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Frison and Pocock 1992",
+   "McKenzie 2012",
+   "Donoho 1994",
+   "Armstrong and Kolesar",
+   "Armstrong, Kline and Sun 2023",
+   "Oberst et al. 2023",
+   "World Bank list experiment blog",
+   "Peterman et al. 2018"
+  ],
+  "searched": "round 6 prior-work agents A and B (independent; B saw only the neutral restatement), web, alphaXiv, SciSpace, 2026-12-18; OpenAlex unavailable (sign-in refused)"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_design_effect",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.randomization",
+    "LA.no_liars",
+    "LA.bounded_design_effect",
+    "LQ.prevalence"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.f2t_c.mrse_six_eps",
+    "relation": "related"
+   },
+   {
+    "id": "LE.exp3.spurious_ceiling_effect",
+    "relation": "related"
+   }
+  ]
+ },
+ "source": {
+  "idea": "d4-1",
+  "files": [
+   "list-idea-agents/round6/d4/ideas.json",
+   "list-idea-agents/round6/refute/r2/verdicts.json"
+  ],
+  "group": "r6"
+ },
+ "history": [
+  {
+   "date": "2026-12-18",
+   "event": "added from round 6 idea agents (bigger ideas), refuted and re-run (group r6)"
+  }
+ ],
+ "values": {
+  "sample_ratio_median": 3.5,
+  "sample_ratio_range": [
+   2.95,
+   3.86
+  ],
+  "neyman_ratio_range": [
+   2.85,
+   3.86
+  ],
+  "threshold_b_median": 0.0415,
+  "shrinkage_gain": 0.0022,
+  "size": "proposition"
+ }
+}

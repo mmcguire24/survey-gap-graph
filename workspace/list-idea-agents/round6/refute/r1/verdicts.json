@@ -1,0 +1,30 @@
+{
+ "refuter": "r1", "date": "2026-12-18",
+ "known_answer_tests": {"blair_imai_type_ranges_vs_closed_form": "pass: 17 feasible datasets, max abs diff 1.5e-16; 14 refuted datasets have a negative closed-form share",
+   "coding_RIS16_plus_RIS16_yes_dim": "pass: sum = 1.0 in engine coordinates",
+   "li2019_validate": "not run: bounds/validate.py and bounds/data/m15_summary.csv are not in round6/sandbox",
+   "bcm2020_table4": "not used by any target idea"},
+ "ideas": [
+  {"id": "d1-1", "verdict": "survives", "size_verdict": "proposition",
+   "size_note": "Prop 1 is known at delta=0 (Acharya et al. 2020 Thm 2, Mangat 1994) and at delta>0 is the one-sided version of the Kairouz-Oh-Viswanath / f-DP trade-off characterisation (known in kind). Prop 2 is a short corollary (Blackwell: equal ROC / likelihood-ratio classes).",
+   "headlines": [
+    {"n": 1, "verdict": "survives", "reason": "Constructive garbling W checked exactly (fractions) on 3000 channels incl. eps=0, delta=0, delta=1, zero cells: 0 failures; I* formula re-derived."},
+    {"n": 2, "verdict": "survives", "reason": "Exact: 300/300 geometric and 245/245 gapped piecewise-geometric lists have info = I*; 299/299 non-geometric strictly below."}],
+   "corrected_wording": "proof.md Prop 2: 'on the frontier at some (eps, delta<1) iff truncated geometric' fails at J=0 (a one-point f is geometric but delta=1); add J>=1."},
+  {"id": "d1-2", "verdict": "survives_cut", "size_verdict": "proposition",
+   "size_note": "Mathematically correct, but the factor 4 is law of total variance plus Cauchy-Schwarz after the standard projection formula (a factor 2 from splitting the sample, a factor 2 from adding the control-side variance); the OR case is Moors 1971. Not a theorem-sized result.",
+   "headlines": [
+    {"n": 1, "verdict": "survives", "reason": "Independent primal computation, 4000 random designs (a third with deterministic K0), pi down to 1e-5: min I_unk(1/2)/I_known = 0.2500000004, max I_unk(lam)/(lam I_known) = 1.0; their script re-run gives their numbers."},
+    {"n": 2, "verdict": "survives", "reason": "OR closed form equals the exact sympy projection at 3 rational points (difference 0); sharpness sequences reproduced."},
+    {"n": 3, "verdict": "corrected", "reason": "Difference in means is not at equal slack: ML uses independence of control count and trait, DiM does not (their own D2 shows ML biased when it fails). Exact asymptotic n Var(DiM) = 4.99 vs MC 4.60 +- 0.33; 1/I_unk = 2.6096 confirmed."},
+    {"n": 4, "verdict": "corrected", "reason": "Value 0.00544 reproduced, but it is a ratio to I_known (independence and known law), so the comparator is not 'none' and not at equal slack; state it as a ratio across models."}],
+   "corrected_wording": "size_claim proposition, not theorem. H3 comparator: 'difference in means (does not assume independence; ML does)'. H4 comparator: 'I_known (assumes independence and a known control law: unequal slack)'."},
+  {"id": "D2-1", "verdict": "survives_cut", "size_verdict": "proposition",
+   "size_note": "Theorem 1 is the standard 'identified iff in the row space' criterion after a clean change of basis (Vandermonde, factorial moments). Corollary 2 is Mobius inversion plus a one-polynomial kernel witness. The Theorem 3 bound is a dimension count whose value is Erdos's k-Sperner number; the argument is not Erdos's. Tightness is a conjecture. Possibly close to inclusion-matrix rank results (Gottlieb-Kantor, Ghorbani et al. 2007) at J=0.",
+   "headlines": [
+    {"n": 1, "verdict": "corrected", "reason": "True as 'identified at every law' (equivalently at every full-support law), not at each law: at laws with zero-probability cells the arms are not needed. K=2, J=2, no control-only arm: Y=0 a.s. gives [0.06, 0.06]; no joint holders gives [0, 0]; full-support law gives [0.045, 0.13]. Rank criterion agrees with the Hamming-ball rule in 1344/1344 families (K<=3, exact) and 327675/327675 (K=4)."},
+    {"n": 2, "verdict": "survives", "reason": "Lower bound proof checked step by step (kernel descent valid, including levels n>K). Independent Greene-Kleitman build attains M(K,J) with full column rank mod 2^31-1 at every level for K=9 and K=10, all J (beyond their K<=8); the suffix description matches the chain tops. The conjecture is stated so it can be checked."},
+    {"n": 3, "verdict": "survives", "reason": "Script copy re-run reproduces [0.030, 0.165] at J=3; independent LP at J=2 gives the same [0.045, 0.13]."}],
+   "corrected_wording": "(2): 'mu_[K] is identified for every law of (Y,Z) (equivalently at every full-support law) iff F contains every arm with at least K-J items; at laws with empty cells it can be point identified with fewer arms.' (1): 'a LINEAR functional'. (3): 'at least M(K,J) arms (a dimension count; M(K,J) equals Erdos's bound for families without a chain of J+2 sets)'. size_claim proposition, plus Conjecture 4 (verified K<=10)."}
+ ]
+}

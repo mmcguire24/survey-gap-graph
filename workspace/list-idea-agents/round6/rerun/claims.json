@@ -1,0 +1,119 @@
+{
+ "about": "Verdict-changing numbers from round 6 refuters, to be re-run from the statement alone.",
+ "claims": [
+  {
+   "id": "C1",
+   "source": "r1",
+   "statement": "D2-1 H1 boundary: K=2, J=2, arms {1},{2},{1,2} (control-only arm missing). Sharp LP interval of P(Z1=Z2=1) over all laws of (Y,Z) matching the three arms' count laws, when the true law has Y=0 a.s. and Z1~Bern(.3), Z2~Bern(.2) independent.",
+   "script": "/mnt/project-files/list-idea-agents/round6/refute/r1/work/d2_check.py (key boundary_K2J2_no_control_arm)",
+   "value": "[0.06, 0.06] (point identified); same truth with Y~Bin(2,.5) independent: [0.045, 0.13]; Y=0 a.s. with no joint holders: [0, 0]",
+   "stamp": "20261218T184325381212Z-a3d7fcde",
+   "flips": "H1 survives -> corrected (iff holds for every law, not at each law)"
+  },
+  {
+   "id": "C2",
+   "source": "r1",
+   "statement": "D2-1 H2 tightness: top J+1 sets of each Greene-Kleitman symmetric chain on [K] have M(K,J) members and evaluation matrices E_n(F) of full column rank mod 2^31-1 for n=1..K.",
+   "script": "/mnt/project-files/list-idea-agents/round6/refute/r1/work/d2_tight.py",
+   "value": "holds for K=9 (J=0..8) and K=10 (J=0..9)",
+   "stamp": "20261218T184121694466Z-2dc918b9",
+   "flips": "supports survives (no counterexample up to K=10)"
+  },
+  {
+   "id": "C3",
+   "source": "r1",
+   "statement": "D2-1 Cor 2 rank criterion vs Hamming-ball rule over all nonempty families F of subsets of [K].",
+   "script": "/mnt/project-files/list-idea-agents/round6/refute/r1/work/d2_check.py",
+   "value": "1344/1344 agree (K<=3, J<=K+1, exact sympy rank); 327675/327675 agree (K=4, J=0..4, float rank)",
+   "stamp": "20261218T184325381212Z-a3d7fcde"
+  },
+  {
+   "id": "C4",
+   "source": "r1",
+   "statement": "d1-2 Thm 3: min over 4000 random calibrated designs of I_unk(pi,1/2)/I_known(pi), and max of I_unk(pi,lam)/(lam I_known).",
+   "script": "/mnt/project-files/list-idea-agents/round6/refute/r1/work/d1_check.py (key thm3_random)",
+   "value": "0.25000000044 and 1.0",
+   "stamp": "20261218T184025473587Z-c2a09596"
+  },
+  {
+   "id": "C5",
+   "source": "r1",
+   "statement": "d1-2 H3: asymptotic n Var of difference in means for J=4, f geometric r=0.5, pi=0.2, lam=0.5 (Var_g(Y)/lam + Var_f(X)/(1-lam)); 1/I_unk same design.",
+   "script": "/mnt/project-files/list-idea-agents/round6/refute/r1/work/d1_check.py (key mc_ref)",
+   "value": "n Var(DiM) = 4.990; 1/I_unk = 2.6096",
+   "stamp": "20261218T184025473587Z-c2a09596",
+   "flips": "H3 corrected (comparator at unequal slack), not the value"
+  },
+  {
+   "id": "C6",
+   "source": "r1",
+   "statement": "d1-1 Prop 2 at J=0: delta_f(eps) for f = point mass at 0.",
+   "script": "/mnt/project-files/list-idea-agents/round6/refute/r1/work/d1_check.py (key prop2_exact.J0_delta)",
+   "value": "1",
+   "stamp": "20261218T184025473587Z-c2a09596",
+   "flips": "wording correction in proof.md (delta<1 clause needs J>=1)"
+  },
+  {
+   "id": "C7",
+   "source": "r2",
+   "statement": "D3 Corollary 3 counterexample: T=1 => C=1, T=0 => C=0, pi=0.3; Cov(T,R)/Var(R)=0.5 so Corollary 3 needs theta>=0.5, yet with off-path belief 1 at R=1 truthful IC holds for theta=0.1",
+   "script": "/mnt/project-files/list-idea-agents/round6/refute/r2/work/d3_check.py",
+   "value": 0.5,
+   "run": "/mnt/project-files/list-idea-agents/round6/refute/r2/work/results/20261218T183959049059Z-09ab1e10/d3_check.json (C3_offpath_example)"
+  },
+  {
+   "id": "C8",
+   "source": "r2",
+   "statement": "D3 real-data median D+ at pi=DiM over 31 datasets (engine coordinate) and median ratio to 1/(J+1)",
+   "script": "/mnt/project-files/list-idea-agents/round6/refute/r2/work/d3_check.py",
+   "value": [
+    0.4978,
+    2.424
+   ],
+   "run": "/mnt/project-files/list-idea-agents/round6/refute/r2/work/results/20261218T183959049059Z-09ab1e10/d3_check.json (real)"
+  },
+  {
+   "id": "C9",
+   "source": "r2",
+   "statement": "D3 equilibrium: binomial lie share lower than geometric at equal Var(C) in 17 of 18 configurations, 20 starts each",
+   "script": "/mnt/project-files/list-idea-agents/round6/refute/r2/work/d3_eq.py",
+   "value": "17/18",
+   "run": "/mnt/project-files/list-idea-agents/round6/refute/r2/work/results/20261218T184043564623Z-d1cfe2cc/d3_eq.json"
+  },
+  {
+   "id": "C10",
+   "source": "r2",
+   "statement": "d4 T1: CR bound with control-list arms equals VarQ1/pi11+VarQ0/pi01 at 800 random interior points; max relative error",
+   "script": "/mnt/project-files/list-idea-agents/round6/refute/r2/work/d4_check.py",
+   "value": 3.57e-09,
+   "run": "/mnt/project-files/list-idea-agents/round6/refute/r2/work/results/20261218T184151350767Z-391be568/d4_check.json (T1_fisher)"
+  },
+  {
+   "id": "C11",
+   "source": "r2",
+   "statement": "d4 T2: shrinking tau_lambda by k=0.9978 (p in [0,1], b=0, A=2*sqrt(1.12), B=2*sqrt(0.96), n=2000) lowers worst-case MSE below the closed form by relative 0.0022",
+   "script": "/mnt/project-files/list-idea-agents/round6/refute/r2/work/d4_check.py",
+   "value": 0.00223,
+   "run": "/mnt/project-files/list-idea-agents/round6/refute/r2/work/results/20261218T184151350767Z-391be568/d4_check.json (T2_shrinkage_bounded_space)"
+  },
+  {
+   "id": "C12",
+   "source": "r2",
+   "statement": "d4 real-data sample ratios: balanced median/min/max and Neyman median/min/max",
+   "script": "/mnt/project-files/list-idea-agents/round6/refute/r2/work/d4_check.py",
+   "value": [
+    [
+     3.496,
+     2.951,
+     3.859
+    ],
+    [
+     3.478,
+     2.855,
+     3.858
+    ]
+   ],
+   "run": "/mnt/project-files/list-idea-agents/round6/refute/r2/work/results/20261218T184151350767Z-391be568/d4_check.json"
+  }
+ ]
+}

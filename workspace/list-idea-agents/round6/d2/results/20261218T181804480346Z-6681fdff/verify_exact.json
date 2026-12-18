@@ -1,0 +1,142 @@
+{
+ "lemma2": [
+  {
+   "K": 2,
+   "J": 1,
+   "holds": true
+  },
+  {
+   "K": 2,
+   "J": 3,
+   "holds": true
+  },
+  {
+   "K": 3,
+   "J": 2,
+   "holds": true
+  },
+  {
+   "K": 3,
+   "J": 3,
+   "holds": true
+  },
+  {
+   "K": 4,
+   "J": 2,
+   "holds": true
+  }
+ ],
+ "estimator": [
+  {
+   "K": 2,
+   "J": 1,
+   "n_arms_used": 3,
+   "exact_match": true
+  },
+  {
+   "K": 2,
+   "J": 3,
+   "n_arms_used": 4,
+   "exact_match": true
+  },
+  {
+   "K": 3,
+   "J": 2,
+   "n_arms_used": 7,
+   "exact_match": true
+  },
+  {
+   "K": 3,
+   "J": 3,
+   "n_arms_used": 8,
+   "exact_match": true
+  },
+  {
+   "K": 4,
+   "J": 2,
+   "n_arms_used": 11,
+   "exact_match": true
+  }
+ ],
+ "counterexamples": [
+  {
+   "K": 2,
+   "J": 2,
+   "missing_arm": [],
+   "eps": "1/1000",
+   "arms_with_identical_law": 3,
+   "arms_total": 4,
+   "only_missing_arm_differs": true,
+   "mu_full_P": "1/4",
+   "mu_full_Q": "251/1000",
+   "lowest_cell_prob_Q": "247/3000"
+  },
+  {
+   "K": 2,
+   "J": 2,
+   "missing_arm": [
+    0
+   ],
+   "eps": "1/1000",
+   "arms_with_identical_law": 3,
+   "arms_total": 4,
+   "only_missing_arm_differs": true,
+   "mu_full_P": "1/4",
+   "mu_full_Q": "249/1000",
+   "lowest_cell_prob_Q": "247/3000"
+  },
+  {
+   "K": 3,
+   "J": 3,
+   "missing_arm": [],
+   "eps": "1/1000",
+   "arms_with_identical_law": 7,
+   "arms_total": 8,
+   "only_missing_arm_differs": true,
+   "mu_full_P": "1/8",
+   "mu_full_Q": "31/250",
+   "lowest_cell_prob_Q": "121/4000"
+  },
+  {
+   "K": 3,
+   "J": 3,
+   "missing_arm": [
+    1
+   ],
+   "eps": "1/1000",
+   "arms_with_identical_law": 7,
+   "arms_total": 8,
+   "only_missing_arm_differs": true,
+   "mu_full_P": "1/8",
+   "mu_full_Q": "63/500",
+   "lowest_cell_prob_Q": "121/4000"
+  },
+  {
+   "K": 3,
+   "J": 1,
+   "missing_arm": [
+    0,
+    1
+   ],
+   "eps": "1/1000",
+   "arms_with_identical_law": 7,
+   "arms_total": 8,
+   "only_missing_arm_differs": true,
+   "mu_full_P": "1/8",
+   "mu_full_Q": "31/250",
+   "lowest_cell_prob_Q": "123/2000"
+  },
+  {
+   "K": 4,
+   "J": 4,
+   "missing_arm": [],
+   "eps": "1/1000",
+   "arms_with_identical_law": 15,
+   "arms_total": 16,
+   "only_missing_arm_differs": true,
+   "mu_full_P": "1/16",
+   "mu_full_Q": "127/2000",
+   "lowest_cell_prob_Q": "23/2000"
+  }
+ ]
+}

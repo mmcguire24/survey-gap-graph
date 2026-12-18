@@ -1,0 +1,100 @@
+{
+ "id": "LE.r6.calibration_quarter_bound",
+ "kind": "theorem",
+ "statement": "For any design whose masking law is unknown, independent of the trait, and learned from a calibration arm (a list whose control arm calibrates the control-count law, two-sample unrelated-question designs), the efficient information about prevalence with the law unknown lies between 1/4 and 1 times the information with the law known (1/4 holds at a 50/50 split; with calibration share lam the ratio to lam I_known is at most 1), at every prevalence; both constants are sharp. So a geometric list analysed by maximum likelihood lands between I*/4 and I* (LE.r6.one_sided_extremal_channel). Checked: minimum ratio 0.2500000004 over 4000 random designs (re-run independently: 0.2500000007 over 3967 informative designs), maximum 1.0. The factor 4 follows from the projection formula plus the law of total variance and Cauchy-Schwarz (a factor 2 from splitting the sample, 2 from the control-side variance), so this is a proposition, not a deep theorem. Corrected: the comparison with difference in means (exact n Var 4.99 vs 1/I_unk 2.61 at J = 4, geometric r = 0.5, pi = 0.2, lam = 0.5) is not at equal slack, because maximum likelihood uses the independence of control count and trait and difference in means does not; without independence difference in means is the only regular estimator and the 1/4 guarantee fails (grid minimum 0.0054 of the known-law, independence information).",
+ "plain": "Not knowing the control items' answer distribution and learning it from the control group costs at most three quarters of the information, never more.",
+ "scope": "designs with a trait-independent masking law estimated from a calibration arm; population information bounds; simulation J = 4",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/round6/d1/NOTES.md, list-idea-agents/round6/d1/proof.md",
+   "result": "written proof",
+   "date": "2026-12-18"
+  },
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round6/d1/results (scripts: list-idea-agents/round6/d1/scripts)",
+   "result": "run-stamped checks",
+   "date": "2026-12-18"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round6/refute/r1/verdicts.json (scripts: list-idea-agents/round6/refute/r1/work)",
+   "result": "survives_cut: downgraded to proposition; H3 and H4 comparators corrected (unequal slack)",
+   "date": "2026-12-18"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round6/rerun/A/results.json",
+   "result": "verdict-changing numbers re-run independently, confirmed",
+   "date": "2026-12-18"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Corstange 2009 (control group answers items directly)",
+   "Greenberg et al. 1969",
+   "Moors 1971 (two-sample unrelated question)",
+   "Chen, Hong and Tarozzi 2008 (efficiency with auxiliary data)",
+   "Folsom et al. 1973"
+  ],
+  "searched": "round 6 prior-work agents A and B (independent; B saw only the neutral restatement), web, alphaXiv, SciSpace, 2026-12-18; OpenAlex unavailable (sign-in refused)"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_design_effect",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.randomization",
+    "LA.no_liars",
+    "LA.no_design_effect",
+    "LA.control_items_independent",
+    "LQ.prevalence",
+    "LX.ml"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.priv3.efficiency_gap_ml",
+    "relation": "related"
+   },
+   {
+    "id": "LE.priv3.f_known_equivalence",
+    "relation": "related"
+   }
+  ]
+ },
+ "source": {
+  "idea": "d1-2",
+  "files": [
+   "list-idea-agents/round6/d1/ideas.json",
+   "list-idea-agents/round6/refute/r1/verdicts.json"
+  ],
+  "group": "r6"
+ },
+ "history": [
+  {
+   "date": "2026-12-18",
+   "event": "added from round 6 idea agents (bigger ideas), refuted and re-run (group r6)"
+  }
+ ],
+ "values": {
+  "min_ratio": 0.25,
+  "max_ratio": 1.0,
+  "ndiM_var": 4.99,
+  "inv_info_unknown": 2.6096,
+  "no_independence_grid_min": 0.0054,
+  "size": "proposition"
+ }
+}

@@ -771,7 +771,7 @@
    "establishes": "False positives undercut the 'more is better' validation logic for sensitive-question methods.",
    "read": "cited",
    "patterns": [
-    "H(o|ö)glinger and Diekmann 2017"
+    "H(o|\u00f6)glinger and Diekmann 2017"
    ],
    "mechanisms": [
     "validation",
@@ -3361,7 +3361,7 @@
    "read": "abstract",
    "read_where": "round 4 prior-work agent A, 2026-12-13",
    "patterns": [
-    "(?<![A-Za-z])Lu and Traunm(ue|ü)ller 2026"
+    "(?<![A-Za-z])Lu and Traunm(ue|\u00fc)ller 2026"
    ],
    "mechanisms": [
     "design_effect"
@@ -3547,7 +3547,7 @@
    "read": "abstract",
    "read_where": "round 5 prior-work agent A, 2026-12-14",
    "patterns": [
-    "H(o|ö|oe)glinger and Jann 2018"
+    "H(o|\u00f6|oe)glinger and Jann 2018"
    ],
    "mechanisms": [
     "validation",
@@ -3964,6 +3964,296 @@
     "design_effect"
    ],
    "url": "https://static.cambridge.org/content/id/urn%3acambridge.org%3aid%3aarticle%3as1598240823000188/resource/name/s1598240823000188sup002.pdf"
+  },
+  {
+   "key": "acharya2020_caldp",
+   "cite": "Acharya, Bonawitz, Kairouz, Ramage and Sun 2020, Context-aware local differential privacy, ICML (arXiv 1911.00038)",
+   "area": "privacy",
+   "establishes": "Binary input under asymmetric LDP: Mangat's design is optimal for every utility obeying data processing (Thm 2)",
+   "read": "full",
+   "read_where": "round 6 prior-work agent A, 2026-12-18",
+   "patterns": [
+    "Acharya et al\\. 2020"
+   ],
+   "mechanisms": [
+    "privacy"
+   ],
+   "url": "https://arxiv.org/abs/1911.00038"
+  },
+  {
+   "key": "mangat1994",
+   "cite": "Mangat 1994, An improved randomized response strategy, JRSS B 56(1)",
+   "area": "rr",
+   "establishes": "Asymmetric randomized response: the sensitive answer is always reported truthfully",
+   "read": "cited",
+   "read_where": "round 6 prior-work agent B, 2026-12-18",
+   "patterns": [
+    "Mangat 1994"
+   ],
+   "mechanisms": [
+    "privacy",
+    "randomized response"
+   ],
+   "url": "https://doi.org/10.1111/j.2517-6161.1994.tb01962.x"
+  },
+  {
+   "key": "kov2015_composition",
+   "cite": "Kairouz, Oh and Viswanath 2015/2017, The composition theorem for differential privacy, ICML; IEEE Trans IT (arXiv 1311.0776)",
+   "area": "privacy",
+   "establishes": "(eps, delta)-DP iff the privacy region lies inside R(eps, delta); a four-output extremal mechanism dominates all; geometric mechanism equivalent to the canonical binary one",
+   "read": "part",
+   "read_where": "round 6 prior-work agent B, 2026-12-18",
+   "patterns": [
+    "Kairouz, Oh and Viswanath 2015"
+   ],
+   "mechanisms": [
+    "privacy"
+   ],
+   "url": "https://arxiv.org/abs/1311.0776"
+  },
+  {
+   "key": "murakami_kawamoto2019",
+   "cite": "Murakami and Kawamoto 2019, Utility-optimized local differential privacy mechanisms for distribution estimation, USENIX Security (arXiv 1807.11317)",
+   "area": "privacy",
+   "establishes": "Defines utility-optimized and one-sided LDP; Mangat's design as the one-sided binary mechanism",
+   "read": "part",
+   "read_where": "round 6 prior-work agent B, 2026-12-18",
+   "patterns": [
+    "Murakami and Kawamoto 2019"
+   ],
+   "mechanisms": [
+    "privacy"
+   ],
+   "url": "https://arxiv.org/abs/1807.11317"
+  },
+  {
+   "key": "moors1971",
+   "cite": "Moors 1971, Optimization of the unrelated question randomized response model, JASA 66",
+   "area": "rr",
+   "establishes": "Optimal allocation for the two-sample unrelated-question design with unknown innocuous prevalence",
+   "read": "cited",
+   "read_where": "round 6 prior-work agent A, 2026-12-18",
+   "patterns": [
+    "Moors 1971"
+   ],
+   "mechanisms": [
+    "randomized response",
+    "calibration sample"
+   ]
+  },
+  {
+   "key": "folsom1973",
+   "cite": "Folsom, Greenberg, Horvitz and Abernathy 1973, The two alternate questions randomized response model, JASA",
+   "area": "rr",
+   "establishes": "Two-sample unrelated-question randomized response with unknown innocuous prevalence; compared with Moors' design",
+   "read": "abstract",
+   "read_where": "round 6 prior-work agent A, 2026-12-18",
+   "patterns": [
+    "Folsom et al\\. 1973"
+   ],
+   "mechanisms": [
+    "randomized response",
+    "calibration sample"
+   ],
+   "url": "https://scispace.com/papers/the-two-alternate-questions-randomized-response-model-for-5fbrwc4u9s"
+  },
+  {
+   "key": "chen_hong_tarozzi2008",
+   "cite": "Chen, Hong and Tarozzi 2008, Semiparametric efficiency in GMM models with auxiliary data, Annals of Statistics 36(2)",
+   "area": "stats",
+   "establishes": "Efficiency bounds when part of a model is identified from an auxiliary sample",
+   "read": "abstract",
+   "read_where": "round 6 prior-work agent B, 2026-12-18",
+   "patterns": [
+    "Chen, Hong and Tarozzi 2008"
+   ],
+   "mechanisms": [
+    "data combination",
+    "efficiency"
+   ],
+   "url": "https://doi.org/10.1214/009053607000000947"
+  },
+  {
+   "key": "ghorbani2007_inclusion_chains",
+   "cite": "Ghorbani, Khosrovshahi, Maysoori and Mohammad-Noori 2007, Inclusion matrices and chains, JCTA (arXiv 0709.3144)",
+   "area": "stats",
+   "establishes": "Inclusion matrices restricted to de Bruijn chain tops are row-equivalent to the full ones (Thm 2); some other chain decompositions fail (Remark 6)",
+   "read": "full",
+   "read_where": "round 6 prior-work agent A, 2026-12-18",
+   "patterns": [
+    "Ghorbani et al\\. 2007"
+   ],
+   "mechanisms": [
+    "inclusion matrix rank",
+    "symmetric chains"
+   ],
+   "url": "https://arxiv.org/abs/0709.3144"
+  },
+  {
+   "key": "friedl_hegedus_ronyai2007",
+   "cite": "Friedl, Hegedus and Ronyai 2007, Groebner bases for complete l-wide families, Publ. Math. Debrecen",
+   "area": "stats",
+   "establishes": "Vanishing ideal of set families with sizes in a window; inclusion-matrix rank over a degree window",
+   "read": "abstract",
+   "read_where": "round 6 prior-work agent B, 2026-12-18",
+   "patterns": [
+    "Friedl, Hegedus and Ronyai 2007"
+   ],
+   "mechanisms": [
+    "inclusion matrix rank"
+   ],
+   "url": "https://doi.org/10.5486/PMD.2007.3320"
+  },
+  {
+   "key": "erdos1945",
+   "cite": "Erdos 1945, On a lemma of Littlewood and Offord, Bull. AMS 51",
+   "area": "stats",
+   "establishes": "Largest family of subsets without a (k+1)-chain is the sum of the k largest binomial coefficients",
+   "read": "cited",
+   "read_where": "round 6 prior-work agent B, 2026-12-18",
+   "patterns": [
+    "Erdos 1945"
+   ],
+   "mechanisms": [
+    "extremal set theory"
+   ],
+   "url": "https://doi.org/10.1090/S0002-9904-1945-08454-7"
+  },
+  {
+   "key": "blume_lai_lim2019",
+   "cite": "Blume, Lai and Lim 2019, Eliciting private information with noise: the case of randomized response, Games and Economic Behavior",
+   "area": "rr",
+   "establishes": "Truthful randomized-response equilibria exist iff the posterior gap between answers is at most the relative truth preference; binary randomized response only",
+   "read": "part",
+   "read_where": "round 6 prior-work agent A, 2026-12-18",
+   "patterns": [
+    "Blume, Lai and Lim 2019"
+   ],
+   "mechanisms": [
+    "truthfulness",
+    "mechanism design",
+    "privacy"
+   ],
+   "url": "https://www.lehigh.edu/~kwl409/blume_lai_lim_rr_mutual.pdf"
+  },
+  {
+   "key": "fisher_flannery2023",
+   "cite": "Fisher and Flannery 2023, Designing randomized response surveys to support honest answers to stigmatizing questions, Review of Economic Design 27(3)",
+   "area": "rr",
+   "establishes": "Psychological-game model of honesty against posterior stigma; honesty set of randomized-response parameters traded against accuracy",
+   "read": "abstract",
+   "read_where": "round 6 prior-work agent A, 2026-12-18",
+   "patterns": [
+    "Fisher and Flannery 2023"
+   ],
+   "mechanisms": [
+    "truthfulness",
+    "mechanism design"
+   ],
+   "url": "https://doi.org/10.1007/s10058-022-00314-6"
+  },
+  {
+   "key": "frison_pocock1992",
+   "cite": "Frison and Pocock 1992, Repeated measures in clinical trials: analysis using mean summary statistics and its implications for design, Statistics in Medicine 11",
+   "area": "stats",
+   "establishes": "ANCOVA on baseline beats change scores; with zero baseline correlation the baseline adds nothing",
+   "read": "cited",
+   "read_where": "round 6 prior-work agent A, 2026-12-18",
+   "patterns": [
+    "Frison and Pocock 1992"
+   ],
+   "mechanisms": [
+    "baseline adjustment"
+   ]
+  },
+  {
+   "key": "mckenzie2012",
+   "cite": "McKenzie 2012, Beyond baseline and follow-up: the case for more T in experiments, J. Dev. Econ. 99(2)",
+   "area": "stats",
+   "establishes": "ANCOVA dominates difference in differences; with low autocorrelation a baseline adds little",
+   "read": "abstract",
+   "read_where": "round 6 prior-work agent B, 2026-12-18",
+   "patterns": [
+    "McKenzie 2012"
+   ],
+   "mechanisms": [
+    "baseline adjustment"
+   ],
+   "url": "https://econpapers.repec.org/RePEc:eee:deveco:v:99:y:2012:i:2:p:210-221"
+  },
+  {
+   "key": "donoho1994",
+   "cite": "Donoho 1994, Statistical estimation and optimal recovery, Annals of Statistics 22(1)",
+   "area": "stats",
+   "establishes": "Minimax affine estimators of linear functionals under convex constraints",
+   "read": "cited",
+   "read_where": "round 6 prior-work agent B, 2026-12-18",
+   "patterns": [
+    "Donoho 1994"
+   ],
+   "mechanisms": [
+    "bias-aware estimation"
+   ],
+   "url": "https://doi.org/10.1214/aos/1176325367"
+  },
+  {
+   "key": "armstrong_kline_sun2023",
+   "cite": "Armstrong, Kline and Sun 2023, Adapting to misspecification, arXiv 2305.14265",
+   "area": "stats",
+   "establishes": "Minimax and adaptive shrinkage between a restricted (possibly biased) and an unrestricted estimator",
+   "read": "part",
+   "read_where": "round 6 prior-work agent B, 2026-12-18",
+   "patterns": [
+    "Armstrong, Kline and Sun 2023"
+   ],
+   "mechanisms": [
+    "bias-aware estimation"
+   ],
+   "url": "https://arxiv.org/abs/2305.14265"
+  },
+  {
+   "key": "oberst2023",
+   "cite": "Oberst, D'Amour, Chen, Wang, Sontag and Yadlowsky 2023, Understanding the risks and rewards of combining unbiased and possibly biased estimators (arXiv 2205.10467)",
+   "area": "stats",
+   "establishes": "MSE-optimal weight for combining unbiased and biased estimators; worst-case MSE bounds",
+   "read": "part",
+   "read_where": "round 6 prior-work agent A, 2026-12-18",
+   "patterns": [
+    "Oberst et al\\. 2023"
+   ],
+   "mechanisms": [
+    "bias-aware estimation"
+   ],
+   "url": "https://arxiv.org/abs/2205.10467"
+  },
+  {
+   "key": "worldbank_list_bleg",
+   "cite": "World Bank Development Impact blog, List experiments for sensitive questions: a methods bleg",
+   "area": "list",
+   "establishes": "Practice advice for list outcomes in trials: difference in differences by intervention arm, power cost, give only 10-20% of the sample to the control list",
+   "read": "full",
+   "read_where": "round 6 prior-work agent A, 2026-12-18",
+   "patterns": [
+    "World Bank list experiment blog"
+   ],
+   "mechanisms": [
+    "list outcome in trials"
+   ],
+   "url": "https://blogs.worldbank.org/en/impactevaluations/list-experiments-sensitive-questions-methods-bleg"
+  },
+  {
+   "key": "peterman2018",
+   "cite": "Peterman, Palermo and Handa 2018, List randomization for soliciting experience of intimate partner violence",
+   "area": "list",
+   "establishes": "Applied crossed intervention by list-arm design in a cluster trial",
+   "read": "abstract",
+   "read_where": "round 6 prior-work agent B, 2026-12-18",
+   "patterns": [
+    "Peterman et al\\. 2018"
+   ],
+   "mechanisms": [
+    "list outcome in trials"
+   ]
   }
  ]
 }

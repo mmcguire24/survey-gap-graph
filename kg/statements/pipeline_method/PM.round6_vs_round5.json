@@ -1,0 +1,74 @@
+{
+ "id": "PM.round6_vs_round5",
+ "kind": "aggregate",
+ "statement": "Round 6 (4 idea agents asked for bigger results: a general characterization, impossibility or optimality over a whole class, a new estimand or design with an identification theorem, with a written proof, a computational check and an honest size label; 5 ideas) against round 5 (6 agents, 14 ideas): every idea got a refuter (5 of 5) after known-answer tests (Blair-Imai shares and RIS16 coding passed; the Li 2019 test could not run because the sandbox lacks validate.py). 0 ideas were refuted (round 5: 0); 2 survived whole and 3 with cuts or corrections (round 5: 5 and 9). The agents labelled 3 ideas theorem and 2 proposition; the refuters and both prior-work agents judged all 5 propositions: each core is a known tool from another field (Blackwell and Kairouz-Oh-Viswanath, law of total variance, inclusion-matrix rank and Erdos's bound, Blume-Lai-Lim honesty condition, baseline adjustment and bias-aware minimax). The one open theorem-sized question is the J > 0 chain-top conjecture (LE.r6.random_subset_identification), verified to K = 12 but unproved. A second agent confirmed 12 of 12 verdict-changing numbers. Two independent prior-work agents found 0 of 5 outright known: A rated all 5 partly known, B 4 partly known and 1 not found (LE.r6.calibration_quarter_bound). The weekly usage limit stopped the round once before any agent ran; at most 2 agents ran at a time. No idea approached the held-out question; the guard found no hits. Small numbers, different agents and topics in each round; this is a description, not an effect estimate.",
+ "plain": "Asked for bigger results, round 6 produced five correct, checked results, but all are modest propositions built on known tools; one conjecture would be a real theorem if proved.",
+ "scope": "List-experiment research pipeline, rounds 5-6 (2026-12-14 to 2026-12-18)",
+ "depends_on": [
+  "PM.round5_vs_round4"
+ ],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "hand_check",
+   "where": "list-idea-agents/round6/refute/r1-r2/verdicts.json; list-idea-agents/round6/novelty/pwA, pwB/verdicts.json; list-idea-agents/round6/rerun/A, B/results.json; list-idea-agents/round6/d*/NOTES.md",
+   "result": "counts tallied from the verdict files",
+   "date": "2026-12-18"
+  }
+ ],
+ "values": {
+  "ideas": 5,
+  "refuter_coverage": "5/5",
+  "refuted": 0,
+  "survive_whole": 2,
+  "survive_cut": 3,
+  "agent_size_theorem": 3,
+  "judged_theorem": 0,
+  "flip_confirmed": "12/12",
+  "outright_known": 0,
+  "pwB_not_found": 1,
+  "usage_limit_stops": 1
+ },
+ "novelty": {
+  "status": "not_applicable",
+  "refs": [],
+  "searched": ""
+ },
+ "links": {
+  "setup": [],
+  "outside": [],
+  "field": {
+   "setup": [],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "PM.round5_vs_round4",
+    "relation": "qualifies"
+   },
+   {
+    "id": "PM.refuter_coverage",
+    "relation": "qualifies"
+   },
+   {
+    "id": "PM.novelty_shift_with_seeding",
+    "relation": "qualifies"
+   }
+  ]
+ },
+ "source": {
+  "docs": [
+   "list-idea-agents/round6/BRIEF.md"
+  ],
+  "files": [],
+  "group": "r6"
+ },
+ "history": [
+  {
+   "date": "2026-12-18",
+   "event": "added after round 6"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "id": "C1",
+  "value": "[3/50,3/50] (Y=0, indep .3/.2); [9/200,13/100] (Y~Bin(2,.5) indep); [0,0] (Y=0, P(Z1=1,Z2=0)=.3, P(Z1=0,Z2=1)=.2, no joint holders)",
+  "status": "confirmed",
+  "note": "Own LP over the 12 cells of (Y,Z1,Z2), J=2, arms {1},{2},{1,2}; endpoints certified exactly by rational primal and dual solutions (scripts/c1_lp.py, c1_out.json). The no-joint-holders marginals were not given in the statement; I used .3/.2 with disjoint holders."
+ },
+ {
+  "id": "C2",
+  "value": "holds for every K=1..12, J=0..K-1 (78 cases): |F_J^GK| = M(K,J) and E_n(F) full column rank mod 2^31-1 for n=1..K",
+  "status": "confirmed",
+  "note": "Own bracket-matching SCD (checked to be a symmetric chain partition); F = top J+1 sets of each chain; rank by flint nmod_mat mod 2^31-1 (full rank mod p implies full rank over Q). Checked up to K=12 (claim: K=10). scripts/c2_scd.py, c2_out.json (K<=12), c2_out_K10.json."
+ },
+ {
+  "id": "C3",
+  "value": "1344/1344 agree (K<=3, J=0..K+1) and 327675/327675 agree (K=4, J=0..4); exact integer ranks",
+  "status": "confirmed",
+  "note": "Two criteria, both exact (flint fmpz_mat rank): (a) e_[K] in rowspace of E_K(F); (b) direct: target P(Z=all ones) in rowspace of the full linear map from laws on {0..J}x{0,1}^K to the arm count laws (does not use the level decomposition). Both agree with the Hamming-ball rule U_J subset F in every family, K<=4 (all nonempty families; K<=3 with J up to K+1, K=4 with J=0..4). The claim used float rank at K=4; exact rank gives the same count. scripts/c3_rank.py, c3_out_rank.json, c3_out_direct.json."
+ },
+ {
+  "id": "C4",
+  "value": "min I_unk(pi,1/2)/I_known = 0.250000000680 (3967 random designs); max I_unk(pi,lam)/(lam I_known) = 1.0 (to 15 digits); 0 designs below 1/4, 0 above 1",
+  "status": "confirmed",
+  "note": "I_unk computed as the Schur complement of the two-arm Fisher matrix in (pi, G) (50-digit mpmath), not by the duality formula. 4000 random designs of four kinds (dense kernels, deterministic kernels, lists incl. geometric, OR), pi log-uniform 1e-7..0.99, lam in (.02,.98); 33 uninformative (d=0) designs dropped. The min's 10th digit differs from the claim's 0.25000000044 because it depends on the random draw (smallest pi reached); both are just above 1/4 and nothing breaks the bound. Max = 1 is attained (to 1e-15) by a deterministic design. scripts/c4c5_info.py, c4c5_out.json."
+ },
+ {
+  "id": "C5",
+  "value": "n Var(DiM) = 119888/24025 = 4.99014; 1/I_unk = 1232312/472225 = 2.60959 (I_known = 75/62)",
+  "status": "confirmed",
+  "note": "Exact rational arithmetic: f = (16,8,4,2,1)/31, pi = 1/5, lam = 1/2; I_unk by exact Schur complement of the two-arm Fisher matrix. scripts/c4c5_info.py, c4c5_out.json."
+ },
+ {
+  "id": "C6",
+  "value": "1 (for every eps >= 0)",
+  "status": "confirmed",
+  "note": "J=0, f = delta_0: Q0 = (1,0), Q1 = (0,1); sum_y (f(y-1) - e^eps f(y))_+ = 1 symbolically, and the max over answer sets S of Q1(S) - e^eps Q0(S) is 1 at eps = 0, 1/2, 1, 5. scripts/c6_delta.py, c6_out.json."
+ }
+]

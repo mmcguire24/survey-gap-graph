@@ -1,0 +1,98 @@
+{
+ "id": "LE.r6.one_sided_extremal_channel",
+ "kind": "theorem",
+ "statement": "Under one-sided (eps, delta) holder privacy (for every answer set S, P(S | holder) <= e^eps P(S | non-holder) + delta; non-holders unprotected), every indirect-question channel for a binary trait is a garbling of one three-outcome channel M (reveal non-holder / likelihood ratio e^eps / reveal holder), so M is Blackwell-better than every list, randomized-response, crosswise or hybrid design for every estimand, loss and sample size, with Fisher information I* in closed form. A list experiment whose control-count law f on {0..J} is known reaches I* at its own (eps, delta) iff f is truncated geometric with ratio e^-eps on each maximal run of its support (J >= 1). Checked exactly (fractions) on 3000 random private channels (all garblings of M) and on 300 geometric and 245 gapped piecewise-geometric lists (all equal I*), 299 non-geometric lists strictly below. Known in kind: at delta = 0 this is Acharya et al. 2020 Thm 2 (Mangat's design optimal); at delta > 0 it is the one-sided form of the Kairouz-Oh-Viswanath extremal-mechanism characterisation, and the list part is a Blackwell corollary.",
+ "plain": "Under privacy that protects only holders, one simple three-answer design is the best possible, and a list with a known control law matches it exactly when that law is geometric.",
+ "scope": "all channels from a binary trait to answers (identification and information); lists with known control-count law, any J >= 1",
+ "depends_on": [],
+ "status": "checked",
+ "evidence": [
+  {
+   "type": "proof",
+   "where": "list-idea-agents/round6/d1/NOTES.md, list-idea-agents/round6/d1/proof.md",
+   "result": "written proof",
+   "date": "2026-12-18"
+  },
+  {
+   "type": "simulation",
+   "where": "list-idea-agents/round6/d1/results (scripts: list-idea-agents/round6/d1/scripts)",
+   "result": "run-stamped checks",
+   "date": "2026-12-18"
+  },
+  {
+   "type": "refuter",
+   "where": "list-idea-agents/round6/refute/r1/verdicts.json (scripts: list-idea-agents/round6/refute/r1/work)",
+   "result": "survives: garbling construction exact on 3000 channels; wording fix J >= 1",
+   "date": "2026-12-18"
+  },
+  {
+   "type": "reanalysis",
+   "where": "list-idea-agents/round6/rerun/A/results.json",
+   "result": "verdict-changing numbers re-run independently, confirmed",
+   "date": "2026-12-18"
+  }
+ ],
+ "novelty": {
+  "status": "partly_known",
+  "refs": [
+   "Acharya et al. 2020 (context-aware LDP, Thm 2)",
+   "Mangat 1994",
+   "Kairouz, Oh and Viswanath 2015 (composition theorem; extremal mechanism)",
+   "Murakami and Kawamoto 2019 (one-sided LDP)",
+   "Kairouz"
+  ],
+  "searched": "round 6 prior-work agents A and B (independent; B saw only the neutral restatement), web, alphaXiv, SciSpace, 2026-12-18; OpenAlex unavailable (sign-in refused)"
+ },
+ "links": {
+  "setup": [
+   "A.random_assignment",
+   "A.no_design_effect",
+   "A.no_liars",
+   "A.no_overreport"
+  ],
+  "outside": [],
+  "field": {
+   "setup": [
+    "LA.randomization",
+    "LA.no_liars",
+    "LA.no_design_effect",
+    "LA.known_design",
+    "LQ.prevalence"
+   ],
+   "cards": [],
+   "anchors": [],
+   "leads": []
+  },
+  "bears_on": [
+   {
+    "id": "LE.priv3.geometric_optimum",
+    "relation": "related"
+   },
+   {
+    "id": "LE.priv3.f_known_equivalence",
+    "relation": "corroborates"
+   }
+  ]
+ },
+ "source": {
+  "idea": "d1-1",
+  "files": [
+   "list-idea-agents/round6/d1/ideas.json",
+   "list-idea-agents/round6/refute/r1/verdicts.json"
+  ],
+  "group": "r6"
+ },
+ "history": [
+  {
+   "date": "2026-12-18",
+   "event": "added from round 6 idea agents (bigger ideas), refuted and re-run (group r6)"
+  }
+ ],
+ "values": {
+  "channels_checked": 3000,
+  "geometric_equal": 300,
+  "gapped_equal": 245,
+  "nongeometric_below": 299,
+  "size": "proposition"
+ }
+}

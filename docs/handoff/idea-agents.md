@@ -26,7 +26,7 @@ second agent re-runs every verdict-changing number. What survives becomes statem
 | 3 | `round3/` (`a1`, `a2`, `a4`; `novelty/`, `refute/`, `rerun/`, `seed/`, `sandbox/`) | First round with the pipeline | 8/8 ideas survive (7 with cuts, A1-FACT whole), 29 headlines: 15 survive, 14 cut. A1-FACT = the 2x2 idea. 12 `LE.r3.*` statements | https://claude.ai/artifact/XrdU4Yw8Cd61Z8EuEE4FaN |
 | 4 | `round4/` (`b1`-`b4`, `novelty/`, `refute/`, `rerun/`) | Mechanisms no earlier round imported (shape constraints, randomization and anytime-valid inference, group testing, optimal transport and robust Bayes) | 9 ideas partly survive, 2/28 headlines refuted; placebo-split seeding bug fixed (round 3 placebo rates not rechecked). 9 `LE.r4.*` | https://claude.ai/artifact/G2iBpXovR16b5Mnt1ppYHW |
 | 5 | `round5/` (`c1`-`c6`, `novelty/`, `refute/`, `rerun/`) | Checking assumptions with proper inference, designs that remove them, out of the box | 14 ideas partly hold (5 whole); 40/54 headlines survive, 13 cut, 1 refuted; correction: one list can also reveal upward movement. 13 `LE.r5.*` | https://claude.ai/artifact/XGY4Ut6zxMY9GaSQufVTyR |
-| 6 | `round6/` in the project's shared folder (not yet copied) | "Bigger ideas", started 2026-12-14 18:32 UTC, max 2 parallel agents, holdout guard on | Running; will push its own branch off `claude/project-thread-ki40tu` | (to come) |
+| 6 | `workspace/list-idea-agents/round6/` (`d1`-`d4`, `novelty/`, `refute/`, `rerun/`, `claims/make_r6.py`; index `ROUND6.md`) | "Bigger ideas": theorem-sized results with written proofs and honest size labels (privacy-information frontier, counts over random subsets of K items, strategic respondents, list outcomes in trials); paused for the push, then stopped by the weekly limit until 2026-12-18 | 5 ideas, 0 refuted (2 whole, 3 cut), 12/12 re-runs confirmed, 0 known outright; all 5 judged propositions, not theorems. Open theorem-sized question: the J > 0 chain-top conjecture (verified to K = 12). 5 `LE.r6.*`, `PM.round6_vs_round5`, +19 prior works, on `claude/project-thread-89j9iv` | https://claude.ai/artifact/B74JgNaC9m2nVV2FVykRht |
 
 Left out of the copy by the holdout rule: round 3 agent a3's folder and `EXPOSURE_X5.md`, round 2's
 `seed/known_extra.md`, the round 4 summary `round4/ROUND4.md`, and 59 other flagged files (`workspace/EXCLUDED.md`).
@@ -52,7 +52,7 @@ times on 2026-12-14 with more).
 
 - The idea ranking (2026-12-14, in chat): 1 2x2 joint prevalence (now a paper), 2 privacy theory (round 1 PRIV3,
   round 4 revelation/identification, privacy floor), 3 W1-budget sensitivity bounds, 4 nonresponse by arm,
-  5 count-yourself NSUM list. Theory results so far are modest propositions, not big theorems.
+  5 count-yourself NSUM list. Theory results so far are modest propositions, not big theorems; round 6, aimed at bigger results, gave 5 more propositions and one open conjecture (multi-item count designs, J > 0 chain tops).
 - General method improvements named: direct-first plus admitter distribution test (mostly Aronow et al. 2015's
   Placebo Test I; only the exact permutation test, denier checks and order point are ours), nonresponse-by-arm
   bound, sensitivity with valid confidence bounds (W1 closed form), control items chosen for privacy.

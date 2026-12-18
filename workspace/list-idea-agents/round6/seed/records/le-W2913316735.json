@@ -1,0 +1,145 @@
+{
+  "paper_id": "le-W2913316735",
+  "main_id": null,
+  "short": "Double list experiment on lifetime abortion in Rajasthan compared with direct questions, with piecewise (Glynn 2013) correction for design-effect violations",
+  "depth": "full",
+  "kind": "applied",
+  "read_method": "full text extracted by script, read in full by list-reader",
+  "source_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/sifp.12082",
+  "read_date": "2026-12-13",
+  "lists": [
+    {
+      "id": "L1",
+      "topic": "lifetime induced abortion",
+      "country": "India (Rajasthan)",
+      "year_fielded": "2017",
+      "design": "LD.double_list",
+      "features": {
+        "J": 4,
+        "control_correlation": "not_stated",
+        "allocation": "1:1",
+        "sensitive_position": "fixed_other",
+        "mode": "interviewer_face",
+        "direct_question": "after_list",
+        "sample": "probability"
+      },
+      "n": {
+        "control": null,
+        "treatment": null,
+        "total": 6035
+      },
+      "estimators": [
+        "LX.dim",
+        "LX.double_pooled",
+        "LX.bounds"
+      ],
+      "estimands": [
+        "LQ.prevalence",
+        "LQ.subgroup_prevalence",
+        "LQ.sensitivity_bias"
+      ],
+      "estimate": "Simple difference in means 0.2% (list A) and -1.4% (list B), average -0.62%; piecewise estimator truncating negative joint proportions 2.5% (A), 1.1% (B), average 1.80%; direct question 3.5%; list minus direct -1.7 points (95% CI -3.3, -0.5)",
+      "diagnostics": {
+        "LT.balance": "not_rejected",
+        "LT.design_effect_test": "rejected",
+        "LT.validation": "rejected"
+      },
+      "data": {
+        "public": false,
+        "doi": null,
+        "form": "count_table",
+        "where": "Tables 3, 6a, 6b give the count distribution by arm for each list; no archive named"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "R1",
+      "type": "empirical",
+      "text": "The double list estimate of lifetime abortion (1.8% after truncating negative joint proportions) is significantly below the direct-question estimate (3.5%); the list experiment did not improve validity",
+      "designs": [
+        "LD.double_list",
+        "LD.paired_direct"
+      ],
+      "estimators": [
+        "LX.double_pooled",
+        "LX.dim"
+      ],
+      "estimands": [
+        "LQ.prevalence",
+        "LQ.sensitivity_bias"
+      ],
+      "assumes": [
+        "LA.randomization",
+        "LA.no_design_effect"
+      ],
+      "relaxes": [],
+      "diagnostics": [
+        "LT.validation"
+      ],
+      "status": "empirical",
+      "where": "Tables 3 and 4"
+    },
+    {
+      "id": "R2",
+      "type": "empirical",
+      "text": "Design-effect (negative joint proportion) tests reject for several subgroups, more on list B, and among women admitting abortion directly only 67.8% (41.1% list A, 94.5% list B) are recovered by the list, indicating non-honest or differently enumerated responses",
+      "designs": [
+        "LD.double_list",
+        "LD.paired_direct"
+      ],
+      "estimators": [
+        "LX.bounds"
+      ],
+      "estimands": [
+        "LQ.misreport_rate"
+      ],
+      "assumes": [
+        "LA.randomization",
+        "LA.dq_no_false_admission"
+      ],
+      "relaxes": [],
+      "diagnostics": [
+        "LT.design_effect_test",
+        "LT.validation"
+      ],
+      "status": "empirical",
+      "where": "Tables 5, 6a, 6b"
+    },
+    {
+      "id": "R3",
+      "type": "estimator",
+      "text": "Application of the Glynn (2013)/Blair-Imai piecewise estimator (truncate negative joint proportions at zero, sum) to each list of a double list design and average over lists, with clustered stratified bootstrap CIs for the list-minus-direct difference",
+      "designs": [
+        "LD.double_list"
+      ],
+      "estimators": [
+        "LX.double_pooled",
+        "LX.bounds"
+      ],
+      "estimands": [
+        "LQ.prevalence"
+      ],
+      "assumes": [
+        "LA.randomization",
+        "LA.one_sided_liars",
+        "LA.known_design"
+      ],
+      "relaxes": [],
+      "diagnostics": [
+        "LT.design_effect_test"
+      ],
+      "status": "asserted",
+      "where": "Analysis section, equations 3-4"
+    }
+  ],
+  "questions": [],
+  "notes": [
+    "[reader note] No public data archive named in text; count distributions by arm are printed (Tables 3, 6a, 6b).",
+    "[reader note] J=4 control items per list (Table 1, five items with abortion). Arm sizes per list not printed; Table 2 gives Group 1 n=2,989 and Group 2 n=3,046 (each group sees treatment on one list, control on the other).",
+    "[reader note] Table 4 total list estimate printed as 0.0 (SE 0.8) while text and Table 3 say 1.8 percent; text-versus-table inconsistency, difference -1.7 matches 3.5 minus 1.8.",
+    "[reader note] The text says list experiment estimates by direct-report subgroup; the 'estimate' for the direct question follows the list items, direct_question coded after_list (direct asked later in the survey).",
+    "[reader note] (profile proposal: Glynn 2013 piecewise/truncation estimator, nearest LX.bounds)",
+    "[review] R3 applies Glynn (2013)/Blair-Imai truncation, an existing correction that is not identified under a monotone design effect; relaxes removed so this application does not cover a lattice cell."
+  ]
+}
